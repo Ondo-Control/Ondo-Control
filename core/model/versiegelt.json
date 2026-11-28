@@ -47,5 +47,14 @@
    "stand": "Kalendertag-Korrektur in lagen.js (Ergebnisse erst am Tagesende eingebucht); innerer Stopp-Split in lagen_lauf.js (letzte 15 % der Lernspiele nur zum Abbruch, Pruefsaisons nur zum Vergleich der Gruppen); Hürde 3,28 nach 98 Ideen.",
    "blick": "aufst-holdout-2 = zweiter Blick auf DIESELBE, schon gesehene Holdout-Saison; nur retrospektiver Hinweis, kein jungfraeulicher Test."
   }
+ ],
+ "regelaenderungen": [
+  {
+   "wann": "2026-11-28",
+   "auf": "Ondos Ja (14:37)",
+   "regel": "Walk-forward fuer die Mischung Markt/Core: Spiele ab dem Stichtag duerfen nach Datum der Reihe nach verwendet werden. Jedes Spiel wird zuerst mit dem Stand VOR diesem Spiel vorhergesagt und gemessen; erst danach darf es in das Lernen der Mischung eingehen. Kein Spiel wird nach dem Lernen aus ihm gemessen. Gilt NUR fuer die Mischung (Markt-Gewichte), nicht fuer Merkmalswahl, Gruppenwahl oder Einstellungen: dafuer bleibt der Stichtag unveraendert.",
+   "begruendung": "Quoten gibt es fuer unsere Ligen nur nach dem Stichtag; ohne diese Regel kann die Mischung nie gelernt werden.",
+   "messung": "Gemessen wird nur die Vorhersage vor dem Lernen aus dem jeweiligen Spiel (Vorab-Log-Loss); ein Vergleich gegen die feste Regel 0,95/0,05 auf denselben Spielen."
+  }
  ]
 }
