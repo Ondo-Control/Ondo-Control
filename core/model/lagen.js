@@ -14,9 +14,23 @@
    =================================================================================== */
 var M=require('./poisson.js'), TR=require('../data/trainer_bauen.js'), NA=require('./nachrichten_merkmale.js');
 
+/* Grundvorhersage: austauschbarer Teil des Fachmoduls. Liefert die Basismerkmale (ein Eintrag je Klasse, in Klassenreihenfolge)
+   aus der Vorhersage p der Grundvorhersage. Fussball: Logarithmen der drei Wahrscheinlichkeiten des alten Modells (K6). */
+var GRUNDVORHERSAGE_FUSSBALL = {
+  namen: ['lnH','lnD','lnA'],
+  merkmale: function(p){ return { lnH:Math.log(Math.max(1e-6,p.sieg_heim)), lnD:Math.log(Math.max(1e-6,p.remis)), lnA:Math.log(Math.max(1e-6,p.sieg_gast)) }; }
+};
+var GRUNDVORHERSAGE = GRUNDVORHERSAGE_FUSSBALL;
+/* Lernstand L0 = genau die Grundvorhersage ohne Zusatzmerkmale */
+function startLernstand(){
+  var n=GRUNDVORHERSAGE.namen, mw={}, sd={}, w=[];
+  n.forEach(function(a,k){ mw[a]=0; sd[a]=1; w.push(n.map(function(b,i){ return i===k?1:0; })); });
+  return { namen:n.slice(), standardisierung:{ mittel:mw, streuung:sd }, gewichte:w };
+}
+
 var MERKMALE = {
-  /* Basis: die drei Logarithmen der Wahrscheinlichkeiten des alten Modells (K6) */
-  basis:  ['lnH','lnD','lnA'],
+  /* Basis: kommt von der Grundvorhersage */
+  basis:  GRUNDVORHERSAGE.namen.slice(),
   form:   ['dPpg3','dPpg5','dPpg10','dGd5','dGd10'],
   ort:    ['dOrt'],
   ruhe:   ['dRuhe'],
@@ -137,8 +151,7 @@ function zeilenFuerLand(spiele, par, europa, stadien, wetter, pokal, trainer, na
     var poOk=!!(pokal&&pokal.abgedeckt&&String(r.liga).split('.')[1]==='1'&&(pokal.abgedeckt[String(r.liga).split('.')[0]]||{})[r.saison]);
     var pk=H<G?H+'|'+G:G+'|'+H, dl=(duelle[pk]||[]).slice(-5), dp=0;
     dl.forEach(function(e){ dp+=(e.a===H?e.pa:e.pg); });
-    var x={
-      lnH:Math.log(Math.max(1e-6,v.p.sieg_heim)), lnD:Math.log(Math.max(1e-6,v.p.remis)), lnA:Math.log(Math.max(1e-6,v.p.sieg_gast)),
+    var x=Object.assign(GRUNDVORHERSAGE.merkmale(v.p), {
       dPpg3:f3[0].ppg-f3[1].ppg, dPpg5:f5[0].ppg-f5[1].ppg, dPpg10:f10[0].ppg-f10[1].ppg,
       dGd5:f5[0].gd-f5[1].gd, dGd10:f10[0].gd-f10[1].gd,
       dOrt:oh.ppg-og.ppg,
@@ -168,7 +181,7 @@ function zeilenFuerLand(spiele, par, europa, stadien, wetter, pokal, trainer, na
       dTitel:nH.titel-nG.titel, dEuropa:nH.europa-nG.europa, dAbstieg:nH.abstieg-nG.abstieg,
       reiseKm:reiseKm(stadien,H,G),
       regen:wetterWerte(wetter,H,r.datum).regen, wind:wetterWerte(wetter,H,r.datum).wind, temp:wetterWerte(wetter,H,r.datum).temp
-    };
+    });
     if(r.kommend){ zeilen.push({ r:r, x:x, y:-1, kommend:true }); return; }     /* kommendes Spiel: Merkmale ja, nichts einbuchen */
     var y=r.th>r.tg?0:r.th===r.tg?1:2;
     zeilen.push({ r:r, x:x, y:y });
@@ -375,6 +388,6 @@ function vergleich(zeilen, va, vb){
   return { n:N, spieltage:ls.length, differenz:m, standardfehler:se };
 }
 
-module.exports={ zeilenKommend:zeilenKommend, vorhersageMitFallback:vorhersageMitFallback, blockBootstrap:blockBootstrap, vorhersageGeprueft:vorhersageGeprueft, GRUPPEN_AUFST:GRUPPEN_AUFST, MERKMALE:MERKMALE, GRUPPEN:GRUPPEN, zeilenFuerLand:zeilenFuerLand, zeilenBauen:zeilenBauen,
+module.exports={ GRUNDVORHERSAGE:GRUNDVORHERSAGE, startLernstand:startLernstand, zeilenKommend:zeilenKommend, vorhersageMitFallback:vorhersageMitFallback, blockBootstrap:blockBootstrap, vorhersageGeprueft:vorhersageGeprueft, GRUPPEN_AUFST:GRUPPEN_AUFST, MERKMALE:MERKMALE, GRUPPEN:GRUPPEN, zeilenFuerLand:zeilenFuerLand, zeilenBauen:zeilenBauen,
   namenVon:namenVon, trainieren:trainieren, vorhersage:vorhersage, verlusteAuf:verlusteAuf, vergleich:vergleich,
   pruefsumme:pruefsumme, wahrsch:wahrsch };

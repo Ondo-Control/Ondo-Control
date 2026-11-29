@@ -64,7 +64,7 @@ function waehle(name, lernen, pruefen, kandidaten, opt){
     if(beste){ gewaehlt.push(beste.g); aktuell=beste.m; verluste=LA.verlusteAuf(aktuell, pruefen); }
     else stop=true;
   }
-  var l0={ namen:LA.namenVon([]), standardisierung:{ mittel:{lnH:0,lnD:0,lnA:0}, streuung:{lnH:1,lnD:1,lnA:1} }, gewichte:[[1,0,0],[0,1,0],[0,0,1]] };
+  var l0=LA.startLernstand();
   var vL0=LA.verlusteAuf(l0, pruefen), vEnde=LA.verlusteAuf(aktuell, pruefen), vgl=LA.vergleich(pruefen, vL0, vEnde);
   var kompakt=aktuell.versionen.filter(function(v,i){ return i===0 || i%25===0 || i===aktuell.versionen.length-1; });
   return {

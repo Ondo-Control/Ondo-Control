@@ -26,7 +26,7 @@ function prognose(opt){
   var aufloesen=ident.aliasIndex(opt.aliases), tage=opt.tage||7, bis=tageDazu(opt.ab, tage), spiele=[], ohne=0;
   var mit=opt.lagen && (opt.lagen.mengen||[]).filter(function(m){ return m.menge==='mitAufstellung'; })[0];
   var lsMit=mit&&mit.lernstand&&mit.gewaehlt.length?mit.lernstand:{ namen:LA.namenVon(['aufst']), standardisierung:{ mittel:{}, streuung:{} }, gewichte:[[0,0,0],[0,0,0],[0,0,0]] };
-  var lsOhne={ namen:LA.namenVon([]), standardisierung:{ mittel:{lnH:0,lnD:0,lnA:0}, streuung:{lnH:1,lnD:1,lnA:1} }, gewichte:[[1,0,0],[0,1,0],[0,0,1]] }, lagenStand='L0 (keine Gruppe)';
+  var lsOhne=LA.startLernstand(), lagenStand='L0 (keine Gruppe)';
   /* Produktionspfad: taeglich neu trainierte Gewichte der Menge 'alle' (Kalibrierung); ohne Datei bleibt L0 */
   var pa=opt.produktion && (opt.produktion.mengen||[]).filter(function(m){ return m.menge==='alle' && m.namen && m.gewichte; })[0];
   var nlProd=pa&&pa.nichtlinear?pa.nichtlinear:null;
@@ -50,7 +50,7 @@ function prognose(opt){
     var l=c.l, r=c.r, hk=c.hk, gk=c.gk, v=c.v;
     var eintrag={ liga:l.id, ligaName:l.name, datum:r.datum, heim:r.heim, gast:r.gast, schluessel:{ heim:hk, gast:gk } };
     if(!v.ok){ eintrag.prognose=null; eintrag.grund=v.grund; eintrag.position={ empfehlung:'keine Wette', grund:'keine Prognose moeglich' }; ohne++; spiele.push(eintrag); return; }
-    var x=zk&&zk[i]?zk[i].x:{ lnH:Math.log(v.p.sieg_heim), lnD:Math.log(v.p.remis), lnA:Math.log(v.p.sieg_gast) };
+    var x=zk&&zk[i]?zk[i].x:LA.GRUNDVORHERSAGE.merkmale(v.p);
     var q=LA.vorhersageMitFallback(lsMit, lsOhne, x, {});      /* keine Aufstellung vorhanden -> Rueckfall */
     if(nlEingesetzt && /Rueckfall/.test(q.quelle)) q={ p:NLM.vorhersageNetz(nlProd, x), quelle:q.quelle+' (nichtlineares Netz)' };
     var p=q.p, tipp=p[0]>=p[1]&&p[0]>=p[2]?'Heimsieg':(p[2]>=p[1]?'Auswaertssieg':'Remis');
