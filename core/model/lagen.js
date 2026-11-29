@@ -216,7 +216,7 @@ function zeilenBauen(bestand, par, aufst){
   return alle;
 }
 
-/* ---------- Lernstand: Gewichte (3 Klassen x Merkmale), Mittel und Streuung je Merkmal ---------- */
+/* ---------- Lernstand: Gewichte (Klassen x Merkmale; Klassenzahl = Laenge der Basis, bei Fussball 3), Mittel und Streuung je Merkmal ---------- */
 function namenVon(gruppen){
   var n=MERKMALE.basis.slice();
   gruppen.forEach(function(g){ n=n.concat(MERKMALE[g]); });
@@ -236,15 +236,16 @@ function standardisierung(zeilen, namen){
 function vektor(x, namen, st){ return namen.map(function(n){ return (x[n]-st.mittel[n])/st.streuung[n]; }); }
 function anfangsGewichte(namen){
   /* L0: genau das alte Modell. Klasse k nimmt ln p_k mit Gewicht 1, alles andere 0. */
-  var w=[[],[],[]];
-  for(var k=0;k<3;k++) namen.forEach(function(n){ w[k].push((n==='lnH'&&k===0)||(n==='lnD'&&k===1)||(n==='lnA'&&k===2)?1:0); });
+  var K=MERKMALE.basis.length, w=[];
+  for(var k=0;k<K;k++){ w.push([]); namen.forEach(function(n){ w[k].push(n===MERKMALE.basis[k]?1:0); }); }
   return w;
 }
 function wahrsch(w, v){
-  var l=[0,0,0], m=-Infinity, i, k;
-  for(k=0;k<3;k++){ var s=0; for(i=0;i<v.length;i++) s+=w[k][i]*v[i]; l[k]=s; if(s>m) m=s; }
-  var e=l.map(function(s){ return Math.exp(s-m); }), t=e[0]+e[1]+e[2];
-  return [e[0]/t, e[1]/t, e[2]/t];
+  var K=w.length, l=new Array(K), m=-Infinity, i, k;
+  for(k=0;k<K;k++){ var s=0; for(i=0;i<v.length;i++) s+=w[k][i]*v[i]; l[k]=s; if(s>m) m=s; }
+  var e=l.map(function(s){ return Math.exp(s-m); }), t=0;
+  for(k=0;k<K;k++) t+=e[k];
+  return e.map(function(x){ return x/t; });
 }
 function verlust(w, daten){
   var s=0; daten.forEach(function(d){ s+=-Math.log(Math.max(1e-12, wahrsch(w,d.v)[d.y])); });
@@ -259,15 +260,17 @@ function verlusteJeSpiel(w, daten){
    Die Schrittweite wird je Runde so gewaehlt, dass der Fehler auf den Rundenspielen nicht steigt
    (halbieren, bis es passt). Rein deterministisch. Rueckgabe: { w, schritt }. */
 function runde(w, daten, opt){
-  var F=daten[0].v.length, g=[new Array(F).fill(0),new Array(F).fill(0),new Array(F).fill(0)], n=daten.length;
+  var K=w.length, F=daten[0].v.length, g=[], n=daten.length;
+  for(var k0=0;k0<K;k0++) g.push(new Array(F).fill(0));
   daten.forEach(function(d){
     var p=wahrsch(w,d.v);
-    for(var k=0;k<3;k++){ var f=p[k]-(d.y===k?1:0); for(var i=0;i<F;i++) g[k][i]+=f*d.v[i]; }
+    for(var k=0;k<K;k++){ var f=p[k]-(d.y===k?1:0); for(var i=0;i<F;i++) g[k][i]+=f*d.v[i]; }
   });
   var anker=opt.anker, alt=verlust(w,daten)+bremseKosten(w,anker,opt.bremse), schritt=opt.schritt;
   for(var versuch=0; versuch<12; versuch++){
-    var neu=[[],[],[]];
-    for(var k=0;k<3;k++) for(var i=0;i<F;i++){
+    var neu=[];
+    for(var k1=0;k1<K;k1++) neu.push([]);
+    for(var k=0;k<K;k++) for(var i=0;i<F;i++){
       var br=opt.bremse*(w[k][i]-anker[k][i]);
       neu[k][i]=w[k][i]-schritt*(g[k][i]/n+br);
     }
@@ -277,7 +280,7 @@ function runde(w, daten, opt){
   return { w:w, schritt:opt.schritt };
 }
 function bremseKosten(w, anker, b){
-  var s=0; for(var k=0;k<3;k++) for(var i=0;i<w[k].length;i++) s+=Math.pow(w[k][i]-anker[k][i],2);
+  var s=0; for(var k=0;k<w.length;k++) for(var i=0;i<w[k].length;i++) s+=Math.pow(w[k][i]-anker[k][i],2);
   return 0.5*b*s;
 }
 
