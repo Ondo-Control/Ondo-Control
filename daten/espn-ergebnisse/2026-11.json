@@ -4923,6 +4923,46 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401843496",
+   "providerCompetitionSlug": "nor.1",
+   "providerCompetitionName": "Norwegian Eliteserien",
+   "datum": "2026-11-30",
+   "kickoffUtc": "2026-11-30T18:00Z",
+   "heim": "Lillestrom",
+   "gast": "Hamarkameratene",
+   "torHeim": 2,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "987",
+      "teamDisplayName": "Lillestrom",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "1"
+      ]
+     },
+     {
+      "teamId": "21380",
+      "teamDisplayName": "Hamarkameratene",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:0",
+   "fetchedAt": "2026-11-30T21:30:55.746Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401843497",
    "providerCompetitionSlug": "nor.1",
    "providerCompetitionName": "Norwegian Eliteserien",
@@ -8923,6 +8963,46 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401874578",
+   "providerCompetitionSlug": "den.1",
+   "providerCompetitionName": "Danish Superliga",
+   "datum": "2026-11-30",
+   "kickoffUtc": "2026-11-30T18:00Z",
+   "heim": "Odense Boldklub",
+   "gast": "FC Nordsjælland",
+   "torHeim": 2,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "11550",
+      "teamDisplayName": "Odense Boldklub",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "1"
+      ]
+     },
+     {
+      "teamId": "3101",
+      "teamDisplayName": "FC Nordsjælland",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:1",
+   "fetchedAt": "2026-11-30T21:30:59.053Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401874725",
    "providerCompetitionSlug": "den.1",
    "providerCompetitionName": "Danish Superliga",
@@ -10400,6 +10480,46 @@
    },
    "halbzeit": "0:0",
    "fetchedAt": "2026-11-28T16:58:52.363Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401875095",
+   "providerCompetitionSlug": "ita.1",
+   "providerCompetitionName": "Italian Serie A",
+   "datum": "2026-11-30",
+   "kickoffUtc": "2026-11-30T17:30Z",
+   "heim": "Lecce",
+   "gast": "Atalanta",
+   "torHeim": 1,
+   "torGast": 2,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "113",
+      "teamDisplayName": "Lecce",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     },
+     {
+      "teamId": "105",
+      "teamDisplayName": "Atalanta",
+      "homeAway": "away",
+      "linescores": [
+       "2",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:2",
+   "fetchedAt": "2026-11-30T21:30:27.388Z"
   },
   {
    "provider": "espn",
@@ -27203,6 +27323,46 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401883303",
+   "providerCompetitionSlug": "esp.2",
+   "providerCompetitionName": "Spanish LALIGA 2",
+   "datum": "2026-11-30",
+   "kickoffUtc": "2026-11-30T19:30Z",
+   "heim": "Real Oviedo",
+   "gast": "RC Celta Fortuna",
+   "torHeim": 2,
+   "torGast": 2,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "92",
+      "teamDisplayName": "Real Oviedo",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "1"
+      ]
+     },
+     {
+      "teamId": "131858",
+      "teamDisplayName": "RC Celta Fortuna",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "2"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:0",
+   "fetchedAt": "2026-11-30T21:30:25.636Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401883304",
    "providerCompetitionSlug": "esp.2",
    "providerCompetitionName": "Spanish LALIGA 2",
@@ -30563,6 +30723,46 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401888237",
+   "providerCompetitionSlug": "tur.1",
+   "providerCompetitionName": "Turkish Super Lig",
+   "datum": "2026-11-30",
+   "kickoffUtc": "2026-11-30T18:00Z",
+   "heim": "Besiktas",
+   "gast": "Galatasaray",
+   "torHeim": 1,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "1895",
+      "teamDisplayName": "Besiktas",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     },
+     {
+      "teamId": "432",
+      "teamDisplayName": "Galatasaray",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:1",
+   "fetchedAt": "2026-11-30T21:30:40.604Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401888238",
    "providerCompetitionSlug": "tur.1",
    "providerCompetitionName": "Turkish Super Lig",
@@ -30600,6 +30800,46 @@
    },
    "halbzeit": "0:0",
    "fetchedAt": "2026-11-30T04:32:50.990Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401888239",
+   "providerCompetitionSlug": "tur.1",
+   "providerCompetitionName": "Turkish Super Lig",
+   "datum": "2026-11-30",
+   "kickoffUtc": "2026-11-30T16:00Z",
+   "heim": "Goztepe",
+   "gast": "Trabzonspor",
+   "torHeim": 0,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "789",
+      "teamDisplayName": "Goztepe",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     },
+     {
+      "teamId": "997",
+      "teamDisplayName": "Trabzonspor",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-11-30T21:30:40.410Z"
   },
   {
    "provider": "espn",
@@ -33040,6 +33280,46 @@
    },
    "halbzeit": "1:1",
    "fetchedAt": "2026-11-28T16:58:53.334Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401899526",
+   "providerCompetitionSlug": "ita.2",
+   "providerCompetitionName": "Italian Serie B",
+   "datum": "2026-11-30",
+   "kickoffUtc": "2026-11-30T19:30Z",
+   "heim": "Catanzaro",
+   "gast": "US Avellino",
+   "torHeim": 2,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "3257",
+      "teamDisplayName": "Catanzaro",
+      "homeAway": "home",
+      "linescores": [
+       "2",
+       "0"
+      ]
+     },
+     {
+      "teamId": "4055",
+      "teamDisplayName": "US Avellino",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "2:0",
+   "fetchedAt": "2026-11-30T21:30:28.752Z"
   },
   {
    "provider": "espn",
@@ -55840,7 +56120,7 @@
    "heim": "Montedio Yamagata",
    "gast": "Vegalta Sendai",
    "torHeim": 0,
-   "torGast": 0,
+   "torGast": 3,
    "status": "FT",
    "verlaengerungGespielt": false,
    "beleg": {
@@ -55862,7 +56142,7 @@
       "homeAway": "away",
       "linescores": [
        "0",
-       "0"
+       "3"
       ]
      }
     ]
