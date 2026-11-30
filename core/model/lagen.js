@@ -28,6 +28,19 @@ function startLernstand(){
   return { namen:n.slice(), standardisierung:{ mittel:mw, streuung:sd }, gewichte:w };
 }
 
+/* Feldrollen des Fachmoduls: wie ein Spielsatz in Bereich, Oberbereich und Zeitgruppe zerfaellt.
+   Der Kern liest nur diese Rollen (bereich/oberbereich/zeitgruppe), nie die Fussballnamen liga/saison. */
+var FELDER = {
+  bereich:    function(r){ return r.liga; },
+  oberbereich:function(r){ return String(r.liga).split('.')[0]; },
+  zeitgruppe: function(r){ return r.saison; }
+};
+FELDER.schnitte = [
+  { name:'liga',   text:'Liga ',   wert:FELDER.bereich },
+  { name:'land',   text:'Land ',   wert:FELDER.oberbereich },
+  { name:'saison', text:'Saison ', wert:FELDER.zeitgruppe }
+];
+
 var MERKMALE = {
   /* Basis: kommt von der Grundvorhersage */
   basis:  GRUNDVORHERSAGE.namen.slice(),
@@ -388,6 +401,6 @@ function vergleich(zeilen, va, vb){
   return { n:N, spieltage:ls.length, differenz:m, standardfehler:se };
 }
 
-module.exports={ GRUNDVORHERSAGE:GRUNDVORHERSAGE, startLernstand:startLernstand, zeilenKommend:zeilenKommend, vorhersageMitFallback:vorhersageMitFallback, blockBootstrap:blockBootstrap, vorhersageGeprueft:vorhersageGeprueft, GRUPPEN_AUFST:GRUPPEN_AUFST, MERKMALE:MERKMALE, GRUPPEN:GRUPPEN, zeilenFuerLand:zeilenFuerLand, zeilenBauen:zeilenBauen,
+module.exports={ FELDER:FELDER, GRUNDVORHERSAGE:GRUNDVORHERSAGE, startLernstand:startLernstand, zeilenKommend:zeilenKommend, vorhersageMitFallback:vorhersageMitFallback, blockBootstrap:blockBootstrap, vorhersageGeprueft:vorhersageGeprueft, GRUPPEN_AUFST:GRUPPEN_AUFST, MERKMALE:MERKMALE, GRUPPEN:GRUPPEN, zeilenFuerLand:zeilenFuerLand, zeilenBauen:zeilenBauen,
   namenVon:namenVon, trainieren:trainieren, vorhersage:vorhersage, verlusteAuf:verlusteAuf, vergleich:vergleich,
   pruefsumme:pruefsumme, wahrsch:wahrsch };

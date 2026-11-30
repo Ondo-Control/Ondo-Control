@@ -35,9 +35,8 @@ function analysieren(zeilen, lernstand, opt){
     var eindeutig=kanten.filter(function(k,i){ return i===0||k!==kanten[i-1]; });
     dims.push({ name:n, art:'zahl', f:function(s){ var v=s.z.x[n], b=0; while(b<eindeutig.length && v>=eindeutig[b]) b++; return n+' Stufe '+(b+1)+'/'+(eindeutig.length+1)+(b===0?' (niedrigste)':b===eindeutig.length?' (hoechste)':''); } });
   });
-  dims.push({ name:'liga', art:'kat', f:function(s){ return 'Liga '+s.z.r.liga; } });
-  dims.push({ name:'land', art:'kat', f:function(s){ return 'Land '+s.z.r.liga.split('.')[0]; } });
-  dims.push({ name:'saison', art:'kat', f:function(s){ return 'Saison '+s.z.r.saison; } });
+  /* Bereich, Oberbereich und Zeitgruppe kommen vom Fachmodul (Fussball: Liga, Land, Saison); der Kern kennt nur die Rollen */
+  LA.FELDER.schnitte.forEach(function(sc){ dims.push({ name:sc.name, art:'kat', f:function(s){ return sc.text+sc.wert(s.z.r); } }); });
   dims.push({ name:'monat', art:'kat', f:function(s){ return 'Monat '+s.z.r.datum.slice(5,7); } });
   dims.push({ name:'wochentag', art:'kat', f:function(s){ return 'Wochentag '+new Date(s.z.r.datum+'T00:00:00Z').getUTCDay(); } });
   var schnitte={};
