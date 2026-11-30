@@ -41,38 +41,70 @@
   "hinweis": "vorsprung positiv = der zweitgenannte (Kombination) ist besser; Standardfehler nach Spieltag"
  },
  "kommend": {
-  "spieleGesamt": 127,
-  "mitPinnacle": 55,
+  "spieleGesamt": 90,
+  "mitPinnacle": 53,
   "hinweis": "Die Kombi-Tipps je Spiel liegen nur im privaten Actions-Artefakt markt-prognose (AGB der Odds API); hier nur die Anzahl."
  },
  "laufend": {
   "konsens": {
-   "spiele": 0,
-   "vorsprungGegenPinnacle": null,
-   "standardfehler": null,
-   "z": null,
+   "spiele": 32,
+   "vorsprungGegenPinnacle": 0.0018,
+   "standardfehler": 0.0042,
+   "z": 0.42,
    "hinweis": "positiv = Durchschnitt aller Buchmacher ist genauer als Pinnacle"
   },
   "wertBesteQuote": {
-   "alle": {},
-   "deutschland": {}
+   "alle": {
+    "1": {
+     "wetten": 32,
+     "gewinnJeEinsatz": -0.3722,
+     "aussage": "noch keine Aussage"
+    },
+    "1.03": {
+     "wetten": 15,
+     "gewinnJeEinsatz": -0.2827,
+     "aussage": "noch keine Aussage"
+    },
+    "1.05": {
+     "wetten": 5,
+     "gewinnJeEinsatz": -0.744,
+     "aussage": "noch keine Aussage"
+    }
+   },
+   "deutschland": {
+    "1": {
+     "wetten": 0,
+     "gewinnJeEinsatz": null,
+     "aussage": "noch keine Aussage"
+    },
+    "1.03": {
+     "wetten": 0,
+     "gewinnJeEinsatz": null,
+     "aussage": "noch keine Aussage"
+    },
+    "1.05": {
+     "wetten": 0,
+     "gewinnJeEinsatz": null,
+     "aussage": "noch keine Aussage"
+    }
+   }
   },
   "quelle": "eigenes privates Quoten-Archiv (Odds API, Pinnacle letzter Abruf vor Anstoss) und vorab abgelegte Core-Tipps",
-  "spiele": 89,
+  "spiele": 127,
   "logLoss": {
-   "coreAllein": 1.0258,
-   "pinnacle": 1.0257,
-   "kombi": 1.0251
+   "coreAllein": 1.0193,
+   "pinnacle": 1.0113,
+   "kombi": 1.0111
   },
   "kombiGegenCore": {
-   "vorsprung": 0.0007,
-   "standardfehler": 0.0164,
-   "z": 0.04
+   "vorsprung": 0.0082,
+   "standardfehler": 0.0127,
+   "z": 0.64
   },
   "kombiGegenPinnacle": {
-   "vorsprung": 0.0006,
-   "standardfehler": 0.0009,
-   "z": 0.66
+   "vorsprung": 0.0002,
+   "standardfehler": 0.0007,
+   "z": 0.27
   },
   "hinweis": "Prospektiv: Tipps und Regel standen vor dem Spiel fest. Aussage erst mit vielen Spielen."
  }

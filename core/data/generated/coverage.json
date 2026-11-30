@@ -1,17 +1,17 @@
 {
  "schema": 1,
- "heute": "2026-11-28",
+ "heute": "2026-11-30",
  "aktuelleSaison": "2026-27",
  "summen": {
   "ligen": 15,
   "saisons": 186,
-  "spiele": 69016,
+  "spiele": 69083,
   "lernbestand": 48852,
   "nachRolle": {
    "lernen": 48852,
    "pruefen": 5943,
    "holdout": 5867,
-   "spaeter": 6723,
+   "spaeter": 6790,
    "aus": 1631
   },
   "nachStatus": {
@@ -24,42 +24,42 @@
   "dateien": 3,
   "geparkt": 0,
   "ohneLiga": {
-   "bra.1": 96,
-   "arg.1": 113,
-   "swe.1": 64,
-   "nor.1": 57,
-   "bra.2": 103,
+   "bra.1": 103,
+   "arg.1": 117,
+   "swe.1": 72,
+   "nor.1": 64,
+   "bra.2": 104,
    "uefa.nations": 156,
-   "den.1": 43,
-   "ned.2": 99,
-   "jpn.1": 92,
-   "sco.1": 50,
+   "den.1": 48,
+   "ned.2": 100,
+   "jpn.1": 97,
+   "sco.1": 53,
    "sco.2": 47,
-   "bel.1": 56,
-   "aut.1": 43,
+   "bel.1": 63,
+   "aut.1": 48,
    "fifa.friendly": 115,
-   "tur.1": 66,
-   "gre.1": 50,
+   "tur.1": 72,
+   "gre.1": 55,
    "concacaf.nations.league": 106,
-   "club.friendly": 318,
+   "club.friendly": 320,
    "ned.cup": 46,
    "esp.copa_del_rey": 76,
    "caf.nations_qual": 96,
-   "usa.1": 150,
+   "usa.1": 155,
    "uefa.champions": 72,
    "uefa.europa": 72,
    "uefa.europa.conf": 72,
    "ger.dfb_pokal": 16,
    "eng.fa": 40,
-   "fra.coupe_de_france": 99
+   "fra.coupe_de_france": 137
   },
   "verarbeitet": {
-   "neu": 314,
-   "gefuellt": 526,
+   "neu": 332,
+   "gefuellt": 575,
    "bestaetigt": 74,
    "konflikt": 0,
    "doppelt": 0,
-   "unaufgeloest": 19
+   "unaufgeloest": 21
   }
  },
  "aliasZeilen": 64,
@@ -375,16 +375,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "93 von 306 Spielen der Doppelrunde",
+     "grund": "97 von 306 Spielen der Doppelrunde",
      "teams": 18,
      "soll": 306,
      "angesetzt": 306,
-     "mitErgebnis": 93,
+     "mitErgebnis": 97,
      "zusatz": 0,
-     "gespeichert": 93,
+     "gespeichert": 97,
      "quellen": {
       "of": 25,
-      "espn": 60,
+      "espn": 64,
       "beide": 8
      },
      "ofDatei": true,
@@ -668,16 +668,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "68 von 306 Spielen der Doppelrunde",
+     "grund": "72 von 306 Spielen der Doppelrunde",
      "teams": 18,
      "soll": 306,
-     "angesetzt": 68,
-     "mitErgebnis": 68,
+     "angesetzt": 72,
+     "mitErgebnis": 72,
      "zusatz": 0,
-     "gespeichert": 68,
+     "gespeichert": 72,
      "quellen": {
       "of": 0,
-      "espn": 68,
+      "espn": 72,
       "beide": 0
      },
      "ofDatei": false,
@@ -1140,16 +1140,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "109 von 380 Spielen der Doppelrunde",
+     "grund": "116 von 380 Spielen der Doppelrunde",
      "teams": 20,
      "soll": 380,
      "angesetzt": 380,
-     "mitErgebnis": 109,
+     "mitErgebnis": 116,
      "zusatz": 0,
-     "gespeichert": 109,
+     "gespeichert": 116,
      "quellen": {
       "of": 36,
-      "espn": 64,
+      "espn": 71,
       "beide": 9
      },
      "ofDatei": true,
@@ -1433,16 +1433,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "207 von 552 Spielen der Doppelrunde",
+     "grund": "209 von 552 Spielen der Doppelrunde",
      "teams": 24,
      "soll": 552,
      "angesetzt": 552,
-     "mitErgebnis": 207,
+     "mitErgebnis": 209,
      "zusatz": 0,
-     "gespeichert": 207,
+     "gespeichert": 209,
      "quellen": {
       "of": 76,
-      "espn": 119,
+      "espn": 121,
       "beide": 12
      },
      "ofDatei": true,
@@ -2160,16 +2160,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "127 von 380 Spielen der Doppelrunde",
+     "grund": "134 von 380 Spielen der Doppelrunde",
      "teams": 20,
      "soll": 380,
      "angesetzt": 380,
-     "mitErgebnis": 127,
+     "mitErgebnis": 134,
      "zusatz": 0,
-     "gespeichert": 127,
+     "gespeichert": 134,
      "quellen": {
       "of": 55,
-      "espn": 63,
+      "espn": 70,
       "beide": 9
      },
      "ofDatei": true,
@@ -2396,16 +2396,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "99 von 420 Spielen der Doppelrunde",
+     "grund": "107 von 420 Spielen der Doppelrunde",
      "teams": 21,
      "soll": 420,
-     "angesetzt": 99,
-     "mitErgebnis": 99,
+     "angesetzt": 107,
+     "mitErgebnis": 107,
      "zusatz": 0,
-     "gespeichert": 99,
+     "gespeichert": 107,
      "quellen": {
       "of": 0,
-      "espn": 99,
+      "espn": 107,
       "beide": 0
      },
      "ofDatei": false,
@@ -2415,7 +2415,7 @@
     }
    },
    "espnUnaufgeloest": {
-    "RC Celta Fortuna": 10
+    "RC Celta Fortuna": 11
    }
   },
   "fr.1": {
@@ -2653,16 +2653,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "96 von 306 Spielen der Doppelrunde",
+     "grund": "104 von 306 Spielen der Doppelrunde",
      "teams": 18,
      "soll": 306,
      "angesetzt": 306,
-     "mitErgebnis": 96,
+     "mitErgebnis": 104,
      "zusatz": 0,
-     "gespeichert": 96,
+     "gespeichert": 104,
      "quellen": {
       "of": 32,
-      "espn": 55,
+      "espn": 63,
       "beide": 9
      },
      "ofDatei": true,
@@ -3125,16 +3125,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "122 von 380 Spielen der Doppelrunde",
+     "grund": "129 von 380 Spielen der Doppelrunde",
      "teams": 20,
      "soll": 380,
      "angesetzt": 380,
-     "mitErgebnis": 122,
+     "mitErgebnis": 129,
      "zusatz": 0,
-     "gespeichert": 122,
+     "gespeichert": 129,
      "quellen": {
       "of": 40,
-      "espn": 72,
+      "espn": 79,
       "beide": 10
      },
      "ofDatei": true,
@@ -3342,16 +3342,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "84 von 342 Spielen der Doppelrunde",
+     "grund": "90 von 342 Spielen der Doppelrunde",
      "teams": 19,
      "soll": 342,
-     "angesetzt": 84,
-     "mitErgebnis": 84,
+     "angesetzt": 90,
+     "mitErgebnis": 90,
      "zusatz": 0,
-     "gespeichert": 84,
+     "gespeichert": 90,
      "quellen": {
       "of": 0,
-      "espn": 84,
+      "espn": 90,
       "beide": 0
      },
      "ofDatei": false,
@@ -3361,7 +3361,7 @@
     }
    },
    "espnUnaufgeloest": {
-    "Arezzo": 9
+    "Arezzo": 10
    }
   },
   "nl.1": {
@@ -3523,16 +3523,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "117 von 306 Spielen der Doppelrunde",
+     "grund": "125 von 306 Spielen der Doppelrunde",
      "teams": 18,
      "soll": 306,
      "angesetzt": 306,
-     "mitErgebnis": 117,
+     "mitErgebnis": 125,
      "zusatz": 0,
-     "gespeichert": 117,
+     "gespeichert": 125,
      "quellen": {
       "of": 53,
-      "espn": 55,
+      "espn": 63,
       "beide": 9
      },
      "ofDatei": true,
@@ -3702,16 +3702,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "96 von 306 Spielen der Doppelrunde",
+     "grund": "102 von 306 Spielen der Doppelrunde",
      "teams": 18,
      "soll": 306,
      "angesetzt": 306,
-     "mitErgebnis": 96,
+     "mitErgebnis": 102,
      "zusatz": 0,
-     "gespeichert": 96,
+     "gespeichert": 102,
      "quellen": {
       "of": 50,
-      "espn": 38,
+      "espn": 44,
       "beide": 8
      },
      "ofDatei": true,
