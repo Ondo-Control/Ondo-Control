@@ -36,8 +36,9 @@ jobs:
           node-version: '22'
       - name: Nachrichtenlage abrufen (GDELT, hoeflich)
         run: |
+          FORTS=""; if [ -n "${{ inputs.von }}" ] && [ "${{ inputs.von }}" -le 20170101 ]; then FORTS="--fortsetzen 1"; fi
           VON="${{ inputs.von }}"; if [ -z "$VON" ]; then VON=$(date -u -d '21 days ago' +%Y%m%d); fi
-          node core/data/nachrichten_holen.js --aus core/data/generated/nachrichten.json --von "$VON" --nur "${{ inputs.nur || '0' }}"
+          node core/data/nachrichten_holen.js --aus core/data/generated/nachrichten.json --von "$VON" --nur "${{ inputs.nur || '0' }}" --minuten 300 $FORTS
           ls -la core/data/generated/nachrichten.json || true
       - name: Aenderung committen, falls vorhanden
         run: |

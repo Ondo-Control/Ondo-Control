@@ -6,7 +6,7 @@
    dass um einen Verein ungewoehnlich viel oder ungewoehnlich negativ berichtet wird.
    Hoeflich: eine Anfrage je 6 Sekunden (GDELT verlangt mindestens 5), erkennbarer User-Agent, bei 429 Warten.
    Ein Fehlschlag bricht nichts ab: der Verein bleibt dann unbekannt (Merkmal 0).
-   Aufruf: node core/data/nachrichten_holen.js --aus <datei.json> [--von 20170101] [--nur <n Vereine, Probe>] [--teams <liste.json>]
+   Aufruf: node core/data/nachrichten_holen.js --aus <datei.json> [--von 20170101] [--nur <n Vereine, Probe>] [--teams <liste.json>] [--minuten <Zeitbudget>] [--fortsetzen 1 = Vereine mit vorhandenen Daten ueberspringen]
    =================================================================================== */
 var fs=require('fs'), path=require('path');
 var UA='OndoControl-Nachrichten/1.0 (https://github.com/Ondo-Control/Ondo-Control; nur Summenzahlen)';
@@ -43,7 +43,7 @@ function reihe(d){
 }
 async function main(){
   var a=process.argv.slice(2); function arg(n,d){ var i=a.indexOf(n); return i>=0?a[i+1]:d; }
-  var ziel=arg('--aus'), von=arg('--von','20170101'), nur=Number(arg('--nur','0')), tl=arg('--teams');
+  var ziel=arg('--aus'), von=arg('--von','20170101'), nur=Number(arg('--nur','0')), tl=arg('--teams'), budget=Number(arg('--minuten','0'))*60000, fortsetzen=arg('--fortsetzen','0')==='1', start=Date.now(), gestoppt=false;
   if(!ziel){ console.error('--aus fehlt'); process.exit(2); }
   var hier=__dirname, gen=path.join(hier,'generated'), ident=require('./identity.js'), aufl=ident.aliasIndex(JSON.parse(fs.readFileSync(path.join(hier,'aliases.json'),'utf8')));
   var kat=JSON.parse(fs.readFileSync(path.join(gen,'katalog.json'),'utf8')), teams={};
@@ -53,7 +53,9 @@ async function main(){
   if(nur) liste=liste.slice(0,nur);
   var alt=fs.existsSync(ziel)?JSON.parse(fs.readFileSync(ziel,'utf8')):{ schema:1, teams:{} }, fehl=[], ok=0;
   for(var i=0;i<liste.length;i++){
+    if(budget && Date.now()-start>budget){ gestoppt=true; break; }       /* Zeitbudget: sauber stoppen, damit gespeichert und committet wird */
     var key=liste[i], q=suchbegriff(teams[key].name), erg={}; if(!q) continue;
+    if(fortsetzen && alt.teams[key] && Object.keys(alt.teams[key].tage||{}).length>0) continue;
     var m=await abfrage(q,'timelinevolraw',von); await warte(6000);
     var t=await abfrage(q,'timelinetone',von); await warte(6000);
     var n=await abfrage(q+' '+THEMEN,'timelinevolraw',von); await warte(6000);
@@ -65,7 +67,7 @@ async function main(){
   }
   alt.quelle='GDELT DOC 2.0 API (frei, Nennung erbeten): je Verein und Tag Anzahl Artikel, mittlerer Ton, Artikel mit Unruhe-Themen; keine Personen, keine Inhalte';
   fs.writeFileSync(ziel, JSON.stringify(alt));
-  console.log('Nachrichten: '+ok+' Vereine geholt, '+fehl.length+' Fehler'); fehl.slice(0,20).forEach(function(f){ console.log('  - '+f); });
+  console.log('Nachrichten: '+ok+' Vereine geholt, '+fehl.length+' Fehler'+(gestoppt?', Zeitbudget erreicht - Rest im naechsten Lauf (--fortsetzen)':'')); fehl.slice(0,20).forEach(function(f){ console.log('  - '+f); });
 }
 if(require.main===module) main().catch(function(e){ console.error(e); process.exit(0); });
 module.exports={ suchbegriff:suchbegriff, suchname:suchname, reihe:reihe, THEMEN:THEMEN };
