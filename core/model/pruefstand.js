@@ -127,26 +127,26 @@ function pruefeKandidaten(zeilen, K, kandidaten, opt){
   var sortiert=zeilen.slice().sort(function(a,b){ return a.r.datum<b.r.datum?-1:a.r.datum>b.r.datum?1:(a.r.id<b.r.id?-1:1); });
   var grenzIdx=Math.floor(sortiert.length*(opt.lernAnteil||0.6));
   var lernen=sortiert.slice(0,grenzIdx), pruefen=sortiert.filter(function(z,i){ return i>=grenzIdx && z.r.datum>lernen[lernen.length-1].r.datum; });
-  var gesamt=opt.versuche||kandidaten.length, niveau=0.05/gesamt, huerde=LL.zFuer(niveau);
+  var gesamt=opt.versuche||kandidaten.length, alpha=opt.alpha||0.05, niveau=alpha/gesamt, huerde=LL.zFuer(niveau), vorher=opt.vorher||[];
   var zeitAnteil=opt.zeitAnteil||0.99, zuGut=opt.zuGut||0.1;
   var sp=LL.teile(lernen), M=fachmodul(K, kandidaten.map(function(k){ return k.name; }));
-  var basisM=LA.trainieren(sp.training, sp.stopp, [], Object.assign({ merkmale:M }, TRAIN));
+  var basisM=LA.trainieren(sp.training, sp.stopp, vorher, Object.assign({ merkmale:M }, TRAIN));
   var vBasis=LA.verlusteAuf(basisM, pruefen), entscheidungen=[];
   kandidaten.forEach(function(kd){
-    var id=P.registriere({ name:kd.name, niveau:niveau, huerde:huerde, lernAnteil:opt.lernAnteil||0.6 });
+    var id=P.registriere({ name:kd.name, familie:kd.familie||null, vorher:vorher, niveau:niveau, huerde:huerde, lernAnteil:opt.lernAnteil||0.6 });
     var vorZeit=0, alle=lernen.concat(pruefen);
     alle.forEach(function(z){ if(z.stand && z.stand[kd.name] && z.stand[kd.name]<z.r.datum) vorZeit++; });
     var anteil=vorZeit/alle.length, erg;
     if(anteil<zeitAnteil){
       erg={ entscheidung:'abgewiesen', grund:'Zeitpruefung: nur '+(Math.round(anteil*1000)/10)+' % der Zeilen mit Informationszeit vor dem Spiel (verlangt '+(zeitAnteil*100)+' %)', trainiert:false };
     } else {
-      var m=LA.trainieren(sp.training, sp.stopp, [kd.name], Object.assign({ merkmale:M }, TRAIN));
+      var m=LA.trainieren(sp.training, sp.stopp, vorher.concat([kd.name]), Object.assign({ merkmale:M }, TRAIN));
       var v=LA.vergleich(pruefen, vBasis, LA.verlusteAuf(m, pruefen));
       var z=v.standardfehler>0 ? v.differenz/v.standardfehler : 0;
       var ent= z>=huerde ? (v.differenz>zuGut ? 'Verdacht' : 'angenommen') : 'abgelehnt';
       erg={ entscheidung:ent, z:Math.round(z*100)/100, vorsprung:Math.round(v.differenz*1e6)/1e6, spiele:v.n, trainiert:true };
     }
-    P.ergebnis(id, erg); entscheidungen.push(Object.assign({ name:kd.name }, erg));
+    erg.familie=kd.familie||null; P.ergebnis(id, erg); entscheidungen.push(Object.assign({ name:kd.name }, erg));
   });
   return { protokoll:P, entscheidungen:entscheidungen, huerde:huerde, niveau:niveau, lernen:lernen.length, pruefen:pruefen.length };
 }

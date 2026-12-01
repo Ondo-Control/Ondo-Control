@@ -191,6 +191,7 @@ jobs:
           node tests/t39_nachrichten.js
           node tests/t40_pruefstand.js
           node tests/t41_merkmalsbau.js
+          node tests/t42_lernen.js
 
       - name: Aenderung committen, falls vorhanden
         run: |

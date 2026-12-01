@@ -61,4 +61,28 @@ function denkschleife(zeilen, K, rohfelder, reihen, opt){
   r.kandidaten=kand;
   return r;
 }
-module.exports={ erzeuge:erzeuge, anwenden:anwenden, denkschleife:denkschleife, OPS:OPS };
+/* Auswahl Schritt fuer Schritt (loest das Problem verwandter Kandidaten): Runde 1 prueft alle gegen die Basis, nimmt den
+   BESTEN angenommenen; Runde 2 prueft die uebrigen angenommenen GEGEN die Basis plus Gewaehltes, usw. Alpha wird vorab
+   verteilt: Runde r bekommt 0,05 / 2^r, geteilt durch die Zahl der Kandidaten dieser Runde (Summe hoechstens 0,05).
+   Verdachtsfaelle ('zu gut') werden NIE gewaehlt, nur gemeldet. kand: Kandidatenliste aus erzeuge (mit Familie = op). */
+function denkschleifeAuswahl(zeilen, K, kand, opt){
+  opt=opt||{};
+  var neu=zeilen.map(function(z){
+    var x=Object.assign({}, z.x), st={};
+    kand.forEach(function(kd){ var a=anwenden(kd, z); x[kd.name]=a.wert; st[kd.name]=a.stand; });
+    return Object.assign({}, z, { x:x, stand:st });
+  });
+  var P=opt.protokoll||PS.protokoll(), gewaehlt=[], verdacht=[], runden=[], aktuell=kand.map(function(kd){ return { name:kd.name, familie:kd.op }; });
+  for(var r=1; r<=(opt.maxRunden||6) && aktuell.length; r++){
+    var res=PS.pruefeKandidaten(neu, K, aktuell, Object.assign({}, opt, { protokoll:P, alpha:0.05/Math.pow(2,r), versuche:aktuell.length, vorher:gewaehlt.slice() }));
+    var ok=res.entscheidungen.filter(function(e){ return e.entscheidung==='angenommen'; });
+    res.entscheidungen.forEach(function(e){ if(e.entscheidung==='Verdacht') verdacht.push(e.name); });
+    runden.push({ runde:r, kandidaten:aktuell.length, huerde:res.huerde, angenommen:ok.map(function(e){ return e.name; }) });
+    if(!ok.length) break;
+    ok.sort(function(a,b){ return b.z-a.z; });
+    gewaehlt.push(ok[0].name);
+    aktuell=ok.slice(1).map(function(e){ return { name:e.name, familie:e.familie }; });
+  }
+  return { gewaehlt:gewaehlt, verdacht:verdacht, runden:runden, protokoll:P };
+}
+module.exports={ erzeuge:erzeuge, anwenden:anwenden, denkschleife:denkschleife, denkschleifeAuswahl:denkschleifeAuswahl, OPS:OPS };
