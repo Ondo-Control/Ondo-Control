@@ -1775,7 +1775,13 @@
     0.189,
     0.191
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "2:2",
+    "ausgang": "Remis",
+    "verlust": 1.666,
+    "treffer": false
+   }
   },
   "en.1|2026-11-28|arsenal|citymanchester": {
    "liga": "en.1",
@@ -1865,7 +1871,13 @@
     0.233,
     0.453
    ],
-   "tipp": "Auswaertssieg"
+   "tipp": "Auswaertssieg",
+   "ergebnis": {
+    "tore": "2:2",
+    "ausgang": "Remis",
+    "verlust": 1.4567,
+    "treffer": false
+   }
   },
   "en.1|2026-11-28|leedsunited|citycoventry": {
    "liga": "en.1",
@@ -2120,7 +2132,13 @@
     0.185,
     0.147
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "1:0",
+    "ausgang": "Heimsieg",
+    "verlust": 0.4035,
+    "treffer": true
+   }
   },
   "en.2|2026-11-28|wrexham|portsmouth": {
    "liga": "en.2",
@@ -2156,7 +2174,13 @@
     0.234,
     0.592
    ],
-   "tipp": "Auswaertssieg"
+   "tipp": "Auswaertssieg",
+   "ergebnis": {
+    "tore": "2:5",
+    "ausgang": "Auswaertssieg",
+    "verlust": 0.5242,
+    "treffer": true
+   }
   },
   "fr.1|2026-11-28|havrele|alsacestrasbourg": {
    "liga": "fr.1",
@@ -2171,7 +2195,13 @@
     0.214,
     0.53
    ],
-   "tipp": "Auswaertssieg"
+   "tipp": "Auswaertssieg",
+   "ergebnis": {
+    "tore": "1:3",
+    "ausgang": "Auswaertssieg",
+    "verlust": 0.6349,
+    "treffer": true
+   }
   },
   "fr.1|2026-11-28|lemans|lilleosc": {
    "liga": "fr.1",
@@ -2186,7 +2216,13 @@
     0.253,
     0.587
    ],
-   "tipp": "Auswaertssieg"
+   "tipp": "Auswaertssieg",
+   "ergebnis": {
+    "tore": "2:1",
+    "ausgang": "Heimsieg",
+    "verlust": 1.8389,
+    "treffer": false
+   }
   },
   "fr.1|2026-11-28|nice|estroyes": {
    "liga": "fr.1",
@@ -2201,7 +2237,13 @@
     0.247,
     0.216
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "4:1",
+    "ausgang": "Heimsieg",
+    "verlust": 0.6236,
+    "treffer": true
+   }
   },
   "fr.1|2026-11-28|germainparissaint|lorient": {
    "liga": "fr.1",
@@ -2216,7 +2258,13 @@
     0.221,
     0.137
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "2:0",
+    "ausgang": "Heimsieg",
+    "verlust": 0.4432,
+    "treffer": true
+   }
   },
   "nl.1|2026-11-28|psv|aheadeaglesgo": {
    "liga": "nl.1",
@@ -2231,7 +2279,13 @@
     0.088,
     0.062
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "4:0",
+    "ausgang": "Heimsieg",
+    "verlust": 0.1625,
+    "treffer": true
+   }
   },
   "nl.1|2026-11-28|excelsiorsbv|telstar": {
    "liga": "nl.1",
@@ -2246,7 +2300,13 @@
     0.236,
     0.389
    ],
-   "tipp": "Auswaertssieg"
+   "tipp": "Auswaertssieg",
+   "ergebnis": {
+    "tore": "1:0",
+    "ausgang": "Heimsieg",
+    "verlust": 0.9808,
+    "treffer": false
+   }
   },
   "nl.1|2026-11-28|cambuurleeuwarden|rotterdamsparta": {
    "liga": "nl.1",
@@ -2261,7 +2321,13 @@
     0.217,
     0.329
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "2:2",
+    "ausgang": "Remis",
+    "verlust": 1.5279,
+    "treffer": false
+   }
   },
   "pt.1|2026-11-28|academicodeviseu|alverca": {
    "liga": "pt.1",
@@ -2276,7 +2342,13 @@
     0.296,
     0.298
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "1:2",
+    "ausgang": "Auswaertssieg",
+    "verlust": 1.2107,
+    "treffer": false
+   }
   },
   "pt.1|2026-11-28|arouca|averio": {
    "liga": "pt.1",
@@ -2291,7 +2363,13 @@
     0.214,
     0.145
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "0:0",
+    "ausgang": "Remis",
+    "verlust": 1.5418,
+    "treffer": false
+   }
   },
   "pt.1|2026-11-28|moreirense|clarasanta": {
    "liga": "pt.1",
@@ -2306,7 +2384,13 @@
     0.312,
     0.393
    ],
-   "tipp": "Auswaertssieg"
+   "tipp": "Auswaertssieg",
+   "ergebnis": {
+    "tore": "0:2",
+    "ausgang": "Auswaertssieg",
+    "verlust": 0.9339,
+    "treffer": true
+   }
   },
   "pt.1|2026-11-28|guimaraesvitoria|amadoradaestrela": {
    "liga": "pt.1",
@@ -2321,7 +2405,13 @@
     0.249,
     0.227
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "1:1",
+    "ausgang": "Remis",
+    "verlust": 1.3903,
+    "treffer": false
+   }
   },
   "de.1|2026-11-29|borussiadortmund|bayerleverkusen": {
    "liga": "de.1",
@@ -2336,7 +2426,13 @@
     0.244,
     0.242
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "1:2",
+    "ausgang": "Auswaertssieg",
+    "verlust": 1.4188,
+    "treffer": false
+   }
   },
   "de.1|2026-11-29|freiburg|leipzigrb": {
    "liga": "de.1",
@@ -2351,7 +2447,13 @@
     0.227,
     0.434
    ],
-   "tipp": "Auswaertssieg"
+   "tipp": "Auswaertssieg",
+   "ergebnis": {
+    "tore": "2:2",
+    "ausgang": "Remis",
+    "verlust": 1.4828,
+    "treffer": false
+   }
   },
   "de.1|2026-11-29|hoffenheim|augsburg": {
    "liga": "de.1",
@@ -2366,7 +2468,13 @@
     0.223,
     0.292
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "0:4",
+    "ausgang": "Auswaertssieg",
+    "verlust": 1.231,
+    "treffer": false
+   }
   },
   "en.2|2026-11-29|cityswansea|cardiffcity": {
    "liga": "en.2",
@@ -2381,7 +2489,13 @@
     0.233,
     0.286
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "3:0",
+    "ausgang": "Heimsieg",
+    "verlust": 0.7319,
+    "treffer": true
+   }
   },
   "es.1|2026-11-29|elche|atleticodemadrid": {
    "liga": "es.1",
@@ -2441,7 +2555,13 @@
     0.284,
     0.358
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "1:2",
+    "ausgang": "Auswaertssieg",
+    "verlust": 1.0272,
+    "treffer": false
+   }
   },
   "es.1|2026-11-29|corunadeportivola|barcelona": {
    "liga": "es.1",
@@ -2456,7 +2576,13 @@
     0.138,
     0.768
    ],
-   "tipp": "Auswaertssieg"
+   "tipp": "Auswaertssieg",
+   "ergebnis": {
+    "tore": "1:5",
+    "ausgang": "Auswaertssieg",
+    "verlust": 0.264,
+    "treffer": true
+   }
   },
   "es.1|2026-11-29|barcelonadeespanyol|getafe": {
    "liga": "es.1",
@@ -2516,7 +2642,13 @@
     0.231,
     0.245
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "2:4",
+    "ausgang": "Auswaertssieg",
+    "verlust": 1.4065,
+    "treffer": false
+   }
   },
   "es.1|2026-11-29|valencia|osasuna": {
    "liga": "es.1",
@@ -2531,7 +2663,13 @@
     0.269,
     0.244
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "1:1",
+    "ausgang": "Remis",
+    "verlust": 1.313,
+    "treffer": false
+   }
   },
   "fr.1|2026-11-29|auxerre|demarseilleolympique": {
    "liga": "fr.1",
@@ -2546,7 +2684,13 @@
     0.23,
     0.52
    ],
-   "tipp": "Auswaertssieg"
+   "tipp": "Auswaertssieg",
+   "ergebnis": {
+    "tore": "0:2",
+    "ausgang": "Auswaertssieg",
+    "verlust": 0.6539,
+    "treffer": true
+   }
   },
   "fr.1|2026-11-29|lyonnaisolympique|monaco": {
    "liga": "fr.1",
@@ -2561,7 +2705,13 @@
     0.252,
     0.263
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "1:3",
+    "ausgang": "Auswaertssieg",
+    "verlust": 1.3356,
+    "treffer": false
+   }
   },
   "fr.1|2026-11-29|toulouse|rennaisstade": {
    "liga": "fr.1",
@@ -2576,7 +2726,13 @@
     0.229,
     0.319
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "3:2",
+    "ausgang": "Heimsieg",
+    "verlust": 0.7941,
+    "treffer": true
+   }
   },
   "it.1|2026-11-29|roma|monza": {
    "liga": "it.1",
@@ -2591,7 +2747,13 @@
     0.096,
     0.052
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "4:0",
+    "ausgang": "Heimsieg",
+    "verlust": 0.1602,
+    "treffer": true
+   }
   },
   "it.1|2026-11-29|cagliari|milan": {
    "liga": "it.1",
@@ -2621,7 +2783,13 @@
     0.277,
     0.283
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "3:0",
+    "ausgang": "Heimsieg",
+    "verlust": 0.821,
+    "treffer": true
+   }
   },
   "it.1|2026-11-29|internazionalemilano|genoa": {
    "liga": "it.1",
@@ -2696,7 +2864,13 @@
     0.217,
     0.594
    ],
-   "tipp": "Auswaertssieg"
+   "tipp": "Auswaertssieg",
+   "ergebnis": {
+    "tore": "0:0",
+    "ausgang": "Remis",
+    "verlust": 1.5279,
+    "treffer": false
+   }
   },
   "it.1|2026-11-29|udinese|acffiorentina": {
    "liga": "it.1",
@@ -2711,7 +2885,13 @@
     0.25,
     0.408
    ],
-   "tipp": "Auswaertssieg"
+   "tipp": "Auswaertssieg",
+   "ergebnis": {
+    "tore": "1:0",
+    "ausgang": "Heimsieg",
+    "verlust": 1.07,
+    "treffer": false
+   }
   },
   "it.1|2026-11-29|venezia|bologna": {
    "liga": "it.1",
@@ -2741,7 +2921,13 @@
     0.231,
     0.47
    ],
-   "tipp": "Auswaertssieg"
+   "tipp": "Auswaertssieg",
+   "ergebnis": {
+    "tore": "3:4",
+    "ausgang": "Auswaertssieg",
+    "verlust": 0.755,
+    "treffer": true
+   }
   },
   "nl.1|2026-11-29|feyenoordrotterdam|ajax": {
    "liga": "nl.1",
@@ -2756,7 +2942,13 @@
     0.224,
     0.373
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "1:1",
+    "ausgang": "Remis",
+    "verlust": 1.4961,
+    "treffer": false
+   }
   },
   "nl.1|2026-11-29|fortunasittard|heerenveen": {
    "liga": "nl.1",
@@ -2771,7 +2963,13 @@
     0.233,
     0.493
    ],
-   "tipp": "Auswaertssieg"
+   "tipp": "Auswaertssieg",
+   "ergebnis": {
+    "tore": "1:2",
+    "ausgang": "Auswaertssieg",
+    "verlust": 0.7072,
+    "treffer": true
+   }
   },
   "nl.1|2026-11-29|nec|twente": {
    "liga": "nl.1",
@@ -2786,7 +2984,13 @@
     0.242,
     0.471
    ],
-   "tipp": "Auswaertssieg"
+   "tipp": "Auswaertssieg",
+   "ergebnis": {
+    "tore": "0:1",
+    "ausgang": "Auswaertssieg",
+    "verlust": 0.7529,
+    "treffer": true
+   }
   },
   "nl.1|2026-11-29|peczwolle|az": {
    "liga": "nl.1",
@@ -2801,7 +3005,13 @@
     0.226,
     0.553
    ],
-   "tipp": "Auswaertssieg"
+   "tipp": "Auswaertssieg",
+   "ergebnis": {
+    "tore": "1:1",
+    "ausgang": "Remis",
+    "verlust": 1.4872,
+    "treffer": false
+   }
   },
   "pt.1|2026-11-29|porto|clubedeportugalsporting": {
    "liga": "pt.1",
@@ -2816,7 +3026,13 @@
     0.275,
     0.257
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "2:0",
+    "ausgang": "Heimsieg",
+    "verlust": 0.7614,
+    "treffer": true
+   }
   },
   "pt.1|2026-11-29|gilvicente|estorilgdpraia": {
    "liga": "pt.1",
@@ -2831,7 +3047,13 @@
     0.259,
     0.207
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "4:1",
+    "ausgang": "Heimsieg",
+    "verlust": 0.6274,
+    "treffer": true
+   }
   },
   "pt.1|2026-11-30|casapia|bragaclubedesporting": {
    "liga": "pt.1",
@@ -3672,14 +3894,524 @@
     0.764
    ],
    "tipp": "Auswaertssieg"
+  },
+  "en.2|2026-12-06|burnley|endnorthpreston": {
+   "liga": "en.2",
+   "datum": "2026-12-06",
+   "heim": "Burnley FC",
+   "gast": "Preston North End FC",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.515,
+    0.243,
+    0.241
+   ],
+   "tipp": "Heimsieg"
+  },
+  "es.1|2026-12-06|athletic|madridreal": {
+   "liga": "es.1",
+   "datum": "2026-12-06",
+   "heim": "Athletic Club",
+   "gast": "Real Madrid CF",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.221,
+    0.251,
+    0.528
+   ],
+   "tipp": "Auswaertssieg"
+  },
+  "es.1|2026-12-06|osasuna|elche": {
+   "liga": "es.1",
+   "datum": "2026-12-06",
+   "heim": "CA Osasuna",
+   "gast": "Elche CF",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.393,
+    0.273,
+    0.334
+   ],
+   "tipp": "Heimsieg"
+  },
+  "es.1|2026-12-06|atleticodemadrid|balompiebetisreal": {
+   "liga": "es.1",
+   "datum": "2026-12-06",
+   "heim": "Club Atlético de Madrid",
+   "gast": "Real Betis Balompié",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.573,
+    0.235,
+    0.192
+   ],
+   "tipp": "Heimsieg"
+  },
+  "es.1|2026-12-06|alavesdeportivo|barcelonadeespanyol": {
+   "liga": "es.1",
+   "datum": "2026-12-06",
+   "heim": "Deportivo Alavés",
+   "gast": "RCD Espanyol de Barcelona",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.463,
+    0.288,
+    0.249
+   ],
+   "tipp": "Heimsieg"
+  },
+  "es.1|2026-12-06|barcelona|celtadevigo": {
+   "liga": "es.1",
+   "datum": "2026-12-06",
+   "heim": "FC Barcelona",
+   "gast": "RC Celta de Vigo",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.861,
+    0.092,
+    0.047
+   ],
+   "tipp": "Heimsieg"
+  },
+  "es.1|2026-12-06|getafe|valencia": {
+   "liga": "es.1",
+   "datum": "2026-12-06",
+   "heim": "Getafe CF",
+   "gast": "Valencia CF",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.359,
+    0.337,
+    0.304
+   ],
+   "tipp": "Heimsieg"
+  },
+  "es.1|2026-12-06|demadridrayovallecano|levante": {
+   "liga": "es.1",
+   "datum": "2026-12-06",
+   "heim": "Rayo Vallecano de Madrid",
+   "gast": "Levante UD",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.493,
+    0.256,
+    0.252
+   ],
+   "tipp": "Heimsieg"
+  },
+  "es.1|2026-12-06|deracingrealsantander|corunadeportivola": {
+   "liga": "es.1",
+   "datum": "2026-12-06",
+   "heim": "Real Racing Club de Santander",
+   "gast": "RC Deportivo La Coruña",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.465,
+    0.234,
+    0.301
+   ],
+   "tipp": "Heimsieg"
+  },
+  "es.1|2026-12-06|sevilla|malaga": {
+   "liga": "es.1",
+   "datum": "2026-12-06",
+   "heim": "Sevilla FC",
+   "gast": "Málaga CF",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.664,
+    0.206,
+    0.13
+   ],
+   "tipp": "Heimsieg"
+  },
+  "es.1|2026-12-06|villarreal|derealsociedad": {
+   "liga": "es.1",
+   "datum": "2026-12-06",
+   "heim": "Villarreal CF",
+   "gast": "Real Sociedad de Fútbol",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.633,
+    0.189,
+    0.178
+   ],
+   "tipp": "Heimsieg"
+  },
+  "it.1|2026-12-06|milan|parma": {
+   "liga": "it.1",
+   "datum": "2026-12-06",
+   "heim": "AC Milan",
+   "gast": "Parma Calcio 1913",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.714,
+    0.183,
+    0.103
+   ],
+   "tipp": "Heimsieg"
+  },
+  "it.1|2026-12-06|monza|como": {
+   "liga": "it.1",
+   "datum": "2026-12-06",
+   "heim": "AC Monza",
+   "gast": "Como 1907",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.156,
+    0.201,
+    0.643
+   ],
+   "tipp": "Auswaertssieg"
+  },
+  "it.1|2026-12-06|acffiorentina|cagliari": {
+   "liga": "it.1",
+   "datum": "2026-12-06",
+   "heim": "ACF Fiorentina",
+   "gast": "Cagliari Calcio",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.421,
+    0.267,
+    0.311
+   ],
+   "tipp": "Heimsieg"
+  },
+  "it.1|2026-12-06|bologna|roma": {
+   "liga": "it.1",
+   "datum": "2026-12-06",
+   "heim": "Bologna FC 1909",
+   "gast": "AS Roma",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.167,
+    0.213,
+    0.62
+   ],
+   "tipp": "Auswaertssieg"
+  },
+  "it.1|2026-12-06|frosinone|internazionalemilano": {
+   "liga": "it.1",
+   "datum": "2026-12-06",
+   "heim": "Frosinone Calcio",
+   "gast": "FC Internazionale Milano",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.165,
+    0.164,
+    0.671
+   ],
+   "tipp": "Auswaertssieg"
+  },
+  "it.1|2026-12-06|genoa|torino": {
+   "liga": "it.1",
+   "datum": "2026-12-06",
+   "heim": "Genoa CFC",
+   "gast": "Torino FC",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.41,
+    0.274,
+    0.316
+   ],
+   "tipp": "Heimsieg"
+  },
+  "it.1|2026-12-06|juventus|udinese": {
+   "liga": "it.1",
+   "datum": "2026-12-06",
+   "heim": "Juventus FC",
+   "gast": "Udinese Calcio",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.606,
+    0.23,
+    0.164
+   ],
+   "tipp": "Heimsieg"
+  },
+  "it.1|2026-12-06|lazio|atalanta": {
+   "liga": "it.1",
+   "datum": "2026-12-06",
+   "heim": "SS Lazio",
+   "gast": "Atalanta BC",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.542,
+    0.226,
+    0.232
+   ],
+   "tipp": "Heimsieg"
+  },
+  "it.1|2026-12-06|napoli|lecce": {
+   "liga": "it.1",
+   "datum": "2026-12-06",
+   "heim": "SSC Napoli",
+   "gast": "US Lecce",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.673,
+    0.212,
+    0.116
+   ],
+   "tipp": "Heimsieg"
+  },
+  "it.1|2026-12-06|venezia|sassuolo": {
+   "liga": "it.1",
+   "datum": "2026-12-06",
+   "heim": "Venezia FC",
+   "gast": "US Sassuolo Calcio",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.421,
+    0.255,
+    0.324
+   ],
+   "tipp": "Heimsieg"
+  },
+  "nl.1|2026-12-06|adodenhaag|excelsiorsbv": {
+   "liga": "nl.1",
+   "datum": "2026-12-06",
+   "heim": "ADO Den Haag",
+   "gast": "SBV Excelsior",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.313,
+    0.252,
+    0.435
+   ],
+   "tipp": "Auswaertssieg"
+  },
+  "nl.1|2026-12-06|ajax|utrecht": {
+   "liga": "nl.1",
+   "datum": "2026-12-06",
+   "heim": "AFC Ajax",
+   "gast": "FC Utrecht",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.749,
+    0.141,
+    0.11
+   ],
+   "tipp": "Heimsieg"
+  },
+  "nl.1|2026-12-06|aheadeaglesgo|twente": {
+   "liga": "nl.1",
+   "datum": "2026-12-06",
+   "heim": "Go Ahead Eagles",
+   "gast": "FC Twente '65",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.204,
+    0.22,
+    0.576
+   ],
+   "tipp": "Auswaertssieg"
+  },
+  "nl.1|2026-12-06|heerenveen|cambuurleeuwarden": {
+   "liga": "nl.1",
+   "datum": "2026-12-06",
+   "heim": "SC Heerenveen",
+   "gast": "SC Cambuur-Leeuwarden",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.723,
+    0.153,
+    0.124
+   ],
+   "tipp": "Heimsieg"
+  },
+  "pt.1|2026-12-06|nacional|benficaelisboasport": {
+   "liga": "pt.1",
+   "datum": "2026-12-06",
+   "heim": "CD Nacional",
+   "gast": "Sport Lisboa e Benfica",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.119,
+    0.196,
+    0.685
+   ],
+   "tipp": "Auswaertssieg"
+  },
+  "pt.1|2026-12-06|clarasanta|porto": {
+   "liga": "pt.1",
+   "datum": "2026-12-06",
+   "heim": "CD Santa Clara",
+   "gast": "FC Porto",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.187,
+    0.29,
+    0.523
+   ],
+   "tipp": "Auswaertssieg"
+  },
+  "pt.1|2026-12-06|amadoradaestrela|gilvicente": {
+   "liga": "pt.1",
+   "datum": "2026-12-06",
+   "heim": "CF Estrela da Amadora",
+   "gast": "Gil Vicente FC",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.292,
+    0.273,
+    0.435
+   ],
+   "tipp": "Auswaertssieg"
+  },
+  "pt.1|2026-12-06|alverca|moreirense": {
+   "liga": "pt.1",
+   "datum": "2026-12-06",
+   "heim": "FC Alverca",
+   "gast": "Moreirense FC",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.471,
+    0.285,
+    0.245
+   ],
+   "tipp": "Heimsieg"
+  },
+  "pt.1|2026-12-06|famalicao|academicodeviseu": {
+   "liga": "pt.1",
+   "datum": "2026-12-06",
+   "heim": "FC Famalicão",
+   "gast": "Académico de Viseu FC",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.51,
+    0.271,
+    0.218
+   ],
+   "tipp": "Heimsieg"
+  },
+  "pt.1|2026-12-06|estorilgdpraia|guimaraesvitoria": {
+   "liga": "pt.1",
+   "datum": "2026-12-06",
+   "heim": "GD Estoril Praia",
+   "gast": "Vitória Guimarães",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.307,
+    0.268,
+    0.425
+   ],
+   "tipp": "Auswaertssieg"
+  },
+  "pt.1|2026-12-06|averio|casapia": {
+   "liga": "pt.1",
+   "datum": "2026-12-06",
+   "heim": "Rio Ave FC",
+   "gast": "Casa Pia AC",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.393,
+    0.284,
+    0.323
+   ],
+   "tipp": "Heimsieg"
+  },
+  "pt.1|2026-12-06|bragaclubedesporting|arouca": {
+   "liga": "pt.1",
+   "datum": "2026-12-06",
+   "heim": "Sporting Clube de Braga",
+   "gast": "FC Arouca",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.47,
+    0.289,
+    0.241
+   ],
+   "tipp": "Heimsieg"
+  },
+  "pt.1|2026-12-06|clubedeportugalsporting|csmaritimo": {
+   "liga": "pt.1",
+   "datum": "2026-12-06",
+   "heim": "Sporting Clube de Portugal",
+   "gast": "CS Marítimo",
+   "erstelltAm": "2026-11-30",
+   "modellStand": "2026-11-30",
+   "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+   "p": [
+    0.844,
+    0.109,
+    0.048
+   ],
+   "tipp": "Heimsieg"
   }
  },
  "zusammenfassung": {
-  "abgelegt": 213,
-  "bewertet": 91,
-  "offen": 122,
-  "logLoss": 1.0312,
-  "trefferquote": 0.538,
+  "abgelegt": 247,
+  "bewertet": 128,
+  "offen": 119,
+  "logLoss": 1.0235,
+  "trefferquote": 0.523,
   "vergleichZufall": 1.0986,
   "hinweis": "Nur vorab abgelegte Tipps. Ohne Quote kein Vergleich mit dem Markt; die Zahl ist erst mit vielen Spielen aussagekraeftig."
  }

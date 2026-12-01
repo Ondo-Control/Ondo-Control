@@ -1,16 +1,16 @@
 {
  "schema": 1,
- "heute": "2026-11-28",
+ "heute": "2026-11-30",
  "summen": {
   "ligen": 15,
   "saisons": 186,
-  "spiele": 69016,
+  "spiele": 69083,
   "lernbestand": 48852,
   "nachRolle": {
    "lernen": 48852,
    "pruefen": 5943,
    "holdout": 5867,
-   "spaeter": 6723,
+   "spaeter": 6790,
    "aus": 1631
   },
   "nachStatus": {
@@ -152,7 +152,7 @@
    "liga": "de.1",
    "saison": "2026-27",
    "datei": "spiele/de.1/2026-27.json",
-   "spiele": 93,
+   "spiele": 97,
    "status": "laufend",
    "rolle": "spaeter"
   },
@@ -272,7 +272,7 @@
    "liga": "de.2",
    "saison": "2026-27",
    "datei": "spiele/de.2/2026-27.json",
-   "spiele": 68,
+   "spiele": 72,
    "status": "laufend",
    "rolle": "spaeter"
   },
@@ -464,7 +464,7 @@
    "liga": "en.1",
    "saison": "2026-27",
    "datei": "spiele/en.1/2026-27.json",
-   "spiele": 109,
+   "spiele": 116,
    "status": "laufend",
    "rolle": "spaeter"
   },
@@ -584,7 +584,7 @@
    "liga": "en.2",
    "saison": "2026-27",
    "datei": "spiele/en.2/2026-27.json",
-   "spiele": 207,
+   "spiele": 209,
    "status": "laufend",
    "rolle": "spaeter"
   },
@@ -880,7 +880,7 @@
    "liga": "es.1",
    "saison": "2026-27",
    "datei": "spiele/es.1/2026-27.json",
-   "spiele": 127,
+   "spiele": 134,
    "status": "laufend",
    "rolle": "spaeter"
   },
@@ -976,7 +976,7 @@
    "liga": "es.2",
    "saison": "2026-27",
    "datei": "spiele/es.2/2026-27.json",
-   "spiele": 99,
+   "spiele": 107,
    "status": "laufend",
    "rolle": "spaeter"
   },
@@ -1080,7 +1080,7 @@
    "liga": "fr.1",
    "saison": "2026-27",
    "datei": "spiele/fr.1/2026-27.json",
-   "spiele": 96,
+   "spiele": 104,
    "status": "laufend",
    "rolle": "spaeter"
   },
@@ -1272,7 +1272,7 @@
    "liga": "it.1",
    "saison": "2026-27",
    "datei": "spiele/it.1/2026-27.json",
-   "spiele": 122,
+   "spiele": 129,
    "status": "laufend",
    "rolle": "spaeter"
   },
@@ -1360,7 +1360,7 @@
    "liga": "it.2",
    "saison": "2026-27",
    "datei": "spiele/it.2/2026-27.json",
-   "spiele": 84,
+   "spiele": 90,
    "status": "laufend",
    "rolle": "spaeter"
   },
@@ -1432,7 +1432,7 @@
    "liga": "nl.1",
    "saison": "2026-27",
    "datei": "spiele/nl.1/2026-27.json",
-   "spiele": 117,
+   "spiele": 125,
    "status": "laufend",
    "rolle": "spaeter"
   },
@@ -1504,7 +1504,7 @@
    "liga": "pt.1",
    "saison": "2026-27",
    "datei": "spiele/pt.1/2026-27.json",
-   "spiele": 96,
+   "spiele": 102,
    "status": "laufend",
    "rolle": "spaeter"
   }

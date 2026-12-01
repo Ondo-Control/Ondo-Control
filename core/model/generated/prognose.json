@@ -1,2479 +1,11 @@
 {
  "schema": 1,
- "ab": "2026-11-28",
- "bis": "2026-12-05",
- "anzahl": 127,
+ "ab": "2026-11-30",
+ "bis": "2026-12-07",
+ "anzahl": 90,
  "ohnePrognose": 0,
  "hinweis": "Prozentzahlen sind die Rechnung des Modells, keine Garantie. Das Modell ist auf Pruefspielen schlechter als die Pinnacle-Quote (STAND). Position: keine Wette, solange keine Quote mit Quelle und Zeitstempel und kein belegter Vorteil vorliegen.",
  "spiele": [
-  {
-   "liga": "de.1",
-   "ligaName": "Bundesliga",
-   "datum": "2026-11-28",
-   "heim": "1. FC Köln",
-   "gast": "SV 07 Elversberg",
-   "schluessel": {
-    "heim": "koln",
-    "gast": "elversberg"
-   },
-   "prognose": {
-    "heimsieg": 0.384,
-    "remis": 0.269,
-    "auswaertssieg": 0.347
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.79,
-    "gast": 1.242
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "de.1",
-   "ligaName": "Bundesliga",
-   "datum": "2026-11-28",
-   "heim": "1. FSV Mainz 05",
-   "gast": "1. FC Union Berlin",
-   "schluessel": {
-    "heim": "mainz",
-    "gast": "berlinunion"
-   },
-   "prognose": {
-    "heimsieg": 0.598,
-    "remis": 0.212,
-    "auswaertssieg": 0.19
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 2.182,
-    "gast": 1.158
-   },
-   "haeufigsteTorfolge": "2:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "de.1",
-   "ligaName": "Bundesliga",
-   "datum": "2026-11-28",
-   "heim": "Hamburger SV",
-   "gast": "FC Bayern München",
-   "schluessel": {
-    "heim": "hamburger",
-    "gast": "bayernmunchen"
-   },
-   "prognose": {
-    "heimsieg": 0.089,
-    "remis": 0.128,
-    "auswaertssieg": 0.783
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 1.038,
-    "gast": 2.66
-   },
-   "haeufigsteTorfolge": "1:2",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "de.1",
-   "ligaName": "Bundesliga",
-   "datum": "2026-11-28",
-   "heim": "SC Paderborn 07",
-   "gast": "FC Schalke 04",
-   "schluessel": {
-    "heim": "paderborn",
-    "gast": "schalke"
-   },
-   "prognose": {
-    "heimsieg": 0.42,
-    "remis": 0.31,
-    "auswaertssieg": 0.27
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.629,
-    "gast": 0.919
-   },
-   "haeufigsteTorfolge": "1:0",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "de.1",
-   "ligaName": "Bundesliga",
-   "datum": "2026-11-28",
-   "heim": "VfB Stuttgart",
-   "gast": "Eintracht Frankfurt",
-   "schluessel": {
-    "heim": "stuttgart",
-    "gast": "eintrachtfrankfurt"
-   },
-   "prognose": {
-    "heimsieg": 0.591,
-    "remis": 0.205,
-    "auswaertssieg": 0.204
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 2.32,
-    "gast": 1.304
-   },
-   "haeufigsteTorfolge": "2:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "en.1",
-   "ligaName": "Premier League",
-   "datum": "2026-11-28",
-   "heim": "Arsenal FC",
-   "gast": "Manchester City FC",
-   "schluessel": {
-    "heim": "arsenal",
-    "gast": "citymanchester"
-   },
-   "prognose": {
-    "heimsieg": 0.454,
-    "remis": 0.287,
-    "auswaertssieg": 0.258
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.382,
-    "gast": 0.98
-   },
-   "haeufigsteTorfolge": "1:0",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "en.1",
-   "ligaName": "Premier League",
-   "datum": "2026-11-28",
-   "heim": "Brighton & Hove Albion FC",
-   "gast": "Newcastle United FC",
-   "schluessel": {
-    "heim": "albionbrightonhove",
-    "gast": "newcastleunited"
-   },
-   "prognose": {
-    "heimsieg": 0.62,
-    "remis": 0.213,
-    "auswaertssieg": 0.167
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 2.116,
-    "gast": 1.021
-   },
-   "haeufigsteTorfolge": "2:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "en.1",
-   "ligaName": "Premier League",
-   "datum": "2026-11-28",
-   "heim": "Crystal Palace FC",
-   "gast": "Hull City AFC",
-   "schluessel": {
-    "heim": "crystalpalace",
-    "gast": "cityhull"
-   },
-   "prognose": {
-    "heimsieg": 0.39,
-    "remis": 0.262,
-    "auswaertssieg": 0.348
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.491,
-    "gast": 1.396
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "en.1",
-   "ligaName": "Premier League",
-   "datum": "2026-11-28",
-   "heim": "Everton FC",
-   "gast": "Liverpool FC",
-   "schluessel": {
-    "heim": "everton",
-    "gast": "liverpool"
-   },
-   "prognose": {
-    "heimsieg": 0.277,
-    "remis": 0.266,
-    "auswaertssieg": 0.457
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 1.16,
-    "gast": 1.555
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "en.1",
-   "ligaName": "Premier League",
-   "datum": "2026-11-28",
-   "heim": "Fulham FC",
-   "gast": "AFC Bournemouth",
-   "schluessel": {
-    "heim": "fulham",
-    "gast": "bournemouth"
-   },
-   "prognose": {
-    "heimsieg": 0.306,
-    "remis": 0.277,
-    "auswaertssieg": 0.417
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 1.177,
-    "gast": 1.416
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "en.1",
-   "ligaName": "Premier League",
-   "datum": "2026-11-28",
-   "heim": "Ipswich Town FC",
-   "gast": "Aston Villa FC",
-   "schluessel": {
-    "heim": "ipswichtown",
-    "gast": "astonvilla"
-   },
-   "prognose": {
-    "heimsieg": 0.309,
-    "remis": 0.24,
-    "auswaertssieg": 0.451
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 1.464,
-    "gast": 1.809
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "en.1",
-   "ligaName": "Premier League",
-   "datum": "2026-11-28",
-   "heim": "Leeds United FC",
-   "gast": "Coventry City FC",
-   "schluessel": {
-    "heim": "leedsunited",
-    "gast": "citycoventry"
-   },
-   "prognose": {
-    "heimsieg": 0.582,
-    "remis": 0.226,
-    "auswaertssieg": 0.193
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 2.118,
-    "gast": 1.004
-   },
-   "haeufigsteTorfolge": "2:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "en.1",
-   "ligaName": "Premier League",
-   "datum": "2026-11-28",
-   "heim": "Manchester United FC",
-   "gast": "Brentford FC",
-   "schluessel": {
-    "heim": "manchesterunited",
-    "gast": "brentford"
-   },
-   "prognose": {
-    "heimsieg": 0.33,
-    "remis": 0.242,
-    "auswaertssieg": 0.428
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 1.384,
-    "gast": 2.004
-   },
-   "haeufigsteTorfolge": "1:2",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "en.1",
-   "ligaName": "Premier League",
-   "datum": "2026-11-28",
-   "heim": "Nottingham Forest FC",
-   "gast": "Chelsea FC",
-   "schluessel": {
-    "heim": "forestnottingham",
-    "gast": "chelsea"
-   },
-   "prognose": {
-    "heimsieg": 0.459,
-    "remis": 0.246,
-    "auswaertssieg": 0.296
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.752,
-    "gast": 1.375
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "en.1",
-   "ligaName": "Premier League",
-   "datum": "2026-11-28",
-   "heim": "Sunderland AFC",
-   "gast": "Tottenham Hotspur FC",
-   "schluessel": {
-    "heim": "sunderland",
-    "gast": "hotspurtottenham"
-   },
-   "prognose": {
-    "heimsieg": 0.333,
-    "remis": 0.303,
-    "auswaertssieg": 0.363
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 1.093,
-    "gast": 1.155
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "en.2",
-   "ligaName": "Championship",
-   "datum": "2026-11-28",
-   "heim": "Birmingham City FC",
-   "gast": "Bolton Wanderers FC",
-   "schluessel": {
-    "heim": "birminghamcity",
-    "gast": "boltonwanderers"
-   },
-   "prognose": {
-    "heimsieg": 0.693,
-    "remis": 0.189,
-    "auswaertssieg": 0.118
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 2.215,
-    "gast": 1.006
-   },
-   "haeufigsteTorfolge": "2:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "en.2",
-   "ligaName": "Championship",
-   "datum": "2026-11-28",
-   "heim": "Blackburn Rovers FC",
-   "gast": "Charlton Athletic FC",
-   "schluessel": {
-    "heim": "blackburnrovers",
-    "gast": "athleticcharlton"
-   },
-   "prognose": {
-    "heimsieg": 0.497,
-    "remis": 0.267,
-    "auswaertssieg": 0.237
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.5,
-    "gast": 0.941
-   },
-   "haeufigsteTorfolge": "1:0",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "en.2",
-   "ligaName": "Championship",
-   "datum": "2026-11-28",
-   "heim": "Derby County FC",
-   "gast": "Watford FC",
-   "schluessel": {
-    "heim": "countyderby",
-    "gast": "watford"
-   },
-   "prognose": {
-    "heimsieg": 0.473,
-    "remis": 0.274,
-    "auswaertssieg": 0.253
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.353,
-    "gast": 0.959
-   },
-   "haeufigsteTorfolge": "1:0",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "en.2",
-   "ligaName": "Championship",
-   "datum": "2026-11-28",
-   "heim": "Lincoln City FC",
-   "gast": "Wolverhampton Wanderers FC",
-   "schluessel": {
-    "heim": "citylincoln",
-    "gast": "wandererswolverhampton"
-   },
-   "prognose": {
-    "heimsieg": 0.179,
-    "remis": 0.247,
-    "auswaertssieg": 0.574
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 0.816,
-    "gast": 1.561
-   },
-   "haeufigsteTorfolge": "0:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "en.2",
-   "ligaName": "Championship",
-   "datum": "2026-11-28",
-   "heim": "Millwall FC",
-   "gast": "Burnley FC",
-   "schluessel": {
-    "heim": "millwall",
-    "gast": "burnley"
-   },
-   "prognose": {
-    "heimsieg": 0.478,
-    "remis": 0.237,
-    "auswaertssieg": 0.285
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.644,
-    "gast": 1.359
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "en.2",
-   "ligaName": "Championship",
-   "datum": "2026-11-28",
-   "heim": "Preston North End FC",
-   "gast": "Norwich City FC",
-   "schluessel": {
-    "heim": "endnorthpreston",
-    "gast": "citynorwich"
-   },
-   "prognose": {
-    "heimsieg": 0.261,
-    "remis": 0.241,
-    "auswaertssieg": 0.498
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 1.239,
-    "gast": 1.725
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "en.2",
-   "ligaName": "Championship",
-   "datum": "2026-11-28",
-   "heim": "Queens Park Rangers FC",
-   "gast": "Sheffield United FC",
-   "schluessel": {
-    "heim": "parkqueensrangers",
-    "gast": "sheffieldunited"
-   },
-   "prognose": {
-    "heimsieg": 0.456,
-    "remis": 0.239,
-    "auswaertssieg": 0.305
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.711,
-    "gast": 1.406
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "en.2",
-   "ligaName": "Championship",
-   "datum": "2026-11-28",
-   "heim": "West Bromwich Albion FC",
-   "gast": "Bristol City FC",
-   "schluessel": {
-    "heim": "albionbromwichwest",
-    "gast": "bristolcity"
-   },
-   "prognose": {
-    "heimsieg": 0.609,
-    "remis": 0.231,
-    "auswaertssieg": 0.16
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.763,
-    "gast": 0.809
-   },
-   "haeufigsteTorfolge": "1:0",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "en.2",
-   "ligaName": "Championship",
-   "datum": "2026-11-28",
-   "heim": "West Ham United FC",
-   "gast": "Stoke City FC",
-   "schluessel": {
-    "heim": "hamunitedwest",
-    "gast": "citystoke"
-   },
-   "prognose": {
-    "heimsieg": 0.591,
-    "remis": 0.22,
-    "auswaertssieg": 0.189
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 2.035,
-    "gast": 1.08
-   },
-   "haeufigsteTorfolge": "2:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "en.2",
-   "ligaName": "Championship",
-   "datum": "2026-11-28",
-   "heim": "Wrexham AFC",
-   "gast": "Portsmouth FC",
-   "schluessel": {
-    "heim": "wrexham",
-    "gast": "portsmouth"
-   },
-   "prognose": {
-    "heimsieg": 0.426,
-    "remis": 0.283,
-    "auswaertssieg": 0.292
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.336,
-    "gast": 1.022
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "fr.1",
-   "ligaName": "Ligue 1",
-   "datum": "2026-11-28",
-   "heim": "Angers SCO",
-   "gast": "Racing Club de Lens",
-   "schluessel": {
-    "heim": "angerssco",
-    "gast": "delensracing"
-   },
-   "prognose": {
-    "heimsieg": 0.162,
-    "remis": 0.228,
-    "auswaertssieg": 0.611
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 0.891,
-    "gast": 1.928
-   },
-   "haeufigsteTorfolge": "0:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "fr.1",
-   "ligaName": "Ligue 1",
-   "datum": "2026-11-28",
-   "heim": "Le Havre AC",
-   "gast": "RC Strasbourg Alsace",
-   "schluessel": {
-    "heim": "havrele",
-    "gast": "alsacestrasbourg"
-   },
-   "prognose": {
-    "heimsieg": 0.267,
-    "remis": 0.223,
-    "auswaertssieg": 0.51
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 1.458,
-    "gast": 2.059
-   },
-   "haeufigsteTorfolge": "1:2",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
-    "anstossUtc": "2026-11-28T19:45:00Z",
-    "anbieterSpielId": "f96c1137c9d3f7e2e691275a2988fa1d"
-   }
-  },
-  {
-   "liga": "fr.1",
-   "ligaName": "Ligue 1",
-   "datum": "2026-11-28",
-   "heim": "Le Mans FC",
-   "gast": "Lille OSC",
-   "schluessel": {
-    "heim": "lemans",
-    "gast": "lilleosc"
-   },
-   "prognose": {
-    "heimsieg": 0.183,
-    "remis": 0.267,
-    "auswaertssieg": 0.55
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 0.796,
-    "gast": 1.572
-   },
-   "haeufigsteTorfolge": "0:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
-    "anstossUtc": "2026-11-28T19:45:00Z",
-    "anbieterSpielId": "aaa86a483888836242da663a46957894"
-   }
-  },
-  {
-   "liga": "fr.1",
-   "ligaName": "Ligue 1",
-   "datum": "2026-11-28",
-   "heim": "OGC Nice",
-   "gast": "ES Troyes AC",
-   "schluessel": {
-    "heim": "nice",
-    "gast": "estroyes"
-   },
-   "prognose": {
-    "heimsieg": 0.537,
-    "remis": 0.244,
-    "auswaertssieg": 0.218
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.804,
-    "gast": 1.074
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
-    "anstossUtc": "2026-11-28T19:45:00Z",
-    "anbieterSpielId": "e9a1243fbfbc6f58d0e0522eb07ea9a1"
-   }
-  },
-  {
-   "liga": "fr.1",
-   "ligaName": "Ligue 1",
-   "datum": "2026-11-28",
-   "heim": "Paris Saint-Germain FC",
-   "gast": "FC Lorient",
-   "schluessel": {
-    "heim": "germainparissaint",
-    "gast": "lorient"
-   },
-   "prognose": {
-    "heimsieg": 0.645,
-    "remis": 0.219,
-    "auswaertssieg": 0.136
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.974,
-    "gast": 0.793
-   },
-   "haeufigsteTorfolge": "1:0",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
-    "anstossUtc": "2026-11-28T19:45:00Z",
-    "anbieterSpielId": "12002f6f804a122db48271ff05be03c0"
-   }
-  },
-  {
-   "liga": "nl.1",
-   "ligaName": "Eredivisie",
-   "datum": "2026-11-28",
-   "heim": "PSV",
-   "gast": "Go Ahead Eagles",
-   "schluessel": {
-    "heim": "psv",
-    "gast": "aheadeaglesgo"
-   },
-   "prognose": {
-    "heimsieg": 0.862,
-    "remis": 0.083,
-    "auswaertssieg": 0.055
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 4.109,
-    "gast": 1.162
-   },
-   "haeufigsteTorfolge": "4:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
-    "anstossUtc": "2026-11-28T17:45:00Z",
-    "anbieterSpielId": "8031222f3f3e8384a69c0ca5e1166458"
-   }
-  },
-  {
-   "liga": "nl.1",
-   "ligaName": "Eredivisie",
-   "datum": "2026-11-28",
-   "heim": "SBV Excelsior",
-   "gast": "Telstar 1963",
-   "schluessel": {
-    "heim": "excelsiorsbv",
-    "gast": "telstar"
-   },
-   "prognose": {
-    "heimsieg": 0.434,
-    "remis": 0.232,
-    "auswaertssieg": 0.334
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.874,
-    "gast": 1.628
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "nl.1",
-   "ligaName": "Eredivisie",
-   "datum": "2026-11-28",
-   "heim": "SC Cambuur-Leeuwarden",
-   "gast": "Sparta Rotterdam",
-   "schluessel": {
-    "heim": "cambuurleeuwarden",
-    "gast": "rotterdamsparta"
-   },
-   "prognose": {
-    "heimsieg": 0.514,
-    "remis": 0.205,
-    "auswaertssieg": 0.281
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 2.347,
-    "gast": 1.73
-   },
-   "haeufigsteTorfolge": "2:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
-    "anstossUtc": "2026-11-28T20:00:00Z",
-    "anbieterSpielId": "708641646f92ec14288beaaf1154e996"
-   }
-  },
-  {
-   "liga": "pt.1",
-   "ligaName": "Primeira Liga",
-   "datum": "2026-11-28",
-   "heim": "Académico de Viseu FC",
-   "gast": "FC Alverca",
-   "schluessel": {
-    "heim": "academicodeviseu",
-    "gast": "alverca"
-   },
-   "prognose": {
-    "heimsieg": 0.405,
-    "remis": 0.296,
-    "auswaertssieg": 0.299
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.265,
-    "gast": 1.049
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": false,
-    "hinweis": "zu wenige Spiele einer Mannschaft im Bestand"
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:48Z",
-    "anstossUtc": "2026-11-28T18:00:00Z",
-    "anbieterSpielId": "ee7e0fb3eb049d403134cefaf634c7d5"
-   }
-  },
-  {
-   "liga": "pt.1",
-   "ligaName": "Primeira Liga",
-   "datum": "2026-11-28",
-   "heim": "FC Arouca",
-   "gast": "Rio Ave FC",
-   "schluessel": {
-    "heim": "arouca",
-    "gast": "averio"
-   },
-   "prognose": {
-    "heimsieg": 0.641,
-    "remis": 0.214,
-    "auswaertssieg": 0.145
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 2.055,
-    "gast": 0.875
-   },
-   "haeufigsteTorfolge": "2:0",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "pt.1",
-   "ligaName": "Primeira Liga",
-   "datum": "2026-11-28",
-   "heim": "Moreirense FC",
-   "gast": "CD Santa Clara",
-   "schluessel": {
-    "heim": "moreirense",
-    "gast": "clarasanta"
-   },
-   "prognose": {
-    "heimsieg": 0.295,
-    "remis": 0.312,
-    "auswaertssieg": 0.393
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 0.966,
-    "gast": 1.157
-   },
-   "haeufigsteTorfolge": "0:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "pt.1",
-   "ligaName": "Primeira Liga",
-   "datum": "2026-11-28",
-   "heim": "Vitória Guimarães",
-   "gast": "CF Estrela da Amadora",
-   "schluessel": {
-    "heim": "guimaraesvitoria",
-    "gast": "amadoradaestrela"
-   },
-   "prognose": {
-    "heimsieg": 0.523,
-    "remis": 0.25,
-    "auswaertssieg": 0.227
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.745,
-    "gast": 1.079
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "de.1",
-   "ligaName": "Bundesliga",
-   "datum": "2026-11-29",
-   "heim": "Borussia Dortmund",
-   "gast": "Bayer 04 Leverkusen",
-   "schluessel": {
-    "heim": "borussiadortmund",
-    "gast": "bayerleverkusen"
-   },
-   "prognose": {
-    "heimsieg": 0.522,
-    "remis": 0.24,
-    "auswaertssieg": 0.238
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.848,
-    "gast": 1.189
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:46Z",
-    "anstossUtc": "2026-11-29T18:30:00Z",
-    "anbieterSpielId": "98415e21c147d701bd81e70b1af0f3a7"
-   }
-  },
-  {
-   "liga": "de.1",
-   "ligaName": "Bundesliga",
-   "datum": "2026-11-29",
-   "heim": "SC Freiburg",
-   "gast": "RB Leipzig",
-   "schluessel": {
-    "heim": "freiburg",
-    "gast": "leipzigrb"
-   },
-   "prognose": {
-    "heimsieg": 0.346,
-    "remis": 0.225,
-    "auswaertssieg": 0.429
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 1.747,
-    "gast": 1.957
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:46Z",
-    "anstossUtc": "2026-11-29T14:30:00Z",
-    "anbieterSpielId": "2aa9aa95157eb36fed45135c995cdd80"
-   }
-  },
-  {
-   "liga": "de.1",
-   "ligaName": "Bundesliga",
-   "datum": "2026-11-29",
-   "heim": "TSG 1899 Hoffenheim",
-   "gast": "FC Augsburg",
-   "schluessel": {
-    "heim": "hoffenheim",
-    "gast": "augsburg"
-   },
-   "prognose": {
-    "heimsieg": 0.473,
-    "remis": 0.222,
-    "auswaertssieg": 0.305
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 2.055,
-    "gast": 1.633
-   },
-   "haeufigsteTorfolge": "2:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:46Z",
-    "anstossUtc": "2026-11-29T16:30:00Z",
-    "anbieterSpielId": "98dc79e39433bb4c59bf9753e35a5cdf"
-   }
-  },
-  {
-   "liga": "en.2",
-   "ligaName": "Championship",
-   "datum": "2026-11-29",
-   "heim": "Swansea City AFC",
-   "gast": "Cardiff City FC",
-   "schluessel": {
-    "heim": "cityswansea",
-    "gast": "cardiffcity"
-   },
-   "prognose": {
-    "heimsieg": 0.532,
-    "remis": 0.225,
-    "auswaertssieg": 0.243
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 2.042,
-    "gast": 1.331
-   },
-   "haeufigsteTorfolge": "2:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
-    "anstossUtc": "2026-11-29T12:00:00Z",
-    "anbieterSpielId": "bcf1bfc44adf70bf134bd132c4a5ba87"
-   }
-  },
-  {
-   "liga": "es.1",
-   "ligaName": "La Liga",
-   "datum": "2026-11-29",
-   "heim": "Elche CF",
-   "gast": "Club Atlético de Madrid",
-   "schluessel": {
-    "heim": "elche",
-    "gast": "atleticodemadrid"
-   },
-   "prognose": {
-    "heimsieg": 0.238,
-    "remis": 0.267,
-    "auswaertssieg": 0.495
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 1.017,
-    "gast": 1.571
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "es.1",
-   "ligaName": "La Liga",
-   "datum": "2026-11-29",
-   "heim": "Levante UD",
-   "gast": "Real Racing Club de Santander",
-   "schluessel": {
-    "heim": "levante",
-    "gast": "deracingrealsantander"
-   },
-   "prognose": {
-    "heimsieg": 0.53,
-    "remis": 0.212,
-    "auswaertssieg": 0.258
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 2.234,
-    "gast": 1.535
-   },
-   "haeufigsteTorfolge": "2:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "es.1",
-   "ligaName": "La Liga",
-   "datum": "2026-11-29",
-   "heim": "Málaga CF",
-   "gast": "Athletic Club",
-   "schluessel": {
-    "heim": "malaga",
-    "gast": "athletic"
-   },
-   "prognose": {
-    "heimsieg": 0.228,
-    "remis": 0.295,
-    "auswaertssieg": 0.477
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 0.85,
-    "gast": 1.351
-   },
-   "haeufigsteTorfolge": "0:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "es.1",
-   "ligaName": "La Liga",
-   "datum": "2026-11-29",
-   "heim": "RC Celta de Vigo",
-   "gast": "Villarreal CF",
-   "schluessel": {
-    "heim": "celtadevigo",
-    "gast": "villarreal"
-   },
-   "prognose": {
-    "heimsieg": 0.356,
-    "remis": 0.285,
-    "auswaertssieg": 0.359
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 1.25,
-    "gast": 1.257
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:48Z",
-    "anstossUtc": "2026-11-29T17:30:00Z",
-    "anbieterSpielId": "20c78c2ef75c4a6d7f4af81dd32e97cd"
-   }
-  },
-  {
-   "liga": "es.1",
-   "ligaName": "La Liga",
-   "datum": "2026-11-29",
-   "heim": "RC Deportivo La Coruña",
-   "gast": "FC Barcelona",
-   "schluessel": {
-    "heim": "corunadeportivola",
-    "gast": "barcelona"
-   },
-   "prognose": {
-    "heimsieg": 0.094,
-    "remis": 0.138,
-    "auswaertssieg": 0.768
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 1.043,
-    "gast": 3.037
-   },
-   "haeufigsteTorfolge": "1:3",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:48Z",
-    "anstossUtc": "2026-11-29T15:15:00Z",
-    "anbieterSpielId": "69fc06d019491be2aa1bf69b8f8041e3"
-   }
-  },
-  {
-   "liga": "es.1",
-   "ligaName": "La Liga",
-   "datum": "2026-11-29",
-   "heim": "RCD Espanyol de Barcelona",
-   "gast": "Getafe CF",
-   "schluessel": {
-    "heim": "barcelonadeespanyol",
-    "gast": "getafe"
-   },
-   "prognose": {
-    "heimsieg": 0.457,
-    "remis": 0.326,
-    "auswaertssieg": 0.217
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.152,
-    "gast": 0.704
-   },
-   "haeufigsteTorfolge": "1:0",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "es.1",
-   "ligaName": "La Liga",
-   "datum": "2026-11-29",
-   "heim": "Real Betis Balompié",
-   "gast": "Rayo Vallecano de Madrid",
-   "schluessel": {
-    "heim": "balompiebetisreal",
-    "gast": "demadridrayovallecano"
-   },
-   "prognose": {
-    "heimsieg": 0.53,
-    "remis": 0.261,
-    "auswaertssieg": 0.209
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.636,
-    "gast": 0.941
-   },
-   "haeufigsteTorfolge": "1:0",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "es.1",
-   "ligaName": "La Liga",
-   "datum": "2026-11-29",
-   "heim": "Real Madrid CF",
-   "gast": "Deportivo Alavés",
-   "schluessel": {
-    "heim": "madridreal",
-    "gast": "alavesdeportivo"
-   },
-   "prognose": {
-    "heimsieg": 0.747,
-    "remis": 0.166,
-    "auswaertssieg": 0.087
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 2.449,
-    "gast": 0.733
-   },
-   "haeufigsteTorfolge": "2:0",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "es.1",
-   "ligaName": "La Liga",
-   "datum": "2026-11-29",
-   "heim": "Real Sociedad de Fútbol",
-   "gast": "Sevilla FC",
-   "schluessel": {
-    "heim": "derealsociedad",
-    "gast": "sevilla"
-   },
-   "prognose": {
-    "heimsieg": 0.508,
-    "remis": 0.233,
-    "auswaertssieg": 0.258
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.931,
-    "gast": 1.333
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:48Z",
-    "anstossUtc": "2026-11-29T20:00:00Z",
-    "anbieterSpielId": "f892ea6d5eca105c36ca9468b12857f2"
-   }
-  },
-  {
-   "liga": "es.1",
-   "ligaName": "La Liga",
-   "datum": "2026-11-29",
-   "heim": "Valencia CF",
-   "gast": "CA Osasuna",
-   "schluessel": {
-    "heim": "valencia",
-    "gast": "osasuna"
-   },
-   "prognose": {
-    "heimsieg": 0.479,
-    "remis": 0.275,
-    "auswaertssieg": 0.246
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.499,
-    "gast": 1.005
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:48Z",
-    "anstossUtc": "2026-11-29T13:00:00Z",
-    "anbieterSpielId": "1ab9541320cecbe9f043565fd4a141e0"
-   }
-  },
-  {
-   "liga": "fr.1",
-   "ligaName": "Ligue 1",
-   "datum": "2026-11-29",
-   "heim": "AJ Auxerre",
-   "gast": "Olympique de Marseille",
-   "schluessel": {
-    "heim": "auxerre",
-    "gast": "demarseilleolympique"
-   },
-   "prognose": {
-    "heimsieg": 0.275,
-    "remis": 0.232,
-    "auswaertssieg": 0.493
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 1.411,
-    "gast": 1.937
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
-    "anstossUtc": "2026-11-29T14:00:00Z",
-    "anbieterSpielId": "a370db12aaff183a94f8e9a6acb6d4c9"
-   }
-  },
-  {
-   "liga": "fr.1",
-   "ligaName": "Ligue 1",
-   "datum": "2026-11-29",
-   "heim": "Olympique Lyonnais",
-   "gast": "AS Monaco FC",
-   "schluessel": {
-    "heim": "lyonnaisolympique",
-    "gast": "monaco"
-   },
-   "prognose": {
-    "heimsieg": 0.484,
-    "remis": 0.253,
-    "auswaertssieg": 0.264
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.7,
-    "gast": 1.202
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
-    "anstossUtc": "2026-11-29T19:45:00Z",
-    "anbieterSpielId": "ca8aa566e27e1d05b47e8151b2066f9a"
-   }
-  },
-  {
-   "liga": "fr.1",
-   "ligaName": "Ligue 1",
-   "datum": "2026-11-29",
-   "heim": "Toulouse FC",
-   "gast": "Stade Rennais FC 1901",
-   "schluessel": {
-    "heim": "toulouse",
-    "gast": "rennaisstade"
-   },
-   "prognose": {
-    "heimsieg": 0.447,
-    "remis": 0.232,
-    "auswaertssieg": 0.321
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.892,
-    "gast": 1.583
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "it.1",
-   "ligaName": "Serie A",
-   "datum": "2026-11-29",
-   "heim": "AS Roma",
-   "gast": "AC Monza",
-   "schluessel": {
-    "heim": "roma",
-    "gast": "monza"
-   },
-   "prognose": {
-    "heimsieg": 0.831,
-    "remis": 0.107,
-    "auswaertssieg": 0.062
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 3.403,
-    "gast": 0.937
-   },
-   "haeufigsteTorfolge": "3:0",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:48Z",
-    "anstossUtc": "2026-11-29T17:00:00Z",
-    "anbieterSpielId": "c979bd4559d2d81a8e2fe8f2d4aec376"
-   }
-  },
-  {
-   "liga": "it.1",
-   "ligaName": "Serie A",
-   "datum": "2026-11-29",
-   "heim": "Cagliari Calcio",
-   "gast": "AC Milan",
-   "schluessel": {
-    "heim": "cagliari",
-    "gast": "milan"
-   },
-   "prognose": {
-    "heimsieg": 0.204,
-    "remis": 0.24,
-    "auswaertssieg": 0.556
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 1.032,
-    "gast": 1.837
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "it.1",
-   "ligaName": "Serie A",
-   "datum": "2026-11-29",
-   "heim": "Como 1907",
-   "gast": "Juventus FC",
-   "schluessel": {
-    "heim": "como",
-    "gast": "juventus"
-   },
-   "prognose": {
-    "heimsieg": 0.445,
-    "remis": 0.275,
-    "auswaertssieg": 0.281
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.467,
-    "gast": 1.117
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:48Z",
-    "anstossUtc": "2026-11-29T19:45:00Z",
-    "anbieterSpielId": "3876ad367184af2f8fc04a544fc894aa"
-   }
-  },
-  {
-   "liga": "it.1",
-   "ligaName": "Serie A",
-   "datum": "2026-11-29",
-   "heim": "FC Internazionale Milano",
-   "gast": "Genoa CFC",
-   "schluessel": {
-    "heim": "internazionalemilano",
-    "gast": "genoa"
-   },
-   "prognose": {
-    "heimsieg": 0.733,
-    "remis": 0.16,
-    "auswaertssieg": 0.107
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 2.681,
-    "gast": 0.966
-   },
-   "haeufigsteTorfolge": "2:0",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "it.1",
-   "ligaName": "Serie A",
-   "datum": "2026-11-29",
-   "heim": "Frosinone Calcio",
-   "gast": "Parma Calcio 1913",
-   "schluessel": {
-    "heim": "frosinone",
-    "gast": "parma"
-   },
-   "prognose": {
-    "heimsieg": 0.582,
-    "remis": 0.225,
-    "auswaertssieg": 0.193
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 2.005,
-    "gast": 1.079
-   },
-   "haeufigsteTorfolge": "2:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "it.1",
-   "ligaName": "Serie A",
-   "datum": "2026-11-29",
-   "heim": "Torino FC",
-   "gast": "SS Lazio",
-   "schluessel": {
-    "heim": "torino",
-    "gast": "lazio"
-   },
-   "prognose": {
-    "heimsieg": 0.222,
-    "remis": 0.238,
-    "auswaertssieg": 0.54
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 1.132,
-    "gast": 1.87
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "it.1",
-   "ligaName": "Serie A",
-   "datum": "2026-11-29",
-   "heim": "US Lecce",
-   "gast": "Atalanta BC",
-   "schluessel": {
-    "heim": "lecce",
-    "gast": "atalanta"
-   },
-   "prognose": {
-    "heimsieg": 0.211,
-    "remis": 0.233,
-    "auswaertssieg": 0.556
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 1.115,
-    "gast": 1.924
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "it.1",
-   "ligaName": "Serie A",
-   "datum": "2026-11-29",
-   "heim": "US Sassuolo Calcio",
-   "gast": "SSC Napoli",
-   "schluessel": {
-    "heim": "sassuolo",
-    "gast": "napoli"
-   },
-   "prognose": {
-    "heimsieg": 0.192,
-    "remis": 0.216,
-    "auswaertssieg": 0.592
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 1.14,
-    "gast": 2.116
-   },
-   "haeufigsteTorfolge": "1:2",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:48Z",
-    "anstossUtc": "2026-11-29T14:00:00Z",
-    "anbieterSpielId": "dc63586a1b1d938a461d71bf5b36d982"
-   }
-  },
-  {
-   "liga": "it.1",
-   "ligaName": "Serie A",
-   "datum": "2026-11-29",
-   "heim": "Udinese Calcio",
-   "gast": "ACF Fiorentina",
-   "schluessel": {
-    "heim": "udinese",
-    "gast": "acffiorentina"
-   },
-   "prognose": {
-    "heimsieg": 0.378,
-    "remis": 0.251,
-    "auswaertssieg": 0.371
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.567,
-    "gast": 1.551
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:48Z",
-    "anstossUtc": "2026-11-29T11:30:00Z",
-    "anbieterSpielId": "d3d47b94324eb7cde85bd93993437d1c"
-   }
-  },
-  {
-   "liga": "it.1",
-   "ligaName": "Serie A",
-   "datum": "2026-11-29",
-   "heim": "Venezia FC",
-   "gast": "Bologna FC 1909",
-   "schluessel": {
-    "heim": "venezia",
-    "gast": "bologna"
-   },
-   "prognose": {
-    "heimsieg": 0.274,
-    "remis": 0.277,
-    "auswaertssieg": 0.45
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 1.085,
-    "gast": 1.459
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "nl.1",
-   "ligaName": "Eredivisie",
-   "datum": "2026-11-29",
-   "heim": "ADO Den Haag",
-   "gast": "FC Utrecht",
-   "schluessel": {
-    "heim": "adodenhaag",
-    "gast": "utrecht"
-   },
-   "prognose": {
-    "heimsieg": 0.297,
-    "remis": 0.232,
-    "auswaertssieg": 0.47
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 1.5,
-    "gast": 1.92
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
-    "anstossUtc": "2026-11-29T11:15:00Z",
-    "anbieterSpielId": "d77c244bd9dd91534c40b863e44cf905"
-   }
-  },
-  {
-   "liga": "nl.1",
-   "ligaName": "Eredivisie",
-   "datum": "2026-11-29",
-   "heim": "Feyenoord Rotterdam",
-   "gast": "AFC Ajax",
-   "schluessel": {
-    "heim": "feyenoordrotterdam",
-    "gast": "ajax"
-   },
-   "prognose": {
-    "heimsieg": 0.401,
-    "remis": 0.225,
-    "auswaertssieg": 0.374
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.899,
-    "gast": 1.831
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
-    "anstossUtc": "2026-11-29T13:30:00Z",
-    "anbieterSpielId": "a846e6934bbb0f1a707bae28d3c52e9b"
-   }
-  },
-  {
-   "liga": "nl.1",
-   "ligaName": "Eredivisie",
-   "datum": "2026-11-29",
-   "heim": "Fortuna Sittard",
-   "gast": "SC Heerenveen",
-   "schluessel": {
-    "heim": "fortunasittard",
-    "gast": "heerenveen"
-   },
-   "prognose": {
-    "heimsieg": 0.283,
-    "remis": 0.242,
-    "auswaertssieg": 0.475
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 1.357,
-    "gast": 1.807
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
-    "anstossUtc": "2026-11-29T13:30:00Z",
-    "anbieterSpielId": "2bebeea09c64f8187e5b44dd6ab27b53"
-   }
-  },
-  {
-   "liga": "nl.1",
-   "ligaName": "Eredivisie",
-   "datum": "2026-11-29",
-   "heim": "NEC",
-   "gast": "FC Twente '65",
-   "schluessel": {
-    "heim": "nec",
-    "gast": "twente"
-   },
-   "prognose": {
-    "heimsieg": 0.285,
-    "remis": 0.243,
-    "auswaertssieg": 0.472
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 1.355,
-    "gast": 1.792
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "nl.1",
-   "ligaName": "Eredivisie",
-   "datum": "2026-11-29",
-   "heim": "PEC Zwolle",
-   "gast": "AZ",
-   "schluessel": {
-    "heim": "peczwolle",
-    "gast": "az"
-   },
-   "prognose": {
-    "heimsieg": 0.22,
-    "remis": 0.226,
-    "auswaertssieg": 0.553
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 1.212,
-    "gast": 2.013
-   },
-   "haeufigsteTorfolge": "1:2",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "pt.1",
-   "ligaName": "Primeira Liga",
-   "datum": "2026-11-29",
-   "heim": "FC Porto",
-   "gast": "Sporting Clube de Portugal",
-   "schluessel": {
-    "heim": "porto",
-    "gast": "clubedeportugalsporting"
-   },
-   "prognose": {
-    "heimsieg": 0.467,
-    "remis": 0.275,
-    "auswaertssieg": 0.258
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.484,
-    "gast": 1.039
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
-   }
-  },
-  {
-   "liga": "pt.1",
-   "ligaName": "Primeira Liga",
-   "datum": "2026-11-29",
-   "heim": "Gil Vicente FC",
-   "gast": "GD Estoril Praia",
-   "schluessel": {
-    "heim": "gilvicente",
-    "gast": "estorilgdpraia"
-   },
-   "prognose": {
-    "heimsieg": 0.533,
-    "remis": 0.259,
-    "auswaertssieg": 0.207
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.648,
-    "gast": 0.939
-   },
-   "haeufigsteTorfolge": "1:0",
-   "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:48Z",
-    "anstossUtc": "2026-11-29T18:00:00Z",
-    "anbieterSpielId": "588984eaf08b356b49055b534cef52e6"
-   }
-  },
   {
    "liga": "pt.1",
    "ligaName": "Primeira Liga",
@@ -2491,12 +23,12 @@
    },
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
-    "heim": 0.853,
-    "gast": 1.55
+    "heim": 0.851,
+    "gast": 1.548
    },
    "haeufigsteTorfolge": "0:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2504,12 +36,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:48Z",
-    "anstossUtc": "2026-11-30T20:15:00Z",
-    "anbieterSpielId": "61b7d270b965f9804d2d2ed500f41214"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -2524,17 +51,17 @@
    },
    "prognose": {
     "heimsieg": 0.65,
-    "remis": 0.208,
+    "remis": 0.209,
     "auswaertssieg": 0.142
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 2.115,
-    "gast": 0.889
+    "heim": 2.11,
+    "gast": 0.887
    },
    "haeufigsteTorfolge": "2:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2542,12 +69,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:48Z",
-    "anstossUtc": "2026-11-30T20:15:00Z",
-    "anbieterSpielId": "cbe76870424e24c03bf811910914148f"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -2561,18 +83,18 @@
     "gast": "albionbrightonhove"
    },
    "prognose": {
-    "heimsieg": 0.361,
-    "remis": 0.263,
-    "auswaertssieg": 0.377
+    "heimsieg": 0.384,
+    "remis": 0.267,
+    "auswaertssieg": 0.349
    },
-   "tipp": "Auswaertssieg",
+   "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.423,
-    "gast": 1.459
+    "heim": 1.441,
+    "gast": 1.364
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2594,18 +116,18 @@
     "gast": "everton"
    },
    "prognose": {
-    "heimsieg": 0.469,
-    "remis": 0.261,
-    "auswaertssieg": 0.27
+    "heimsieg": 0.459,
+    "remis": 0.263,
+    "auswaertssieg": 0.278
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.607,
-    "gast": 1.168
+    "heim": 1.584,
+    "gast": 1.183
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2616,7 +138,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:46Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-02T20:15:00Z",
     "anbieterSpielId": "2198fb9aab762e9e1c8c6af4113a1d31"
    }
@@ -2632,18 +154,18 @@
     "gast": "arsenal"
    },
    "prognose": {
-    "heimsieg": 0.328,
-    "remis": 0.288,
+    "heimsieg": 0.332,
+    "remis": 0.284,
     "auswaertssieg": 0.384
    },
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
-    "heim": 1.168,
-    "gast": 1.284
+    "heim": 1.2,
+    "gast": 1.31
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2654,7 +176,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:46Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-02T20:15:00Z",
     "anbieterSpielId": "5f5235df01a384e23ff224101ff175e1"
    }
@@ -2670,18 +192,18 @@
     "gast": "crystalpalace"
    },
    "prognose": {
-    "heimsieg": 0.594,
-    "remis": 0.203,
-    "auswaertssieg": 0.203
+    "heimsieg": 0.609,
+    "remis": 0.196,
+    "auswaertssieg": 0.195
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 2.324,
-    "gast": 1.32
+    "heim": 2.43,
+    "gast": 1.343
    },
    "haeufigsteTorfolge": "2:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2692,7 +214,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:46Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-02T19:30:00Z",
     "anbieterSpielId": "836ad618789e171f7357649ce8e62b49"
    }
@@ -2708,18 +230,18 @@
     "gast": "ipswichtown"
    },
    "prognose": {
-    "heimsieg": 0.459,
-    "remis": 0.231,
-    "auswaertssieg": 0.311
+    "heimsieg": 0.454,
+    "remis": 0.23,
+    "auswaertssieg": 0.316
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.927,
-    "gast": 1.564
+    "heim": 1.931,
+    "gast": 1.593
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2741,18 +263,18 @@
     "gast": "forestnottingham"
    },
    "prognose": {
-    "heimsieg": 0.319,
-    "remis": 0.28,
-    "auswaertssieg": 0.401
+    "heimsieg": 0.329,
+    "remis": 0.276,
+    "auswaertssieg": 0.395
    },
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
-    "heim": 1.193,
-    "gast": 1.369
+    "heim": 1.247,
+    "gast": 1.393
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2763,7 +285,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:46Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-02T19:30:00Z",
     "anbieterSpielId": "4bd9a6fe4abb6774b3e8700b3dbe8d00"
    }
@@ -2779,18 +301,18 @@
     "gast": "sunderland"
    },
    "prognose": {
-    "heimsieg": 0.644,
-    "remis": 0.219,
-    "auswaertssieg": 0.137
+    "heimsieg": 0.653,
+    "remis": 0.217,
+    "auswaertssieg": 0.13
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.972,
-    "gast": 0.795
+    "heim": 1.981,
+    "gast": 0.767
    },
    "haeufigsteTorfolge": "1:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2801,7 +323,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:46Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-02T19:30:00Z",
     "anbieterSpielId": "9629fcc970336d106d144eaa25cec853"
    }
@@ -2817,18 +339,18 @@
     "gast": "leedsunited"
    },
    "prognose": {
-    "heimsieg": 0.506,
-    "remis": 0.262,
-    "auswaertssieg": 0.232
+    "heimsieg": 0.512,
+    "remis": 0.257,
+    "auswaertssieg": 0.231
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.623,
-    "gast": 1.024
+    "heim": 1.667,
+    "gast": 1.045
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2839,7 +361,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:46Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-02T19:30:00Z",
     "anbieterSpielId": "10abd18165c999264777913e42c9f96c"
    }
@@ -2855,18 +377,18 @@
     "gast": "manchesterunited"
    },
    "prognose": {
-    "heimsieg": 0.484,
-    "remis": 0.233,
-    "auswaertssieg": 0.284
+    "heimsieg": 0.5,
+    "remis": 0.234,
+    "auswaertssieg": 0.266
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.926,
-    "gast": 1.443
+    "heim": 1.917,
+    "gast": 1.357
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2877,7 +399,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:46Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-02T20:15:00Z",
     "anbieterSpielId": "0c405290d0f977236962e55ba90c2c04"
    }
@@ -2893,18 +415,18 @@
     "gast": "fulham"
    },
    "prognose": {
-    "heimsieg": 0.403,
-    "remis": 0.294,
-    "auswaertssieg": 0.302
+    "heimsieg": 0.426,
+    "remis": 0.291,
+    "auswaertssieg": 0.282
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.274,
-    "gast": 1.068
+    "heim": 1.325,
+    "gast": 1.03
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2926,18 +448,18 @@
     "gast": "hamunitedwest"
    },
    "prognose": {
-    "heimsieg": 0.34,
-    "remis": 0.241,
-    "auswaertssieg": 0.419
+    "heimsieg": 0.338,
+    "remis": 0.246,
+    "auswaertssieg": 0.416
    },
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
-    "heim": 1.559,
-    "gast": 1.751
+    "heim": 1.509,
+    "gast": 1.693
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2948,7 +470,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-04T20:00:00Z",
     "anbieterSpielId": "bb7e0cbeb7030e0c954aa0aeb5d1e8ee"
    }
@@ -2964,18 +486,18 @@
     "gast": "groningen"
    },
    "prognose": {
-    "heimsieg": 0.388,
-    "remis": 0.217,
-    "auswaertssieg": 0.395
+    "heimsieg": 0.377,
+    "remis": 0.222,
+    "auswaertssieg": 0.401
    },
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
-    "heim": 1.979,
-    "gast": 1.997
+    "heim": 1.875,
+    "gast": 1.935
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2986,7 +508,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-04T19:00:00Z",
     "anbieterSpielId": "992217cc628328f9d2cd16b8e670ddb1"
    }
@@ -3002,18 +524,18 @@
     "gast": "hamburger"
    },
    "prognose": {
-    "heimsieg": 0.401,
+    "heimsieg": 0.399,
     "remis": 0.265,
-    "auswaertssieg": 0.334
+    "auswaertssieg": 0.336
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.487,
-    "gast": 1.338
+    "heim": 1.478,
+    "gast": 1.34
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3024,7 +546,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:46Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-05T14:30:00Z",
     "anbieterSpielId": "08bc048e18105e5b3e41fae5d67a0500"
    }
@@ -3040,18 +562,18 @@
     "gast": "borussiamonchengladbach"
    },
    "prognose": {
-    "heimsieg": 0.732,
-    "remis": 0.148,
-    "auswaertssieg": 0.12
+    "heimsieg": 0.746,
+    "remis": 0.142,
+    "auswaertssieg": 0.112
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 3.037,
-    "gast": 1.236
+    "heim": 3.094,
+    "gast": 1.206
    },
    "haeufigsteTorfolge": "3:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3062,7 +584,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:46Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-05T14:30:00Z",
     "anbieterSpielId": "a7ef7acc0225e0ff03816f515299f248"
    }
@@ -3078,18 +600,18 @@
     "gast": "bremenwerder"
    },
    "prognose": {
-    "heimsieg": 0.433,
-    "remis": 0.235,
-    "auswaertssieg": 0.332
+    "heimsieg": 0.442,
+    "remis": 0.233,
+    "auswaertssieg": 0.324
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.843,
-    "gast": 1.598
+    "heim": 1.871,
+    "gast": 1.585
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3100,7 +622,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:46Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-05T17:30:00Z",
     "anbieterSpielId": "550c0c298df8a95f8c64eba817ec8f55"
    }
@@ -3116,18 +638,18 @@
     "gast": "koln"
    },
    "prognose": {
-    "heimsieg": 0.474,
-    "remis": 0.241,
-    "auswaertssieg": 0.285
+    "heimsieg": 0.52,
+    "remis": 0.232,
+    "auswaertssieg": 0.248
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.82,
-    "gast": 1.373
+    "heim": 1.942,
+    "gast": 1.292
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3138,7 +660,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:46Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-05T14:30:00Z",
     "anbieterSpielId": "5089643216359c9456d425930e6c57d9"
    }
@@ -3154,18 +676,18 @@
     "gast": "paderborn"
    },
    "prognose": {
-    "heimsieg": 0.839,
-    "remis": 0.106,
-    "auswaertssieg": 0.055
+    "heimsieg": 0.837,
+    "remis": 0.107,
+    "auswaertssieg": 0.056
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 3.318,
-    "gast": 0.833
+    "heim": 3.298,
+    "gast": 0.834
    },
    "haeufigsteTorfolge": "3:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3187,18 +709,18 @@
     "gast": "borussiadortmund"
    },
    "prognose": {
-    "heimsieg": 0.132,
-    "remis": 0.24,
-    "auswaertssieg": 0.628
+    "heimsieg": 0.139,
+    "remis": 0.246,
+    "auswaertssieg": 0.615
    },
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
-    "heim": 0.67,
-    "gast": 1.753
+    "heim": 0.682,
+    "gast": 1.711
    },
    "haeufigsteTorfolge": "0:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3220,18 +742,18 @@
     "gast": "mainz"
    },
    "prognose": {
-    "heimsieg": 0.736,
-    "remis": 0.143,
-    "auswaertssieg": 0.122
+    "heimsieg": 0.732,
+    "remis": 0.144,
+    "auswaertssieg": 0.124
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 3.17,
-    "gast": 1.315
+    "heim": 3.155,
+    "gast": 1.327
    },
    "haeufigsteTorfolge": "3:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3242,7 +764,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:46Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-05T14:30:00Z",
     "anbieterSpielId": "cd71180a378c01105112f52d2764b922"
    }
@@ -3258,18 +780,18 @@
     "gast": "hoffenheim"
    },
    "prognose": {
-    "heimsieg": 0.563,
-    "remis": 0.221,
-    "auswaertssieg": 0.216
+    "heimsieg": 0.612,
+    "remis": 0.206,
+    "auswaertssieg": 0.182
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 2.082,
-    "gast": 1.233
+    "heim": 2.239,
+    "gast": 1.163
    },
    "haeufigsteTorfolge": "2:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3280,7 +802,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:46Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-05T14:30:00Z",
     "anbieterSpielId": "2d1c66b6eb335336d2dd0739e090ed37"
    }
@@ -3296,18 +818,18 @@
     "gast": "stuttgart"
    },
    "prognose": {
-    "heimsieg": 0.299,
+    "heimsieg": 0.307,
     "remis": 0.235,
-    "auswaertssieg": 0.466
+    "auswaertssieg": 0.458
    },
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
-    "heim": 1.482,
-    "gast": 1.886
+    "heim": 1.504,
+    "gast": 1.87
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3329,18 +851,18 @@
     "gast": "cityhull"
    },
    "prognose": {
-    "heimsieg": 0.622,
-    "remis": 0.219,
-    "auswaertssieg": 0.159
+    "heimsieg": 0.624,
+    "remis": 0.214,
+    "auswaertssieg": 0.162
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 2.027,
-    "gast": 0.929
+    "heim": 2.087,
+    "gast": 0.972
    },
    "haeufigsteTorfolge": "2:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3348,7 +870,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
+    "anstossUtc": "2026-12-05T15:00:00Z",
+    "anbieterSpielId": "88d35821624d281c227d9e8d6aa4e2b8"
    }
   },
   {
@@ -3362,18 +889,18 @@
     "gast": "crystalpalace"
    },
    "prognose": {
-    "heimsieg": 0.617,
-    "remis": 0.203,
-    "auswaertssieg": 0.18
+    "heimsieg": 0.63,
+    "remis": 0.195,
+    "auswaertssieg": 0.175
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 2.274,
-    "gast": 1.17
+    "heim": 2.391,
+    "gast": 1.21
    },
    "haeufigsteTorfolge": "2:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3381,7 +908,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
+    "anstossUtc": "2026-12-05T15:00:00Z",
+    "anbieterSpielId": "c1b32a69a95876364c09e6c6fbae8a18"
    }
   },
   {
@@ -3395,18 +927,18 @@
     "gast": "citymanchester"
    },
    "prognose": {
-    "heimsieg": 0.393,
-    "remis": 0.257,
-    "auswaertssieg": 0.35
+    "heimsieg": 0.389,
+    "remis": 0.254,
+    "auswaertssieg": 0.357
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.541,
-    "gast": 1.442
+    "heim": 1.564,
+    "gast": 1.49
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3414,7 +946,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
+    "anstossUtc": "2026-12-05T20:00:00Z",
+    "anbieterSpielId": "0914c4bf6d6a0d17ddd946b34b4e8912"
    }
   },
   {
@@ -3428,18 +965,18 @@
     "gast": "liverpool"
    },
    "prognose": {
-    "heimsieg": 0.294,
-    "remis": 0.233,
-    "auswaertssieg": 0.473
+    "heimsieg": 0.296,
+    "remis": 0.235,
+    "auswaertssieg": 0.469
    },
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
-    "heim": 1.476,
-    "gast": 1.908
+    "heim": 1.464,
+    "gast": 1.879
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3447,7 +984,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
+    "anstossUtc": "2026-12-05T12:30:00Z",
+    "anbieterSpielId": "04d179c8e39e54b01cb2a4477a92b5f5"
    }
   },
   {
@@ -3461,18 +1003,18 @@
     "gast": "fulham"
    },
    "prognose": {
-    "heimsieg": 0.403,
+    "heimsieg": 0.411,
     "remis": 0.298,
-    "auswaertssieg": 0.299
+    "auswaertssieg": 0.291
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.249,
-    "gast": 1.04
+    "heim": 1.26,
+    "gast": 1.019
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3494,18 +1036,18 @@
     "gast": "ipswichtown"
    },
    "prognose": {
-    "heimsieg": 0.622,
+    "heimsieg": 0.619,
     "remis": 0.217,
-    "auswaertssieg": 0.161
+    "auswaertssieg": 0.164
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 2.052,
-    "gast": 0.95
+    "heim": 2.056,
+    "gast": 0.967
    },
    "haeufigsteTorfolge": "2:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3513,7 +1055,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
+    "anstossUtc": "2026-12-05T15:00:00Z",
+    "anbieterSpielId": "d9b748c2294aa4a1c25edef3545c3dc1"
    }
   },
   {
@@ -3527,18 +1074,18 @@
     "gast": "citycoventry"
    },
    "prognose": {
-    "heimsieg": 0.515,
-    "remis": 0.218,
-    "auswaertssieg": 0.266
+    "heimsieg": 0.513,
+    "remis": 0.219,
+    "auswaertssieg": 0.268
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 2.134,
-    "gast": 1.503
+    "heim": 2.126,
+    "gast": 1.506
    },
    "haeufigsteTorfolge": "2:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3546,7 +1093,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
+    "anstossUtc": "2026-12-05T15:00:00Z",
+    "anbieterSpielId": "fead8c029f933d58e55e0bd36236e87e"
    }
   },
   {
@@ -3560,18 +1112,18 @@
     "gast": "sunderland"
    },
    "prognose": {
-    "heimsieg": 0.505,
-    "remis": 0.264,
-    "auswaertssieg": 0.231
+    "heimsieg": 0.536,
+    "remis": 0.261,
+    "auswaertssieg": 0.204
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.6,
-    "gast": 1.006
+    "heim": 1.634,
+    "gast": 0.915
    },
-   "haeufigsteTorfolge": "1:1",
+   "haeufigsteTorfolge": "1:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3593,18 +1145,18 @@
     "gast": "albionbrightonhove"
    },
    "prognose": {
-    "heimsieg": 0.275,
-    "remis": 0.266,
-    "auswaertssieg": 0.459
+    "heimsieg": 0.29,
+    "remis": 0.274,
+    "auswaertssieg": 0.436
    },
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
-    "heim": 1.155,
-    "gast": 1.558
+    "heim": 1.15,
+    "gast": 1.465
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3626,18 +1178,18 @@
     "gast": "arsenal"
    },
    "prognose": {
-    "heimsieg": 0.202,
-    "remis": 0.282,
-    "auswaertssieg": 0.516
+    "heimsieg": 0.216,
+    "remis": 0.284,
+    "auswaertssieg": 0.5
    },
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
-    "heim": 0.81,
-    "gast": 1.454
+    "heim": 0.854,
+    "gast": 1.437
    },
    "haeufigsteTorfolge": "0:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3660,17 +1212,17 @@
    },
    "prognose": {
     "heimsieg": 0.374,
-    "remis": 0.26,
-    "auswaertssieg": 0.366
+    "remis": 0.261,
+    "auswaertssieg": 0.365
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
     "heim": 1.466,
-    "gast": 1.458
+    "gast": 1.454
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3681,7 +1233,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-05T12:30:00Z",
     "anbieterSpielId": "9473461a334be2eeb784cd2bf45636ca"
    }
@@ -3697,18 +1249,18 @@
     "gast": "cityswansea"
    },
    "prognose": {
-    "heimsieg": 0.302,
-    "remis": 0.271,
-    "auswaertssieg": 0.427
+    "heimsieg": 0.282,
+    "remis": 0.27,
+    "auswaertssieg": 0.448
    },
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
-    "heim": 1.202,
-    "gast": 1.475
+    "heim": 1.155,
+    "gast": 1.514
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3718,8 +1270,8 @@
     "empfehlung": "keine Wette",
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
-    "quelle": "the-odds-api/unibet_nl",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-05T12:30:00Z",
     "anbieterSpielId": "d3a7232e9d207b1417c35aa3c1b8cfcd"
    }
@@ -3735,18 +1287,18 @@
     "gast": "citylincoln"
    },
    "prognose": {
-    "heimsieg": 0.601,
-    "remis": 0.223,
-    "auswaertssieg": 0.176
+    "heimsieg": 0.577,
+    "remis": 0.231,
+    "auswaertssieg": 0.191
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 2.011,
-    "gast": 1.001
+    "heim": 1.932,
+    "gast": 1.028
    },
-   "haeufigsteTorfolge": "2:1",
+   "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3756,8 +1308,8 @@
     "empfehlung": "keine Wette",
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
-    "quelle": "the-odds-api/unibet_se",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-05T15:00:00Z",
     "anbieterSpielId": "66e6aff88c4b9266f79311633a888b57"
    }
@@ -3775,16 +1327,16 @@
    "prognose": {
     "heimsieg": 0.254,
     "remis": 0.279,
-    "auswaertssieg": 0.467
+    "auswaertssieg": 0.466
    },
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
     "heim": 1.009,
-    "gast": 1.458
+    "gast": 1.454
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3795,7 +1347,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-05T15:00:00Z",
     "anbieterSpielId": "7a1cb61ea8f8e0a94c96605c8e4cd82e"
    }
@@ -3811,18 +1363,18 @@
     "gast": "countyderby"
    },
    "prognose": {
-    "heimsieg": 0.678,
+    "heimsieg": 0.679,
     "remis": 0.199,
     "auswaertssieg": 0.122
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
     "heim": 2.162,
-    "gast": 0.811
+    "gast": 0.809
    },
    "haeufigsteTorfolge": "2:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3833,7 +1385,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-05T12:30:00Z",
     "anbieterSpielId": "1cebdfac10276220d4f277893d8399dd"
    }
@@ -3849,18 +1401,18 @@
     "gast": "wrexham"
    },
    "prognose": {
-    "heimsieg": 0.528,
+    "heimsieg": 0.529,
     "remis": 0.242,
-    "auswaertssieg": 0.23
+    "auswaertssieg": 0.229
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
     "heim": 1.829,
-    "gast": 1.14
+    "gast": 1.137
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3871,7 +1423,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-05T15:00:00Z",
     "anbieterSpielId": "4fe42abedc03cbb553ba2ed8d9983b29"
    }
@@ -3888,17 +1440,17 @@
    },
    "prognose": {
     "heimsieg": 0.342,
-    "remis": 0.3,
-    "auswaertssieg": 0.358
+    "remis": 0.301,
+    "auswaertssieg": 0.357
    },
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
     "heim": 1.128,
-    "gast": 1.162
+    "gast": 1.159
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3909,7 +1461,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-05T15:00:00Z",
     "anbieterSpielId": "3b10815af0b27dcbff9406abab23e683"
    }
@@ -3925,18 +1477,18 @@
     "gast": "parkqueensrangers"
    },
    "prognose": {
-    "heimsieg": 0.424,
-    "remis": 0.265,
-    "auswaertssieg": 0.311
+    "heimsieg": 0.42,
+    "remis": 0.27,
+    "auswaertssieg": 0.309
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.521,
-    "gast": 1.272
+    "heim": 1.473,
+    "gast": 1.23
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3947,7 +1499,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-05T15:00:00Z",
     "anbieterSpielId": "79bd0d859c55622d70299089ee2d8d78"
    }
@@ -3970,11 +1522,11 @@
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
     "heim": 1.062,
-    "gast": 1.317
+    "gast": 1.314
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3985,7 +1537,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-05T12:30:00Z",
     "anbieterSpielId": "e49121e6a96f140ee8b4381766962f61"
    }
@@ -4008,11 +1560,11 @@
    "tipp": "Heimsieg",
    "erwarteteTore": {
     "heim": 1.214,
-    "gast": 1.203
+    "gast": 1.2
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -4023,7 +1575,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-05T15:00:00Z",
     "anbieterSpielId": "63464fd06ff621c032eee43679a0acc7"
    }
@@ -4039,18 +1591,18 @@
     "gast": "angerssco"
    },
    "prognose": {
-    "heimsieg": 0.677,
-    "remis": 0.2,
-    "auswaertssieg": 0.123
+    "heimsieg": 0.736,
+    "remis": 0.166,
+    "auswaertssieg": 0.098
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 2.161,
-    "gast": 0.814
+    "heim": 2.516,
+    "gast": 0.83
    },
    "haeufigsteTorfolge": "2:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -4061,7 +1613,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-05T19:45:00Z",
     "anbieterSpielId": "2d7cee4a6e6a6632dd46f252c9e379f2"
    }
@@ -4077,18 +1629,18 @@
     "gast": "lyonnaisolympique"
    },
    "prognose": {
-    "heimsieg": 0.228,
-    "remis": 0.258,
-    "auswaertssieg": 0.514
+    "heimsieg": 0.23,
+    "remis": 0.25,
+    "auswaertssieg": 0.521
    },
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
-    "heim": 1.027,
-    "gast": 1.659
+    "heim": 1.088,
+    "gast": 1.748
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -4110,18 +1662,18 @@
     "gast": "auxerre"
    },
    "prognose": {
-    "heimsieg": 0.596,
-    "remis": 0.245,
-    "auswaertssieg": 0.159
+    "heimsieg": 0.592,
+    "remis": 0.247,
+    "auswaertssieg": 0.161
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.746,
-    "gast": 0.786
+    "heim": 1.729,
+    "gast": 0.787
    },
    "haeufigsteTorfolge": "1:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -4132,7 +1684,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-05T16:15:00Z",
     "anbieterSpielId": "0664eb46841c1e73a465bfca504b9b54"
    }
@@ -4148,18 +1700,18 @@
     "gast": "nice"
    },
    "prognose": {
-    "heimsieg": 0.55,
+    "heimsieg": 0.543,
     "remis": 0.217,
-    "auswaertssieg": 0.233
+    "auswaertssieg": 0.24
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 2.143,
-    "gast": 1.355
+    "heim": 2.155,
+    "gast": 1.397
    },
    "haeufigsteTorfolge": "2:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -4181,18 +1733,18 @@
     "gast": "lemans"
    },
    "prognose": {
-    "heimsieg": 0.7,
-    "remis": 0.184,
-    "auswaertssieg": 0.116
+    "heimsieg": 0.687,
+    "remis": 0.189,
+    "auswaertssieg": 0.125
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 2.347,
-    "gast": 0.859
+    "heim": 2.321,
+    "gast": 0.897
    },
    "haeufigsteTorfolge": "2:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -4203,7 +1755,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-05T19:45:00Z",
     "anbieterSpielId": "ebe354c9e9e99226e30939d97baeca99"
    }
@@ -4219,18 +1771,18 @@
     "gast": "lorient"
    },
    "prognose": {
-    "heimsieg": 0.437,
-    "remis": 0.258,
-    "auswaertssieg": 0.304
+    "heimsieg": 0.459,
+    "remis": 0.255,
+    "auswaertssieg": 0.285
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.599,
-    "gast": 1.3
+    "heim": 1.656,
+    "gast": 1.262
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -4241,7 +1793,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-05T19:45:00Z",
     "anbieterSpielId": "219b1f7a6a968c14cb9777d7b994cdb9"
    }
@@ -4257,18 +1809,18 @@
     "gast": "havrele"
    },
    "prognose": {
-    "heimsieg": 0.709,
-    "remis": 0.177,
-    "auswaertssieg": 0.114
+    "heimsieg": 0.755,
+    "remis": 0.15,
+    "auswaertssieg": 0.094
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 2.446,
-    "gast": 0.9
+    "heim": 2.775,
+    "gast": 0.925
    },
    "haeufigsteTorfolge": "2:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -4279,7 +1831,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-05T19:45:00Z",
     "anbieterSpielId": "162927041eba2297840966c6f7955053"
    }
@@ -4295,18 +1847,18 @@
     "gast": "brestoisstade"
    },
    "prognose": {
-    "heimsieg": 0.443,
-    "remis": 0.233,
-    "auswaertssieg": 0.324
+    "heimsieg": 0.438,
+    "remis": 0.23,
+    "auswaertssieg": 0.333
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.874,
-    "gast": 1.584
+    "heim": 1.908,
+    "gast": 1.651
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -4328,18 +1880,18 @@
     "gast": "germainparissaint"
    },
    "prognose": {
-    "heimsieg": 0.233,
-    "remis": 0.248,
-    "auswaertssieg": 0.519
+    "heimsieg": 0.232,
+    "remis": 0.245,
+    "auswaertssieg": 0.524
    },
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
-    "heim": 1.112,
-    "gast": 1.761
+    "heim": 1.129,
+    "gast": 1.798
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -4361,18 +1913,18 @@
     "gast": "psv"
    },
    "prognose": {
-    "heimsieg": 0.25,
-    "remis": 0.197,
-    "auswaertssieg": 0.553
+    "heimsieg": 0.233,
+    "remis": 0.198,
+    "auswaertssieg": 0.569
    },
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
-    "heim": 1.667,
-    "gast": 2.483
+    "heim": 1.555,
+    "gast": 2.448
    },
    "haeufigsteTorfolge": "1:2",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -4382,8 +1934,8 @@
     "empfehlung": "keine Wette",
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
-    "quelle": "the-odds-api/winamax_de",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-05T19:00:00Z",
     "anbieterSpielId": "ecfbbd9537f81d25746539e719d015a0"
    }
@@ -4399,18 +1951,18 @@
     "gast": "peczwolle"
    },
    "prognose": {
-    "heimsieg": 0.524,
-    "remis": 0.245,
-    "auswaertssieg": 0.231
+    "heimsieg": 0.506,
+    "remis": 0.253,
+    "auswaertssieg": 0.241
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.792,
-    "gast": 1.124
+    "heim": 1.712,
+    "gast": 1.118
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -4432,18 +1984,18 @@
     "gast": "nec"
    },
    "prognose": {
-    "heimsieg": 0.286,
-    "remis": 0.218,
-    "auswaertssieg": 0.496
+    "heimsieg": 0.297,
+    "remis": 0.226,
+    "auswaertssieg": 0.478
    },
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
-    "heim": 1.592,
-    "gast": 2.124
+    "heim": 1.56,
+    "gast": 2.008
    },
    "haeufigsteTorfolge": "1:2",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -4453,8 +2005,8 @@
     "empfehlung": "keine Wette",
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
-    "quelle": "the-odds-api/williamhill",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-05T17:45:00Z",
     "anbieterSpielId": "eec20b5e9fc4a8160b3e5833d4c7674f"
    }
@@ -4470,18 +2022,18 @@
     "gast": "feyenoordrotterdam"
    },
    "prognose": {
-    "heimsieg": 0.094,
-    "remis": 0.142,
-    "auswaertssieg": 0.764
+    "heimsieg": 0.096,
+    "remis": 0.147,
+    "auswaertssieg": 0.757
    },
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
-    "heim": 1.006,
-    "gast": 2.953
+    "heim": 0.977,
+    "gast": 2.859
    },
-   "haeufigsteTorfolge": "1:2",
+   "haeufigsteTorfolge": "0:2",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (68920 Spiele bis 2026-11-28), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -4491,16 +2043,1208 @@
     "empfehlung": "keine Wette",
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
-    "quelle": "the-odds-api/winamax_fr",
-    "abgerufenUtc": "2026-11-28T17:36:47Z",
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
     "anstossUtc": "2026-12-05T15:30:00Z",
     "anbieterSpielId": "69aa141b233fae9be6e462098250a8ad"
+   }
+  },
+  {
+   "liga": "en.2",
+   "ligaName": "Championship",
+   "datum": "2026-12-06",
+   "heim": "Burnley FC",
+   "gast": "Preston North End FC",
+   "schluessel": {
+    "heim": "burnley",
+    "gast": "endnorthpreston"
+   },
+   "prognose": {
+    "heimsieg": 0.515,
+    "remis": 0.243,
+    "auswaertssieg": 0.241
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 1.812,
+    "gast": 1.178
+   },
+   "haeufigsteTorfolge": "1:1",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
+    "anstossUtc": "2026-12-06T12:00:00Z",
+    "anbieterSpielId": "33b6058246741e04c3989a3481a15e80"
+   }
+  },
+  {
+   "liga": "es.1",
+   "ligaName": "La Liga",
+   "datum": "2026-12-06",
+   "heim": "Athletic Club",
+   "gast": "Real Madrid CF",
+   "schluessel": {
+    "heim": "athletic",
+    "gast": "madridreal"
+   },
+   "prognose": {
+    "heimsieg": 0.221,
+    "remis": 0.251,
+    "auswaertssieg": 0.528
+   },
+   "tipp": "Auswaertssieg",
+   "erwarteteTore": {
+    "heim": 1.041,
+    "gast": 1.728
+   },
+   "haeufigsteTorfolge": "1:1",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Quote nicht pruefbar: keine Quote"
+   }
+  },
+  {
+   "liga": "es.1",
+   "ligaName": "La Liga",
+   "datum": "2026-12-06",
+   "heim": "CA Osasuna",
+   "gast": "Elche CF",
+   "schluessel": {
+    "heim": "osasuna",
+    "gast": "elche"
+   },
+   "prognose": {
+    "heimsieg": 0.393,
+    "remis": 0.273,
+    "auswaertssieg": 0.334
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 1.409,
+    "gast": 1.281
+   },
+   "haeufigsteTorfolge": "1:1",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
+    "anstossUtc": "2026-12-06T13:00:00Z",
+    "anbieterSpielId": "b3ecf4f05571a5c613459857c9b3f7b0"
+   }
+  },
+  {
+   "liga": "es.1",
+   "ligaName": "La Liga",
+   "datum": "2026-12-06",
+   "heim": "Club Atlético de Madrid",
+   "gast": "Real Betis Balompié",
+   "schluessel": {
+    "heim": "atleticodemadrid",
+    "gast": "balompiebetisreal"
+   },
+   "prognose": {
+    "heimsieg": 0.573,
+    "remis": 0.235,
+    "auswaertssieg": 0.192
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 1.886,
+    "gast": 1.006
+   },
+   "haeufigsteTorfolge": "1:1",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
+    "anstossUtc": "2026-12-06T20:00:00Z",
+    "anbieterSpielId": "24d5861f7f820bd4e070deaaa063fac9"
+   }
+  },
+  {
+   "liga": "es.1",
+   "ligaName": "La Liga",
+   "datum": "2026-12-06",
+   "heim": "Deportivo Alavés",
+   "gast": "RCD Espanyol de Barcelona",
+   "schluessel": {
+    "heim": "alavesdeportivo",
+    "gast": "barcelonadeespanyol"
+   },
+   "prognose": {
+    "heimsieg": 0.463,
+    "remis": 0.288,
+    "auswaertssieg": 0.249
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 1.384,
+    "gast": 0.944
+   },
+   "haeufigsteTorfolge": "1:0",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Quote nicht pruefbar: keine Quote"
+   }
+  },
+  {
+   "liga": "es.1",
+   "ligaName": "La Liga",
+   "datum": "2026-12-06",
+   "heim": "FC Barcelona",
+   "gast": "RC Celta de Vigo",
+   "schluessel": {
+    "heim": "barcelona",
+    "gast": "celtadevigo"
+   },
+   "prognose": {
+    "heimsieg": 0.861,
+    "remis": 0.092,
+    "auswaertssieg": 0.047
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 3.551,
+    "gast": 0.834
+   },
+   "haeufigsteTorfolge": "3:0",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Quote nicht pruefbar: keine Quote"
+   }
+  },
+  {
+   "liga": "es.1",
+   "ligaName": "La Liga",
+   "datum": "2026-12-06",
+   "heim": "Getafe CF",
+   "gast": "Valencia CF",
+   "schluessel": {
+    "heim": "getafe",
+    "gast": "valencia"
+   },
+   "prognose": {
+    "heimsieg": 0.359,
+    "remis": 0.337,
+    "auswaertssieg": 0.304
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 0.987,
+    "gast": 0.885
+   },
+   "haeufigsteTorfolge": "0:0",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
+    "anstossUtc": "2026-12-06T17:30:00Z",
+    "anbieterSpielId": "93deed2cc6f80d75270abbb13437c51c"
+   }
+  },
+  {
+   "liga": "es.1",
+   "ligaName": "La Liga",
+   "datum": "2026-12-06",
+   "heim": "Rayo Vallecano de Madrid",
+   "gast": "Levante UD",
+   "schluessel": {
+    "heim": "demadridrayovallecano",
+    "gast": "levante"
+   },
+   "prognose": {
+    "heimsieg": 0.493,
+    "remis": 0.256,
+    "auswaertssieg": 0.252
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 1.675,
+    "gast": 1.136
+   },
+   "haeufigsteTorfolge": "1:1",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Quote nicht pruefbar: keine Quote"
+   }
+  },
+  {
+   "liga": "es.1",
+   "ligaName": "La Liga",
+   "datum": "2026-12-06",
+   "heim": "Real Racing Club de Santander",
+   "gast": "RC Deportivo La Coruña",
+   "schluessel": {
+    "heim": "deracingrealsantander",
+    "gast": "corunadeportivola"
+   },
+   "prognose": {
+    "heimsieg": 0.465,
+    "remis": 0.234,
+    "auswaertssieg": 0.301
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 1.895,
+    "gast": 1.499
+   },
+   "haeufigsteTorfolge": "1:1",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Quote nicht pruefbar: keine Quote"
+   }
+  },
+  {
+   "liga": "es.1",
+   "ligaName": "La Liga",
+   "datum": "2026-12-06",
+   "heim": "Sevilla FC",
+   "gast": "Málaga CF",
+   "schluessel": {
+    "heim": "sevilla",
+    "gast": "malaga"
+   },
+   "prognose": {
+    "heimsieg": 0.664,
+    "remis": 0.206,
+    "auswaertssieg": 0.13
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 2.101,
+    "gast": 0.821
+   },
+   "haeufigsteTorfolge": "2:0",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Quote nicht pruefbar: keine Quote"
+   }
+  },
+  {
+   "liga": "es.1",
+   "ligaName": "La Liga",
+   "datum": "2026-12-06",
+   "heim": "Villarreal CF",
+   "gast": "Real Sociedad de Fútbol",
+   "schluessel": {
+    "heim": "villarreal",
+    "gast": "derealsociedad"
+   },
+   "prognose": {
+    "heimsieg": 0.633,
+    "remis": 0.189,
+    "auswaertssieg": 0.178
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 2.494,
+    "gast": 1.289
+   },
+   "haeufigsteTorfolge": "2:1",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Quote nicht pruefbar: keine Quote"
+   }
+  },
+  {
+   "liga": "it.1",
+   "ligaName": "Serie A",
+   "datum": "2026-12-06",
+   "heim": "AC Milan",
+   "gast": "Parma Calcio 1913",
+   "schluessel": {
+    "heim": "milan",
+    "gast": "parma"
+   },
+   "prognose": {
+    "heimsieg": 0.714,
+    "remis": 0.183,
+    "auswaertssieg": 0.103
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 2.296,
+    "gast": 0.763
+   },
+   "haeufigsteTorfolge": "2:0",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
+    "anstossUtc": "2026-12-06T19:45:00Z",
+    "anbieterSpielId": "c392b1fa1b32963c5daf3a415a0dfc2a"
+   }
+  },
+  {
+   "liga": "it.1",
+   "ligaName": "Serie A",
+   "datum": "2026-12-06",
+   "heim": "AC Monza",
+   "gast": "Como 1907",
+   "schluessel": {
+    "heim": "monza",
+    "gast": "como"
+   },
+   "prognose": {
+    "heimsieg": 0.156,
+    "remis": 0.201,
+    "auswaertssieg": 0.643
+   },
+   "tipp": "Auswaertssieg",
+   "erwarteteTore": {
+    "heim": 1.03,
+    "gast": 2.246
+   },
+   "haeufigsteTorfolge": "1:2",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Quote nicht pruefbar: keine Quote"
+   }
+  },
+  {
+   "liga": "it.1",
+   "ligaName": "Serie A",
+   "datum": "2026-12-06",
+   "heim": "ACF Fiorentina",
+   "gast": "Cagliari Calcio",
+   "schluessel": {
+    "heim": "acffiorentina",
+    "gast": "cagliari"
+   },
+   "prognose": {
+    "heimsieg": 0.421,
+    "remis": 0.267,
+    "auswaertssieg": 0.311
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 1.5,
+    "gast": 1.258
+   },
+   "haeufigsteTorfolge": "1:1",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Quote nicht pruefbar: keine Quote"
+   }
+  },
+  {
+   "liga": "it.1",
+   "ligaName": "Serie A",
+   "datum": "2026-12-06",
+   "heim": "Bologna FC 1909",
+   "gast": "AS Roma",
+   "schluessel": {
+    "heim": "bologna",
+    "gast": "roma"
+   },
+   "prognose": {
+    "heimsieg": 0.167,
+    "remis": 0.213,
+    "auswaertssieg": 0.62
+   },
+   "tipp": "Auswaertssieg",
+   "erwarteteTore": {
+    "heim": 1.021,
+    "gast": 2.122
+   },
+   "haeufigsteTorfolge": "1:2",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Quote nicht pruefbar: keine Quote"
+   }
+  },
+  {
+   "liga": "it.1",
+   "ligaName": "Serie A",
+   "datum": "2026-12-06",
+   "heim": "Frosinone Calcio",
+   "gast": "FC Internazionale Milano",
+   "schluessel": {
+    "heim": "frosinone",
+    "gast": "internazionalemilano"
+   },
+   "prognose": {
+    "heimsieg": 0.165,
+    "remis": 0.164,
+    "auswaertssieg": 0.671
+   },
+   "tipp": "Auswaertssieg",
+   "erwarteteTore": {
+    "heim": 1.472,
+    "gast": 2.934
+   },
+   "haeufigsteTorfolge": "1:2",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Quote nicht pruefbar: keine Quote"
+   }
+  },
+  {
+   "liga": "it.1",
+   "ligaName": "Serie A",
+   "datum": "2026-12-06",
+   "heim": "Genoa CFC",
+   "gast": "Torino FC",
+   "schluessel": {
+    "heim": "genoa",
+    "gast": "torino"
+   },
+   "prognose": {
+    "heimsieg": 0.41,
+    "remis": 0.274,
+    "auswaertssieg": 0.316
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 1.428,
+    "gast": 1.224
+   },
+   "haeufigsteTorfolge": "1:1",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
+    "anstossUtc": "2026-12-06T11:30:00Z",
+    "anbieterSpielId": "388c70bbc3bc49af4a2245b4caebd730"
+   }
+  },
+  {
+   "liga": "it.1",
+   "ligaName": "Serie A",
+   "datum": "2026-12-06",
+   "heim": "Juventus FC",
+   "gast": "Udinese Calcio",
+   "schluessel": {
+    "heim": "juventus",
+    "gast": "udinese"
+   },
+   "prognose": {
+    "heimsieg": 0.606,
+    "remis": 0.23,
+    "auswaertssieg": 0.164
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 1.905,
+    "gast": 0.889
+   },
+   "haeufigsteTorfolge": "1:0",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
+    "anstossUtc": "2026-12-06T17:00:00Z",
+    "anbieterSpielId": "7c5bfc26c8bcf7406d9ef8aa7dda19f1"
+   }
+  },
+  {
+   "liga": "it.1",
+   "ligaName": "Serie A",
+   "datum": "2026-12-06",
+   "heim": "SS Lazio",
+   "gast": "Atalanta BC",
+   "schluessel": {
+    "heim": "lazio",
+    "gast": "atalanta"
+   },
+   "prognose": {
+    "heimsieg": 0.542,
+    "remis": 0.226,
+    "auswaertssieg": 0.232
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 2.022,
+    "gast": 1.273
+   },
+   "haeufigsteTorfolge": "2:1",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
+    "anstossUtc": "2026-12-06T14:00:00Z",
+    "anbieterSpielId": "7b643abf36a551631acaae1f1a8e01f6"
+   }
+  },
+  {
+   "liga": "it.1",
+   "ligaName": "Serie A",
+   "datum": "2026-12-06",
+   "heim": "SSC Napoli",
+   "gast": "US Lecce",
+   "schluessel": {
+    "heim": "napoli",
+    "gast": "lecce"
+   },
+   "prognose": {
+    "heimsieg": 0.673,
+    "remis": 0.212,
+    "auswaertssieg": 0.116
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 1.994,
+    "gast": 0.7
+   },
+   "haeufigsteTorfolge": "1:0",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Quote nicht pruefbar: keine Quote"
+   }
+  },
+  {
+   "liga": "it.1",
+   "ligaName": "Serie A",
+   "datum": "2026-12-06",
+   "heim": "Venezia FC",
+   "gast": "US Sassuolo Calcio",
+   "schluessel": {
+    "heim": "venezia",
+    "gast": "sassuolo"
+   },
+   "prognose": {
+    "heimsieg": 0.421,
+    "remis": 0.255,
+    "auswaertssieg": 0.324
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 1.606,
+    "gast": 1.385
+   },
+   "haeufigsteTorfolge": "1:1",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Quote nicht pruefbar: keine Quote"
+   }
+  },
+  {
+   "liga": "nl.1",
+   "ligaName": "Eredivisie",
+   "datum": "2026-12-06",
+   "heim": "ADO Den Haag",
+   "gast": "SBV Excelsior",
+   "schluessel": {
+    "heim": "adodenhaag",
+    "gast": "excelsiorsbv"
+   },
+   "prognose": {
+    "heimsieg": 0.313,
+    "remis": 0.252,
+    "auswaertssieg": 0.435
+   },
+   "tipp": "Auswaertssieg",
+   "erwarteteTore": {
+    "heim": 1.38,
+    "gast": 1.658
+   },
+   "haeufigsteTorfolge": "1:1",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
+    "anstossUtc": "2026-12-06T15:45:00Z",
+    "anbieterSpielId": "545246609841359c1d1f16568aa9b32a"
+   }
+  },
+  {
+   "liga": "nl.1",
+   "ligaName": "Eredivisie",
+   "datum": "2026-12-06",
+   "heim": "AFC Ajax",
+   "gast": "FC Utrecht",
+   "schluessel": {
+    "heim": "ajax",
+    "gast": "utrecht"
+   },
+   "prognose": {
+    "heimsieg": 0.749,
+    "remis": 0.141,
+    "auswaertssieg": 0.11
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 3.117,
+    "gast": 1.203
+   },
+   "haeufigsteTorfolge": "3:1",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
+    "anstossUtc": "2026-12-06T13:30:00Z",
+    "anbieterSpielId": "ab69b4103cc49d598c7608d48c77ce26"
+   }
+  },
+  {
+   "liga": "nl.1",
+   "ligaName": "Eredivisie",
+   "datum": "2026-12-06",
+   "heim": "Go Ahead Eagles",
+   "gast": "FC Twente '65",
+   "schluessel": {
+    "heim": "aheadeaglesgo",
+    "gast": "twente"
+   },
+   "prognose": {
+    "heimsieg": 0.204,
+    "remis": 0.22,
+    "auswaertssieg": 0.576
+   },
+   "tipp": "Auswaertssieg",
+   "erwarteteTore": {
+    "heim": 1.18,
+    "gast": 2.085
+   },
+   "haeufigsteTorfolge": "1:2",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Quote nicht pruefbar: keine Quote"
+   }
+  },
+  {
+   "liga": "nl.1",
+   "ligaName": "Eredivisie",
+   "datum": "2026-12-06",
+   "heim": "SC Heerenveen",
+   "gast": "SC Cambuur-Leeuwarden",
+   "schluessel": {
+    "heim": "heerenveen",
+    "gast": "cambuurleeuwarden"
+   },
+   "prognose": {
+    "heimsieg": 0.723,
+    "remis": 0.153,
+    "auswaertssieg": 0.124
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 2.943,
+    "gast": 1.211
+   },
+   "haeufigsteTorfolge": "2:1",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
+    "anstossUtc": "2026-12-06T11:15:00Z",
+    "anbieterSpielId": "77532da89d3808d31296c0cb40c1e936"
+   }
+  },
+  {
+   "liga": "pt.1",
+   "ligaName": "Primeira Liga",
+   "datum": "2026-12-06",
+   "heim": "CD Nacional",
+   "gast": "Sport Lisboa e Benfica",
+   "schluessel": {
+    "heim": "nacional",
+    "gast": "benficaelisboasport"
+   },
+   "prognose": {
+    "heimsieg": 0.119,
+    "remis": 0.196,
+    "auswaertssieg": 0.685
+   },
+   "tipp": "Auswaertssieg",
+   "erwarteteTore": {
+    "heim": 0.809,
+    "gast": 2.197
+   },
+   "haeufigsteTorfolge": "0:2",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Quote nicht pruefbar: keine Quote"
+   }
+  },
+  {
+   "liga": "pt.1",
+   "ligaName": "Primeira Liga",
+   "datum": "2026-12-06",
+   "heim": "CD Santa Clara",
+   "gast": "FC Porto",
+   "schluessel": {
+    "heim": "clarasanta",
+    "gast": "porto"
+   },
+   "prognose": {
+    "heimsieg": 0.187,
+    "remis": 0.29,
+    "auswaertssieg": 0.523
+   },
+   "tipp": "Auswaertssieg",
+   "erwarteteTore": {
+    "heim": 0.725,
+    "gast": 1.398
+   },
+   "haeufigsteTorfolge": "0:1",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Quote nicht pruefbar: keine Quote"
+   }
+  },
+  {
+   "liga": "pt.1",
+   "ligaName": "Primeira Liga",
+   "datum": "2026-12-06",
+   "heim": "CF Estrela da Amadora",
+   "gast": "Gil Vicente FC",
+   "schluessel": {
+    "heim": "amadoradaestrela",
+    "gast": "gilvicente"
+   },
+   "prognose": {
+    "heimsieg": 0.292,
+    "remis": 0.273,
+    "auswaertssieg": 0.435
+   },
+   "tipp": "Auswaertssieg",
+   "erwarteteTore": {
+    "heim": 1.164,
+    "gast": 1.474
+   },
+   "haeufigsteTorfolge": "1:1",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
+    "anstossUtc": "2026-12-06T15:30:00Z",
+    "anbieterSpielId": "f97add4216333b3819fff33a78c8f938"
+   }
+  },
+  {
+   "liga": "pt.1",
+   "ligaName": "Primeira Liga",
+   "datum": "2026-12-06",
+   "heim": "FC Alverca",
+   "gast": "Moreirense FC",
+   "schluessel": {
+    "heim": "alverca",
+    "gast": "moreirense"
+   },
+   "prognose": {
+    "heimsieg": 0.471,
+    "remis": 0.285,
+    "auswaertssieg": 0.245
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 1.414,
+    "gast": 0.946
+   },
+   "haeufigsteTorfolge": "1:0",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Quote nicht pruefbar: keine Quote"
+   }
+  },
+  {
+   "liga": "pt.1",
+   "ligaName": "Primeira Liga",
+   "datum": "2026-12-06",
+   "heim": "FC Famalicão",
+   "gast": "Académico de Viseu FC",
+   "schluessel": {
+    "heim": "famalicao",
+    "gast": "academicodeviseu"
+   },
+   "prognose": {
+    "heimsieg": 0.51,
+    "remis": 0.271,
+    "auswaertssieg": 0.218
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 1.539,
+    "gast": 0.92
+   },
+   "haeufigsteTorfolge": "1:0",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": false,
+    "hinweis": "zu wenige Spiele einer Mannschaft im Bestand"
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
+    "anstossUtc": "2026-12-06T20:30:00Z",
+    "anbieterSpielId": "68818e5f8db8ba9590e7afd67bf92cf5"
+   }
+  },
+  {
+   "liga": "pt.1",
+   "ligaName": "Primeira Liga",
+   "datum": "2026-12-06",
+   "heim": "GD Estoril Praia",
+   "gast": "Vitória Guimarães",
+   "schluessel": {
+    "heim": "estorilgdpraia",
+    "gast": "guimaraesvitoria"
+   },
+   "prognose": {
+    "heimsieg": 0.307,
+    "remis": 0.268,
+    "auswaertssieg": 0.425
+   },
+   "tipp": "Auswaertssieg",
+   "erwarteteTore": {
+    "heim": 1.239,
+    "gast": 1.499
+   },
+   "haeufigsteTorfolge": "1:1",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Quote nicht pruefbar: keine Quote"
+   }
+  },
+  {
+   "liga": "pt.1",
+   "ligaName": "Primeira Liga",
+   "datum": "2026-12-06",
+   "heim": "Rio Ave FC",
+   "gast": "Casa Pia AC",
+   "schluessel": {
+    "heim": "averio",
+    "gast": "casapia"
+   },
+   "prognose": {
+    "heimsieg": 0.393,
+    "remis": 0.284,
+    "auswaertssieg": 0.323
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 1.327,
+    "gast": 1.181
+   },
+   "haeufigsteTorfolge": "1:1",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-11-30T22:35:43Z",
+    "anstossUtc": "2026-12-06T15:30:00Z",
+    "anbieterSpielId": "d851a9687549369d36d5e3faa9dc2961"
+   }
+  },
+  {
+   "liga": "pt.1",
+   "ligaName": "Primeira Liga",
+   "datum": "2026-12-06",
+   "heim": "Sporting Clube de Braga",
+   "gast": "FC Arouca",
+   "schluessel": {
+    "heim": "bragaclubedesporting",
+    "gast": "arouca"
+   },
+   "prognose": {
+    "heimsieg": 0.47,
+    "remis": 0.289,
+    "auswaertssieg": 0.241
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 1.382,
+    "gast": 0.915
+   },
+   "haeufigsteTorfolge": "1:0",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Quote nicht pruefbar: keine Quote"
+   }
+  },
+  {
+   "liga": "pt.1",
+   "ligaName": "Primeira Liga",
+   "datum": "2026-12-06",
+   "heim": "Sporting Clube de Portugal",
+   "gast": "CS Marítimo",
+   "schluessel": {
+    "heim": "clubedeportugalsporting",
+    "gast": "csmaritimo"
+   },
+   "prognose": {
+    "heimsieg": 0.844,
+    "remis": 0.109,
+    "auswaertssieg": 0.048
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 3.094,
+    "gast": 0.671
+   },
+   "haeufigsteTorfolge": "3:0",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (68987 Spiele bis 2026-11-30), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   }
  ],
  "quoten": {
-  "spieleMitGeprueftQuote": 60,
-  "spieleGesamt": 127,
+  "spieleMitGeprueftQuote": 53,
+  "spieleGesamt": 90,
   "fehler": [],
   "hinweis": "Rohquoten liegen nur im privaten Actions-Artefakt (90 Tage), nicht im Repo (AGB der Odds API). Vorteil gegen die Quote ist nicht belegt."
  }
