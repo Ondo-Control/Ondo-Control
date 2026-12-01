@@ -189,6 +189,7 @@ jobs:
           node tests/t37_markt_kombi.js
           node tests/t38_trainer.js
           node tests/t39_nachrichten.js
+          node tests/t40_pruefstand.js
 
       - name: Aenderung committen, falls vorhanden
         run: |

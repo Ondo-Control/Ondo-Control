@@ -243,15 +243,17 @@ function zeilenBauen(bestand, par, aufst){
 }
 
 /* ---------- Lernstand: Gewichte (Klassen x Merkmale; Klassenzahl = Laenge der Basis, bei Fussball 3), Mittel und Streuung je Merkmal ---------- */
-function namenVon(gruppen){
-  var n=MERKMALE.basis.slice();
-  gruppen.forEach(function(g){ n=n.concat(MERKMALE[g]); });
+function namenVon(gruppen, M){
+  M=M||MERKMALE;
+  var n=M.basis.slice();
+  gruppen.forEach(function(g){ n=n.concat(M[g]); });
   return n;
 }
-function standardisierung(zeilen, namen){
+function standardisierung(zeilen, namen, M){
+  M=M||MERKMALE;
   var mw={}, sd={};
   namen.forEach(function(n){
-    if(MERKMALE.basis.indexOf(n)>=0){ mw[n]=0; sd[n]=1; return; }   /* Basis bleibt unveraendert */
+    if(M.basis.indexOf(n)>=0){ mw[n]=0; sd[n]=1; return; }   /* Basis bleibt unveraendert */
     var s=0, q=0, c=zeilen.length;
     zeilen.forEach(function(z){ s+=z.x[n]; });
     var m=s/c; zeilen.forEach(function(z){ q+=Math.pow(z.x[n]-m,2); });
@@ -260,10 +262,11 @@ function standardisierung(zeilen, namen){
   return { mittel:mw, streuung:sd };
 }
 function vektor(x, namen, st){ return namen.map(function(n){ return (x[n]-st.mittel[n])/st.streuung[n]; }); }
-function anfangsGewichte(namen){
+function anfangsGewichte(namen, M){
   /* L0: genau das alte Modell. Klasse k nimmt ln p_k mit Gewicht 1, alles andere 0. */
-  var K=MERKMALE.basis.length, w=[];
-  for(var k=0;k<K;k++){ w.push([]); namen.forEach(function(n){ w[k].push(n===MERKMALE.basis[k]?1:0); }); }
+  M=M||MERKMALE;
+  var K=M.basis.length, w=[];
+  for(var k=0;k<K;k++){ w.push([]); namen.forEach(function(n){ w[k].push(n===M.basis[k]?1:0); }); }
   return w;
 }
 function wahrsch(w, v){
@@ -319,10 +322,11 @@ function pruefsumme(w){
 /* Training fuer eine Gruppenwahl. lernen/pruefen: Zeilenlisten (schon gefiltert).
    Rueckgabe: Lernstand, Rundenprotokoll (Verlust je Runde auf lernen und pruefen). */
 function trainieren(lernen, pruefen, gruppen, opt){
-  var namen=namenVon(gruppen), st=standardisierung(lernen, namen);
+  var M=(opt&&opt.merkmale)||MERKMALE;     /* Fachmodul-Merkmale; ohne Angabe Fussball */
+  var namen=namenVon(gruppen, M), st=standardisierung(lernen, namen, M);
   var dl=lernen.map(function(z){ return { v:vektor(z.x,namen,st), y:z.y }; });
   var dp=pruefen.map(function(z){ return { v:vektor(z.x,namen,st), y:z.y }; });
-  var w=anfangsGewichte(namen), anker=anfangsGewichte(namen), versionen=[], beste=null, ohneBesserung=0, schritt=opt.lernrate;
+  var w=anfangsGewichte(namen, M), anker=anfangsGewichte(namen, M), versionen=[], beste=null, ohneBesserung=0, schritt=opt.lernrate;
   for(var r=0;r<=opt.maxRunden;r++){
     var vl=verlust(w,dl), vp=verlust(w,dp);
     versionen.push({ runde:r, lernstand:'L'+r, verlustLernen:vl, verlustPruefen:vp, pruefsumme:pruefsumme(w) });
