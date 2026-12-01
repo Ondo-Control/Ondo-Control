@@ -38,14 +38,20 @@ function simulator(opt){
   var signale=opt.signale||{}, leck=opt.leck||{}, namen=opt.kandidaten||[];
   var rich = K===2 ? [1,-1] : [1,0,-1], c = K===2 ? [0,0] : [0.25,-0.1,-0.15], s = K===2 ? [0.6,-0.6] : [0.7,0,-0.7];
   for(var i=0;i<opt.spiele;i++){
-    var d=R.n(), lg=[], m=-Infinity, k, f={}, extra=0;
+    var d=R.n(), lg=[], m=-Infinity, k, f={}, extra=0, roh=null, rohStand=null, wahr=0;
     namen.forEach(function(nm){ f[nm]=R.n(); });
+    if(opt.roh){      /* Rohfelder (Zahlen) und Rohreihen (6 Werte je Zeile), nur gezogen, wenn verlangt */
+      roh={}; (opt.roh.felder||[]).forEach(function(nm){ roh[nm]=R.n(); });
+      (opt.roh.reihen||[]).forEach(function(nm){ var a=[]; for(var q=0;q<6;q++) a.push(R.n()); roh[nm]=a; });
+      wahr=opt.wahrheit?opt.wahrheit(roh):0;
+    }
     var bl=[]; for(k=0;k<K;k++) bl.push(c[k]+s[k]*d);
     var bm=Math.max.apply(null,bl), be=bl.map(function(v){ return Math.exp(v-bm); }), bt=be.reduce(function(a,b){ return a+b; },0);
     var lnp=be.map(function(v){ return Math.log(v/bt); });
     for(k=0;k<K;k++){
       var z=lnp[k];
       Object.keys(signale).forEach(function(nm){ z+=signale[nm]*f[nm]*rich[k]; });
+      z+=wahr*rich[k];
       lg.push(z); if(z>m) m=z;
     }
     var e=lg.map(function(v){ return Math.exp(v-m); }), t=e.reduce(function(a,b){ return a+b; },0), r=R.u()*t, y=0, acc=e[0];
@@ -56,7 +62,9 @@ function simulator(opt){
       if(leck[nm]!==undefined){ x[nm]=leck[nm]*(y===0?1:(y===K-1?-1:0))+R.n(); stand[nm]= opt.leckVerdeckt ? tag(datum,-2) : tag(datum,+1); }
       else { x[nm]=f[nm]; stand[nm]=tag(datum,-1); }
     });
-    zeilen.push({ x:x, y:y, r:{ id:'S'+i, liga:'Sim', datum:datum, saison:datum.slice(0,4) }, stand:stand });
+    var zeile={ x:x, y:y, r:{ id:'S'+i, liga:'Sim', datum:datum, saison:datum.slice(0,4) }, stand:stand };
+    if(roh){ rohStand={}; Object.keys(roh).forEach(function(nm){ rohStand[nm]=(opt.rohLeck&&opt.rohLeck.indexOf(nm)>=0)?tag(datum,+1):tag(datum,-1); }); zeile.roh=roh; zeile.rohStand=rohStand; }
+    zeilen.push(zeile);
   }
   return zeilen;
 }

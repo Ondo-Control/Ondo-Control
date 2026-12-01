@@ -190,6 +190,7 @@ jobs:
           node tests/t38_trainer.js
           node tests/t39_nachrichten.js
           node tests/t40_pruefstand.js
+          node tests/t41_merkmalsbau.js
 
       - name: Aenderung committen, falls vorhanden
         run: |
