@@ -59,4 +59,65 @@ function kampagne(zeilen, K, kand, g, budget, strategie, seed, opt){
   r.versucht=wahl.map(function(k){ return k.name; });
   return r;
 }
-module.exports={ gedaechtnis:gedaechtnis, waehleKandidaten:waehleKandidaten, kampagne:kampagne, beta:beta };
+/* ---------- Ohne festes Budget: alles in gelernter Reihenfolge, Alpha laeuft ab ----------
+   Reihenfolge: Thompson-Ziehung je Familie (Gedaechtnis), jeder 4. Platz Erkundung (gleiche Chance fuer alle). Der i-te Test bekommt
+   das Niveau alpha/(i(i+1)); die Summe bleibt unter alpha, GLEICH WO man aufhoert. Darum braucht es keine feste Zahl: aufhoeren
+   darf man jederzeit (Zeit, Rechenaufwand), die Aussage bleibt gueltig. Vorne in der Reihe ist es leichter, hinten schwerer. */
+function reihenfolge(kand, g, seed, erkundung){
+  var R=PS.rng(seed), rest=kand.slice(), out=[], takt=Math.max(2, Math.round(1/(erkundung===undefined?0.25:erkundung)));
+  while(rest.length){
+    var i;
+    if(out.length%takt===takt-1) i=Math.floor(R.u()*rest.length);
+    else {
+      var fam={}; rest.forEach(function(k){ if(fam[k.op]===undefined){ var h=g[k.op]||{ versuche:0, erfolge:0 }; fam[k.op]=beta(R, 1+h.erfolge, 1+h.versuche-h.erfolge); } });
+      var best=null; Object.keys(fam).forEach(function(f){ if(best===null||fam[f]>fam[best]) best=f; });
+      i=rest.findIndex(function(k){ return k.op===best; });
+    }
+    out.push(rest[i]); rest.splice(i,1);
+  }
+  return out;
+}
+function niveauFolge(n, alpha){ var a=[]; for(var i=1;i<=n;i++) a.push(alpha/(i*(i+1))); return a; }
+/* Kampagne ohne Budget. opt.maxVersuche (nur Rechenzeit, keine Statistik): spaeter abbrechen ist erlaubt. */
+function kampagneAuto(zeilen, K, kand, g, seed, opt){
+  opt=opt||{};
+  var ord=reihenfolge(kand, g, seed, opt.erkundung);
+  if(opt.maxVersuche) ord=ord.slice(0,opt.maxVersuche);
+  var r=MB.denkschleifeAuswahl(zeilen, K, ord, Object.assign({}, opt, { niveaus:niveauFolge(ord.length, 0.025) }));
+  r.versucht=ord.map(function(k){ return k.name; });
+  if(opt.grenze){     /* Nachweisgrenze am ersten und am letzten Niveau dieser Kampagne (kostet Rechenzeit) */
+    var nv=niveauFolge(ord.length, 0.025);
+    r.grenze={ erstes:nachweisgrenze(zeilen, K, nv[0], seed+1), letztes:nachweisgrenze(zeilen, K, nv[nv.length-1], seed+2) };
+  }
+  return r;
+}
+/* Nachweisgrenze durch EIGENE Probe (Pflanztest im Kern): Der Core zieht aus seinem Basismodell neue Ausgaenge, pflanzt ein
+   Zufallsmerkmal mit Wirkung s hinein und prueft, ab welchem s er es bei diesem Niveau in mindestens 80 % der Wiederholungen findet.
+   Ergebnis: kleinste nachweisbare Wirkung (Verschiebung der Log-Quote je Standardabweichung) mit den vorhandenen Spielen.
+   Keine Annahmen ueber das Fachgebiet: nur Basismerkmale und Zeitreihenfolge der Zeilen. */
+var STUFEN=[0.05,0.075,0.1,0.15,0.2,0.3,0.45,0.6,0.9];
+function nachweisgrenze(zeilen, K, niveau, seed, opt){
+  opt=opt||{};
+  var reps=opt.wiederholungen||5, basis=Object.keys(zeilen[0].x).filter(function(n){ return /^ln[A-Z]/.test(n); }).slice(0,K);
+  var rich=K===2?[1,-1]:(function(){ var a=[1]; for(var i=1;i<K-1;i++) a.push(0); a.push(-1); return a; })(), tabelle=[], gefunden=null;
+  for(var si=0; si<STUFEN.length && gefunden===null; si++){
+    var st=STUFEN[si], treffer=0;
+    for(var rep=0; rep<reps; rep++){
+      var R=PS.rng(seed*1000+si*37+rep+1);
+      var neu=zeilen.map(function(z){
+        var f=R.n(), lg=basis.map(function(b,k){ return z.x[b]+st*f*rich[k]; }), m=Math.max.apply(null,lg), e=lg.map(function(v){ return Math.exp(v-m); }), t=e.reduce(function(a,b){ return a+b; },0), r=R.u()*t, y=0, acc=e[0];
+        while(r>acc && y<K-1){ y++; acc+=e[y]; }
+        var x=Object.assign({}, z.x); x.plant=f;
+        return Object.assign({}, z, { x:x, y:y, stand:{ plant:'0000-00-00' } });
+      });
+      var res=PS.pruefeKandidaten(neu, K, [{ name:'plant' }], { versuche:1, alpha:niveau });
+      if(res.entscheidungen[0].entscheidung==='angenommen' || res.entscheidungen[0].entscheidung==='Verdacht') treffer++;
+    }
+    tabelle.push({ staerke:st, treffer:treffer, von:reps });
+    if(treffer/reps>=0.8) gefunden=st;
+  }
+  return { staerke:gefunden, tabelle:tabelle, niveau:niveau, spiele:zeilen.length };
+}
+/* Wie viele Spiele waeren noetig, um eine Wirkung s zu belegen? Die Schwelle waechst mit 1/Wurzel(n): n * (Grenze/s)^2. */
+function spieleNoetig(grenze, s){ return Math.ceil(grenze.spiele*Math.pow(grenze.staerke/s, 2)); }
+module.exports={ nachweisgrenze:nachweisgrenze, reihenfolge:reihenfolge, niveauFolge:niveauFolge, kampagneAuto:kampagneAuto, spieleNoetig:spieleNoetig, gedaechtnis:gedaechtnis, waehleKandidaten:waehleKandidaten, kampagne:kampagne, beta:beta };

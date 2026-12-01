@@ -74,7 +74,7 @@ function denkschleifeAuswahl(zeilen, K, kand, opt){
   });
   var P=opt.protokoll||PS.protokoll(), gewaehlt=[], verdacht=[], runden=[], aktuell=kand.map(function(kd){ return { name:kd.name, familie:kd.op }; });
   for(var r=1; r<=(opt.maxRunden||6) && aktuell.length; r++){
-    var res=PS.pruefeKandidaten(neu, K, aktuell, Object.assign({}, opt, { protokoll:P, alpha:0.05/Math.pow(2,r), versuche:aktuell.length, vorher:gewaehlt.slice() }));
+    var res=PS.pruefeKandidaten(neu, K, aktuell, Object.assign({}, opt, { protokoll:P, alpha:0.05/Math.pow(2,r), versuche:aktuell.length, vorher:gewaehlt.slice(), niveaus:(r===1?opt.niveaus:undefined) }));
     var ok=res.entscheidungen.filter(function(e){ return e.entscheidung==='angenommen'; });
     res.entscheidungen.forEach(function(e){ if(e.entscheidung==='Verdacht') verdacht.push(e.name); });
     runden.push({ runde:r, kandidaten:aktuell.length, huerde:res.huerde, angenommen:ok.map(function(e){ return e.name; }) });
