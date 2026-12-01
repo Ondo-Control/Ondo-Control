@@ -8,7 +8,7 @@
    Aufruf: node core/model/lagen_bericht.js
    =================================================================================== */
 var fs=require('fs'), path=require('path');
-var L=require('./lauf.js'), LA=require('./lagen.js'), LL=require('./lagen_lauf.js');
+var L=require('./lauf.js'), LA=require('./lagen.js'), FM=require('./fachmodul.js').aktiv(), LL=require('./lagen_lauf.js');
 var hier=__dirname, ZIEH=2000, START=20261116;
 var aliases=JSON.parse(fs.readFileSync(path.join(hier,'..','data','aliases.json'),'utf8'));
 var modell=JSON.parse(fs.readFileSync(path.join(hier,'generated','modell.json'),'utf8'));
@@ -16,7 +16,7 @@ var vers=JSON.parse(fs.readFileSync(path.join(hier,'versiegelt.json'),'utf8'));
 var aufst=JSON.parse(fs.readFileSync(path.join(hier,'..','data','generated','aufstellung.json'),'utf8'));
 var lagen=JSON.parse(fs.readFileSync(path.join(hier,'generated','lagen.json'),'utf8'));
 var bestand=L.bestandLaden(path.join(hier,'..','data','generated'), aliases), ST=vers.stichtag;
-var zeilen=LA.FACHMODUL.faelleBauen(bestand, modell.parameter, aufst);
+var zeilen=FM.faelleBauen(bestand, modell.parameter, aufst);
 function menge(rolle, nurAuf){ return zeilen.filter(function(z){ return (!nurAuf||z.mitAufst) && z.r.rolle===rolle && !z.r.zusatz && z.r.datum<ST; }); }
 var m=lagen.mengen.filter(function(x){ return x.menge==='mitAufstellung'; })[0];
 var lernen=menge('lernen',true), pruefen=menge('pruefen',true), holdout=menge('holdout',true);

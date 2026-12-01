@@ -8,7 +8,7 @@
    Qualitaet wird NICHT hier gemessen, sondern nur am Vorab-Archiv (prognose_archiv.js).
    =================================================================================== */
 var fs=require('fs'), path=require('path');
-var L=require('./lauf.js'), LA=require('./lagen.js'), LL=require('./lagen_lauf.js'), NL=require('./nichtlinear.js');
+var L=require('./lauf.js'), LA=require('./lagen.js'), FM=require('./fachmodul.js').aktiv(), LL=require('./lagen_lauf.js'), NL=require('./nichtlinear.js');
 function rund(x){ return Math.round(x*1e5)/1e5; }
 /* zeilen: alle Spielzeilen; gewaehlt: { menge:[gruppen] }; opt: Trainingsparameter */
 function produktion(zeilen, lagen, heute, opt){
@@ -37,7 +37,7 @@ if(require.main===module){
   var par=lies(path.join(hier,'generated','modell.json')).parameter, lagen=lies(path.join(hier,'generated','lagen.json'));
   var af=path.join(hier,'..','data','generated','aufstellung.json'), aufst=fs.existsSync(af)?lies(af):null;
   var bestand=L.bestandLaden(path.join(hier,'..','data','generated'), lies(path.join(hier,'..','data','aliases.json')));
-  var zeilen=LA.FACHMODUL.faelleBauen(bestand, par, aufst), t0=Date.now();
+  var zeilen=FM.faelleBauen(bestand, par, aufst), t0=Date.now();
   var out=produktion(zeilen, lagen, bestand.heute), pf=path.join(hier,'generated','lagen_produktion.json');
   var alt=fs.existsSync(pf)?lies(pf):{ verlauf:[] }, verlauf=alt.verlauf||[];
   out.forEach(function(o){ var v=verlauf.filter(function(x){ return x.menge===o.menge; }); var letzt=v[v.length-1];

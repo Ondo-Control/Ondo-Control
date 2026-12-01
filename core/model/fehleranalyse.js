@@ -8,7 +8,7 @@
    der Name der fehlenden Information kommt aus dem Katalog (spaeter: Anfrage an die KIs ueber den Core), nicht aus den Zahlen.
    Reine Funktion, keine Uhr, kein Netz.
    =================================================================================== */
-var LA=require('./lagen.js');
+var LA=require('./lagen.js'), FM=require('./fachmodul.js').aktiv();
 var KANDIDATEN={
   dPpg3:'Form', dPpg5:'Form', dPpg10:'Form', dGd5:'Form', dGd10:'Form', dOrt:'Heim-/Auswaertsstaerke', dRuhe:'Terminlast (Pausen)', dSaisonPpg:'Saisonstand', dSaisonGd:'Saisonstand',
   dElo:'Staerke', tempo10:'Torniveau', dSerieU:'Serien', dSerieS:'Serien', dLast7:'Terminlast', dLast14:'Terminlast', dLast21:'Terminlast', dGf10:'Angriff/Abwehr', dGa10:'Angriff/Abwehr',
@@ -36,7 +36,7 @@ function analysieren(zeilen, lernstand, opt){
     dims.push({ name:n, art:'zahl', f:function(s){ var v=s.z.x[n], b=0; while(b<eindeutig.length && v>=eindeutig[b]) b++; return n+' Stufe '+(b+1)+'/'+(eindeutig.length+1)+(b===0?' (niedrigste)':b===eindeutig.length?' (hoechste)':''); } });
   });
   /* Bereich, Oberbereich und Zeitgruppe kommen vom Fachmodul (Fussball: Liga, Land, Saison); der Kern kennt nur die Rollen */
-  LA.FACHMODUL.felder.schnitte.forEach(function(sc){ dims.push({ name:sc.name, art:'kat', f:function(s){ return sc.text+sc.wert(s.z.r); } }); });
+  FM.felder.schnitte.forEach(function(sc){ dims.push({ name:sc.name, art:'kat', f:function(s){ return sc.text+sc.wert(s.z.r); } }); });
   dims.push({ name:'monat', art:'kat', f:function(s){ return 'Monat '+s.z.r.datum.slice(5,7); } });
   dims.push({ name:'wochentag', art:'kat', f:function(s){ return 'Wochentag '+new Date(s.z.r.datum+'T00:00:00Z').getUTCDay(); } });
   var schnitte={};
@@ -65,7 +65,7 @@ if(require.main===module){
   var fs=require('fs'), path=require('path'), hier=__dirname, lies=function(p){ return JSON.parse(fs.readFileSync(p,'utf8')); };
   var L=require('./lauf.js'), aliases=lies(path.join(hier,'..','data','aliases.json')), vers=lies(path.join(hier,'versiegelt.json'));
   var par=lies(path.join(hier,'generated','modell.json')).parameter, lg=lies(path.join(hier,'generated','lagen.json'));
-  var bestand=L.bestandLaden(path.join(hier,'..','data','generated'), aliases), zeilen=LA.FACHMODUL.faelleBauen(bestand, par, null);
+  var bestand=L.bestandLaden(path.join(hier,'..','data','generated'), aliases), zeilen=FM.faelleBauen(bestand, par, null);
   var pruefen=zeilen.filter(function(z){ return z.r.rolle==='pruefen' && !z.r.zusatz && z.r.datum<vers.stichtag; });
   var alle=lg.mengen.filter(function(m){ return m.menge==='alle'; })[0];
   var e=analysieren(pruefen, alle.lernstand);

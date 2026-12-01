@@ -15,7 +15,7 @@
    Kein Netz, kein Schluessel, keine Uhr.
    =================================================================================== */
 var fs=require('fs'), path=require('path');
-var L=require('./lauf.js'), LA=require('./lagen.js'), NL=require('./nichtlinear.js');
+var L=require('./lauf.js'), LA=require('./lagen.js'), FM=require('./fachmodul.js').aktiv(), NL=require('./nichtlinear.js');
 
 /* Huerde: einseitiger Test, Alpha 5 % geteilt durch die Zahl ALLER geprueften Ideen in ideen.json
    (Bonferroni, strenger als Holm; jede Vorprobe zaehlt). Je mehr Ideen, desto hoeher die Huerde. */
@@ -94,15 +94,15 @@ function nichtlinear(name, lernen, pruefen, kandidaten, gewaehlt, opt){
    spaeter auf den Lernstand der Menge 'alle' zurueck. */
 function lauf(bestand, par, stichtag, opt, aufst){
   opt=opt||TRAINING;
-  var zeilen=LA.FACHMODUL.faelleBauen(bestand, par, aufst);
+  var zeilen=FM.faelleBauen(bestand, par, aufst);
   var lernen=zeilen.filter(function(z){ return z.r.rolle==='lernen' && !z.r.zusatz && z.r.datum<stichtag; });
   var pruefen=zeilen.filter(function(z){ return z.r.rolle==='pruefen' && !z.r.zusatz && z.r.datum<stichtag; });
   sperre([lernen, pruefen], stichtag);
-  var mengen=[ waehle('alle', lernen, pruefen, LA.FACHMODUL.gruppen, opt) ];
-  mengen[0].nichtlinear=nichtlinear('alle', lernen, pruefen, LA.FACHMODUL.gruppen, mengen[0].gewaehlt, opt);
+  var mengen=[ waehle('alle', lernen, pruefen, FM.gruppen, opt) ];
+  mengen[0].nichtlinear=nichtlinear('alle', lernen, pruefen, FM.gruppen, mengen[0].gewaehlt, opt);
   if(aufst){
     var la=lernen.filter(function(z){ return z.mitAufst; }), pa=pruefen.filter(function(z){ return z.mitAufst; });
-    if(la.length && pa.length){ var ma=waehle('mitAufstellung', la, pa, LA.FACHMODUL.gruppenMitZusatz, opt); ma.nichtlinear=nichtlinear('mitAufstellung', la, pa, LA.FACHMODUL.gruppenMitZusatz, ma.gewaehlt, opt); mengen.push(ma); }
+    if(la.length && pa.length){ var ma=waehle('mitAufstellung', la, pa, FM.gruppenMitZusatz, opt); ma.nichtlinear=nichtlinear('mitAufstellung', la, pa, FM.gruppenMitZusatz, ma.gewaehlt, opt); mengen.push(ma); }
   }
   var versuche=[]; mengen.forEach(function(m){ m.versuche.forEach(function(v){ versuche.push(v); }); });
   return { schema:2, stichtag:stichtag, huerde:HUERDE, zaehlerVersuche:versuche.length, mengen:mengen,

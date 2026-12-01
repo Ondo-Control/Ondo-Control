@@ -7,7 +7,7 @@
    Aufruf: node core/model/lagen_holdout.js
    =================================================================================== */
 var fs=require('fs'), path=require('path');
-var L=require('./lauf.js'), LA=require('./lagen.js'), LL=require('./lagen_lauf.js');
+var L=require('./lauf.js'), LA=require('./lagen.js'), FM=require('./fachmodul.js').aktiv(), LL=require('./lagen_lauf.js');
 var KENNUNG='aufst-holdout-2';   /* Pipeline v2; der Blick 1 (Pipeline v1) steht in versiegelt.json */
 var hier=__dirname;
 var vpfad=path.join(hier,'versiegelt.json'), vers=JSON.parse(fs.readFileSync(vpfad,'utf8'));
@@ -17,7 +17,7 @@ var modell=JSON.parse(fs.readFileSync(path.join(hier,'generated','modell.json'),
 var aufst=JSON.parse(fs.readFileSync(path.join(hier,'..','data','generated','aufstellung.json'),'utf8'));
 var lagen=JSON.parse(fs.readFileSync(path.join(hier,'generated','lagen.json'),'utf8'));
 var bestand=L.bestandLaden(path.join(hier,'..','data','generated'), aliases);
-var zeilen=LA.FACHMODUL.faelleBauen(bestand, modell.parameter, aufst), ST=vers.stichtag;
+var zeilen=FM.faelleBauen(bestand, modell.parameter, aufst), ST=vers.stichtag;
 var lernen=zeilen.filter(function(z){ return z.mitAufst && z.r.rolle==='lernen' && !z.r.zusatz && z.r.datum<ST; });
 var pruefen=zeilen.filter(function(z){ return z.mitAufst && z.r.rolle==='pruefen' && !z.r.zusatz && z.r.datum<ST; });
 var holdout=zeilen.filter(function(z){ return z.mitAufst && z.r.rolle==='holdout' && !z.r.zusatz && z.r.datum<ST; });
