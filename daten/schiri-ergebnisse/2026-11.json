@@ -3756,6 +3756,66 @@
    "torGast": 1,
    "quelle": "football-data.org",
    "halbzeit": "0:0"
+  },
+  {
+   "datum": "2026-11-30",
+   "anpfiff": "19:45",
+   "wettbewerb": "Serie A",
+   "heim": "Cagliari Calcio",
+   "gast": "AC Milan",
+   "status": "FT",
+   "torHeim": 0,
+   "torGast": 1,
+   "quelle": "football-data.org",
+   "halbzeit": "0:1"
+  },
+  {
+   "datum": "2026-11-30",
+   "anpfiff": "20:15",
+   "wettbewerb": "Primeira Liga",
+   "heim": "Casa Pia AC",
+   "gast": "Sporting Clube de Braga",
+   "status": "FT",
+   "torHeim": 1,
+   "torGast": 1,
+   "quelle": "football-data.org",
+   "halbzeit": "1:0"
+  },
+  {
+   "datum": "2026-11-30",
+   "anpfiff": "20:00",
+   "wettbewerb": "Primera Division",
+   "heim": "RCD Espanyol de Barcelona",
+   "gast": "Getafe CF",
+   "status": "FT",
+   "torHeim": 0,
+   "torGast": 0,
+   "quelle": "football-data.org",
+   "halbzeit": "0:0"
+  },
+  {
+   "datum": "2026-11-30",
+   "anpfiff": "20:15",
+   "wettbewerb": "Primeira Liga",
+   "heim": "Sport Lisboa e Benfica",
+   "gast": "FC Famalicão",
+   "status": "FT",
+   "torHeim": 4,
+   "torGast": 0,
+   "quelle": "football-data.org",
+   "halbzeit": "1:0"
+  },
+  {
+   "datum": "2026-11-30",
+   "anpfiff": "17:30",
+   "wettbewerb": "Serie A",
+   "heim": "US Lecce",
+   "gast": "Atalanta BC",
+   "status": "FT",
+   "torHeim": 1,
+   "torGast": 2,
+   "quelle": "football-data.org",
+   "halbzeit": "1:2"
   }
  ]
 }
