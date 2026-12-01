@@ -37,7 +37,7 @@ if(require.main===module){
   var par=lies(path.join(hier,'generated','modell.json')).parameter, lagen=lies(path.join(hier,'generated','lagen.json'));
   var af=path.join(hier,'..','data','generated','aufstellung.json'), aufst=fs.existsSync(af)?lies(af):null;
   var bestand=L.bestandLaden(path.join(hier,'..','data','generated'), lies(path.join(hier,'..','data','aliases.json')));
-  var zeilen=LA.zeilenBauen(bestand, par, aufst), t0=Date.now();
+  var zeilen=LA.FACHMODUL.faelleBauen(bestand, par, aufst), t0=Date.now();
   var out=produktion(zeilen, lagen, bestand.heute), pf=path.join(hier,'generated','lagen_produktion.json');
   var alt=fs.existsSync(pf)?lies(pf):{ verlauf:[] }, verlauf=alt.verlauf||[];
   out.forEach(function(o){ var v=verlauf.filter(function(x){ return x.menge===o.menge; }); var letzt=v[v.length-1];

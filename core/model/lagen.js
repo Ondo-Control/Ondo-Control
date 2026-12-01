@@ -401,6 +401,18 @@ function vergleich(zeilen, va, vb){
   return { n:N, spieltage:ls.length, differenz:m, standardfehler:se };
 }
 
-module.exports={ FELDER:FELDER, GRUNDVORHERSAGE:GRUNDVORHERSAGE, startLernstand:startLernstand, zeilenKommend:zeilenKommend, vorhersageMitFallback:vorhersageMitFallback, blockBootstrap:blockBootstrap, vorhersageGeprueft:vorhersageGeprueft, GRUPPEN_AUFST:GRUPPEN_AUFST, MERKMALE:MERKMALE, GRUPPEN:GRUPPEN, zeilenFuerLand:zeilenFuerLand, zeilenBauen:zeilenBauen,
+/* Das Fachmodul als ein Paket: alles, was der Kern von einem Fachgebiet braucht (siehe claude/ondo-core-kern-schnittstelle.md).
+   Fussball ist das erste Fachmodul. Der Kern (lagen_lauf, kriterien, fehleranalyse, Bericht, Holdout) liest nur dieses Paket. */
+var FACHMODUL = {
+  name: 'fussball',
+  felder: FELDER,                              /* Bereich, Oberbereich, Zeitgruppe */
+  grundvorhersage: GRUNDVORHERSAGE,            /* Basismerkmale je Klasse */
+  startLernstand: startLernstand,
+  merkmale: MERKMALE,                          /* Merkmalsnamen je Gruppe */
+  gruppen: GRUPPEN,                            /* waehlbare Gruppen, alle Faelle */
+  gruppenMitZusatz: GRUPPEN_AUFST,             /* zusaetzlich waehlbar, wo Zusatzdaten vorliegen */
+  faelleBauen: zeilenBauen                     /* Rohdaten -> Faelle { r, x, y } */
+};
+module.exports={ FACHMODUL:FACHMODUL, FELDER:FELDER, GRUNDVORHERSAGE:GRUNDVORHERSAGE, startLernstand:startLernstand, zeilenKommend:zeilenKommend, vorhersageMitFallback:vorhersageMitFallback, blockBootstrap:blockBootstrap, vorhersageGeprueft:vorhersageGeprueft, GRUPPEN_AUFST:GRUPPEN_AUFST, MERKMALE:MERKMALE, GRUPPEN:GRUPPEN, zeilenFuerLand:zeilenFuerLand, zeilenBauen:zeilenBauen,
   namenVon:namenVon, trainieren:trainieren, vorhersage:vorhersage, verlusteAuf:verlusteAuf, vergleich:vergleich,
   pruefsumme:pruefsumme, wahrsch:wahrsch };

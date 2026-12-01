@@ -36,14 +36,14 @@ var OFFEN=[
 /* lagen: Inhalt von generated/lagen.json -> Katalog */
 function bauen(lagen){
   var eintraege=[];
-  LA.GRUPPEN_AUFST.forEach(function(g){
+  LA.FACHMODUL.gruppenMitZusatz.forEach(function(g){
     var info=GRUPPEN_INFO[g]||[g,'unbekannt'], mengen={}, aktiv=false;
     lagen.mengen.forEach(function(m){
       var v=(m.versuche||[]).filter(function(x){ return x.gruppe===g && x.schritt===1; })[0];
       if(v) mengen[m.menge]={ z:v.z, vorsprung:v.vorsprung, besteHuerde:v.besteHuerde };
       if((m.gewaehlt||[]).indexOf(g)>=0) aktiv=true;
     });
-    eintraege.push({ name:info[0], gruppe:g, quelle:info[1], status:aktiv?'aktiv':'geprueft', messung:mengen, merkmale:LA.MERKMALE[g], huerde:lagen.huerde });
+    eintraege.push({ name:info[0], gruppe:g, quelle:info[1], status:aktiv?'aktiv':'geprueft', messung:mengen, merkmale:LA.FACHMODUL.merkmale[g], huerde:lagen.huerde });
   });
   OFFEN.forEach(function(o){ eintraege.push({ name:o[0], gruppe:null, quelle:o[2], status:o[1], messung:{}, merkmale:[], huerde:lagen.huerde }); });
   var zaehl={}; eintraege.forEach(function(e){ zaehl[e.status]=(zaehl[e.status]||0)+1; });
@@ -54,7 +54,7 @@ function bauen(lagen){
 /* Konsistenz: Status passt zu lagen.json; jede waehlbare Gruppe steht im Katalog; offene haben keine Messung. Rueckgabe: Liste der Fehler. */
 function pruefe(katalog, lagen){
   var f=[], gew={}; lagen.mengen.forEach(function(m){ (m.gewaehlt||[]).forEach(function(g){ gew[g]=1; }); });
-  LA.GRUPPEN_AUFST.forEach(function(g){ var e=katalog.kriterien.filter(function(k){ return k.gruppe===g; })[0]; if(!e) f.push('Gruppe fehlt im Katalog: '+g); else if((e.status==='aktiv')!==!!gew[g]) f.push('Status passt nicht zu lagen.json: '+g); });
+  LA.FACHMODUL.gruppenMitZusatz.forEach(function(g){ var e=katalog.kriterien.filter(function(k){ return k.gruppe===g; })[0]; if(!e) f.push('Gruppe fehlt im Katalog: '+g); else if((e.status==='aktiv')!==!!gew[g]) f.push('Status passt nicht zu lagen.json: '+g); });
   katalog.kriterien.forEach(function(k){ if(!k.gruppe && Object.keys(k.messung).length) f.push('offenes Kriterium mit Messung: '+k.name); });
   return f;
 }

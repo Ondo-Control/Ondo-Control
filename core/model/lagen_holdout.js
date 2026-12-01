@@ -17,7 +17,7 @@ var modell=JSON.parse(fs.readFileSync(path.join(hier,'generated','modell.json'),
 var aufst=JSON.parse(fs.readFileSync(path.join(hier,'..','data','generated','aufstellung.json'),'utf8'));
 var lagen=JSON.parse(fs.readFileSync(path.join(hier,'generated','lagen.json'),'utf8'));
 var bestand=L.bestandLaden(path.join(hier,'..','data','generated'), aliases);
-var zeilen=LA.zeilenBauen(bestand, modell.parameter, aufst), ST=vers.stichtag;
+var zeilen=LA.FACHMODUL.faelleBauen(bestand, modell.parameter, aufst), ST=vers.stichtag;
 var lernen=zeilen.filter(function(z){ return z.mitAufst && z.r.rolle==='lernen' && !z.r.zusatz && z.r.datum<ST; });
 var pruefen=zeilen.filter(function(z){ return z.mitAufst && z.r.rolle==='pruefen' && !z.r.zusatz && z.r.datum<ST; });
 var holdout=zeilen.filter(function(z){ return z.mitAufst && z.r.rolle==='holdout' && !z.r.zusatz && z.r.datum<ST; });
