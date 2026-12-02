@@ -8,7 +8,7 @@
    Dieses Modul ruft selbst nichts auf: Google und KI werden als Beschaffer-Funktionen hineingereicht (Schluessel liegen nur
    in der App bzw. in den GitHub-Geheimnissen). Faellt ein Beschaffer aus, laeuft der Core mit seinem Tipp weiter.
    =================================================================================== */
-var PS=require('./pruefstand.js'), B=require('./merkmalsbau.js'), KA=require('./kriterien_anfrage.js');
+var PS=require('./pruefstand.js'), B=require('./merkmalsbau.js'), KA=require('./kriterien_anfrage.js'), LE=require('./lernen.js');
 var POSITIV=['cc0','cc by 4 0','odc by','pddl','public domain'];
 var MAX=10;
 function norm(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
@@ -43,13 +43,31 @@ function ausGoogle(treffer){
   return { hinweise:h, abgelehnt:abg };
 }
 /* beschaffer: [{ name, art:'ki'|'google', holen:function(frageText) -> Text bzw. Trefferliste (auch Promise) }] */
+/* Quellen-Gedaechtnis: je Quelle Versuche (Hinweis geprueft) und Erfolge (Merkmal gewaehlt). Rein, ohne Speicher. */
+function merkeQuellen(g, hinweis, gewaehlt){
+  var n=JSON.parse(JSON.stringify(g||{}));
+  (hinweis.genanntVon||[]).forEach(function(q){ if(!n[q]) n[q]={ versuche:0, erfolge:0 }; n[q].versuche++; if(gewaehlt) n[q].erfolge++; });
+  return n;
+}
+/* Reihenfolge der Beschaffer: nach gelerntem Erfolg (Thompson, fester Startwert); im Sparmodus kommen KIs immer nach den freien Quellen */
+function ordneBeschaffer(beschaffer, g, seed, sparmodus){
+  var R=PS.rng(seed||1), m=beschaffer.map(function(b,i){ var h=(g&&g[b.name])||{ versuche:0, erfolge:0 }; return { b:b, i:i, w:LE.beta(R,1+h.erfolge,1+h.versuche-h.erfolge) }; });
+  m.sort(function(x,y){ if(sparmodus){ var kx=x.b.art==='ki'?1:0, ky=y.b.art==='ki'?1:0; if(kx!==ky) return kx-ky; } return (y.w-x.w)||(x.i-y.i); });
+  return m.map(function(x){ return x.b; });
+}
+/* brauchbar = Lizenz maschinell aus der Positivliste bestaetigt und kein reiner Literaturhinweis */
+function brauchbar(h){ return !h.nurLiteratur && lizenzOk(h.lizenzBehauptet); }
 async function beschaffen(auftraege, beschaffer, ctx, opt){
-  opt=opt||{}; var Q=opt.protokoll||PS.protokoll(), alle={}, abgelehnt=[], fehler=[];
+  opt=opt||{}; var Q=opt.protokoll||PS.protokoll(), alle={}, abgelehnt=[], fehler=[], uebersprungen=[];
+  if(opt.gedaechtnis || opt.sparmodus) beschaffer=ordneBeschaffer(beschaffer, opt.gedaechtnis, opt.seed, opt.sparmodus);
   var bekannt={}; (ctx&&ctx.bekannt||[]).forEach(function(b){ bekannt[norm(b)]=1; });
   for(var i=0;i<auftraege.length;i++){
     var text=anfrage(auftraege[i], ctx);
     for(var j=0;j<beschaffer.length;j++){
-      var b=beschaffer[j], id=Q.registriere({ name:'anfrage#'+i+'@'+b.name, art:b.art });
+      var b=beschaffer[j];
+      /* Sparmodus: KI nur, wenn die freien Quellen fuer DIESEN Auftrag nichts Brauchbares geliefert haben */
+      if(opt.sparmodus && b.art==='ki' && Object.keys(alle).some(function(k){ return alle[k].auftrag===i && brauchbar(alle[k]); })){ uebersprungen.push({ beschaffer:b.name, auftrag:i, grund:'freie Quellen haben schon Brauchbares geliefert' }); continue; }
+      var id=Q.registriere({ name:'anfrage#'+i+'@'+b.name, art:b.art });
       var ant, erg;
       try{ ant=await b.holen(text, auftraege[i], ctx); erg=b.art==='ki'?ausKI(ant):ausGoogle(ant); }
       catch(e){ fehler.push({ beschaffer:b.name, fehler:String(e&&e.message||e) }); Q.ergebnis(id,{ entscheidung:'fehler' }); continue; }
@@ -58,7 +76,7 @@ async function beschaffen(auftraege, beschaffer, ctx, opt){
       erg.hinweise.forEach(function(h){
         if(bekannt[norm(h.name)]) return abgelehnt.push({ beschaffer:b.name, name:h.name, grund:'schon bekannt' });
         var key=norm(h.quelle);
-        if(!alle[key]) alle[key]=Object.assign({ status:'hinweis', genanntVon:[], felder:[] }, h);
+        if(!alle[key]) alle[key]=Object.assign({ status:'hinweis', genanntVon:[], felder:[], auftrag:i }, h);
         if(alle[key].genanntVon.indexOf(b.name)<0) alle[key].genanntVon.push(b.name);
         h.felder.forEach(function(f){ if(alle[key].felder.indexOf(f)<0) alle[key].felder.push(f); });
         if(!alle[key].lizenzBehauptet && h.lizenzBehauptet) alle[key].lizenzBehauptet=h.lizenzBehauptet;
@@ -66,7 +84,7 @@ async function beschaffen(auftraege, beschaffer, ctx, opt){
     }
   }
   var liste=Object.keys(alle).map(function(k){ var h=alle[k]; h.mehrfach=h.genanntVon.length>1; return h; });
-  return { hinweise:liste, abgelehnt:abgelehnt, fehler:fehler, protokoll:Q };
+  return { hinweise:liste, abgelehnt:abgelehnt, fehler:fehler, uebersprungen:uebersprungen, protokoll:Q };
 }
 /* Lizenz auf der Seite selbst nachlesen: behauptete Lizenz muss im Seitentext stehen und in der Positivliste sein */
 function lizenzPruefen(hinweis, seitenText){
@@ -86,4 +104,4 @@ function bewerten(hinweis, zeilen, K, reihen, opt){
 }
 /* kurzes Suchwort aus Auftrag und Fachgebiet (ctx.suchwoerter vom Fachmodul hat Vorrang) */
 function suchwort(auftrag, ctx){ ctx=ctx||{}; return (ctx.suchwoerter&&ctx.suchwoerter.length?ctx.suchwoerter.join(' '):String(ctx.fachgebiet||'')+' '+String(auftrag&&auftrag.schnitt||'')).trim().slice(0,100); }
-module.exports={ suchwort:suchwort, kanon:kanon, POSITIV:POSITIV, lizenzOk:lizenzOk, anfrage:anfrage, ausKI:ausKI, ausGoogle:ausGoogle, beschaffen:beschaffen, lizenzPruefen:lizenzPruefen, bewerten:bewerten };
+module.exports={ merkeQuellen:merkeQuellen, ordneBeschaffer:ordneBeschaffer, brauchbar:brauchbar, suchwort:suchwort, kanon:kanon, POSITIV:POSITIV, lizenzOk:lizenzOk, anfrage:anfrage, ausKI:ausKI, ausGoogle:ausGoogle, beschaffen:beschaffen, lizenzPruefen:lizenzPruefen, bewerten:bewerten };
