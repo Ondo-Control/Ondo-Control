@@ -12,7 +12,10 @@ var PS=require('./pruefstand.js'), B=require('./merkmalsbau.js'), KA=require('./
 var POSITIV=['cc0','cc by 4 0','odc by','pddl','public domain'];
 var MAX=10;
 function norm(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
-function lizenzOk(l){ var n=norm(l); return POSITIV.some(function(p){ return n===p || n===p.replace(/ /g,' ') ; }); }
+function lizenzOk(l){ var n=kanon(l); return POSITIV.indexOf(n)>=0; }
+/* maschinenlesbare Lizenzkennungen (Zenodo, GitHub/SPDX) auf die Positivliste abbilden */
+var KENNUNG={ 'cc zero':'cc0','cc0 1 0':'cc0','cc by 4 0':'cc by 4 0','cc by 4 0 international':'cc by 4 0','odc by 1 0':'odc by','pddl 1 0':'pddl' };
+function kanon(l){ var n=norm(l); return KENNUNG[n]||n; }
 function feldName(s){ return typeof s==='string' && /^[A-Za-z][A-Za-z0-9_]{0,40}$/.test(s); }
 
 /* Beschaffungsauftrag aus Stufe 3 -> Frage ohne Fussball-Wissen; Fachgebiet kommt als Text */
@@ -33,7 +36,9 @@ function ausKI(text){
 function ausGoogle(treffer){
   var h=[], abg=[]; (Array.isArray(treffer)?treffer:[]).slice(0,MAX).forEach(function(t){
     if(!t || typeof t.link!=='string' || !/^https:\/\/[^\s]+$/.test(t.link)) return abg.push({ name:(t&&t.title)||'(ohne Titel)', grund:'keine https-Quelle' });
-    h.push({ name:String(t.title||t.link).slice(0,300), quelle:t.link.slice(0,300), lizenzBehauptet:'', felder:[], merkmal:String(t.snippet||'').slice(0,300) });
+    var lz=typeof t.lizenz==='string'?t.lizenz.trim():'';
+    if(lz && !lizenzOk(lz)) return abg.push({ name:String(t.title||t.link).slice(0,300), grund:'Lizenz nicht in der Positivliste ('+lz.slice(0,40)+')' });
+    h.push({ name:String(t.title||t.link).slice(0,300), quelle:t.link.slice(0,300), lizenzBehauptet:lz, felder:[], merkmal:String(t.snippet||'').slice(0,300), nurLiteratur:t.nurLiteratur===true });
   });
   return { hinweise:h, abgelehnt:abg };
 }
@@ -46,7 +51,7 @@ async function beschaffen(auftraege, beschaffer, ctx, opt){
     for(var j=0;j<beschaffer.length;j++){
       var b=beschaffer[j], id=Q.registriere({ name:'anfrage#'+i+'@'+b.name, art:b.art });
       var ant, erg;
-      try{ ant=await b.holen(text); erg=b.art==='google'?ausGoogle(ant):ausKI(ant); }
+      try{ ant=await b.holen(text, auftraege[i], ctx); erg=b.art==='ki'?ausKI(ant):ausGoogle(ant); }
       catch(e){ fehler.push({ beschaffer:b.name, fehler:String(e&&e.message||e) }); Q.ergebnis(id,{ entscheidung:'fehler' }); continue; }
       Q.ergebnis(id,{ entscheidung:'antwort', anzahl:erg.hinweise.length });
       erg.abgelehnt.forEach(function(a){ abgelehnt.push(Object.assign({ beschaffer:b.name }, a)); });
@@ -65,17 +70,20 @@ async function beschaffen(auftraege, beschaffer, ctx, opt){
 }
 /* Lizenz auf der Seite selbst nachlesen: behauptete Lizenz muss im Seitentext stehen und in der Positivliste sein */
 function lizenzPruefen(hinweis, seitenText){
-  var t=norm(seitenText), pos=POSITIV.filter(function(p){ return (' '+t+' ').indexOf(' '+p+' ')>=0; });
-  var beh=norm(hinweis.lizenzBehauptet);
+  var t=norm(seitenText).replace(/cc zero/g,'cc0'), pos=POSITIV.filter(function(p){ return (' '+t+' ').indexOf(' '+p+' ')>=0; });
+  var beh=kanon(hinweis.lizenzBehauptet);
   if(!pos.length) return { ok:false, grund:'auf der Seite steht keine Lizenz aus der Positivliste' };
   if(beh && pos.indexOf(beh)<0) return { ok:false, grund:'behauptete Lizenz steht nicht auf der Seite' };
   return { ok:true, lizenz:beh||pos[0] };
 }
 /* Nachdem ein Mensch die Daten per Pull-Request aufgenommen hat: gleiche Pruefung wie jedes Merkmal */
 function bewerten(hinweis, zeilen, K, reihen, opt){
+  if(hinweis.nurLiteratur) return { gewaehlt:[], grund:'nur Literaturhinweis, keine Daten' };
   if(!hinweis.felder.length) return { gewaehlt:[], grund:'keine Rohfelder genannt' };
   var kand=B.erzeuge(hinweis.felder, reihen||[]);
   var r=B.denkschleifeAuswahl(zeilen, K, kand, opt||{});
   return { gewaehlt:r.gewaehlt, runden:r.runden, protokoll:r.protokoll };
 }
-module.exports={ POSITIV:POSITIV, lizenzOk:lizenzOk, anfrage:anfrage, ausKI:ausKI, ausGoogle:ausGoogle, beschaffen:beschaffen, lizenzPruefen:lizenzPruefen, bewerten:bewerten };
+/* kurzes Suchwort aus Auftrag und Fachgebiet (ctx.suchwoerter vom Fachmodul hat Vorrang) */
+function suchwort(auftrag, ctx){ ctx=ctx||{}; return (ctx.suchwoerter&&ctx.suchwoerter.length?ctx.suchwoerter.join(' '):String(ctx.fachgebiet||'')+' '+String(auftrag&&auftrag.schnitt||'')).trim().slice(0,100); }
+module.exports={ suchwort:suchwort, kanon:kanon, POSITIV:POSITIV, lizenzOk:lizenzOk, anfrage:anfrage, ausKI:ausKI, ausGoogle:ausGoogle, beschaffen:beschaffen, lizenzPruefen:lizenzPruefen, bewerten:bewerten };
