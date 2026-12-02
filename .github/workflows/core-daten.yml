@@ -195,6 +195,7 @@ jobs:
           node tests/t43_ohne_budget.js
           node tests/t44_luecken.js
           node tests/t45_unsicherheit.js
+          node tests/t46_wissen_holen.js
 
       - name: Aenderung committen, falls vorhanden
         run: |
