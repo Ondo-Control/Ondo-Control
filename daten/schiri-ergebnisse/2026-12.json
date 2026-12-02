@@ -1,0 +1,17 @@
+{
+ "hinweis": "Automatisch erzeugt, Backlog-Punkt 9. Nicht von Hand bearbeiten.",
+ "spiele": [
+  {
+   "datum": "2026-12-01",
+   "anpfiff": "20:00",
+   "wettbewerb": "Premier League",
+   "heim": "Coventry City FC",
+   "gast": "Ipswich Town FC",
+   "status": "FT",
+   "torHeim": 2,
+   "torGast": 0,
+   "quelle": "football-data.org",
+   "halbzeit": "1:0"
+  }
+ ]
+}
