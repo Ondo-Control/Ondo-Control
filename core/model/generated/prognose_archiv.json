@@ -3068,7 +3068,13 @@
     0.27,
     0.53
    ],
-   "tipp": "Auswaertssieg"
+   "tipp": "Auswaertssieg",
+   "ergebnis": {
+    "tore": "1:1",
+    "ausgang": "Remis",
+    "verlust": 1.3093,
+    "treffer": false
+   }
   },
   "pt.1|2026-11-30|benficaelisboasport|famalicao": {
    "liga": "pt.1",
@@ -3083,7 +3089,13 @@
     0.208,
     0.141
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "4:0",
+    "ausgang": "Heimsieg",
+    "verlust": 0.4292,
+    "treffer": true
+   }
   },
   "en.1|2026-12-02|bournemouth|albionbrightonhove": {
    "liga": "en.1",
@@ -4404,13 +4416,193 @@
     0.048
    ],
    "tipp": "Heimsieg"
+  },
+  "en.2|2026-12-08|birminghamcity|watford": {
+   "liga": "en.2",
+   "datum": "2026-12-08",
+   "heim": "Birmingham City FC",
+   "gast": "Watford FC",
+   "erstelltAm": "2026-12-02",
+   "modellStand": "2026-12-01",
+   "lagenStand": "Produktion alle 6d5e6a08 (68992 Spiele bis 2026-12-01), kein Merkmalsgewinn",
+   "p": [
+    0.664,
+    0.218,
+    0.118
+   ],
+   "tipp": "Heimsieg"
+  },
+  "en.2|2026-12-08|blackburnrovers|citynorwich": {
+   "liga": "en.2",
+   "datum": "2026-12-08",
+   "heim": "Blackburn Rovers FC",
+   "gast": "Norwich City FC",
+   "erstelltAm": "2026-12-02",
+   "modellStand": "2026-12-01",
+   "lagenStand": "Produktion alle 6d5e6a08 (68992 Spiele bis 2026-12-01), kein Merkmalsgewinn",
+   "p": [
+    0.326,
+    0.263,
+    0.411
+   ],
+   "tipp": "Auswaertssieg"
+  },
+  "en.2|2026-12-08|millwall|sheffieldunited": {
+   "liga": "en.2",
+   "datum": "2026-12-08",
+   "heim": "Millwall FC",
+   "gast": "Sheffield United FC",
+   "erstelltAm": "2026-12-02",
+   "modellStand": "2026-12-01",
+   "lagenStand": "Produktion alle 6d5e6a08 (68992 Spiele bis 2026-12-01), kein Merkmalsgewinn",
+   "p": [
+    0.373,
+    0.263,
+    0.364
+   ],
+   "tipp": "Heimsieg"
+  },
+  "en.2|2026-12-08|parkqueensrangers|wandererswolverhampton": {
+   "liga": "en.2",
+   "datum": "2026-12-08",
+   "heim": "Queens Park Rangers FC",
+   "gast": "Wolverhampton Wanderers FC",
+   "erstelltAm": "2026-12-02",
+   "modellStand": "2026-12-01",
+   "lagenStand": "Produktion alle 6d5e6a08 (68992 Spiele bis 2026-12-01), kein Merkmalsgewinn",
+   "p": [
+    0.364,
+    0.274,
+    0.361
+   ],
+   "tipp": "Heimsieg"
+  },
+  "en.2|2026-12-08|cityswansea|boltonwanderers": {
+   "liga": "en.2",
+   "datum": "2026-12-08",
+   "heim": "Swansea City AFC",
+   "gast": "Bolton Wanderers FC",
+   "erstelltAm": "2026-12-02",
+   "modellStand": "2026-12-01",
+   "lagenStand": "Produktion alle 6d5e6a08 (68992 Spiele bis 2026-12-01), kein Merkmalsgewinn",
+   "p": [
+    0.625,
+    0.202,
+    0.173
+   ],
+   "tipp": "Heimsieg"
+  },
+  "en.2|2026-12-08|albionbromwichwest|cardiffcity": {
+   "liga": "en.2",
+   "datum": "2026-12-08",
+   "heim": "West Bromwich Albion FC",
+   "gast": "Cardiff City FC",
+   "erstelltAm": "2026-12-02",
+   "modellStand": "2026-12-01",
+   "lagenStand": "Produktion alle 6d5e6a08 (68992 Spiele bis 2026-12-01), kein Merkmalsgewinn",
+   "p": [
+    0.583,
+    0.225,
+    0.192
+   ],
+   "tipp": "Heimsieg"
+  },
+  "en.2|2026-12-08|hamunitedwest|middlesbrough": {
+   "liga": "en.2",
+   "datum": "2026-12-08",
+   "heim": "West Ham United FC",
+   "gast": "Middlesbrough FC",
+   "erstelltAm": "2026-12-02",
+   "modellStand": "2026-12-01",
+   "lagenStand": "Produktion alle 6d5e6a08 (68992 Spiele bis 2026-12-01), kein Merkmalsgewinn",
+   "p": [
+    0.489,
+    0.243,
+    0.268
+   ],
+   "tipp": "Heimsieg"
+  },
+  "en.2|2026-12-08|wrexham|athleticcharlton": {
+   "liga": "en.2",
+   "datum": "2026-12-08",
+   "heim": "Wrexham AFC",
+   "gast": "Charlton Athletic FC",
+   "erstelltAm": "2026-12-02",
+   "modellStand": "2026-12-01",
+   "lagenStand": "Produktion alle 6d5e6a08 (68992 Spiele bis 2026-12-01), kein Merkmalsgewinn",
+   "p": [
+    0.532,
+    0.264,
+    0.204
+   ],
+   "tipp": "Heimsieg"
+  },
+  "en.2|2026-12-09|countyderby|bristolcity": {
+   "liga": "en.2",
+   "datum": "2026-12-09",
+   "heim": "Derby County FC",
+   "gast": "Bristol City FC",
+   "erstelltAm": "2026-12-02",
+   "modellStand": "2026-12-01",
+   "lagenStand": "Produktion alle 6d5e6a08 (68992 Spiele bis 2026-12-01), kein Merkmalsgewinn",
+   "p": [
+    0.391,
+    0.289,
+    0.32
+   ],
+   "tipp": "Heimsieg"
+  },
+  "en.2|2026-12-09|citylincoln|citystoke": {
+   "liga": "en.2",
+   "datum": "2026-12-09",
+   "heim": "Lincoln City FC",
+   "gast": "Stoke City FC",
+   "erstelltAm": "2026-12-02",
+   "modellStand": "2026-12-01",
+   "lagenStand": "Produktion alle 6d5e6a08 (68992 Spiele bis 2026-12-01), kein Merkmalsgewinn",
+   "p": [
+    0.251,
+    0.29,
+    0.459
+   ],
+   "tipp": "Auswaertssieg"
+  },
+  "en.2|2026-12-09|endnorthpreston|portsmouth": {
+   "liga": "en.2",
+   "datum": "2026-12-09",
+   "heim": "Preston North End FC",
+   "gast": "Portsmouth FC",
+   "erstelltAm": "2026-12-02",
+   "modellStand": "2026-12-01",
+   "lagenStand": "Produktion alle 6d5e6a08 (68992 Spiele bis 2026-12-01), kein Merkmalsgewinn",
+   "p": [
+    0.342,
+    0.295,
+    0.363
+   ],
+   "tipp": "Auswaertssieg"
+  },
+  "en.2|2026-12-09|southampton|burnley": {
+   "liga": "en.2",
+   "datum": "2026-12-09",
+   "heim": "Southampton FC",
+   "gast": "Burnley FC",
+   "erstelltAm": "2026-12-02",
+   "modellStand": "2026-12-01",
+   "lagenStand": "Produktion alle 6d5e6a08 (68992 Spiele bis 2026-12-01), kein Merkmalsgewinn",
+   "p": [
+    0.646,
+    0.204,
+    0.15
+   ],
+   "tipp": "Heimsieg"
   }
  },
  "zusammenfassung": {
-  "abgelegt": 247,
-  "bewertet": 128,
-  "offen": 119,
-  "logLoss": 1.0235,
+  "abgelegt": 259,
+  "bewertet": 130,
+  "offen": 129,
+  "logLoss": 1.0211,
   "trefferquote": 0.523,
   "vergleichZufall": 1.0986,
   "hinweis": "Nur vorab abgelegte Tipps. Ohne Quote kein Vergleich mit dem Markt; die Zahl ist erst mit vielen Spielen aussagekraeftig."

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "stand": "2026-11-30",
+ "stand": "2026-12-01",
  "kandidat": "K6",
  "regel": {
   "mindestSpieleRunde": 300,
@@ -9,38 +9,38 @@
  },
  "gepruefteIdeen": 182,
  "lernstand": {
-  "name": "L135",
-  "pruefsumme": "5f023709",
-  "giltAb": "2026-11"
+  "name": "L136",
+  "pruefsumme": "6a432b26",
+  "giltAb": "2026-12"
  },
  "zusammenfassung": {
   "hinweis": "Markt 1X2, alle Runden nach der Einlaufzeit. Differenz positiv = der erstgenannte ist besser.",
-  "spiele": 63675,
+  "spiele": 63680,
   "lernenHilft": {
    "frage": "Tippt der aktuelle Lernstand besser als der eine Runde aeltere?",
-   "spiele": 63675,
+   "spiele": 63680,
    "differenz": 0.0032,
    "unten": 0.0024,
-   "oben": 0.004,
+   "oben": 0.0041,
    "urteil": "belegt"
   },
   "gegenGrundquote": {
    "m1x2": {
-    "spiele": 63675,
+    "spiele": 63680,
     "differenz": 0.0494,
-    "unten": 0.047,
+    "unten": 0.0468,
     "oben": 0.0521,
     "urteil": "belegt"
    },
    "tore": {
-    "spiele": 63675,
+    "spiele": 63680,
     "differenz": 0.0016,
     "unten": 0,
-    "oben": 0.0031,
+    "oben": 0.0033,
     "urteil": "nicht_belegt"
    },
    "btts": {
-    "spiele": 63675,
+    "spiele": 63680,
     "differenz": -0.001,
     "unten": -0.0021,
     "oben": 0.0002,
@@ -49,7 +49,7 @@
   },
   "laufendGegenEingefroren": {
    "frage": "Was bringt Lernen nach jedem einzelnen Spiel gegenueber Lernen je Runde?",
-   "spiele": 63675,
+   "spiele": 63680,
    "differenz": 0.0021,
    "unten": 0.0015,
    "oben": 0.0026,
@@ -57,7 +57,7 @@
   },
   "letzteZwoelfRunden": {
    "runden": 12,
-   "davonBesserAlsVoriger": 8
+   "davonBesserAlsVoriger": 9
   }
  },
  "runden": [
@@ -1957,12 +1957,26 @@
    "pruefsumme": "5f023709",
    "von": "2026-11",
    "bis": "2026-11",
-   "spiele": 409,
+   "spiele": 413,
    "logLoss1x2": {
-    "lernstand": 0.9979,
-    "voriger": 1.008,
-    "laufend": 0.989,
-    "grundquote": 1.0631
+    "lernstand": 0.9967,
+    "voriger": 1.0076,
+    "laufend": 0.9878,
+    "grundquote": 1.0644
+   }
+  },
+  {
+   "nr": 137,
+   "lernstand": "L136",
+   "pruefsumme": "6a432b26",
+   "von": "2026-12",
+   "bis": "2026-12",
+   "spiele": 1,
+   "logLoss1x2": {
+    "lernstand": 0.7899,
+    "voriger": 0.7688,
+    "laufend": 0.7899,
+    "grundquote": 0.8007
    },
    "laeuftNoch": true
   }
