@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "stand": "2026-11-30",
+ "stand": "2026-12-01",
  "kandidat": "K6",
  "parameter": {
   "startNiveau": 0.18,
@@ -622,9 +622,9 @@
   "en": {
    "ligen": {
     "en.1": {
-     "niveau": 0.1983,
-     "heim": 0.1786,
-     "spiele": 6169
+     "niveau": 0.1968,
+     "heim": 0.1802,
+     "spiele": 6170
     },
     "en.2": {
      "niveau": 0.1571,
@@ -909,11 +909,11 @@
     },
     "citycoventry": {
      "name": "Coventry City FC",
-     "a": 0.087,
-     "d": -0.22,
+     "a": 0.0891,
+     "d": -0.1722,
      "liga": "en.1",
-     "spiele": 644,
-     "zuletzt": "2026-11-28"
+     "spiele": 645,
+     "zuletzt": "2026-12-01"
     },
     "cityexeter": {
      "name": "Exeter City",
@@ -1189,11 +1189,11 @@
     },
     "ipswichtown": {
      "name": "Ipswich Town FC",
-     "a": 0.0471,
-     "d": -0.1939,
+     "a": -0.0007,
+     "d": -0.196,
      "liga": "en.1",
-     "spiele": 543,
-     "zuletzt": "2026-11-28"
+     "spiele": 544,
+     "zuletzt": "2026-12-01"
     },
     "leedsunited": {
      "name": "Leeds United FC",
@@ -1504,9 +1504,9 @@
   "es": {
    "ligen": {
     "es.1": {
-     "niveau": 0.1539,
-     "heim": 0.2563,
-     "spiele": 5429
+     "niveau": 0.152,
+     "heim": 0.2558,
+     "spiele": 5430
     },
     "es.2": {
      "niveau": 0.0879,
@@ -1605,11 +1605,11 @@
     },
     "barcelonadeespanyol": {
      "name": "RCD Espanyol de Barcelona",
-     "a": -0.1689,
-     "d": 0.0742,
+     "a": -0.2035,
+     "d": 0.0956,
      "liga": "es.1",
-     "spiele": 507,
-     "zuletzt": "2026-11-20"
+     "spiele": 508,
+     "zuletzt": "2026-11-30"
     },
     "bbarcelona": {
      "name": "FC Barcelona B",
@@ -1805,11 +1805,11 @@
     },
     "getafe": {
      "name": "Getafe CF",
-     "a": -0.419,
-     "d": 0.0978,
+     "a": -0.4404,
+     "d": 0.1325,
      "liga": "es.1",
-     "spiele": 546,
-     "zuletzt": "2026-11-22"
+     "spiele": 547,
+     "zuletzt": "2026-11-30"
     },
     "gijonsporting": {
      "name": "Sporting Gijón",
@@ -2544,9 +2544,9 @@
   "it": {
    "ligen": {
     "it.1": {
-     "niveau": 0.2163,
-     "heim": 0.1441,
-     "spiele": 5023
+     "niveau": 0.2144,
+     "heim": 0.1439,
+     "spiele": 5024
     },
     "it.2": {
      "niveau": 0.1295,
@@ -2573,8 +2573,8 @@
     },
     "atalanta": {
      "name": "Atalanta BC",
-     "a": 0.2294,
-     "d": -0.0396,
+     "a": 0.2295,
+     "d": -0.0397,
      "liga": "it.1",
      "spiele": 503,
      "zuletzt": "2026-11-30"
@@ -2621,11 +2621,11 @@
     },
     "cagliari": {
      "name": "Cagliari Calcio",
-     "a": -0.1597,
-     "d": -0.0262,
+     "a": -0.1908,
+     "d": -0.0013,
      "liga": "it.1",
-     "spiele": 468,
-     "zuletzt": "2026-11-21"
+     "spiele": 469,
+     "zuletzt": "2026-11-30"
     },
     "carpi": {
      "name": "Carpi FC",
@@ -2830,7 +2830,7 @@
     "lecce": {
      "name": "US Lecce",
      "a": -0.2955,
-     "d": -0.2087,
+     "d": -0.2088,
      "liga": "it.1",
      "spiele": 273,
      "zuletzt": "2026-11-30"
@@ -2861,11 +2861,11 @@
     },
     "milan": {
      "name": "AC Milan",
-     "a": 0.3606,
-     "d": 0.166,
+     "a": 0.3357,
+     "d": 0.1971,
      "liga": "it.1",
-     "spiele": 503,
-     "zuletzt": "2026-11-22"
+     "spiele": 504,
+     "zuletzt": "2026-11-30"
     },
     "modena": {
      "name": "Modena FC",
@@ -3307,9 +3307,9 @@
   "pt": {
    "ligen": {
     "pt.1": {
-     "niveau": 0.1453,
-     "heim": 0.1784,
-     "spiele": 2531
+     "niveau": 0.1459,
+     "heim": 0.1818,
+     "spiele": 2533
     }
    },
    "teams": {
@@ -3379,11 +3379,11 @@
     },
     "benficaelisboasport": {
      "name": "Sport Lisboa e Benfica",
-     "a": 0.5535,
-     "d": 0.3268,
+     "a": 0.6102,
+     "d": 0.3535,
      "liga": "pt.1",
-     "spiele": 281,
-     "zuletzt": "2026-11-08"
+     "spiele": 282,
+     "zuletzt": "2026-11-30"
     },
     "boavista": {
      "name": "Boavista FC",
@@ -3395,19 +3395,19 @@
     },
     "bragaclubedesporting": {
      "name": "Sporting Clube de Braga",
-     "a": 0.0787,
-     "d": 0.1992,
+     "a": 0.0622,
+     "d": 0.1949,
      "liga": "pt.1",
-     "spiele": 283,
-     "zuletzt": "2026-11-08"
+     "spiele": 284,
+     "zuletzt": "2026-11-30"
     },
     "casapia": {
      "name": "Casa Pia AC",
-     "a": -0.2857,
-     "d": -0.2131,
+     "a": -0.2813,
+     "d": -0.1966,
      "liga": "pt.1",
-     "spiele": 142,
-     "zuletzt": "2026-11-07"
+     "spiele": 143,
+     "zuletzt": "2026-11-30"
     },
     "chavesgd": {
      "name": "GD Chaves",
@@ -3459,11 +3459,11 @@
     },
     "famalicao": {
      "name": "FC Famalicão",
-     "a": 0.062,
-     "d": 0.1305,
+     "a": 0.0354,
+     "d": 0.0738,
      "liga": "pt.1",
-     "spiele": 244,
-     "zuletzt": "2026-11-06"
+     "spiele": 245,
+     "zuletzt": "2026-11-30"
     },
     "farense": {
      "name": "SC Farense",

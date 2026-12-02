@@ -1,16 +1,16 @@
 {
  "schema": 1,
- "heute": "2026-11-30",
+ "heute": "2026-12-01",
  "summen": {
   "ligen": 15,
   "saisons": 186,
-  "spiele": 69083,
+  "spiele": 69088,
   "lernbestand": 48852,
   "nachRolle": {
    "lernen": 48852,
    "pruefen": 5943,
    "holdout": 5867,
-   "spaeter": 6790,
+   "spaeter": 6795,
    "aus": 1631
   },
   "nachStatus": {
@@ -464,7 +464,7 @@
    "liga": "en.1",
    "saison": "2026-27",
    "datei": "spiele/en.1/2026-27.json",
-   "spiele": 116,
+   "spiele": 117,
    "status": "laufend",
    "rolle": "spaeter"
   },
@@ -880,7 +880,7 @@
    "liga": "es.1",
    "saison": "2026-27",
    "datei": "spiele/es.1/2026-27.json",
-   "spiele": 134,
+   "spiele": 135,
    "status": "laufend",
    "rolle": "spaeter"
   },
@@ -1272,7 +1272,7 @@
    "liga": "it.1",
    "saison": "2026-27",
    "datei": "spiele/it.1/2026-27.json",
-   "spiele": 129,
+   "spiele": 130,
    "status": "laufend",
    "rolle": "spaeter"
   },
@@ -1504,7 +1504,7 @@
    "liga": "pt.1",
    "saison": "2026-27",
    "datei": "spiele/pt.1/2026-27.json",
-   "spiele": 102,
+   "spiele": 104,
    "status": "laufend",
    "rolle": "spaeter"
   }
