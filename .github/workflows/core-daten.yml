@@ -199,6 +199,7 @@ jobs:
           node tests/t47_quellen.js
           node tests/t48_sprachvorschlag.js
           node tests/t49_quellen_merken.js
+          node tests/t50_sprache.js
 
       - name: Aenderung committen, falls vorhanden
         run: |
