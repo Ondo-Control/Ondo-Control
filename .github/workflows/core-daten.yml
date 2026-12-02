@@ -193,6 +193,7 @@ jobs:
           node tests/t41_merkmalsbau.js
           node tests/t42_lernen.js
           node tests/t43_ohne_budget.js
+          node tests/t44_luecken.js
 
       - name: Aenderung committen, falls vorhanden
         run: |

@@ -45,6 +45,9 @@ function simulator(opt){
       (opt.roh.reihen||[]).forEach(function(nm){ var a=[]; for(var q=0;q<6;q++) a.push(R.n()); roh[nm]=a; });
       wahr=opt.wahrheit?opt.wahrheit(roh):0;
     }
+    var luckeGilt=false;
+    if(opt.luecke){ var bz=opt.bereiche?opt.bereiche[i%opt.bereiche.length]:null, sz=opt.saisons?Math.floor(i*opt.saisons/opt.spiele):0;
+      luckeGilt=(opt.luecke.bereich===undefined||opt.luecke.bereich===bz) && (opt.luecke.saison===undefined||opt.luecke.saison===sz); }
     var bl=[]; for(k=0;k<K;k++) bl.push(c[k]+s[k]*d);
     var bm=Math.max.apply(null,bl), be=bl.map(function(v){ return Math.exp(v-bm); }), bt=be.reduce(function(a,b){ return a+b; },0);
     var lnp=be.map(function(v){ return Math.log(v/bt); });
@@ -52,6 +55,7 @@ function simulator(opt){
       var z=lnp[k];
       Object.keys(signale).forEach(function(nm){ z+=signale[nm]*f[nm]*rich[k]; });
       z+=wahr*rich[k];
+      if(opt.luecke && luckeGilt) z+=opt.luecke.delta*rich[k];     /* unbekannte Wirkung in einer Zelle: das Modell kennt sie nicht */
       lg.push(z); if(z>m) m=z;
     }
     var e=lg.map(function(v){ return Math.exp(v-m); }), t=e.reduce(function(a,b){ return a+b; },0), r=R.u()*t, y=0, acc=e[0];
@@ -63,6 +67,8 @@ function simulator(opt){
       else { x[nm]=f[nm]; stand[nm]=tag(datum,-1); }
     });
     var zeile={ x:x, y:y, r:{ id:'S'+i, liga:'Sim', datum:datum, saison:datum.slice(0,4) }, stand:stand };
+    if(opt.saisons) zeile.r.saison='S'+Math.floor(i*opt.saisons/opt.spiele);     /* chronologische Abschnitte */
+    if(opt.bereiche) zeile.r.bereich=opt.bereiche[i%opt.bereiche.length];       /* Zelle fuer Schnitte (Fachmodul-Feld) */
     if(roh){ rohStand={}; Object.keys(roh).forEach(function(nm){ rohStand[nm]=(opt.rohLeck&&opt.rohLeck.indexOf(nm)>=0)?tag(datum,+1):tag(datum,-1); }); zeile.roh=roh; zeile.rohStand=rohStand; }
     zeilen.push(zeile);
   }
