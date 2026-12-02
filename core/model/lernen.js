@@ -44,9 +44,9 @@ function waehleKandidaten(kand, g, budget, strategie, seed, erkundung){
     var i, frei=Math.ceil(budget*(erkundung===undefined?0.25:erkundung));     /* die ersten Plaetze: reine Erkundung, gleiche Chance fuer jeden Kandidaten */
     if(strategie==='zufall' || pick.length<frei) i=Math.floor(R.u()*rest.length);
     else {
-      var fam={}; rest.forEach(function(k){ if(fam[k.op]===undefined){ var h=g[k.op]||{ versuche:0, erfolge:0 }; fam[k.op]=beta(R, 1+h.erfolge, 1+h.versuche-h.erfolge); } });
+      var fam={}; rest.forEach(function(k){ if(fam[k.familie||k.op]===undefined){ var h=g[k.familie||k.op]||{ versuche:0, erfolge:0 }; fam[k.familie||k.op]=beta(R, 1+h.erfolge, 1+h.versuche-h.erfolge); } });
       var best=null; Object.keys(fam).forEach(function(f){ if(best===null||fam[f]>fam[best]) best=f; });
-      i=rest.findIndex(function(k){ return k.op===best; });
+      i=rest.findIndex(function(k){ return (k.familie||k.op)===best; });
     }
     pick.push(rest[i]); rest.splice(i,1);
   }
@@ -69,9 +69,9 @@ function reihenfolge(kand, g, seed, erkundung){
     var i;
     if(out.length%takt===takt-1) i=Math.floor(R.u()*rest.length);
     else {
-      var fam={}; rest.forEach(function(k){ if(fam[k.op]===undefined){ var h=g[k.op]||{ versuche:0, erfolge:0 }; fam[k.op]=beta(R, 1+h.erfolge, 1+h.versuche-h.erfolge); } });
+      var fam={}; rest.forEach(function(k){ if(fam[k.familie||k.op]===undefined){ var h=g[k.familie||k.op]||{ versuche:0, erfolge:0 }; fam[k.familie||k.op]=beta(R, 1+h.erfolge, 1+h.versuche-h.erfolge); } });
       var best=null; Object.keys(fam).forEach(function(f){ if(best===null||fam[f]>fam[best]) best=f; });
-      i=rest.findIndex(function(k){ return k.op===best; });
+      i=rest.findIndex(function(k){ return (k.familie||k.op)===best; });
     }
     out.push(rest[i]); rest.splice(i,1);
   }
@@ -82,6 +82,10 @@ function niveauFolge(n, alpha){ var a=[]; for(var i=1;i<=n;i++) a.push(alpha/(i*
 function kampagneAuto(zeilen, K, kand, g, seed, opt){
   opt=opt||{};
   var ord=reihenfolge(kand, g, seed, opt.erkundung);
+  if(opt.vorrang && opt.vorrang.length){     /* Vorschlaege mit nachgewiesenem Wert zuerst (bekommen die groessten Niveaus) */
+    var vn=opt.vorrang, vor=[]; vn.forEach(function(n){ var k=ord.filter(function(x){ return x.name===n; })[0]; if(k) vor.push(k); });
+    ord=vor.concat(ord.filter(function(x){ return vn.indexOf(x.name)<0; }));
+  }
   if(opt.maxVersuche) ord=ord.slice(0,opt.maxVersuche);
   var r=MB.denkschleifeAuswahl(zeilen, K, ord, Object.assign({}, opt, { niveaus:niveauFolge(ord.length, 0.025) }));
   r.versucht=ord.map(function(k){ return k.name; });

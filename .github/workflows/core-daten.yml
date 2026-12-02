@@ -197,6 +197,7 @@ jobs:
           node tests/t45_unsicherheit.js
           node tests/t46_wissen_holen.js
           node tests/t47_quellen.js
+          node tests/t48_sprachvorschlag.js
 
       - name: Aenderung committen, falls vorhanden
         run: |
