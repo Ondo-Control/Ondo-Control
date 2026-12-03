@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "stand": "2026-12-01",
+ "stand": "2026-12-02",
  "kandidat": "K6",
  "parameter": {
   "startNiveau": 0.18,
@@ -622,9 +622,9 @@
   "en": {
    "ligen": {
     "en.1": {
-     "niveau": 0.1968,
-     "heim": 0.1802,
-     "spiele": 6170
+     "niveau": 0.1916,
+     "heim": 0.1825,
+     "spiele": 6178
     },
     "en.2": {
      "niveau": 0.1571,
@@ -653,11 +653,11 @@
     },
     "albionbrightonhove": {
      "name": "Brighton & Hove Albion FC",
-     "a": 0.292,
-     "d": 0.3273,
+     "a": 0.2511,
+     "d": 0.3705,
      "liga": "en.1",
-     "spiele": 628,
-     "zuletzt": "2026-11-29"
+     "spiele": 629,
+     "zuletzt": "2026-12-02"
     },
     "albionbromwichwest": {
      "name": "West Bromwich Albion FC",
@@ -701,19 +701,19 @@
     },
     "arsenal": {
      "name": "Arsenal FC",
-     "a": 0.2847,
-     "d": 0.569,
+     "a": 0.2756,
+     "d": 0.5749,
      "liga": "en.1",
-     "spiele": 618,
-     "zuletzt": "2026-11-29"
+     "spiele": 619,
+     "zuletzt": "2026-12-02"
     },
     "astonvilla": {
      "name": "Aston Villa FC",
-     "a": 0.214,
-     "d": 0.0145,
+     "a": 0.2265,
+     "d": 0.0199,
      "liga": "en.1",
-     "spiele": 548,
-     "zuletzt": "2026-11-28"
+     "spiele": 549,
+     "zuletzt": "2026-12-02"
     },
     "athleticcharlton": {
      "name": "Charlton Athletic FC",
@@ -797,11 +797,11 @@
     },
     "bournemouth": {
      "name": "AFC Bournemouth",
-     "a": 0.3159,
-     "d": 0.1798,
+     "a": 0.2726,
+     "d": 0.2207,
      "liga": "en.1",
-     "spiele": 671,
-     "zuletzt": "2026-11-29"
+     "spiele": 672,
+     "zuletzt": "2026-12-02"
     },
     "bradfordcity": {
      "name": "Bradford City",
@@ -813,11 +813,11 @@
     },
     "brentford": {
      "name": "Brentford FC",
-     "a": 0.3746,
-     "d": 0.2129,
+     "a": 0.3686,
+     "d": 0.222,
      "liga": "en.1",
-     "spiele": 612,
-     "zuletzt": "2026-11-28"
+     "spiele": 613,
+     "zuletzt": "2026-12-02"
     },
     "bristolcity": {
      "name": "Bristol City FC",
@@ -885,11 +885,11 @@
     },
     "chelsea": {
      "name": "Chelsea FC",
-     "a": 0.2302,
-     "d": -0.0901,
+     "a": 0.2174,
+     "d": -0.08,
      "liga": "en.1",
-     "spiele": 618,
-     "zuletzt": "2026-11-27"
+     "spiele": 619,
+     "zuletzt": "2026-12-02"
     },
     "cheltenhamtown": {
      "name": "Cheltenham Town",
@@ -925,11 +925,11 @@
     },
     "cityhull": {
      "name": "Hull City AFC",
-     "a": -0.0474,
-     "d": -0.043,
+     "a": -0.0547,
+     "d": -0.0314,
      "liga": "en.1",
-     "spiele": 676,
-     "zuletzt": "2026-11-29"
+     "spiele": 677,
+     "zuletzt": "2026-12-02"
     },
     "cityleicester": {
      "name": "Leicester City FC",
@@ -949,11 +949,11 @@
     },
     "citymanchester": {
      "name": "Manchester City FC",
-     "a": 0.4133,
-     "d": 0.3044,
+     "a": 0.4234,
+     "d": 0.3355,
      "liga": "en.1",
-     "spiele": 619,
-     "zuletzt": "2026-11-29"
+     "spiele": 620,
+     "zuletzt": "2026-12-02"
     },
     "citynorwich": {
      "name": "Norwich City FC",
@@ -1045,11 +1045,11 @@
     },
     "crystalpalace": {
      "name": "Crystal Palace FC",
-     "a": 0.0066,
-     "d": -0.2808,
+     "a": -0.0035,
+     "d": -0.268,
      "liga": "en.1",
-     "spiele": 638,
-     "zuletzt": "2026-11-29"
+     "spiele": 639,
+     "zuletzt": "2026-12-02"
     },
     "dagenhamredbridge": {
      "name": "Dagenham & Redbridge",
@@ -1085,11 +1085,11 @@
     },
     "everton": {
      "name": "Everton FC",
-     "a": -0.0157,
-     "d": 0.1312,
+     "a": -0.0212,
+     "d": 0.1187,
      "liga": "en.1",
-     "spiele": 617,
-     "zuletzt": "2026-11-29"
+     "spiele": 618,
+     "zuletzt": "2026-12-02"
     },
     "fleetwoodtown": {
      "name": "Fleetwood Town",
@@ -1109,11 +1109,11 @@
     },
     "forestnottingham": {
      "name": "Nottingham Forest FC",
-     "a": 0.0899,
-     "d": 0.1086,
+     "a": 0.0783,
+     "d": 0.1159,
      "liga": "en.1",
-     "spiele": 623,
-     "zuletzt": "2026-11-27"
+     "spiele": 624,
+     "zuletzt": "2026-12-02"
     },
     "fulham": {
      "name": "Fulham FC",
@@ -1197,11 +1197,11 @@
     },
     "leedsunited": {
      "name": "Leeds United FC",
-     "a": 0.1499,
-     "d": 0.2791,
+     "a": 0.1187,
+     "d": 0.2689,
      "liga": "en.1",
-     "spiele": 623,
-     "zuletzt": "2026-11-28"
+     "spiele": 624,
+     "zuletzt": "2026-12-02"
     },
     "leytonorient": {
      "name": "Leyton Orient",
@@ -1213,11 +1213,11 @@
     },
     "liverpool": {
      "name": "Liverpool FC",
-     "a": 0.3426,
-     "d": 0.2262,
+     "a": 0.3434,
+     "d": 0.219,
      "liga": "en.1",
-     "spiele": 617,
-     "zuletzt": "2026-11-29"
+     "spiele": 618,
+     "zuletzt": "2026-12-02"
     },
     "lutontown": {
      "name": "Luton Town",
@@ -1237,11 +1237,11 @@
     },
     "manchesterunited": {
      "name": "Manchester United FC",
-     "a": 0.1572,
-     "d": -0.1241,
+     "a": 0.1467,
+     "d": -0.1268,
      "liga": "en.1",
-     "spiele": 619,
-     "zuletzt": "2026-11-28"
+     "spiele": 620,
+     "zuletzt": "2026-12-02"
     },
     "mansfieldtown": {
      "name": "Mansfield Town",
@@ -1277,11 +1277,11 @@
     },
     "newcastleunited": {
      "name": "Newcastle United FC",
-     "a": 0.1498,
-     "d": 0.0504,
+     "a": 0.1524,
+     "d": 0.0608,
      "liga": "en.1",
-     "spiele": 578,
-     "zuletzt": "2026-11-29"
+     "spiele": 579,
+     "zuletzt": "2026-12-02"
     },
     "northamptontown": {
      "name": "Northampton Town",
@@ -1421,11 +1421,11 @@
     },
     "sunderland": {
      "name": "Sunderland AFC",
-     "a": -0.2369,
-     "d": 0.0357,
+     "a": -0.2297,
+     "d": 0.0349,
      "liga": "en.1",
-     "spiele": 583,
-     "zuletzt": "2026-11-29"
+     "spiele": 584,
+     "zuletzt": "2026-12-02"
     },
     "swindontown": {
      "name": "Swindon Town",
@@ -1504,9 +1504,9 @@
   "es": {
    "ligen": {
     "es.1": {
-     "niveau": 0.152,
-     "heim": 0.2558,
-     "spiele": 5430
+     "niveau": 0.1512,
+     "heim": 0.2523,
+     "spiele": 5432
     },
     "es.2": {
      "niveau": 0.0879,
@@ -1573,11 +1573,11 @@
     },
     "atleticodemadrid": {
      "name": "Club Atlético de Madrid",
-     "a": 0.3285,
-     "d": 0.2816,
+     "a": 0.3207,
+     "d": 0.3085,
      "liga": "es.1",
-     "spiele": 544,
-     "zuletzt": "2026-11-28"
+     "spiele": 545,
+     "zuletzt": "2026-12-02"
     },
     "atleticosevilla": {
      "name": "Sevilla Atlético",
@@ -1597,11 +1597,11 @@
     },
     "barcelona": {
      "name": "FC Barcelona",
-     "a": 0.9373,
-     "d": 0.2486,
+     "a": 0.9104,
+     "d": 0.2564,
      "liga": "es.1",
-     "spiele": 545,
-     "zuletzt": "2026-11-29"
+     "spiele": 546,
+     "zuletzt": "2026-12-02"
     },
     "barcelonadeespanyol": {
      "name": "RCD Espanyol de Barcelona",
@@ -1749,11 +1749,11 @@
     },
     "derealsociedad": {
      "name": "Real Sociedad de Fútbol",
-     "a": 0.213,
-     "d": -0.2929,
+     "a": 0.1744,
+     "d": -0.34,
      "liga": "es.1",
-     "spiele": 544,
-     "zuletzt": "2026-11-29"
+     "spiele": 545,
+     "zuletzt": "2026-12-02"
     },
     "eibarsd": {
      "name": "SD Eibar",
@@ -1933,11 +1933,11 @@
     },
     "madridreal": {
      "name": "Real Madrid CF",
-     "a": 0.4431,
-     "d": 0.3667,
+     "a": 0.4903,
+     "d": 0.4053,
      "liga": "es.1",
-     "spiele": 544,
-     "zuletzt": "2026-11-28"
+     "spiele": 545,
+     "zuletzt": "2026-12-02"
     },
     "majadahondarayo": {
      "name": "Rayo Majadahonda",
