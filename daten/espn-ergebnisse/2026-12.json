@@ -3,6 +3,646 @@
  "spiele": [
   {
    "provider": "espn",
+   "providerEventId": "401841338",
+   "providerCompetitionSlug": "bra.1",
+   "providerCompetitionName": "Brazilian Serie A",
+   "datum": "2026-12-03",
+   "kickoffUtc": "2026-12-03T00:30Z",
+   "heim": "Athletico Paranaense",
+   "gast": "São Paulo",
+   "torHeim": 1,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "3458",
+      "teamDisplayName": "Athletico Paranaense",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     },
+     {
+      "teamId": "2026",
+      "teamDisplayName": "São Paulo",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:1",
+   "fetchedAt": "2026-12-03T10:40:15.811Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401841339",
+   "providerCompetitionSlug": "bra.1",
+   "providerCompetitionName": "Brazilian Serie A",
+   "datum": "2026-12-03",
+   "kickoffUtc": "2026-12-03T00:30Z",
+   "heim": "Bahia",
+   "gast": "Atlético-MG",
+   "torHeim": 2,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "9967",
+      "teamDisplayName": "Bahia",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "1"
+      ]
+     },
+     {
+      "teamId": "7632",
+      "teamDisplayName": "Atlético-MG",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:1",
+   "fetchedAt": "2026-12-03T10:40:15.983Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401841340",
+   "providerCompetitionSlug": "bra.1",
+   "providerCompetitionName": "Brazilian Serie A",
+   "datum": "2026-12-03",
+   "kickoffUtc": "2026-12-03T00:30Z",
+   "heim": "Cruzeiro",
+   "gast": "Internacional",
+   "torHeim": 3,
+   "torGast": 2,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "2022",
+      "teamDisplayName": "Cruzeiro",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "3"
+      ]
+     },
+     {
+      "teamId": "1936",
+      "teamDisplayName": "Internacional",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:1",
+   "fetchedAt": "2026-12-03T10:40:16.155Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401841341",
+   "providerCompetitionSlug": "bra.1",
+   "providerCompetitionName": "Brazilian Serie A",
+   "datum": "2026-12-03",
+   "kickoffUtc": "2026-12-03T00:30Z",
+   "heim": "Flamengo",
+   "gast": "Chapecoense",
+   "torHeim": 0,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "819",
+      "teamDisplayName": "Flamengo",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     },
+     {
+      "teamId": "9318",
+      "teamDisplayName": "Chapecoense",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-03T10:40:16.326Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401841342",
+   "providerCompetitionSlug": "bra.1",
+   "providerCompetitionName": "Brazilian Serie A",
+   "datum": "2026-12-03",
+   "kickoffUtc": "2026-12-03T00:30Z",
+   "heim": "Vasco da Gama",
+   "gast": "Vitória",
+   "torHeim": 3,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "3454",
+      "teamDisplayName": "Vasco da Gama",
+      "homeAway": "home",
+      "linescores": [
+       "2",
+       "1"
+      ]
+     },
+     {
+      "teamId": "3457",
+      "teamDisplayName": "Vitória",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "2:0",
+   "fetchedAt": "2026-12-03T10:40:17.350Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401841343",
+   "providerCompetitionSlug": "bra.1",
+   "providerCompetitionName": "Brazilian Serie A",
+   "datum": "2026-12-03",
+   "kickoffUtc": "2026-12-03T00:30Z",
+   "heim": "Palmeiras",
+   "gast": "Coritiba",
+   "torHeim": 1,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "2029",
+      "teamDisplayName": "Palmeiras",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "3456",
+      "teamDisplayName": "Coritiba",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-03T10:40:16.667Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401841344",
+   "providerCompetitionSlug": "bra.1",
+   "providerCompetitionName": "Brazilian Serie A",
+   "datum": "2026-12-03",
+   "kickoffUtc": "2026-12-03T00:30Z",
+   "heim": "Red Bull Bragantino",
+   "gast": "Fluminense",
+   "torHeim": 2,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "6079",
+      "teamDisplayName": "Red Bull Bragantino",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "2"
+      ]
+     },
+     {
+      "teamId": "3445",
+      "teamDisplayName": "Fluminense",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-03T10:40:16.838Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401841345",
+   "providerCompetitionSlug": "bra.1",
+   "providerCompetitionName": "Brazilian Serie A",
+   "datum": "2026-12-03",
+   "kickoffUtc": "2026-12-03T00:30Z",
+   "heim": "Remo",
+   "gast": "Corinthians",
+   "torHeim": 0,
+   "torGast": 3,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "4936",
+      "teamDisplayName": "Remo",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     },
+     {
+      "teamId": "874",
+      "teamDisplayName": "Corinthians",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "3"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-03T10:40:17.008Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401841346",
+   "providerCompetitionSlug": "bra.1",
+   "providerCompetitionName": "Brazilian Serie A",
+   "datum": "2026-12-03",
+   "kickoffUtc": "2026-12-03T00:30Z",
+   "heim": "Santos",
+   "gast": "Botafogo",
+   "torHeim": 4,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "2674",
+      "teamDisplayName": "Santos",
+      "homeAway": "home",
+      "linescores": [
+       "3",
+       "1"
+      ]
+     },
+     {
+      "teamId": "6086",
+      "teamDisplayName": "Botafogo",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "3:0",
+   "fetchedAt": "2026-12-03T10:40:17.179Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401841347",
+   "providerCompetitionSlug": "bra.1",
+   "providerCompetitionName": "Brazilian Serie A",
+   "datum": "2026-12-03",
+   "kickoffUtc": "2026-12-03T00:30Z",
+   "heim": "Grêmio",
+   "gast": "Mirassol",
+   "torHeim": 1,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "6273",
+      "teamDisplayName": "Grêmio",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "9169",
+      "teamDisplayName": "Mirassol",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-03T10:40:16.496Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401878321",
+   "providerCompetitionSlug": "sco.1",
+   "providerCompetitionName": "Scottish Premiership",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T19:45Z",
+   "heim": "St Johnstone",
+   "gast": "St Mirren",
+   "torHeim": 1,
+   "torGast": 4,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "267",
+      "teamDisplayName": "St Johnstone",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "250",
+      "teamDisplayName": "St Mirren",
+      "homeAway": "away",
+      "linescores": [
+       "2",
+       "2"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:2",
+   "fetchedAt": "2026-12-03T10:40:05.094Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401878322",
+   "providerCompetitionSlug": "sco.1",
+   "providerCompetitionName": "Scottish Premiership",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T19:45Z",
+   "heim": "Rangers",
+   "gast": "Dundee United",
+   "torHeim": 3,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "257",
+      "teamDisplayName": "Rangers",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "2"
+      ]
+     },
+     {
+      "teamId": "264",
+      "teamDisplayName": "Dundee United",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:0",
+   "fetchedAt": "2026-12-03T10:40:04.924Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401878323",
+   "providerCompetitionSlug": "sco.1",
+   "providerCompetitionName": "Scottish Premiership",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T19:45Z",
+   "heim": "Kilmarnock",
+   "gast": "Hibernian",
+   "torHeim": 1,
+   "torGast": 2,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "260",
+      "teamDisplayName": "Kilmarnock",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "258",
+      "teamDisplayName": "Hibernian",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "2"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-03T10:40:04.755Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401878324",
+   "providerCompetitionSlug": "sco.1",
+   "providerCompetitionName": "Scottish Premiership",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T19:45Z",
+   "heim": "Heart of Midlothian",
+   "gast": "Aberdeen",
+   "torHeim": 4,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "262",
+      "teamDisplayName": "Heart of Midlothian",
+      "homeAway": "home",
+      "linescores": [
+       "3",
+       "1"
+      ]
+     },
+     {
+      "teamId": "263",
+      "teamDisplayName": "Aberdeen",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "3:1",
+   "fetchedAt": "2026-12-03T10:40:04.585Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401878325",
+   "providerCompetitionSlug": "sco.1",
+   "providerCompetitionName": "Scottish Premiership",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T19:45Z",
+   "heim": "Falkirk",
+   "gast": "Motherwell",
+   "torHeim": 1,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "254",
+      "teamDisplayName": "Falkirk",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "266",
+      "teamDisplayName": "Motherwell",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-03T10:40:04.415Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401878326",
+   "providerCompetitionSlug": "sco.1",
+   "providerCompetitionName": "Scottish Premiership",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T19:45Z",
+   "heim": "Dundee",
+   "gast": "Celtic",
+   "torHeim": 1,
+   "torGast": 3,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "261",
+      "teamDisplayName": "Dundee",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     },
+     {
+      "teamId": "256",
+      "teamDisplayName": "Celtic",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "2"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:1",
+   "fetchedAt": "2026-12-03T10:40:04.245Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401878525",
    "providerCompetitionSlug": "sco.2",
    "providerCompetitionName": "Scottish Championship",
@@ -40,6 +680,246 @@
    },
    "halbzeit": "1:0",
    "fetchedAt": "2026-12-02T05:55:04.067Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401878750",
+   "providerCompetitionSlug": "eng.1",
+   "providerCompetitionName": "English Premier League",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T20:15Z",
+   "heim": "Brentford",
+   "gast": "Arsenal",
+   "torHeim": 1,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "337",
+      "teamDisplayName": "Brentford",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "359",
+      "teamDisplayName": "Arsenal",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:1",
+   "fetchedAt": "2026-12-03T10:39:53.468Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401878751",
+   "providerCompetitionSlug": "eng.1",
+   "providerCompetitionName": "English Premier League",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T20:15Z",
+   "heim": "Aston Villa",
+   "gast": "Everton",
+   "torHeim": 2,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "362",
+      "teamDisplayName": "Aston Villa",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "2"
+      ]
+     },
+     {
+      "teamId": "368",
+      "teamDisplayName": "Everton",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:1",
+   "fetchedAt": "2026-12-03T10:39:53.297Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401879217",
+   "providerCompetitionSlug": "eng.1",
+   "providerCompetitionName": "English Premier League",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T20:15Z",
+   "heim": "Newcastle United",
+   "gast": "Manchester United",
+   "torHeim": 2,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "361",
+      "teamDisplayName": "Newcastle United",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "1"
+      ]
+     },
+     {
+      "teamId": "360",
+      "teamDisplayName": "Manchester United",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:0",
+   "fetchedAt": "2026-12-03T10:39:53.640Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401879218",
+   "providerCompetitionSlug": "eng.1",
+   "providerCompetitionName": "English Premier League",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T19:30Z",
+   "heim": "Manchester City",
+   "gast": "Leeds United",
+   "torHeim": 2,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "382",
+      "teamDisplayName": "Manchester City",
+      "homeAway": "home",
+      "linescores": [
+       "2",
+       "0"
+      ]
+     },
+     {
+      "teamId": "357",
+      "teamDisplayName": "Leeds United",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "2:0",
+   "fetchedAt": "2026-12-03T10:39:52.951Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401879219",
+   "providerCompetitionSlug": "eng.1",
+   "providerCompetitionName": "English Premier League",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T19:30Z",
+   "heim": "Liverpool",
+   "gast": "Sunderland",
+   "torHeim": 2,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "364",
+      "teamDisplayName": "Liverpool",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "1"
+      ]
+     },
+     {
+      "teamId": "366",
+      "teamDisplayName": "Sunderland",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:1",
+   "fetchedAt": "2026-12-03T10:39:52.779Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401879220",
+   "providerCompetitionSlug": "eng.1",
+   "providerCompetitionName": "English Premier League",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T19:30Z",
+   "heim": "Hull City",
+   "gast": "Nottingham Forest",
+   "torHeim": 1,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "306",
+      "teamDisplayName": "Hull City",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     },
+     {
+      "teamId": "393",
+      "teamDisplayName": "Nottingham Forest",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:1",
+   "fetchedAt": "2026-12-03T10:39:52.607Z"
   },
   {
    "provider": "espn",
@@ -83,6 +963,166 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401879222",
+   "providerCompetitionSlug": "eng.1",
+   "providerCompetitionName": "English Premier League",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T19:30Z",
+   "heim": "Chelsea",
+   "gast": "Crystal Palace",
+   "torHeim": 2,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "363",
+      "teamDisplayName": "Chelsea",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "2"
+      ]
+     },
+     {
+      "teamId": "384",
+      "teamDisplayName": "Crystal Palace",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-03T10:39:52.435Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401879223",
+   "providerCompetitionSlug": "eng.1",
+   "providerCompetitionName": "English Premier League",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T20:15Z",
+   "heim": "AFC Bournemouth",
+   "gast": "Brighton & Hove Albion",
+   "torHeim": 0,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "349",
+      "teamDisplayName": "AFC Bournemouth",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     },
+     {
+      "teamId": "331",
+      "teamDisplayName": "Brighton & Hove Albion",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-03T10:39:53.124Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401882698",
+   "providerCompetitionSlug": "esp.1",
+   "providerCompetitionName": "Spanish LALIGA",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T18:00Z",
+   "heim": "Real Sociedad",
+   "gast": "Real Madrid",
+   "torHeim": 0,
+   "torGast": 4,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "89",
+      "teamDisplayName": "Real Sociedad",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     },
+     {
+      "teamId": "86",
+      "teamDisplayName": "Real Madrid",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "4"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-03T10:39:56.498Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401882700",
+   "providerCompetitionSlug": "esp.1",
+   "providerCompetitionName": "Spanish LALIGA",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T20:30Z",
+   "heim": "Barcelona",
+   "gast": "Atlético Madrid",
+   "torHeim": 2,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "83",
+      "teamDisplayName": "Barcelona",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "1"
+      ]
+     },
+     {
+      "teamId": "1068",
+      "teamDisplayName": "Atlético Madrid",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:0",
+   "fetchedAt": "2026-12-03T10:39:56.668Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401912257",
    "providerCompetitionSlug": "ita.coppa_italia",
    "providerCompetitionName": "Coppa Italia",
@@ -120,6 +1160,86 @@
    },
    "halbzeit": "1:0",
    "fetchedAt": "2026-12-02T05:54:59.233Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401912495",
+   "providerCompetitionSlug": "ita.coppa_italia",
+   "providerCompetitionName": "Coppa Italia",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T20:00Z",
+   "heim": "Como",
+   "gast": "Cremonese",
+   "torHeim": 0,
+   "torGast": 2,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "2572",
+      "teamDisplayName": "Como",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     },
+     {
+      "teamId": "4050",
+      "teamDisplayName": "Cremonese",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "2"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-03T10:40:00.557Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401932559",
+   "providerCompetitionSlug": "ned.cup",
+   "providerCompetitionName": "Dutch KNVB Beker",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T20:00Z",
+   "heim": "Fortuna Sittard",
+   "gast": "FC Twente",
+   "torHeim": 1,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "143",
+      "teamDisplayName": "Fortuna Sittard",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "152",
+      "teamDisplayName": "FC Twente",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-03T10:40:03.071Z"
   },
   {
    "provider": "espn",
@@ -167,6 +1287,86 @@
    "halbzeit": "0:0",
    "verlaengerung": "2:2",
    "fetchedAt": "2026-12-02T05:55:01.735Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401932562",
+   "providerCompetitionSlug": "ned.cup",
+   "providerCompetitionName": "Dutch KNVB Beker",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T19:00Z",
+   "heim": "FC Eindhoven",
+   "gast": "Quick Boys",
+   "torHeim": 2,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "3732",
+      "teamDisplayName": "FC Eindhoven",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "2"
+      ]
+     },
+     {
+      "teamId": "8497",
+      "teamDisplayName": "Quick Boys",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-03T10:40:02.903Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401932563",
+   "providerCompetitionSlug": "ned.cup",
+   "providerCompetitionName": "Dutch KNVB Beker",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T17:45Z",
+   "heim": "Heerenveen",
+   "gast": "De Treffers",
+   "torHeim": 3,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "146",
+      "teamDisplayName": "Heerenveen",
+      "homeAway": "home",
+      "linescores": [
+       "2",
+       "1"
+      ]
+     },
+     {
+      "teamId": "7057",
+      "teamDisplayName": "De Treffers",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "2:0",
+   "fetchedAt": "2026-12-03T10:40:02.734Z"
   },
   {
    "provider": "espn",
@@ -417,6 +1617,126 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401932916",
+   "providerCompetitionSlug": "ger.dfb_pokal",
+   "providerCompetitionName": "German Cup",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T19:45Z",
+   "heim": "Eintracht Frankfurt",
+   "gast": "Borussia Dortmund",
+   "torHeim": 5,
+   "torGast": 2,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "125",
+      "teamDisplayName": "Eintracht Frankfurt",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "4"
+      ]
+     },
+     {
+      "teamId": "124",
+      "teamDisplayName": "Borussia Dortmund",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "2"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:0",
+   "fetchedAt": "2026-12-03T10:39:55.821Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401932917",
+   "providerCompetitionSlug": "ger.dfb_pokal",
+   "providerCompetitionName": "German Cup",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T17:00Z",
+   "heim": "Kaiserslautern",
+   "gast": "SC Freiburg",
+   "torHeim": 1,
+   "torGast": 2,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "130",
+      "teamDisplayName": "Kaiserslautern",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "126",
+      "teamDisplayName": "SC Freiburg",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:1",
+   "fetchedAt": "2026-12-03T10:39:55.651Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401932918",
+   "providerCompetitionSlug": "ger.dfb_pokal",
+   "providerCompetitionName": "German Cup",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T19:45Z",
+   "heim": "VfL Bochum",
+   "gast": "FC Augsburg",
+   "torHeim": 1,
+   "torGast": 2,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "121",
+      "teamDisplayName": "VfL Bochum",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     },
+     {
+      "teamId": "3841",
+      "teamDisplayName": "FC Augsburg",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "2"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:0",
+   "fetchedAt": "2026-12-03T10:39:55.990Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401932919",
    "providerCompetitionSlug": "ger.dfb_pokal",
    "providerCompetitionName": "German Cup",
@@ -497,6 +1817,51 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401932936",
+   "providerCompetitionSlug": "ger.dfb_pokal",
+   "providerCompetitionName": "German Cup",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T17:00Z",
+   "heim": "Bayer Leverkusen",
+   "gast": "RB Leipzig",
+   "torHeim": 3,
+   "torGast": 3,
+   "status": "FT",
+   "verlaengerungGespielt": true,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FINAL_AET",
+    "competitors": [
+     {
+      "teamId": "131",
+      "teamDisplayName": "Bayer Leverkusen",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "2",
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "11420",
+      "teamDisplayName": "RB Leipzig",
+      "homeAway": "away",
+      "linescores": [
+       "2",
+       "1",
+       "1",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:2",
+   "verlaengerung": "4:5",
+   "fetchedAt": "2026-12-03T10:39:55.481Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401932937",
    "providerCompetitionSlug": "ger.dfb_pokal",
    "providerCompetitionName": "German Cup",
@@ -537,6 +1902,126 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401933715",
+   "providerCompetitionSlug": "usa.1",
+   "providerCompetitionName": "MLS",
+   "datum": "2026-12-03",
+   "kickoffUtc": "2026-12-03T03:00Z",
+   "heim": "San Jose Earthquakes",
+   "gast": "Houston Dynamo FC",
+   "torHeim": 3,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "191",
+      "teamDisplayName": "San Jose Earthquakes",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "2"
+      ]
+     },
+     {
+      "teamId": "6077",
+      "teamDisplayName": "Houston Dynamo FC",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:1",
+   "fetchedAt": "2026-12-03T10:40:15.305Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401933719",
+   "providerCompetitionSlug": "usa.1",
+   "providerCompetitionName": "MLS",
+   "datum": "2026-12-03",
+   "kickoffUtc": "2026-12-03T00:00Z",
+   "heim": "New England Revolution",
+   "gast": "Philadelphia Union",
+   "torHeim": 2,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "189",
+      "teamDisplayName": "New England Revolution",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "1"
+      ]
+     },
+     {
+      "teamId": "10739",
+      "teamDisplayName": "Philadelphia Union",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:1",
+   "fetchedAt": "2026-12-03T10:40:14.962Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401933735",
+   "providerCompetitionSlug": "usa.1",
+   "providerCompetitionName": "MLS",
+   "datum": "2026-12-03",
+   "kickoffUtc": "2026-12-03T01:30Z",
+   "heim": "St. Louis CITY SC",
+   "gast": "LAFC",
+   "torHeim": 1,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "21812",
+      "teamDisplayName": "St. Louis CITY SC",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "18966",
+      "teamDisplayName": "LAFC",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-03T10:40:15.134Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401936397",
    "providerCompetitionSlug": "esp.copa_del_rey",
    "providerCompetitionName": "Spanish Copa del Rey",
@@ -574,6 +2059,46 @@
    },
    "halbzeit": "0:1",
    "fetchedAt": "2026-12-02T05:54:57.797Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401936398",
+   "providerCompetitionSlug": "esp.copa_del_rey",
+   "providerCompetitionName": "Spanish Copa del Rey",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T20:00Z",
+   "heim": "Sestao",
+   "gast": "Villarreal",
+   "torHeim": 1,
+   "torGast": 2,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "6856",
+      "teamDisplayName": "Sestao",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "102",
+      "teamDisplayName": "Villarreal",
+      "homeAway": "away",
+      "linescores": [
+       "2",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:2",
+   "fetchedAt": "2026-12-03T10:39:59.382Z"
   },
   {
    "provider": "espn",
@@ -704,6 +2229,176 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401936402",
+   "providerCompetitionSlug": "esp.copa_del_rey",
+   "providerCompetitionName": "Spanish Copa del Rey",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T19:00Z",
+   "heim": "CD Sabadell",
+   "gast": "Sporting Gijón",
+   "torHeim": 0,
+   "torGast": 3,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "11487",
+      "teamDisplayName": "CD Sabadell",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     },
+     {
+      "teamId": "3788",
+      "teamDisplayName": "Sporting Gijón",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "2"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:1",
+   "fetchedAt": "2026-12-03T10:39:58.190Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401936403",
+   "providerCompetitionSlug": "esp.copa_del_rey",
+   "providerCompetitionName": "Spanish Copa del Rey",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T19:00Z",
+   "heim": "Mirandés",
+   "gast": "Leganés",
+   "torHeim": 4,
+   "torGast": 4,
+   "status": "FT",
+   "verlaengerungGespielt": true,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FINAL_AET",
+    "competitors": [
+     {
+      "teamId": "4515",
+      "teamDisplayName": "Mirandés",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "3",
+       "1",
+       "0"
+      ]
+     },
+     {
+      "teamId": "17534",
+      "teamDisplayName": "Leganés",
+      "homeAway": "away",
+      "linescores": [
+       "3",
+       "1",
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:3",
+   "verlaengerung": "5:4",
+   "fetchedAt": "2026-12-03T10:39:58.699Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401936404",
+   "providerCompetitionSlug": "esp.copa_del_rey",
+   "providerCompetitionName": "Spanish Copa del Rey",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T19:00Z",
+   "heim": "Zamora CF",
+   "gast": "Real Valladolid",
+   "torHeim": 0,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": true,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FINAL_AET",
+    "competitors": [
+     {
+      "teamId": "17565",
+      "teamDisplayName": "Zamora CF",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "0",
+       "1",
+       "0"
+      ]
+     },
+     {
+      "teamId": "95",
+      "teamDisplayName": "Real Valladolid",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0",
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "verlaengerung": "1:0",
+   "fetchedAt": "2026-12-03T10:39:58.868Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401936405",
+   "providerCompetitionSlug": "esp.copa_del_rey",
+   "providerCompetitionName": "Spanish Copa del Rey",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T19:00Z",
+   "heim": "Cultural Leonesa",
+   "gast": "Castellón",
+   "torHeim": 0,
+   "torGast": 4,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "10629",
+      "teamDisplayName": "Cultural Leonesa",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     },
+     {
+      "teamId": "4438",
+      "teamDisplayName": "Castellón",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "3"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:1",
+   "fetchedAt": "2026-12-03T10:39:58.360Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401936406",
    "providerCompetitionSlug": "esp.copa_del_rey",
    "providerCompetitionName": "Spanish Copa del Rey",
@@ -829,6 +2524,131 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401936412",
+   "providerCompetitionSlug": "esp.copa_del_rey",
+   "providerCompetitionName": "Spanish Copa del Rey",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T17:30Z",
+   "heim": "Ceuta",
+   "gast": "Cádiz",
+   "torHeim": 1,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": true,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FINAL_AET",
+    "competitors": [
+     {
+      "teamId": "5404",
+      "teamDisplayName": "Ceuta",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "0",
+       "0",
+       "0"
+      ]
+     },
+     {
+      "teamId": "3842",
+      "teamDisplayName": "Cádiz",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "1",
+       "0",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:0",
+   "verlaengerung": "1:2",
+   "fetchedAt": "2026-12-03T10:39:57.509Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401936415",
+   "providerCompetitionSlug": "esp.copa_del_rey",
+   "providerCompetitionName": "Spanish Copa del Rey",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T18:00Z",
+   "heim": "Portugalete",
+   "gast": "Deportivo",
+   "torHeim": 2,
+   "torGast": 3,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "5464",
+      "teamDisplayName": "Portugalete",
+      "homeAway": "home",
+      "linescores": [
+       "2",
+       "0"
+      ]
+     },
+     {
+      "teamId": "90",
+      "teamDisplayName": "Deportivo",
+      "homeAway": "away",
+      "linescores": [
+       "3",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "2:3",
+   "fetchedAt": "2026-12-03T10:39:57.680Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401936416",
+   "providerCompetitionSlug": "esp.copa_del_rey",
+   "providerCompetitionName": "Spanish Copa del Rey",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T20:00Z",
+   "heim": "Arosa",
+   "gast": "Celta Vigo",
+   "torHeim": 1,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "22080",
+      "teamDisplayName": "Arosa",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "85",
+      "teamDisplayName": "Celta Vigo",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-03T10:39:59.040Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401936417",
    "providerCompetitionSlug": "esp.copa_del_rey",
    "providerCompetitionName": "Spanish Copa del Rey",
@@ -866,6 +2686,53 @@
    },
    "halbzeit": "1:2",
    "fetchedAt": "2026-12-02T05:54:56.706Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401936421",
+   "providerCompetitionSlug": "esp.copa_del_rey",
+   "providerCompetitionName": "Spanish Copa del Rey",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T20:00Z",
+   "heim": "Rayo Majadahonda",
+   "gast": "Mallorca",
+   "torHeim": 0,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": true,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FINAL_PEN",
+    "competitors": [
+     {
+      "teamId": "9028",
+      "teamDisplayName": "Rayo Majadahonda",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "0",
+       "0",
+       "1",
+       "4"
+      ]
+     },
+     {
+      "teamId": "84",
+      "teamDisplayName": "Mallorca",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0",
+       "1",
+       "0",
+       "3"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "verlaengerung": "1:1",
+   "fetchedAt": "2026-12-03T10:39:59.211Z"
   },
   {
    "provider": "espn",
@@ -914,6 +2781,46 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401936423",
+   "providerCompetitionSlug": "esp.copa_del_rey",
+   "providerCompetitionName": "Spanish Copa del Rey",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T18:00Z",
+   "heim": "Sant Andreu",
+   "gast": "Eibar",
+   "torHeim": 3,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "5424",
+      "teamDisplayName": "Sant Andreu",
+      "homeAway": "home",
+      "linescores": [
+       "2",
+       "1"
+      ]
+     },
+     {
+      "teamId": "3752",
+      "teamDisplayName": "Eibar",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "2:0",
+   "fetchedAt": "2026-12-03T10:39:57.849Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401936424",
    "providerCompetitionSlug": "esp.copa_del_rey",
    "providerCompetitionName": "Spanish Copa del Rey",
@@ -951,6 +2858,86 @@
    },
    "halbzeit": "2:0",
    "fetchedAt": "2026-12-02T05:54:56.888Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401936425",
+   "providerCompetitionSlug": "esp.copa_del_rey",
+   "providerCompetitionName": "Spanish Copa del Rey",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T19:00Z",
+   "heim": "Almería",
+   "gast": "Granada",
+   "torHeim": 0,
+   "torGast": 2,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "6832",
+      "teamDisplayName": "Almería",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     },
+     {
+      "teamId": "3747",
+      "teamDisplayName": "Granada",
+      "homeAway": "away",
+      "linescores": [
+       "2",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:2",
+   "fetchedAt": "2026-12-03T10:39:58.019Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401936433",
+   "providerCompetitionSlug": "esp.copa_del_rey",
+   "providerCompetitionName": "Spanish Copa del Rey",
+   "datum": "2026-12-02",
+   "kickoffUtc": "2026-12-02T19:00Z",
+   "heim": "Eldense",
+   "gast": "Tenerife",
+   "torHeim": 1,
+   "torGast": 2,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "7320",
+      "teamDisplayName": "Eldense",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "245",
+      "teamDisplayName": "Tenerife",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:1",
+   "fetchedAt": "2026-12-03T10:39:58.529Z"
   }
  ]
 }
