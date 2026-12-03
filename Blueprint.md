@@ -3,7 +3,7 @@
 *Das zentrale Fundament-Dokument. Unsere "einzige Quelle der Wahrheit".*
 *Jede wichtige Entscheidung wird hier festgehalten, damit nichts in verstreuten Chats verloren geht.*
 
-**Version:** 0.193
+**Version:** 0.194
 **Stand:** 3. Dezember 2026
 **Arbeitstitel:** Ondo Control *(vom Besitzer bestätigt am 4.7.2026; ChatGPT schlug "ORION" vor — Entscheidung liegt allein beim Besitzer)*
 
@@ -309,7 +309,7 @@ ONDO CONTROL
 
 ## 7. Wichtige Grenzen bei den Wunsch-Funktionen
 
-- **Wetten/Lotto:** Analyse, Value-Bewertung, Wahrscheinlichkeiten, Tipp-Historie — ja. **Automatisches Platzieren von Wetten oder Einzahlungen — nein.** Das System analysiert und empfiehlt, du entscheidest und platzierst selbst.
+- **Wetten/Lotto:** Analyse, Value-Bewertung, Wahrscheinlichkeiten, Tipp-Historie — ja. **Automatisches Platzieren von Wetten oder Einzahlungen — nein.** Das System analysiert und empfiehlt, du entscheidest und platzierst selbst. *Ausnahme nur für Finanzen (Ondo, 3.12.2026): siehe Abschnitt 10, „Geschlossen — Finanzen und automatisches Handeln“.*
 - **Keine unrealistischen Gewinnversprechen.** Ziel ist Disziplin und bessere Entscheidungen, nicht "sicheres Geld".
 - **Finanzielle/sicherheitskritische Aktionen** immer nur mit ausdrücklicher Bestätigung.
 - **Ehrliche Grenze der ganzen Wett-Wette (19.7.):** Damit ein Tipp echten Vorteil hat, muss das Gehirn nicht dasselbe *erkennen* wie der Buchmacher, sondern es *besser gewichten*. Ob eine KI das systematisch kann, ist unbewiesen. Ondo Control verspricht nicht "die KI gewinnt", sondern "du erfährst die Wahrheit darüber, ob sie gewinnt".
@@ -354,7 +354,7 @@ Diese Rückfrage muss beantwortet sein, **bevor** Punkt E („Prüfen statt such
 **Offene Frage — Darf der Schiedsrichter überhaupt selbst Ergebnisse lesen?** *(ChatGPT, 30.7.)*
 Oder soll er nur verifizierte Fakten bewerten? Die neunte Fehlerart vom 31.7. verschärft die Frage: Ein Modell, das suchen soll, liefert im Zweifel etwas Erfundenes; ein Modell, das bestätigen soll, kann „nein" sagen. Hängt unmittelbar mit dem unerledigten Beschluss vom 25.7. zusammen (Backlog-Punkt E).
 
-**Offen — Finanzen und automatisches Handeln** *(Ondo, 3.12.2026)*: Ondo will, dass der Core später mit einem festen Betrag selbst handelt (Stufe 9, `core/FINANZEN.md`). Abschnitt 7 schliesst das automatische Platzieren von Wetten und Einzahlungen heute aus, finanzielle Aktionen verlangen ausdrückliche Bestätigung. **Nicht entschieden, nicht gebaut:** Ob und unter welchen Bedingungen Abschnitt 7 geändert wird, entscheidet allein Ondo (Art. 8); bis dahin gilt er unverändert, und Stufe 7 (Finanzen) ist nur Analyse und Tipp.
+**✅ Geschlossen — Finanzen und automatisches Handeln** *(entschieden Ondo, 3.12.2026)*: Ondo gibt das automatische Handeln des Core mit einem festen Betrag (Stufe 9, `core/FINANZEN.md`) als **Option** frei, die er nutzen kann, wann er will. Es ist keine Voreinstellung; nichts davon ist gebaut oder eingeschaltet, und Stufe 7 (Finanzen) bleibt bis dahin Analyse und Tipp. Die Freigabe gilt für Finanzen, nicht für Wetten: dort bleiben Abschnitt 7 und Ondos Regel „kein echtes Geld ohne belegten Vorteil“. Die Sicherheitsbedingungen aus `core/FINANZEN.md` (harte Betragsgrenze im Code, Bestätigung je Aktion, Protokoll jeder Aktion, Notaus, geklärte Rechtslage) bleiben als Rahmen stehen, solange Ondo sie nicht ausdrücklich streicht.
 
 **✅ Geschlossen — Rollenmodell** *(ChatGPT, 23.7.; Einwände Claude · entschieden Ondo, 7.9.2026: „wenn du das für richtig hältst, dann ja nach deiner Empfehlung")*: Eingetragen als **Abschnitt 2e**, bewusst minimal — die schon in `STAND.md` stehenden Rollen plus die eine noch wirksame Konfliktregel, keine neue Hierarchie und keine weiteren Unterregeln (Ondos ausdrückliche Sorge vor zu vielen Regeln, die die Arbeit erschweren).
 

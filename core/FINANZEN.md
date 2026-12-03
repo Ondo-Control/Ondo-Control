@@ -31,4 +31,4 @@ Gesucht wird nur, was kostenlos ist UND dessen Lizenz auf der Positivliste steht
 ## Reihenfolge danach (Vorschlag, noch nicht beschlossen)
 - Stufe 7: Finanzen als Fachmodul bauen (nur Prognose und Tipp, kein Geld).
 - Stufe 8: Anbindung des Core an die App (nach abgeschlossenem Training, Ondos Entscheidung).
-- Stufe 9: Handeln mit festem Betrag. Erst nach: belegtem Vorteil gegen "kaufen und halten" ueber lange Zeit, geklaerter Rechtslage, harter Betragsgrenze im Code, Bestaetigung je Aktion, Protokoll jeder Aktion, Notaus.
+- Stufe 9: Handeln mit festem Betrag. **Ondo hat das am 3.12.2026 als Option freigegeben, die er nutzen kann, wann er will** (Blueprint Abschnitt 7/10 angepasst; gilt für Finanzen, nicht für Wetten). Nicht gebaut, nicht eingeschaltet. Die Bedingungen darunter bleiben der Sicherheitsrahmen, bis Ondo sie ausdrücklich streicht. Bedingungen: belegtem Vorteil gegen "kaufen und halten" ueber lange Zeit, geklaerter Rechtslage, harter Betragsgrenze im Code, Bestaetigung je Aktion, Protokoll jeder Aktion, Notaus.

@@ -1,5 +1,5 @@
 # ONDO CONTROL — Rückstand-Verzeichnis (Backlog)
-**Nur offene Punkte. Gepflegt von Claude · Stand 3.12.2026, Fassung 194 · jede Idee mit Datum, Urheber und Status**
+**Nur offene Punkte. Gepflegt von Claude · Stand 3.12.2026, Fassung 195 · jede Idee mit Datum, Urheber und Status**
 *Erledigtes, alte Fassungsnotizen und Prueflaeufe stehen in `BACKLOG-ARCHIV.md` — nur auf Zuruf zu lesen.*
 
 **Beschlossen und nicht gebaut: eins** — **92** *(Punkt 92 bleibt wegen des separaten Schritt 2 offen.)*
@@ -614,7 +614,7 @@ Der Foto-Import übernimmt jede Anzahl erkannter Einträge ohne Vorschau und ohn
 
 **94. Ondo Core: Daten, Rechenmodell, Regeln, Trainingsraum, Denk-Bauplan, Sprache** · *Ondos Ja zum Plan 3.11.2026, Aufträge 14.11.–3.12.2026 · von Claude geliefert* · **Status: 🔴 GEBAUT bis Stufe 6, Sprache Stufe 1+2 und Seite `core/sprechen.html`; Stufe 7 (Finanzen) nur angelegt — Anbindung an die App offen, eigener Auftrag**
 
-`beta.html` unverändert. Was gebaut ist und mit welchen Zahlen: `STAND.md`, Abschnitt „Versionen" (Punkt 45, hier nicht wiederholt). **Offen:** Anbindung an die App (Ondo: erst nach abgeschlossenem Training) · legale Aufstellungsquelle mit Zeitstempel (API-Football gesperrt, ESPN nicht erlaubt) — Ondo entscheidet: Lizenz oder Verzicht · Quoten-Gatter vor jeder Wettposition · Kalendertag-Korrektur für `lauf.js` (K6, Wirkung unter 0,0002) · Nachrichten-Aufbau (GDELT) braucht einen anderen Weg · echter Test von GitHub Models und der KIs der App für die Sprache · Finanzen: Datenquelle mit Lizenz, Ausbau erst nach den Fußball-Erkenntnissen · **Stufe 9 (Handeln mit festem Betrag) widerspricht heute Blueprint Abschnitt 7 („automatisches Platzieren — nein")** — nur Ondo kann das ändern (Art. 8), Vorbedingungen in `core/FINANZEN.md` · kein echtes Geld ohne belegten Vorteil. Baugeschichte: `BACKLOG-ARCHIV.md`.
+`beta.html` unverändert. Was gebaut ist und mit welchen Zahlen: `STAND.md`, Abschnitt „Versionen" (Punkt 45, hier nicht wiederholt). **Offen:** Anbindung an die App (Ondo: erst nach abgeschlossenem Training) · legale Aufstellungsquelle mit Zeitstempel (API-Football gesperrt, ESPN nicht erlaubt) — Ondo entscheidet: Lizenz oder Verzicht · Quoten-Gatter vor jeder Wettposition · Kalendertag-Korrektur für `lauf.js` (K6, Wirkung unter 0,0002) · Nachrichten-Aufbau (GDELT) braucht einen anderen Weg · echter Test von GitHub Models und der KIs der App für die Sprache · Finanzen: Datenquelle mit Lizenz, Ausbau erst nach den Fußball-Erkenntnissen · **Stufe 9 (Handeln mit festem Betrag): von Ondo am 3.12. als Option freigegeben (Blueprint 7 geändert), nichts gebaut**, Vorbedingungen in `core/FINANZEN.md` · kein echtes Geld ohne belegten Vorteil. Baugeschichte: `BACKLOG-ARCHIV.md`.
 
 **95. Sonde: Selbsttest der App mit Bericht ans ONDO-Relay** · *Ondos Idee und Ja 16.11.2026 · von Claude geliefert* · **Status: 🔴 GEBAUT 16.11.2026 (`beta.html` v19.24.3, Vollsonde) — Berichte vom iPhone kamen an, Layout-Labor lief; Wirkung der Datumsfeld-Regel (v19.24.2) noch nicht am iPhone gemessen**
 

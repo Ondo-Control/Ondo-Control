@@ -1,8 +1,10 @@
-# Ondo Core — Orientierung (16.11.2026)
+# Ondo Core — Orientierung (16.11.2026, ergänzt 3.12.2026)
 
 Diese Datei ist eine Orientierung, keine Regel. Sie sagt, in welcher Reihenfolge am Core
 weitergearbeitet wird und was dafür schon klar ist. Gebaut wird erst nach Ondos Ja (Artikel 8).
 Zahlen stehen nicht hier, sondern in `core/model/generated/bericht.json`. Status: Backlog-Punkt 94.
+
+> **Ergänzt 3.12.2026:** Der Abschnitt „Was heute steht“, die Reihenfolge und „Nicht vor dem jeweiligen Schritt“ sind unten nachgeführt. Die Tabelle K1–K5 und die Forderungen vom 14.11. bleiben als Geschichte stehen; Forderung 3 (Beförderung) ist seit 16.11. erledigt. Maßgeblich für den Stand: `STAND.md` (Abschnitt „Versionen“), Backlog-Punkt 94, `core/model/generated/bericht.json`.
 
 ## Was Ondo will (seine Forderungen vom 14.11.2026)
 1. Der Core ist nicht nur für Fußball gedacht. Die drei Märkte der Messreihe sind keine Grenze.
@@ -53,4 +55,24 @@ Zahlen stehen nicht hier, sondern in `core/model/generated/bericht.json`. Status
 - Keine freie Merkmalswahl vor K3. Ohne Zähler und versiegelten Endtest ist ein Fund oft Zufall.
 - Keine Anbindung an die App vor der Beförderung. Sonst vermischen sich zwei Umbauten.
 - Kein Einsatz mit echtem Geld vor einem belegten Vorteil gegen die Quote.
+- Fremde Quoten-Rohdaten nie ins öffentliche Repo.
+
+## Nachgeführt am 3.12.2026: was seit dem 16.11. gebaut ist
+Zahlen stehen in `STAND.md` und in den Berichtsdateien, nicht hier. Alle Tests t12–t53 waren am 3.12. grün.
+- **Kern und Fachmodul sind getrennt.** Der Kern kennt keinen Fußball. Fußball ist das erste Fachmodul (`fachmodul_fussball.js`, Verzeichnis `fachmodul.js`), der Markt ist dort ein optionaler Zusatz.
+- **Der Core denkt selbst, Stufen 0 bis 6 sind gebaut** (Plan in `claude/ondo-core-denken-konzept.md`): Prüfstand mit bekannter Wahrheit (0), Merkmalsbau ohne Sprachmodell (1), Lernen aus Versuchen (2), Lücken erkennen (3), Unsicherheit mit Warnlampe (4), Wissen holen mit Lizenzprüfung (5, mit Sparregeln 5b/5c), Sprachmodell nur als Vorschlagsgeber (6).
+- **Sprache:** Stufe 1 ohne Sprachmodell (feste Fragearten, Tippfehler, Rückfrage), Seite `core/sprechen.html` mit Daten aus dem Repo. Stufe 2 mit Übersetzerkette GitHub Models, dann KIs der App, dann Stufe 1. Der Core antwortet nur mit eigenen Zahlen.
+- **Stufe 7 Finanzen ist nur angelegt** (`core/FINANZEN.md`, `fachmodul_finanzen.js`, bewusst nicht im Verzeichnis). Voller Ausbau erst nach den Fußball-Erkenntnissen, Datenquelle mit belegter Lizenz fehlt.
+- **Stufe 9, Handeln mit festem Betrag:** Ondo hat es am 3.12.2026 als Option freigegeben, die er nutzen kann, wann er will. Nichts gebaut, nichts eingeschaltet. Gilt für Finanzen, nicht für Wetten. Die Sicherheitsbedingungen in `core/FINANZEN.md` bleiben der Rahmen.
+- **Nicht belegt:** echter Aufruf von GitHub Models, Anbindung der KIs der App, Google-Abruf (nur Attrappen), Finanzdaten.
+
+## Reihenfolge heute (ersetzt die Reihenfolge von oben)
+1. Stufe 7 Finanzen ausbauen, sobald eine Datenquelle mit belegter Lizenz da ist (nach den Fußball-Erkenntnissen).
+2. Stufe 8: Anbindung des Core an die App, erst nach abgeschlossenem Training (Ondos Entscheidung).
+3. Stufe 9: Handeln mit festem Betrag, nur wenn Ondo es einschaltet.
+4. Offen daneben: Quotenbasis und Test gegen den Markt, Nachrichten-Aufbau (anderer Weg als GDELT-DOC), echte Tests der Sprach-Kette.
+
+## Weiterhin nicht vor dem jeweiligen Schritt
+- Keine Anbindung an die App vor abgeschlossenem Training.
+- Kein Einsatz mit echtem Geld bei Wetten vor einem belegten Vorteil gegen die Quote. Für Finanzen gilt die Option aus Stufe 9, nicht automatisch.
 - Fremde Quoten-Rohdaten nie ins öffentliche Repo.
