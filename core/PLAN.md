@@ -12,8 +12,9 @@ das Testfeld.
 ## Grundsätze
 1. Drei Stufen, nie vermischt: (a) Einschätzung, wenn die Datenlage sie trägt, sonst ehrlich
    „keine belastbare Einschätzung"; (b) Rangliste der besten verfügbaren Optionen mit
-   Belastbarkeit, auch mit dem Ergebnis „keine ausreichend gute Option"; (c) echtes Geld nur
-   bei belegtem Vorteil, sonst nur virtuelle Probeeinsätze.
+   Belastbarkeit, auch mit dem Ergebnis „keine ausreichend gute Option"; (c) echtes Geld: Ondo
+   entscheidet selbst, ob und wann (Stand 3.12.2026; früher: nur bei belegtem Vorteil). Der
+   Core zeigt vorher, was gemessen ist. Einzahlen und Auszahlen macht Ondo selbst.
 2. Gelernt wird an allen Spielen, nicht an den Tipps. Vorschläge dürfen selten sein.
 3. Der Core prüft sich selbst: fortlaufend (jedes Spiel wird erst vorhergesagt, dann gelernt)
    und an einem endgültigen Holdout, der nie zum Lernen oder zur Modellwahl benutzt wird.
