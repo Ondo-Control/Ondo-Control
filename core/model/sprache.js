@@ -31,6 +31,7 @@ var ARTEN={
   quellen:{ frage:'Woher holt der Core sein Wissen (Quellen)?', w:{ quelle:2.5, quellen:2.5, woher:2, google:2, zenodo:2, github:2, wissen:1, wikidata:2, openalex:2, bekommst:1, holst:1.5 } },
   warnung:{ frage:'Ist die Warnlampe an (passt die Welt noch zum Modell)?', w:{ warnung:2.5, warnlampe:2.5, alarm:2, lampe:2.5, welt:1, aendert:1, veraendert:1, verlaesslich:0.5 } },
   hilfe:{ frage:'Was kann ich den Core fragen?', w:{ hilfe:2.5, kannst:1.5, koennen:1.5, fragen:1.5, was:0.3, alles:0.3 } },
+  markt:{ frage:'Wie steht der Core gegen den Markt (Pinnacle, Quoten)?', w:{ markt:2.5, pinnacle:2.5, quote:2, quoten:2, buchmacher:2, wettanbieter:2, vergleich:1.5, vergleichen:1.5, konkurrenz:1.5 } },
   stand:{ frage:'Wie ist der aktuelle Stand?', w:{ stand:2.5, zusammenfassung:2, ueberblick:2, status:2, aktuell:1.5, neu:1, neues:1 } }
 };
 function neuesLexikon(){ return { zusatz:{} }; }
@@ -49,7 +50,7 @@ function punkte(toks, lex){
 }
 function slots(text){
   var n=/(?:spiel|nr|nummer|partie|match)\s*#?\s*(\d+)/i.exec(String(text||'')) || /\b(\d{1,6})\b/.exec(String(text||''));
-  return { spiel:n?n[1]:null };
+  return { spiel:n?n[1]:null, text:norm(text) };
 }
 /* Text -> { status:'verstanden'|'rueckfrage'|'unklar', art, verstanden, auswahl:[{art,frage}], slots } */
 function verstehen(text, lex){
@@ -86,25 +87,33 @@ function antwort(art, daten, slot){
   daten=daten||{}; slot=slot||{}; var k=daten.klassenNamen||['Ergebnis 0','Ergebnis 1','Ergebnis 2'];
   switch(art){
   case 'tipp': {
-    var t=daten.tipps&&slot.spiel?daten.tipps[slot.spiel]:null;
-    if(!slot.spiel) return 'Fuer welches Spiel? Nenne die Nummer, zum Beispiel "Tipp fuer Spiel 12".';
-    if(!t) return keine('Spiel '+slot.spiel);
+    var tipps=daten.tipps||{}, nr=slot.spiel;
+    if(!nr && slot.text){          /* Teamname statt Nummer */
+      var woerter=slot.text.split(' ').filter(function(w){ return w.length>=4 && !STOP[w] && !/^\d+$/.test(w) && !ARTEN.tipp.w[w] && !ARTEN.sicherheit.w[w]; });
+      var treffer=Object.keys(tipps).filter(function(n){ var nm=norm(tipps[n].namen||''); return woerter.some(function(w){ return nm.indexOf(w)>=0; }); });
+      if(treffer.length===1) nr=treffer[0];
+      else if(treffer.length>1) return 'Dazu passen '+treffer.length+' Spiele: '+treffer.slice(0,5).map(function(n){ return 'Spiel '+n+' ('+tipps[n].namen+')'; }).join('; ')+(treffer.length>5?' ...':'')+'. Nenne die Nummer.';
+    }
+    if(!nr) return 'Fuer welches Spiel? Nenne die Nummer oder ein Team, zum Beispiel "Tipp fuer Spiel 12".';
+    var t=tipps[nr]; if(!t) return keine('Spiel '+nr);
     var ord=t.p.map(function(x,i){ return k[i]+' '+proz(x); }).join(', ');
-    return 'Spiel '+slot.spiel+': '+ord+'.'+(t.menge?' Mit 90 % Sicherheit liegt das Ergebnis bei: '+t.menge.map(function(i){ return k[i]; }).join(' oder ')+'.':''); }
+    return 'Spiel '+nr+(t.namen?' ('+t.namen+(t.datum?', '+t.datum:'')+')':'')+': '+ord+'.'+(t.menge?' Mit 90 % Sicherheit liegt das Ergebnis bei: '+t.menge.map(function(i){ return k[i]; }).join(' oder ')+'.':''); }
   case 'sicherheit': {
     var u=daten.unsicherheit; if(!u) return keine('Unsicherheit');
     return 'Bei gleichbleibender Welt liegt das Ergebnis in '+proz(u.abdeckung)+' der Faelle in der genannten Auswahl'+(u.ziel?' (Ziel '+proz(u.ziel)+')':'')+
       '. Im Mittel enthaelt die Auswahl '+zahl(u.mittlereGroesse,1)+' Ergebnisse. Die Angabe gilt im Durchschnitt, nicht fuer jedes einzelne Spiel.'; }
   case 'daneben': {
     var l=daten.luecken; if(!l) return keine('Luecken');
-    if(!l.luecken || !l.luecken.length) return 'Ich habe keine Stelle gefunden, an der das Modell nachweislich danebenliegt ('+(l.zellen||'?')+' Stellen geprueft).';
-    return 'Ich habe '+l.luecken.length+' Stelle(n) gefunden. Groesste: bei '+l.luecken[0].schnitt+' = '+l.luecken[0].wert+' liegt das Modell fuer '+k[l.luecken[0].klasse]+' um '+zahl(Math.abs(l.luecken[0].abweichung)*100,0)+' Prozentpunkte '+(l.luecken[0].richtung||'')+' (bei '+l.luecken[0].spiele+' Spielen).'+
+    if(!l.luecken || !l.luecken.length){ var nb=l.nichtBestaetigt&&l.nichtBestaetigt[0]; return 'Ich habe keine Stelle gefunden, an der das Modell nachweislich danebenliegt ('+(l.zellen||'?')+' Stellen geprueft).'+(nb?' Am auffaelligsten, aber NICHT bestaetigt: '+nb.schnitt+(nb.wert?' = '+nb.wert:'')+', Ergebnis '+(k[nb.klasse]||nb.klasse)+', '+zahl(Math.abs(nb.abweichung)*100,1)+' Prozentpunkte, bei '+nb.spiele+' Spielen. Das kann Zufall sein.':''); }
+    return 'Ich habe '+l.luecken.length+' Stelle(n) gefunden. Groesste: bei '+l.luecken[0].schnitt+(l.luecken[0].wert?' = '+l.luecken[0].wert:'')+' liegt das Modell fuer '+k[l.luecken[0].klasse]+' um '+zahl(Math.abs(l.luecken[0].abweichung)*100,0)+' Prozentpunkte '+(l.luecken[0].richtung||'')+' (bei '+l.luecken[0].spiele+' Spielen).'+
       (l.geschlossen&&l.geschlossen.length?' Davon habe ich '+l.geschlossen.length+' mit vorhandenen Daten geschlossen.':''); }
   case 'fehlt': {
     var o=daten.luecken&&daten.luecken.offen; if(!daten.luecken) return keine('Luecken');
-    if(!o||!o.length) return 'Im Moment fehlt mir nichts Nachweisbares.';
+    if(!o||!o.length) return 'Im Moment fehlt mir nichts Nachweisbares'+(daten.luecken.nichtBestaetigt&&daten.luecken.nichtBestaetigt.length?' ('+daten.luecken.nichtBestaetigt.length+' auffaellige Stellen sind nicht bestaetigt und koennen Zufall sein).':'.');
     return 'Mir fehlt Information bei '+o.length+' Stelle(n). Wichtigste: '+o[0].schnitt+' = '+o[0].wert+' (Ergebnis '+k[o[0].klasse]+', '+o[0].spiele+' Spiele). Ich weiss nur, wo es fehlt und wie es aussehen muss (eine Zahl je Spiel, vor dem Spiel bekannt), nicht, wie es heisst. Den Namen muessen Quellen oder du liefern.'; }
   case 'besser': {
+    var bs=daten.besser;
+    if(bs && typeof bs.vorsprung==='number') return 'Ja, auf Pruefspielen ist das Modell mit den gelernten Merkmalen besser als ohne: Vorsprung '+zahl(bs.vorsprung,4)+' im Fehlerwert bei '+bs.spiele+' Spielen'+(bs.vorsprungB?' (zweite Pruefung: '+zahl(bs.vorsprungB,4)+')':'')+'. Gegen den Markt reicht es allein nicht (Frage "Markt").';
     var l2=daten.luecken; if(!l2 || typeof l2.verlustVorher!=='number') return keine('Verlust vorher/nachher');
     var d=l2.verlustVorher-l2.verlustNachher;
     return d>0?('Ja, auf den Pruefspielen sank der Fehlerwert von '+zahl(l2.verlustVorher,4)+' auf '+zahl(l2.verlustNachher,4)+'.'):('Nein, der Fehlerwert ist gleich geblieben ('+zahl(l2.verlustNachher,4)+').'); }
@@ -118,10 +127,13 @@ function antwort(art, daten, slot){
   case 'warnung': {
     var w=daten.unsicherheit; if(!w || typeof w.warnung!=='boolean') return keine('Warnlampe');
     return w.warnung?'Ja, die Warnlampe ist an: die Welt passt nicht mehr zum Modell, die Sicherheitsangabe ist nicht mehr verlaesslich.':'Nein, die Warnlampe ist aus.'; }
+  case 'markt': {
+    var m=daten.markt; if(!m) return keine('Markt');
+    return 'Auf '+m.spiele+' versiegelten Spielen: Core allein '+zahl(m.coreAllein,4)+', Pinnacle '+zahl(m.pinnacle,4)+', Core mit Quote '+zahl(m.kombi,4)+' (kleiner ist besser). Der Core allein ist schlechter als der Markt; mit der Quote zusammen liegt er auf Pinnacle-Niveau.'; }
   case 'hilfe':
-    return 'Du kannst mich fragen: Tipp fuer ein Spiel (mit Nummer) / wie sicher er ist / wo ich danebenliege / was mir fehlt / ob ich besser geworden bin / ob alle Pruefungen bestanden sind / woher ich Wissen hole / ob die Warnlampe an ist / wie der Stand ist.';
+    return 'Du kannst mich fragen: Tipp fuer ein Spiel (mit Nummer) / wie sicher er ist / wo ich danebenliege / was mir fehlt / ob ich besser geworden bin / ob alle Pruefungen bestanden sind / woher ich Wissen hole / ob die Warnlampe an ist / wie er gegen den Markt steht / wie der Stand ist.';
   case 'stand': {
-    var teile=[]; if(daten.pruefungen) teile.push(antwort('geprueft',daten)); if(daten.luecken) teile.push(antwort('daneben',daten)); if(daten.unsicherheit && typeof daten.unsicherheit.warnung==='boolean') teile.push(antwort('warnung',daten));
+    var teile=[]; if(daten.markt) teile.push(antwort('markt',daten)); if(daten.pruefungen) teile.push(antwort('geprueft',daten)); if(daten.luecken) teile.push(antwort('daneben',daten)); if(daten.unsicherheit && typeof daten.unsicherheit.warnung==='boolean') teile.push(antwort('warnung',daten));
     return teile.length?teile.join(' '):keine('Stand'); }
   }
   return 'Das kann ich nicht beantworten.';
@@ -139,4 +151,5 @@ function frageStellen(text, daten, zustand){
   if(v.status==='rueckfrage') return { text:'Ich bin nicht sicher. Meinst du: '+v.auswahl.map(function(a,i){ return (i+1)+') '+a.frage; }).join('  ')+' ? Antworte mit der Nummer.', zustand:{ lexikon:zustand.lexikon, offen:v }, art:null };
   return { text:'Das habe ich nicht verstanden. '+antwort('hilfe'), zustand:{ lexikon:zustand.lexikon, offen:null }, art:null };
 }
-module.exports={ ARTEN:ARTEN, norm:norm, passt:passt, verstehen:verstehen, aufRueckfrage:aufRueckfrage, lerne:lerne, antwort:antwort, frageStellen:frageStellen, neuesLexikon:neuesLexikon };
+var API={ ARTEN:ARTEN, norm:norm, passt:passt, verstehen:verstehen, aufRueckfrage:aufRueckfrage, lerne:lerne, antwort:antwort, frageStellen:frageStellen, neuesLexikon:neuesLexikon };
+if(typeof module!=='undefined' && module.exports) module.exports=API; else if(typeof window!=='undefined') window.OndoSprache=API;

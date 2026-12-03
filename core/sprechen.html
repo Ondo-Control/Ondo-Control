@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Core sprechen</title>
+<style>
+body{font:16px/1.4 system-ui,sans-serif;margin:0;background:#111;color:#eee;display:flex;flex-direction:column;height:100vh}
+h1{font-size:15px;margin:0;padding:10px 12px;background:#1b1b1b;border-bottom:1px solid #333}
+#log{flex:1;overflow:auto;padding:12px}
+.m{max-width:85%;margin:6px 0;padding:8px 11px;border-radius:12px;white-space:pre-wrap}
+.du{background:#2c5282;margin-left:auto}.core{background:#2a2a2a}
+form{display:flex;gap:8px;padding:10px;background:#1b1b1b;border-top:1px solid #333}
+input{flex:1;font-size:16px;padding:10px;border-radius:8px;border:1px solid #444;background:#222;color:#eee}
+button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3182ce;color:#fff}
+#st{font-size:12px;color:#999;padding:4px 12px}
+</style></head><body>
+<h1>Core – Gespraech (Stufe 1, ohne Sprachmodell)</h1>
+<div id="st">Lade Core-Daten ...</div>
+<div id="log"></div>
+<form id="f"><input id="t" autocomplete="off" placeholder="Frage, z. B. Tipp fuer Spiel 1  /  hilfe"><button>Senden</button></form>
+<script src="model/sprache.js"></script>
+<script src="model/sprechen_daten.js"></script>
+<script>
+(function(){
+  var S=window.OndoSprache, D=window.OndoSprechenDaten, log=document.getElementById('log'), st=document.getElementById('st');
+  var daten={}, zustand={ lexikon:S.neuesLexikon(), offen:null }, KEY='ondoCoreLexikon';
+  try{ var g=localStorage.getItem(KEY); if(g) zustand.lexikon=JSON.parse(g); }catch(e){}
+  function zeig(w,t){ var d=document.createElement('div'); d.className='m '+w; d.textContent=t; log.appendChild(d); log.scrollTop=log.scrollHeight; }
+  function holen(n){ return fetch('model/generated/'+n+'.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).catch(function(){ return null; }); }
+  Promise.all([holen('prognose'),holen('luecken'),holen('markt_bericht'),holen('lagen_bericht')]).then(function(a){
+    daten=D.bauen({ prognose:a[0], luecken:a[1], markt:a[2], lagen:a[3] });
+    var n=['Prognose','Luecken','Markt','Lagen'].filter(function(x,i){ return !a[i]; });
+    st.textContent=n.length?('Nicht geladen: '+n.join(', ')+' (dazu gibt es dann keine Zahlen)'):'Alle Core-Daten geladen.';
+    zeig('core','Hallo. Ich antworte nur mit meinen eigenen Zahlen. Schreib "hilfe", dann sage ich, was du fragen kannst.');
+  });
+  document.getElementById('f').onsubmit=function(e){
+    e.preventDefault(); var i=document.getElementById('t'), v=i.value.trim(); if(!v) return; i.value=''; zeig('du',v);
+    var r=S.frageStellen(v,daten,zustand); zustand=r.zustand; zeig('core',r.text);
+    try{ localStorage.setItem(KEY,JSON.stringify(zustand.lexikon)); }catch(x){}
+  };
+})();
+</script></body></html>

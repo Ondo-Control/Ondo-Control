@@ -1,0 +1,31 @@
+/* Baut aus den erzeugten Core-Dateien das 'daten'-Objekt fuer sprache.js.
+   Nimmt NUR, was wirklich in den Dateien steht. Fehlt etwas, bleibt das Feld weg
+   (dann antwortet der Core "keine Zahlen"). Laeuft in Node und im Browser. */
+(function(){
+  var KLASSEN=['Heimsieg','Remis','Auswaertssieg'];
+  function klasse(e){ var s=String(e||'').toLowerCase().replace(/ä/g,'ae'); if(s.indexOf('heim')===0) return 0; if(s.indexOf('rem')===0) return 1; if(s.indexOf('ausw')===0) return 2; return null; }
+  function bauen(q){
+    q=q||{}; var d={ klassenNamen:KLASSEN };
+    if(q.prognose && q.prognose.spiele){
+      d.tipps={};
+      q.prognose.spiele.forEach(function(s,i){
+        var p=s.prognose||{}; if(typeof p.heimsieg!=='number') return;
+        d.tipps[String(i+1)]={ p:[p.heimsieg,p.remis,p.auswaertssieg], namen:s.heim+' - '+s.gast, datum:s.datum };
+      });
+    }
+    if(q.luecken){
+      var L=q.luecken, abw=function(x){ var k=klasse(x.ergebnis); return { schnitt:x.schnitt, klasse:k===null?0:k, abweichung:x.abweichungProzentpunkte/100, richtung:x.abweichungProzentpunkte>0?'zu niedrig':'zu hoch', spiele:x.n }; };
+      d.luecken={ zellen:L.geprueft, luecken:(L.funde||[]).map(abw), geschlossen:[], offen:[], nichtBestaetigt:(L.auffaelligsteNichtBestaetigt||[]).filter(function(x){ return !x.bestaetigt; }).map(abw) };
+    }
+    if(q.markt && q.markt.versiegelt){
+      var v=q.markt.versiegelt, ll=v.logLoss||{};
+      if(typeof ll.coreAllein==='number') d.markt={ spiele:v.spiele, coreAllein:ll.coreAllein, pinnacle:ll.pinnacleEroeffnung, kombi:ll.kombiMitEroeffnung };
+    }
+    if(q.lagen && q.lagen.A_entwicklung && typeof q.lagen.A_entwicklung.vorsprung==='number'){
+      d.besser={ vorsprung:q.lagen.A_entwicklung.vorsprung, spiele:q.lagen.A_entwicklung.spiele, vorsprungB:q.lagen.B_retrospektiv&&q.lagen.B_retrospektiv.vorsprung };
+    }
+    return d;
+  }
+  var API={ bauen:bauen };
+  if(typeof module!=='undefined' && module.exports) module.exports=API; else window.OndoSprechenDaten=API;
+})();
