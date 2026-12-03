@@ -1,0 +1,59 @@
+/* ONDO CORE - Sprache Stufe 2: Uebersetzerkette. Freie Sprache -> feste Frageart, nie mehr.
+   Reihenfolge (Ondo 3.12.): 1) Stufe 1 (eigene Regeln, kostenlos, sofort) versteht sicher -> fertig, keine KI.
+   2) Sonst Kette der Uebersetzer in gegebener Reihenfolge (z. B. GitHub Models, dann KI in der App).
+   3) Fallen alle aus oder liefern Unbrauchbares -> Ergebnis von Stufe 1 (Rueckfrage / unklar).
+   Die KI waehlt NUR eine Frageart aus der festen Liste (+ Spielnummer/Teamwort). Die ANTWORT kommt immer aus den eigenen Zahlen des Core.
+   Jede Uebersetzung wird mit "Ich habe verstanden: ..." und dem Namen des Uebersetzers angezeigt. */
+(function(){
+  var S=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./sprache.js'):window.OndoSprache;
+  function auftrag(text){
+    var liste=Object.keys(S.ARTEN).map(function(a){ return a+' = '+S.ARTEN[a].frage; }).join('\n');
+    return 'Ordne die Frage genau einer Frageart zu. Antworte NUR mit JSON: {"art":"<Schluessel oder keine>","spiel":"<Spielnummer oder leer>","team":"<Teamname oder leer>"}.\n'+
+      'Wenn keine Art passt, nimm "keine". Erfinde nichts, beantworte die Frage nicht.\nFragearten:\n'+liste+'\nFrage: '+String(text).slice(0,300);
+  }
+  /* Antwort der KI pruefen: nur Schluessel aus der festen Liste, Spielnummer nur Ziffern. Sonst null. */
+  function pruefen(roh){
+    var t=String(roh==null?'':roh), m=/\{[\s\S]*\}/.exec(t); if(!m) return null;
+    var o; try{ o=JSON.parse(m[0]); }catch(e){ return null; }
+    if(!o||typeof o.art!=='string') return null;
+    var art=o.art.toLowerCase().trim();
+    if(art==='keine') return { art:null };
+    if(!S.ARTEN[art]) return null;
+    var sp=(o.spiel!=null&&/^\d{1,6}$/.test(String(o.spiel).trim()))?String(o.spiel).trim():null;
+    var tm=(typeof o.team==='string'&&o.team.length<=60)?S.norm(o.team):'';
+    return { art:art, spiel:sp, team:tm };
+  }
+  function mitZeit(p, ms){ return new Promise(function(ok,fehl){ var t=setTimeout(function(){ fehl(new Error('Zeitueberschreitung')); }, ms); p.then(function(v){ clearTimeout(t); ok(v); }, function(e){ clearTimeout(t); fehl(e); }); }); }
+  /* kette: [{ name, uebersetzen: async (aufgabentext) => Rohtext }]  Rueckgabe wie frageStellen, plus bericht:[{name,ergebnis}] */
+  async function frageStellenKI(text, daten, zustand, kette, opt){
+    opt=opt||{}; var ms=opt.timeoutMs||8000, bericht=[];
+    zustand=zustand||{ lexikon:S.neuesLexikon(), offen:null };
+    var v=S.verstehen(text, zustand.lexikon);
+    if(zustand.offen || zustand.erwartet==='tipp' || v.status==='verstanden' || !kette || !kette.length){
+      var r=S.frageStellen(text, daten, zustand); r.bericht=bericht; return r; }
+    for(var i=0;i<kette.length;i++){
+      var u=kette[i];
+      try{
+        var roh=await mitZeit(Promise.resolve(u.uebersetzen(auftrag(text))), ms), g=pruefen(roh);
+        if(!g){ bericht.push({ name:u.name, ergebnis:'unbrauchbare Antwort' }); continue; }
+        if(g.art===null){ bericht.push({ name:u.name, ergebnis:'keine passende Frageart' }); break; }
+        bericht.push({ name:u.name, ergebnis:'ok: '+g.art });
+        var sl={ spiel:g.spiel||v.slots.spiel, text:g.team||v.slots.text }, aw=S.antwort(g.art, daten, sl);
+        return { text:'Ich habe verstanden (uebersetzt von '+u.name+'): '+S.ARTEN[g.art].frage+' '+aw,
+          zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:(g.art==='tipp'&&/^Fuer welches Spiel\?/.test(aw))?'tipp':null }, art:g.art, bericht:bericht };
+      }catch(e){ bericht.push({ name:u.name, ergebnis:'ausgefallen: '+(e&&e.message||e) }); }
+    }
+    var r2=S.frageStellen(text, daten, zustand); r2.bericht=bericht; return r2;
+  }
+  /* Adapter. senden(url, kopf, koerper) -> geparste JSON-Antwort (in der Seite: fetch, in Tests: Attrappe). NICHT live getestet. */
+  function githubModelsUebersetzer(senden, token, modell){
+    return { name:'GitHub Models', uebersetzen:async function(t){
+      var d=await senden('https://models.github.ai/inference/chat/completions', { Authorization:'Bearer '+token, 'Content-Type':'application/json', Accept:'application/vnd.github+json' },
+        { model:modell||'openai/gpt-4o-mini', temperature:0, messages:[{ role:'user', content:t }] });
+      var c=d&&d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content; if(typeof c!=='string') throw new Error('Antwort ohne Text'); return c; } };
+  }
+  /* KI in der App: die App reicht eine Funktion text -> Rohtext herein (ihr eigener Aufruf mit eigenem Schluessel) */
+  function appKIUebersetzer(name, aufruf){ return { name:name||'KI in der App', uebersetzen:aufruf }; }
+  var API={ auftrag:auftrag, pruefen:pruefen, frageStellenKI:frageStellenKI, githubModelsUebersetzer:githubModelsUebersetzer, appKIUebersetzer:appKIUebersetzer };
+  if(typeof module!=='undefined' && module.exports) module.exports=API; else window.OndoSpracheKI=API;
+})();

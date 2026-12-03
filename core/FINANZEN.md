@@ -1,0 +1,34 @@
+# Core Stufe 7: Fachgebiet Finanzen (angelegt und vorbereitet, NICHT gebaut)
+
+Stand 3.12.2026. Auf Ondos Wunsch (3.12.): zweites Fachgebiet ist Finanzen, nicht Strompreis. Ausgebaut wird es spaeter nach den Erkenntnissen aus dem Fussball.
+
+## Ziel (Ondo)
+Der Core soll den Markt erkennen, analysieren, prognostizieren und einen Finanztipp geben (wo anlegen, wann kaufen, wann verkaufen). Automatisches Handeln mit einem festen Betrag ist ein SPAETERER, eigener Schritt (siehe unten).
+
+## Was gleich bleibt (Kern, nichts neu)
+Prognose als Wahrscheinlichkeit fuer jeden Fall, Messung vorwaerts (erst vorhersagen, dann messen), Beweismaschine mit Huerde, Versiegelung, Fehlersuche, Luecken, Wissen holen mit Lizenzpruefung, Sprache. Das Fachmodul liefert nur Faelle (`id, zeit, bereich, zeitgruppe, rolle, x, y`), die Grundvorhersage, Merkmalsgruppen und die Zahl der Klassen.
+
+## Vorschlag fuer die erste Frage (noch nicht entschieden)
+Drei Klassen wie beim Fussball: Kurs in 20 Handelstagen faellt deutlich / seitwaerts / steigt deutlich. Grundvorhersage: Haeufigkeit der Klassen in der Vergangenheit. Vergleich: "Kaufen und halten" und die Grundquote. Bereich = Anlageart (Aktienindex, Waehrung, Rohstoff, Anleihe), Zeitgruppe = Jahr.
+
+## Ehrliche Grenzen (belegt, nicht gewuenscht)
+- Finanzmaerkte sind viel schwerer zu schlagen als Spielergebnisse. Der Core misst zuerst, ob er ueberhaupt besser ist als "kaufen und halten". "Kein Vorteil" ist ein gueltiges Ergebnis.
+- Aus der Fachliteratur uebertragbar ist die Pruefdisziplin (Vorwaerts-Messung, Mehrfachtest-Korrektur, Marktvergleich), NICHT die gelernten Inhalte (claude/ondo-core-umsetzung-und-zukunft.md, Abschnitt Finanzen).
+- Ein Finanztipp ist eine Wahrscheinlichkeit, keine Zusage.
+
+## Daten: noch nichts freigegeben
+Gesucht wird nur, was kostenlos ist UND dessen Lizenz auf der Positivliste steht (CC0, CC BY 4.0, ODC-By, PDDL, Public Domain).
+- Kurse einzelner Aktien: freie Datensaetze im Netz haben meist unklare Lizenz ("other", "nur nicht-kommerziell"). Nicht verwendbar, bis die Lizenz auf der Seite selbst belegt ist.
+- EZB-Referenzkurse (Waehrungen, taeglich ab 1999): Weiterverwendung erlaubt mit Quellenangabe, Daten duerfen nicht veraendert werden (ESCB-Regel). Ob die Berechnung eigener Merkmale daraus als "nicht veraendert" gilt, ist VOR dem Bau zu klaeren.
+- Weitere Kandidaten (Eurostat, Weltbank, Bundesbank): Lizenz je Reihe zu pruefen.
+- Jede Quelle kommt erst nach Ondos Ja und mit belegter Lizenz in den Bestand.
+
+## Sicherheit und Recht (aus der Recherche vom 14.11.)
+- Nur eigenes Geld. Entscheidet der Core fuer andere (Familie, Freunde, Kunden), ist das moeglicherweise erlaubnispflichtige Anlageberatung. Vorher mit BaFin oder Anwalt klaeren.
+- Kein Zugriff mit Passwort oder PIN durch den Core. Schluessel und Finanzdaten gehoeren nie ins oeffentliche Repo (privates Backend).
+- Konto-Zugriff in Deutschland nur ueber den zugelassenen Weg (PSD2-Drittdienst, Zustimmung je Zahlung).
+
+## Reihenfolge danach (Vorschlag, noch nicht beschlossen)
+- Stufe 7: Finanzen als Fachmodul bauen (nur Prognose und Tipp, kein Geld).
+- Stufe 8: Anbindung des Core an die App (nach abgeschlossenem Training, Ondos Entscheidung).
+- Stufe 9: Handeln mit festem Betrag. Erst nach: belegtem Vorteil gegen "kaufen und halten" ueber lange Zeit, geklaerter Rechtslage, harter Betragsgrenze im Code, Bestaetigung je Aktion, Protokoll jeder Aktion, Notaus.

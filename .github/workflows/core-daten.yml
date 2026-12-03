@@ -201,6 +201,8 @@ jobs:
           node tests/t49_quellen_merken.js
           node tests/t50_sprache.js
           node tests/t51_sprechen_daten.js
+          node tests/t52_sprache_ki.js
+          node tests/t53_finanzen_angelegt.js
 
       - name: Aenderung committen, falls vorhanden
         run: |
