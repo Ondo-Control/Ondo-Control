@@ -201,7 +201,7 @@ eine Erneuerung, sobald einer abweicht. Er erneuert nichts von selbst.*
 
 - STAND.md — `f618321a925c187a2d16d574e0d919885bea6ec2`
 - Ondo-Control-Backlog.md — `1efaa6277925f1fe4e49129c451e2744f55d4434`
-- Blueprint.md — `c715361b0d16baa0da3b2d72268a7fa3dce6039d`
+- Blueprint.md — `7be59341d0830624556579448f37a8f2ed6b1864`
 - Ondo-Core-Architektur.md — `c9d2b3b52fd64569cc583b76092e00f03766d6d0`
 
 *Prüfstand nachgeführt am 3.12.2026 (nur Hashes; Anlass: Ondos Freigabe Stufe 9 in Blueprint 0.194, Backlog-Punkt 94, Fassung 195). Für diese Datei inhaltlich nicht berührt.)*
