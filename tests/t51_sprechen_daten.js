@@ -17,4 +17,8 @@ a=frag('bist du besser geworden');
 t('Besser: Vorsprung aus Bericht', a.indexOf('0,0107')>=0);
 t('Pruefungen/Unsicherheit ohne Daten: keine Zahlen', /keine Zahlen/.test(frag('sind alle pruefungen bestanden')) && /keine Zahlen/.test(frag('ist die warnlampe an')));
 t('Ohne Dateien: nirgends erfundene Zahl', /keine Zahlen/.test(S.frageStellen('wie stehst du gegen den markt',D.bauen({}),null).text));
+z=null; frag('tipp fuer ein spiel'); a=frag('1');
+t('Nachfrage "Fuer welches Spiel?" -> "1" wird verstanden', a.indexOf('Spiel 1 (')>=0);
+z=null; frag('tipp fuer ein spiel'); a=frag(s1.heim.split(' ').pop().toLowerCase());
+t('Nachfrage -> Teamname wird verstanden', a.indexOf('Spiel ')>=0 && a.indexOf('nicht verstanden')<0);
 console.log('  '+ok+' Pruefungen bestanden, '+bad+' fehlgeschlagen'); process.exit(bad?1:0);

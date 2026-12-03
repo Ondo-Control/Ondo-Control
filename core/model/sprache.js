@@ -147,7 +147,14 @@ function frageStellen(text, daten, zustand){
       return { text:'Ich habe verstanden: '+ARTEN[g.art].frage+' '+antwort(g.art,daten,sl), zustand:{ lexikon:lex, offen:null }, art:g.art }; }
   }
   var v=verstehen(text, zustand.lexikon);
-  if(v.status==='verstanden') return { text:'Ich habe verstanden: '+v.verstanden+' '+antwort(v.art,daten,v.slots), zustand:{ lexikon:zustand.lexikon, offen:null }, art:v.art };
+  if(zustand.erwartet==='tipp'){            /* Core hat nach dem Spiel gefragt: Nummer oder Teamname ist die Antwort */
+    var nn=norm(text).match(/^(spiel )?(\d+)$/);
+    if(nn||v.status==='unklar'){
+      var sl=nn?{ spiel:nn[2], text:norm(text) }:{ spiel:null, text:norm(text) }, at=antwort('tipp',daten,sl), noch=/^Fuer welches Spiel\?/.test(at)||/^Dazu passen /.test(at);
+      return { text:'Ich habe verstanden: '+ARTEN.tipp.frage+' '+at, zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:noch?'tipp':null }, art:'tipp' };
+    }
+  }
+  if(v.status==='verstanden'){ var aw=antwort(v.art,daten,v.slots); return { text:'Ich habe verstanden: '+v.verstanden+' '+aw, zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:(v.art==='tipp'&&/^Fuer welches Spiel\?/.test(aw))?'tipp':null }, art:v.art }; }
   if(v.status==='rueckfrage') return { text:'Ich bin nicht sicher. Meinst du: '+v.auswahl.map(function(a,i){ return (i+1)+') '+a.frage; }).join('  ')+' ? Antworte mit der Nummer.', zustand:{ lexikon:zustand.lexikon, offen:v }, art:null };
   return { text:'Das habe ich nicht verstanden. '+antwort('hilfe'), zustand:{ lexikon:zustand.lexikon, offen:null }, art:null };
 }
