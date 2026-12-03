@@ -1,17 +1,17 @@
 {
  "schema": 1,
- "heute": "2026-12-01",
+ "heute": "2026-12-02",
  "aktuelleSaison": "2026-27",
  "summen": {
   "ligen": 15,
   "saisons": 186,
-  "spiele": 69088,
+  "spiele": 69098,
   "lernbestand": 48852,
   "nachRolle": {
    "lernen": 48852,
    "pruefen": 5943,
    "holdout": 5867,
-   "spaeter": 6795,
+   "spaeter": 6805,
    "aus": 1631
   },
   "nachStatus": {
@@ -24,7 +24,7 @@
   "dateien": 4,
   "geparkt": 0,
   "ohneLiga": {
-   "bra.1": 103,
+   "bra.1": 113,
    "arg.1": 117,
    "swe.1": 72,
    "nor.1": 64,
@@ -33,7 +33,7 @@
    "den.1": 48,
    "ned.2": 100,
    "jpn.1": 97,
-   "sco.1": 53,
+   "sco.1": 59,
    "sco.2": 48,
    "bel.1": 63,
    "aut.1": 48,
@@ -42,21 +42,21 @@
    "gre.1": 55,
    "concacaf.nations.league": 106,
    "club.friendly": 320,
-   "ned.cup": 52,
-   "esp.copa_del_rey": 86,
+   "ned.cup": 55,
+   "esp.copa_del_rey": 98,
    "caf.nations_qual": 96,
-   "usa.1": 155,
+   "usa.1": 158,
    "uefa.champions": 72,
    "uefa.europa": 72,
    "uefa.europa.conf": 72,
-   "ger.dfb_pokal": 20,
+   "ger.dfb_pokal": 24,
    "eng.fa": 40,
    "fra.coupe_de_france": 137,
-   "ita.coppa_italia": 1
+   "ita.coppa_italia": 2
   },
   "verarbeitet": {
    "neu": 332,
-   "gefuellt": 580,
+   "gefuellt": 590,
    "bestaetigt": 74,
    "konflikt": 0,
    "doppelt": 0,
@@ -1141,16 +1141,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "117 von 380 Spielen der Doppelrunde",
+     "grund": "125 von 380 Spielen der Doppelrunde",
      "teams": 20,
      "soll": 380,
      "angesetzt": 380,
-     "mitErgebnis": 117,
+     "mitErgebnis": 125,
      "zusatz": 0,
-     "gespeichert": 117,
+     "gespeichert": 125,
      "quellen": {
       "of": 36,
-      "espn": 72,
+      "espn": 80,
       "beide": 9
      },
      "ofDatei": true,
@@ -2161,16 +2161,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "135 von 380 Spielen der Doppelrunde",
+     "grund": "137 von 380 Spielen der Doppelrunde",
      "teams": 20,
      "soll": 380,
      "angesetzt": 380,
-     "mitErgebnis": 135,
+     "mitErgebnis": 137,
      "zusatz": 0,
-     "gespeichert": 135,
+     "gespeichert": 137,
      "quellen": {
       "of": 55,
-      "espn": 71,
+      "espn": 73,
       "beide": 9
      },
      "ofDatei": true,

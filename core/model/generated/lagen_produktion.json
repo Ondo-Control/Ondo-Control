@@ -6,8 +6,8 @@
    "nichtlinear": null,
    "menge": "alle",
    "gruppen": [],
-   "trainingsspiele": 68992,
-   "bis": "2026-12-01",
+   "trainingsspiele": 69002,
+   "bis": "2026-12-02",
    "pruefsumme": "6d5e6a08",
    "runde": 0,
    "merkmalsgewinn": false,
@@ -54,7 +54,7 @@
     "aufst"
    ],
    "trainingsspiele": 25564,
-   "bis": "2026-12-01",
+   "bis": "2026-12-02",
    "pruefsumme": "03063052",
    "runde": 123,
    "merkmalsgewinn": true,
@@ -236,6 +236,20 @@
   {
    "menge": "mitAufstellung",
    "bis": "2026-12-01",
+   "trainingsspiele": 25564,
+   "zuwachs": 0,
+   "pruefsumme": "03063052"
+  },
+  {
+   "menge": "alle",
+   "bis": "2026-12-02",
+   "trainingsspiele": 69002,
+   "zuwachs": 10,
+   "pruefsumme": "6d5e6a08"
+  },
+  {
+   "menge": "mitAufstellung",
+   "bis": "2026-12-02",
    "trainingsspiele": 25564,
    "zuwachs": 0,
    "pruefsumme": "03063052"

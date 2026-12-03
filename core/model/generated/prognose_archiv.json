@@ -3110,7 +3110,13 @@
     0.263,
     0.376
    ],
-   "tipp": "Auswaertssieg"
+   "tipp": "Auswaertssieg",
+   "ergebnis": {
+    "tore": "0:0",
+    "ausgang": "Remis",
+    "verlust": 1.3356,
+    "treffer": false
+   }
   },
   "en.1|2026-12-02|astonvilla|everton": {
    "liga": "en.1",
@@ -3125,7 +3131,13 @@
     0.262,
     0.27
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "2:1",
+    "ausgang": "Heimsieg",
+    "verlust": 0.7572,
+    "treffer": true
+   }
   },
   "en.1|2026-12-02|brentford|arsenal": {
    "liga": "en.1",
@@ -3140,7 +3152,13 @@
     0.287,
     0.416
    ],
-   "tipp": "Auswaertssieg"
+   "tipp": "Auswaertssieg",
+   "ergebnis": {
+    "tore": "1:1",
+    "ausgang": "Remis",
+    "verlust": 1.2483,
+    "treffer": false
+   }
   },
   "en.1|2026-12-02|chelsea|crystalpalace": {
    "liga": "en.1",
@@ -3155,7 +3173,13 @@
     0.206,
     0.198
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "2:1",
+    "ausgang": "Heimsieg",
+    "verlust": 0.5175,
+    "treffer": true
+   }
   },
   "en.1|2026-12-02|citycoventry|ipswichtown": {
    "liga": "en.1",
@@ -3185,7 +3209,13 @@
     0.286,
     0.39
    ],
-   "tipp": "Auswaertssieg"
+   "tipp": "Auswaertssieg",
+   "ergebnis": {
+    "tore": "1:1",
+    "ausgang": "Remis",
+    "verlust": 1.2518,
+    "treffer": false
+   }
   },
   "en.1|2026-12-02|liverpool|sunderland": {
    "liga": "en.1",
@@ -3200,7 +3230,13 @@
     0.22,
     0.137
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "2:1",
+    "ausgang": "Heimsieg",
+    "verlust": 0.4401,
+    "treffer": true
+   }
   },
   "en.1|2026-12-02|citymanchester|leedsunited": {
    "liga": "en.1",
@@ -3215,7 +3251,13 @@
     0.257,
     0.217
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "2:0",
+    "ausgang": "Heimsieg",
+    "verlust": 0.6406,
+    "treffer": true
+   }
   },
   "en.1|2026-12-02|newcastleunited|manchesterunited": {
    "liga": "en.1",
@@ -3230,7 +3272,13 @@
     0.24,
     0.319
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "2:1",
+    "ausgang": "Heimsieg",
+    "verlust": 0.8187,
+    "treffer": true
+   }
   },
   "en.1|2026-12-02|hotspurtottenham|fulham": {
    "liga": "en.1",
@@ -4600,10 +4648,10 @@
  },
  "zusammenfassung": {
   "abgelegt": 259,
-  "bewertet": 130,
-  "offen": 129,
-  "logLoss": 1.0211,
-  "trefferquote": 0.523,
+  "bewertet": 138,
+  "offen": 121,
+  "logLoss": 1.0127,
+  "trefferquote": 0.529,
   "vergleichZufall": 1.0986,
   "hinweis": "Nur vorab abgelegte Tipps. Ohne Quote kein Vergleich mit dem Markt; die Zahl ist erst mit vielen Spielen aussagekraeftig."
  }
