@@ -58,14 +58,13 @@ function wertDerKI(g, opt){
   var p=besser/n, schwelle=opt.sicherheit||0.95;
   return { freigabe:p>=schwelle, grund:p>=schwelle?'Vorschlaege treffen nachweislich haeufiger':'kein Vorsprung nachgewiesen', ki:ki, eigene:rest, wahrscheinlichkeit:p };
 }
-/* Beschaffer fuer GitHub Models: senden(url, kopf, koerper) -> Antwortobjekt (hineingereicht, damit Tests ohne Netz laufen) */
-function githubModels(senden, token, modell){
-  return { name:'github-models', art:'ki', holen:async function(text){
-    var d=await senden('https://models.github.ai/inference/chat/completions', { Authorization:'Bearer '+token, 'Content-Type':'application/json', Accept:'application/vnd.github+json' },
-      { model:modell||'openai/gpt-4o-mini', temperature:0, messages:[{ role:'user', content:text }] });
-    var c=d&&d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content;
-    if(typeof c!=='string') throw new Error('Antwort ohne Text');
-    return c;
-  } };
+/* Beschaffer fuer Dienste mit OpenAI-kompatibler Schnittstelle (Google Gemini, Groq, OpenRouter): senden(url, kopf, koerper) -> Antwortobjekt
+   (hineingereicht, damit Tests ohne Netz laufen). GitHub Models ist seit 30.7.2026 eingestellt. */
+function kiDienst(dienst, senden, token, modell){
+  var K=require('./sprache_ki.js'), d=K.DIENSTE[dienst]; if(!d) throw new Error('unbekannter Dienst: '+dienst);
+  return { name:dienst, art:'ki', holen:async function(text){
+    var a=await senden(d.url, { Authorization:'Bearer '+token, 'Content-Type':'application/json' },
+      { model:modell||d.modell, temperature:0, messages:[{ role:'user', content:text }] });
+    var c=a&&a.choices&&a.choices[0]&&a.choices[0].message&&a.choices[0].message.content; if(typeof c!=='string') throw new Error('Antwort ohne Text'); return c; } };
 }
-module.exports={ frage:frage, auswerten:auswerten, markiere:markiere, wertDerKI:wertDerKI, githubModels:githubModels, STELLIG:STELLIG };
+module.exports={ frage:frage, auswerten:auswerten, markiere:markiere, wertDerKI:wertDerKI, kiDienst:kiDienst, STELLIG:STELLIG };

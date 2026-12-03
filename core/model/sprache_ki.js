@@ -1,6 +1,6 @@
 /* ONDO CORE - Sprache Stufe 2: Uebersetzerkette. Freie Sprache -> feste Frageart, nie mehr.
    Reihenfolge (Ondo 3.12.): 1) Stufe 1 (eigene Regeln, kostenlos, sofort) versteht sicher -> fertig, keine KI.
-   2) Sonst Kette der Uebersetzer in gegebener Reihenfolge (z. B. GitHub Models, dann KI in der App).
+   2) Sonst Kette der Uebersetzer in gegebener Reihenfolge (z. B. Google Gemini, Groq, OpenRouter, dann KI in der App).
    3) Fallen alle aus oder liefern Unbrauchbares -> Ergebnis von Stufe 1 (Rueckfrage / unklar).
    Die KI waehlt NUR eine Frageart aus der festen Liste (+ Spielnummer/Teamwort). Die ANTWORT kommt immer aus den eigenen Zahlen des Core.
    Jede Uebersetzung wird mit "Ich habe verstanden: ..." und dem Namen des Uebersetzers angezeigt. */
@@ -45,15 +45,23 @@
     }
     var r2=S.frageStellen(text, daten, zustand); r2.bericht=bericht; return r2;
   }
-  /* Adapter. senden(url, kopf, koerper) -> geparste JSON-Antwort (in der Seite: fetch, in Tests: Attrappe). NICHT live getestet. */
-  function githubModelsUebersetzer(senden, token, modell){
-    return { name:'GitHub Models', uebersetzen:async function(t){
-      var d=await senden('https://models.github.ai/inference/chat/completions', { Authorization:'Bearer '+token, 'Content-Type':'application/json', Accept:'application/vnd.github+json' },
-        { model:modell||'openai/gpt-4o-mini', temperature:0, messages:[{ role:'user', content:t }] });
-      var c=d&&d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content; if(typeof c!=='string') throw new Error('Antwort ohne Text'); return c; } };
+  /* Adapter fuer Dienste mit OpenAI-kompatibler Schnittstelle. senden(url, kopf, koerper) -> geparste JSON-Antwort
+     (in der Seite: fetch, in Tests: Attrappe). NICHT live getestet (Modellnamen, Browser-Zugriff unbestaetigt).
+     GitHub Models ist seit 30.7.2026 eingestellt und deshalb entfernt. */
+  var DIENSTE={
+    google:{ name:'Google Gemini', url:'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', modell:'gemini-2.5-flash' },
+    groq:{ name:'Groq', url:'https://api.groq.com/openai/v1/chat/completions', modell:'openai/gpt-oss-20b' },
+    openrouter:{ name:'OpenRouter', url:'https://openrouter.ai/api/v1/chat/completions', modell:'openrouter/free' }
+  };
+  function dienstUebersetzer(dienst, senden, token, modell){
+    var d=DIENSTE[dienst]; if(!d) throw new Error('unbekannter Dienst: '+dienst);
+    return { name:d.name, uebersetzen:async function(t){
+      var a=await senden(d.url, { Authorization:'Bearer '+token, 'Content-Type':'application/json' },
+        { model:modell||d.modell, temperature:0, messages:[{ role:'user', content:t }] });
+      var c=a&&a.choices&&a.choices[0]&&a.choices[0].message&&a.choices[0].message.content; if(typeof c!=='string') throw new Error('Antwort ohne Text'); return c; } };
   }
   /* KI in der App: die App reicht eine Funktion text -> Rohtext herein (ihr eigener Aufruf mit eigenem Schluessel) */
   function appKIUebersetzer(name, aufruf){ return { name:name||'KI in der App', uebersetzen:aufruf }; }
-  var API={ auftrag:auftrag, pruefen:pruefen, frageStellenKI:frageStellenKI, githubModelsUebersetzer:githubModelsUebersetzer, appKIUebersetzer:appKIUebersetzer };
+  var API={ auftrag:auftrag, pruefen:pruefen, frageStellenKI:frageStellenKI, dienstUebersetzer:dienstUebersetzer, DIENSTE:DIENSTE, appKIUebersetzer:appKIUebersetzer };
   if(typeof module!=='undefined' && module.exports) module.exports=API; else window.OndoSpracheKI=API;
 })();

@@ -61,10 +61,10 @@ Zahlen stehen nicht hier, sondern in `core/model/generated/bericht.json`. Status
 Zahlen stehen in `STAND.md` und in den Berichtsdateien, nicht hier. Alle Tests t12–t53 waren am 3.12. grün.
 - **Kern und Fachmodul sind getrennt.** Der Kern kennt keinen Fußball. Fußball ist das erste Fachmodul (`fachmodul_fussball.js`, Verzeichnis `fachmodul.js`), der Markt ist dort ein optionaler Zusatz.
 - **Der Core denkt selbst, Stufen 0 bis 6 sind gebaut** (Plan in `claude/ondo-core-denken-konzept.md`): Prüfstand mit bekannter Wahrheit (0), Merkmalsbau ohne Sprachmodell (1), Lernen aus Versuchen (2), Lücken erkennen (3), Unsicherheit mit Warnlampe (4), Wissen holen mit Lizenzprüfung (5, mit Sparregeln 5b/5c), Sprachmodell nur als Vorschlagsgeber (6).
-- **Sprache:** Stufe 1 ohne Sprachmodell (feste Fragearten, Tippfehler, Rückfrage), Seite `core/sprechen.html` mit Daten aus dem Repo. Stufe 2 mit Übersetzerkette GitHub Models, dann KIs der App, dann Stufe 1. Der Core antwortet nur mit eigenen Zahlen.
+- **Sprache:** Stufe 1 ohne Sprachmodell (feste Fragearten, Tippfehler, Rückfrage), Seite `core/sprechen.html` mit Daten aus dem Repo. Stufe 2 mit Übersetzerkette Google Gemini, Groq, OpenRouter (GitHub Models ist seit 30.7.2026 eingestellt), danach Stufe 1; die KIs der App sind noch nicht angebunden. Der Core antwortet nur mit eigenen Zahlen.
 - **Stufe 7 Finanzen ist nur angelegt** (`core/FINANZEN.md`, `fachmodul_finanzen.js`, bewusst nicht im Verzeichnis). Voller Ausbau erst nach den Fußball-Erkenntnissen, Datenquelle mit belegter Lizenz fehlt.
 - **Stufe 9, Handeln mit festem Betrag:** Ondo hat es am 3.12.2026 als Option freigegeben und entscheidet selbst, ob und wann er sie nutzt. Nicht auf Finanzen beschränkt, keine Vorbedingung von anderen. Nichts gebaut, nichts eingeschaltet. Die Sicherheitsvorschläge in `core/FINANZEN.md` sind Vorschläge für den Bau. Nur Ondos eigenes Geld; Einzahlen und Auszahlen macht Ondo selbst, nie der Core.
-- **Nicht belegt:** echter Aufruf von GitHub Models, Anbindung der KIs der App, Google-Abruf (nur Attrappen), Finanzdaten.
+- **Nicht belegt:** echter Aufruf von Google, Groq und OpenRouter (Modellnamen und Browser-Zugriff ungeprüft), Anbindung der KIs der App, Google-Abruf (nur Attrappen), Finanzdaten.
 
 ## Reihenfolge heute (ersetzt die Reihenfolge von oben)
 1. Stufe 7 Finanzen ausbauen, sobald eine Datenquelle mit belegter Lizenz da ist (nach den Fußball-Erkenntnissen).

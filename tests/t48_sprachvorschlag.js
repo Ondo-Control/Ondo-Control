@@ -51,13 +51,13 @@ u.pruef('Gegenprobe: mit zwei schlechten Vorschlaegen vorn '+schlecht+'/'+N+' ge
 u.pruef('Keine falschen Funde durch Vorschlaege (gemessen '+falsch+')', falsch===0);
 
 u.block('Aufruf und Ausfall');
-var gesendet=null, ok=V.githubModels(async function(url,kopf,k){ gesendet={ url:url, kopf:kopf, k:k }; return { choices:[{ message:{ content:'{"merkmale":[]}' } }] }; },'TOKEN','openai/gpt-4o-mini');
+var gesendet=null, ok=V.kiDienst('groq',async function(url,kopf,k){ gesendet={ url:url, kopf:kopf, k:k }; return { choices:[{ message:{ content:'{"merkmale":[]}' } }] }; },'TOKEN');
 var ant=await ok.holen('Frage');
-u.pruef('Anfrage geht an die Models-Schnittstelle mit Token, Temperatur 0 und der Frage', /models\.github\.ai/.test(gesendet.url) && gesendet.kopf.Authorization==='Bearer TOKEN' && gesendet.k.temperature===0 && gesendet.k.messages[0].content==='Frage' && ant==='{"merkmale":[]}');
-var aus=false; try{ await V.githubModels(async function(){ return { choices:[] }; },'T').holen('x'); }catch(e){ aus=/ohne Text/.test(e.message); }
+u.pruef('Anfrage geht an die Schnittstelle des Dienstes mit Token, Temperatur 0 und der Frage', /api\.groq\.com/.test(gesendet.url) && gesendet.kopf.Authorization==='Bearer TOKEN' && gesendet.k.temperature===0 && gesendet.k.messages[0].content==='Frage' && ant==='{"merkmale":[]}');
+var aus=false; try{ await V.kiDienst('google',async function(){ return { choices:[] }; },'T').holen('x'); }catch(e){ aus=/ohne Text/.test(e.message); }
 u.pruef('Gegenprobe: Antwort ohne Text wirft einen Fehler, den Stufe 5 als Ausfall meldet', aus);
 var W=require('../core/model/wissen_holen.js');
-var rr=await W.beschaffen([{ schnitt:'a', wert:'b', klasse:0, richtung:'x', abweichung:0.1, spiele:100 }],[V.githubModels(async function(){ throw new Error('HTTP 429'); },'T')],{});
+var rr=await W.beschaffen([{ schnitt:'a', wert:'b', klasse:0, richtung:'x', abweichung:0.1, spiele:100 }],[V.kiDienst('openrouter',async function(){ throw new Error('HTTP 429'); },'T')],{});
 u.pruef('Gegenprobe: bei Fehler 429 laeuft der Core ohne Vorschlaege weiter (Fehler gemeldet, keine Hinweise)', rr.fehler.length===1 && rr.hinweise.length===0);
 process.exit(u.bilanz()?1:0);
 })();

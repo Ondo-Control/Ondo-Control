@@ -15,7 +15,7 @@ button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3
 <h1>Core – Gespraech (Stufe 1, ohne Sprachmodell)</h1>
 <div id="st">Lade Core-Daten ...</div>
 <div id="log"></div>
-<details style="padding:4px 12px;font-size:12px;color:#999"><summary>Freie Sprache (Stufe 2, GitHub Models)</summary><div style="padding:6px 0">Eigenen GitHub-Token (nur Recht &quot;models: read&quot;) hier eintragen. Er bleibt nur auf diesem Geraet. Ohne Token laeuft nur Stufe 1.<br><input id="tok" type="password" placeholder="GitHub-Token (optional)" style="width:100%;margin-top:6px"></div></details>
+<details style="padding:4px 12px;font-size:12px;color:#999"><summary>Freie Sprache (Stufe 2: Google, Groq, OpenRouter)</summary><div style="padding:6px 0">Eigene Schluessel hier eintragen (jeder ist optional). Sie bleiben nur auf diesem Geraet. Reihenfolge: Google, dann Groq, dann OpenRouter, zuletzt Stufe 1 ohne KI. Ohne Schluessel laeuft nur Stufe 1.<br><input id="tok_google" type="password" placeholder="Google-Gemini-Schluessel (optional)" style="width:100%;margin-top:6px"><input id="tok_groq" type="password" placeholder="Groq-Schluessel (optional)" style="width:100%;margin-top:6px"><input id="tok_openrouter" type="password" placeholder="OpenRouter-Schluessel (optional)" style="width:100%;margin-top:6px"></div></details>
 <form id="f"><input id="t" autocomplete="off" placeholder="Frage, z. B. Tipp fuer Spiel 1  /  hilfe"><button>Senden</button></form>
 <script src="model/sprache.js"></script>
 <script src="model/sprechen_daten.js"></script>
@@ -35,9 +35,12 @@ button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3
   });
   document.getElementById('f').onsubmit=function(e){
     e.preventDefault(); var i=document.getElementById('t'), v=i.value.trim(); if(!v) return; i.value=''; zeig('du',v);
-    var tk=document.getElementById('tok').value.trim(), kette=[];
-    try{ if(tk) localStorage.setItem('ondoCoreTok',tk); else tk=localStorage.getItem('ondoCoreTok')||''; }catch(x){}
-    if(tk) kette.push(K.githubModelsUebersetzer(function(u,h,b){ return fetch(u,{ method:'POST', headers:h, body:JSON.stringify(b) }).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }); }, tk));
+    var kette=[], senden=function(u,hd,b){ return fetch(u,{ method:'POST', headers:hd, body:JSON.stringify(b) }).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }); };
+    ['google','groq','openrouter'].forEach(function(d){
+      var tk=document.getElementById('tok_'+d).value.trim();
+      try{ if(tk) localStorage.setItem('ondoCoreTok_'+d,tk); else tk=localStorage.getItem('ondoCoreTok_'+d)||''; }catch(x){}
+      if(tk) kette.push(K.dienstUebersetzer(d,senden,tk));
+    });
     K.frageStellenKI(v,daten,zustand,kette).then(function(r){ zustand=r.zustand; zeig('core',r.text+(r.bericht&&r.bericht.length&&!r.bericht.some(function(b){ return /^ok/.test(b.ergebnis); })?'\n['+r.bericht.map(function(b){ return b.name+': '+b.ergebnis; }).join('; ')+' -> Stufe 1]':''));
     try{ localStorage.setItem(KEY,JSON.stringify(zustand.lexikon)); }catch(x){} });
     return;
