@@ -5,8 +5,13 @@ var daten={ klassenNamen:['Heimsieg','Remis','Auswaertssieg'], tipps:{ '1':{ p:[
 var zaehler={ a:0, b:0 };
 function fest(name,antwort,z){ return { name:name, uebersetzen:async function(){ if(z) zaehler[z]++; if(antwort instanceof Error) throw antwort; return antwort; } }; }
 (async function(){
-  var r=await K.frageStellenKI('Tipp fuer Spiel 1', daten, null, [fest('A','{"art":"markt"}','a')]);
-  t('Stufe 1 versteht sicher -> KI wird NICHT gefragt', zaehler.a===0 && r.art==='tipp');
+  var frei2=function(){ return 'Haust du die Wettbude eigentlich in die Tasche?'; };
+  var r=await K.frageStellenKI('Tipp fuer Spiel 1', daten, null, [fest('A','{"art":"markt"}','a')], { immerKI:false });
+  t('Mit immerKI:false: Stufe 1 versteht sicher -> KI wird NICHT gefragt', zaehler.a===0 && r.art==='tipp');
+  r=await K.frageStellenKI('Tipp fuer Spiel 1', daten, null, [fest('A','{"art":"hilfe"}','a')]);
+  t('Standard: KI wird IMMER zuerst gefragt (auch bei sicherem Stufe 1)', zaehler.a>=1 && r.art==='hilfe');
+  r=await K.frageStellenKI('Tipp fuer Spiel 1', daten, null, [fest('A',new Error('aus'))]);
+  t('KI faellt aus -> Stufe 1 antwortet trotzdem', r.art==='tipp' && r.text.indexOf('Spiel 1 (A - B')>=0);
   var frei='Haust du die Wettbude eigentlich in die Tasche?';
   t('Stufe 1 allein: freie Frage nicht sicher verstanden', S.verstehen(frei).status!=='verstanden');
   r=await K.frageStellenKI(frei, daten, null, [fest('Google Gemini','{"art":"markt","spiel":"","team":""}','a')]);
@@ -25,6 +30,28 @@ function fest(name,antwort,z){ return { name:name, uebersetzen:async function(){
   r=await K.frageStellenKI('Wie laeuft es bei Spiel 1 so?', daten, null, [fest('X','{"art":"tipp","spiel":"1","team":""}')]);
   t('Spielnummer aus der KI wird genommen', r.art==='tipp' && r.text.indexOf('Spiel 1 (A - B')>=0);
   t('Spielnummer nur Ziffern', K.pruefen('{"art":"tipp","spiel":"1; DROP"}').spiel===null);
+  /* Formulierung: Uebersetzer, der je nach Auftrag antwortet */
+  function freiKI(art, form){ return { name:'F', uebersetzen:async function(a){ if(/^Beantworte die Frage/.test(a)){ if(form instanceof Error) throw form; return form; } return art; } }; }
+  var gut='Nein, noch nicht. Allein ist mein Fehler groesser als der der Quote (0,9943 gegen 0,9698, kleiner ist besser). Mit der Quote liege ich fast gleichauf (0,9702).';
+  r=await K.frageStellenKI(frei2(), daten, null, [freiKI('{"art":"markt"}', gut)]);
+  t('Formulierung der KI wird genommen, wenn alle Zahlen aus dem Core stammen', r.formuliert===true && r.text.indexOf('Nein, noch nicht. Allein')===0 && r.text.indexOf('[verstanden als:')>0);
+  r=await K.frageStellenKI(frei2(), daten, null, [freiKI('{"art":"markt"}', 'Nein, noch nicht. Der Core liegt bei 0,9943 und der Markt bei 0,95.')]);
+  t('Erfundene Zahl (0,95) -> Formulierung verworfen, Vorlage mit Core-Zahlen', !r.formuliert && r.text.indexOf('0,9698')>=0 && r.text.indexOf('0,95')<0 && r.bericht.some(function(b){ return /verworfen/.test(b.ergebnis); }));
+  r=await K.frageStellenKI(frei2(), daten, null, [freiKI('{"art":"markt"}', 'Ja, der Core schlaegt den Markt klar.')]);
+  t('Formulierung ganz ohne Zahlen aus den Fakten -> verworfen', !r.formuliert && r.text.indexOf('0,9698')>=0);
+  r=await K.frageStellenKI(frei2(), daten, null, [freiKI('{"art":"markt"}', '{"art":"markt"}')]);
+  t('Formulierung als JSON -> verworfen', !r.formuliert);
+  r=await K.frageStellenKI(frei2(), daten, null, [freiKI('{"art":"markt"}', new Error('429'))]);
+  t('Formulierung faellt aus -> Vorlage, nichts geht verloren', !r.formuliert && r.art==='markt' && r.text.indexOf('0,9943')>=0);
+  r=await K.frageStellenKI(frei2(), daten, null, [freiKI('{"art":"markt"}', gut)], { formulieren:false });
+  t('opt.formulieren:false -> nur Vorlage', !r.formuliert && r.text.indexOf('Ich habe verstanden (uebersetzt von F)')===0);
+  r=await K.frageStellenKI('Wie laeuft es bei Spiel 99 so?', daten, null, [freiKI('{"art":"tipp","spiel":"99"}', 'Spiel 99 hat 100 Prozent.')]);
+  t('Antwort "keine Zahlen" wird nicht ausgeschmueckt', !r.formuliert && /keine Zahlen/.test(r.text));
+  t('Pruefung: Zahl mit Komma wie mit Punkt', K.formulierungPruefen('Wert 0.9943', 'Core 0,9943')==='Wert 0.9943');
+  r=await K.frageStellenKI('Wie ist es bei Spiel 1?', daten, null, [freiKI('{"art":"stand"}', 'x')], { formulieren:false });
+  t('KI sagt "stand", Frage nennt aber Spiel 1 -> Tipp zu Spiel 1', r.art==='tipp' && r.text.indexOf('Spiel 1 (A - B')>=0);
+  r=await K.frageStellenKI('Verstehst du mich ueberhaupt?', daten, null, [freiKI('{"art":"hilfe"}', 'Nein. Ich kann nichts.')]);
+  t('Hilfe wird nie von der KI umformuliert (sonst falsches "Nein")', !r.formuliert && r.text.indexOf('Du kannst mich fragen')>0);
   var DN={ google:['Google Gemini','generativelanguage.googleapis.com'], groq:['Groq','api.groq.com'], openrouter:['OpenRouter','openrouter.ai'] };
   for(var dk in DN){
     var gesendet=null, a=K.dienstUebersetzer(dk, async function(u,h,b){ gesendet={u:u,h:h,b:b}; return { choices:[{ message:{ content:'{"art":"hilfe"}' } }] }; }, 'TOKEN');
@@ -35,7 +62,7 @@ function fest(name,antwort,z){ return { name:name, uebersetzen:async function(){
   t('GitHub Models (eingestellt) ist kein Dienst mehr', bad1 && !K.githubModelsUebersetzer);
   var kette3=[fest('Google Gemini',new Error('HTTP 429')), fest('Groq',new Error('HTTP 503')), fest('OpenRouter','{"art":"markt"}','b')];
   r=await K.frageStellenKI(frei, daten, null, kette3);
-  t('Kette Google -> Groq -> OpenRouter: dritter springt ein', r.art==='markt' && r.text.indexOf('OpenRouter')>=0 && r.bericht.length===3);
+  t('Kette Google -> Groq -> OpenRouter: dritter springt ein', r.art==='markt' && r.text.indexOf('OpenRouter')>=0 && r.bericht.length>=3);
   r=await K.frageStellenKI(frei, daten, null, []);
   t('Leere Kette = reines Stufe 1', /nicht|Meinst du/.test(r.text));
   console.log('  '+ok+' Pruefungen bestanden, '+bad+' fehlgeschlagen'); process.exit(bad?1:0);

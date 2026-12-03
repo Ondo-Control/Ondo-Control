@@ -129,7 +129,10 @@ function antwort(art, daten, slot){
     return w.warnung?'Ja, die Warnlampe ist an: die Welt passt nicht mehr zum Modell, die Sicherheitsangabe ist nicht mehr verlaesslich.':'Nein, die Warnlampe ist aus.'; }
   case 'markt': {
     var m=daten.markt; if(!m) return keine('Markt');
-    return 'Auf '+m.spiele+' versiegelten Spielen: Core allein '+zahl(m.coreAllein,4)+', Pinnacle '+zahl(m.pinnacle,4)+', Core mit Quote '+zahl(m.kombi,4)+' (kleiner ist besser). Der Core allein ist schlechter als der Markt; mit der Quote zusammen liegt er auf Pinnacle-Niveau.'; }
+    var schlechter=m.coreAllein>m.pinnacle;
+    return (schlechter?'Nein, noch nicht: allein ist der Core schlechter als der Markt. ':'Ja: allein ist der Core besser als der Markt. ')+
+      'Auf '+m.spiele+' versiegelten Spielen: Core allein '+zahl(m.coreAllein,4)+', Pinnacle '+zahl(m.pinnacle,4)+', Core mit Quote '+zahl(m.kombi,4)+' (kleiner ist besser).'+
+      (schlechter&&m.kombi<=m.pinnacle+0.001?' Mit der Quote zusammen liegt er auf Pinnacle-Niveau.':''); }
   case 'hilfe':
     return 'Du kannst mich fragen: Tipp fuer ein Spiel (mit Nummer) / wie sicher er ist / wo ich danebenliege / was mir fehlt / ob ich besser geworden bin / ob alle Pruefungen bestanden sind / woher ich Wissen hole / ob die Warnlampe an ist / wie er gegen den Markt steht / wie der Stand ist.';
   case 'stand': {
