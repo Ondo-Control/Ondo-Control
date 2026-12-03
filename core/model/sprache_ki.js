@@ -46,10 +46,10 @@
     var r2=S.frageStellen(text, daten, zustand); r2.bericht=bericht; return r2;
   }
   /* Adapter fuer Dienste mit OpenAI-kompatibler Schnittstelle. senden(url, kopf, koerper) -> geparste JSON-Antwort
-     (in der Seite: fetch, in Tests: Attrappe). NICHT live getestet (Modellnamen, Browser-Zugriff unbestaetigt).
+     (in der Seite: fetch, in Tests: Attrappe). Google live getestet 3.12.2026 (Modell gemini-3.5-flash-lite, gemini-2.5-flash ist fuer neue Nutzer gesperrt); Groq/OpenRouter-Modellnamen NICHT getestet; Browser-Zugriff (CORS) aller drei per Vorabfrage bestaetigt.
      GitHub Models ist seit 30.7.2026 eingestellt und deshalb entfernt. */
   var DIENSTE={
-    google:{ name:'Google Gemini', url:'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', modell:'gemini-2.5-flash' },
+    google:{ name:'Google Gemini', url:'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', modell:'gemini-3.5-flash-lite' },
     groq:{ name:'Groq', url:'https://api.groq.com/openai/v1/chat/completions', modell:'openai/gpt-oss-20b' },
     openrouter:{ name:'OpenRouter', url:'https://openrouter.ai/api/v1/chat/completions', modell:'openrouter/free' }
   };
