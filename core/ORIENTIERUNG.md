@@ -17,7 +17,7 @@ Zahlen stehen nicht hier, sondern in `core/model/generated/bericht.json`. Status
 6. Der Core trainiert in Runden: tippen, lernen, mit dem neuen Lernstand ohne Erinnerung an die
    Spiele wieder tippen. Jeder Lernstand ist eine Version.
 7. Die Quoten kommen in die eigene App. Ein Weg wird gefunden.
-8. Kein echtes Geld ohne belegten Vorteil. Bis dahin nur virtuelle Probeeinsätze.
+8. Kein echtes Geld ohne belegten Vorteil. Bis dahin nur virtuelle Probeeinsätze. *(Stand 14.11.; seit 3.12.2026 entscheidet Ondo selbst, ob und wann, siehe unten.)*
 
 ## Was heute steht
 - `core/data/`: geprüfter Spielbestand, täglicher Bau.
@@ -63,16 +63,16 @@ Zahlen stehen in `STAND.md` und in den Berichtsdateien, nicht hier. Alle Tests t
 - **Der Core denkt selbst, Stufen 0 bis 6 sind gebaut** (Plan in `claude/ondo-core-denken-konzept.md`): Prüfstand mit bekannter Wahrheit (0), Merkmalsbau ohne Sprachmodell (1), Lernen aus Versuchen (2), Lücken erkennen (3), Unsicherheit mit Warnlampe (4), Wissen holen mit Lizenzprüfung (5, mit Sparregeln 5b/5c), Sprachmodell nur als Vorschlagsgeber (6).
 - **Sprache:** Stufe 1 ohne Sprachmodell (feste Fragearten, Tippfehler, Rückfrage), Seite `core/sprechen.html` mit Daten aus dem Repo. Stufe 2 mit Übersetzerkette GitHub Models, dann KIs der App, dann Stufe 1. Der Core antwortet nur mit eigenen Zahlen.
 - **Stufe 7 Finanzen ist nur angelegt** (`core/FINANZEN.md`, `fachmodul_finanzen.js`, bewusst nicht im Verzeichnis). Voller Ausbau erst nach den Fußball-Erkenntnissen, Datenquelle mit belegter Lizenz fehlt.
-- **Stufe 9, Handeln mit festem Betrag:** Ondo hat es am 3.12.2026 als Option freigegeben, die er nutzen kann, wann er will. Nichts gebaut, nichts eingeschaltet. Gilt für Finanzen, nicht für Wetten. Die Sicherheitsbedingungen in `core/FINANZEN.md` bleiben der Rahmen.
+- **Stufe 9, Handeln mit festem Betrag:** Ondo hat es am 3.12.2026 als Option freigegeben und entscheidet selbst, ob und wann er sie nutzt. Nicht auf Finanzen beschränkt, keine Vorbedingung von anderen. Nichts gebaut, nichts eingeschaltet. Die Sicherheitsvorschläge in `core/FINANZEN.md` sind Vorschläge für den Bau.
 - **Nicht belegt:** echter Aufruf von GitHub Models, Anbindung der KIs der App, Google-Abruf (nur Attrappen), Finanzdaten.
 
 ## Reihenfolge heute (ersetzt die Reihenfolge von oben)
 1. Stufe 7 Finanzen ausbauen, sobald eine Datenquelle mit belegter Lizenz da ist (nach den Fußball-Erkenntnissen).
 2. Stufe 8: Anbindung des Core an die App, erst nach abgeschlossenem Training (Ondos Entscheidung).
-3. Stufe 9: Handeln mit festem Betrag, nur wenn Ondo es einschaltet.
+3. Stufe 9: Handeln mit festem Betrag, wenn und wann Ondo es einschaltet.
 4. Offen daneben: Quotenbasis und Test gegen den Markt, Nachrichten-Aufbau (anderer Weg als GDELT-DOC), echte Tests der Sprach-Kette.
 
 ## Weiterhin nicht vor dem jeweiligen Schritt
 - Keine Anbindung an die App vor abgeschlossenem Training.
-- Kein Einsatz mit echtem Geld bei Wetten vor einem belegten Vorteil gegen die Quote. Für Finanzen gilt die Option aus Stufe 9, nicht automatisch.
+- Echtes Geld: Ondo entscheidet selbst, ob und wann (Stufe 9). Der Core zeigt vorher, was gemessen ist.
 - Fremde Quoten-Rohdaten nie ins öffentliche Repo.
