@@ -199,17 +199,9 @@ Punkt 73, nicht hier wiederholt (Punkt 45).
 `.claude/hooks/claude_md_frisch.py` vergleicht sie bei jedem Sitzungsstart und erinnert an
 eine Erneuerung, sobald einer abweicht. Er erneuert nichts von selbst.*
 
-- STAND.md — `5af95bb62175198885608a87d032cf4cd22e46f2`
-- Ondo-Control-Backlog.md — `ab998008159013095f0aa9f4fab91876d3a11118`
-- Blueprint.md — `74870ee1ac51957a53653a2a80d54ee06a54309a`
-- Ondo-Core-Architektur.md — `775b62107f7fc8626290f1115ba74b50984cc54d`
+- STAND.md — `e4b20666ae71100b218c0bac8cac00aae07c0e0a`
+- Ondo-Control-Backlog.md — `d15347b214298fc8408a4cd9620b24dfe51d94b6`
+- Blueprint.md — `f813681779abf0a23fbc7c5b71eb7f43cc67968d`
+- Ondo-Core-Architektur.md — `c9d2b3b52fd64569cc583b76092e00f03766d6d0`
 
-*Prüfstand nachgeführt am 24.9.2026, zweite Lieferung des Tages (nur Hashes — Anlass war Ondos
-letzte eng begrenzte Nachbesserung zu Backlog-Punkt 86, `beta.html` v19.19.2: ein kritischer
-Checkpoint gilt nur noch als geschrieben, wenn IndexedDB ihn gespeichert hat;
-`speicherSchreibenKritisch()` ohne `localStorage`-Rückfall, `save()` und `speicherLesen()`
-unverändert. **Für diese Datei inhaltlich nicht berührt.** Vorige Lieferung desselben Tages
-(v19.19.1): Migration `seedV<10`, Dublettensperre, eindeutige Vorschlags-IDs, harte
-Checkpoint-Barriere. Neu in `tests/`: `t6_checkpoint_idb.js`; `umgebung.js` bildet jetzt eine
-steuerbare IndexedDB nach (`ctx._idb`, `opt.ohneIdb`, `opt.idb`). Mit `ONDO_BETA=<Pfad>` laufen
-alle Tests zur Gegenprobe gegen eine andere Fassung von `beta.html`.)*
+*Prüfstand nachgeführt am 3.12.2026 (nur Hashes; Anlass: Nachführung des Ondo Core in `STAND.md`, Backlog-Punkt 94 und Blueprint-Abschnitt 10, Hinweis in `Ondo-Core-Architektur.md`). Für diese Datei inhaltlich nicht berührt.)*

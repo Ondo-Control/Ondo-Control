@@ -1,5 +1,6 @@
 # ONDO CORE v1 — Architektur-Entwurf
 *Antwort auf die Architektur-Anfrage von ChatGPT (5.7.2026). Autor: Claude. Status: Entwurf zur gemeinsamen Prüfung.*
+*Fassung 0.20 — 3.12.2026: Hinweis ergänzt, sonst nichts geändert. Die Abschnitte 0 bis 3 und 6 bis 10 beschreiben das Modell „Gehirn = Sprachmodell hinter `askBrain`“ für die App (`beta.html`). Der Core in `core/` folgt Ondos heutigem Ziel: Er denkt selbst (Prüfstand, Merkmalsbau, Lernen, Lücken, Unsicherheit, Wissen holen); Sprachmodelle sind nur Vorschlagsgeber (Stufe 6) und Übersetzer (Sprache Stufe 2). Massgeblich dafür: `core/PLAN.md`, `core/ORIENTIERUNG.md`, `core/FINANZEN.md` und `STAND.md`, Abschnitt „Versionen“. Eine Zusammenführung beider Beschreibungen steht aus.*
 *Fassung 0.19 — 15.11.2026: Abschnitt 5 berichtigt — `maxEinsatz` wird nur an einer Stelle durchgesetzt, nicht an zweien. Nichts sonst geändert.*
 *Fassung 0.18 — 26.9.2026: Abschnitt 1e präzisiert die gebaute ISO-3166-1-/`Intl.DisplayNames`-Normalisierung für Nationalmannschaften (Backlog-Punkt 87, `beta.html` v19.20.0). Vereinsresolver und Stufe 3 unverändert.*
 *Fassung 0.17 — 24.9.2026: Abschnitt 1e, „harte Barriere", um eine Präzisierung ergänzt (`beta.html` v19.19.2): „geschrieben" heisst für einen Checkpoint „in IndexedDB geschrieben". Nichts Bestehendes geändert.*

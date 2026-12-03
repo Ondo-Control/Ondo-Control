@@ -3,8 +3,8 @@
 *Das zentrale Fundament-Dokument. Unsere "einzige Quelle der Wahrheit".*
 *Jede wichtige Entscheidung wird hier festgehalten, damit nichts in verstreuten Chats verloren geht.*
 
-**Version:** 0.192
-**Stand:** 27. November 2026
+**Version:** 0.193
+**Stand:** 3. Dezember 2026
 **Arbeitstitel:** Ondo Control *(vom Besitzer bestätigt am 4.7.2026; ChatGPT schlug "ORION" vor — Entscheidung liegt allein beim Besitzer)*
 
 
@@ -353,6 +353,8 @@ Diese Rückfrage muss beantwortet sein, **bevor** Punkt E („Prüfen statt such
 
 **Offene Frage — Darf der Schiedsrichter überhaupt selbst Ergebnisse lesen?** *(ChatGPT, 30.7.)*
 Oder soll er nur verifizierte Fakten bewerten? Die neunte Fehlerart vom 31.7. verschärft die Frage: Ein Modell, das suchen soll, liefert im Zweifel etwas Erfundenes; ein Modell, das bestätigen soll, kann „nein" sagen. Hängt unmittelbar mit dem unerledigten Beschluss vom 25.7. zusammen (Backlog-Punkt E).
+
+**Offen — Finanzen und automatisches Handeln** *(Ondo, 3.12.2026)*: Ondo will, dass der Core später mit einem festen Betrag selbst handelt (Stufe 9, `core/FINANZEN.md`). Abschnitt 7 schliesst das automatische Platzieren von Wetten und Einzahlungen heute aus, finanzielle Aktionen verlangen ausdrückliche Bestätigung. **Nicht entschieden, nicht gebaut:** Ob und unter welchen Bedingungen Abschnitt 7 geändert wird, entscheidet allein Ondo (Art. 8); bis dahin gilt er unverändert, und Stufe 7 (Finanzen) ist nur Analyse und Tipp.
 
 **✅ Geschlossen — Rollenmodell** *(ChatGPT, 23.7.; Einwände Claude · entschieden Ondo, 7.9.2026: „wenn du das für richtig hältst, dann ja nach deiner Empfehlung")*: Eingetragen als **Abschnitt 2e**, bewusst minimal — die schon in `STAND.md` stehenden Rollen plus die eine noch wirksame Konfliktregel, keine neue Hierarchie und keine weiteren Unterregeln (Ondos ausdrückliche Sorge vor zu vielen Regeln, die die Arbeit erschweren).
 

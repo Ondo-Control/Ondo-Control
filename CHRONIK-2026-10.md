@@ -265,3 +265,72 @@ gemeldet wird. Rückkehr und verspäteter Fehler benutzen denselben Einmal-Retry
 Nachprüfung bereits akzeptierter Ergebnisse inklusive 14-Tage-Weg). Punkt 80: `vorhersageGehirn()` hat den optionalen vierten Parameter
 `ohneFruehere`; nur `antwortkonsistenzLauf()` setzt ihn auf `true`, dadurch bleibt `fruehere` leer und der Absatz „Deine letzten eigenen
 Vorhersagen“ fehlt in allen drei Wiederholungsläufen. Alle anderen Aufrufer behalten ihre bisherige Promptbildung.
+
+---
+
+## Nachtrag 3.12.2026 — Ondo-Core-Eintrag aus `STAND.md`, Abschnitt „Versionen", Fassung 193 (wortgleich verschoben, abgelöst durch den Stand vom 3.12.2026)
+
+- **Ondo Core (Backlog-Punkt 94, geliefert 14.11. und 16.11.2026) — `beta.html` unverändert:**
+  `core/data/` (geprüfter Spielbestand), `core/model/`,
+  `core/REGELN.md` (Ondos Regeln als Textdatei, vom Core durchgesetzt),
+  `core/model/raum.js` (Trainingsraum in Runden mit Lernständen, Zähler in `ideen.json`).
+  **„Lagen lernen“** (`lagen_lauf.js`, Stichtag 1.8.2026, `versiegelt.json`, t17): Hürde z = 3,46 (182 Ideen, `ideen.json`).
+  Nur **Aufstellung/Marktwert** besteht (`aufstellung.json`, bis 6.7.2026; `angriff` z 3,42 seit 27.11. darunter).
+  **(A)** Prüfsaisons 0,9918 → 0,9798; **(B)** Holdout (zwei Blicke, Experiment a) 0,9933 → 0,9866, p 0,005.
+  **Grenze:** 18 Gruppen, u. a. Pokale (t34/t35), Trainer (Wikidata, t38): keine Wirkung. **Versuchsreihe ab 27.11.:** Nachrichten (GDELT, nur Summen je Verein, t39), alle Buchmacher; offen.
+  **27.11.2026:** Einstellungen gelernt (`einstellungen_lernen.js`, t36): 1,0278 → 1,0254, z 3,24, verfehlt. **Markt-Kombination** (`markt_kombi.js`, feste Regel `markt_regel.json`, t37):
+  an 671 versiegelten Spielen 0,9943 → 0,9702 (z 3,6), gleichauf mit Pinnacle 0,9698. Kombi-Tipps nur privat (Artefakt), Messung `markt_bericht.json`.
+  **Prognose**, „keine Wette“; Quote-Gatter, Wert-Messung (privat), Fehleranalyse, Archiv, Produktion, Katalog, KI-Anfrage (t19–t33).
+  Lauf `core-daten.yml`, Tests `t12`–`t14`, `t17`–`t39`. Zahlen nur in
+  `core/model/generated/`; Reihenfolge `core/ORIENTIERUNG.md`.
+  Keine App-Anbindung.
+
+---
+
+## Nachtrag 3.12.2026 — Punkte 87–90, Text aus `STAND.md`, Abschnitt „Versionen" (Fassung 193, wortgleich verschoben)
+
+  **Punkt 87 — ESPN-Archiv bei Länderspielen:** Der Resolver kann deutsche und englische
+  ISO-3166-1-Ländernamen jetzt über denselben standardisierten Ländercode erkennen. Die Namen
+  entstehen zur Laufzeit mit `Intl.DisplayNames` (`de`/`en`); es gibt keine gepflegte
+  Namenstabelle. Der Zusatzweg greift nur, wenn beide Mannschaften auf beiden Seiten als
+  ISO-Länder erkannt werden. Vereine und Nicht-ISO-Fälle (u. a. England, Schottland, Wales,
+  Nordirland, Kosovo) bleiben im bisherigen Token-/Stufenweg. Reale Gegenprobe gegen das
+  ESPN-Archiv vom 25.9.2026: **vorher 2/8 (beide Stufe 3), jetzt 7/8 (alle Stufe 1)**;
+  Georgien–Nordirland bleibt bewusst außerhalb des ISO-Wegs.
+  **Punkt 88 — Fail Safe:** `geminiCall()` wechselt nur noch bei ausdrücklich erkannter
+  Überlastung (503 / `high demand` / `overloaded` / `try again`) automatisch das Modell.
+  Kontingentfehler halten wie bisher sofort an; jeder andere Modellfehler liefert `_unklar`
+  und löst keinen weiteren Modellversuch aus. Der bestehende Konfigurationsfall „kein starkes
+  Modell für diesen Schlüssel → Flash" bleibt unverändert. `stufeHolen()` maskiert Netzwerk-,
+  Modell- und JSON-Fehler nicht mehr als leere Liste; `spielListeHolen()` bricht den Lauf dann
+  sichtbar ab. Bewusster Trade-off: ein vorübergehender Fehler einer einzelnen Stufe verhindert
+  diesen Spiellistenlauf und erfordert einen manuellen neuen Versuch.
+  **Punkt 89 — KI-Log-Werkzeuge:** Nur die fünf Unterreiter des KI-Logs sind auf
+  schmalen Bildschirmen horizontal scrollbar; die vier Haupt-Wetten-Reiter bleiben unverändert.
+  Der Schalter „Aktuelle Lage per Websuche“ steht nicht mehr unter „Mehr“, sondern unter
+  Wetten → KI-Log → Werkzeuge; seine Ein/Aus-Funktion und sein einziger Wirkpfad in der
+  Wetten-Vorhersage sind unverändert.
+  **Verifiziert:** 375-px-Browser-Gegenprobe: kein Seitenüberlauf, alle fünf KI-Log-Reiter
+  per horizontalem Scrollen erreichbar, Haupt-Wetten-Zeile passt weiterhin ohne Scrollen;
+  Marktlage-Karte nur unter Werkzeuge, Schalterzustand wechselt unverändert.
+  **Punkt 90 — Darstellung und Übersicht:** Unter „Mehr“ stehen drei persistente Themen:
+  **Hell** (Standard für alte Speicherstände), **Dunkel Grün** und **Dunkel klassisch**. Alle
+  wechseln dieselben CSS-Variablen; die klassische Palette bleibt einschließlich der alten
+  Dimmung geplanter Module unverändert. Die Bottom-Navigation folgt dem Thema; im hellen Thema
+  hat nur der aktive Nav-Text ein dunkles Gold für ausreichende Lesbarkeit. Start zeigt oben
+  „Heute auf einen Blick“ mit Trefferquote, mittlerer Kalibrierungsabweichung beider Gehirne,
+  letztem gespeicherten Prüflauf und offenen Vorhersagen — ausschließlich aus bereits
+  vorhandenen Zustands-/Messwerten. Modul- und Navigations-Emojis wurden durch eine gemeinsame
+  Inline-SVG-Strichsprache ersetzt. „Mehr“ ist in Konto & Sicherheit / KI-Schlüssel / Daten /
+  Über die App gruppiert; die Korrekturfelder unter Finanzen sind optisch zurückgenommen;
+  Wetten → KI-Log → Werkzeuge verwendet dieselbe Strich-Icon-Systematik.
+  **Design-Abnahme:** Ondo hat die gezeigte 390-px-Vorschau mit drei Themen × Start, Mehr,
+  Finanzen und KI-Log/Werkzeuge vor der Übernahme auf `main` ausdrücklich freigegeben.
+  **Verifiziert:** `node --check` bestanden · **400 Prüfungen** in `tests/` (t1 43 · t2 80 ·
+  t3 51 · t4 72 · t5 41 · t6 43 · t7 35 · t8 35), alle bestanden — einschließlich Resolver-/
+  Serie-A/B-Fehlmatch-Schutz, Nations-League-Gegenprobe und Fail-Safe-Simulation. **Keine Änderung** an den bewusst still weiterfallenden Strukturquellen-
+  `catch(...return [])` in ESPN/OpenLigaDB/API-Football/football-data.org oder `gLadeModelle()`.
+  **Bewährung im echten App-Betrieb steht aus.**
+  **Kosten (Arbeitsregel G):** kein neuer Dienst und kein zusätzlicher regulärer Netzaufruf;
+  die Reparatur spart im belegten Nations-League-Fall Modellaufrufe und verhindert bei
+  unbekannten Gemini-Fehlern weitere automatische Versuche.

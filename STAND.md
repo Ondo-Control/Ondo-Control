@@ -1,5 +1,5 @@
 # ONDO CONTROL — STAND
-*Die aktuelle Wahrheit. Stand: 27.11.2026, Fassung 193, v19.24.3*
+*Die aktuelle Wahrheit. Stand: 3.12.2026, Fassung 194, v19.24.3*
 
 > **Wegweiser (neu am 15.8.2026, Punkt 18; erweitert 14.9.2026, Phase 2 der Trennung von
 > aktuellem Stand und Geschichte).** Dieses Dokument hiess bis 15.8.2026 `PROJEKT-STATUS.md`
@@ -204,20 +204,11 @@ Ondo Control ist ein persönliches, KI-gestütztes Entscheidungsunterstützungss
 - **🔴 Rücksetzpunkt vor dem KI-Log-Umbau (Ondos Wunsch, 12.9.2026):** Commit `ed14eb7`,
   `beta.html` v19.9.0, 12.9.2026, 16:17 Uhr UTC (Commit-Zeitstempel). Stand **vor** Ondos Nachbesserungen
   zum Trainingsraum (Backlog-Punkt 77), falls zurückgesetzt werden muss.
-- **Ondo Core (Backlog-Punkt 94, geliefert 14.11. und 16.11.2026) — `beta.html` unverändert:**
-  `core/data/` (geprüfter Spielbestand), `core/model/`,
-  `core/REGELN.md` (Ondos Regeln als Textdatei, vom Core durchgesetzt),
-  `core/model/raum.js` (Trainingsraum in Runden mit Lernständen, Zähler in `ideen.json`).
-  **„Lagen lernen“** (`lagen_lauf.js`, Stichtag 1.8.2026, `versiegelt.json`, t17): Hürde z = 3,46 (182 Ideen, `ideen.json`).
-  Nur **Aufstellung/Marktwert** besteht (`aufstellung.json`, bis 6.7.2026; `angriff` z 3,42 seit 27.11. darunter).
-  **(A)** Prüfsaisons 0,9918 → 0,9798; **(B)** Holdout (zwei Blicke, Experiment a) 0,9933 → 0,9866, p 0,005.
-  **Grenze:** 18 Gruppen, u. a. Pokale (t34/t35), Trainer (Wikidata, t38): keine Wirkung. **Versuchsreihe ab 27.11.:** Nachrichten (GDELT, nur Summen je Verein, t39), alle Buchmacher; offen.
-  **27.11.2026:** Einstellungen gelernt (`einstellungen_lernen.js`, t36): 1,0278 → 1,0254, z 3,24, verfehlt. **Markt-Kombination** (`markt_kombi.js`, feste Regel `markt_regel.json`, t37):
-  an 671 versiegelten Spielen 0,9943 → 0,9702 (z 3,6), gleichauf mit Pinnacle 0,9698. Kombi-Tipps nur privat (Artefakt), Messung `markt_bericht.json`.
-  **Prognose**, „keine Wette“; Quote-Gatter, Wert-Messung (privat), Fehleranalyse, Archiv, Produktion, Katalog, KI-Anfrage (t19–t33).
-  Lauf `core-daten.yml`, Tests `t12`–`t14`, `t17`–`t39`. Zahlen nur in
-  `core/model/generated/`; Reihenfolge `core/ORIENTIERUNG.md`.
-  Keine App-Anbindung.
+- **Ondo Core (Backlog-Punkt 94; Stand 3.12.2026) — `beta.html` unverändert, keine App-Anbindung:** Plan `core/PLAN.md`, Reihenfolge `core/ORIENTIERUNG.md`, Finanzen `core/FINANZEN.md`; Zahlen nur in `core/model/generated/`; Lauf `core-daten.yml`, Tests `t12`–`t14`, `t17`–`t53`.
+  **Messstand Fußball:** „Lagen lernen“ (Stichtag 1.8.2026, `versiegelt.json`, t17): Hürde z = 3,46 (182 Ideen). Nur Aufstellung/Marktwert besteht (`aufstellung.json`): (A) Prüfsaisons 0,9918 → 0,9798, (B) Holdout 0,9933 → 0,9866, p 0,005. 18 Gruppen ohne Wirkung (u. a. Pokale t34/t35, Trainer t38; `angriff` z 3,42); Einstellungen gelernt 1,0278 → 1,0254, verfehlt (t36). **Markt-Kombination** (feste Regel `markt_regel.json`, t37): an 671 versiegelten Spielen 0,9943 → 0,9702 (z 3,6), gleichauf mit Pinnacle 0,9698; Kombi-Tipps nur privat. **Walk-forward-Regel** (Ondo, 28.11.): für die Markt-Mischung erst vorhersagen und messen, dann lernen. Nachrichten (GDELT, t39): Aufbau aus GitHub Actions bisher gescheitert, Gruppe nicht messbar, offen.
+  **Kern/Fachmodul** (Schritte 1–5 gebaut, 29.11.–1.12.): Klassenzahl, Felder und Gruppenliste kommen vom Fachmodul; Fußball ist das erste (`fachmodul_fussball.js`, Verzeichnis `fachmodul.js`). Ein zweites Fachmodul beweist die Trennung erst.
+  **Denk-Bauplan, Stufen 0–6 gebaut (1.–2.12.):** 0 Prüfstand (t40) · 1 Merkmalsbau (t41) · 2 Lernen aus Versuchen (t42), 2b Suche ohne festes Budget (t43) · 3 Fehlendes erkennen (t44) · 4 Unsicherheit (t45) · 5 Wissen holen (t46), 5b vier Quellen (t47), 5c Quellen-Gedächtnis/Sparmodus (t49) · 6 Sprachmodell nur als Vorschlagsgeber (t48). **Sprache:** Stufe 1 ohne Sprachmodell (t50) · Seite `core/sprechen.html` (t51, am Handy und Desktop geprüft) · Stufe 2 Übersetzerkette GitHub → KIs der App → Stufe 1 (t52). **Stufe 7 = Finanzen: angelegt, nicht gebaut** (t53; `fachmodul_finanzen.js` bewusst nicht im Verzeichnis); Stufe 8/9 (App-Anbindung, Handeln mit festem Betrag) nur Vorschlag.
+  **Nicht belegt:** ein echter Aufruf von GitHub Models (Endpunkt, Token, Browser-Zugriff) und die Anbindung der KIs der App; für Finanzen ist keine Datenquelle mit Lizenz freigegeben; Google- und KI-Beschaffer des Core laufen nur mit Attrappen. Alle Core-Tests t12–t53 liefen am 3.12.2026 grün.
 - **Stabil: v19.24.3** (`OndoControl.html`, seit 16.11.2026 = Beta-Code ohne „BETA“; `version.json` bleibt 17, `APP_VERSION` 18). Davor v17 (seit 17.7.). **Gerätetest Home-App 16.11. 15:16 bestanden:** Sicherung geladen,
   755 KI-Einträge, 4 Wetten, „als App installiert“, Probekammer 22 ok, Layout 0 Auffälligkeiten. Home-App: eigener iOS-Speicher, erste Sicherung offen.
 - **Beta: v19.24.3** (`beta.html`, 16.11.2026; derzeit gleicher Code wie Stabil) — **Backlog-Punkt 95, Vollsonde:** Karte „Sonde“ unter „Mehr“ sendet
@@ -250,51 +241,7 @@ Ondo Control ist ein persönliches, KI-gestütztes Entscheidungsunterstützungss
   Entdoppelungs-Guard ist jetzt auch für `save_aussteht` + `hidden` + `pagehide` mutationssensitiv
   getestet. Harte Barriere, `save()`-Fallback, Backup-Semantik und Alarmtexte bleiben unverändert.
   **Punkt 91 bleibt offen bis zur iPhone-Bewährung.**
-  **Punkt 87 — ESPN-Archiv bei Länderspielen:** Der Resolver kann deutsche und englische
-  ISO-3166-1-Ländernamen jetzt über denselben standardisierten Ländercode erkennen. Die Namen
-  entstehen zur Laufzeit mit `Intl.DisplayNames` (`de`/`en`); es gibt keine gepflegte
-  Namenstabelle. Der Zusatzweg greift nur, wenn beide Mannschaften auf beiden Seiten als
-  ISO-Länder erkannt werden. Vereine und Nicht-ISO-Fälle (u. a. England, Schottland, Wales,
-  Nordirland, Kosovo) bleiben im bisherigen Token-/Stufenweg. Reale Gegenprobe gegen das
-  ESPN-Archiv vom 25.9.2026: **vorher 2/8 (beide Stufe 3), jetzt 7/8 (alle Stufe 1)**;
-  Georgien–Nordirland bleibt bewusst außerhalb des ISO-Wegs.
-  **Punkt 88 — Fail Safe:** `geminiCall()` wechselt nur noch bei ausdrücklich erkannter
-  Überlastung (503 / `high demand` / `overloaded` / `try again`) automatisch das Modell.
-  Kontingentfehler halten wie bisher sofort an; jeder andere Modellfehler liefert `_unklar`
-  und löst keinen weiteren Modellversuch aus. Der bestehende Konfigurationsfall „kein starkes
-  Modell für diesen Schlüssel → Flash" bleibt unverändert. `stufeHolen()` maskiert Netzwerk-,
-  Modell- und JSON-Fehler nicht mehr als leere Liste; `spielListeHolen()` bricht den Lauf dann
-  sichtbar ab. Bewusster Trade-off: ein vorübergehender Fehler einer einzelnen Stufe verhindert
-  diesen Spiellistenlauf und erfordert einen manuellen neuen Versuch.
-  **Punkt 89 — KI-Log-Werkzeuge:** Nur die fünf Unterreiter des KI-Logs sind auf
-  schmalen Bildschirmen horizontal scrollbar; die vier Haupt-Wetten-Reiter bleiben unverändert.
-  Der Schalter „Aktuelle Lage per Websuche“ steht nicht mehr unter „Mehr“, sondern unter
-  Wetten → KI-Log → Werkzeuge; seine Ein/Aus-Funktion und sein einziger Wirkpfad in der
-  Wetten-Vorhersage sind unverändert.
-  **Verifiziert:** 375-px-Browser-Gegenprobe: kein Seitenüberlauf, alle fünf KI-Log-Reiter
-  per horizontalem Scrollen erreichbar, Haupt-Wetten-Zeile passt weiterhin ohne Scrollen;
-  Marktlage-Karte nur unter Werkzeuge, Schalterzustand wechselt unverändert.
-  **Punkt 90 — Darstellung und Übersicht:** Unter „Mehr“ stehen drei persistente Themen:
-  **Hell** (Standard für alte Speicherstände), **Dunkel Grün** und **Dunkel klassisch**. Alle
-  wechseln dieselben CSS-Variablen; die klassische Palette bleibt einschließlich der alten
-  Dimmung geplanter Module unverändert. Die Bottom-Navigation folgt dem Thema; im hellen Thema
-  hat nur der aktive Nav-Text ein dunkles Gold für ausreichende Lesbarkeit. Start zeigt oben
-  „Heute auf einen Blick“ mit Trefferquote, mittlerer Kalibrierungsabweichung beider Gehirne,
-  letztem gespeicherten Prüflauf und offenen Vorhersagen — ausschließlich aus bereits
-  vorhandenen Zustands-/Messwerten. Modul- und Navigations-Emojis wurden durch eine gemeinsame
-  Inline-SVG-Strichsprache ersetzt. „Mehr“ ist in Konto & Sicherheit / KI-Schlüssel / Daten /
-  Über die App gruppiert; die Korrekturfelder unter Finanzen sind optisch zurückgenommen;
-  Wetten → KI-Log → Werkzeuge verwendet dieselbe Strich-Icon-Systematik.
-  **Design-Abnahme:** Ondo hat die gezeigte 390-px-Vorschau mit drei Themen × Start, Mehr,
-  Finanzen und KI-Log/Werkzeuge vor der Übernahme auf `main` ausdrücklich freigegeben.
-  **Verifiziert:** `node --check` bestanden · **400 Prüfungen** in `tests/` (t1 43 · t2 80 ·
-  t3 51 · t4 72 · t5 41 · t6 43 · t7 35 · t8 35), alle bestanden — einschließlich Resolver-/
-  Serie-A/B-Fehlmatch-Schutz, Nations-League-Gegenprobe und Fail-Safe-Simulation. **Keine Änderung** an den bewusst still weiterfallenden Strukturquellen-
-  `catch(...return [])` in ESPN/OpenLigaDB/API-Football/football-data.org oder `gLadeModelle()`.
-  **Bewährung im echten App-Betrieb steht aus.**
-  **Kosten (Arbeitsregel G):** kein neuer Dienst und kein zusätzlicher regulärer Netzaufruf;
-  die Reparatur spart im belegten Nations-League-Fall Modellaufrufe und verhindert bei
-  unbekannten Gemini-Fehlern weitere automatische Versuche.
+  **Punkte 87–90 (ESPN-Archiv Länderspiele, Fail Safe, KI-Log-Reiter/Marktlage-Schalter, drei Darstellungen — `beta.html` v19.20.0 bis v19.21.0, gebaut 26.9.2026):** Bewährung im echten App-Betrieb steht aus. Bau- und Prüfdetails stehen seit 3.12.2026 wortgleich in `CHRONIK-2026-10.md`; Status je Punkt im Backlog.
 - **Sprachschlüssel: 407** in DE, FR und EN, maschinell abgeglichen und identisch (**selbst gezählt von `pruefe.py` Abschnitt 13, Stand 16.11.2026** — v19.23.0 ergänzte zwölf, v19.24.0 drei weitere Sonden-Texte je Sprache). **Diese Zahl ist bei jeder Änderung an den Sprachschlüsseln in derselben Lieferung mitzuführen.**
 
 ---
