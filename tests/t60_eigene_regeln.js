@@ -153,6 +153,19 @@ function mit(z){ return DATEI+'\n'+z+'\n'; }
   kz2=ki('Z',[gut({ empfehlung:'Setze 40 Euro', begruendung:'b', chance:'c', alternativen:['x'], quellenlage:'q' })]); a=await K.frageStellenKI('Entscheidung: Soll ich wetten',d0,null,[kz2],{});
   t('Eine erfundene Zahl in der Empfehlung (40) wird verworfen', !/40/.test(a.text));
 
+  /* ---------- Gespraech: keine Luecke, keine Websuche, kurze Antwort (Handytest 4.12.) ---------- */
+  var sucheAufrufe=0, suchSpy=async function(){ sucheAufrufe++; return []; };
+  var kg=ki('G2',['{"weg":"gespraech","grund":"Frage ueber mich"}',gut({ ergebnis:'KEINE_DATEN Ich habe als Rechenmodell keinen Magen.' })]);
+  a=await K.frageStellenKI('Hast du Hunger?',d0,null,[kg],{ suche:suchSpy });
+  t('Plan "gespraech": keine Luecke gemerkt und keine Websuche, obwohl die KI KEINE_DATEN schreibt', !a.luecke && sucheAufrufe===0 && !/Luecke gemerkt/.test(a.text));
+  t('Plan "gespraech": kurze Antwort ohne Gegenargumente-Block, mit Vertrauen und Hinweis auf den Denk-Vertrag', /Ich habe als Rechenmodell keinen Magen/.test(a.text) && !/Gegenargumente:|Risiken:/.test(a.text) && /\[Gespraech: beantwortet von G2 nach meinem Denk-Vertrag, Vertrauen: MITTEL\]/.test(a.text) && !/KEINE_DATEN/.test(a.text));
+  sucheAufrufe=0; kg=ki('G2',['{"weg":"kern","grund":"x"}',gut({ ergebnis:'KEINE_DATEN Das habe ich nicht gemessen.' })]);
+  a=await K.frageStellenKI('Wer wird Weltmeister?',d0,null,[kg],{ suche:suchSpy });
+  t('Gegenprobe: bei einer Sachfrage (Plan "kern") bleibt die Luecke und die Websuche laeuft wie bisher', !!a.luecke && sucheAufrufe===1);
+  kg=ki('G2',['{"weg":"gespraech","grund":"x"}',gut({ ergebnis:'Ich bin der Core.', aktion:'Strategie ändern' })]);
+  a=await K.frageStellenKI('Wer bist du?',d0,null,[kg],{ gedaechtnis:G, regelText:DATEI, eigene:RG.lesen(DATEI,['Aktion Strategie ändern: verboten']).eigene });
+  t('Auch in der kurzen Gespraechs-Antwort stehen Regel-Hinweise (verbotene Aktion)', /verboten/.test(a.text));
+
   /* ---------- Architektur ---------- */
   t('Architektur: regelschreiber.js ruft keinen Anbieter direkt auf (nur ueber askBrain)', !/\.uebersetzen\(/.test(fs.readFileSync('core/model/regelschreiber.js','utf8')));
   var h=fs.readFileSync('core/sprechen.html','utf8');

@@ -141,11 +141,12 @@
     if(opt.vertrag!==false && AB && kette && kette.length){
       var vr=await AB.fragen(kette, { aufgabe:offenAufgabe(text), kontext:fakten, modus:opt.modus==='tiefenanalyse'?'tiefenanalyse':'schnell', art:opt.art==='entscheidung'?'entscheidung':'antwort', regelwerte:opt.regelwerte, regeln:opt.regelwerte, eigene:opt.eigene, maxZeichen:600 }, { ms:ms, bericht:bericht });
       if(vr.ok){
-        var a=vr.antwort, lue=/^\s*KEINE_DATEN\b/.test(a.ergebnis), tt=formulierungPruefen(a.ergebnis.replace(/^\s*KEINE_DATEN\b[:.,;\s-]*/,''), fakten, true);
+        var a=vr.antwort, lue=/^\s*KEINE_DATEN\b/.test(a.ergebnis)&&!opt.gespraech, tt=formulierungPruefen(a.ergebnis.replace(/^\s*KEINE_DATEN\b[:.,;\s-]*/,''), fakten, true);
         if(tt && !zahlenAllerFelderOk(a, fakten)){ tt=null; bericht.push({ name:vr.name, ergebnis:'Zahl in Gegenargumenten, Risiken oder Empfehlung nicht aus dem Wissen' }); }
         if(tt){
           a.ergebnis=tt; bericht.push({ name:vr.name, ergebnis:lue?'ok: Luecke (Vertrag)':'ok: offen (Vertrag)' });
           if(lue && suche){ var w0=await websuche(text, suche, kette, ms, bericht); if(w0) return { text:w0.text, name:vr.name, luecke:w0.luecke, stufe:w0.stufe }; }
+          if(opt.gespraech) return { text:a.ergebnis+((a.regelHinweise||[]).length?'\n'+a.regelHinweise.map(function(h){ return '! '+h; }).join('\n'):'')+'\n[Gespraech: beantwortet von '+vr.name+' nach meinem Denk-Vertrag, Vertrauen: '+a.vertrauen+']', name:vr.name, luecke:null, stufe:a.vertrauen, vertrag:a };
           return { text:AB.anzeigen(a)+'\n['+(lue?'Luecke gemerkt: Das steht nicht in meinen Daten | ':'')+'beantwortet von '+vr.name+' nach meinem Denk-Vertrag, Zahlen aus meinem Wissen geprueft]', name:vr.name, luecke:lue?{ frage:String(text).slice(0,300) }:null, stufe:a.vertrauen, vertrag:a };
         }
         bericht.push({ name:vr.name, ergebnis:'Vertragsantwort verworfen (Zahl nicht aus dem Wissen oder unbrauchbar)' });
@@ -156,7 +157,7 @@
       var u=kette[i];
       try{
         var roh=await AB.einzeln(u, offenAuftrag(text,fakten), ms);
-        var luecke=/^\s*KEINE_DATEN\b/.test(String(roh||'')), t=formulierungPruefen(String(roh||'').replace(/^\s*KEINE_DATEN\b[:.,;\s-]*/,''), fakten, true);
+        var luecke=/^\s*KEINE_DATEN\b/.test(String(roh||''))&&!opt.gespraech, t=formulierungPruefen(String(roh||'').replace(/^\s*KEINE_DATEN\b[:.,;\s-]*/,''), fakten, true);
         if(!t){ bericht.push({ name:u.name, ergebnis:'offene Antwort verworfen (Zahl nicht aus dem Wissen oder unbrauchbar)' }); continue; }
         bericht.push({ name:u.name, ergebnis:luecke?'ok: Luecke':'ok: offen' });
         if(luecke && suche){ var w=await websuche(text, suche, kette, ms, bericht); if(w) return { text:w.text, name:u.name, luecke:w.luecke, stufe:w.stufe }; }
@@ -250,6 +251,10 @@
         });
         if(dk) return grundsatz({ text:dk.text, zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null }, art:'denken', bericht:bericht, formuliert:true, luecke:dk.luecke||null, vertrauen:dk.stufe, weg:dk.weg }, opt);
       }
+      /* Sagt der Plan "gespraech" (Begruessung, Frage ueber mich, Smalltalk), entscheidet der Core selbst: keine Luecke, keine Websuche, kurze Antwort.
+         Die KI setzt KEINE_DATEN auch dort, wo es falsch ist (Ondo 4.12., "Hast du Hunger?"). */
+      var plan=(bericht.filter(function(b){ return b.name==='Plan'; }).pop()||{}).ergebnis||'';
+      if(/^gespraech\b/.test(plan)) opt=Object.assign({}, opt, { gespraech:true });
       var of=await frageOffen(text, daten, kette, ms, bericht, opt.suche, opt);
       if(of) return grundsatz({ text:of.text, zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null }, art:'offen', bericht:bericht, formuliert:true, luecke:of.luecke, vertrauen:of.stufe||null }, opt);
       var r3=S.frageStellen(text, daten, zustand); r3.bericht=bericht; return r3;
