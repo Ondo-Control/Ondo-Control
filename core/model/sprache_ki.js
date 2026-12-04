@@ -6,6 +6,7 @@
    Jede Uebersetzung wird mit "Ich habe verstanden: ..." und dem Namen des Uebersetzers angezeigt. */
 (function(){
   var S=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./sprache.js'):window.OndoSprache;
+  var RE=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./rechnen.js'):window.OndoRechnen;
   function auftrag(text){
     var liste=Object.keys(S.ARTEN).map(function(a){ return a+' = '+S.ARTEN[a].frage; }).join('\n');
     return 'Ordne die Frage genau einer Frageart zu. Antworte NUR mit JSON: {"art":"<Schluessel oder keine>","spiel":"<Spielnummer oder leer>","team":"<Teamname oder leer>"}.\n'+
@@ -72,7 +73,8 @@
     'Ich rechne selbst. Eine KI uebersetzt nur deine Fragen und formuliert meine Antworten aus meinem Wissen. '+
     'Ich bin noch nicht an die App angebunden und handle nicht mit echtem Geld. '+
     'Mein Besitzer und Auftraggeber ist Ondo (Antony), ich gehoere zu seinem Projekt Ondo Control. '+
-    'Ich antworte in der Sprache, in der der Nutzer mich fragt (zum Beispiel Deutsch oder Franzoesisch).';
+    'Ich antworte in der Sprache, in der der Nutzer mich fragt (zum Beispiel Deutsch oder Franzoesisch). '+
+    'Rechenaufgaben rechne ich selbst, ohne KI und exakt: Grundrechenarten, Klammern, Potenzen, Wurzeln, Prozent, Fakultaet, Logarithmus, Winkelfunktionen, auch mit sehr grossen ganzen Zahlen und Bruechen; Textaufgaben in Worten kann ich noch nicht selbst rechnen.';
   function wissen(daten){
     var teile=['Ueber mich: '+SELBST];
     ['sicherheit','daneben','fehlt','besser','geprueft','quellen','warnung','markt'].forEach(function(a){ try{ teile.push(a+': '+S.antwort(a,daten)); }catch(e){} });
@@ -136,6 +138,11 @@
   async function frageStellenKI(text, daten, zustand, kette, opt){
     opt=opt||{}; var ms=opt.timeoutMs||12000, bericht=[];
     zustand=zustand||{ lexikon:S.neuesLexikon(), offen:null };
+    /* Rechenaufgaben rechnet der Core selbst (rechnen.js), ohne KI, auch ohne Schluessel (Ondo 4.12.) */
+    if(opt.rechnen!==false && !zustand.offen && !zustand.erwartet){
+      var rc=RE.rechne(text);
+      if(rc) return { text:rc.text, zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null }, art:'rechnen', bericht:bericht, rechnung:rc };
+    }
     var v=S.verstehen(text, zustand.lexikon);
     if(zustand.offen || zustand.erwartet==='tipp' || (v.status==='verstanden' && opt.immerKI===false) || !kette || !kette.length){
       var r=S.frageStellen(text, daten, zustand); r.bericht=bericht; return r; }
