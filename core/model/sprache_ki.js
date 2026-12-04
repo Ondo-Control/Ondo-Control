@@ -29,17 +29,18 @@
      keine JSON-/Code-/Link-Ausgabe, hoechstens 700 Zeichen. Sonst wird verworfen und die Vorlage genommen. */
   function zahlen(t){ return (String(t).match(/\d+(?:[.,]\d+)?/g)||[]).map(function(z){ return z.replace(',','.'); }); }
   function formulierungAuftrag(frage, fakten){
-    return 'Beantworte die Frage in einfachem Deutsch, kurz (hoechstens 4 Saetze). Beginne mit der direkten Antwort. Sage Ja oder Nein nur, wenn die Frage eine Ja/Nein-Frage ist und die Fakten sie eindeutig beantworten.\n'+
+    return 'Du bist der Core. Du hast die Frage des Nutzers verstanden und beantwortest sie jetzt selbst. Die Fakten sind dein Wissen. Sprich den Nutzer direkt an, wie in einem Gespraech, und gehe auf das ein, was er wirklich gefragt hat.\n'+
+      'Beginne mit der direkten Antwort, hoechstens 4 Saetze, einfaches Deutsch.\n'+
       'Benutze NUR Zahlen und Aussagen aus den Fakten. Erfinde nichts, rechne nichts aus, gib keine Empfehlung und keine Prognose, die nicht in den Fakten steht.\n'+
       'Frage: '+String(frage).slice(0,300)+'\nFakten: '+fakten;
   }
-  function formulierungPruefen(roh, fakten){
+  function formulierungPruefen(roh, fakten, frei){
     var t=String(roh==null?'':roh).trim();
     if(!t || t.length>700 || /^[\[{`]/.test(t) || /https?:\/\//i.test(t)) return null;
     var erlaubt={}, fz=zahlen(fakten); fz.forEach(function(z){ erlaubt[z]=1; });
     var tz=zahlen(t), i;
     for(i=0;i<tz.length;i++) if(!erlaubt[tz[i]]) return null;
-    if(fz.length && !tz.length) return null;
+    if(!frei && fz.length && !tz.length) return null;
     return t;
   }
   async function formulieren(kette, ab, frage, fakten, ms, bericht){
@@ -58,12 +59,58 @@
   /* kette: [{ name, uebersetzen: async (aufgabentext) => Rohtext }]  Rueckgabe wie frageStellen, plus bericht:[{name,ergebnis}]
      opt.immerKI (Standard an): bei vorhandener Kette wird die KI zuerst gefragt, Stufe 1 ist der Rueckfall; Folgeantworten auf eine Rueckfrage bleiben bei Stufe 1.
      opt.formulieren (Standard an): die KI formuliert die Antwort aus den Fakten, mit Zahlenpruefung. */
+  /* OFFENE FRAGEN (Ondo 4.12.): Keine feste Speisekarte. Die KI bekommt die Frage und das ganze Wissen des Core (Selbstbeschreibung + alle
+     Messantworten + alle Tipps) und antwortet frei. Zahlen nur aus diesem Wissen (gleiche Pruefung). Weiss der Core es nicht, beginnt die
+     Antwort mit KEINE_DATEN: das wird als Luecke gemerkt (Ergebnis.luecke), Wissen holen (Stufe 5) ist der naechste Schritt. */
+  var SELBST='Ich bin der Ondo Core, ein eigenes Rechenmodell fuer Prognosen (bisher Fussball, Finanzen sind nur angelegt). '+
+    'Ich lerne, wie man eine Lage bewertet, und lerne keine Mannschaften oder Ergebnisse auswendig. '+
+    'Aus Rohdaten erfinde ich Merkmale mit einer festen Grammatik und behalte nur, was eine strenge Pruefung gegen Zufall und ein Test auf spaeteren Spielen besteht. '+
+    'Ich lerne aus meinen Versuchen, welche Arten von Merkmalen sich lohnen. '+
+    'Ich suche selbst, wo mein Modell danebenliegt und wo mir Information fehlt, und schreibe das als Auftrag auf. '+
+    'Zu jedem Tipp gebe ich eine Ergebnismenge mit 90 % Abdeckung, und eine Warnlampe geht an, wenn die Welt nicht mehr zum Modell passt. '+
+    'Wissen hole ich aus freien Quellen (Zenodo, GitHub, Wikidata, OpenAlex); die Google-Suche ist noch nicht angeschlossen. Daten uebernehme ich nur mit geprueftem Lizenztext und nur durch einen Menschen. '+
+    'Ich rechne selbst. Eine KI uebersetzt nur deine Fragen und formuliert meine Antworten aus meinem Wissen. '+
+    'Ich bin noch nicht an die App angebunden und handle nicht mit echtem Geld.';
+  function wissen(daten){
+    var teile=['Ueber mich: '+SELBST];
+    ['sicherheit','daneben','fehlt','besser','geprueft','quellen','warnung','markt'].forEach(function(a){ try{ teile.push(a+': '+S.antwort(a,daten)); }catch(e){} });
+    var t=(daten&&daten.tipps)||{}, nr=Object.keys(t).slice(0,150);
+    if(nr.length) teile.push('Tipps: '+nr.map(function(n){ return S.antwort('tipp',daten,{ spiel:n }); }).join(' '));
+    return teile.join('\n');
+  }
+  function offenAuftrag(frage, fakten){
+    return 'Du bist der Core. Beantworte die Frage des Nutzers selbst, wie in einem Gespraech, in einfachem Deutsch, hoechstens 5 Saetze, und beginne mit der direkten Antwort. '+
+      'Die Fakten sind dein ganzes Wissen.\nBenutze NUR Zahlen und Aussagen aus den Fakten. Erfinde nichts, rechne nichts aus, gib keine Prognose, die nicht in den Fakten steht.\n'+
+      'Beantworten die Fakten die Frage nicht, beginne die Antwort mit KEINE_DATEN und sage dann in einem Satz ehrlich, dass du das nicht gemessen hast.\n'+
+      'Frage: '+String(frage).slice(0,300)+'\nFakten:\n'+fakten;
+  }
+  async function frageOffen(text, daten, kette, ms, bericht){
+    var fakten=wissen(daten);
+    for(var i=0;i<kette.length;i++){
+      var u=kette[i];
+      try{
+        var roh;
+        try{ roh=await mitZeit(Promise.resolve(u.uebersetzen(offenAuftrag(text,fakten))), ms); }
+        catch(e1){ if(/\b503\b/.test(String(e1&&e1.message))){ await new Promise(function(ok){ setTimeout(ok, 1500); }); roh=await mitZeit(Promise.resolve(u.uebersetzen(offenAuftrag(text,fakten))), ms); } else throw e1; }
+        var luecke=/^\s*KEINE_DATEN\b/.test(String(roh||'')), t=formulierungPruefen(String(roh||'').replace(/^\s*KEINE_DATEN\b[:.,;\s-]*/,''), fakten, true);
+        if(!t){ bericht.push({ name:u.name, ergebnis:'offene Antwort verworfen (Zahl nicht aus dem Wissen oder unbrauchbar)' }); continue; }
+        bericht.push({ name:u.name, ergebnis:luecke?'ok: Luecke':'ok: offen' });
+        return { text:t+'\n['+(luecke?'Luecke gemerkt: Das steht nicht in meinen Daten | ':'')+'beantwortet von '+u.name+' aus den Core-Daten, Zahlen geprueft]', name:u.name, luecke:luecke?{ frage:String(text).slice(0,300) }:null };
+      }catch(e){ bericht.push({ name:u.name, ergebnis:'ausgefallen: '+(e&&e.message||e) }); }
+    }
+    return null;
+  }
   async function frageStellenKI(text, daten, zustand, kette, opt){
     opt=opt||{}; var ms=opt.timeoutMs||12000, bericht=[];
     zustand=zustand||{ lexikon:S.neuesLexikon(), offen:null };
     var v=S.verstehen(text, zustand.lexikon);
     if(zustand.offen || zustand.erwartet==='tipp' || (v.status==='verstanden' && opt.immerKI===false) || !kette || !kette.length){
       var r=S.frageStellen(text, daten, zustand); r.bericht=bericht; return r; }
+    if(opt.offen!==false){
+      var of=await frageOffen(text, daten, kette, ms, bericht);
+      if(of) return { text:of.text, zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null }, art:'offen', bericht:bericht, formuliert:true, luecke:of.luecke };
+      var r3=S.frageStellen(text, daten, zustand); r3.bericht=bericht; return r3;
+    }
     for(var i=0;i<kette.length;i++){
       var u=kette[i];
       try{
@@ -75,7 +122,7 @@
         var sl={ spiel:g.spiel||v.slots.spiel, text:g.team||v.slots.text }, aw=S.antwort(g.art, daten, sl);
         var nachfrage=/^(Fuer welches Spiel\?|Dazu passen |Dazu habe ich gerade keine)/.test(aw);
         var neu={ lexikon:zustand.lexikon, offen:null, erwartet:(g.art==='tipp'&&/^Fuer welches Spiel\?/.test(aw))?'tipp':null };
-        var f=(opt.formulieren!==false && !nachfrage && g.art!=='hilfe')?await formulieren(kette, i, text, aw, ms, bericht):null;
+        var f=(opt.formulieren!==false && !nachfrage)?await formulieren(kette, i, text, aw, ms, bericht):null;
         if(f) return { text:f.text+'\n[verstanden als: '+S.ARTEN[g.art].frage+' | uebersetzt und formuliert von '+f.name+', Zahlen aus dem Core geprueft]', zustand:neu, art:g.art, bericht:bericht, formuliert:true };
         return { text:'Ich habe verstanden (uebersetzt von '+u.name+'): '+S.ARTEN[g.art].frage+' '+aw, zustand:neu, art:g.art, bericht:bericht };
       }catch(e){ bericht.push({ name:u.name, ergebnis:'ausgefallen: '+(e&&e.message||e) }); }
@@ -99,6 +146,6 @@
   }
   /* KI in der App: die App reicht eine Funktion text -> Rohtext herein (ihr eigener Aufruf mit eigenem Schluessel) */
   function appKIUebersetzer(name, aufruf){ return { name:name||'KI in der App', uebersetzen:aufruf }; }
-  var API={ formulierungPruefen:formulierungPruefen, auftrag:auftrag, pruefen:pruefen, frageStellenKI:frageStellenKI, dienstUebersetzer:dienstUebersetzer, DIENSTE:DIENSTE, appKIUebersetzer:appKIUebersetzer };
+  var API={ formulierungPruefen:formulierungPruefen, frageOffen:frageOffen, wissen:wissen, auftrag:auftrag, pruefen:pruefen, frageStellenKI:frageStellenKI, dienstUebersetzer:dienstUebersetzer, DIENSTE:DIENSTE, appKIUebersetzer:appKIUebersetzer };
   if(typeof module!=='undefined' && module.exports) module.exports=API; else window.OndoSpracheKI=API;
 })();

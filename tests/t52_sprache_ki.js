@@ -5,6 +5,7 @@ var daten={ klassenNamen:['Heimsieg','Remis','Auswaertssieg'], tipps:{ '1':{ p:[
 var zaehler={ a:0, b:0 };
 function fest(name,antwort,z){ return { name:name, uebersetzen:async function(){ if(z) zaehler[z]++; if(antwort instanceof Error) throw antwort; return antwort; } }; }
 (async function(){
+  var KI0=K.frageStellenKI; K.frageStellenKI=function(a,b,c,d,o){ return KI0(a,b,c,d,Object.assign({ offen:false },o||{})); };
   var frei2=function(){ return 'Haust du die Wettbude eigentlich in die Tasche?'; };
   var r=await K.frageStellenKI('Tipp fuer Spiel 1', daten, null, [fest('A','{"art":"markt"}','a')], { immerKI:false });
   t('Mit immerKI:false: Stufe 1 versteht sicher -> KI wird NICHT gefragt', zaehler.a===0 && r.art==='tipp');
@@ -31,7 +32,7 @@ function fest(name,antwort,z){ return { name:name, uebersetzen:async function(){
   t('Spielnummer aus der KI wird genommen', r.art==='tipp' && r.text.indexOf('Spiel 1 (A - B')>=0);
   t('Spielnummer nur Ziffern', K.pruefen('{"art":"tipp","spiel":"1; DROP"}').spiel===null);
   /* Formulierung: Uebersetzer, der je nach Auftrag antwortet */
-  function freiKI(art, form){ return { name:'F', uebersetzen:async function(a){ if(/^Beantworte die Frage/.test(a)){ if(form instanceof Error) throw form; return form; } return art; } }; }
+  function freiKI(art, form){ return { name:'F', uebersetzen:async function(a){ if(/^Du bist der Core/.test(a)){ if(form instanceof Error) throw form; return form; } return art; } }; }
   var gut='Nein, noch nicht. Allein ist mein Fehler groesser als der der Quote (0,9943 gegen 0,9698, kleiner ist besser). Mit der Quote liege ich fast gleichauf (0,9702).';
   r=await K.frageStellenKI(frei2(), daten, null, [freiKI('{"art":"markt"}', gut)]);
   t('Formulierung der KI wird genommen, wenn alle Zahlen aus dem Core stammen', r.formuliert===true && r.text.indexOf('Nein, noch nicht. Allein')===0 && r.text.indexOf('[verstanden als:')>0);
@@ -50,8 +51,8 @@ function fest(name,antwort,z){ return { name:name, uebersetzen:async function(){
   t('Pruefung: Zahl mit Komma wie mit Punkt', K.formulierungPruefen('Wert 0.9943', 'Core 0,9943')==='Wert 0.9943');
   r=await K.frageStellenKI('Wie ist es bei Spiel 1?', daten, null, [freiKI('{"art":"stand"}', 'x')], { formulieren:false });
   t('KI sagt "stand", Frage nennt aber Spiel 1 -> Tipp zu Spiel 1', r.art==='tipp' && r.text.indexOf('Spiel 1 (A - B')>=0);
-  r=await K.frageStellenKI('Verstehst du mich ueberhaupt?', daten, null, [freiKI('{"art":"hilfe"}', 'Nein. Ich kann nichts.')]);
-  t('Hilfe wird nie von der KI umformuliert (sonst falsches "Nein")', !r.formuliert && r.text.indexOf('Du kannst mich fragen')>0);
+  r=await K.frageStellenKI('Verstehst du mich ueberhaupt?', daten, null, [freiKI('{"art":"hilfe"}', 'Ja, ich verstehe dich. Du kannst mich nach Tipps fragen.')]);
+  t('Hilfe laeuft wie jede andere Art durch die KI-Formulierung (keine Ausnahme)', r.formuliert===true && r.text.indexOf('Ja, ich verstehe dich')===0);
   var DN={ google:['Google Gemini','generativelanguage.googleapis.com'], groq:['Groq','api.groq.com'], openrouter:['OpenRouter','openrouter.ai'] };
   for(var dk in DN){
     var gesendet=null, a=K.dienstUebersetzer(dk, async function(u,h,b){ gesendet={u:u,h:h,b:b}; return { choices:[{ message:{ content:'{"art":"hilfe"}' } }] }; }, 'TOKEN');
@@ -65,5 +66,21 @@ function fest(name,antwort,z){ return { name:name, uebersetzen:async function(){
   t('Kette Google -> Groq -> OpenRouter: dritter springt ein', r.art==='markt' && r.text.indexOf('OpenRouter')>=0 && r.bericht.length>=3);
   r=await K.frageStellenKI(frei, daten, null, []);
   t('Leere Kette = reines Stufe 1', /nicht|Meinst du/.test(r.text));
+  /* Offene Fragen: freie Antwort der KI aus dem ganzen Wissen des Core */
+  var offKI=function(antwort){ return { name:'O', uebersetzen:async function(a){ if(!/^Du bist der Core/.test(a)) throw new Error('falscher Auftrag'); if(antwort instanceof Error) throw antwort; return antwort; } }; };
+  r=await KI0('Wie denkst du eigentlich?', daten, null, [offKI('Ich lerne, wie man eine Lage bewertet, und behalte nur Merkmale, die eine strenge Pruefung bestehen.')]);
+  t('Offene Frage ueber den Core selbst wird frei beantwortet (keine Frageart noetig)', r.art==='offen' && r.formuliert===true && r.text.indexOf('Ich lerne, wie man eine Lage')===0 && !r.luecke);
+  r=await KI0('Wie wird das Wetter morgen?', daten, null, [offKI('KEINE_DATEN Das habe ich nicht gemessen.')]);
+  t('Unbekanntes -> Luecke gemerkt, ehrliche Antwort ohne Marke', r.luecke && r.luecke.frage==='Wie wird das Wetter morgen?' && r.text.indexOf('KEINE_DATEN')<0 && r.text.indexOf('Luecke gemerkt')>0);
+  r=await KI0('Hauptstadt?', daten, null, [offKI('KEINE_DATEN. Dazu habe ich keine Daten gemessen.')]);
+  t('Marke KEINE_DATEN samt Satzzeichen wird entfernt', r.text.indexOf('Dazu habe ich keine Daten gemessen.')===0);
+  r=await KI0('Wie steht es gegen den Markt?', daten, null, [offKI('Mein Fehler ist 0,9943 und der der Quote 0,9698.')]);
+  t('Offene Antwort mit Zahlen aus dem Wissen wird genommen', r.art==='offen' && r.text.indexOf('0,9943')>=0);
+  r=await KI0('Wie steht es gegen den Markt?', daten, null, [offKI('Mein Fehler ist 0,77.')]);
+  t('Offene Antwort mit erfundener Zahl wird verworfen, Stufe 1 antwortet mit Core-Zahlen', r.art!=='offen' && r.text.indexOf('0,77')<0 && r.text.indexOf('0,9698')>=0 && r.bericht.some(function(b){ return /verworfen/.test(b.ergebnis); }));
+  r=await KI0('Wie denkst du eigentlich?', daten, null, [offKI(new Error('HTTP 429'))]);
+  t('KI faellt aus -> Stufe 1 (Rueckfall)', r.art!=='offen' && r.bericht.some(function(b){ return /ausgefallen/.test(b.ergebnis); }));
+  var w=K.wissen(daten);
+  t('Wissen enthaelt Selbstbeschreibung, Messantworten und Tipps', w.indexOf('Ich bin der Ondo Core')>=0 && w.indexOf('0,9943')>=0 && w.indexOf('Spiel 1 (A - B')>=0);
   console.log('  '+ok+' Pruefungen bestanden, '+bad+' fehlgeschlagen'); process.exit(bad?1:0);
 })();

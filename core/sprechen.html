@@ -31,7 +31,7 @@ button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3
     daten=D.bauen({ prognose:a[0], luecken:a[1], markt:a[2], lagen:a[3] });
     var n=['Prognose','Luecken','Markt','Lagen'].filter(function(x,i){ return !a[i]; });
     st.textContent=n.length?('Nicht geladen: '+n.join(', ')+' (dazu gibt es dann keine Zahlen)'):'Alle Core-Daten geladen.';
-    zeig('core','Hallo. Ich antworte nur mit meinen eigenen Zahlen. Schreib "hilfe", dann sage ich, was du fragen kannst.');
+    zeig('core','Hallo. Frag mich, was du willst. Mit einem Schluessel antworte ich frei aus meinem Wissen und meinen eigenen Zahlen, was ich nicht gemessen habe, merke ich mir als Luecke. Ohne Schluessel verstehe ich nur feste Fragen (schreib \"hilfe\").');
   });
   document.getElementById('f').onsubmit=function(e){
     e.preventDefault(); var i=document.getElementById('t'), v=i.value.trim(); if(!v) return; i.value=''; zeig('du',v);
@@ -41,7 +41,7 @@ button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3
       try{ if(tk) localStorage.setItem('ondoCoreTok_'+d,tk); else tk=localStorage.getItem('ondoCoreTok_'+d)||''; }catch(x){}
       if(tk) kette.push(K.dienstUebersetzer(d,senden,tk));
     });
-    K.frageStellenKI(v,daten,zustand,kette).then(function(r){ zustand=r.zustand; zeig('core',r.text+(r.bericht&&r.bericht.length&&!r.bericht.some(function(b){ return /^ok/.test(b.ergebnis); })?'\n['+r.bericht.map(function(b){ return b.name+': '+b.ergebnis; }).join('; ')+' -> Stufe 1]':''));
+    K.frageStellenKI(v,daten,zustand,kette).then(function(r){ zustand=r.zustand; if(r.luecke){ try{ var L=JSON.parse(localStorage.getItem('ondoCoreLuecken')||'[]'); L.push({ frage:r.luecke.frage, am:new Date().toISOString() }); localStorage.setItem('ondoCoreLuecken',JSON.stringify(L.slice(-200))); }catch(x){} } zeig('core',r.text+(r.bericht&&r.bericht.length&&!r.bericht.some(function(b){ return /^ok/.test(b.ergebnis); })?'\n['+r.bericht.map(function(b){ return b.name+': '+b.ergebnis; }).join('; ')+' -> Stufe 1]':''));
     try{ localStorage.setItem(KEY,JSON.stringify(zustand.lexikon)); }catch(x){} });
     return;
     try{ localStorage.setItem(KEY,JSON.stringify(zustand.lexikon)); }catch(x){}
