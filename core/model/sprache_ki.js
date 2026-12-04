@@ -9,6 +9,7 @@
   var RE=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./rechnen.js'):window.OndoRechnen;
   var ZE=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./zeit.js'):window.OndoZeit;
   var DK=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./denken.js'):window.OndoDenken;
+  var RS=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./regelschreiber.js'):window.OndoRegelschreiber;
   var GR=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./grundsaetze.js'):window.OndoGrundsaetze;
   var AB=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./askbrain.js'):window.OndoAskBrain;   /* die EINE Tuer zur KI (Architektur Abschnitt 0): nur askbrain.js ruft einen Anbieter auf */
   /* Grundsatz-Pruefung (Ondo 4.12.): Antworten, die eine KI beigesteuert hat (Denkschleife, offene Frage, Websuche), werden maschinell gegen das
@@ -132,7 +133,7 @@
     var fakten=wissen(daten), vertragsNotiz=null; opt=opt||{};
     /* Denk-Vertrag (Architektur Abschnitt 2): Pflichtprozess und Pflichtschema, maschinelle Pruefung, Nachforderung, Vertrauensstufe mit Begruendung. */
     if(opt.vertrag!==false && AB && kette && kette.length){
-      var vr=await AB.fragen(kette, { aufgabe:offenAufgabe(text), kontext:fakten, modus:'schnell', regelwerte:opt.regelwerte, regeln:opt.regelwerte, maxZeichen:600 }, { ms:ms, bericht:bericht });
+      var vr=await AB.fragen(kette, { aufgabe:offenAufgabe(text), kontext:fakten, modus:'schnell', regelwerte:opt.regelwerte, regeln:opt.regelwerte, eigene:opt.eigene, maxZeichen:600 }, { ms:ms, bericht:bericht });
       if(vr.ok){
         var a=vr.antwort, lue=/^\s*KEINE_DATEN\b/.test(a.ergebnis), tt=formulierungPruefen(a.ergebnis.replace(/^\s*KEINE_DATEN\b[:.,;\s-]*/,''), fakten, true);
         if(tt){
@@ -157,9 +158,55 @@
     }
     return null;
   }
+  /* Eigene Regeln (Ondo 4.12.): "Regel: <in normalen Worten>" -> Core zeigt, wie er sie versteht, gilt erst nach "Ja" (regelschreiber.js) */
+  function regelAntwort(text, zustand, ro){ return { text:text, zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null, regelOffen:ro||null }, art:'regel', bericht:[] }; }
+  async function regelBefehl(text, zustand, kette, opt, ms, bericht){
+    var g=opt.gedaechtnis, po=zustand.regelOffen;
+    if(po){
+      if(/^\s*(ja|j|ok|okay|yes|oui)\s*[.!]*\s*$/i.test(text)){
+        try{
+          if(po.zurueck){ RS.zurueckziehen(g, po.zeile, 'Ondo hat die Regel zurueckgezogen'); return regelAntwort('Erledigt: Diese Regel gilt nicht mehr: '+po.zeile+'. (Die Aenderung steht mit Datum im Gedaechtnis.)', zustand); }
+          RS.uebernehmen(g, po); return regelAntwort('Die Regel gilt ab jetzt: '+po.zeile+'. (Gespeichert mit Datum und deinem Text. Zurueckziehen: "Regel zurueckziehen: '+po.zeile+'".)', zustand);
+        }catch(e){ return regelAntwort('Die Regel konnte nicht gespeichert werden: '+(e&&e.message||e)+'. Es hat sich nichts geaendert.', zustand); }
+      }
+      if(/^\s*(nein|n|no|non)\s*[.!]*\s*$/i.test(text)) return regelAntwort('Gut, ich habe die Regel verworfen. Es hat sich nichts geaendert.', zustand);
+      zustand.regelOffen=null;   /* etwas anderes gefragt: der offene Vorschlag verfaellt */
+    }
+    var rz=/^\s*regel\s+(zur[uü]ckziehen|aufheben)\s*:\s*(.+)$/i.exec(text);
+    if(rz){
+      var zl; try{ zl=RS.kanonisch(rz[2]); }catch(e){ return regelAntwort('Das ist keine Regel in fester Form ('+(e&&e.message||e)+'). Schreib sie genau so, wie sie bei "Regeln" steht.', zustand); }
+      var akt=RS.aktiveZeilen(g).filter(function(x){ return x.toLowerCase()===zl.toLowerCase(); });
+      if(!akt.length) return regelAntwort('Diese Regel steht nicht in deinen gespeicherten eigenen Regeln: '+zl+'. Regeln aus der Datei REGELN.md aenderst du in der Datei.', zustand);
+      return regelAntwort('Ich ziehe diese Regel zurueck: '+zl+'. Soll das gelten? Antworte "Ja" oder "Nein".', zustand, { zurueck:true, zeile:akt[0] });
+    }
+    var rn=/^\s*(?:neue\s+)?regel\s*:\s*(.+)$/i.exec(text);
+    if(rn){
+      var v=await RS.vorschlagen(kette, rn[1], { ms:ms, bericht:bericht });
+      if(!v.ok) return regelAntwort('Ich konnte die Regel nicht sicher uebernehmen. '+v.grund+(v.roh?' (Gelesen: "'+v.roh+'")':'')+' Es hat sich nichts geaendert.', zustand);
+      return regelAntwort('So habe ich die Regel verstanden:\n'+v.zeile+'\n'+v.erklaerung+(v.geprueft?'':'\n(Das ist nur eine Bitte an die KI, keine geprueften Regel.)')+'\n'+(v.von&&!/ohne KI/.test(v.von)?'Uebersetzt von '+v.von+', vom Core nachgelesen und gegen deinen Text geprueft. ':'')+'Soll sie gelten? Antworte "Ja" oder "Nein".', zustand, v);
+    }
+    if(/^\s*regeln(\s+(anzeigen|zeigen))?\s*\??\s*$/i.test(text)){
+      var rl=RS.laden(opt.regelText||'', g), eg=rl.eigene, z=['Meine Regeln fuer Handlungen:'];
+      Object.keys(eg.aktionen).forEach(function(k){ z.push('- '+k+': '+eg.aktionen[k]); }); z.push('- alle anderen: '+eg.sonst);
+      if(eg.woerter.length) z.push('Verbotene Woerter: '+eg.woerter.join(', '));
+      if(eg.hinweise.length) z.push('Hinweise an die KI (nicht geprueft): '+eg.hinweise.join(' | '));
+      z.push('Neue Regel: schreibe "Regel: ..." in normalen Worten.');
+      return regelAntwort(z.join('\n'), zustand);
+    }
+    return null;
+  }
   async function frageStellenKI(text, daten, zustand, kette, opt){
-    opt=opt||{}; var ms=opt.timeoutMs||12000, bericht=[];
+    opt=Object.assign({}, opt||{}); var ms=opt.timeoutMs||12000, bericht=[];
     zustand=zustand||{ lexikon:S.neuesLexikon(), offen:null };
+    if(RS && opt.gedaechtnis){
+      if(opt.regelText==null && !opt.eigene) opt.eigene=RS.laden('', opt.gedaechtnis).eigene;   /* Datei nicht geladen: Voreinstellung + bestaetigte eigene Zeilen */
+      if(opt.regelText!=null && !opt.eigene){
+        var rl=RS.laden(opt.regelText, opt.gedaechtnis);
+        if(!rl.ok) return regelAntwort('Meine Regeln lassen sich nicht lesen, deshalb antworte ich nicht: '+rl.fehler.join(' | '), zustand);
+        opt.eigene=rl.eigene; if(!opt.regelwerte) opt.regelwerte=rl.werte;
+      }
+      var rb=await regelBefehl(text, zustand, kette, opt, ms, bericht); if(rb) return rb;
+    }
     /* Rechenaufgaben rechnet der Core selbst (rechnen.js), ohne KI, auch ohne Schluessel (Ondo 4.12.) */
     if(opt.rechnen!==false && !zustand.offen && !zustand.erwartet){
       var rc=RE.rechne(text);

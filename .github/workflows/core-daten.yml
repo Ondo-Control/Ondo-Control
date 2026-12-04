@@ -208,6 +208,7 @@ jobs:
           node tests/t57_zeit.js
           node tests/t58_askbrain.js
           node tests/t59_register_gedaechtnis.js
+          node tests/t60_eigene_regeln.js
           node tests/t53_finanzen_angelegt.js
 
       - name: Aenderung committen, falls vorhanden

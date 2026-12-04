@@ -92,8 +92,10 @@ var P=0;   /* keine Wartezeit bei 503 in Tests */
   t('Regeln nachher: Einsatz unter der Grenze bleibt unveraendert', r.antwort.einsatz===10 && r.antwort.regelHinweise.length===0);
   var w2=Object.assign({},werte,{ maxEinsatz:5 }); r=await AB.fragen([ki('R',[gut({ einsatz:10 })])],{ aufgabe:'x', regelwerte:w2 },{ ms:1000 });
   t('Regeln nachher: Ondos geaenderte Regel (5 Euro) gilt sofort', r.antwort.einsatz===5);
+  r=await AB.fragen([ki('R',[gut({ aktion:'Strategie ändern' })])],{ aufgabe:'x', regelwerte:werte },{ ms:1000 });
+  t('Regeln nachher: "strategie aendern" braucht nach der Voreinstellung deine Freigabe', r.antwort.freigabeNoetig===true && /braucht deine Freigabe/.test(r.text));
   r=await AB.fragen([ki('R',[gut({ aktion:'wette platzieren' })])],{ aufgabe:'x', regelwerte:werte },{ ms:1000 });
-  t('Regeln nachher: jede Aktion braucht deine Freigabe, der Core fuehrt sie nie selbst aus', r.antwort.freigabeNoetig===true && /braucht deine Freigabe/.test(r.text));
+  t('Regeln nachher: Geld-Handlung ist voreingestellt verboten: nicht vorgeschlagen, kein Freigabe-Weg', r.antwort.aktion===null && r.antwort.aktionVerboten===true && r.antwort.freigabeNoetig===false && /verboten/.test(r.text));
 
   /* ---------- Einhaengen in die offene Frage ---------- */
   var daten={ tipps:{ '1':{ p:[0.5,0.3,0.2], namen:'A - B' } } };

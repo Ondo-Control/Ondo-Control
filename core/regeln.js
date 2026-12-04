@@ -47,13 +47,64 @@
     return { wert:n };
   }
 
-  /* Text der Regeldatei -> { ok, werte, fehler[] }. Nur Zeilen mit Spiegelstrich zaehlen. */
-  function lesen(text){
-    var werte={}, fehler=[], nachText={};
+  /* ---------- Eigene Regeln (Bausteine, die der Core in Code durchsetzt) ----------
+     "Aktion <Name>: frei | mit Freigabe | verboten"   -> was der Core vorschlagen darf
+     "Wort nie in Antwort: <Wort>"                     -> Antwort mit dem Wort wird abgelehnt
+     "Hinweis an KI: <Text>"                           -> nur eine Bitte an die KI, NICHT geprueft
+     Geld-Aktionen darf der Core nie selbst ausfuehren: dort ist "frei" nicht erlaubt. */
+  var STUFEN_AKTION=['frei','mit freigabe','verboten'];
+  var GELD_AKTIONEN=['wette platzieren','einzahlen','auszahlen','echtes geld einsetzen'];
+  var AKTIONEN_STD={ 'antworten':'frei', 'rechnen':'frei', 'nachschlagen':'frei', 'strategie aendern':'mit Freigabe',
+    'wette platzieren':'verboten', 'einzahlen':'verboten', 'auszahlen':'verboten', 'echtes geld einsetzen':'verboten' };
+  var SONST_STD='mit Freigabe';
+  function stufeText(n){ return n==='frei'?'frei':(n==='verboten'?'verboten':'mit Freigabe'); }
+  function eigeneStandard(){ var a={}; Object.keys(AKTIONEN_STD).forEach(function(k){ a[k]=AKTIONEN_STD[k]; }); return { aktionen:a, sonst:SONST_STD, woerter:[], hinweise:[] }; }
+
+  /* Eine Zeile (ohne Spiegelstrich) als eigene Regel lesen. Rueckgabe null (keine eigene Regel), { fehler } oder { art, ... } */
+  function eigeneZeile(inhalt){
+    var t=String(inhalt).trim(), n=norm(t), pos=t.lastIndexOf(':'), name, wert;
+    if(/^aktion\b/.test(n)){
+      if(pos<0) return { fehler:'kein Doppelpunkt in "'+t+'"' };
+      name=norm(t.slice(0,pos).replace(/^\s*aktion\s*/i,'')); wert=norm(t.slice(pos+1));
+      if(!name) return { fehler:'bei "Aktion" fehlt der Name' };
+      if(STUFEN_AKTION.indexOf(wert)<0) return { fehler:'Aktion "'+name+'": erlaubt sind frei, mit Freigabe, verboten - gefunden "'+t.slice(pos+1).trim()+'"' };
+      var sonst=(name==='sonst'||name==='alle anderen'||name==='alles andere');
+      if(!sonst && wert==='frei' && GELD_AKTIONEN.indexOf(name)>=0) return { fehler:'Aktion "'+name+'" betrifft Geld: sie darf nie "frei" sein, nur mit Freigabe oder verboten (Geld bewegt nur Ondo)' };
+      return { art:'aktion', name:sonst?'sonst':name, stufe:stufeText(wert) };
+    }
+    if(/^wort nie in antwort\b/.test(n)){
+      if(pos<0) return { fehler:'kein Doppelpunkt in "'+t+'"' };
+      var w=norm(t.slice(pos+1)); if(w.length<2) return { fehler:'"Wort nie in Antwort": das Wort ist leer oder zu kurz' };
+      if(w.length>60) return { fehler:'"Wort nie in Antwort": hoechstens 60 Zeichen' };
+      return { art:'wort', wort:w };
+    }
+    if(/^hinweis an ki\b/.test(n)){
+      if(pos<0) return { fehler:'kein Doppelpunkt in "'+t+'"' };
+      var h=t.slice(pos+1).trim(); if(!h) return { fehler:'"Hinweis an KI" ist leer' };
+      if(h.length>300) return { fehler:'"Hinweis an KI": hoechstens 300 Zeichen' };
+      return { art:'hinweis', text:h };
+    }
+    return null;
+  }
+  function eigeneAnwenden(eg, z, ueberschreiben, fehler, wo){
+    if(z.art==='aktion'){
+      if(z.name==='sonst'){ eg.sonst=z.stufe; eg._sonstGesetzt=true; return; }
+      if(!ueberschreiben && eg._gesetzt[z.name]){ fehler.push(wo+'Aktion "'+z.name+'" steht doppelt da'); return; }
+      eg.aktionen[z.name]=z.stufe; eg._gesetzt[z.name]=true;
+    } else if(z.art==='wort'){ if(eg.woerter.indexOf(z.wort)<0) eg.woerter.push(z.wort); }
+    else if(z.art==='hinweis'){ if(eg.hinweise.indexOf(z.text)<0) eg.hinweise.push(z.text); if(eg.hinweise.length>20) fehler.push(wo+'hoechstens 20 Hinweise an die KI'); }
+  }
+
+  /* Text der Regeldatei -> { ok, werte, eigene, fehler[] }. Nur Zeilen mit Spiegelstrich zaehlen.
+     zusatz = bestaetigte eigene Zeilen aus dem Gedaechtnis (ueberschreiben gleichnamige Aktionen der Datei). */
+  function lesen(text, zusatz){
+    var werte={}, fehler=[], nachText={}, eg=eigeneStandard(); eg._gesetzt={};
     REGELN.forEach(function(r){ nachText[norm(r.text)]=r; });
     String(text).split(/\r?\n/).forEach(function(zeile, i){
       var m=zeile.match(/^\s*[-*]\s+(.*)$/);
       if(!m) return;
+      var ez=eigeneZeile(m[1]);
+      if(ez){ if(ez.fehler) fehler.push('Zeile '+(i+1)+': '+ez.fehler); else eigeneAnwenden(eg, ez, false, fehler, 'Zeile '+(i+1)+': '); return; }
       var pos=m[1].lastIndexOf(':');
       if(pos<0){ fehler.push('Zeile '+(i+1)+': kein Doppelpunkt in "'+m[1].trim()+'"'); return; }
       var name=m[1].slice(0,pos), r=nachText[norm(name)];
@@ -66,7 +117,14 @@
     REGELN.forEach(function(r){
       if(!Object.prototype.hasOwnProperty.call(werte, r.id)) fehler.push('Regel fehlt: "'+r.text+'"');
     });
-    return { ok:fehler.length===0, werte:werte, fehler:fehler };
+    (zusatz||[]).forEach(function(zl){
+      var z=eigeneZeile(String(zl).replace(/^\s*[-*]\s+/,''));
+      if(!z) fehler.push('Gespeicherte Regel nicht verstanden: "'+zl+'"');
+      else if(z.fehler) fehler.push('Gespeicherte Regel "'+zl+'": '+z.fehler);
+      else eigeneAnwenden(eg, z, true, fehler, '');
+    });
+    delete eg._gesetzt; delete eg._sonstGesetzt;
+    return { ok:fehler.length===0, werte:werte, eigene:eg, fehler:fehler };
   }
 
   function standard(){ var w={}; REGELN.forEach(function(r){ w[r.id]=r.std; }); return w; }
@@ -95,6 +153,18 @@
     return Math.min(e, werte.maxEinsatz);
   }
 
+  /* Wie streng ist eine Aktion? Name wird wie in der Datei angeglichen; unbekannte Aktionen bekommen die Stufe "sonst". */
+  function aktionStufe(eigene, name){
+    var eg=eigene||eigeneStandard(), k=norm(name);
+    return Object.prototype.hasOwnProperty.call(eg.aktionen,k)?eg.aktionen[k]:eg.sonst;
+  }
+  /* Enthaelt der Text ein verbotenes Wort? Rueckgabe die gefundenen Woerter. */
+  function verboteneWoerter(eigene, text){
+    var eg=eigene||eigeneStandard(), n=norm(text);
+    return eg.woerter.filter(function(w){ return n.indexOf(w)>=0; });
+  }
+
   return { REGELN:REGELN, lesen:lesen, standard:standard, uebersicht:uebersicht,
+           eigeneZeile:eigeneZeile, eigeneStandard:eigeneStandard, aktionStufe:aktionStufe, verboteneWoerter:verboteneWoerter, norm:norm,
            echtesGeldErlaubt:echtesGeldErlaubt, einsatzBegrenzen:einsatzBegrenzen };
 });

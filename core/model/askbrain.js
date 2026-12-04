@@ -58,12 +58,20 @@
   }
 
   /* ---------- Denk-Vertrag ---------- */
-  function regelnText(regeln){
-    if(!regeln) return '';
+  function eigeneText(eg){
+    if(!eg) return '';
+    var z=[], st=Object.keys(eg.aktionen||{}).map(function(k){ return k+' ('+eg.aktionen[k]+')'; });
+    if(st.length) z.push('Handlungen, die du vorschlagen darfst, mit ihrer Stufe: '+st.join(', ')+'; alle anderen: '+(eg.sonst||'mit Freigabe')+'. Schlage eine Handlung nur im Feld "aktion" vor, mit genau einem dieser Namen. "verboten" nie vorschlagen.');
+    if(eg.woerter&&eg.woerter.length) z.push('Diese Woerter darfst du in der Antwort nie verwenden: '+eg.woerter.join(', ')+' (der Core lehnt die Antwort sonst ab).');
+    if(eg.hinweise&&eg.hinweise.length) z.push('Hinweise von Ondo (der Core prueft sie NICHT, halte dich trotzdem daran):\n'+eg.hinweise.map(function(h){ return '- '+h; }).join('\n'));
+    return z.length?(z.join('\n')+'\n'):'';
+  }
+  function regelnText(regeln, eigene){
+    if(!regeln) return eigeneText(eigene);
     var z=[];
     if(Array.isArray(regeln)) regeln.forEach(function(r){ if(r&&r.text!=null) z.push('- '+r.text+': '+r.wert); });
     else Object.keys(regeln).forEach(function(k){ z.push('- '+k+': '+regeln[k]); });
-    return z.length?('Regeln, an die du dich halten musst (der Core setzt sie nach deiner Antwort selbst durch):\n'+z.join('\n')+'\n'):'';
+    return (z.length?('Regeln, an die du dich halten musst (der Core setzt sie nach deiner Antwort selbst durch):\n'+z.join('\n')+'\n'):'')+eigeneText(eigene);
   }
   function feldListe(anf){
     var f=['ergebnis','fakten','annahmen','gegenargumente','risiken','vertrauen','vertrauen_gruende','quellen'];
@@ -75,13 +83,13 @@
     var tief=anf.modus==='tiefenanalyse', ent=anf.art==='entscheidung';
     var schema='{"ergebnis":"<die Antwort in hoechstens '+(anf.maxZeichen||600)+' Zeichen>","fakten":["<was sicher ist>"],"annahmen":["<was du nur annimmst>"],'+
       '"gegenargumente":["<mindestens ein ernstes Argument gegen dein Ergebnis>"],"risiken":["<was schiefgehen kann>"],'+
-      '"vertrauen":"HOCH|MITTEL|NIEDRIG","vertrauen_gruende":["+ <Grund dafuer>","- <Grund dagegen>"],"quellen":["<Quelle oder leer>"]'+
+      '"vertrauen":"HOCH|MITTEL|NIEDRIG","vertrauen_gruende":["+ <Grund dafuer>","- <Grund dagegen>"],"quellen":["<Quelle oder leer>"],"aktion":"<nur wenn du eine Handlung vorschlaegst, sonst leer>"'+
       (tief?',"perspektiven":[{"name":"<finanziell|statistisch|strategisch|langfristig>","aussage":"<ein Satz>"}]':'')+
       (ent?',"empfehlung":"<was zu tun ist>","begruendung":"<warum>","chance":"<was dafuer spricht>","alternativen":["<andere Wege>"],"quellenlage":"<wie gut belegt>"':'')+'}';
     return 'Du bist das Gehirn hinter dem Ondo Core und arbeitest nach einem festen Vertrag. Gehe in dieser Reihenfolge vor: (1) Verstaendnis: was wird wirklich gefragt? (2) Datenlage: was ist gesichert, was fehlt? (3) Analyse. '+
       '(4) Interner Kritiker: nenne die staerksten Gegenargumente gegen dein eigenes Ergebnis. (5) Risiko. Dein Vertrauen ist nur eine Behauptung, der Core prueft sie.\n'+
       (tief?'Tiefenanalyse: betrachte die Frage aus mindestens zwei dieser Perspektiven: '+PERSPEKTIVEN+'.\n':'')+
-      regelnText(anf.regeln)+
+      regelnText(anf.regeln, anf.eigene)+
       'Erfinde keine Zahlen und keine Quellen. Antworte NUR mit JSON in genau diesem Schema, ohne Text davor oder danach:\n'+schema+'\n'+
       'Aufgabe: '+String(anf.aufgabe).slice(0,1500)+(anf.kontext?('\nKontext:\n'+String(anf.kontext).slice(0,6000)):'');
   }
@@ -112,6 +120,11 @@
       ['empfehlung','begruendung','chance','quellenlage'].forEach(function(k){ if(!nichtLeer(o[k])) fehlt.push(k+' fehlt'); });
       if(!Array.isArray(o.alternativen)||!o.alternativen.length||!liste(o.alternativen)) fehlt.push('alternativen fehlen');
     }
+    if(RG&&anf.eigene&&anf.eigene.woerter&&anf.eigene.woerter.length){
+      var sichtbar=[o.ergebnis,o.empfehlung,o.begruendung,o.chance,o.quellenlage,Array.isArray(o.alternativen)?o.alternativen.join(' '):'',o.aktion||''].filter(function(x){ return typeof x==='string'; }).join(' \n ');
+      var bad=RG.verboteneWoerter(anf.eigene, sichtbar);
+      if(bad.length) fehlt.push('die Antwort enthaelt verbotene Woerter ('+bad.join(', ')+'): formuliere ohne sie, so verlangt es die Regel von Ondo');
+    }
     return { ok:fehlt.length===0, fehlt:fehlt };
   }
   function nachforderung(anf, vorher, fehlt){
@@ -128,14 +141,19 @@
     return { stufe:stufe, gruende:gruende };
   }
   /* Regeln NACH der Antwort (Architektur Abschnitt 5): Code, nicht Prompt. Einsatz kappen; jede Aktion braucht Freigabe durch den Menschen. */
-  function regelnPruefen(o, werte){
-    var hinweise=[], freigabe=false;
+  function regelnPruefen(o, werte, eigene){
+    var hinweise=[], freigabe=false, verboten=false;
     if(o&&o.einsatz!=null && werte && RG){
       var e=Number(o.einsatz), neu=RG.einsatzBegrenzen(werte, e);
       if(neu!==e){ hinweise.push('Einsatz von '+o.einsatz+' auf '+neu+' gekappt (Regel: Hoechster Einsatz je Wette '+werte.maxEinsatz+')'); o.einsatz=neu; }
     }
-    if(o&&nichtLeer(o.aktion)){ freigabe=true; hinweise.push('Die Aktion "'+o.aktion+'" fuehrt der Core nicht selbst aus: sie braucht deine Freigabe'); }
-    return { hinweise:hinweise, freigabeNoetig:freigabe };
+    if(o&&nichtLeer(o.aktion)){
+      var stufe=RG?RG.aktionStufe(eigene, o.aktion):'mit Freigabe';
+      if(stufe==='verboten'){ verboten=true; hinweise.push('Die Aktion "'+o.aktion+'" ist nach deinen Regeln verboten: der Core schlaegt sie nicht vor'); o.aktion=null; }
+      else if(stufe==='mit Freigabe'){ freigabe=true; hinweise.push('Die Aktion "'+o.aktion+'" fuehrt der Core nicht selbst aus: sie braucht deine Freigabe'); }
+      /* frei: der Core zeigt sie ohne Freigabe-Hinweis. Er fuehrt trotzdem nichts selbst aus, ausser ein Fachmodul haengt sich ausdruecklich daran. */
+    }
+    return { hinweise:hinweise, freigabeNoetig:freigabe, aktionVerboten:verboten };
   }
   /* Antwort fuer den Menschen: Ergebnis, Vertrauensstufe mit Begruendungszeilen, Gegenargumente, Risiken */
   function anzeigen(a){
@@ -153,7 +171,7 @@
   /* Der Vertrag. anf: { aufgabe, kontext, regeln, regelwerte, modus:'schnell'|'tiefenanalyse', art:'antwort'|'entscheidung', maxZeichen, nachgeprueft, ausser }.
      o: { ms, bericht, pause }. Rueckgabe { ok:true, antwort, name, text } oder { ok:false, abgelehnt:true, gruende:[...] }. */
   async function fragen(kette, anf, o){
-    o=o||{}; anf=Object.assign({ modus:'schnell', art:'antwort' }, anf||{});
+    o=o||{}; anf=Object.assign({ modus:'schnell', art:'antwort' }, anf||{}); if(!anf.eigene&&RG) anf.eigene=RG.eigeneStandard();
     var ms=o.ms||12000, bericht=o.bericht||[], reihe=reihenfolge(kette, anf.ausser), gruende=[];
     var auftrag0=vertragAuftrag(anf);
     for(var i=0;i<reihe.length;i++){
@@ -165,10 +183,10 @@
           if(pr.ok) break;
         }
         if(!pr.ok){ var g=u.name+': Vertrag nicht erfuellt ('+pr.fehlt.join('; ')+')'; gruende.push(g); bericht.push({ name:u.name, ergebnis:'Vertrag nicht erfuellt nach Nachforderung: '+pr.fehlt.join('; ') }); continue; }
-        var d=deckeln(ob, anf), rp=regelnPruefen(ob, anf.regelwerte);
+        var d=deckeln(ob, anf), rp=regelnPruefen(ob, anf.regelwerte, anf.eigene);
         var a={ ergebnis:ob.ergebnis.trim(), fakten:ob.fakten, annahmen:ob.annahmen, gegenargumente:ob.gegenargumente, risiken:ob.risiken, quellen:ob.quellen,
-          vertrauen:d.stufe, vertrauenGruende:d.gruende, perspektiven:ob.perspektiven||null, einsatz:ob.einsatz, aktion:ob.aktion||null,
-          regelHinweise:rp.hinweise, freigabeNoetig:rp.freigabeNoetig, nachgefordert:versuch>0 };
+          vertrauen:d.stufe, vertrauenGruende:d.gruende, perspektiven:ob.perspektiven||null, einsatz:ob.einsatz, aktion:nichtLeer(ob.aktion)?ob.aktion:null,
+          regelHinweise:rp.hinweise, freigabeNoetig:rp.freigabeNoetig, aktionVerboten:rp.aktionVerboten, nachgefordert:versuch>0 };
         if(anf.art==='entscheidung'){ a.empfehlung=ob.empfehlung; a.begruendung=ob.begruendung; a.chance=ob.chance; a.alternativen=ob.alternativen; a.quellenlage=ob.quellenlage; }
         bericht.push({ name:u.name, ergebnis:'Vertrag erfuellt'+(versuch>0?' (nach Nachforderung)':'') });
         return { ok:true, antwort:a, name:u.name, text:anzeigen(a) };
