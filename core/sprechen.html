@@ -15,7 +15,7 @@ button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3
 <h1>Core – Gespraech (Stufe 1 eigene Regeln, Stufe 2 mit KI als Uebersetzer)</h1>
 <div id="st">Lade Core-Daten ...</div>
 <div id="log"></div>
-<details style="padding:4px 12px;font-size:12px;color:#999"><summary>Freie Sprache (Stufe 2: Google, Groq, OpenRouter)</summary><div style="padding:6px 0">Eigene Schluessel hier eintragen (jeder ist optional). Sie bleiben nur auf diesem Geraet. Reihenfolge: Google, dann Groq, dann OpenRouter, zuletzt Stufe 1 ohne KI. Ohne Schluessel laeuft nur Stufe 1.<br><input id="tok_google" type="password" placeholder="Google-Gemini-Schluessel (optional)" style="width:100%;margin-top:6px"><input id="tok_groq" type="password" placeholder="Groq-Schluessel (optional)" style="width:100%;margin-top:6px"><input id="tok_openrouter" type="password" placeholder="OpenRouter-Schluessel (optional)" style="width:100%;margin-top:6px"></div></details>
+<details style="padding:4px 12px;font-size:12px;color:#999"><summary>Freie Sprache und Websuche (Google, Groq, OpenRouter, Tavily)</summary><div style="padding:6px 0">Eigene Schluessel hier eintragen (jeder ist optional). Sie bleiben nur auf diesem Geraet. Reihenfolge: Google, dann Groq, dann OpenRouter, zuletzt Stufe 1 ohne KI. Ohne Schluessel laeuft nur Stufe 1. Der Tavily-Schluessel ist die Websuche fuer Fragen, die ich nicht aus meinen Daten beantworten kann.<br><span id="tokst"></span><br><input id="tok_google" type="password" placeholder="Google-Gemini-Schluessel (optional)" style="width:100%;margin-top:6px"><input id="tok_groq" type="password" placeholder="Groq-Schluessel (optional)" style="width:100%;margin-top:6px"><input id="tok_openrouter" type="password" placeholder="OpenRouter-Schluessel (optional)" style="width:100%;margin-top:6px"><input id="tok_tavily" type="password" placeholder="Tavily-Schluessel (Websuche, optional)" style="width:100%;margin-top:6px"></div></details>
 <form id="f"><input id="t" autocomplete="off" placeholder="Frage, z. B. Tipp fuer Spiel 1  /  hilfe"><button>Senden</button></form>
 <script src="model/sprache.js"></script>
 <script src="model/sprechen_daten.js"></script>
@@ -25,6 +25,11 @@ button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3
   var S=window.OndoSprache, D=window.OndoSprechenDaten, log=document.getElementById('log'), st=document.getElementById('st');
   var K=window.OndoSpracheKI, daten={}, zustand={ lexikon:S.neuesLexikon(), offen:null }, KEY='ondoCoreLexikon';
   try{ var g=localStorage.getItem(KEY); if(g) zustand.lexikon=JSON.parse(g); }catch(e){}
+  var DIENSTE=['google','groq','openrouter','tavily'];
+  function tokStatus(){ var n=DIENSTE.filter(function(d){ try{ return !!localStorage.getItem('ondoCoreTok_'+d); }catch(x){ return false; } }); document.getElementById('tokst').textContent=n.length?('Auf diesem Geraet gespeichert: '+n.join(', ')):'Noch kein Schluessel gespeichert.'; }
+  DIENSTE.forEach(function(d){ var el=document.getElementById('tok_'+d); try{ var v=localStorage.getItem('ondoCoreTok_'+d); if(v) el.value=v; }catch(x){}
+    el.addEventListener('change',function(){ try{ var t=el.value.trim(); if(t) localStorage.setItem('ondoCoreTok_'+d,t); else localStorage.removeItem('ondoCoreTok_'+d); }catch(x){} tokStatus(); }); });
+  tokStatus();
   function zeig(w,t){ var d=document.createElement('div'); d.className='m '+w; d.textContent=t; log.appendChild(d); log.scrollTop=log.scrollHeight; }
   function holen(n){ return fetch('model/generated/'+n+'.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).catch(function(){ return null; }); }
   Promise.all([holen('prognose'),holen('luecken'),holen('markt_bericht'),holen('lagen_bericht')]).then(function(a){
@@ -41,7 +46,9 @@ button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3
       try{ if(tk) localStorage.setItem('ondoCoreTok_'+d,tk); else tk=localStorage.getItem('ondoCoreTok_'+d)||''; }catch(x){}
       if(tk) kette.push(K.dienstUebersetzer(d,senden,tk));
     });
-    K.frageStellenKI(v,daten,zustand,kette).then(function(r){ zustand=r.zustand; if(r.luecke){ try{ var L=JSON.parse(localStorage.getItem('ondoCoreLuecken')||'[]'); L.push({ frage:r.luecke.frage, am:new Date().toISOString() }); localStorage.setItem('ondoCoreLuecken',JSON.stringify(L.slice(-200))); }catch(x){} } zeig('core',r.text+(r.bericht&&r.bericht.length&&!r.bericht.some(function(b){ return /^ok/.test(b.ergebnis); })?'\n['+r.bericht.map(function(b){ return b.name+': '+b.ergebnis; }).join('; ')+' -> Stufe 1]':''));
+    var tv=''; try{ tv=document.getElementById('tok_tavily').value.trim()||localStorage.getItem('ondoCoreTok_tavily')||''; }catch(x){}
+    var opt=tv?{ suche:K.tavilySuche(senden,tv) }:{};
+    K.frageStellenKI(v,daten,zustand,kette,opt).then(function(r){ zustand=r.zustand; if(r.luecke){ try{ var L=JSON.parse(localStorage.getItem('ondoCoreLuecken')||'[]'); L.push({ frage:r.luecke.frage, am:new Date().toISOString() }); localStorage.setItem('ondoCoreLuecken',JSON.stringify(L.slice(-200))); }catch(x){} } zeig('core',r.text+(r.bericht&&r.bericht.length&&!r.bericht.some(function(b){ return /^ok/.test(b.ergebnis); })?'\n['+r.bericht.map(function(b){ return b.name+': '+b.ergebnis; }).join('; ')+' -> Stufe 1]':''));
     try{ localStorage.setItem(KEY,JSON.stringify(zustand.lexikon)); }catch(x){} });
     return;
     try{ localStorage.setItem(KEY,JSON.stringify(zustand.lexikon)); }catch(x){}

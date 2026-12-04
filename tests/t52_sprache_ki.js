@@ -80,6 +80,20 @@ function fest(name,antwort,z){ return { name:name, uebersetzen:async function(){
   t('Offene Antwort mit erfundener Zahl wird verworfen, Stufe 1 antwortet mit Core-Zahlen', r.art!=='offen' && r.text.indexOf('0,77')<0 && r.text.indexOf('0,9698')>=0 && r.bericht.some(function(b){ return /verworfen/.test(b.ergebnis); }));
   r=await KI0('Wie denkst du eigentlich?', daten, null, [offKI(new Error('HTTP 429'))]);
   t('KI faellt aus -> Stufe 1 (Rueckfall)', r.art!=='offen' && r.bericht.some(function(b){ return /ausgefallen/.test(b.ergebnis); }));
+  /* Websuche bei Luecken */
+  var tr=[{ titel:'Wetter Berlin', url:'https://example.org/w', text:'Morgen 5 Grad und Regen in Berlin.' }];
+  var KS=function(f,k,su){ return K.frageStellenKI(f,daten,null,k,{ offen:true, suche:su }); };
+  var zweiStufen=function(){ var n=0; return { name:'x', uebersetzen:async function(a){ n++; return /Treffer einer Websuche/.test(a)?'Morgen sind es 5 Grad und es regnet.':'KEINE_DATEN Nicht gemessen.'; } }; };
+  r=await KS('Wie wird das Wetter morgen?',[zweiStufen()],async function(){ return tr; });
+  t('Luecke + Websuche: Antwort aus Treffern, als fremd gekennzeichnet, Quelle genannt, Luecke bleibt', r.text.indexOf('5 Grad')>=0 && r.text.indexOf('nicht vom Core gemessen')>0 && r.text.indexOf('https://example.org/w')>0 && r.luecke);
+  var erf={ name:'x', uebersetzen:async function(a){ return /Treffer einer Websuche/.test(a)?'Morgen sind es 9 Grad.':'KEINE_DATEN Nicht gemessen.'; } };
+  r=await KS('Wie wird das Wetter morgen?',[erf],async function(){ return tr; });
+  t('Websuche: erfundene Zahl wird verworfen, ehrliche Luecken-Antwort bleibt', r.text.indexOf('9 Grad')<0 && r.text.indexOf('Luecke gemerkt')>0 && r.bericht.some(function(b){ return b.name==='Websuche' && /verworfen/.test(b.ergebnis); }));
+  r=await KS('Wie wird das Wetter morgen?',[zweiStufen()],async function(){ throw new Error('HTTP 401'); });
+  t('Websuche faellt aus: Core antwortet ehrlich mit Luecke', r.text.indexOf('Luecke gemerkt')>0 && r.bericht.some(function(b){ return b.name==='Websuche' && /ausgefallen/.test(b.ergebnis); }));
+  var aufr=[]; var ts=K.tavilySuche(async function(u,h,b){ aufr.push([u,h,b]); return { results:[{ title:'T', url:'https://a.b', content:'Inhalt' }] }; },'KEY');
+  var tt=await ts('Frage');
+  t('Tavily-Adapter: richtiger Weg, Schluessel im Kopf, Treffer umgesetzt', aufr[0][0]==='https://api.tavily.com/search' && aufr[0][1].authorization==='Bearer KEY' && aufr[0][2].query==='Frage' && tt[0].text==='Inhalt');
   var w=K.wissen(daten);
   t('Wissen enthaelt Selbstbeschreibung, Messantworten und Tipps', w.indexOf('Ich bin der Ondo Core')>=0 && w.indexOf('0,9943')>=0 && w.indexOf('Spiel 1 (A - B')>=0);
   console.log('  '+ok+' Pruefungen bestanden, '+bad+' fehlgeschlagen'); process.exit(bad?1:0);

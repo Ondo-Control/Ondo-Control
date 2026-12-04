@@ -68,7 +68,7 @@
     'Ich lerne aus meinen Versuchen, welche Arten von Merkmalen sich lohnen. '+
     'Ich suche selbst, wo mein Modell danebenliegt und wo mir Information fehlt, und schreibe das als Auftrag auf. '+
     'Zu jedem Tipp gebe ich eine Ergebnismenge mit 90 % Abdeckung, und eine Warnlampe geht an, wenn die Welt nicht mehr zum Modell passt. '+
-    'Wissen hole ich aus freien Quellen (Zenodo, GitHub, Wikidata, OpenAlex); die Google-Suche ist noch nicht angeschlossen. Daten uebernehme ich nur mit geprueftem Lizenztext und nur durch einen Menschen. '+
+    'Wissen hole ich aus freien Quellen (Zenodo, GitHub, Wikidata, OpenAlex); eine freie Websuche ueber Tavily ist nur aktiv, wenn auf dieser Seite ein Tavily-Schluessel steht; solche Antworten habe ich nicht selbst gemessen. Daten uebernehme ich nur mit geprueftem Lizenztext und nur durch einen Menschen. '+
     'Ich rechne selbst. Eine KI uebersetzt nur deine Fragen und formuliert meine Antworten aus meinem Wissen. '+
     'Ich bin noch nicht an die App angebunden und handle nicht mit echtem Geld.';
   function wissen(daten){
@@ -84,7 +84,35 @@
       'Beantworten die Fakten die Frage nicht, beginne die Antwort mit KEINE_DATEN und sage dann in einem Satz ehrlich, dass du das nicht gemessen hast.\n'+
       'Frage: '+String(frage).slice(0,300)+'\nFakten:\n'+fakten;
   }
-  async function frageOffen(text, daten, kette, ms, bericht){
+  /* WEBSUCHE bei Luecken (Ondo 4.12.): Beantwortet der Core die Frage nicht aus seinen Daten, sucht er im Netz (suche = async frage -> [{titel,url,text}]),
+     die KI formuliert nur aus den Treffern, jede Zahl muss in den Treffern stehen. Die Antwort wird als fremd gekennzeichnet, die Luecke bleibt gemerkt. */
+  function sucheAuftrag(frage, treffer){
+    return 'Du bist der Core. Deine eigenen Daten beantworten die Frage nicht. Unten stehen Treffer einer Websuche. '+
+      'Beantworte die Frage in einfachem Deutsch, hoechstens 4 Saetze, direkt und nur mit dem, was in den Treffern steht. Benutze NUR Zahlen aus den Treffern, rechne nichts aus, erfinde nichts. '+
+      'Sage nicht, dass du es gemessen hast. Geben die Treffer keine Antwort, beginne mit KEINE_DATEN.\n'+
+      'Frage: '+String(frage).slice(0,300)+'\nTreffer:\n'+treffer;
+  }
+  function trefferText(t){ return (t||[]).slice(0,4).map(function(x,i){ return (i+1)+'. '+String(x.titel||'').slice(0,120)+': '+String(x.text||'').slice(0,500); }).join('\n'); }
+  async function websuche(text, suche, u, ms, bericht){
+    var tr; try{ tr=await mitZeit(Promise.resolve(suche(text)), ms); }catch(e){ bericht.push({ name:'Websuche', ergebnis:'ausgefallen: '+(e&&e.message||e) }); return null; }
+    if(!tr||!tr.length){ bericht.push({ name:'Websuche', ergebnis:'keine Treffer' }); return null; }
+    var tt=trefferText(tr), roh;
+    try{ roh=await mitZeit(Promise.resolve(u.uebersetzen(sucheAuftrag(text,tt))), ms); }catch(e){ bericht.push({ name:'Websuche', ergebnis:'Formulierung ausgefallen: '+(e&&e.message||e) }); return null; }
+    if(/^\s*KEINE_DATEN\b/.test(String(roh||''))){ bericht.push({ name:'Websuche', ergebnis:'Treffer ohne Antwort' }); return null; }
+    var t=formulierungPruefen(roh, tt, true);
+    if(!t){ bericht.push({ name:'Websuche', ergebnis:'Antwort verworfen (Zahl nicht aus den Treffern oder unbrauchbar)' }); return null; }
+    var q=tr.filter(function(x){ return x.url; }).slice(0,2).map(function(x){ return x.url; }).join(' ');
+    bericht.push({ name:'Websuche', ergebnis:'ok' });
+    return t+'\n[aus der Websuche, nicht vom Core gemessen'+(q?' | Quelle: '+q:'')+' | Zahlen gegen die Treffer geprueft | Luecke gemerkt]';
+  }
+  /* Tavily: POST https://api.tavily.com/search, Schluessel im Kopf (Bearer). senden(url,kopf,koerper)->json wie bei den KI-Diensten. */
+  function tavilySuche(senden, key){
+    return async function(frage){
+      var j=await senden('https://api.tavily.com/search', { 'content-type':'application/json', authorization:'Bearer '+key }, { query:String(frage).slice(0,300), max_results:4, search_depth:'basic' });
+      return ((j&&j.results)||[]).map(function(x){ return { titel:x.title, url:x.url, text:x.content }; });
+    };
+  }
+  async function frageOffen(text, daten, kette, ms, bericht, suche){
     var fakten=wissen(daten);
     for(var i=0;i<kette.length;i++){
       var u=kette[i];
@@ -95,6 +123,7 @@
         var luecke=/^\s*KEINE_DATEN\b/.test(String(roh||'')), t=formulierungPruefen(String(roh||'').replace(/^\s*KEINE_DATEN\b[:.,;\s-]*/,''), fakten, true);
         if(!t){ bericht.push({ name:u.name, ergebnis:'offene Antwort verworfen (Zahl nicht aus dem Wissen oder unbrauchbar)' }); continue; }
         bericht.push({ name:u.name, ergebnis:luecke?'ok: Luecke':'ok: offen' });
+        if(luecke && suche){ var w=await websuche(text, suche, u, ms, bericht); if(w) return { text:w, name:u.name, luecke:{ frage:String(text).slice(0,300) } }; }
         return { text:t+'\n['+(luecke?'Luecke gemerkt: Das steht nicht in meinen Daten | ':'')+'beantwortet von '+u.name+' aus den Core-Daten, Zahlen geprueft]', name:u.name, luecke:luecke?{ frage:String(text).slice(0,300) }:null };
       }catch(e){ bericht.push({ name:u.name, ergebnis:'ausgefallen: '+(e&&e.message||e) }); }
     }
@@ -107,7 +136,7 @@
     if(zustand.offen || zustand.erwartet==='tipp' || (v.status==='verstanden' && opt.immerKI===false) || !kette || !kette.length){
       var r=S.frageStellen(text, daten, zustand); r.bericht=bericht; return r; }
     if(opt.offen!==false){
-      var of=await frageOffen(text, daten, kette, ms, bericht);
+      var of=await frageOffen(text, daten, kette, ms, bericht, opt.suche);
       if(of) return { text:of.text, zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null }, art:'offen', bericht:bericht, formuliert:true, luecke:of.luecke };
       var r3=S.frageStellen(text, daten, zustand); r3.bericht=bericht; return r3;
     }
@@ -146,6 +175,6 @@
   }
   /* KI in der App: die App reicht eine Funktion text -> Rohtext herein (ihr eigener Aufruf mit eigenem Schluessel) */
   function appKIUebersetzer(name, aufruf){ return { name:name||'KI in der App', uebersetzen:aufruf }; }
-  var API={ formulierungPruefen:formulierungPruefen, frageOffen:frageOffen, wissen:wissen, auftrag:auftrag, pruefen:pruefen, frageStellenKI:frageStellenKI, dienstUebersetzer:dienstUebersetzer, DIENSTE:DIENSTE, appKIUebersetzer:appKIUebersetzer };
+  var API={ formulierungPruefen:formulierungPruefen, frageOffen:frageOffen, wissen:wissen, auftrag:auftrag, pruefen:pruefen, frageStellenKI:frageStellenKI, dienstUebersetzer:dienstUebersetzer, DIENSTE:DIENSTE, appKIUebersetzer:appKIUebersetzer, tavilySuche:tavilySuche };
   if(typeof module!=='undefined' && module.exports) module.exports=API; else window.OndoSpracheKI=API;
 })();
