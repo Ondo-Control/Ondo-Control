@@ -403,6 +403,46 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401877522",
+   "providerCompetitionSlug": "jpn.1",
+   "providerCompetitionName": "Japanese J.League",
+   "datum": "2026-12-04",
+   "kickoffUtc": "2026-12-04T09:30Z",
+   "heim": "FC Tokyo",
+   "gast": "Kawasaki Frontale",
+   "torHeim": 1,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "3384",
+      "teamDisplayName": "FC Tokyo",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     },
+     {
+      "teamId": "7112",
+      "teamDisplayName": "Kawasaki Frontale",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:0",
+   "fetchedAt": "2026-12-04T11:41:47.224Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401878321",
    "providerCompetitionSlug": "sco.1",
    "providerCompetitionName": "Scottish Premiership",
