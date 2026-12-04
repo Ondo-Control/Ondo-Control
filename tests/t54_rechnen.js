@@ -25,6 +25,7 @@ function e(q){ var r=R.rechne(q); return r?r.ergebnis:null; }
   t('Sehr grosse Zahl wird gekuerzt angezeigt (30103 Stellen), nicht exakt-Text', /30103 Stellen/.test(gross.ergebnis) && gross.exakt===false);
   t('Franzoesisch: Antwort auf Franzoesisch', R.rechne('Combien font 12 fois 12 ?').text.indexOf('Le résultat est 144.')===0);
   t('Englisch: Dezimalpunkt und Antwort auf Englisch', R.rechne('What is 7 plus 8?').text.indexOf('The result is 15.')===0 && R.rechne('What is 5 divided by 2?').ergebnis==='2.5');
+  t('Deutsch "1 plus 1" bleibt Deutsch (plus ist kein Englisch-Merkmal), Franzoesisch "1 et 1" wird gerechnet', R.rechne('Was macht 1 plus 1?').text.indexOf('Das Ergebnis ist 2.')===0 && R.rechne('Combien font 1 et 1 ?').text.indexOf('Le résultat est 2.')===0 && R.rechne('What is 3 plus 4?').text.indexOf('The result is 7.')===0);
   t('Durch null: ehrliche Meldung statt Ergebnis', R.rechne('1/0').fehler==='durch null' && /nicht teilen/.test(R.rechne('1/(1-1)').text));
   t('Wurzel aus negativer Zahl: ehrliche Meldung', R.rechne('sqrt(-1)').ergebnis===null && /keine reelle Zahl/.test(R.rechne('sqrt(-1)').text));
   t('Zu grosse Potenz 9^9^9: ehrliche Meldung, schnell', (function(){ var a=Date.now(), r=R.rechne('9^9^9'); return r.ergebnis===null && /zu gross/.test(r.text) && Date.now()-a<2000; })());

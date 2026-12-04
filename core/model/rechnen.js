@@ -190,7 +190,7 @@
     s=s.replace(/\*\*/g,'^').replace(/[×·⋅]/g,'*').replace(/÷/g,'/').replace(/[−–—]/g,'-').replace(/²/g,'^2').replace(/³/g,'^3').replace(/√/g,' sqrt ').replace(/π/g,' pi ').replace(/ä/g,'a').replace(/é|è|ê/g,'e');
     s=s.replace(/\bgeteilt durch\b|\bdividiert durch\b|\bdivided by\b|\bdivise par\b|\bdivisé par\b/g,' / ')
       .replace(/\bmultipliziert mit\b|\bmal\b|\btimes\b|\bfois\b|\bmultiplied by\b|\bmultiplie par\b/g,' * ')
-      .replace(/\bplus\b/g,' + ').replace(/\bminus\b|\bmoins\b/g,' - ')
+      .replace(/(\d)\s*et\s*(\d)/g,'$1 + $2').replace(/\bplus\b/g,' + ').replace(/\bminus\b|\bmoins\b/g,' - ')
       .replace(/\bhoch\b|\bto the power of\b|\bpuissance\b|\bpower\b/g,' ^ ')
       .replace(/\b(?:zum|im|ins)?\s*quadrat\b/g,' ^2 ').replace(/\bquadrat\b/g,' ^2 ')
       .replace(/\bwurzel\s+(?:aus|von)\b|\bracine\s+(?:carree\s+)?de\b|\bsquare root of\b|\bwurzel\b|\bracine\b/g,' sqrt ')
@@ -217,7 +217,7 @@
   function sprache(text){
     var t=String(text).toLowerCase();
     if(/\b(combien|quel|quelle|calcule|calculer|r[ée]sultat|fois|moins|racine|puissance|pourcent)\b/.test(t)) return 'fr';
-    if(/\b(what|whats|what's|calculate|compute|plus|minus|times|divided|power|square|how much)\b/.test(t)) return 'en';
+    if(/\b(what|whats|what's|calculate|compute|times|divided|square|how much)\b/.test(t)) return 'en';
     return 'de';
   }
   var TX={
