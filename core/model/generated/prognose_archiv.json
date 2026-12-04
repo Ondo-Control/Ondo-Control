@@ -4644,12 +4644,27 @@
     0.15
    ],
    "tipp": "Heimsieg"
+  },
+  "en.2|2026-12-11|boltonwanderers|wrexham": {
+   "liga": "en.2",
+   "datum": "2026-12-11",
+   "heim": "Bolton Wanderers FC",
+   "gast": "Wrexham AFC",
+   "erstelltAm": "2026-12-04",
+   "modellStand": "2026-12-03",
+   "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
+   "p": [
+    0.34,
+    0.258,
+    0.402
+   ],
+   "tipp": "Auswaertssieg"
   }
  },
  "zusammenfassung": {
-  "abgelegt": 259,
+  "abgelegt": 260,
   "bewertet": 138,
-  "offen": 121,
+  "offen": 122,
   "logLoss": 1.0127,
   "trefferquote": 0.529,
   "vergleichZufall": 1.0986,
