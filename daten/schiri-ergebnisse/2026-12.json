@@ -12,6 +12,126 @@
    "torGast": 0,
    "quelle": "football-data.org",
    "halbzeit": "1:0"
+  },
+  {
+   "datum": "2026-12-02",
+   "anpfiff": "20:15",
+   "wettbewerb": "Premier League",
+   "heim": "AFC Bournemouth",
+   "gast": "Brighton & Hove Albion FC",
+   "status": "FT",
+   "torHeim": 0,
+   "torGast": 0,
+   "quelle": "football-data.org",
+   "halbzeit": "0:0"
+  },
+  {
+   "datum": "2026-12-02",
+   "anpfiff": "20:15",
+   "wettbewerb": "Premier League",
+   "heim": "Aston Villa FC",
+   "gast": "Everton FC",
+   "status": "FT",
+   "torHeim": 2,
+   "torGast": 1,
+   "quelle": "football-data.org",
+   "halbzeit": "0:1"
+  },
+  {
+   "datum": "2026-12-02",
+   "anpfiff": "20:15",
+   "wettbewerb": "Premier League",
+   "heim": "Brentford FC",
+   "gast": "Arsenal FC",
+   "status": "FT",
+   "torHeim": 1,
+   "torGast": 1,
+   "quelle": "football-data.org",
+   "halbzeit": "0:1"
+  },
+  {
+   "datum": "2026-12-02",
+   "anpfiff": "19:30",
+   "wettbewerb": "Premier League",
+   "heim": "Chelsea FC",
+   "gast": "Crystal Palace FC",
+   "status": "FT",
+   "torHeim": 2,
+   "torGast": 1,
+   "quelle": "football-data.org",
+   "halbzeit": "0:0"
+  },
+  {
+   "datum": "2026-12-02",
+   "anpfiff": "20:30",
+   "wettbewerb": "Primera Division",
+   "heim": "FC Barcelona",
+   "gast": "Club Atlético de Madrid",
+   "status": "FT",
+   "torHeim": 2,
+   "torGast": 1,
+   "quelle": "football-data.org",
+   "halbzeit": "1:0"
+  },
+  {
+   "datum": "2026-12-02",
+   "anpfiff": "19:30",
+   "wettbewerb": "Premier League",
+   "heim": "Hull City AFC",
+   "gast": "Nottingham Forest FC",
+   "status": "FT",
+   "torHeim": 1,
+   "torGast": 1,
+   "quelle": "football-data.org",
+   "halbzeit": "1:1"
+  },
+  {
+   "datum": "2026-12-02",
+   "anpfiff": "19:30",
+   "wettbewerb": "Premier League",
+   "heim": "Liverpool FC",
+   "gast": "Sunderland AFC",
+   "status": "FT",
+   "torHeim": 2,
+   "torGast": 1,
+   "quelle": "football-data.org",
+   "halbzeit": "1:1"
+  },
+  {
+   "datum": "2026-12-02",
+   "anpfiff": "19:30",
+   "wettbewerb": "Premier League",
+   "heim": "Manchester City FC",
+   "gast": "Leeds United FC",
+   "status": "FT",
+   "torHeim": 2,
+   "torGast": 0,
+   "quelle": "football-data.org",
+   "halbzeit": "2:0"
+  },
+  {
+   "datum": "2026-12-02",
+   "anpfiff": "20:15",
+   "wettbewerb": "Premier League",
+   "heim": "Newcastle United FC",
+   "gast": "Manchester United FC",
+   "status": "FT",
+   "torHeim": 2,
+   "torGast": 1,
+   "quelle": "football-data.org",
+   "halbzeit": "1:0"
+  },
+  {
+   "datum": "2026-12-02",
+   "anpfiff": "18:00",
+   "wettbewerb": "Primera Division",
+   "heim": "Real Sociedad de Fútbol",
+   "gast": "Real Madrid CF",
+   "status": "FT",
+   "torHeim": 0,
+   "torGast": 4,
+   "quelle": "football-data.org",
+   "halbzeit": "0:0"
   }
  ]
 }

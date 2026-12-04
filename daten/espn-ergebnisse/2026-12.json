@@ -683,6 +683,46 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401878749",
+   "providerCompetitionSlug": "eng.1",
+   "providerCompetitionName": "English Premier League",
+   "datum": "2026-12-03",
+   "kickoffUtc": "2026-12-03T20:00Z",
+   "heim": "Tottenham Hotspur",
+   "gast": "Fulham",
+   "torHeim": 1,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "367",
+      "teamDisplayName": "Tottenham Hotspur",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "370",
+      "teamDisplayName": "Fulham",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:1",
+   "fetchedAt": "2026-12-03T22:20:32.013Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401878750",
    "providerCompetitionSlug": "eng.1",
    "providerCompetitionName": "English Premier League",
@@ -1163,6 +1203,46 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401912261",
+   "providerCompetitionSlug": "ita.coppa_italia",
+   "providerCompetitionName": "Coppa Italia",
+   "datum": "2026-12-03",
+   "kickoffUtc": "2026-12-03T20:00Z",
+   "heim": "Juventus",
+   "gast": "Sassuolo",
+   "torHeim": 2,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "111",
+      "teamDisplayName": "Juventus",
+      "homeAway": "home",
+      "linescores": [
+       "2",
+       "0"
+      ]
+     },
+     {
+      "teamId": "3997",
+      "teamDisplayName": "Sassuolo",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "2:1",
+   "fetchedAt": "2026-12-03T22:20:39.648Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401912495",
    "providerCompetitionSlug": "ita.coppa_italia",
    "providerCompetitionName": "Coppa Italia",
@@ -1200,6 +1280,46 @@
    },
    "halbzeit": "0:0",
    "fetchedAt": "2026-12-03T10:40:00.557Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401932558",
+   "providerCompetitionSlug": "ned.cup",
+   "providerCompetitionName": "Dutch KNVB Beker",
+   "datum": "2026-12-03",
+   "kickoffUtc": "2026-12-03T20:00Z",
+   "heim": "Ajax Amsterdam",
+   "gast": "FC Den Bosch",
+   "torHeim": 5,
+   "torGast": 2,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "139",
+      "teamDisplayName": "Ajax Amsterdam",
+      "homeAway": "home",
+      "linescores": [
+       "3",
+       "2"
+      ]
+     },
+     {
+      "teamId": "271",
+      "teamDisplayName": "FC Den Bosch",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "3:1",
+   "fetchedAt": "2026-12-03T22:20:42.487Z"
   },
   {
    "provider": "espn",
@@ -1287,6 +1407,46 @@
    "halbzeit": "0:0",
    "verlaengerung": "2:2",
    "fetchedAt": "2026-12-02T05:55:01.735Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401932561",
+   "providerCompetitionSlug": "ned.cup",
+   "providerCompetitionName": "Dutch KNVB Beker",
+   "datum": "2026-12-03",
+   "kickoffUtc": "2026-12-03T17:45Z",
+   "heim": "FC Emmen",
+   "gast": "FC Utrecht",
+   "torHeim": 2,
+   "torGast": 5,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "3707",
+      "teamDisplayName": "FC Emmen",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "1"
+      ]
+     },
+     {
+      "teamId": "153",
+      "teamDisplayName": "FC Utrecht",
+      "homeAway": "away",
+      "linescores": [
+       "2",
+       "3"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:2",
+   "fetchedAt": "2026-12-03T22:20:42.166Z"
   },
   {
    "provider": "espn",
@@ -1574,6 +1734,53 @@
    },
    "halbzeit": "1:0",
    "fetchedAt": "2026-12-02T05:55:01.915Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401932630",
+   "providerCompetitionSlug": "ned.cup",
+   "providerCompetitionName": "Dutch KNVB Beker",
+   "datum": "2026-12-03",
+   "kickoffUtc": "2026-12-03T19:00Z",
+   "heim": "Roda JC Kerkrade",
+   "gast": "RKAV Volendam",
+   "torHeim": 2,
+   "torGast": 2,
+   "status": "FT",
+   "verlaengerungGespielt": true,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FINAL_PEN",
+    "competitors": [
+     {
+      "teamId": "149",
+      "teamDisplayName": "Roda JC Kerkrade",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "1",
+       "0",
+       "0",
+       "4"
+      ]
+     },
+     {
+      "teamId": "19321",
+      "teamDisplayName": "RKAV Volendam",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "1",
+       "0",
+       "0",
+       "5"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:1",
+   "verlaengerung": "2:2",
+   "fetchedAt": "2026-12-03T22:20:42.327Z"
   },
   {
    "provider": "espn",
@@ -2439,6 +2646,46 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401936407",
+   "providerCompetitionSlug": "esp.copa_del_rey",
+   "providerCompetitionName": "Spanish Copa del Rey",
+   "datum": "2026-12-03",
+   "kickoffUtc": "2026-12-03T20:00Z",
+   "heim": "Coria",
+   "gast": "Málaga",
+   "torHeim": 0,
+   "torGast": 2,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "20821",
+      "teamDisplayName": "Coria",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     },
+     {
+      "teamId": "99",
+      "teamDisplayName": "Málaga",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "2"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-03T22:20:38.067Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401936408",
    "providerCompetitionSlug": "esp.copa_del_rey",
    "providerCompetitionName": "Spanish Copa del Rey",
@@ -2481,6 +2728,86 @@
    "halbzeit": "1:3",
    "verlaengerung": "4:3",
    "fetchedAt": "2026-12-02T05:54:57.614Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401936409",
+   "providerCompetitionSlug": "esp.copa_del_rey",
+   "providerCompetitionName": "Spanish Copa del Rey",
+   "datum": "2026-12-03",
+   "kickoffUtc": "2026-12-03T18:00Z",
+   "heim": "Atlético Paso",
+   "gast": "Sevilla",
+   "torHeim": 1,
+   "torGast": 8,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "21717",
+      "teamDisplayName": "Atlético Paso",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     },
+     {
+      "teamId": "243",
+      "teamDisplayName": "Sevilla",
+      "homeAway": "away",
+      "linescores": [
+       "3",
+       "5"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:3",
+   "fetchedAt": "2026-12-03T22:20:37.581Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401936410",
+   "providerCompetitionSlug": "esp.copa_del_rey",
+   "providerCompetitionName": "Spanish Copa del Rey",
+   "datum": "2026-12-03",
+   "kickoffUtc": "2026-12-03T20:00Z",
+   "heim": "Real Jaen CF",
+   "gast": "Valencia",
+   "torHeim": 0,
+   "torGast": 2,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "5401",
+      "teamDisplayName": "Real Jaen CF",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     },
+     {
+      "teamId": "94",
+      "teamDisplayName": "Valencia",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "2"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-03T22:20:38.228Z"
   },
   {
    "provider": "espn",
@@ -2686,6 +3013,126 @@
    },
    "halbzeit": "1:2",
    "fetchedAt": "2026-12-02T05:54:56.706Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401936418",
+   "providerCompetitionSlug": "esp.copa_del_rey",
+   "providerCompetitionName": "Spanish Copa del Rey",
+   "datum": "2026-12-03",
+   "kickoffUtc": "2026-12-03T20:00Z",
+   "heim": "Amorebieta",
+   "gast": "Osasuna",
+   "torHeim": 0,
+   "torGast": 3,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "12587",
+      "teamDisplayName": "Amorebieta",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     },
+     {
+      "teamId": "97",
+      "teamDisplayName": "Osasuna",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "2"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:1",
+   "fetchedAt": "2026-12-03T22:20:37.905Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401936419",
+   "providerCompetitionSlug": "esp.copa_del_rey",
+   "providerCompetitionName": "Spanish Copa del Rey",
+   "datum": "2026-12-03",
+   "kickoffUtc": "2026-12-03T20:00Z",
+   "heim": "Real Zaragoza",
+   "gast": "Burgos",
+   "torHeim": 5,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "91",
+      "teamDisplayName": "Real Zaragoza",
+      "homeAway": "home",
+      "linescores": [
+       "3",
+       "2"
+      ]
+     },
+     {
+      "teamId": "12597",
+      "teamDisplayName": "Burgos",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "3:0",
+   "fetchedAt": "2026-12-03T22:20:38.388Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401936420",
+   "providerCompetitionSlug": "esp.copa_del_rey",
+   "providerCompetitionName": "Spanish Copa del Rey",
+   "datum": "2026-12-03",
+   "kickoffUtc": "2026-12-03T18:00Z",
+   "heim": "Real Ávila",
+   "gast": "Getafe",
+   "torHeim": 1,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "22439",
+      "teamDisplayName": "Real Ávila",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "2922",
+      "teamDisplayName": "Getafe",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-03T22:20:37.743Z"
   },
   {
    "provider": "espn",
@@ -2938,6 +3385,46 @@
    },
    "halbzeit": "0:1",
    "fetchedAt": "2026-12-03T10:39:58.529Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401937533",
+   "providerCompetitionSlug": "club.friendly",
+   "providerCompetitionName": "Club Friendly",
+   "datum": "2026-12-03",
+   "kickoffUtc": "2026-12-03T12:00Z",
+   "heim": "KuPS Kuopio",
+   "gast": "Kauno Zalgiris",
+   "torHeim": 2,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "8169",
+      "teamDisplayName": "KuPS Kuopio",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "2"
+      ]
+     },
+     {
+      "teamId": "20028",
+      "teamDisplayName": "Kauno Zalgiris",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-03T22:20:58.224Z"
   }
  ]
 }
