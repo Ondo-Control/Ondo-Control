@@ -1,0 +1,182 @@
+/* ===================================================================================
+   ONDO CORE - askBrain: die EINE Tuer zur KI (Architektur Abschnitt 0, 1, 2, 3, 5 und 7).
+   - Provider-Register: eine Kette von Anbietern { name, uebersetzen(text) -> Rohtext }. Wer das Modell wechselt, tauscht den Anbieter.
+     Kein anderes Modul ruft einen Anbieter direkt auf (Test t58 prueft das am Quelltext). Modul -> Core -> askBrain -> Anbieter -> Core -> Modul.
+   - roh(): einfache Frage mit Zeitgrenze, einer Wiederholung bei 503 und Rueckfall auf den naechsten Anbieter.
+   - fragen(): der Denk-Vertrag. Der Core baut die Anfrage (Aufgabe, Pflichtprozess Verstaendnis -> Datenlage -> Analyse -> interner Kritiker -> Risiko,
+     Pflicht-Ausgabeformat, Regeln aus REGELN.md), prueft die Antwort maschinell (Pflichtfelder, Gegenargumente nicht leer, Vertrauensstufe mit Begruendung),
+     fordert einmal nach, faellt sonst auf den naechsten Anbieter zurueck und lehnt am Ende ab.
+   - Vertrauen: eine KI kann ihr eigenes Vertrauen nicht belegen (Artikel 14). Ihre Angabe ist nur eine Behauptung; ohne Nachpruefung begrenzt der Core auf MITTEL.
+   - Regeln nach der Antwort: Einsatz wird gekappt, jede Aktion braucht Freigabe durch den Menschen (der Core handelt nie selbst).
+   - Zwei Denkmodi: "schnell" und "tiefenanalyse" (zusaetzlich mindestens zwei Perspektiven). Art "entscheidung" verlangt zusaetzlich die Felder des Decision Layers.
+   Kein Netz, kein Schluessel im Core selbst: die Anbieter kommen von aussen. Laeuft in Node und im Browser.
+   =================================================================================== */
+(function(wurzel, fabrik){
+  if(typeof module==='object' && module.exports) module.exports=fabrik(require('../regeln.js'));
+  else wurzel.OndoAskBrain=fabrik(wurzel.OndoCoreRegeln);
+})(this, function(RG){
+  var STUFEN=['HOCH','MITTEL','NIEDRIG'];
+  var PERSPEKTIVEN='finanziell, statistisch, strategisch, langfristig';
+
+  function mitZeit(p, ms){
+    return new Promise(function(ok, fehl){
+      var t=setTimeout(function(){ fehl(new Error('Zeitueberschreitung')); }, ms);
+      p.then(function(v){ clearTimeout(t); ok(v); }, function(e){ clearTimeout(t); fehl(e); });
+    });
+  }
+  /* Ein Anbieter, eine Anfrage: Zeitgrenze, bei 503 einmal nach kurzer Pause wiederholen. Das ist die einzige Stelle, die einen Anbieter aufruft. */
+  async function einzeln(u, auftrag, ms, pause){
+    try{ return await mitZeit(Promise.resolve(u.uebersetzen(auftrag)), ms); }
+    catch(e1){
+      if(/\b503\b/.test(String(e1&&e1.message))){
+        await new Promise(function(ok){ setTimeout(ok, pause==null?1500:pause); });
+        return await mitZeit(Promise.resolve(u.uebersetzen(auftrag)), ms);
+      }
+      throw e1;
+    }
+  }
+  /* Reihenfolge der Kette; "ausser" kommt nur zuletzt dran (zweiter, unabhaengiger Weg). */
+  function reihenfolge(kette, ausser){
+    var reihe=(kette||[]).slice();
+    if(ausser){
+      var rest=reihe.filter(function(u){ return u.name!==ausser; }), gleich=reihe.filter(function(u){ return u.name===ausser; });
+      if(rest.length) reihe=rest.concat(gleich);
+    }
+    return reihe;
+  }
+  /* Einfache Frage an die Kette. Rueckgabe { roh, name } oder null. */
+  async function roh(kette, auftrag, o){
+    o=o||{}; var ms=o.ms||12000, bericht=o.bericht||[], reihe=reihenfolge(kette, o.ausser);
+    for(var i=0;i<reihe.length;i++){
+      var u=reihe[i];
+      try{
+        var r=await einzeln(u, auftrag, ms, o.pause);
+        if(r!=null) return { roh:String(r), name:u.name };
+      }catch(e){ bericht.push({ name:u.name, ergebnis:'ausgefallen: '+(e&&e.message||e) }); }
+    }
+    return null;
+  }
+
+  /* ---------- Denk-Vertrag ---------- */
+  function regelnText(regeln){
+    if(!regeln) return '';
+    var z=[];
+    if(Array.isArray(regeln)) regeln.forEach(function(r){ if(r&&r.text!=null) z.push('- '+r.text+': '+r.wert); });
+    else Object.keys(regeln).forEach(function(k){ z.push('- '+k+': '+regeln[k]); });
+    return z.length?('Regeln, an die du dich halten musst (der Core setzt sie nach deiner Antwort selbst durch):\n'+z.join('\n')+'\n'):'';
+  }
+  function feldListe(anf){
+    var f=['ergebnis','fakten','annahmen','gegenargumente','risiken','vertrauen','vertrauen_gruende','quellen'];
+    if(anf.modus==='tiefenanalyse') f.push('perspektiven');
+    if(anf.art==='entscheidung') f.push('empfehlung','begruendung','chance','alternativen','quellenlage');
+    return f;
+  }
+  function vertragAuftrag(anf){
+    var tief=anf.modus==='tiefenanalyse', ent=anf.art==='entscheidung';
+    var schema='{"ergebnis":"<die Antwort in hoechstens '+(anf.maxZeichen||600)+' Zeichen>","fakten":["<was sicher ist>"],"annahmen":["<was du nur annimmst>"],'+
+      '"gegenargumente":["<mindestens ein ernstes Argument gegen dein Ergebnis>"],"risiken":["<was schiefgehen kann>"],'+
+      '"vertrauen":"HOCH|MITTEL|NIEDRIG","vertrauen_gruende":["+ <Grund dafuer>","- <Grund dagegen>"],"quellen":["<Quelle oder leer>"]'+
+      (tief?',"perspektiven":[{"name":"<finanziell|statistisch|strategisch|langfristig>","aussage":"<ein Satz>"}]':'')+
+      (ent?',"empfehlung":"<was zu tun ist>","begruendung":"<warum>","chance":"<was dafuer spricht>","alternativen":["<andere Wege>"],"quellenlage":"<wie gut belegt>"':'')+'}';
+    return 'Du bist das Gehirn hinter dem Ondo Core und arbeitest nach einem festen Vertrag. Gehe in dieser Reihenfolge vor: (1) Verstaendnis: was wird wirklich gefragt? (2) Datenlage: was ist gesichert, was fehlt? (3) Analyse. '+
+      '(4) Interner Kritiker: nenne die staerksten Gegenargumente gegen dein eigenes Ergebnis. (5) Risiko. Dein Vertrauen ist nur eine Behauptung, der Core prueft sie.\n'+
+      (tief?'Tiefenanalyse: betrachte die Frage aus mindestens zwei dieser Perspektiven: '+PERSPEKTIVEN+'.\n':'')+
+      regelnText(anf.regeln)+
+      'Erfinde keine Zahlen und keine Quellen. Antworte NUR mit JSON in genau diesem Schema, ohne Text davor oder danach:\n'+schema+'\n'+
+      'Aufgabe: '+String(anf.aufgabe).slice(0,1500)+(anf.kontext?('\nKontext:\n'+String(anf.kontext).slice(0,6000)):'');
+  }
+  function antwortLesen(text){
+    var t=String(text==null?'':text), a=t.indexOf('{'), b=t.lastIndexOf('}'); if(a<0||b<a) return null;
+    try{ var o=JSON.parse(t.slice(a,b+1)); return (o&&typeof o==='object'&&!Array.isArray(o))?o:null; }catch(e){ return null; }
+  }
+  function nichtLeer(s){ return typeof s==='string' && s.trim().length>0; }
+  function liste(a){ return Array.isArray(a) && a.every(function(x){ return nichtLeer(x); }); }
+  /* Maschinelle Pruefung der Pflichtfelder. Rueckgabe { ok, fehlt:[Text] } */
+  function pruefenAntwort(o, anf){
+    var fehlt=[]; anf=anf||{};
+    if(!o||typeof o!=='object') return { ok:false, fehlt:['keine auswertbare JSON-Antwort'] };
+    if(!nichtLeer(o.ergebnis)) fehlt.push('ergebnis fehlt');
+    else if(o.ergebnis.length>(anf.maxZeichen||600)) fehlt.push('ergebnis ist zu lang (hoechstens '+(anf.maxZeichen||600)+' Zeichen)');
+    ['fakten','annahmen','risiken','quellen'].forEach(function(k){
+      if(!Array.isArray(o[k])) fehlt.push(k+' fehlt (Liste, darf leer sein)'); else if(!liste(o[k].filter(function(x){ return x!==''; }))) fehlt.push(k+' enthaelt Unbrauchbares');
+    });
+    if(!Array.isArray(o.gegenargumente)||!o.gegenargumente.length||!liste(o.gegenargumente)) fehlt.push('gegenargumente duerfen nicht leer sein');
+    if(STUFEN.indexOf(o.vertrauen)<0) fehlt.push('vertrauen muss HOCH, MITTEL oder NIEDRIG sein');
+    if(!Array.isArray(o.vertrauen_gruende)||!o.vertrauen_gruende.length||!o.vertrauen_gruende.every(function(g){ return nichtLeer(g)&&/^[+\-−]/.test(g.trim()); }))
+      fehlt.push('vertrauen_gruende braucht mindestens eine Zeile, die mit + oder - beginnt');
+    if(anf.modus==='tiefenanalyse'){
+      var p=o.perspektiven;
+      if(!Array.isArray(p)||p.length<2||!p.every(function(x){ return x&&nichtLeer(x.name)&&nichtLeer(x.aussage); })) fehlt.push('perspektiven braucht mindestens zwei Eintraege mit name und aussage');
+    }
+    if(anf.art==='entscheidung'){
+      ['empfehlung','begruendung','chance','quellenlage'].forEach(function(k){ if(!nichtLeer(o[k])) fehlt.push(k+' fehlt'); });
+      if(!Array.isArray(o.alternativen)||!o.alternativen.length||!liste(o.alternativen)) fehlt.push('alternativen fehlen');
+    }
+    return { ok:fehlt.length===0, fehlt:fehlt };
+  }
+  function nachforderung(anf, vorher, fehlt){
+    return vertragAuftrag(anf)+'\n\nDEINE LETZTE ANTWORT ERFUELLTE DEN VERTRAG NICHT. Der Core hat gepruefte Maengel gefunden:\n- '+fehlt.join('\n- ')+
+      '\nLetzte Antwort:\n'+String(vorher).slice(0,2000)+'\nAntworte jetzt vollstaendig im geforderten JSON-Schema.';
+  }
+  /* Vertrauen: die Angabe der KI ist nur eine Behauptung. Ohne Nachpruefung hoechstens MITTEL; mit Aussetzer in der Pruefung nicht hoeher als die KI selbst sagt. */
+  function deckeln(o, anf){
+    var gruende=o.vertrauen_gruende.map(function(g){ var t=String(g).trim().replace(/^−/,'-'); return t.charAt(0)+' (Angabe der KI)'+t.slice(1); });
+    var stufe=o.vertrauen, nachgeprueft=!!(anf&&anf.nachgeprueft);
+    if(!nachgeprueft && stufe==='HOCH'){ stufe='MITTEL'; gruende.push('- nur eine KI, vom Core nicht auf einem zweiten Weg nachgeprueft: hoechstens MITTEL'); }
+    if(!nachgeprueft && (!o.quellen||!o.quellen.filter(Boolean).length) && stufe==='MITTEL' && !(o.fakten&&o.fakten.length)){ stufe='NIEDRIG'; gruende.push('- weder Fakten noch Quellen genannt'); }
+    gruende.unshift('+ Pflichtfelder vollstaendig, Gegenargumente genannt (vom Core geprueft)');
+    return { stufe:stufe, gruende:gruende };
+  }
+  /* Regeln NACH der Antwort (Architektur Abschnitt 5): Code, nicht Prompt. Einsatz kappen; jede Aktion braucht Freigabe durch den Menschen. */
+  function regelnPruefen(o, werte){
+    var hinweise=[], freigabe=false;
+    if(o&&o.einsatz!=null && werte && RG){
+      var e=Number(o.einsatz), neu=RG.einsatzBegrenzen(werte, e);
+      if(neu!==e){ hinweise.push('Einsatz von '+o.einsatz+' auf '+neu+' gekappt (Regel: Hoechster Einsatz je Wette '+werte.maxEinsatz+')'); o.einsatz=neu; }
+    }
+    if(o&&nichtLeer(o.aktion)){ freigabe=true; hinweise.push('Die Aktion "'+o.aktion+'" fuehrt der Core nicht selbst aus: sie braucht deine Freigabe'); }
+    return { hinweise:hinweise, freigabeNoetig:freigabe };
+  }
+  /* Antwort fuer den Menschen: Ergebnis, Vertrauensstufe mit Begruendungszeilen, Gegenargumente, Risiken */
+  function anzeigen(a){
+    var z=[a.ergebnis];
+    if(a.perspektiven&&a.perspektiven.length) a.perspektiven.forEach(function(p){ z.push(p.name+': '+p.aussage); });
+    if(a.empfehlung) z.push('Empfehlung: '+a.empfehlung+' (Begruendung: '+a.begruendung+'; Chance: '+a.chance+'; Quellenlage: '+a.quellenlage+')');
+    z.push('Gegenargumente: '+a.gegenargumente.join('; '));
+    if(a.risiken&&a.risiken.length) z.push('Risiken: '+a.risiken.join('; '));
+    if(a.alternativen&&a.alternativen.length) z.push('Alternativen: '+a.alternativen.join('; '));
+    z.push('Vertrauen: '+a.vertrauen);
+    a.vertrauenGruende.forEach(function(g){ z.push(g); });
+    (a.regelHinweise||[]).forEach(function(h){ z.push('! '+h); });
+    return z.join('\n');
+  }
+  /* Der Vertrag. anf: { aufgabe, kontext, regeln, regelwerte, modus:'schnell'|'tiefenanalyse', art:'antwort'|'entscheidung', maxZeichen, nachgeprueft, ausser }.
+     o: { ms, bericht, pause }. Rueckgabe { ok:true, antwort, name, text } oder { ok:false, abgelehnt:true, gruende:[...] }. */
+  async function fragen(kette, anf, o){
+    o=o||{}; anf=Object.assign({ modus:'schnell', art:'antwort' }, anf||{});
+    var ms=o.ms||12000, bericht=o.bericht||[], reihe=reihenfolge(kette, anf.ausser), gruende=[];
+    var auftrag0=vertragAuftrag(anf);
+    for(var i=0;i<reihe.length;i++){
+      var u=reihe[i], letzte='', ob=null, pr=null, versuch=0;
+      try{
+        for(versuch=0; versuch<2; versuch++){
+          var text=await einzeln(u, versuch===0?auftrag0:nachforderung(anf, letzte, pr.fehlt), ms, o.pause);
+          letzte=String(text==null?'':text); ob=antwortLesen(letzte); pr=pruefenAntwort(ob, anf);
+          if(pr.ok) break;
+        }
+        if(!pr.ok){ var g=u.name+': Vertrag nicht erfuellt ('+pr.fehlt.join('; ')+')'; gruende.push(g); bericht.push({ name:u.name, ergebnis:'Vertrag nicht erfuellt nach Nachforderung: '+pr.fehlt.join('; ') }); continue; }
+        var d=deckeln(ob, anf), rp=regelnPruefen(ob, anf.regelwerte);
+        var a={ ergebnis:ob.ergebnis.trim(), fakten:ob.fakten, annahmen:ob.annahmen, gegenargumente:ob.gegenargumente, risiken:ob.risiken, quellen:ob.quellen,
+          vertrauen:d.stufe, vertrauenGruende:d.gruende, perspektiven:ob.perspektiven||null, einsatz:ob.einsatz, aktion:ob.aktion||null,
+          regelHinweise:rp.hinweise, freigabeNoetig:rp.freigabeNoetig, nachgefordert:versuch>0 };
+        if(anf.art==='entscheidung'){ a.empfehlung=ob.empfehlung; a.begruendung=ob.begruendung; a.chance=ob.chance; a.alternativen=ob.alternativen; a.quellenlage=ob.quellenlage; }
+        bericht.push({ name:u.name, ergebnis:'Vertrag erfuellt'+(versuch>0?' (nach Nachforderung)':'') });
+        return { ok:true, antwort:a, name:u.name, text:anzeigen(a) };
+      }catch(e){ gruende.push(u.name+': ausgefallen ('+(e&&e.message||e)+')'); bericht.push({ name:u.name, ergebnis:'ausgefallen: '+(e&&e.message||e) }); }
+    }
+    return { ok:false, abgelehnt:true, gruende:gruende.length?gruende:['keine KI in der Kette'] };
+  }
+
+  return { STUFEN:STUFEN, mitZeit:mitZeit, einzeln:einzeln, roh:roh, reihenfolge:reihenfolge, vertragAuftrag:vertragAuftrag, antwortLesen:antwortLesen,
+           pruefenAntwort:pruefenAntwort, deckeln:deckeln, regelnPruefen:regelnPruefen, regelnText:regelnText, anzeigen:anzeigen, fragen:fragen, feldListe:feldListe };
+});

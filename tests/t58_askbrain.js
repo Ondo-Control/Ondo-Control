@@ -1,0 +1,120 @@
+/* askBrain (Architektur Abschnitt 0,1,2,3,5,7): die EINE Tuer zur KI, Denk-Vertrag mit maschineller Pruefung, Nachforderung, Vertrauensdeckel,
+   Regeln nach der Antwort, Einhaengen in die offene Frage. Gegenproben: kaputte Antworten, erfundene Zahlen, KI-Selbstlob, direkte Aufrufe am Quelltext. */
+var fs=require('fs'), path=require('path');
+var AB=require('../core/model/askbrain.js'), RG=require('../core/regeln.js'), K=require('../core/model/sprache_ki.js');
+var ok=0,bad=0; function t(n,c){ if(c){ ok++; console.log('  ✓ '+n); } else { bad++; console.log('  ✗ '+n); } }
+function gut(x){ return Object.assign({ ergebnis:'Ich bin der Ondo Core.', fakten:['Ich bin ein Rechenmodell'], annahmen:[], gegenargumente:['Ich kenne nicht alle Fragen'], risiken:['Veraltetes Wissen'],
+  vertrauen:'MITTEL', vertrauen_gruende:['+ steht im Kontext','- nur eine Quelle'], quellen:['Kontext'] }, x||{}); }
+function ki(name, antworten){ var n={ c:0, auftraege:[] }; var o={ name:name, n:n, uebersetzen:async function(a){ n.auftraege.push(a); var r=antworten[Math.min(n.c, antworten.length-1)]; n.c++; if(r instanceof Error) throw r; return typeof r==='string'?r:JSON.stringify(r); } }; return o; }
+var P=0;   /* keine Wartezeit bei 503 in Tests */
+
+(async function(){
+  /* ---------- Architektur: nur askbrain.js ruft einen Anbieter auf ---------- */
+  function quellen(dir){ return fs.readdirSync(dir).filter(function(f){ return /\.js$/.test(f); }).map(function(f){ return path.join(dir,f); }); }
+  var dateien=quellen('core/model').concat(quellen('core')).concat(['core/sprechen.html']), direkt=[];
+  dateien.forEach(function(f){ var s=fs.readFileSync(f,'utf8'); if(/\.uebersetzen\(/.test(s) && !/askbrain\.js$/.test(f)) direkt.push(f); });
+  t('Architektur: kein Modul ruft einen Anbieter direkt auf (".uebersetzen(" steht nur in askbrain.js): '+(direkt.join(', ')||'ok'), direkt.length===0);
+  t('Architektur: die Seite laedt askbrain.js und regeln.js vor der Sprach-Schicht', (function(){ var h=fs.readFileSync('core/sprechen.html','utf8'); return h.indexOf('model/askbrain.js')>0 && h.indexOf('model/askbrain.js')<h.indexOf('model/sprache_ki.js') && h.indexOf('regeln.js')>0 && h.indexOf('regeln.js')<h.indexOf('model/askbrain.js'); })());
+
+  /* ---------- roh(): Tuer mit Rueckfall ---------- */
+  var a1=ki('A',[new Error('HTTP 500')]), b1=ki('B',['hallo']), bericht=[];
+  var r=await AB.roh([a1,b1],'x',{ ms:1000, bericht:bericht, pause:P });
+  t('roh: Anbieter A faellt aus, B antwortet; der Ausfall steht im Bericht', r&&r.name==='B'&&r.roh==='hallo'&&bericht.length===1&&/ausgefallen: HTTP 500/.test(bericht[0].ergebnis));
+  var c1=ki('C',[new Error('HTTP 503'),'spaet ok']); r=await AB.roh([c1],'x',{ ms:1000, pause:P });
+  t('roh: bei 503 einmal wiederholen', r&&r.roh==='spaet ok'&&c1.n.c===2);
+  var d1={ name:'D', uebersetzen:function(){ return new Promise(function(){}); } }; r=await AB.roh([d1,b1],'x',{ ms:30, bericht:[], pause:P });
+  t('roh: Zeitgrenze, danach naechster Anbieter', r&&r.name==='B');
+  r=await AB.roh([ki('X',['1']),ki('Y',['2'])],'x',{ ms:1000, ausser:'X' });
+  t('roh: "ausser" kommt nur zuletzt dran (zweiter, unabhaengiger Weg)', r.name==='Y' && (await AB.roh([ki('X',['1'])],'x',{ ms:1000, ausser:'X' })).name==='X');
+  t('roh: leere Kette -> null', (await AB.roh([],'x',{}))===null);
+
+  /* ---------- Denk-Vertrag ---------- */
+  var ver=ki('K1',[gut()]); r=await AB.fragen([ver],{ aufgabe:'Wer bist du?', kontext:'Ich bin ein Rechenmodell' },{ ms:1000, pause:P });
+  t('Vertrag: vollstaendige Antwort wird angenommen', r.ok && r.antwort.ergebnis==='Ich bin der Ondo Core.' && r.antwort.nachgefordert===false);
+  var prompt=ver.n.auftraege[0];
+  t('Vertrag: Auftrag enthaelt Pflichtprozess, interner Kritiker, Risiko, Schema und Kontext', /Interner Kritiker/.test(prompt)&&/Risiko/.test(prompt)&&/gegenargumente/.test(prompt)&&/vertrauen_gruende/.test(prompt)&&/Ich bin ein Rechenmodell/.test(prompt));
+  t('Vertrag: Anzeige mit Vertrauensstufe und Begruendungszeilen +/-', /Vertrauen: MITTEL\n\+ Pflichtfelder vollstaendig/.test(r.text) && /\+ \(Angabe der KI\) steht im Kontext/.test(r.text) && /- \(Angabe der KI\) nur eine Quelle/.test(r.text) && /Gegenargumente: Ich kenne nicht alle Fragen/.test(r.text));
+  r=await AB.fragen([ki('K',['Hier die Antwort: '+JSON.stringify(gut())+' Ende.'])],{ aufgabe:'x' },{ ms:1000, pause:P });
+  t('Vertrag: JSON mit Text drumherum wird gelesen', r.ok);
+
+  /* Vertrauensdeckel (Artikel 14): die KI darf sich nicht selbst auf HOCH setzen */
+  r=await AB.fragen([ki('K',[gut({ vertrauen:'HOCH' })])],{ aufgabe:'x' },{ ms:1000 });
+  t('Deckel: KI sagt HOCH, ohne Nachpruefung begrenzt der Core auf MITTEL und sagt warum', r.antwort.vertrauen==='MITTEL' && /nur eine KI.*hoechstens MITTEL/.test(r.antwort.vertrauenGruende.join('|')));
+  r=await AB.fragen([ki('K',[gut({ vertrauen:'HOCH' })])],{ aufgabe:'x', nachgeprueft:true },{ ms:1000 });
+  t('Deckel: nur wenn der Core nachgeprueft hat, bleibt HOCH', r.antwort.vertrauen==='HOCH');
+  r=await AB.fragen([ki('K',[gut({ vertrauen:'MITTEL', fakten:[], quellen:[] })])],{ aufgabe:'x' },{ ms:1000 });
+  t('Deckel: ohne Fakten und ohne Quellen faellt MITTEL auf NIEDRIG', r.antwort.vertrauen==='NIEDRIG');
+  r=await AB.fragen([ki('K',[gut({ vertrauen:'NIEDRIG' })])],{ aufgabe:'x' },{ ms:1000 });
+  t('Deckel: ein niedriges Selbsturteil bleibt niedrig (nie nach oben korrigiert)', r.antwort.vertrauen==='NIEDRIG');
+
+  /* maschinelle Pruefung: jeder Mangel einzeln, immer abgelehnt */
+  var maengel={
+    'Gegenargumente leer':gut({ gegenargumente:[] }),'Gegenargument nur Leerzeichen':gut({ gegenargumente:['  '] }),'Vertrauen fehlt':(function(){ var g=gut(); delete g.vertrauen; return g; })(),
+    'Vertrauen ungueltig (82 %)':gut({ vertrauen:'82 %' }),'Gruende ohne +/-':gut({ vertrauen_gruende:['gut'] }),'Gruende leer':gut({ vertrauen_gruende:[] }),
+    'ergebnis leer':gut({ ergebnis:'' }),'ergebnis zu lang':gut({ ergebnis:new Array(700).join('a') }),'fakten fehlen':(function(){ var g=gut(); delete g.fakten; return g; })(),
+    'risiken keine Liste':gut({ risiken:'viele' }),'kein JSON':'Das ist die Antwort ohne Schema'
+  };
+  for(var name in maengel){ var pr=AB.pruefenAntwort(AB.antwortLesen(typeof maengel[name]==='string'?maengel[name]:JSON.stringify(maengel[name])),{}); t('Pruefung lehnt ab: '+name, pr.ok===false && pr.fehlt.length>0); }
+  t('Pruefung: eine vollstaendige Antwort besteht', AB.pruefenAntwort(gut(),{}).ok===true);
+
+  /* Nachforderung */
+  var nf=ki('NF',[gut({ gegenargumente:[] }), gut()]); r=await AB.fragen([nf],{ aufgabe:'x' },{ ms:1000, pause:P });
+  t('Nachforderung: erste Antwort ohne Gegenargumente -> der Core fordert nach, zweite Antwort gilt (nachgefordert)', r.ok && r.antwort.nachgefordert===true && nf.n.c===2);
+  t('Nachforderung: der zweite Auftrag nennt den gepruefte Mangel', /gegenargumente duerfen nicht leer sein/.test(nf.n.auftraege[1]) && /DEINE LETZTE ANTWORT ERFUELLTE DEN VERTRAG NICHT/.test(nf.n.auftraege[1]));
+  var s1=ki('S1',[gut({ gegenargumente:[] })]), s2=ki('S2',[gut()]); r=await AB.fragen([s1,s2],{ aufgabe:'x' },{ ms:1000, pause:P, bericht:bericht=[] });
+  t('Rueckfall: S1 bleibt auch nach Nachforderung mangelhaft -> S2 antwortet; S1 hat genau 2 Aufrufe', r.ok&&r.name==='S2'&&s1.n.c===2&&bericht.some(function(b){ return b.name==='S1'&&/Vertrag nicht erfuellt/.test(b.ergebnis); }));
+  r=await AB.fragen([ki('S1',['Quatsch']),ki('S2',[gut({ vertrauen:'bald' })])],{ aufgabe:'x' },{ ms:1000, pause:P });
+  t('Ablehnung: kein Anbieter erfuellt den Vertrag -> abgelehnt mit Gruenden je Anbieter, keine erfundene Antwort', r.ok===false && r.abgelehnt===true && r.gruende.length===2 && !r.antwort);
+  r=await AB.fragen([ki('E',[new Error('HTTP 500')])],{ aufgabe:'x' },{ ms:1000, pause:P });
+  t('Ablehnung: Ausfall wird als Grund genannt', r.ok===false && /ausgefallen/.test(r.gruende[0]));
+  r=await AB.fragen([],{ aufgabe:'x' },{});
+  t('Ablehnung: ohne Anbieter "keine KI in der Kette"', r.ok===false && /keine KI/.test(r.gruende[0]));
+
+  /* Denkmodi und Decision Layer */
+  r=await AB.fragen([ki('T',[gut()])],{ aufgabe:'x', modus:'tiefenanalyse' },{ ms:1000, pause:P });
+  t('Tiefenanalyse: ohne Perspektiven abgelehnt', r.ok===false && /perspektiven/.test(r.gruende[0]));
+  var pers=[{ name:'statistisch', aussage:'kleine Stichprobe' },{ name:'langfristig', aussage:'Trend offen' }];
+  var tk=ki('T',[gut({ perspektiven:pers })]); r=await AB.fragen([tk],{ aufgabe:'x', modus:'tiefenanalyse' },{ ms:1000 });
+  t('Tiefenanalyse: zwei Perspektiven angenommen, im Auftrag verlangt, in der Anzeige genannt', r.ok && /Perspektiven/.test(tk.n.auftraege[0]) && /statistisch: kleine Stichprobe/.test(r.text));
+  t('Tiefenanalyse: eine einzige Perspektive reicht nicht', AB.pruefenAntwort(gut({ perspektiven:[pers[0]] }),{ modus:'tiefenanalyse' }).ok===false);
+  var ent={ empfehlung:'abwarten', begruendung:'Datenlage duenn', chance:'kleine Quote', alternativen:['nichts tun'], quellenlage:'eine Quelle' };
+  r=await AB.fragen([ki('D',[gut()])],{ aufgabe:'x', art:'entscheidung' },{ ms:1000, pause:P });
+  t('Decision Layer: Entscheidung ohne Empfehlung, Begruendung, Chance, Alternativen, Quellenlage wird nicht angezeigt', r.ok===false && /empfehlung fehlt/.test(r.gruende[0]) && /alternativen fehlen/.test(r.gruende[0]));
+  r=await AB.fragen([ki('D',[gut(ent)])],{ aufgabe:'x', art:'entscheidung' },{ ms:1000 });
+  t('Decision Layer: vollstaendige Entscheidung wird mit allen Feldern angezeigt', r.ok && /Empfehlung: abwarten \(Begruendung: Datenlage duenn; Chance: kleine Quote; Quellenlage: eine Quelle\)/.test(r.text) && /Alternativen: nichts tun/.test(r.text));
+
+  /* Regeln: vor der Anfrage im Auftrag, nach der Antwort im Code */
+  var werte=RG.standard(), kr=ki('R',[gut({ einsatz:50 })]);
+  r=await AB.fragen([kr],{ aufgabe:'x', regelwerte:werte, regeln:RG.uebersicht(werte).liste },{ ms:1000 });
+  t('Regeln vorher: der Auftrag nennt "Hoechster Einsatz je Wette in Euro: 20"', /Höchster Einsatz je Wette in Euro: 20/.test(kr.n.auftraege[0]));
+  t('Regeln nachher: Einsatz 50 wird auf 20 gekappt (Code, nicht Prompt) und gemeldet', r.antwort.einsatz===20 && /gekappt/.test(r.antwort.regelHinweise[0]) && /! Einsatz von 50 auf 20 gekappt/.test(r.text));
+  r=await AB.fragen([ki('R',[gut({ einsatz:10 })])],{ aufgabe:'x', regelwerte:werte },{ ms:1000 });
+  t('Regeln nachher: Einsatz unter der Grenze bleibt unveraendert', r.antwort.einsatz===10 && r.antwort.regelHinweise.length===0);
+  var w2=Object.assign({},werte,{ maxEinsatz:5 }); r=await AB.fragen([ki('R',[gut({ einsatz:10 })])],{ aufgabe:'x', regelwerte:w2 },{ ms:1000 });
+  t('Regeln nachher: Ondos geaenderte Regel (5 Euro) gilt sofort', r.antwort.einsatz===5);
+  r=await AB.fragen([ki('R',[gut({ aktion:'wette platzieren' })])],{ aufgabe:'x', regelwerte:werte },{ ms:1000 });
+  t('Regeln nachher: jede Aktion braucht deine Freigabe, der Core fuehrt sie nie selbst aus', r.antwort.freigabeNoetig===true && /braucht deine Freigabe/.test(r.text));
+
+  /* ---------- Einhaengen in die offene Frage ---------- */
+  var daten={ tipps:{ '1':{ p:[0.5,0.3,0.2], namen:'A - B' } } };
+  var kv=ki('V',[gut({ ergebnis:'Ich bin der Ondo Core, ein eigenes Rechenmodell.' })]);
+  var o=await K.frageStellenKI('Erzaehl mir etwas ueber dich',daten,null,[kv],{ offen:true, denken:false, immerKI:true });
+  t('Offene Frage: Antwort kommt mit Vertrauensstufe, Begruendungszeilen und Gegenargumenten aus dem Denk-Vertrag', o.art==='offen' && o.vertrauen==='MITTEL' && /Vertrauen: MITTEL/.test(o.text) && /Gegenargumente:/.test(o.text) && /nach meinem Denk-Vertrag/.test(o.text));
+  kv=ki('V',[gut({ ergebnis:'KEINE_DATEN Das habe ich nicht gemessen.' })]);
+  o=await K.frageStellenKI('Wer wird Weltmeister',daten,null,[kv],{ offen:true, denken:false, immerKI:true });
+  t('Offene Frage: KEINE_DATEN im Vertrag bleibt eine gemerkte Luecke', !!o.luecke && /Luecke gemerkt/.test(o.text));
+  kv=ki('V',[gut({ ergebnis:'Spiel 1 steht bei 73 Prozent.' })]);
+  o=await K.frageStellenKI('Erzaehl mir etwas ueber dich',daten,null,[kv],{ offen:true, denken:false, immerKI:true });
+  t('Offene Frage: eine erfundene Zahl (73) im Vertragsergebnis wird verworfen und nirgends angezeigt (der Core faellt auf Stufe 1 zurueck)', !/73/.test(o.text) && o.art!=='offen' && !/nach meinem Denk-Vertrag/.test(o.text));
+  kv=ki('V',[gut({ ergebnis:'Ich bin der Ondo Core mit 3 Tipps.' })]);
+  o=await K.frageStellenKI('Erzaehl mir etwas ueber dich',{ tipps:{ '1':{ p:[0.5,0.3,0.2], namen:'A - B' },'2':{ p:[0.4,0.3,0.3], namen:'C - D' },'3':{ p:[0.4,0.3,0.3], namen:'E - F' } } },null,[kv],{ offen:true, denken:false, immerKI:true });
+  t('Offene Frage: eine Zahl, die im Wissen des Core steht (Spiel 3), wird angenommen', o.art==='offen' && /nach meinem Denk-Vertrag/.test(o.text));
+  var kp=ki('P',['Ich bin der Core, ein Rechenmodell.']);
+  o=await K.frageStellenKI('Erzaehl mir etwas ueber dich',daten,null,[kp],{ offen:true, denken:false, immerKI:true });
+  t('Offene Frage: liefert die KI keinen Vertrag, steht die Antwort nur mit "OHNE erfuellten Denk-Vertrag, Vertrauen: NIEDRIG" da', o.vertrauen==='NIEDRIG' && /OHNE erfuellten Denk-Vertrag/.test(o.text) && kp.n.c===3);
+  kp=ki('P',['Ich bin der Core, ein Rechenmodell.']);
+  o=await K.frageStellenKI('Erzaehl mir etwas ueber dich',daten,null,[kp],{ offen:true, denken:false, immerKI:true, vertrag:false });
+  t('Offene Frage: Schalter vertrag:false nimmt den alten Weg (1 Aufruf, kein Vertrag)', kp.n.c===1 && !/Denk-Vertrag/.test(o.text));
+
+  console.log('\n'+ok+' bestanden, '+bad+' fehlgeschlagen'); process.exit(bad?1:0);
+})();

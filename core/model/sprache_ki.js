@@ -10,6 +10,7 @@
   var ZE=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./zeit.js'):window.OndoZeit;
   var DK=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./denken.js'):window.OndoDenken;
   var GR=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./grundsaetze.js'):window.OndoGrundsaetze;
+  var AB=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./askbrain.js'):window.OndoAskBrain;   /* die EINE Tuer zur KI (Architektur Abschnitt 0): nur askbrain.js ruft einen Anbieter auf */
   /* Grundsatz-Pruefung (Ondo 4.12.): Antworten, die eine KI beigesteuert hat (Denkschleife, offene Frage, Websuche), werden maschinell gegen das
      Verzeichnis eigener Grundsaetze gehalten (grundsaetze.js). Verstoss: deutliche Warnung vorweg, Vertrauen NIEDRIG. Hinweis: Zeile darunter. */
   function grundsatz(r, opt){
@@ -36,7 +37,6 @@
     var tm=(typeof o.team==='string'&&o.team.length<=60)?S.norm(o.team):'';
     return { art:art, spiel:sp, team:tm };
   }
-  function mitZeit(p, ms){ return new Promise(function(ok,fehl){ var t=setTimeout(function(){ fehl(new Error('Zeitueberschreitung')); }, ms); p.then(function(v){ clearTimeout(t); ok(v); }, function(e){ clearTimeout(t); fehl(e); }); }); }
   /* Formulierung: die KI bekommt NUR die Fakten (die fertige Antwort aus den eigenen Zahlen) und formuliert sie freier.
      Pruefung: jede Zahl der Formulierung muss in den Fakten stehen, mindestens eine Zahl der Fakten muss vorkommen (wenn es welche gibt),
      keine JSON-/Code-/Link-Ausgabe, hoechstens 700 Zeichen. Sonst wird verworfen und die Vorlage genommen. */
@@ -59,9 +59,7 @@
   async function formulieren(kette, ab, frage, fakten, ms, bericht){
     for(var i=ab;i<kette.length;i++){
       try{
-        var roh;
-        try{ roh=await mitZeit(Promise.resolve(kette[i].uebersetzen(formulierungAuftrag(frage,fakten))), ms); }
-        catch(e1){ if(/\b503\b/.test(String(e1&&e1.message))){ await new Promise(function(ok){ setTimeout(ok, 1500); }); roh=await mitZeit(Promise.resolve(kette[i].uebersetzen(formulierungAuftrag(frage,fakten))), ms); } else throw e1; }
+        var roh=await AB.einzeln(kette[i], formulierungAuftrag(frage,fakten), ms);
         var t=formulierungPruefen(roh,fakten);
         if(t) return { text:t, name:kette[i].name };
         bericht.push({ name:kette[i].name, ergebnis:'Formulierung verworfen (Zahl nicht aus den Fakten oder unbrauchbar)' });
@@ -121,33 +119,40 @@
   }
   /* Eine Anfrage an die Kette: der Reihe nach, bei 503 einmal wiederholen. ausser = Name einer KI, die nur zuletzt drankommt
      (zweiter, unabhaengiger Weg bei der Nachpruefung). Rueckgabe { roh, name } oder null. */
-  async function kiFrage(kette, auftrag, ms, bericht, ausser){
-    var reihe=(kette||[]).slice();
-    if(ausser){ var rest=reihe.filter(function(u){ return u.name!==ausser; }), gleich=reihe.filter(function(u){ return u.name===ausser; }); if(rest.length) reihe=rest.concat(gleich); }
-    for(var i=0;i<reihe.length;i++){
-      var u=reihe[i];
-      try{
-        var roh;
-        try{ roh=await mitZeit(Promise.resolve(u.uebersetzen(auftrag)), ms); }
-        catch(e1){ if(/\b503\b/.test(String(e1&&e1.message))){ await new Promise(function(ok){ setTimeout(ok, 1500); }); roh=await mitZeit(Promise.resolve(u.uebersetzen(auftrag)), ms); } else throw e1; }
-        if(roh!=null) return { roh:String(roh), name:u.name };
-      }catch(e){ bericht.push({ name:u.name, ergebnis:'ausgefallen: '+(e&&e.message||e) }); }
-    }
-    return null;
+  async function kiFrage(kette, auftrag, ms, bericht, ausser){ return AB.roh(kette, auftrag, { ms:ms, bericht:bericht, ausser:ausser }); }
+  /* Aufgabe fuer den Denk-Vertrag (askbrain.js): dieselben Regeln wie offenAuftrag, die Fakten kommen als Kontext. */
+  function offenAufgabe(frage){
+    return 'Beantworte die Frage des Nutzers selbst, wie in einem Gespraech, in einfachem Deutsch, hoechstens 5 Saetze im Feld ergebnis, beginne mit der direkten Antwort, in der Sprache des Nutzers. '+
+      'Der Kontext ist dein ganzes Wissen. Benutze NUR Zahlen und Aussagen aus dem Kontext. Erfinde nichts, rechne nichts aus, gib keine Prognose, die nicht im Kontext steht. '+
+      'Fragen ueber dich selbst und Gespraech beantwortest du selbst aus dem Kontext ueber dich; dafuer ist KEINE_DATEN falsch. '+
+      'Fehlt dir fuer eine Sachfrage die Information, beginne das Feld ergebnis mit KEINE_DATEN und sage dann in einem Satz ehrlich, dass du das nicht gemessen hast.\n'+
+      'Frage: '+String(frage).slice(0,300);
   }
-  async function frageOffen(text, daten, kette, ms, bericht, suche){
-    var fakten=wissen(daten);
+  async function frageOffen(text, daten, kette, ms, bericht, suche, opt){
+    var fakten=wissen(daten), vertragsNotiz=null; opt=opt||{};
+    /* Denk-Vertrag (Architektur Abschnitt 2): Pflichtprozess und Pflichtschema, maschinelle Pruefung, Nachforderung, Vertrauensstufe mit Begruendung. */
+    if(opt.vertrag!==false && AB && kette && kette.length){
+      var vr=await AB.fragen(kette, { aufgabe:offenAufgabe(text), kontext:fakten, modus:'schnell', regelwerte:opt.regelwerte, regeln:opt.regelwerte, maxZeichen:600 }, { ms:ms, bericht:bericht });
+      if(vr.ok){
+        var a=vr.antwort, lue=/^\s*KEINE_DATEN\b/.test(a.ergebnis), tt=formulierungPruefen(a.ergebnis.replace(/^\s*KEINE_DATEN\b[:.,;\s-]*/,''), fakten, true);
+        if(tt){
+          a.ergebnis=tt; bericht.push({ name:vr.name, ergebnis:lue?'ok: Luecke (Vertrag)':'ok: offen (Vertrag)' });
+          if(lue && suche){ var w0=await websuche(text, suche, kette, ms, bericht); if(w0) return { text:w0.text, name:vr.name, luecke:w0.luecke, stufe:w0.stufe }; }
+          return { text:AB.anzeigen(a)+'\n['+(lue?'Luecke gemerkt: Das steht nicht in meinen Daten | ':'')+'beantwortet von '+vr.name+' nach meinem Denk-Vertrag, Zahlen aus meinem Wissen geprueft]', name:vr.name, luecke:lue?{ frage:String(text).slice(0,300) }:null, stufe:a.vertrauen, vertrag:a };
+        }
+        bericht.push({ name:vr.name, ergebnis:'Vertragsantwort verworfen (Zahl nicht aus dem Wissen oder unbrauchbar)' });
+        vertragsNotiz='Vertragsantwort enthielt Zahlen, die nicht aus meinem Wissen stammen';
+      } else vertragsNotiz='Denk-Vertrag von keiner KI erfuellt ('+vr.gruende.join(' | ')+')';
+    }
     for(var i=0;i<kette.length;i++){
       var u=kette[i];
       try{
-        var roh;
-        try{ roh=await mitZeit(Promise.resolve(u.uebersetzen(offenAuftrag(text,fakten))), ms); }
-        catch(e1){ if(/\b503\b/.test(String(e1&&e1.message))){ await new Promise(function(ok){ setTimeout(ok, 1500); }); roh=await mitZeit(Promise.resolve(u.uebersetzen(offenAuftrag(text,fakten))), ms); } else throw e1; }
+        var roh=await AB.einzeln(u, offenAuftrag(text,fakten), ms);
         var luecke=/^\s*KEINE_DATEN\b/.test(String(roh||'')), t=formulierungPruefen(String(roh||'').replace(/^\s*KEINE_DATEN\b[:.,;\s-]*/,''), fakten, true);
         if(!t){ bericht.push({ name:u.name, ergebnis:'offene Antwort verworfen (Zahl nicht aus dem Wissen oder unbrauchbar)' }); continue; }
         bericht.push({ name:u.name, ergebnis:luecke?'ok: Luecke':'ok: offen' });
         if(luecke && suche){ var w=await websuche(text, suche, kette, ms, bericht); if(w) return { text:w.text, name:u.name, luecke:w.luecke, stufe:w.stufe }; }
-        return { text:t+'\n['+(luecke?'Luecke gemerkt: Das steht nicht in meinen Daten | ':'')+'beantwortet von '+u.name+' aus den Core-Daten, Zahlen geprueft]', name:u.name, luecke:luecke?{ frage:String(text).slice(0,300) }:null };
+        return { text:t+'\n['+(luecke?'Luecke gemerkt: Das steht nicht in meinen Daten | ':'')+'beantwortet von '+u.name+' aus den Core-Daten, Zahlen geprueft'+(vertragsNotiz?' | OHNE erfuellten Denk-Vertrag, Vertrauen: NIEDRIG ('+vertragsNotiz+')':'')+']', name:u.name, luecke:luecke?{ frage:String(text).slice(0,300) }:null, stufe:vertragsNotiz?'NIEDRIG':undefined };
       }catch(e){ bericht.push({ name:u.name, ergebnis:'ausgefallen: '+(e&&e.message||e) }); }
     }
     return null;
@@ -183,14 +188,14 @@
         });
         if(dk) return grundsatz({ text:dk.text, zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null }, art:'denken', bericht:bericht, formuliert:true, luecke:dk.luecke||null, vertrauen:dk.stufe, weg:dk.weg }, opt);
       }
-      var of=await frageOffen(text, daten, kette, ms, bericht, opt.suche);
+      var of=await frageOffen(text, daten, kette, ms, bericht, opt.suche, opt);
       if(of) return grundsatz({ text:of.text, zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null }, art:'offen', bericht:bericht, formuliert:true, luecke:of.luecke, vertrauen:of.stufe||null }, opt);
       var r3=S.frageStellen(text, daten, zustand); r3.bericht=bericht; return r3;
     }
     for(var i=0;i<kette.length;i++){
       var u=kette[i];
       try{
-        var roh=await mitZeit(Promise.resolve(u.uebersetzen(auftrag(text))), ms), g=pruefen(roh);
+        var roh=await AB.einzeln(u, auftrag(text), ms), g=pruefen(roh);
         if(!g){ bericht.push({ name:u.name, ergebnis:'unbrauchbare Antwort' }); continue; }
         if(g.art===null){ bericht.push({ name:u.name, ergebnis:'keine passende Frageart' }); break; }
         if(g.art==='stand' && v.slots.spiel) g.art='tipp';   /* Spielnummer in der Frage: gemeint ist der Tipp zu diesem Spiel */
