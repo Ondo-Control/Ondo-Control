@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "ab": "2026-12-03",
- "bis": "2026-12-10",
- "anzahl": 90,
+ "ab": "2026-12-04",
+ "bis": "2026-12-11",
+ "anzahl": 91,
  "ohnePrognose": 0,
  "hinweis": "Prozentzahlen sind die Rechnung des Modells, keine Garantie. Das Modell ist auf Pruefspielen schlechter als die Pinnacle-Quote (STAND). Position: keine Wette, solange keine Quote mit Quelle und Zeitstempel und kein belegter Vorteil vorliegen.",
  "spiele": [
@@ -28,7 +28,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -39,7 +39,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-04T20:00:00Z",
     "anbieterSpielId": "bb7e0cbeb7030e0c954aa0aeb5d1e8ee"
    }
@@ -66,7 +66,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -77,7 +77,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-04T19:00:00Z",
     "anbieterSpielId": "992217cc628328f9d2cd16b8e670ddb1"
    }
@@ -104,7 +104,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -115,7 +115,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-05T14:30:00Z",
     "anbieterSpielId": "08bc048e18105e5b3e41fae5d67a0500"
    }
@@ -142,7 +142,7 @@
    },
    "haeufigsteTorfolge": "3:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -153,7 +153,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-05T14:30:00Z",
     "anbieterSpielId": "a7ef7acc0225e0ff03816f515299f248"
    }
@@ -180,7 +180,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -191,7 +191,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-05T17:30:00Z",
     "anbieterSpielId": "550c0c298df8a95f8c64eba817ec8f55"
    }
@@ -218,7 +218,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -229,7 +229,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-05T14:30:00Z",
     "anbieterSpielId": "5089643216359c9456d425930e6c57d9"
    }
@@ -256,7 +256,7 @@
    },
    "haeufigsteTorfolge": "3:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -289,7 +289,7 @@
    },
    "haeufigsteTorfolge": "0:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -322,7 +322,7 @@
    },
    "haeufigsteTorfolge": "3:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -333,7 +333,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-05T14:30:00Z",
     "anbieterSpielId": "cd71180a378c01105112f52d2764b922"
    }
@@ -360,7 +360,7 @@
    },
    "haeufigsteTorfolge": "2:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -371,7 +371,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-05T14:30:00Z",
     "anbieterSpielId": "2d1c66b6eb335336d2dd0739e090ed37"
    }
@@ -398,7 +398,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -422,16 +422,16 @@
    "prognose": {
     "heimsieg": 0.612,
     "remis": 0.225,
-    "auswaertssieg": 0.163
+    "auswaertssieg": 0.164
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.97,
-    "gast": 0.92
+    "heim": 1.969,
+    "gast": 0.919
    },
    "haeufigsteTorfolge": "1:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -442,7 +442,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:08Z",
     "anstossUtc": "2026-12-05T15:00:00Z",
     "anbieterSpielId": "88d35821624d281c227d9e8d6aa4e2b8"
    }
@@ -464,12 +464,12 @@
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 2.384,
+    "heim": 2.382,
     "gast": 1.183
    },
    "haeufigsteTorfolge": "2:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -480,7 +480,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:08Z",
     "anstossUtc": "2026-12-05T15:00:00Z",
     "anbieterSpielId": "c1b32a69a95876364c09e6c6fbae8a18"
    }
@@ -502,12 +502,12 @@
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.503,
+    "heim": 1.502,
     "gast": 1.481
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -518,7 +518,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:08Z",
     "anstossUtc": "2026-12-05T20:00:00Z",
     "anbieterSpielId": "0914c4bf6d6a0d17ddd946b34b4e8912"
    }
@@ -540,12 +540,12 @@
    },
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
-    "heim": 1.451,
-    "gast": 1.85
+    "heim": 1.45,
+    "gast": 1.849
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -556,7 +556,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:08Z",
     "anstossUtc": "2026-12-05T12:30:00Z",
     "anbieterSpielId": "04d179c8e39e54b01cb2a4477a92b5f5"
    }
@@ -572,18 +572,18 @@
     "gast": "fulham"
    },
    "prognose": {
-    "heimsieg": 0.406,
-    "remis": 0.299,
-    "auswaertssieg": 0.295
+    "heimsieg": 0.403,
+    "remis": 0.3,
+    "auswaertssieg": 0.297
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.25,
-    "gast": 1.025
+    "heim": 1.237,
+    "gast": 1.024
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -606,17 +606,17 @@
    },
    "prognose": {
     "heimsieg": 0.615,
-    "remis": 0.222,
+    "remis": 0.223,
     "auswaertssieg": 0.162
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.991,
+    "heim": 1.99,
     "gast": 0.925
    },
    "haeufigsteTorfolge": "1:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -627,7 +627,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:08Z",
     "anstossUtc": "2026-12-05T15:00:00Z",
     "anbieterSpielId": "d9b748c2294aa4a1c25edef3545c3dc1"
    }
@@ -643,18 +643,18 @@
     "gast": "citycoventry"
    },
    "prognose": {
-    "heimsieg": 0.487,
+    "heimsieg": 0.486,
     "remis": 0.227,
     "auswaertssieg": 0.286
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 2,
+    "heim": 1.999,
     "gast": 1.503
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -665,7 +665,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:08Z",
     "anstossUtc": "2026-12-05T15:00:00Z",
     "anbieterSpielId": "fead8c029f933d58e55e0bd36236e87e"
    }
@@ -687,12 +687,12 @@
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.635,
+    "heim": 1.634,
     "gast": 0.906
    },
    "haeufigsteTorfolge": "1:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -714,18 +714,18 @@
     "gast": "albionbrightonhove"
    },
    "prognose": {
-    "heimsieg": 0.287,
+    "heimsieg": 0.286,
     "remis": 0.283,
     "auswaertssieg": 0.43
    },
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
     "heim": 1.085,
-    "gast": 1.387
+    "gast": 1.386
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -747,18 +747,18 @@
     "gast": "arsenal"
    },
    "prognose": {
-    "heimsieg": 0.217,
+    "heimsieg": 0.215,
     "remis": 0.287,
-    "auswaertssieg": 0.496
+    "auswaertssieg": 0.498
    },
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
-    "heim": 0.846,
-    "gast": 1.414
+    "heim": 0.838,
+    "gast": 1.413
    },
    "haeufigsteTorfolge": "0:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -791,7 +791,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -802,7 +802,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-05T12:30:00Z",
     "anbieterSpielId": "9473461a334be2eeb784cd2bf45636ca"
    }
@@ -829,7 +829,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -840,7 +840,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-05T12:30:00Z",
     "anbieterSpielId": "d3a7232e9d207b1417c35aa3c1b8cfcd"
    }
@@ -867,7 +867,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -878,7 +878,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-05T15:00:00Z",
     "anbieterSpielId": "66e6aff88c4b9266f79311633a888b57"
    }
@@ -905,7 +905,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -916,7 +916,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-05T15:00:00Z",
     "anbieterSpielId": "7a1cb61ea8f8e0a94c96605c8e4cd82e"
    }
@@ -943,7 +943,7 @@
    },
    "haeufigsteTorfolge": "2:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -954,7 +954,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-05T12:30:00Z",
     "anbieterSpielId": "1cebdfac10276220d4f277893d8399dd"
    }
@@ -981,7 +981,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -992,7 +992,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-05T15:00:00Z",
     "anbieterSpielId": "4fe42abedc03cbb553ba2ed8d9983b29"
    }
@@ -1019,7 +1019,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1030,7 +1030,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-05T15:00:00Z",
     "anbieterSpielId": "3b10815af0b27dcbff9406abab23e683"
    }
@@ -1057,7 +1057,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1068,7 +1068,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-05T15:00:00Z",
     "anbieterSpielId": "79bd0d859c55622d70299089ee2d8d78"
    }
@@ -1095,7 +1095,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1106,7 +1106,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-05T12:30:00Z",
     "anbieterSpielId": "e49121e6a96f140ee8b4381766962f61"
    }
@@ -1133,7 +1133,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1144,7 +1144,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-05T15:00:00Z",
     "anbieterSpielId": "63464fd06ff621c032eee43679a0acc7"
    }
@@ -1171,7 +1171,7 @@
    },
    "haeufigsteTorfolge": "2:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1182,7 +1182,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:08Z",
     "anstossUtc": "2026-12-05T19:45:00Z",
     "anbieterSpielId": "2d7cee4a6e6a6632dd46f252c9e379f2"
    }
@@ -1209,7 +1209,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1242,7 +1242,7 @@
    },
    "haeufigsteTorfolge": "1:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1253,7 +1253,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:08Z",
     "anstossUtc": "2026-12-05T16:15:00Z",
     "anbieterSpielId": "0664eb46841c1e73a465bfca504b9b54"
    }
@@ -1280,7 +1280,7 @@
    },
    "haeufigsteTorfolge": "2:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1313,7 +1313,7 @@
    },
    "haeufigsteTorfolge": "2:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1324,7 +1324,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:08Z",
     "anstossUtc": "2026-12-05T19:45:00Z",
     "anbieterSpielId": "ebe354c9e9e99226e30939d97baeca99"
    }
@@ -1351,7 +1351,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1362,7 +1362,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:08Z",
     "anstossUtc": "2026-12-05T19:45:00Z",
     "anbieterSpielId": "219b1f7a6a968c14cb9777d7b994cdb9"
    }
@@ -1389,7 +1389,7 @@
    },
    "haeufigsteTorfolge": "2:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1400,7 +1400,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:08Z",
     "anstossUtc": "2026-12-05T19:45:00Z",
     "anbieterSpielId": "162927041eba2297840966c6f7955053"
    }
@@ -1427,7 +1427,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1460,7 +1460,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1493,7 +1493,7 @@
    },
    "haeufigsteTorfolge": "1:2",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1504,7 +1504,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-05T19:00:00Z",
     "anbieterSpielId": "ecfbbd9537f81d25746539e719d015a0"
    }
@@ -1531,7 +1531,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1564,7 +1564,7 @@
    },
    "haeufigsteTorfolge": "1:2",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1575,7 +1575,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-05T17:45:00Z",
     "anbieterSpielId": "eec20b5e9fc4a8160b3e5833d4c7674f"
    }
@@ -1602,7 +1602,7 @@
    },
    "haeufigsteTorfolge": "0:2",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1613,7 +1613,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-05T15:30:00Z",
     "anbieterSpielId": "69aa141b233fae9be6e462098250a8ad"
    }
@@ -1640,7 +1640,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1651,7 +1651,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-06T12:00:00Z",
     "anbieterSpielId": "33b6058246741e04c3989a3481a15e80"
    }
@@ -1678,7 +1678,7 @@
    },
    "haeufigsteTorfolge": "0:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1711,7 +1711,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1722,7 +1722,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:08Z",
     "anstossUtc": "2026-12-06T13:00:00Z",
     "anbieterSpielId": "b3ecf4f05571a5c613459857c9b3f7b0"
    }
@@ -1749,7 +1749,7 @@
    },
    "haeufigsteTorfolge": "1:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1760,7 +1760,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:08Z",
     "anstossUtc": "2026-12-06T20:00:00Z",
     "anbieterSpielId": "24d5861f7f820bd4e070deaaa063fac9"
    }
@@ -1787,7 +1787,7 @@
    },
    "haeufigsteTorfolge": "1:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1820,7 +1820,7 @@
    },
    "haeufigsteTorfolge": "3:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1853,7 +1853,7 @@
    },
    "haeufigsteTorfolge": "0:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1864,7 +1864,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:08Z",
     "anstossUtc": "2026-12-06T17:30:00Z",
     "anbieterSpielId": "93deed2cc6f80d75270abbb13437c51c"
    }
@@ -1891,7 +1891,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1924,7 +1924,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1957,7 +1957,7 @@
    },
    "haeufigsteTorfolge": "2:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -1990,7 +1990,7 @@
    },
    "haeufigsteTorfolge": "2:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2023,7 +2023,7 @@
    },
    "haeufigsteTorfolge": "2:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2034,7 +2034,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:08Z",
     "anstossUtc": "2026-12-06T19:45:00Z",
     "anbieterSpielId": "c392b1fa1b32963c5daf3a415a0dfc2a"
    }
@@ -2061,7 +2061,7 @@
    },
    "haeufigsteTorfolge": "1:2",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2094,7 +2094,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2127,7 +2127,7 @@
    },
    "haeufigsteTorfolge": "1:2",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2160,7 +2160,7 @@
    },
    "haeufigsteTorfolge": "1:2",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2193,7 +2193,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2204,7 +2204,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:08Z",
     "anstossUtc": "2026-12-06T11:30:00Z",
     "anbieterSpielId": "388c70bbc3bc49af4a2245b4caebd730"
    }
@@ -2231,7 +2231,7 @@
    },
    "haeufigsteTorfolge": "1:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2242,7 +2242,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:08Z",
     "anstossUtc": "2026-12-06T17:00:00Z",
     "anbieterSpielId": "7c5bfc26c8bcf7406d9ef8aa7dda19f1"
    }
@@ -2269,7 +2269,7 @@
    },
    "haeufigsteTorfolge": "2:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2280,7 +2280,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:08Z",
     "anstossUtc": "2026-12-06T14:00:00Z",
     "anbieterSpielId": "7b643abf36a551631acaae1f1a8e01f6"
    }
@@ -2307,7 +2307,7 @@
    },
    "haeufigsteTorfolge": "1:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2340,7 +2340,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2373,7 +2373,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2384,7 +2384,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-06T15:45:00Z",
     "anbieterSpielId": "545246609841359c1d1f16568aa9b32a"
    }
@@ -2411,7 +2411,7 @@
    },
    "haeufigsteTorfolge": "3:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2422,7 +2422,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-06T13:30:00Z",
     "anbieterSpielId": "ab69b4103cc49d598c7608d48c77ce26"
    }
@@ -2449,7 +2449,7 @@
    },
    "haeufigsteTorfolge": "1:2",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2482,7 +2482,7 @@
    },
    "haeufigsteTorfolge": "2:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2493,7 +2493,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-06T11:15:00Z",
     "anbieterSpielId": "77532da89d3808d31296c0cb40c1e936"
    }
@@ -2520,7 +2520,7 @@
    },
    "haeufigsteTorfolge": "0:2",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2553,7 +2553,7 @@
    },
    "haeufigsteTorfolge": "0:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2586,7 +2586,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2597,7 +2597,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:09Z",
     "anstossUtc": "2026-12-06T15:30:00Z",
     "anbieterSpielId": "f97add4216333b3819fff33a78c8f938"
    }
@@ -2624,7 +2624,7 @@
    },
    "haeufigsteTorfolge": "1:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2657,7 +2657,7 @@
    },
    "haeufigsteTorfolge": "1:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": false,
@@ -2668,7 +2668,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:09Z",
     "anstossUtc": "2026-12-06T20:30:00Z",
     "anbieterSpielId": "68818e5f8db8ba9590e7afd67bf92cf5"
    }
@@ -2695,7 +2695,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2728,7 +2728,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2739,7 +2739,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:09Z",
     "anstossUtc": "2026-12-06T15:30:00Z",
     "anbieterSpielId": "d851a9687549369d36d5e3faa9dc2961"
    }
@@ -2766,7 +2766,7 @@
    },
    "haeufigsteTorfolge": "1:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2799,7 +2799,7 @@
    },
    "haeufigsteTorfolge": "3:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2832,7 +2832,7 @@
    },
    "haeufigsteTorfolge": "1:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2843,7 +2843,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/unibet_nl",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-08T20:00:00Z",
     "anbieterSpielId": "3bda297b51104eabf24efdd5e7760345"
    }
@@ -2870,7 +2870,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2881,7 +2881,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/unibet_se",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-08T19:45:00Z",
     "anbieterSpielId": "efdccc2a1cc95b14be2d59c1097e90e4"
    }
@@ -2908,7 +2908,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2919,7 +2919,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pmu_fr",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-08T19:45:00Z",
     "anbieterSpielId": "3b759854643eef665dffbb113e1cd755"
    }
@@ -2946,7 +2946,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2957,7 +2957,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pmu_fr",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-08T19:45:00Z",
     "anbieterSpielId": "e3164a93436757388aeb19b97fe7a967"
    }
@@ -2984,7 +2984,7 @@
    },
    "haeufigsteTorfolge": "2:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -2995,7 +2995,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/unibet_se",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-08T19:45:00Z",
     "anbieterSpielId": "eb5f38fa6074b27a098b8c534dba4347"
    }
@@ -3022,7 +3022,7 @@
    },
    "haeufigsteTorfolge": "2:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3033,7 +3033,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/unibet_se",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-08T19:45:00Z",
     "anbieterSpielId": "cfcc80c16b9b15c3e694cf8468b177b0"
    }
@@ -3060,7 +3060,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3071,7 +3071,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/unibet_fr",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-08T20:00:00Z",
     "anbieterSpielId": "2d1a4524f5a01ba0fc111de996203378"
    }
@@ -3098,7 +3098,7 @@
    },
    "haeufigsteTorfolge": "1:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3109,7 +3109,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/unibet_se",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-08T19:45:00Z",
     "anbieterSpielId": "2015587e6e21c65fdda2bdf16ffe276b"
    }
@@ -3136,7 +3136,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3147,7 +3147,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/unibet_se",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-09T19:45:00Z",
     "anbieterSpielId": "bdd5511f130bf459ee4a74d191392b99"
    }
@@ -3174,7 +3174,7 @@
    },
    "haeufigsteTorfolge": "0:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3185,7 +3185,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pmu_fr",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-09T19:45:00Z",
     "anbieterSpielId": "76c28d54d1a9c7270b272ca9de1889ac"
    }
@@ -3212,7 +3212,7 @@
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3223,7 +3223,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/leovegas_se",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-09T19:45:00Z",
     "anbieterSpielId": "de1026d5bb95fdd396613d0fd3d06826"
    }
@@ -3250,7 +3250,7 @@
    },
    "haeufigsteTorfolge": "2:0",
    "modell": {
-    "lagenStand": "Produktion alle 6d5e6a08 (69002 Spiele bis 2026-12-02), kein Merkmalsgewinn",
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
     "merkmale": "fuer kommende Spiele berechnet",
     "quelle": "ohne Aufstellung (Rueckfall)",
     "belastbar": true,
@@ -3261,15 +3261,48 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pmu_fr",
-    "abgerufenUtc": "2026-12-03T11:36:48Z",
+    "abgerufenUtc": "2026-12-04T18:02:07Z",
     "anstossUtc": "2026-12-09T20:00:00Z",
     "anbieterSpielId": "2135c982bba3ab1c80689ae647fdd117"
+   }
+  },
+  {
+   "liga": "en.2",
+   "ligaName": "Championship",
+   "datum": "2026-12-11",
+   "heim": "Bolton Wanderers FC",
+   "gast": "Wrexham AFC",
+   "schluessel": {
+    "heim": "boltonwanderers",
+    "gast": "wrexham"
+   },
+   "prognose": {
+    "heimsieg": 0.34,
+    "remis": 0.258,
+    "auswaertssieg": 0.402
+   },
+   "tipp": "Auswaertssieg",
+   "erwarteteTore": {
+    "heim": 1.408,
+    "gast": 1.556
+   },
+   "haeufigsteTorfolge": "1:1",
+   "modell": {
+    "lagenStand": "Produktion alle 6d5e6a08 (69003 Spiele bis 2026-12-03), kein Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   }
  ],
  "quoten": {
   "spieleMitGeprueftQuote": 58,
-  "spieleGesamt": 90,
+  "spieleGesamt": 91,
   "fehler": [],
   "hinweis": "Rohquoten liegen nur im privaten Actions-Artefakt (90 Tage), nicht im Repo (AGB der Odds API). Vorteil gegen die Quote ist nicht belegt."
  }

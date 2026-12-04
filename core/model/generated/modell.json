@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "stand": "2026-12-02",
+ "stand": "2026-12-03",
  "kandidat": "K6",
  "parameter": {
   "startNiveau": 0.18,
@@ -622,9 +622,9 @@
   "en": {
    "ligen": {
     "en.1": {
-     "niveau": 0.1916,
-     "heim": 0.1825,
-     "spiele": 6178
+     "niveau": 0.1913,
+     "heim": 0.1822,
+     "spiele": 6179
     },
     "en.2": {
      "niveau": 0.1571,
@@ -1117,11 +1117,11 @@
     },
     "fulham": {
      "name": "Fulham FC",
-     "a": -0.0481,
-     "d": 0.1297,
+     "a": -0.0488,
+     "d": 0.1393,
      "liga": "en.1",
-     "spiele": 573,
-     "zuletzt": "2026-11-29"
+     "spiele": 574,
+     "zuletzt": "2026-12-03"
     },
     "gillingham": {
      "name": "Gillingham FC",
@@ -1173,11 +1173,11 @@
     },
     "hotspurtottenham": {
      "name": "Tottenham Hotspur FC",
-     "a": 0.0341,
-     "d": 0.1207,
+     "a": 0.0244,
+     "d": 0.1214,
      "liga": "en.1",
-     "spiele": 617,
-     "zuletzt": "2026-11-29"
+     "spiele": 618,
+     "zuletzt": "2026-12-03"
     },
     "huddersfieldtown": {
      "name": "Huddersfield Town",
