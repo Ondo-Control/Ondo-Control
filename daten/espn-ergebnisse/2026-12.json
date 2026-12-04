@@ -3465,6 +3465,46 @@
    },
    "halbzeit": "0:0",
    "fetchedAt": "2026-12-03T22:20:58.224Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401937734",
+   "providerCompetitionSlug": "club.friendly",
+   "providerCompetitionName": "Club Friendly",
+   "datum": "2026-12-04",
+   "kickoffUtc": "2026-12-04T10:00Z",
+   "heim": "FC Sellier & Bellot Vla'im",
+   "gast": "Dukla Prague II",
+   "torHeim": 4,
+   "torGast": 3,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "132496",
+      "teamDisplayName": "FC Sellier & Bellot Vla'im",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "4"
+      ]
+     },
+     {
+      "teamId": "134190",
+      "teamDisplayName": "Dukla Prague II",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "3"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-04T17:07:58.408Z"
   }
  ]
 }
