@@ -34,7 +34,8 @@ button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3
   var S=window.OndoSprache, D=window.OndoSprechenDaten, log=document.getElementById('log'), st=document.getElementById('st');
   var K=window.OndoSpracheKI, daten={}, zustand={ lexikon:S.neuesLexikon(), offen:null }, KEY='ondoCoreLexikon';
   try{ var g=localStorage.getItem(KEY); if(g) zustand.lexikon=JSON.parse(g); }catch(e){}
-  var GED=window.OndoGedaechtnis.neu(window.OndoGedaechtnis.webAdapter(localStorage)), regelText='';   /* eigene Regeln: bestaetigte Zeilen liegen im Gedaechtnis dieses Geraets */
+  var GED=null, regelText='';   /* eigene Regeln: bestaetigte Zeilen liegen im Gedaechtnis dieses Geraets (localStorage); ist der Speicher gesperrt, nimmt es den Arbeitsspeicher der Seite */
+  try{ GED=window.OndoGedaechtnis.neu(window.OndoGedaechtnis.webAdapter(localStorage)); GED.auflisten(); }catch(e){ try{ GED=window.OndoGedaechtnis.neu(); }catch(e2){ GED=null; } }
   fetch('REGELN.md').then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(t){ regelText=t; }).catch(function(){ regelText=''; });
   var DIENSTE=['google','groq','openrouter','tavily'];
   function tokStatus(){ var n=DIENSTE.filter(function(d){ try{ return !!localStorage.getItem('ondoCoreTok_'+d); }catch(x){ return false; } }); document.getElementById('tokst').textContent=n.length?('Auf diesem Geraet gespeichert: '+n.join(', ')):'Noch kein Schluessel gespeichert.'; }
@@ -58,7 +59,7 @@ button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3
       if(tk) kette.push(K.dienstUebersetzer(d,senden,tk));
     });
     var tv=''; try{ tv=document.getElementById('tok_tavily').value.trim()||localStorage.getItem('ondoCoreTok_tavily')||''; }catch(x){}
-    var opt=tv?{ suche:K.tavilySuche(senden,tv) }:{}; opt.gedaechtnis=GED; if(regelText) opt.regelText=regelText;
+    var opt=tv?{ suche:K.tavilySuche(senden,tv) }:{}; if(GED) opt.gedaechtnis=GED; if(regelText) opt.regelText=regelText;
     K.frageStellenKI(v,daten,zustand,kette,opt).then(function(r){ zustand=r.zustand; if(r.luecke){ try{ var L=JSON.parse(localStorage.getItem('ondoCoreLuecken')||'[]'); L.push({ frage:r.luecke.frage, am:new Date().toISOString() }); localStorage.setItem('ondoCoreLuecken',JSON.stringify(L.slice(-200))); }catch(x){} } zeig('core',r.text+(function(){ var d=(r.bericht||[]).filter(function(b){ return b.name==='Plan'||b.name==='Weg A'||b.name==='Weg B'||b.name==='Websuche'; }); return d.length?'\n[Denken: '+d.map(function(b){ return b.name+': '+b.ergebnis; }).join(' | ')+']':''; })()+(!r.formuliert&&r.bericht&&r.bericht.length&&!r.bericht.some(function(b){ return /^ok/.test(b.ergebnis); })?'\n['+r.bericht.map(function(b){ return b.name+': '+b.ergebnis; }).join('; ')+' -> Stufe 1]':''));
     try{ localStorage.setItem(KEY,JSON.stringify(zustand.lexikon)); }catch(x){} });
     return;

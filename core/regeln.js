@@ -51,11 +51,10 @@
      "Aktion <Name>: frei | mit Freigabe | verboten"   -> was der Core vorschlagen darf
      "Wort nie in Antwort: <Wort>"                     -> Antwort mit dem Wort wird abgelehnt
      "Hinweis an KI: <Text>"                           -> nur eine Bitte an die KI, NICHT geprueft
-     Geld-Aktionen darf der Core nie selbst ausfuehren: dort ist "frei" nicht erlaubt. */
+     Ob der Core mit Geld handelt, entscheidet allein Ondo: jede Stufe ist auch bei Geld-Handlungen frei waehlbar. */
   var STUFEN_AKTION=['frei','mit freigabe','verboten'];
-  var GELD_AKTIONEN=['wette platzieren','einzahlen','auszahlen','echtes geld einsetzen'];
   var AKTIONEN_STD={ 'antworten':'frei', 'rechnen':'frei', 'nachschlagen':'frei', 'strategie aendern':'mit Freigabe',
-    'wette platzieren':'verboten', 'einzahlen':'verboten', 'auszahlen':'verboten', 'echtes geld einsetzen':'verboten' };
+    'wette platzieren':'mit Freigabe', 'einzahlen':'mit Freigabe', 'auszahlen':'mit Freigabe', 'echtes geld einsetzen':'mit Freigabe' };
   var SONST_STD='mit Freigabe';
   function stufeText(n){ return n==='frei'?'frei':(n==='verboten'?'verboten':'mit Freigabe'); }
   function eigeneStandard(){ var a={}; Object.keys(AKTIONEN_STD).forEach(function(k){ a[k]=AKTIONEN_STD[k]; }); return { aktionen:a, sonst:SONST_STD, woerter:[], hinweise:[] }; }
@@ -69,7 +68,6 @@
       if(!name) return { fehler:'bei "Aktion" fehlt der Name' };
       if(STUFEN_AKTION.indexOf(wert)<0) return { fehler:'Aktion "'+name+'": erlaubt sind frei, mit Freigabe, verboten - gefunden "'+t.slice(pos+1).trim()+'"' };
       var sonst=(name==='sonst'||name==='alle anderen'||name==='alles andere');
-      if(!sonst && wert==='frei' && GELD_AKTIONEN.indexOf(name)>=0) return { fehler:'Aktion "'+name+'" betrifft Geld: sie darf nie "frei" sein, nur mit Freigabe oder verboten (Geld bewegt nur Ondo)' };
       return { art:'aktion', name:sonst?'sonst':name, stufe:stufeText(wert) };
     }
     if(/^wort nie in antwort\b/.test(n)){

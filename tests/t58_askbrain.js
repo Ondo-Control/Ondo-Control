@@ -95,7 +95,7 @@ var P=0;   /* keine Wartezeit bei 503 in Tests */
   r=await AB.fragen([ki('R',[gut({ aktion:'Strategie ändern' })])],{ aufgabe:'x', regelwerte:werte },{ ms:1000 });
   t('Regeln nachher: "strategie aendern" braucht nach der Voreinstellung deine Freigabe', r.antwort.freigabeNoetig===true && /braucht deine Freigabe/.test(r.text));
   r=await AB.fragen([ki('R',[gut({ aktion:'wette platzieren' })])],{ aufgabe:'x', regelwerte:werte },{ ms:1000 });
-  t('Regeln nachher: Geld-Handlung ist voreingestellt verboten: nicht vorgeschlagen, kein Freigabe-Weg', r.antwort.aktion===null && r.antwort.aktionVerboten===true && r.antwort.freigabeNoetig===false && /verboten/.test(r.text));
+  t('Regeln nachher: Geld-Handlung ist nicht besonders behandelt, sie faellt unter die Voreinstellung "mit Freigabe" (Ondo stellt sie selbst um)', r.antwort.aktion==='wette platzieren' && r.antwort.aktionVerboten===false && r.antwort.freigabeNoetig===true);
 
   /* ---------- Einhaengen in die offene Frage ---------- */
   var daten={ tipps:{ '1':{ p:[0.5,0.3,0.2], namen:'A - B' } } };

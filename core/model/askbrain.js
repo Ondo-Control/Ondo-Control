@@ -83,7 +83,7 @@
     var tief=anf.modus==='tiefenanalyse', ent=anf.art==='entscheidung';
     var schema='{"ergebnis":"<die Antwort in hoechstens '+(anf.maxZeichen||600)+' Zeichen>","fakten":["<was sicher ist>"],"annahmen":["<was du nur annimmst>"],'+
       '"gegenargumente":["<mindestens ein ernstes Argument gegen dein Ergebnis>"],"risiken":["<was schiefgehen kann>"],'+
-      '"vertrauen":"HOCH|MITTEL|NIEDRIG","vertrauen_gruende":["+ <Grund dafuer>","- <Grund dagegen>"],"quellen":["<Quelle oder leer>"],"aktion":"<nur wenn du eine Handlung vorschlaegst, sonst leer>"'+
+      '"vertrauen":"HOCH|MITTEL|NIEDRIG","vertrauen_gruende":["+ <Grund dafuer>","- <Grund dagegen>"],"quellen":["<Quelle oder leer>"],"aktion":"<nur wenn du eine Handlung vorschlaegst, sonst leer>","einsatz":"<nur wenn du einen Geldeinsatz in Euro vorschlaegst, als Zahl, sonst leer>"'+
       (tief?',"perspektiven":[{"name":"<finanziell|statistisch|strategisch|langfristig>","aussage":"<ein Satz>"}]':'')+
       (ent?',"empfehlung":"<was zu tun ist>","begruendung":"<warum>","chance":"<was dafuer spricht>","alternativen":["<andere Wege>"],"quellenlage":"<wie gut belegt>"':'')+'}';
     return 'Du bist das Gehirn hinter dem Ondo Core und arbeitest nach einem festen Vertrag. Gehe in dieser Reihenfolge vor: (1) Verstaendnis: was wird wirklich gefragt? (2) Datenlage: was ist gesichert, was fehlt? (3) Analyse. '+
@@ -143,7 +143,7 @@
   /* Regeln NACH der Antwort (Architektur Abschnitt 5): Code, nicht Prompt. Einsatz kappen; jede Aktion braucht Freigabe durch den Menschen. */
   function regelnPruefen(o, werte, eigene){
     var hinweise=[], freigabe=false, verboten=false;
-    if(o&&o.einsatz!=null && werte && RG){
+    if(o&&o.einsatz!=null && String(o.einsatz).trim()!=='' && werte && RG){
       var e=Number(o.einsatz), neu=RG.einsatzBegrenzen(werte, e);
       if(neu!==e){ hinweise.push('Einsatz von '+o.einsatz+' auf '+neu+' gekappt (Regel: Hoechster Einsatz je Wette '+werte.maxEinsatz+')'); o.einsatz=neu; }
     }
@@ -185,7 +185,7 @@
         if(!pr.ok){ var g=u.name+': Vertrag nicht erfuellt ('+pr.fehlt.join('; ')+')'; gruende.push(g); bericht.push({ name:u.name, ergebnis:'Vertrag nicht erfuellt nach Nachforderung: '+pr.fehlt.join('; ') }); continue; }
         var d=deckeln(ob, anf), rp=regelnPruefen(ob, anf.regelwerte, anf.eigene);
         var a={ ergebnis:ob.ergebnis.trim(), fakten:ob.fakten, annahmen:ob.annahmen, gegenargumente:ob.gegenargumente, risiken:ob.risiken, quellen:ob.quellen,
-          vertrauen:d.stufe, vertrauenGruende:d.gruende, perspektiven:ob.perspektiven||null, einsatz:ob.einsatz, aktion:nichtLeer(ob.aktion)?ob.aktion:null,
+          vertrauen:d.stufe, vertrauenGruende:d.gruende, perspektiven:ob.perspektiven||null, einsatz:(ob.einsatz!=null&&String(ob.einsatz).trim()!=='')?ob.einsatz:null, aktion:nichtLeer(ob.aktion)?ob.aktion:null,
           regelHinweise:rp.hinweise, freigabeNoetig:rp.freigabeNoetig, aktionVerboten:rp.aktionVerboten, nachgefordert:versuch>0 };
         if(anf.art==='entscheidung'){ a.empfehlung=ob.empfehlung; a.begruendung=ob.begruendung; a.chance=ob.chance; a.alternativen=ob.alternativen; a.quellenlage=ob.quellenlage; }
         bericht.push({ name:u.name, ergebnis:'Vertrag erfuellt'+(versuch>0?' (nach Nachforderung)':'') });

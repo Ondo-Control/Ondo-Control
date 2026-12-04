@@ -129,13 +129,20 @@
       'Fehlt dir fuer eine Sachfrage die Information, beginne das Feld ergebnis mit KEINE_DATEN und sage dann in einem Satz ehrlich, dass du das nicht gemessen hast.\n'+
       'Frage: '+String(frage).slice(0,300);
   }
+  /* Alle Felder, die der Nutzer zu sehen bekommt (nicht nur "ergebnis"): jede Zahl muss aus dem Wissen des Core stammen. */
+  function zahlenAllerFelderOk(a, fakten){
+    var erlaubt={}; zahlen(fakten).forEach(function(z){ erlaubt[z]=1; });
+    var t=[a.ergebnis,a.empfehlung,a.begruendung,a.chance,a.quellenlage].concat(a.gegenargumente||[],a.risiken||[],a.alternativen||[],a.vertrauenGruende||[],(a.perspektiven||[]).map(function(p){ return p&&p.aussage; }));
+    return t.every(function(x){ return typeof x!=='string' || zahlen(x).every(function(z){ return erlaubt[z]; }); });
+  }
   async function frageOffen(text, daten, kette, ms, bericht, suche, opt){
     var fakten=wissen(daten), vertragsNotiz=null; opt=opt||{};
     /* Denk-Vertrag (Architektur Abschnitt 2): Pflichtprozess und Pflichtschema, maschinelle Pruefung, Nachforderung, Vertrauensstufe mit Begruendung. */
     if(opt.vertrag!==false && AB && kette && kette.length){
-      var vr=await AB.fragen(kette, { aufgabe:offenAufgabe(text), kontext:fakten, modus:'schnell', regelwerte:opt.regelwerte, regeln:opt.regelwerte, eigene:opt.eigene, maxZeichen:600 }, { ms:ms, bericht:bericht });
+      var vr=await AB.fragen(kette, { aufgabe:offenAufgabe(text), kontext:fakten, modus:opt.modus==='tiefenanalyse'?'tiefenanalyse':'schnell', art:opt.art==='entscheidung'?'entscheidung':'antwort', regelwerte:opt.regelwerte, regeln:opt.regelwerte, eigene:opt.eigene, maxZeichen:600 }, { ms:ms, bericht:bericht });
       if(vr.ok){
         var a=vr.antwort, lue=/^\s*KEINE_DATEN\b/.test(a.ergebnis), tt=formulierungPruefen(a.ergebnis.replace(/^\s*KEINE_DATEN\b[:.,;\s-]*/,''), fakten, true);
+        if(tt && !zahlenAllerFelderOk(a, fakten)){ tt=null; bericht.push({ name:vr.name, ergebnis:'Zahl in Gegenargumenten, Risiken oder Empfehlung nicht aus dem Wissen' }); }
         if(tt){
           a.ergebnis=tt; bericht.push({ name:vr.name, ergebnis:lue?'ok: Luecke (Vertrag)':'ok: offen (Vertrag)' });
           if(lue && suche){ var w0=await websuche(text, suche, kette, ms, bericht); if(w0) return { text:w0.text, name:vr.name, luecke:w0.luecke, stufe:w0.stufe }; }
@@ -198,6 +205,14 @@
   async function frageStellenKI(text, daten, zustand, kette, opt){
     opt=Object.assign({}, opt||{}); var ms=opt.timeoutMs||12000, bericht=[];
     zustand=zustand||{ lexikon:S.neuesLexikon(), offen:null };
+    /* Denkmodus waehlen (Architektur Abschnitt 2 und 7): "Tiefenanalyse: <Frage>" = mindestens zwei Perspektiven, "Entscheidung: <Frage>" = Pflichtfelder
+       Empfehlung, Begruendung, Chance, Risiko, Alternativen, Quellenlage. Beides laeuft ueber den Denk-Vertrag der offenen Frage, nicht ueber die Denkschleife. */
+    var md=/^\s*(tiefenanalyse|entscheidung)\s*:\s*(\S[\s\S]*)$/i.exec(text);
+    if(md && !zustand.offen && !zustand.erwartet && !zustand.regelOffen){
+      if(/^tiefenanalyse$/i.test(md[1])) opt.modus='tiefenanalyse'; else opt.art='entscheidung';
+      opt.denken=false; text=md[2];
+      if(!kette||!kette.length) return { text:'Fuer eine '+md[1]+' brauche ich eine KI (Schluessel eintragen). Ohne KI kann ich das nicht.', zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null }, art:'offen', bericht:bericht };
+    }
     if(RS && opt.gedaechtnis){
       if(opt.regelText==null && !opt.eigene) opt.eigene=RS.laden('', opt.gedaechtnis).eigene;   /* Datei nicht geladen: Voreinstellung + bestaetigte eigene Zeilen */
       if(opt.regelText!=null && !opt.eigene){

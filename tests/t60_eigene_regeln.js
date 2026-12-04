@@ -10,18 +10,17 @@ function mit(z){ return DATEI+'\n'+z+'\n'; }
 (async function(){
   /* ---------- Lesen ---------- */
   var g=RG.lesen(DATEI);
-  t('Die Datei REGELN.md liest sich fehlerfrei, die Voreinstellung steht (Geld verboten, Strategie mit Freigabe, antworten frei)', g.ok && g.eigene.aktionen['wette platzieren']==='verboten' && g.eigene.aktionen['strategie aendern']==='mit Freigabe' && g.eigene.aktionen['antworten']==='frei' && g.eigene.sonst==='mit Freigabe');
+  t('Die Datei REGELN.md liest sich fehlerfrei, die Voreinstellung steht (alles ausser antworten/rechnen/nachschlagen mit Freigabe, auch Geld)', g.ok && g.eigene.aktionen['wette platzieren']==='mit Freigabe' && g.eigene.aktionen['strategie aendern']==='mit Freigabe' && g.eigene.aktionen['antworten']==='frei' && g.eigene.sonst==='mit Freigabe');
   t('Die Beispielzeilen in der Datei sind nur Erklaerung: keine Woerter, keine Hinweise, Voreinstellung unveraendert', g.eigene.woerter.length===0 && g.eigene.hinweise.length===0 && Object.keys(g.eigene.aktionen).length===8);
   var x=RG.lesen(mit('- Aktion Strategie ändern: verboten\n- Aktion Nachschlagen: mit Freigabe\n- Aktion sonst: verboten\n- Wort nie in Antwort: Sicher\n- Hinweis an KI: Kurz antworten'));
   t('Eigene Zeilen: Stufen, Umlaut-Schreibweise, "sonst", Wort und Hinweis werden gelesen', x.ok && x.eigene.aktionen['strategie aendern']==='verboten' && x.eigene.aktionen['nachschlagen']==='mit Freigabe' && x.eigene.sonst==='verboten' && x.eigene.woerter.indexOf('sicher')>=0 && x.eigene.hinweise[0]==='Kurz antworten');
   function fehler(z){ var r=RG.lesen(mit(z)); return r.ok?null:r.fehler.join(' | '); }
-  t('Geld nie frei: "Aktion wette platzieren: frei" bricht sichtbar ab (auch Einzahlen/Auszahlen)', /betrifft Geld/.test(fehler('- Aktion Wette platzieren: frei')||'') && /betrifft Geld/.test(fehler('- Aktion Auszahlen: frei')||'') && /betrifft Geld/.test(fehler('- Aktion Einzahlen: frei')||''));
-  t('Geld mit Freigabe ist erlaubt (strenger Weg bleibt offen)', RG.lesen(mit('- Aktion Wette platzieren: mit Freigabe')).ok);
+  t('Geld ist Ondos Entscheidung: auch bei Wette platzieren, Einzahlen, Auszahlen laesst sich jede Stufe setzen, auch "frei"', (function(){ var r=RG.lesen(mit('- Aktion Wette platzieren: frei\n- Aktion Einzahlen: verboten\n- Aktion Auszahlen: frei')); return r.ok && r.eigene.aktionen['wette platzieren']==='frei' && r.eigene.aktionen['einzahlen']==='verboten' && r.eigene.aktionen['auszahlen']==='frei'; })());
   t('Fehler brechen ab: unbekannte Stufe, doppelte Aktion, leeres Wort, leerer Hinweis, Aktion ohne Name', /erlaubt sind frei/.test(fehler('- Aktion Rechnen: vielleicht')||'') && /doppelt/.test(fehler('- Aktion Rechnen: frei\n- Aktion Rechnen: verboten')||'') && /leer oder zu kurz/.test(fehler('- Wort nie in Antwort: ')||'') && /leer/.test(fehler('- Hinweis an KI: ')||'') && /Name/.test(fehler('- Aktion : frei')||''));
   t('Unbekannte andere Zeilen bleiben ein Fehler (kein stilles Ignorieren)', /unbekannte Regel/.test(fehler('- Irgendwas anderes: 3')||''));
   var z2=RG.lesen(mit('- Aktion Rechnen: verboten'), ['Aktion Rechnen: frei','Wort nie in Antwort: garantie','Wort nie in Antwort: Garantie']);
   t('Gespeicherte Zeilen ueberschreiben die Datei; doppelte Woerter zaehlen einmal', z2.ok && z2.eigene.aktionen['rechnen']==='frei' && z2.eigene.woerter.length===1);
-  t('Kaputte gespeicherte Zeile bricht ab statt still zu fehlen', RG.lesen(DATEI,['Aktion Wette platzieren: frei']).ok===false && RG.lesen(DATEI,['Quatsch']).ok===false);
+  t('Kaputte gespeicherte Zeile bricht ab statt still zu fehlen', RG.lesen(DATEI,['Aktion Rechnen: vielleicht']).ok===false && RG.lesen(DATEI,['Quatsch']).ok===false);
   t('aktionStufe: unbekannte Handlung bekommt "sonst"; Schreibweise egal', RG.aktionStufe(g.eigene,'Fliegen')==='mit Freigabe' && RG.aktionStufe(g.eigene,'STRATEGIE ÄNDERN')==='mit Freigabe' && RG.aktionStufe(g.eigene,'Rechnen')==='frei');
 
   /* ---------- Durchsetzung nach der KI-Antwort ---------- */
@@ -41,7 +40,7 @@ function mit(z){ return DATEI+'\n'+z+'\n'; }
   r=await AB.fragen([kw],{ aufgabe:'x', art:'entscheidung', regelwerte:w, eigene:egW },{ ms:1000 });
   t('Verbotenes Wort in der Empfehlung (Entscheidungsart) wird auch erkannt', r.ok===false);
   var kh=ki('H',[gut()]); await AB.fragen([kh],{ aufgabe:'x', regelwerte:w, eigene:RG.lesen(DATEI,['Hinweis an KI: Antworte immer kurz','Wort nie in Antwort: quatsch']).eigene },{ ms:1000 });
-  t('Der Auftrag nennt Aktionen mit Stufe, verbotene Woerter und die Hinweise (Hinweise als NICHT geprueft gekennzeichnet)', /Hinweise von Ondo \(der Core prueft sie NICHT[^]*Antworte immer kurz/.test(kh.n.auftraege[0]) && /wette platzieren \(verboten\)/.test(kh.n.auftraege[0]) && /nie verwenden: quatsch/.test(kh.n.auftraege[0]));
+  t('Der Auftrag nennt Aktionen mit Stufe, verbotene Woerter und die Hinweise (Hinweise als NICHT geprueft gekennzeichnet)', /Hinweise von Ondo \(der Core prueft sie NICHT[^]*Antworte immer kurz/.test(kh.n.auftraege[0]) && /strategie aendern \(mit Freigabe\)/.test(kh.n.auftraege[0]) && /antworten \(frei\)/.test(kh.n.auftraege[0]) && /nie verwenden: quatsch/.test(kh.n.auftraege[0]));
   r=await AB.fragen([ki('A',[gut({ aktion:'Strategie ändern' })])],{ aufgabe:'x', regelwerte:w },{ ms:1000 });
   t('Ohne uebergebene eigene Regeln gilt trotzdem die Voreinstellung', r.antwort.freigabeNoetig===true);
 
@@ -59,7 +58,7 @@ function mit(z){ return DATEI+'\n'+z+'\n'; }
   v=await RS.vorschlagen([ki('G',['Aktion sonst: verboten'])],'Alles andere ist verboten');
   t('"sonst" fuer alle uebrigen Handlungen geht', v.ok && v.zeile==='Aktion sonst: verboten');
   v=await RS.vorschlagen([ki('G',['Aktion wette platzieren: frei'])],'Wetten platzieren ist frei');
-  t('Geld frei: abgelehnt, auch wenn Ondo es so schreibt (Geld bewegst nur du)', v.ok===false && /betrifft Geld/.test(v.grund));
+  t('Geld frei: wird wie jede andere Regel uebernommen, wenn Ondo es so will (nach seinem Ja)', v.ok && v.zeile==='Aktion wette platzieren: frei');
   v=await RS.vorschlagen([ki('G',['Wort nie in Antwort: sicher'])],'Der Core soll das Wort sicher nie benutzen');
   t('Wort-Regel: das Wort steht in Ondos Text, wird uebernommen', v.ok && v.zeile==='Wort nie in Antwort: sicher');
   v=await RS.vorschlagen([ki('G',['Wort nie in Antwort: garantie'])],'Der Core soll das Wort sicher nie benutzen');
@@ -76,7 +75,7 @@ function mit(z){ return DATEI+'\n'+z+'\n'; }
   v=await RS.vorschlagen([kd],'Aktion rechnen: frei');
   t('Schon in fester Form: der Core liest selbst, die KI wird nicht gefragt', v.ok && v.zeile==='Aktion rechnen: frei' && kd.n.c===0 && /ohne KI/.test(v.von));
   v=await RS.vorschlagen([kd],'Aktion wette platzieren: frei');
-  t('Feste Form mit Geld frei: abgelehnt ohne KI', v.ok===false && kd.n.c===0);
+  t('Feste Form mit Geld frei: gelesen ohne KI', v.ok && kd.n.c===0);
   t('Zu kurz/zu lang wird abgelehnt', (await RS.vorschlagen([kd],'ab')).ok===false && (await RS.vorschlagen([kd],new Array(600).join('x'))).ok===false);
 
   /* ---------- Gedaechtnis: gilt erst nach Ja ---------- */
@@ -88,7 +87,7 @@ function mit(z){ return DATEI+'\n'+z+'\n'; }
   t('Geladen wirkt sie: Datei + Gedaechtnis ergeben "verboten"', RS.laden(DATEI,G).eigene.aktionen['strategie aendern']==='verboten');
   RS.zurueckziehen(G,'Aktion Strategie ändern: verboten');
   t('Zurueckgezogen: nicht mehr aktiv, die Datei-Voreinstellung gilt wieder, beide Eintraege bleiben lesbar (nur anhaengen)', RS.aktiveZeilen(G).length===0 && RS.laden(DATEI,G).eigene.aktionen['strategie aendern']==='mit Freigabe' && G.lesen('entscheidung').length===2);
-  t('Ungueltige Zeile wird gar nicht erst gespeichert', (function(){ try{ RS.uebernehmen(G,{ zeile:'Aktion wette platzieren: frei', frei:'x' }); return false; }catch(er){ return G.lesen('entscheidung').length===2; } })());
+  t('Ungueltige Zeile wird gar nicht erst gespeichert', (function(){ try{ RS.uebernehmen(G,{ zeile:'Aktion rechnen: vielleicht', frei:'x' }); return false; }catch(er){ return G.lesen('entscheidung').length===2; } })());
 
   /* ---------- Durch die Sprach-Schicht: Regel: ... -> Ja ---------- */
   G=GD.neu(null, function(){ return '2026-12-04T21:41:00Z'; });
@@ -112,7 +111,7 @@ function mit(z){ return DATEI+'\n'+z+'\n'; }
   a=await K.frageStellenKI('Erzaehl mir etwas ueber dich',{ tipps:{} },null,[kz],{ gedaechtnis:G, regelText:DATEI, offen:true, denken:false, immerKI:true });
   t('Die neue Regel wirkt in der naechsten offenen Frage: Aktion verboten, entfernt und gemeldet', a.art==='offen' && /verboten/.test(a.text) && !/braucht deine Freigabe/.test(a.text) && /Aktion "Strategie ändern" ist nach deinen Regeln verboten/.test(a.text));
   a=await K.frageStellenKI('Regeln',{},null,[],{ gedaechtnis:G, regelText:DATEI });
-  t('"Regeln" listet die geltenden Regeln', a.art==='regel' && /strategie aendern: verboten/.test(a.text) && /wette platzieren: verboten/.test(a.text));
+  t('"Regeln" listet die geltenden Regeln', a.art==='regel' && /strategie aendern: verboten/.test(a.text) && /wette platzieren: mit Freigabe/.test(a.text));
   zu=null; a=await K.frageStellenKI('Regel zurückziehen: Aktion strategie aendern: verboten',{},zu,kk,o); zu=a.zustand;
   t('Zurueckziehen fragt erst nach (noch aktiv)', /Soll das gelten/.test(a.text) && RS.aktiveZeilen(G).length===1);
   a=await K.frageStellenKI('ja',{},zu,kk,o);
@@ -127,6 +126,32 @@ function mit(z){ return DATEI+'\n'+z+'\n'; }
   t('Ohne geladene Datei laeuft der Core trotzdem (Voreinstellung)', /5/.test(a.text));
   a=await K.frageStellenKI('Rechne 2+3',{},null,kk,{});
   t('Ohne Gedaechtnis aendert sich nichts am bisherigen Verhalten', /5/.test(a.text));
+
+  /* ---------- Einsatz-Kappung mit dem echten Vertrag, Denkmodi, Zahlen in allen Feldern ---------- */
+  var ke=ki('E',[gut({ einsatz:50 })]); r=await AB.fragen([ke],{ aufgabe:'x', regelwerte:w },{ ms:1000 });
+  t('Der Vertrag fragt die KI nach einem Einsatz; ein Einsatz ueber der Grenze wird auf 20 gekappt', /"einsatz"/.test(ke.n.auftraege[0]) && r.antwort.einsatz===20);
+  r=await AB.fragen([ki('E',[gut({ einsatz:'' })])],{ aufgabe:'x', regelwerte:w },{ ms:1000 });
+  t('Leerer Einsatz ist kein Einsatz (keine Kappungsmeldung)', r.antwort.einsatz===null && r.antwort.regelHinweise.length===0);
+  var d0={ tipps:{ '1':{ p:[0.5,0.3,0.2], namen:'A - B' } } };
+  var kt=ki('T',[gut({ perspektiven:[{ name:'statistisch', aussage:'Wenige Daten' },{ name:'langfristig', aussage:'Trend offen' }] })]);
+  a=await K.frageStellenKI('Tiefenanalyse: Erzaehl mir etwas ueber dich',d0,null,[kt],{});
+  t('"Tiefenanalyse: ..." nutzt den Tiefenanalyse-Vertrag (Auftrag nennt Perspektiven) und zeigt die Perspektiven', /Tiefenanalyse: betrachte/.test(kt.n.auftraege[0]) && /statistisch: Wenige Daten/.test(a.text) && !/Tiefenanalyse:/.test(kt.n.auftraege[0].split('Aufgabe:')[1]));
+  kt=ki('T',[gut()]); a=await K.frageStellenKI('Tiefenanalyse: Erzaehl mir etwas ueber dich',d0,null,[kt],{});
+  t('Tiefenanalyse ohne zwei Perspektiven wird nachgefordert und dann nicht als Tiefenanalyse angezeigt (der Core faellt auf Stufe 1 zurueck)', kt.n.c>=2 && a.art!=='offen' && !/Gegenargumente:/.test(a.text));
+  var kn=ki('N',[gut({ empfehlung:'Abwarten', begruendung:'Zu wenig Daten', chance:'Mehr Daten spaeter', alternativen:['Jetzt handeln'], quellenlage:'duenn' })]);
+  a=await K.frageStellenKI('Entscheidung: Soll ich warten',d0,null,[kn],{});
+  t('"Entscheidung: ..." nutzt den Decision-Layer-Vertrag und zeigt Empfehlung, Begruendung, Chance, Alternativen und Quellenlage', /Pflichtfelder|empfehlung/.test(kn.n.auftraege[0]) && /Empfehlung: Abwarten \(Begruendung: Zu wenig Daten; Chance: Mehr Daten spaeter; Quellenlage: duenn\)/.test(a.text) && /Alternativen: Jetzt handeln/.test(a.text));
+  kn=ki('N',[gut({ empfehlung:'Abwarten' })]); a=await K.frageStellenKI('Entscheidung: Soll ich warten',d0,null,[kn],{});
+  t('Entscheidung mit fehlenden Pflichtfeldern wird nachgefordert und nie als Entscheidung angezeigt', !/Empfehlung: Abwarten/.test(a.text) && kn.n.c>=2);
+  a=await K.frageStellenKI('Entscheidung: Soll ich warten',d0,null,[],{});
+  t('Ohne KI: ehrliche Meldung statt erfundener Entscheidung', /brauche ich eine KI/.test(a.text));
+  var kz2=ki('Z',[gut({ gegenargumente:['In 87 Prozent der Faelle falsch'] })]);
+  a=await K.frageStellenKI('Erzaehl mir etwas ueber dich',d0,null,[kz2],{ denken:false, immerKI:true });
+  t('Eine erfundene Zahl in den Gegenargumenten (87) wird verworfen und nirgends angezeigt', !/87/.test(a.text));
+  kz2=ki('Z',[gut({ risiken:['Ausfall in 12 Wochen'] })]); a=await K.frageStellenKI('Erzaehl mir etwas ueber dich',d0,null,[kz2],{ denken:false, immerKI:true });
+  t('Eine erfundene Zahl in den Risiken (12) wird verworfen', !/\b12\b/.test(a.text));
+  kz2=ki('Z',[gut({ empfehlung:'Setze 40 Euro', begruendung:'b', chance:'c', alternativen:['x'], quellenlage:'q' })]); a=await K.frageStellenKI('Entscheidung: Soll ich wetten',d0,null,[kz2],{});
+  t('Eine erfundene Zahl in der Empfehlung (40) wird verworfen', !/40/.test(a.text));
 
   /* ---------- Architektur ---------- */
   t('Architektur: regelschreiber.js ruft keinen Anbieter direkt auf (nur ueber askBrain)', !/\.uebersetzen\(/.test(fs.readFileSync('core/model/regelschreiber.js','utf8')));

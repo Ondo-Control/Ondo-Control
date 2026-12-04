@@ -44,8 +44,8 @@ So sehen die Zeilen aus (hier ohne Spiegelstrich, damit sie nicht gelten):
 **Aktion** heißt: eine Handlung, die der Core vorschlagen darf. Drei Stufen: `frei`, `mit Freigabe`, `verboten`.
 Bekannte Handlungen: antworten, rechnen, nachschlagen, strategie ändern, wette platzieren, einzahlen, auszahlen,
 echtes geld einsetzen. Für alle anderen gilt `Aktion sonst: …` (voreingestellt: mit Freigabe).
-Voreinstellung: antworten, rechnen, nachschlagen sind frei, strategie ändern braucht Freigabe, alles mit Geld ist
-verboten. Geld-Handlungen können nie `frei` sein, Geld bewegst nur du.
+Voreinstellung: antworten, rechnen, nachschlagen sind frei, alles andere braucht Freigabe (auch strategie ändern und
+alles mit Geld). Du entscheidest jede Stufe selbst, auch bei Geld.
 
 **Wort nie in Antwort**: Enthält eine Antwort das Wort, lehnt der Core sie ab und verlangt eine neue Formulierung.
 
