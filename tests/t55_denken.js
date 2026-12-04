@@ -53,7 +53,7 @@ var X=erwartet(478);
 
   /* ---------- Weg Programm: Heute + 478 Tage ---------- */
   var a=ki('KI-1',{ A:block(CODE_A), form:X.text }), b=ki('KI-2',{ B:block(CODE_B), form:X.text, plan:PLAN('programm') });
-  r=await K.frageStellenKI('heute + 478 Tage',daten,null,[a,b],{ offen:true });
+  r=await K.frageStellenKI('heute + 478 Tage',daten,null,[a,b],{ zeit:false, offen:true });
   t('Datum: Plan wurde gefragt (Stufe 1 versteht die Frage nicht sicher)', a.n.plan===1);
   t('Datum: richtiges Ergebnis (unabhaengig berechnet), Vertrauen HOCH', r.art==='denken' && r.text.indexOf(X.text)>=0 && r.vertrauen==='HOCH' && /Vertrauen: HOCH/.test(r.text));
   t('Datum: Weg A und Weg B kommen von verschiedenen KIs, beide laufen', a.n.A===1 && b.n.B===1 && r.bericht.some(function(x){ return x.name==='Weg A'&&/ok/.test(x.ergebnis); }) && r.bericht.some(function(x){ return x.name==='Weg B'&&/ok/.test(x.ergebnis); }));
@@ -62,7 +62,7 @@ var X=erwartet(478);
 
   /* Gegenprobe: ein Weg rechnet falsch -> NIEDRIG, beide Ergebnisse sichtbar, keines als Antwort genannt */
   a=ki('KI-1',{ A:block(CODE_A), form:X.text }); b=ki('KI-2',{ B:block(CODE_FALSCH), form:X.text });
-  r=await K.frageStellenKI('heute + 478 Tage',daten,null,[a,b],{ offen:true });
+  r=await K.frageStellenKI('heute + 478 Tage',daten,null,[a,b],{ zeit:false, offen:true });
   var falsch=new Date(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()+477));
   t('Widerspruch: Vertrauen NIEDRIG und "nicht sicher"', r.vertrauen==='NIEDRIG' && /Ich bin nicht sicher/.test(r.text) && /Vertrauen: NIEDRIG/.test(r.text));
   t('Widerspruch: beide Ergebnisse stehen im Text, die KI formuliert nichts als sichere Antwort', r.text.indexOf('Weg A')>=0 && r.text.indexOf('Weg B')>=0 && /Ich nenne deshalb keines/.test(r.text) && b.n.form===0 && a.n.form===0);
@@ -70,32 +70,32 @@ var X=erwartet(478);
 
   /* ein Weg fehlt -> MITTEL */
   a=ki('KI-1',{ A:block(CODE_A), form:X.text }); b=ki('KI-2',{ B:'Ich kann das nicht.', form:X.text });
-  r=await K.frageStellenKI('heute + 478 Tage',daten,null,[a,b],{ offen:true });
+  r=await K.frageStellenKI('heute + 478 Tage',daten,null,[a,b],{ zeit:false, offen:true });
   t('Zweiter Weg misslingt: Ergebnis kommt, aber nur MITTEL mit Begruendung', r.vertrauen==='MITTEL' && r.text.indexOf(X.text)>=0 && /zweite Weg zur Nachpruefung ist nicht gelungen/.test(r.text));
 
   /* Programm mit verbotenem Wort wird nicht gestartet, anderer Weg zaehlt */
   a=ki('KI-1',{ A:block('return {antwort: fetch("http://x")};'), form:X.text }); b=ki('KI-2',{ B:block(CODE_B), form:X.text });
-  r=await K.frageStellenKI('heute + 478 Tage',daten,null,[a,b],{ offen:true });
+  r=await K.frageStellenKI('heute + 478 Tage',daten,null,[a,b],{ zeit:false, offen:true });
   t('Verbotenes Programm (fetch): nicht ausgefuehrt, Weg A abgelehnt, Antwort hoechstens MITTEL', r.vertrauen==='MITTEL' && r.bericht.some(function(x){ return x.name==='Weg A'&&/abgelehnt/.test(x.ergebnis); }));
 
   /* Endlosschleife in Weg A: Zeitgrenze, Weg B traegt */
   a=ki('KI-1',{ A:block('while(true){} return 1;'), form:X.text }); b=ki('KI-2',{ B:block(CODE_B), form:X.text });
-  r=await K.frageStellenKI('heute + 478 Tage',daten,null,[a,b],{ offen:true, laufMs:300 });
+  r=await K.frageStellenKI('heute + 478 Tage',daten,null,[a,b],{ zeit:false, offen:true, laufMs:300 });
   t('Endlosschleife: nach Zeitgrenze abgebrochen, Core haengt nicht, Antwort MITTEL', r.vertrauen==='MITTEL' && r.bericht.some(function(x){ return x.name==='Weg A'&&/Zeitgrenze/.test(x.ergebnis); }));
 
   /* beide Wege scheitern -> Core antwortet aus eigenem Wissen (ehrlich) */
   a=ki('KI-1',{ A:'kein Code', B:'kein Code', offen:'KEINE_DATEN Das habe ich nicht gemessen.' });
-  r=await K.frageStellenKI('heute + 478 Tage',daten,null,[a],{ offen:true });
+  r=await K.frageStellenKI('heute + 478 Tage',daten,null,[a],{ zeit:false, offen:true });
   t('Beide Wege scheitern: keine erfundene Antwort, ehrliche Luecke', r.art==='offen' && r.luecke && !/Vertrauen: HOCH/.test(r.text));
 
   /* gleiche KI fuer beide Wege (nur eine im Chain) funktioniert, Weg B nutzt Variante B */
   a=ki('KI-1',{ A:block(CODE_A), B:block(CODE_B), form:X.text });
-  r=await K.frageStellenKI('heute + 478 Tage',daten,null,[a],{ offen:true });
+  r=await K.frageStellenKI('heute + 478 Tage',daten,null,[a],{ zeit:false, offen:true });
   t('Eine KI allein: beide Wege trotzdem getrennt (A und B), HOCH nur bei Uebereinstimmung', a.n.A===1 && a.n.B===1 && r.vertrauen==='HOCH');
 
   /* Formulierung der KI mit erfundener Zahl wird verworfen -> Core-eigener Text */
   a=ki('KI-1',{ A:block(CODE_A), B:block(CODE_B), form:'Das ist am 1. Januar 1999.' });
-  r=await K.frageStellenKI('heute + 478 Tage',daten,null,[a],{ offen:true });
+  r=await K.frageStellenKI('heute + 478 Tage',daten,null,[a],{ zeit:false, offen:true });
   t('Erfundene Zahl in der Formulierung: verworfen, Antwort kommt aus dem Programm', r.text.indexOf('1999')<0 && r.text.indexOf(X.text)>=0);
 
   /* ---------- Plan ---------- */
@@ -117,7 +117,7 @@ var X=erwartet(478);
   r=await K.frageStellenKI('heute + 478 Tage',daten,null,[],{});
   t('Ohne Schluessel: keine Denkschleife, ehrliche Stufe-1-Antwort, nichts erfunden', r.art!=='denken');
   a=ki('KI-1',{ A:block(CODE_A), B:block(CODE_B), form:X.text });
-  r=await K.frageStellenKI('heute + 478 Tage',daten,null,[a],{ offen:true, denken:false });
+  r=await K.frageStellenKI('heute + 478 Tage',daten,null,[a],{ zeit:false, offen:true, denken:false });
   t('opt.denken:false schaltet die Schleife ab', r.art!=='denken' && a.n.plan===0);
 
   /* ---------- Weg Suche: zwei unabhaengige Quellen ---------- */

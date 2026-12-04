@@ -7,6 +7,7 @@
 (function(){
   var S=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./sprache.js'):window.OndoSprache;
   var RE=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./rechnen.js'):window.OndoRechnen;
+  var ZE=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./zeit.js'):window.OndoZeit;
   var DK=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./denken.js'):window.OndoDenken;
   var GR=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./grundsaetze.js'):window.OndoGrundsaetze;
   /* Grundsatz-Pruefung (Ondo 4.12.): Antworten, die eine KI beigesteuert hat (Denkschleife, offene Frage, Websuche), werden maschinell gegen das
@@ -86,7 +87,7 @@
     'Mein Besitzer und Auftraggeber ist Ondo (Antony), ich gehoere zu seinem Projekt Ondo Control. '+
     'Ich antworte in der Sprache, in der der Nutzer mich fragt (zum Beispiel Deutsch oder Franzoesisch). '+
     'Rechenaufgaben rechne ich selbst, ohne KI und exakt: Grundrechenarten, Klammern, Potenzen, Wurzeln, Prozent, Fakultaet, Logarithmus, Winkelfunktionen, auch mit sehr grossen ganzen Zahlen und Bruechen. '+
-    'Alles andere Berechenbare (Datum, Wochentag, Zeitraeume, Einheiten, Textaufgaben) loese ich, wenn ein KI-Schluessel da ist, mit einer Denkschleife: Die KI schreibt ein kleines Programm, ich fuehre es selbst in einem abgeschotteten Bereich ohne Internet aus und pruefe das Ergebnis mit einem zweiten Programm auf anderem Weg nach. '+
+    'Datum, Wochentag, Tage/Wochen/Monate/Jahre/Stunden dazu oder weg und Tage bis oder seit einem Datum rechne ich selbst mit meiner eigenen Zeitrechnung (gregorianischer Kalender, Uhr deines Geraets): meine eigenen Regeln verstehen die Frage oder eine KI uebersetzt sie nur in meine feste Zeitsprache, zwei Uebersetzer muessen sie gleich verstehen. Alles andere Berechenbare (Einheiten, Textaufgaben) loese ich, wenn ein KI-Schluessel da ist, mit einer Denkschleife: Die KI schreibt ein kleines Programm, ich fuehre es selbst in einem abgeschotteten Bereich ohne Internet aus und pruefe das Ergebnis mit einem zweiten Programm auf anderem Weg nach. '+
     'Meine Antworten, die nicht aus meinen eigenen Messungen stammen, tragen eine Vertrauensstufe HOCH, MITTEL oder NIEDRIG mit Begruendung; Websuche-Antworten sind hoechstens MITTEL und nur dann, wenn zwei verschiedene Webseiten sie stuetzen. '+
     'Antworten, die eine KI beigesteuert hat, halte ich zusaetzlich gegen ein kleines Verzeichnis eigener Grundsaetze mit Quellen (Wahrscheinlichkeit, Zufallsfunde, Kalender) und nenne einen Widerspruch, aber nur dort, wo ich selbst nachrechnen kann; Psychologie, Politik und andere Gebiete kann ich so nicht pruefen.';
   function wissen(daten){
@@ -159,6 +160,15 @@
       var rc=RE.rechne(text);
       if(rc) return { text:rc.text, zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null }, art:'rechnen', bericht:bericht, rechnung:rc };
     }
+    /* Zeitrechnung (Ondo 4.12.): Datum, Wochentag, Tage/Stunden dazu oder weg, Tage bis/seit rechnet der Core selbst (zeit.js), ohne KI */
+    if(opt.zeit!==false && ZE && !zustand.offen && !zustand.erwartet){
+      var za=ZE.verstehen(text);
+      if(za){ var zr=ZE.rechne(za, opt.jetzt);
+        if(zr.ok) return { text:ZE.antwort(za, zr, 'HOCH', ['+ von meinen eigenen Regeln verstanden und selbst gerechnet, ohne KI']), zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null }, art:'zeit', bericht:bericht, zeitRechnung:{ anfrage:za, ergebnis:zr.wert }, vertrauen:'HOCH' };
+        /* Rechnung nicht moeglich (zum Beispiel ausserhalb 1583-9999): ehrlich sagen, nicht weiterreichen */
+        return { text:'Ich habe das als Zeitrechnung gelesen ('+ZE.beschreibe(za)+'), kann es aber nicht rechnen: '+zr.fehler+'.', zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null }, art:'zeit', bericht:bericht };
+      }
+    }
     var v=S.verstehen(text, zustand.lexikon);
     if(zustand.offen || zustand.erwartet==='tipp' || (v.status==='verstanden' && opt.immerKI===false) || !kette || !kette.length){
       var r=S.frageStellen(text, daten, zustand); r.bericht=bericht; return r; }
@@ -168,7 +178,7 @@
       if(opt.denken!==false && v.status!=='verstanden'){
         var dk=await DK.schleife(text, {
           ki:function(a, ausser){ return kiFrage(kette, a, ms, bericht, ausser); }, bericht:bericht, suche:opt.suche, ms:ms,
-          laufen:opt.laufen, laufMs:opt.laufMs, formulierungPruefen:formulierungPruefen,
+          laufen:opt.laufen, laufMs:opt.laufMs, jetzt:opt.jetzt, formulierungPruefen:formulierungPruefen,
           formulieren:async function(fr, fakten){ var k=await kiFrage(kette, formulierungAuftrag(fr,fakten), ms, bericht, null); return k?formulierungPruefen(k.roh, fakten, true):null; }
         });
         if(dk) return grundsatz({ text:dk.text, zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null }, art:'denken', bericht:bericht, formuliert:true, luecke:dk.luecke||null, vertrauen:dk.stufe, weg:dk.weg }, opt);

@@ -96,13 +96,13 @@ var MON=['Januar','Februar','Maerz','April','Mai','Juni','Juli','August','Septem
     if(/Du hast die Frage des Nutzers verstanden/.test(a)) return form;
     return 'KEINE_DATEN';
   } }; }
-  var r=await K.frageStellenKI('heute + 478 Tage',daten,null,[kiAttrappe('KI-1',richtig,CODE),kiAttrappe('KI-2',richtig,CODE2)],{ offen:true });
+  var r=await K.frageStellenKI('heute + 478 Tage',daten,null,[kiAttrappe('KI-1',richtig,CODE),kiAttrappe('KI-2',richtig,CODE2)],{ zeit:false, offen:true });
   t('Einhaengen: richtige Antwort bleibt unberuehrt (HOCH, keine Warnung)', r.art==='denken' && r.vertrauen==='HOCH' && !/Grundsatz-Pruefung/.test(r.text) && r.grundsatz && r.grundsatz.verstoesse.length===0);
   var falsch=richtig.replace(tagEx,tagFalsch);
-  r=await K.frageStellenKI('heute + 478 Tage',daten,null,[kiAttrappe('KI-1',falsch,CODE),kiAttrappe('KI-2',falsch,CODE2)],{ offen:true });
+  r=await K.frageStellenKI('heute + 478 Tage',daten,null,[kiAttrappe('KI-1',falsch,CODE),kiAttrappe('KI-2',falsch,CODE2)],{ zeit:false, offen:true });
   t('Einhaengen: beide Programme stimmen, aber die formulierte Antwort hat einen falschen Wochentag -> Warnung vorweg, Vertrauen NIEDRIG',
     r.art==='denken' && /^ACHTUNG, Grundsatz-Pruefung/.test(r.text) && r.vertrauen==='NIEDRIG' && r.grundsatz.verstoesse.length===1 && /Grundsatz \(rechnerisch\)/.test(r.text) && r.text.indexOf(falsch)>=0);
-  r=await K.frageStellenKI('heute + 478 Tage',daten,null,[kiAttrappe('KI-1',falsch,CODE),kiAttrappe('KI-2',falsch,CODE2)],{ offen:true, grundsaetze:false });
+  r=await K.frageStellenKI('heute + 478 Tage',daten,null,[kiAttrappe('KI-1',falsch,CODE),kiAttrappe('KI-2',falsch,CODE2)],{ zeit:false, offen:true, grundsaetze:false });
   t('Einhaengen: mit grundsaetze:false keine Pruefung (Schalter)', !/Grundsatz-Pruefung/.test(r.text) && r.grundsatz===undefined);
   r=await K.frageStellenKI('17+25',daten,null,[kiAttrappe('KI-1',richtig,CODE)],{ offen:true });
   t('Einhaengen: der eigene Rechner wird nicht geprueft (kein Eigenfeld grundsatz)', r.art==='rechnen' && r.grundsatz===undefined);

@@ -10,14 +10,16 @@
    Alles Fremde bekommt eine Vertrauensstufe mit Begruendungszeilen (HOCH/MITTEL/NIEDRIG, Architektur-Entwurf Abschnitt 3), nie eine Prozentzahl. */
 (function(){
   var L=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./laeufer.js'):window.OndoLaeufer;
+  var Z=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./zeit.js'):window.OndoZeit;
   function json(roh){ var m=/\{[\s\S]*\}/.exec(String(roh==null?'':roh)); if(!m) return null; try{ return JSON.parse(m[0]); }catch(e){ return null; } }
   function mitZeit(p, ms){ return new Promise(function(ok,fehl){ var t=setTimeout(function(){ fehl(new Error('Zeitueberschreitung')); }, ms); p.then(function(v){ clearTimeout(t); ok(v); }, function(e){ clearTimeout(t); fehl(e); }); }); }
-  var WEGE={ programm:1, suche:1, kern:1, gespraech:1 };
+  var WEGE={ zeit:1, programm:1, suche:1, kern:1, gespraech:1 };
 
   /* ---------- Plan ---------- */
   function planAuftrag(frage){
-    return 'Du bist die Planung des Core. Entscheide, womit die Frage des Nutzers zuverlaessig beantwortet wird. Beantworte die Frage NICHT. Antworte NUR mit JSON: {"weg":"programm|suche|kern|gespraech","grund":"ein kurzer Satz"}.\n'+
-      'programm = die Antwort laesst sich ausrechnen und braucht nichts aus dem Netz (Datum, Wochentag, Zeitraeume, Tage bis/seit, Uhrzeit, Umrechnungen von Einheiten, Zaehlen, Statistik, Logik, Textaufgaben mit Zahlen).\n'+
+    return 'Du bist die Planung des Core. Entscheide, womit die Frage des Nutzers zuverlaessig beantwortet wird. Beantworte die Frage NICHT. Antworte NUR mit JSON: {"weg":"zeit|programm|suche|kern|gespraech","grund":"ein kurzer Satz"}.\n'+
+      'zeit = Rechnung mit Datum, Wochentag, Uhrzeit oder Zeitraeumen (heute plus N Tage/Wochen/Monate/Jahre/Stunden, vor N Tagen, Tage bis oder seit einem Datum, welcher Wochentag ist ein Datum). Der Core hat dafuer eine eigene Zeitrechnung.\n'+
+      'programm = die Antwort laesst sich ausrechnen und braucht nichts aus dem Netz (Umrechnungen von Einheiten, Zaehlen, Statistik, Logik, Textaufgaben mit Zahlen, alles Rechnerische, was nicht Datum/Uhrzeit ist).\n'+
       'suche = Sachfrage ueber die aktuelle Welt, die man nachschlagen muss (Wetter, Nachrichten, Preise, Personen, Orte, Ereignisse).\n'+
       'kern = Frage zu den eigenen Tipps, Messungen, Pruefungen, Luecken oder Daten des Core.\n'+
       'gespraech = Begruessung, Frage ueber dich selbst, Sprache, Gespraech.\n'+
@@ -154,6 +156,7 @@
     var p=k?planPruefen(k.roh):null;
     if(!p){ ctx.bericht.push({ name:'Plan', ergebnis:k?'unbrauchbar, Core antwortet aus eigenem Wissen':'keine KI erreichbar' }); return null; }
     ctx.bericht.push({ name:'Plan', ergebnis:p.weg+(p.grund?' ('+p.grund+')':'') });
+    if(p.weg==='zeit'){ var zw=Z?await Z.weg(frage, ctx):null; if(zw) return zw; ctx.bericht.push({ name:'Zeit', ergebnis:'Uebersetzung nicht gelungen, ich versuche es mit einem Programm' }); return await programmWeg(frage, ctx); }
     if(p.weg==='programm') return await programmWeg(frage, ctx);
     if(p.weg==='suche' && ctx.suche) return await sucheWeg(frage, ctx);
     return null;
