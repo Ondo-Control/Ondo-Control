@@ -5,7 +5,7 @@
 body{font:16px/1.4 system-ui,sans-serif;margin:0;background:#111;color:#eee;display:flex;flex-direction:column;height:100vh}
 h1{font-size:15px;margin:0;padding:10px 12px;background:#1b1b1b;border-bottom:1px solid #333}
 #log{flex:1;overflow:auto;padding:12px}
-.m{max-width:85%;margin:6px 0;padding:8px 11px;border-radius:12px;white-space:pre-wrap}
+.m{max-width:85%;margin:6px 0;padding:8px 11px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 .du{background:#2c5282;margin-left:auto}.core{background:#2a2a2a}
 form{display:flex;gap:8px;padding:10px;background:#1b1b1b;border-top:1px solid #333}
 input{flex:1;font-size:16px;padding:10px;border-radius:8px;border:1px solid #444;background:#222;color:#eee}
@@ -48,7 +48,7 @@ button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3
     });
     var tv=''; try{ tv=document.getElementById('tok_tavily').value.trim()||localStorage.getItem('ondoCoreTok_tavily')||''; }catch(x){}
     var opt=tv?{ suche:K.tavilySuche(senden,tv) }:{};
-    K.frageStellenKI(v,daten,zustand,kette,opt).then(function(r){ zustand=r.zustand; if(r.luecke){ try{ var L=JSON.parse(localStorage.getItem('ondoCoreLuecken')||'[]'); L.push({ frage:r.luecke.frage, am:new Date().toISOString() }); localStorage.setItem('ondoCoreLuecken',JSON.stringify(L.slice(-200))); }catch(x){} } zeig('core',r.text+(r.bericht&&r.bericht.length&&!r.bericht.some(function(b){ return /^ok/.test(b.ergebnis); })?'\n['+r.bericht.map(function(b){ return b.name+': '+b.ergebnis; }).join('; ')+' -> Stufe 1]':''));
+    K.frageStellenKI(v,daten,zustand,kette,opt).then(function(r){ zustand=r.zustand; if(r.luecke){ try{ var L=JSON.parse(localStorage.getItem('ondoCoreLuecken')||'[]'); L.push({ frage:r.luecke.frage, am:new Date().toISOString() }); localStorage.setItem('ondoCoreLuecken',JSON.stringify(L.slice(-200))); }catch(x){} } zeig('core',r.text+(r.bericht&&r.bericht.filter(function(b){ return b.name==='Websuche'; }).map(function(b){ return '\n[Websuche: '+b.ergebnis+']'; }).join('')||'')+(r.bericht&&r.bericht.length&&!r.bericht.some(function(b){ return /^ok/.test(b.ergebnis); })?'\n['+r.bericht.map(function(b){ return b.name+': '+b.ergebnis; }).join('; ')+' -> Stufe 1]':''));
     try{ localStorage.setItem(KEY,JSON.stringify(zustand.lexikon)); }catch(x){} });
     return;
     try{ localStorage.setItem(KEY,JSON.stringify(zustand.lexikon)); }catch(x){}

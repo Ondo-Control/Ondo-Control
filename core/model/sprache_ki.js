@@ -70,7 +70,9 @@
     'Zu jedem Tipp gebe ich eine Ergebnismenge mit 90 % Abdeckung, und eine Warnlampe geht an, wenn die Welt nicht mehr zum Modell passt. '+
     'Wissen hole ich aus freien Quellen (Zenodo, GitHub, Wikidata, OpenAlex); eine freie Websuche ueber Tavily ist nur aktiv, wenn auf dieser Seite ein Tavily-Schluessel steht; solche Antworten habe ich nicht selbst gemessen. Daten uebernehme ich nur mit geprueftem Lizenztext und nur durch einen Menschen. '+
     'Ich rechne selbst. Eine KI uebersetzt nur deine Fragen und formuliert meine Antworten aus meinem Wissen. '+
-    'Ich bin noch nicht an die App angebunden und handle nicht mit echtem Geld.';
+    'Ich bin noch nicht an die App angebunden und handle nicht mit echtem Geld. '+
+    'Mein Besitzer und Auftraggeber ist Ondo (Antony), ich gehoere zu seinem Projekt Ondo Control. '+
+    'Ich antworte in der Sprache, in der der Nutzer mich fragt (zum Beispiel Deutsch oder Franzoesisch).';
   function wissen(daten){
     var teile=['Ueber mich: '+SELBST];
     ['sicherheit','daneben','fehlt','besser','geprueft','quellen','warnung','markt'].forEach(function(a){ try{ teile.push(a+': '+S.antwort(a,daten)); }catch(e){} });
@@ -80,15 +82,17 @@
   }
   function offenAuftrag(frage, fakten){
     return 'Du bist der Core. Beantworte die Frage des Nutzers selbst, wie in einem Gespraech, in einfachem Deutsch, hoechstens 5 Saetze, und beginne mit der direkten Antwort. '+
+      'Antworte in der Sprache, in der der Nutzer schreibt.\n'+
       'Die Fakten sind dein ganzes Wissen.\nBenutze NUR Zahlen und Aussagen aus den Fakten. Erfinde nichts, rechne nichts aus, gib keine Prognose, die nicht in den Fakten steht.\n'+
-      'Beantworten die Fakten die Frage nicht, beginne die Antwort mit KEINE_DATEN und sage dann in einem Satz ehrlich, dass du das nicht gemessen hast.\n'+
+      'Fragen ueber dich selbst und Gespraech (Begruessung, wie es dir geht, wer du bist, welche Sprache du sprichst) beantwortest du selbst aus den Fakten ueber dich; dafuer ist KEINE_DATEN falsch.\n'+
+      'Fehlt dir fuer eine Sachfrage (etwas ueber die Welt oder ueber Spiele, das nicht in den Fakten steht) die Information, beginne die Antwort mit KEINE_DATEN und sage dann in einem Satz ehrlich, dass du das nicht gemessen hast.\n'+
       'Frage: '+String(frage).slice(0,300)+'\nFakten:\n'+fakten;
   }
   /* WEBSUCHE bei Luecken (Ondo 4.12.): Beantwortet der Core die Frage nicht aus seinen Daten, sucht er im Netz (suche = async frage -> [{titel,url,text}]),
      die KI formuliert nur aus den Treffern, jede Zahl muss in den Treffern stehen. Die Antwort wird als fremd gekennzeichnet, die Luecke bleibt gemerkt. */
   function sucheAuftrag(frage, treffer){
     return 'Du bist der Core. Deine eigenen Daten beantworten die Frage nicht. Unten stehen Treffer einer Websuche. '+
-      'Beantworte die Frage in einfachem Deutsch, hoechstens 4 Saetze, direkt und nur mit dem, was in den Treffern steht. Benutze NUR Zahlen aus den Treffern, rechne nichts aus, erfinde nichts. '+
+      'Beantworte die Frage in der Sprache des Nutzers, in einfachen Worten, hoechstens 4 Saetze, direkt und nur mit dem, was in den Treffern steht. Benutze NUR Zahlen aus den Treffern, rechne nichts aus, erfinde nichts. '+
       'Sage nicht, dass du es gemessen hast. Geben die Treffer keine Antwort, beginne mit KEINE_DATEN.\n'+
       'Frage: '+String(frage).slice(0,300)+'\nTreffer:\n'+treffer;
   }

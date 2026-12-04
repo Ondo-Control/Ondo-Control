@@ -94,6 +94,10 @@ function fest(name,antwort,z){ return { name:name, uebersetzen:async function(){
   var aufr=[]; var ts=K.tavilySuche(async function(u,h,b){ aufr.push([u,h,b]); return { results:[{ title:'T', url:'https://a.b', content:'Inhalt' }] }; },'KEY');
   var tt=await ts('Frage');
   t('Tavily-Adapter: richtiger Weg, Schluessel im Kopf, Treffer umgesetzt', aufr[0][0]==='https://api.tavily.com/search' && aufr[0][1].authorization==='Bearer KEY' && aufr[0][2].query==='Frage' && tt[0].text==='Inhalt');
+  var pr=[]; var spion={ name:'S', uebersetzen:async function(a){ pr.push(a); return 'Oui, je parle francais.'; } };
+  r=await KS('Tu parles francais?',[spion],async function(){ throw new Error('Suche darf nicht laufen'); });
+  t('Selbstfrage (Sprache): KI antwortet selbst, keine Luecke, keine Websuche', r.text.indexOf('Oui')===0 && !r.luecke && !r.bericht.some(function(b){ return b.name==='Websuche'; }));
+  t('Anweisung: Sprache des Nutzers, Selbstfragen sind keine Luecke', /Sprache, in der der Nutzer schreibt/.test(pr[0]) && /Fragen ueber dich selbst/.test(pr[0]) && /Besitzer und Auftraggeber ist Ondo/.test(pr[0]) && /Franzoesisch/.test(pr[0]));
   var w=K.wissen(daten);
   t('Wissen enthaelt Selbstbeschreibung, Messantworten und Tipps', w.indexOf('Ich bin der Ondo Core')>=0 && w.indexOf('0,9943')>=0 && w.indexOf('Spiel 1 (A - B')>=0);
   console.log('  '+ok+' Pruefungen bestanden, '+bad+' fehlgeschlagen'); process.exit(bad?1:0);
