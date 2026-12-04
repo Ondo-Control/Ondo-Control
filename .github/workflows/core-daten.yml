@@ -204,6 +204,7 @@ jobs:
           node tests/t52_sprache_ki.js
           node tests/t54_rechnen.js
           node tests/t55_denken.js
+          node tests/t56_grundsaetze.js
           node tests/t53_finanzen_angelegt.js
 
       - name: Aenderung committen, falls vorhanden

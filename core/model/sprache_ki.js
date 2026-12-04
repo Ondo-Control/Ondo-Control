@@ -8,6 +8,16 @@
   var S=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./sprache.js'):window.OndoSprache;
   var RE=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./rechnen.js'):window.OndoRechnen;
   var DK=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./denken.js'):window.OndoDenken;
+  var GR=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./grundsaetze.js'):window.OndoGrundsaetze;
+  /* Grundsatz-Pruefung (Ondo 4.12.): Antworten, die eine KI beigesteuert hat (Denkschleife, offene Frage, Websuche), werden maschinell gegen das
+     Verzeichnis eigener Grundsaetze gehalten (grundsaetze.js). Verstoss: deutliche Warnung vorweg, Vertrauen NIEDRIG. Hinweis: Zeile darunter. */
+  function grundsatz(r, opt){
+    if(!r||!GR||(opt&&opt.grundsaetze===false)) return r;
+    var g=GR.pruefen(r.text); r.grundsatz=g;
+    if(g.verstoesse.length){ r.text='ACHTUNG, Grundsatz-Pruefung: Diese Antwort widerspricht einem Grundsatz. Ich halte sie deshalb fuer unsicher (Vertrauen: NIEDRIG).\n'+GR.bericht(g)+'\nAntwort, die ich nicht bestaetigen kann:\n'+r.text; r.vertrauen='NIEDRIG'; }
+    else if(g.hinweise.length) r.text+='\n'+GR.bericht(g);
+    return r;
+  }
   function auftrag(text){
     var liste=Object.keys(S.ARTEN).map(function(a){ return a+' = '+S.ARTEN[a].frage; }).join('\n');
     return 'Ordne die Frage genau einer Frageart zu. Antworte NUR mit JSON: {"art":"<Schluessel oder keine>","spiel":"<Spielnummer oder leer>","team":"<Teamname oder leer>"}.\n'+
@@ -77,7 +87,8 @@
     'Ich antworte in der Sprache, in der der Nutzer mich fragt (zum Beispiel Deutsch oder Franzoesisch). '+
     'Rechenaufgaben rechne ich selbst, ohne KI und exakt: Grundrechenarten, Klammern, Potenzen, Wurzeln, Prozent, Fakultaet, Logarithmus, Winkelfunktionen, auch mit sehr grossen ganzen Zahlen und Bruechen. '+
     'Alles andere Berechenbare (Datum, Wochentag, Zeitraeume, Einheiten, Textaufgaben) loese ich, wenn ein KI-Schluessel da ist, mit einer Denkschleife: Die KI schreibt ein kleines Programm, ich fuehre es selbst in einem abgeschotteten Bereich ohne Internet aus und pruefe das Ergebnis mit einem zweiten Programm auf anderem Weg nach. '+
-    'Meine Antworten, die nicht aus meinen eigenen Messungen stammen, tragen eine Vertrauensstufe HOCH, MITTEL oder NIEDRIG mit Begruendung; Websuche-Antworten sind hoechstens MITTEL und nur dann, wenn zwei verschiedene Webseiten sie stuetzen.';
+    'Meine Antworten, die nicht aus meinen eigenen Messungen stammen, tragen eine Vertrauensstufe HOCH, MITTEL oder NIEDRIG mit Begruendung; Websuche-Antworten sind hoechstens MITTEL und nur dann, wenn zwei verschiedene Webseiten sie stuetzen. '+
+    'Antworten, die eine KI beigesteuert hat, halte ich zusaetzlich gegen ein kleines Verzeichnis eigener Grundsaetze mit Quellen (Wahrscheinlichkeit, Zufallsfunde, Kalender) und nenne einen Widerspruch, aber nur dort, wo ich selbst nachrechnen kann; Psychologie, Politik und andere Gebiete kann ich so nicht pruefen.';
   function wissen(daten){
     var teile=['Ueber mich: '+SELBST];
     ['sicherheit','daneben','fehlt','besser','geprueft','quellen','warnung','markt'].forEach(function(a){ try{ teile.push(a+': '+S.antwort(a,daten)); }catch(e){} });
@@ -160,10 +171,10 @@
           laufen:opt.laufen, laufMs:opt.laufMs, formulierungPruefen:formulierungPruefen,
           formulieren:async function(fr, fakten){ var k=await kiFrage(kette, formulierungAuftrag(fr,fakten), ms, bericht, null); return k?formulierungPruefen(k.roh, fakten, true):null; }
         });
-        if(dk) return { text:dk.text, zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null }, art:'denken', bericht:bericht, formuliert:true, luecke:dk.luecke||null, vertrauen:dk.stufe, weg:dk.weg };
+        if(dk) return grundsatz({ text:dk.text, zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null }, art:'denken', bericht:bericht, formuliert:true, luecke:dk.luecke||null, vertrauen:dk.stufe, weg:dk.weg }, opt);
       }
       var of=await frageOffen(text, daten, kette, ms, bericht, opt.suche);
-      if(of) return { text:of.text, zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null }, art:'offen', bericht:bericht, formuliert:true, luecke:of.luecke, vertrauen:of.stufe||null };
+      if(of) return grundsatz({ text:of.text, zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null }, art:'offen', bericht:bericht, formuliert:true, luecke:of.luecke, vertrauen:of.stufe||null }, opt);
       var r3=S.frageStellen(text, daten, zustand); r3.bericht=bericht; return r3;
     }
     for(var i=0;i<kette.length;i++){
