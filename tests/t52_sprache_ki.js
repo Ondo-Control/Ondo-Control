@@ -97,7 +97,8 @@ function fest(name,antwort,z){ return { name:name, uebersetzen:async function(){
   var pr=[]; var spion={ name:'S', uebersetzen:async function(a){ pr.push(a); return 'Oui, je parle francais.'; } };
   r=await KS('Tu parles francais?',[spion],async function(){ throw new Error('Suche darf nicht laufen'); });
   t('Selbstfrage (Sprache): KI antwortet selbst, keine Luecke, keine Websuche', r.text.indexOf('Oui')===0 && !r.luecke && !r.bericht.some(function(b){ return b.name==='Websuche'; }));
-  t('Anweisung: Sprache des Nutzers, Selbstfragen sind keine Luecke', /Sprache, in der der Nutzer schreibt/.test(pr[0]) && /Fragen ueber dich selbst/.test(pr[0]) && /Besitzer und Auftraggeber ist Ondo/.test(pr[0]) && /Franzoesisch/.test(pr[0]));
+  var pa=pr.filter(function(a){ return /Fakten sind dein ganzes Wissen/.test(a); })[0]||'';
+  t('Anweisung: Sprache des Nutzers, Selbstfragen sind keine Luecke', /Sprache, in der der Nutzer schreibt/.test(pa) && /Fragen ueber dich selbst/.test(pa) && /Besitzer und Auftraggeber ist Ondo/.test(pa) && /Franzoesisch/.test(pa));
   var w=K.wissen(daten);
   t('Wissen enthaelt Selbstbeschreibung, Messantworten und Tipps', w.indexOf('Ich bin der Ondo Core')>=0 && w.indexOf('0,9943')>=0 && w.indexOf('Spiel 1 (A - B')>=0);
   console.log('  '+ok+' Pruefungen bestanden, '+bad+' fehlgeschlagen'); process.exit(bad?1:0);

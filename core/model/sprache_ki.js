@@ -7,6 +7,7 @@
 (function(){
   var S=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./sprache.js'):window.OndoSprache;
   var RE=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./rechnen.js'):window.OndoRechnen;
+  var DK=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./denken.js'):window.OndoDenken;
   function auftrag(text){
     var liste=Object.keys(S.ARTEN).map(function(a){ return a+' = '+S.ARTEN[a].frage; }).join('\n');
     return 'Ordne die Frage genau einer Frageart zu. Antworte NUR mit JSON: {"art":"<Schluessel oder keine>","spiel":"<Spielnummer oder leer>","team":"<Teamname oder leer>"}.\n'+
@@ -31,7 +32,7 @@
   function zahlen(t){ return (String(t).match(/\d+(?:[.,]\d+)?/g)||[]).map(function(z){ return z.replace(',','.'); }); }
   function formulierungAuftrag(frage, fakten){
     return 'Du bist der Core. Du hast die Frage des Nutzers verstanden und beantwortest sie jetzt selbst. Die Fakten sind dein Wissen. Sprich den Nutzer direkt an, wie in einem Gespraech, und gehe auf das ein, was er wirklich gefragt hat.\n'+
-      'Beginne mit der direkten Antwort, hoechstens 4 Saetze, einfaches Deutsch.\n'+
+      'Beginne mit der direkten Antwort, hoechstens 4 Saetze, einfach, in der Sprache, in der der Nutzer schreibt.\n'+
       'Benutze NUR Zahlen und Aussagen aus den Fakten. Erfinde nichts, rechne nichts aus, gib keine Empfehlung und keine Prognose, die nicht in den Fakten steht.\n'+
       'Frage: '+String(frage).slice(0,300)+'\nFakten: '+fakten;
   }
@@ -74,7 +75,9 @@
     'Ich bin noch nicht an die App angebunden und handle nicht mit echtem Geld. '+
     'Mein Besitzer und Auftraggeber ist Ondo (Antony), ich gehoere zu seinem Projekt Ondo Control. '+
     'Ich antworte in der Sprache, in der der Nutzer mich fragt (zum Beispiel Deutsch oder Franzoesisch). '+
-    'Rechenaufgaben rechne ich selbst, ohne KI und exakt: Grundrechenarten, Klammern, Potenzen, Wurzeln, Prozent, Fakultaet, Logarithmus, Winkelfunktionen, auch mit sehr grossen ganzen Zahlen und Bruechen; Textaufgaben in Worten kann ich noch nicht selbst rechnen.';
+    'Rechenaufgaben rechne ich selbst, ohne KI und exakt: Grundrechenarten, Klammern, Potenzen, Wurzeln, Prozent, Fakultaet, Logarithmus, Winkelfunktionen, auch mit sehr grossen ganzen Zahlen und Bruechen. '+
+    'Alles andere Berechenbare (Datum, Wochentag, Zeitraeume, Einheiten, Textaufgaben) loese ich, wenn ein KI-Schluessel da ist, mit einer Denkschleife: Die KI schreibt ein kleines Programm, ich fuehre es selbst in einem abgeschotteten Bereich ohne Internet aus und pruefe das Ergebnis mit einem zweiten Programm auf anderem Weg nach. '+
+    'Meine Antworten, die nicht aus meinen eigenen Messungen stammen, tragen eine Vertrauensstufe HOCH, MITTEL oder NIEDRIG mit Begruendung; Websuche-Antworten sind hoechstens MITTEL und nur dann, wenn zwei verschiedene Webseiten sie stuetzen.';
   function wissen(daten){
     var teile=['Ueber mich: '+SELBST];
     ['sicherheit','daneben','fehlt','besser','geprueft','quellen','warnung','markt'].forEach(function(a){ try{ teile.push(a+': '+S.antwort(a,daten)); }catch(e){} });
@@ -92,24 +95,10 @@
   }
   /* WEBSUCHE bei Luecken (Ondo 4.12.): Beantwortet der Core die Frage nicht aus seinen Daten, sucht er im Netz (suche = async frage -> [{titel,url,text}]),
      die KI formuliert nur aus den Treffern, jede Zahl muss in den Treffern stehen. Die Antwort wird als fremd gekennzeichnet, die Luecke bleibt gemerkt. */
-  function sucheAuftrag(frage, treffer){
-    return 'Du bist der Core. Deine eigenen Daten beantworten die Frage nicht. Unten stehen Treffer einer Websuche. '+
-      'Beantworte die Frage in der Sprache des Nutzers, in einfachen Worten, hoechstens 4 Saetze, direkt und nur mit dem, was in den Treffern steht. Benutze NUR Zahlen aus den Treffern, rechne nichts aus, erfinde nichts. '+
-      'Sage nicht, dass du es gemessen hast. Geben die Treffer keine Antwort, beginne mit KEINE_DATEN.\n'+
-      'Frage: '+String(frage).slice(0,300)+'\nTreffer:\n'+treffer;
-  }
-  function trefferText(t){ return (t||[]).slice(0,4).map(function(x,i){ return (i+1)+'. '+String(x.titel||'').slice(0,120)+': '+String(x.text||'').slice(0,500); }).join('\n'); }
-  async function websuche(text, suche, u, ms, bericht){
-    var tr; try{ tr=await mitZeit(Promise.resolve(suche(text)), ms); }catch(e){ bericht.push({ name:'Websuche', ergebnis:'ausgefallen: '+(e&&e.message||e) }); return null; }
-    if(!tr||!tr.length){ bericht.push({ name:'Websuche', ergebnis:'keine Treffer' }); return null; }
-    var tt=trefferText(tr), roh;
-    try{ roh=await mitZeit(Promise.resolve(u.uebersetzen(sucheAuftrag(text,tt))), ms); }catch(e){ bericht.push({ name:'Websuche', ergebnis:'Formulierung ausgefallen: '+(e&&e.message||e) }); return null; }
-    if(/^\s*KEINE_DATEN\b/.test(String(roh||''))){ bericht.push({ name:'Websuche', ergebnis:'Treffer ohne Antwort' }); return null; }
-    var t=formulierungPruefen(roh, tt, true);
-    if(!t){ bericht.push({ name:'Websuche', ergebnis:'Antwort verworfen (Zahl nicht aus den Treffern oder unbrauchbar)' }); return null; }
-    var q=tr.filter(function(x){ return x.url; }).slice(0,2).map(function(x){ return x.url; }).join(' ');
-    bericht.push({ name:'Websuche', ergebnis:'ok' });
-    return t+'\n[aus der Websuche, nicht vom Core gemessen'+(q?' | Quelle: '+q:'')+' | Zahlen gegen die Treffer geprueft | Luecke gemerkt]';
+  /* Websuche: Treffer holen, KI formuliert nur daraus, der Core prueft die Quellen (denken.js: mindestens zwei verschiedene Webseiten,
+     jede Zahl in mindestens zwei Treffern, sonst Vertrauen NIEDRIG). Rueckgabe { text, stufe, luecke } oder null. */
+  async function websuche(text, suche, kette, ms, bericht){
+    return DK.sucheWeg(text, { ki:function(a, ausser){ return kiFrage(kette, a, ms, bericht, ausser); }, bericht:bericht, suche:suche, formulierungPruefen:formulierungPruefen, ms:ms });
   }
   /* Tavily: POST https://api.tavily.com/search, Schluessel im Kopf (Bearer). senden(url,kopf,koerper)->json wie bei den KI-Diensten. */
   function tavilySuche(senden, key){
@@ -117,6 +106,22 @@
       var j=await senden('https://api.tavily.com/search', { 'content-type':'application/json', authorization:'Bearer '+key }, { query:String(frage).slice(0,300), max_results:4, search_depth:'basic' });
       return ((j&&j.results)||[]).map(function(x){ return { titel:x.title, url:x.url, text:x.content }; });
     };
+  }
+  /* Eine Anfrage an die Kette: der Reihe nach, bei 503 einmal wiederholen. ausser = Name einer KI, die nur zuletzt drankommt
+     (zweiter, unabhaengiger Weg bei der Nachpruefung). Rueckgabe { roh, name } oder null. */
+  async function kiFrage(kette, auftrag, ms, bericht, ausser){
+    var reihe=(kette||[]).slice();
+    if(ausser){ var rest=reihe.filter(function(u){ return u.name!==ausser; }), gleich=reihe.filter(function(u){ return u.name===ausser; }); if(rest.length) reihe=rest.concat(gleich); }
+    for(var i=0;i<reihe.length;i++){
+      var u=reihe[i];
+      try{
+        var roh;
+        try{ roh=await mitZeit(Promise.resolve(u.uebersetzen(auftrag)), ms); }
+        catch(e1){ if(/\b503\b/.test(String(e1&&e1.message))){ await new Promise(function(ok){ setTimeout(ok, 1500); }); roh=await mitZeit(Promise.resolve(u.uebersetzen(auftrag)), ms); } else throw e1; }
+        if(roh!=null) return { roh:String(roh), name:u.name };
+      }catch(e){ bericht.push({ name:u.name, ergebnis:'ausgefallen: '+(e&&e.message||e) }); }
+    }
+    return null;
   }
   async function frageOffen(text, daten, kette, ms, bericht, suche){
     var fakten=wissen(daten);
@@ -129,7 +134,7 @@
         var luecke=/^\s*KEINE_DATEN\b/.test(String(roh||'')), t=formulierungPruefen(String(roh||'').replace(/^\s*KEINE_DATEN\b[:.,;\s-]*/,''), fakten, true);
         if(!t){ bericht.push({ name:u.name, ergebnis:'offene Antwort verworfen (Zahl nicht aus dem Wissen oder unbrauchbar)' }); continue; }
         bericht.push({ name:u.name, ergebnis:luecke?'ok: Luecke':'ok: offen' });
-        if(luecke && suche){ var w=await websuche(text, suche, u, ms, bericht); if(w) return { text:w, name:u.name, luecke:{ frage:String(text).slice(0,300) } }; }
+        if(luecke && suche){ var w=await websuche(text, suche, kette, ms, bericht); if(w) return { text:w.text, name:u.name, luecke:w.luecke, stufe:w.stufe }; }
         return { text:t+'\n['+(luecke?'Luecke gemerkt: Das steht nicht in meinen Daten | ':'')+'beantwortet von '+u.name+' aus den Core-Daten, Zahlen geprueft]', name:u.name, luecke:luecke?{ frage:String(text).slice(0,300) }:null };
       }catch(e){ bericht.push({ name:u.name, ergebnis:'ausgefallen: '+(e&&e.message||e) }); }
     }
@@ -147,8 +152,18 @@
     if(zustand.offen || zustand.erwartet==='tipp' || (v.status==='verstanden' && opt.immerKI===false) || !kette || !kette.length){
       var r=S.frageStellen(text, daten, zustand); r.bericht=bericht; return r; }
     if(opt.offen!==false){
+      /* Denkschleife (Ondo 4.12.): Verstehen die eigenen Regeln die Frage nicht sicher, plant der Core zuerst, womit sie zuverlaessig zu beantworten ist
+         (ausrechnen im abgeschotteten Bereich, nachschlagen, eigenes Wissen) und prueft das Ergebnis auf einem zweiten Weg nach. */
+      if(opt.denken!==false && v.status!=='verstanden'){
+        var dk=await DK.schleife(text, {
+          ki:function(a, ausser){ return kiFrage(kette, a, ms, bericht, ausser); }, bericht:bericht, suche:opt.suche, ms:ms,
+          laufen:opt.laufen, laufMs:opt.laufMs, formulierungPruefen:formulierungPruefen,
+          formulieren:async function(fr, fakten){ var k=await kiFrage(kette, formulierungAuftrag(fr,fakten), ms, bericht, null); return k?formulierungPruefen(k.roh, fakten, true):null; }
+        });
+        if(dk) return { text:dk.text, zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null }, art:'denken', bericht:bericht, formuliert:true, luecke:dk.luecke||null, vertrauen:dk.stufe, weg:dk.weg };
+      }
       var of=await frageOffen(text, daten, kette, ms, bericht, opt.suche);
-      if(of) return { text:of.text, zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null }, art:'offen', bericht:bericht, formuliert:true, luecke:of.luecke };
+      if(of) return { text:of.text, zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null }, art:'offen', bericht:bericht, formuliert:true, luecke:of.luecke, vertrauen:of.stufe||null };
       var r3=S.frageStellen(text, daten, zustand); r3.bericht=bericht; return r3;
     }
     for(var i=0;i<kette.length;i++){
