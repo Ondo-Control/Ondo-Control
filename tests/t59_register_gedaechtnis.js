@@ -92,5 +92,18 @@ function wirft(f){ try{ f(); return null; }catch(e){ return String(e.message); }
   var tg=await tq.holen('Frage');
   t('Tavily-Quelle: Vertrauen mittel, Kosten 1, Treffer im Register-Format, Schluessel nur im Kopf', tq.vertrauen==='mittel' && tq.kosten===1 && tg[0].titel==='T' && tg[0].text==='Inhalt' && gesendet[0][1].authorization==='Bearer KEY' && JSON.stringify(gesendet[0][2]).indexOf('KEY')<0);
 
+  /* Wikipedia-Quelle */
+  var wu=[], wq=AN.wikipediaQuelle(async function(u){ wu.push(u); return { query:{ pages:{ '22':{ title:'Berlin Mitte', index:2, extract:'Mitte ist ein Bezirk.' }, '11':{ title:'Berlin', index:1, extract:'Berlin hat 3,7 Millionen Einwohner.' }, '33':{ title:'Leer', index:3, extract:'' } } } }; });
+  var wt=await wq.holen('Wie viele Einwohner hat Berlin? & mehr');
+  t('Wikipedia-Quelle: Vertrauen niedrig, kostenlos, Treffer in Suchreihenfolge, leere Auszuege fallen weg', wq.vertrauen==='niedrig' && wq.kosten===0 && wt.length===2 && wt[0].titel==='Berlin' && wt[1].titel==='Berlin Mitte' && wt[0].url==='https://de.wikipedia.org/wiki/Berlin' && /Einwohner/.test(wt[0].text));
+  t('Wikipedia-Quelle: Frage wird im Netzpfad kodiert (kein & aus der Frage im Abruf), nur GET-Adresse, kein Schluessel noetig', wu[0].indexOf('gsrsearch=Wie%20viele')>0 && wu[0].indexOf('%26%20mehr')>0 && wu[0].indexOf('origin=*')>0 && /^https:\/\/de\.wikipedia\.org\/w\/api\.php\?/.test(wu[0]));
+  var wl=await AN.wikipediaQuelle(async function(){ return { batchcomplete:'' }; }).holen('xyz');
+  t('Wikipedia-Quelle: keine Treffer -> leere Liste (Register geht weiter)', Array.isArray(wl) && wl.length===0);
+  t('Wikipedia-Quelle: Sprache nur als Kuerzel, sonst Deutsch (kein Host aus der Frage)', /\/\/fr\.wikipedia/.test((await (async function(){ var g=[]; await AN.wikipediaQuelle(async function(u){ g.push(u); return {}; },'fr').holen('x'); return g[0]; })())) && /\/\/de\.wikipedia/.test((await (async function(){ var g=[]; await AN.wikipediaQuelle(async function(u){ g.push(u); return {}; },'evil.com/').holen('x'); return g[0]; })())));
+  var qTW=QR.neu().eintragen(wq).eintragen({ name:'Tavily', typ:'websuche', vertrauen:'mittel', kosten:1, holen:async function(){ return [{ titel:'T', url:'https://a.de', text:'x' }]; } });
+  var rTW=await qTW.holen('Frage',{});
+  t('Register: Tavily (mittel) kommt vor Wikipedia (niedrig); faellt Tavily aus, antwortet Wikipedia', rTW.herkunft==='Tavily' && (await QR.neu().eintragen(wq).eintragen({ name:'Tavily', typ:'websuche', vertrauen:'mittel', kosten:1, holen:async function(){ throw new Error('HTTP 432'); } }).holen('Frage',{})).herkunft==='Wikipedia');
+  t('Seite: Wikipedia steht immer im Register, Tavily nur mit Schluessel', /QRg\.eintragen\(K\.wikipediaQuelle/.test(html) && /if\(tv\) QRg\.eintragen\(K\.tavilyQuelle/.test(html));
+
   console.log('\n'+ok+' bestanden, '+bad+' fehlgeschlagen'); process.exit(bad?1:0);
 })();

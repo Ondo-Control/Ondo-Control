@@ -2,7 +2,7 @@
    ONDO CORE - Anbieter (Architektur Abschnitt 0 und 6): Adressen und Aufruf-Formate der Dienste, getrennt von der Sprach-Schicht.
    - KI-Dienste (Provider-Register fuer askbrain.js): Google Gemini, Groq, OpenRouter und "KI in der App". Jeder Anbieter ist { name, uebersetzen(text) -> Rohtext }.
      Nur askbrain.js ruft einen Anbieter auf (Test t58).
-   - Suchquellen (fuer das Quellen-Register, quellenregister.js): Tavily. Jede Quelle ist { name, typ, vertrauen, kosten, rolle, holen(frage) -> [{titel,url,text}] }.
+   - Suchquellen (fuer das Quellen-Register, quellenregister.js): Tavily, Wikipedia. Jede Quelle ist { name, typ, vertrauen, kosten, rolle, holen(frage) -> [{titel,url,text}] }.
    Kein Netz in dieser Datei selbst: senden(url, kopf, koerper) -> geparste JSON-Antwort kommt von aussen (in der Seite fetch, in Tests eine Attrappe).
    Stand: Google live getestet 3.12.2026 (Modell gemini-3.5-flash-lite, gemini-2.5-flash ist fuer neue Nutzer gesperrt); Groq/OpenRouter-Modellnamen NICHT getestet;
    Browser-Zugriff (CORS) aller drei per Vorabfrage bestaetigt. GitHub Models ist seit 30.7.2026 eingestellt und deshalb entfernt.
@@ -34,6 +34,22 @@
   function tavilyQuelle(senden, key){
     return { name:'Tavily', typ:'websuche', vertrauen:'mittel', kosten:1, rolle:'Websuche bei Luecken', holen:tavilySuche(senden, key) };
   }
-  var API={ DIENSTE:DIENSTE, dienstUebersetzer:dienstUebersetzer, appKIUebersetzer:appKIUebersetzer, tavilySuche:tavilySuche, tavilyQuelle:tavilyQuelle };
+  /* Wikipedia (MediaWiki-Aktions-Schnittstelle, ohne Schluessel, kostenlos): Suche + Kurztext in EINER Abfrage (GET).
+     laden(url) -> geparstes JSON. origin=* erlaubt den Abruf aus der Seite. Rueckgabe: Funktion frage -> [{titel,url,text}] */
+  function wikipediaSuche(laden, sprache){
+    var sp=/^[a-z]{2,3}$/.test(sprache||'')?sprache:'de';
+    return async function(frage){
+      var u='https://'+sp+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=3&gsrsearch='+encodeURIComponent(String(frage).slice(0,250))+'&prop=extracts&exintro=1&explaintext=1&exchars=700';
+      var j=await laden(u), seiten=(j&&j.query&&j.query.pages)||{};
+      return Object.keys(seiten).map(function(k){ return seiten[k]; }).sort(function(x,y){ return (x.index||0)-(y.index||0); })
+        .filter(function(x){ return x&&x.title&&x.extract; })
+        .map(function(x){ return { titel:x.title, url:'https://'+sp+'.wikipedia.org/wiki/'+encodeURIComponent(String(x.title).replace(/ /g,'_')), text:x.extract }; });
+    };
+  }
+  /* Wikipedia als Quelle: Vertrauen NIEDRIG (Uebersicht, keine Primaerquelle, nichts Aktuelles) -> kommt im Register nach Tavily dran, kosten 0. */
+  function wikipediaQuelle(laden, sprache){
+    return { name:'Wikipedia', typ:'websuche', vertrauen:'niedrig', kosten:0, rolle:'Websuche bei Luecken (Nachschlagewerk)', holen:wikipediaSuche(laden, sprache) };
+  }
+  var API={ DIENSTE:DIENSTE, dienstUebersetzer:dienstUebersetzer, appKIUebersetzer:appKIUebersetzer, tavilySuche:tavilySuche, tavilyQuelle:tavilyQuelle, wikipediaSuche:wikipediaSuche, wikipediaQuelle:wikipediaQuelle };
   if(typeof module!=='undefined' && module.exports) module.exports=API; else window.OndoAnbieter=API;
 })();
