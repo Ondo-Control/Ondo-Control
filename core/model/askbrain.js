@@ -3,6 +3,8 @@
    - Provider-Register: eine Kette von Anbietern { name, uebersetzen(text) -> Rohtext }. Wer das Modell wechselt, tauscht den Anbieter.
      Kein anderes Modul ruft einen Anbieter direkt auf (Test t58 prueft das am Quelltext). Modul -> Core -> askBrain -> Anbieter -> Core -> Modul.
    - roh(): einfache Frage mit Zeitgrenze, einer Wiederholung bei 503 und Rueckfall auf den naechsten Anbieter.
+   - aufgabe(): der Aufgaben-Vertrag fuer feste Aufgaben (Plan, Programm, Uebersetzung, Formulierung, Regelzeile): der Core prueft die Antwort mit einem Pruefer,
+     fordert einmal mit dem gefundenen Mangel nach, faellt auf die naechste KI zurueck, lehnt am Ende ab. Alle Aufrufer ausser roh() gehen hierueber (Test t58).
    - fragen(): der Denk-Vertrag. Der Core baut die Anfrage (Aufgabe, Pflichtprozess Verstaendnis -> Datenlage -> Analyse -> interner Kritiker -> Risiko,
      Pflicht-Ausgabeformat, Regeln aus REGELN.md), prueft die Antwort maschinell (Pflichtfelder, Gegenargumente nicht leer, Vertrauensstufe mit Begruendung),
      fordert einmal nach, faellt sonst auf den naechsten Anbieter zurueck und lehnt am Ende ab.
@@ -55,6 +57,31 @@
       }catch(e){ bericht.push({ name:u.name, ergebnis:'ausgefallen: '+(e&&e.message||e) }); }
     }
     return null;
+  }
+
+  /* ---------- Aufgaben-Vertrag (Architektur Abschnitt 2, fuer feste Aufgaben) ----------
+     Plan, Programm, Uebersetzung, Formulierung, Regelzeile: Die KI soll hier nichts "begruenden", sondern ein festes Format liefern. Der Vertrag ist derselbe:
+     der Core baut den Auftrag, PRUEFT die Antwort maschinell (pruefer), fordert mit den gefundenen Maengeln EINMAL nach, faellt auf die naechste KI zurueck
+     und lehnt am Ende ab. pruefer(rohtext) -> { ok:true, wert } oder { ok:false, fehlt:[Text] }.
+     Rueckgabe { ok:true, roh, wert, name, nachgefordert } oder { ok:false, abgelehnt:true, gruende:[...] }. */
+  async function aufgabe(kette, auftrag, pruefer, o){
+    o=o||{}; var ms=o.ms||12000, bericht=o.bericht||[], reihe=reihenfolge(kette, o.ausser), gruende=[], aus=false;
+    function fehltText(p){ var f=p&&p.fehlt; return (Array.isArray(f)?f:[f||'Antwort nicht im geforderten Format']).filter(Boolean).join('; '); }
+    for(var i=0;i<reihe.length;i++){
+      var u=reihe[i];
+      try{
+        var roh=await einzeln(u, auftrag, ms, o.pause); roh=String(roh==null?'':roh);
+        var p=pruefer(roh), nach=false;
+        if(!(p&&p.ok)){
+          var f1=fehltText(p);
+          roh=await einzeln(u, auftrag+'\n\nDEINE LETZTE ANTWORT ERFUELLTE DEN AUFTRAG NICHT. Der Core hat gepruefte Maengel gefunden:\n- '+f1+'\nLetzte Antwort:\n'+roh.slice(0,2000)+'\nAntworte jetzt nur genau so, wie der Auftrag es verlangt.', ms, o.pause);
+          roh=String(roh==null?'':roh); p=pruefer(roh); nach=true;
+          if(!(p&&p.ok)){ gruende.push(u.name+': '+fehltText(p)); continue; }
+        }
+        return { ok:true, roh:roh, wert:p.wert, name:u.name, nachgefordert:nach };
+      }catch(e){ aus=true; gruende.push(u.name+': ausgefallen ('+(e&&e.message||e)+')'); bericht.push({ name:u.name, ergebnis:'ausgefallen: '+(e&&e.message||e) }); }
+    }
+    return { ok:false, abgelehnt:true, ausgefallen:aus, gruende:gruende.length?gruende:['keine KI in der Kette'] };
   }
 
   /* ---------- Denk-Vertrag ---------- */
@@ -195,6 +222,6 @@
     return { ok:false, abgelehnt:true, gruende:gruende.length?gruende:['keine KI in der Kette'] };
   }
 
-  return { STUFEN:STUFEN, mitZeit:mitZeit, einzeln:einzeln, roh:roh, reihenfolge:reihenfolge, vertragAuftrag:vertragAuftrag, antwortLesen:antwortLesen,
+  return { STUFEN:STUFEN, mitZeit:mitZeit, einzeln:einzeln, roh:roh, aufgabe:aufgabe, reihenfolge:reihenfolge, vertragAuftrag:vertragAuftrag, antwortLesen:antwortLesen,
            pruefenAntwort:pruefenAntwort, deckeln:deckeln, regelnPruefen:regelnPruefen, regelnText:regelnText, anzeigen:anzeigen, fragen:fragen, feldListe:feldListe };
 });

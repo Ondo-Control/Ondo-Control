@@ -59,12 +59,9 @@
   }
   async function formulieren(kette, ab, frage, fakten, ms, bericht){
     for(var i=ab;i<kette.length;i++){
-      try{
-        var roh=await AB.einzeln(kette[i], formulierungAuftrag(frage,fakten), ms);
-        var t=formulierungPruefen(roh,fakten);
-        if(t) return { text:t, name:kette[i].name };
-        bericht.push({ name:kette[i].name, ergebnis:'Formulierung verworfen (Zahl nicht aus den Fakten oder unbrauchbar)' });
-      }catch(e){ bericht.push({ name:kette[i].name, ergebnis:'Formulierung ausgefallen: '+(e&&e.message||e) }); }
+      var r=await AB.aufgabe([kette[i]], formulierungAuftrag(frage,fakten), function(t){ var x=formulierungPruefen(t,fakten); return x?{ ok:true, wert:x }:{ ok:false, fehlt:['Zahl nicht aus den Fakten oder Antwort unbrauchbar'] }; }, { ms:ms, bericht:bericht });
+      if(r.ok) return { text:r.wert, name:r.name };
+      if(!r.ausgefallen) bericht.push({ name:kette[i].name, ergebnis:'Formulierung verworfen (Zahl nicht aus den Fakten oder unbrauchbar)' });
     }
     return null;
   }
@@ -109,7 +106,7 @@
   /* Websuche: Treffer holen, KI formuliert nur daraus, der Core prueft die Quellen (denken.js: mindestens zwei verschiedene Webseiten,
      jede Zahl in mindestens zwei Treffern, sonst Vertrauen NIEDRIG). Rueckgabe { text, stufe, luecke } oder null. */
   async function websuche(text, suche, kette, ms, bericht){
-    return DK.sucheWeg(text, { ki:function(a, ausser){ return kiFrage(kette, a, ms, bericht, ausser); }, bericht:bericht, suche:suche, formulierungPruefen:formulierungPruefen, ms:ms });
+    return DK.sucheWeg(text, { ki:function(a, ausser, pr){ return kiFrage(kette, a, ms, bericht, ausser, pr); }, bericht:bericht, suche:suche, formulierungPruefen:formulierungPruefen, ms:ms });
   }
   /* Tavily: POST https://api.tavily.com/search, Schluessel im Kopf (Bearer). senden(url,kopf,koerper)->json wie bei den KI-Diensten. */
   function tavilySuche(senden, key){
@@ -120,7 +117,11 @@
   }
   /* Eine Anfrage an die Kette: der Reihe nach, bei 503 einmal wiederholen. ausser = Name einer KI, die nur zuletzt drankommt
      (zweiter, unabhaengiger Weg bei der Nachpruefung). Rueckgabe { roh, name } oder null. */
-  async function kiFrage(kette, auftrag, ms, bericht, ausser){ return AB.roh(kette, auftrag, { ms:ms, bericht:bericht, ausser:ausser }); }
+  async function kiFrage(kette, auftrag, ms, bericht, ausser, pruefer){
+    /* Aufgaben-Vertrag (askbrain.js): jede Antwort wird maschinell geprueft, einmal nachgefordert, sonst naechste KI. Ohne Pruefer gilt jede nicht leere Antwort. */
+    var r=await AB.aufgabe(kette, auftrag, pruefer||function(t){ return t.trim()?{ ok:true, wert:t }:{ ok:false, fehlt:['leere Antwort'] }; }, { ms:ms, bericht:bericht, ausser:ausser });
+    return r.ok?{ roh:r.roh, name:r.name, wert:r.wert }:null;
+  }
   /* Aufgabe fuer den Denk-Vertrag (askbrain.js): dieselben Regeln wie offenAuftrag, die Fakten kommen als Kontext. */
   function offenAufgabe(frage){
     return 'Beantworte die Frage des Nutzers selbst, wie in einem Gespraech, in einfachem Deutsch, hoechstens 5 Saetze im Feld ergebnis, beginne mit der direkten Antwort, in der Sprache des Nutzers. '+
@@ -156,9 +157,9 @@
     for(var i=0;i<kette.length;i++){
       var u=kette[i];
       try{
-        var roh=await AB.einzeln(u, offenAuftrag(text,fakten), ms);
-        var luecke=/^\s*KEINE_DATEN\b/.test(String(roh||''))&&!opt.gespraech, t=formulierungPruefen(String(roh||'').replace(/^\s*KEINE_DATEN\b[:.,;\s-]*/,''), fakten, true);
-        if(!t){ bericht.push({ name:u.name, ergebnis:'offene Antwort verworfen (Zahl nicht aus dem Wissen oder unbrauchbar)' }); continue; }
+        var ar=await AB.aufgabe([u], offenAuftrag(text,fakten), function(r0){ var x=formulierungPruefen(String(r0||'').replace(/^\s*KEINE_DATEN\b[:.,;\s-]*/,''), fakten, true); return x?{ ok:true, wert:x }:{ ok:false, fehlt:['Zahl nicht aus dem Wissen oder Antwort unbrauchbar'] }; }, { ms:ms, bericht:bericht });
+        if(!ar.ok){ if(!ar.ausgefallen) bericht.push({ name:u.name, ergebnis:'offene Antwort verworfen (Zahl nicht aus dem Wissen oder unbrauchbar)' }); continue; }
+        var roh=ar.roh, t=ar.wert, luecke=/^\s*KEINE_DATEN\b/.test(String(roh||''))&&!opt.gespraech;
         bericht.push({ name:u.name, ergebnis:luecke?'ok: Luecke':'ok: offen' });
         if(luecke && suche){ var w=await websuche(text, suche, kette, ms, bericht); if(w) return { text:w.text, name:u.name, luecke:w.luecke, stufe:w.stufe }; }
         return { text:t+'\n['+(luecke?'Luecke gemerkt: Das steht nicht in meinen Daten | ':'')+'beantwortet von '+u.name+' aus den Core-Daten, Zahlen geprueft'+(vertragsNotiz?' | OHNE erfuellten Denk-Vertrag, Vertrauen: NIEDRIG ('+vertragsNotiz+')':'')+']', name:u.name, luecke:luecke?{ frage:String(text).slice(0,300) }:null, stufe:vertragsNotiz?'NIEDRIG':undefined };
@@ -245,9 +246,9 @@
          (ausrechnen im abgeschotteten Bereich, nachschlagen, eigenes Wissen) und prueft das Ergebnis auf einem zweiten Weg nach. */
       if(opt.denken!==false && v.status!=='verstanden'){
         var dk=await DK.schleife(text, {
-          ki:function(a, ausser){ return kiFrage(kette, a, ms, bericht, ausser); }, bericht:bericht, suche:opt.suche, ms:ms,
+          ki:function(a, ausser, pr){ return kiFrage(kette, a, ms, bericht, ausser, pr); }, bericht:bericht, suche:opt.suche, ms:ms,
           laufen:opt.laufen, laufMs:opt.laufMs, jetzt:opt.jetzt, formulierungPruefen:formulierungPruefen,
-          formulieren:async function(fr, fakten){ var k=await kiFrage(kette, formulierungAuftrag(fr,fakten), ms, bericht, null); return k?formulierungPruefen(k.roh, fakten, true):null; }
+          formulieren:async function(fr, fakten){ var k=await kiFrage(kette, formulierungAuftrag(fr,fakten), ms, bericht, null, function(t){ var x=formulierungPruefen(t, fakten, true); return x?{ ok:true, wert:x }:{ ok:false, fehlt:['Zahl nicht aus den Fakten oder Antwort unbrauchbar (nur Text, keine Links, hoechstens 700 Zeichen)'] }; }); return k?k.wert:null; }
         });
         if(dk) return grundsatz({ text:dk.text, zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null }, art:'denken', bericht:bericht, formuliert:true, luecke:dk.luecke||null, vertrauen:dk.stufe, weg:dk.weg }, opt);
       }
@@ -262,8 +263,9 @@
     for(var i=0;i<kette.length;i++){
       var u=kette[i];
       try{
-        var roh=await AB.einzeln(u, auftrag(text), ms), g=pruefen(roh);
-        if(!g){ bericht.push({ name:u.name, ergebnis:'unbrauchbare Antwort' }); continue; }
+        var ur=await AB.aufgabe([u], auftrag(text), function(r0){ var x=pruefen(r0); return x?{ ok:true, wert:x }:{ ok:false, fehlt:['keine auswertbare Antwort im geforderten Format'] }; }, { ms:ms, bericht:bericht });
+        var g=ur.ok?ur.wert:null;
+        if(!g){ if(!ur.ausgefallen) bericht.push({ name:u.name, ergebnis:'unbrauchbare Antwort' }); continue; }
         if(g.art===null){ bericht.push({ name:u.name, ergebnis:'keine passende Frageart' }); break; }
         if(g.art==='stand' && v.slots.spiel) g.art='tipp';   /* Spielnummer in der Frage: gemeint ist der Tipp zu diesem Spiel */
         bericht.push({ name:u.name, ergebnis:'ok: '+g.art });

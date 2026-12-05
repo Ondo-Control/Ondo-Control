@@ -57,15 +57,23 @@
       return { ok:true, zeile:zeileText(d), art:d.art, geprueft:d.art!=='hinweis', erklaerung:erklaerung(d), von:'Core (ohne KI)', frei:t };
     }
     if(!kette||!kette.length) return { ok:false, grund:'Ohne KI kann ich eine Regel in freier Sprache nicht uebersetzen. Schreib sie in fester Form, zum Beispiel "Aktion strategie aendern: verboten".' };
-    var r=await AB.roh(kette, auftrag(t), { ms:o.ms, bericht:o.bericht, pause:o.pause });
-    if(!r) return { ok:false, grund:'Keine KI hat geantwortet.' };
-    var zeile=String(r.roh).split(/\r?\n/).map(function(x){ return x.trim(); }).filter(Boolean)[0]||'';
-    zeile=zeile.replace(/^[`"'„“]+|[`"'“”]+$/g,'').trim().replace(/^[-*]\s+/,'').replace(/^[`"'„“]+|[`"'“”]+$/g,'').trim();
+    var r=await AB.aufgabe(kette, auftrag(t), function(roh0){
+      var l0=zeileAus(roh0), z0=RG.eigeneZeile(l0);
+      if(!z0) return { ok:false, fehlt:['keine Regel in einer Form, die der Core kennt (genau eine Zeile)'] };
+      if(z0.fehler) return { ok:false, fehlt:['die Zeile ist ungueltig: '+z0.fehler] };
+      var p0=passt(z0, t); return p0?{ ok:false, fehlt:['die Zeile passt nicht zu Ondos Text: '+p0] }:{ ok:true, wert:l0 };
+    }, { ms:o.ms, bericht:o.bericht, pause:o.pause });
+    if(!r.ok) return { ok:false, grund:r.gruende&&r.gruende.length&&/ausgefallen|keine KI/.test(r.gruende.join(' '))&&!/Form|Zeile|Regel/.test(r.gruende.join(' '))?'Keine KI hat geantwortet.':'Die KI hat keine brauchbare Regel geliefert: '+r.gruende.join(' | ') };
+    var zeile=zeileAus(r.roh);
     var z=RG.eigeneZeile(zeile);
     if(!z) return { ok:false, grund:'Die KI hat keine Regel in einer Form geliefert, die der Core kennt.', roh:zeile };
     if(z.fehler) return { ok:false, grund:'Die Zeile ist ungueltig: '+z.fehler, roh:zeile };
     var p=passt(z, t); if(p) return { ok:false, grund:'Die Uebersetzung passt nicht zu deinem Text: '+p+'. Schreib die Zeile selbst oder formuliere um.', roh:zeile };
     return { ok:true, zeile:zeileText(z), art:z.art, geprueft:z.art!=='hinweis', erklaerung:erklaerung(z), von:r.name, frei:t };
+  }
+  function zeileAus(roh){
+    var zeile=String(roh==null?'':roh).split(/\r?\n/).map(function(x){ return x.trim(); }).filter(Boolean)[0]||'';
+    return zeile.replace(/^[`"'„“]+|[`"'“”]+$/g,'').trim().replace(/^[-*]\s+/,'').replace(/^[`"'„“]+|[`"'“”]+$/g,'').trim();
   }
   function pruefZeile(zeile){ var z=RG.eigeneZeile(zeile); if(!z) throw new Error('keine Regel in bekannter Form'); if(z.fehler) throw new Error(z.fehler); return z; }
   function kanonisch(zeile){ return zeileText(pruefZeile(String(zeile).replace(/^\s*[-*]\s+/,''))); }

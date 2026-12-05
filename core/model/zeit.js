@@ -197,7 +197,7 @@
   async function weg(frage, ctx){
     var jetzt=ctx.jetzt||new Date(), auftrag=uebersetzungsAuftrag(frage), k=[null,null], a=[null,null], i;
     for(i=0;i<2;i++){
-      try{ k[i]=await ctx.ki(auftrag, i===1&&k[0]?k[0].name:null); }catch(e){ k[i]=null; }
+      try{ k[i]=await ctx.ki(auftrag, i===1&&k[0]?k[0].name:null, function(t){ return pruefenAnfrage(t, frage)?{ ok:true, wert:null }:{ ok:false, fehlt:['nicht in der festen Form, oder eine Zahl/ein Datum steht nicht in der Frage'] }; }); }catch(e){ k[i]=null; }
       var nm='Zeit '+(i?'B':'A');
       if(!k[i]) ctx.bericht.push({ name:nm, ergebnis:'keine KI erreichbar' });
       else{ a[i]=pruefenAnfrage(k[i].roh, frage); ctx.bericht.push({ name:nm, ergebnis:k[i].name+': '+(a[i]?'ok':'Uebersetzung unbrauchbar (nicht in der festen Form oder Zahl/Datum nicht aus der Frage)') }); }

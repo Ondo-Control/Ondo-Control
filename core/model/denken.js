@@ -60,8 +60,8 @@
   }
   /* Ein Weg: KI schreibt Programm, Core fuehrt aus. ctx.ki(auftrag, ausser) -> { roh, name } | null */
   async function versuch(frage, variante, ctx, ausser){
-    var k; try{ k=await ctx.ki(programmAuftrag(frage,variante), ausser); }catch(e){ k=null; }
-    if(!k){ ctx.bericht.push({ name:'Weg '+variante, ergebnis:'keine KI erreichbar' }); return { ok:false, variante:variante }; }
+    var k; try{ k=await ctx.ki(programmAuftrag(frage,variante), ausser, function(t){ var c=codeAuszug(t); if(!c) return { ok:false, fehlt:['kein Programm gefunden (ein Codeblock mit dem Programm, das ein Objekt mit "antwort" zurueckgibt)'] }; var vf=(L&&L.vorpruefen)?L.vorpruefen(c):null; return vf?{ ok:false, fehlt:['das Programm verstoesst gegen die Regeln des abgeschotteten Bereichs: '+vf] }:{ ok:true, wert:c }; }); }catch(e){ k=null; }
+    if(!k){ ctx.bericht.push({ name:'Weg '+variante, ergebnis:'keine brauchbare Antwort (keine KI erreichbar oder das Programm erfuellt den Aufgaben-Vertrag nicht, auch nach einer Nachforderung: abgelehnt)' }); return { ok:false, variante:variante }; }
     var code=codeAuszug(k.roh);
     if(!code){ ctx.bericht.push({ name:'Weg '+variante, ergebnis:k.name+': kein Programm erhalten' }); return { ok:false, variante:variante, name:k.name }; }
     var r=await (ctx.laufen||L.laufen)(code, { ms:ctx.laufMs||3000 });
@@ -133,8 +133,8 @@
     var tr; try{ tr=await mitZeit(Promise.resolve(ctx.suche(frage)), ctx.ms||12000); }catch(e){ ctx.bericht.push({ name:'Websuche', ergebnis:'ausgefallen: '+(e&&e.message||e) }); return null; }
     if(!tr||!tr.length){ ctx.bericht.push({ name:'Websuche', ergebnis:'keine Treffer' }); return null; }
     var tt=trefferText(tr), k;
-    try{ k=await ctx.ki(sucheAuftrag(frage,tt), null); }catch(e){ k=null; }
-    if(!k){ ctx.bericht.push({ name:'Websuche', ergebnis:'Formulierung ausgefallen: keine KI erreichbar' }); return null; }
+    try{ k=await ctx.ki(sucheAuftrag(frage,tt), null, function(t){ if(/^\s*KEINE_DATEN\b/.test(t)) return { ok:true, wert:null }; var r0=String(t).replace(/\n?\s*QUELLEN\s*:\s*[\d,\s]*\s*$/i,''); return ctx.formulierungPruefen(r0, tt, true)?{ ok:true, wert:r0 }:{ ok:false, fehlt:['Zahl nicht aus den Treffern oder Antwort unbrauchbar (nur Text, keine Links); letzte Zeile "QUELLEN: 1,2"'] }; }); }catch(e){ k=null; }
+    if(!k){ ctx.bericht.push({ name:'Websuche', ergebnis:'Antwort verworfen: keine KI erreichbar, oder Zahl nicht aus den Treffern bzw. Aufgaben-Vertrag nicht erfuellt' }); return null; }
     var roh=String(k.roh==null?'':k.roh);
     if(/^\s*KEINE_DATEN\b/.test(roh)){ ctx.bericht.push({ name:'Websuche', ergebnis:'Treffer ohne Antwort' }); return null; }
     var qm=/\n?\s*QUELLEN\s*:\s*([\d,\s]*)\s*$/i.exec(roh), zit=[];
@@ -152,7 +152,7 @@
      ctx: { ki(auftrag, ausser)->{roh,name}|null, bericht:[], suche?, formulieren?(frage,fakten)->text|null, formulierungPruefen, laufen?, laufMs?, ms? }
      Rueckgabe: Ergebnis mit text/stufe/weg, oder null (dann antwortet der Core aus eigenem Wissen). */
   async function schleife(frage, ctx){
-    var k; try{ k=await ctx.ki(planAuftrag(frage), null); }catch(e){ k=null; }
+    var k; try{ k=await ctx.ki(planAuftrag(frage), null, function(t){ var q=planPruefen(t); return q?{ ok:true, wert:q }:{ ok:false, fehlt:['kein gueltiger Plan: die erste Zeile muss einer der erlaubten Wege sein'] }; }); }catch(e){ k=null; }
     var p=k?planPruefen(k.roh):null;
     if(!p){ ctx.bericht.push({ name:'Plan', ergebnis:k?'unbrauchbar, Core antwortet aus eigenem Wissen':'keine KI erreichbar' }); return null; }
     ctx.bericht.push({ name:'Plan', ergebnis:p.weg+(p.grund?' ('+p.grund+')':'') });

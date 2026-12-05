@@ -118,5 +118,32 @@ var P=0;   /* keine Wartezeit bei 503 in Tests */
   o=await K.frageStellenKI('Erzaehl mir etwas ueber dich',daten,null,[kp],{ offen:true, denken:false, immerKI:true, vertrag:false });
   t('Offene Frage: Schalter vertrag:false nimmt den alten Weg (1 Aufruf, kein Vertrag)', kp.n.c===1 && !/Denk-Vertrag/.test(o.text));
 
+  /* ---------- Aufgaben-Vertrag (Punkt 1, Architektur Abschnitt 2): feste Aufgaben mit maschineller Pruefung, Nachforderung, Rueckfall, Ablehnung ---------- */
+  var DK=require('../core/model/denken.js'), ZT=require('../core/model/zeit.js');
+  var nurZahl=function(x){ return /^\d+$/.test(x.trim())?{ ok:true, wert:Number(x) }:{ ok:false, fehlt:['nur eine Zahl, keine Worte'] }; };
+  var av=ki('AV',['Die Antwort ist wohl 42','42']), ar=await AB.aufgabe([av],'Gib eine Zahl',nurZahl,{ ms:1000, pause:P });
+  t('Aufgabe: erste Antwort mangelhaft -> EINE Nachforderung mit dem gefundenen Mangel, zweite Antwort gilt', ar.ok&&ar.wert===42&&ar.nachgefordert===true&&av.n.c===2&&/nur eine Zahl, keine Worte/.test(av.n.auftraege[1])&&/Die Antwort ist wohl 42/.test(av.n.auftraege[1]));
+  av=ki('AV',['gut: 7']); ar=await AB.aufgabe([av],'x',nurZahl,{ ms:1000, pause:P });
+  t('Aufgabe: bleibt auch die Nachforderung mangelhaft, ist es genau EIN zweiter Versuch, dann Ablehnung mit Grund', !ar.ok&&ar.abgelehnt===true&&av.n.c===2&&ar.gruende.length===1&&/nur eine Zahl/.test(ar.gruende[0])&&ar.ausgefallen===false);
+  var au1=ki('A1',['nein','nein']), au2=ki('A2',['5']); ar=await AB.aufgabe([au1,au2],'x',nurZahl,{ ms:1000, pause:P });
+  t('Aufgabe: Anbieter 1 erfuellt den Vertrag nie -> Rueckfall auf Anbieter 2', ar.ok&&ar.name==='A2'&&ar.wert===5&&au1.n.c===2&&au2.n.c===1);
+  au1=ki('A1',[new Error('HTTP 500')]); ar=await AB.aufgabe([au1],'x',nurZahl,{ ms:1000, bericht:bericht=[], pause:P });
+  t('Aufgabe: Ausfall (kein Mangel der Antwort) wird als Ausfall gemeldet, nicht nachgefordert', !ar.ok&&ar.ausgefallen===true&&au1.n.c===1&&/ausgefallen: HTTP 500/.test(bericht[0].ergebnis));
+  t('Aufgabe: ein Pruefer, der wirft, ist ein Ausfall und stuerzt nichts ab', await (async function(){ var r2=await AB.aufgabe([ki('Z',['1'])],'x',function(){ throw new Error('kaputt'); },{ ms:1000, pause:P }); return !r2.ok; })());
+  /* Gegenprobe am Quelltext: kein Modul fragt die Kette ohne Pruefer ("AB.roh(" / "AB.einzeln(" nur in askbrain.js), jede ctx.ki-Stelle uebergibt einen Pruefer */
+  var ohne=[]; ['core/model/sprache_ki.js','core/model/denken.js','core/model/zeit.js','core/model/regelschreiber.js'].forEach(function(f){
+    var src=fs.readFileSync(f,'utf8'); if(/\bAB\.(roh|einzeln)\(/.test(src)) ohne.push(f+': AB.roh/einzeln');
+    var re=/ctx\.ki\(([^;]*?)\);/g, m; while((m=re.exec(src))){ if(!/function\(/.test(m[1])) ohne.push(f+': ctx.ki ohne Pruefer'); }
+  });
+  t('Architektur: Plan, Programm, Zeit-Uebersetzung, Suche, Formulierung und Regelzeile laufen alle ueber den Aufgaben-Vertrag ('+(ohne.join(', ')||'ok')+')', ohne.length===0);
+  /* Wirkung: ein Programm-Weg, dessen KI erst Prosa und erst nach der Nachforderung ein Programm liefert, gelingt jetzt (vorher: "kein Programm erhalten") */
+  var prog=ki('G',['Hier waere die Loesung, aber ich schreibe sie nicht als Programm.','```js\nreturn {antwort: 1+1};\n```']), kette2=[prog], ber2=[];
+  var pw=await DK.programmWeg('Was ist eins plus eins?',{ ki:function(a,ausser,pr){ return AB.aufgabe(kette2,a,pr,{ ms:1000, bericht:ber2, ausser:ausser, pause:P }).then(function(x){ return x.ok?{ roh:x.roh, name:x.name }:null; }); }, bericht:ber2, laufMs:3000 });
+  t('Programm-Weg: Prosa statt Programm -> Nachforderung nennt den Mangel, danach laeuft das Programm', !!pw && prog.n.c>=2 && /kein return/.test(prog.n.auftraege[1]));
+  /* Programm mit verbotenem Wort wird vom Vertrag schon vor dem Lauf abgewiesen und nachgefordert */
+  var prog2=ki('G',['```js\nreturn {antwort: fetch("http://x")};\n```','```js\nreturn {antwort: 2};\n```']), ber3=[];
+  pw=await DK.programmWeg('Was ist eins plus eins?',{ ki:function(a,ausser,pr){ return AB.aufgabe([prog2],a,pr,{ ms:1000, bericht:ber3, ausser:ausser, pause:P }).then(function(x){ return x.ok?{ roh:x.roh, name:x.name }:null; }); }, bericht:ber3, laufMs:3000 });
+  t('Programm-Weg: verbotenes Wort -> der Vertrag weist es mit Begruendung ab, die Nachforderung liefert ein sauberes Programm', !!pw && /abgeschotteten Bereich/.test(prog2.n.auftraege[1]));
+
   console.log('\n'+ok+' bestanden, '+bad+' fehlgeschlagen'); process.exit(bad?1:0);
 })();

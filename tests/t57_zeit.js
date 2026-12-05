@@ -88,7 +88,7 @@ function isoD(c){ return c.y+'-'+p2(c.m)+'-'+p2(c.d); }
   t('Weg: zwei verschiedene Uebersetzer, gleiches Verstaendnis -> Antwort vom Core, Vertrauen HOCH', r.art==='denken' && r.vertrauen==='HOCH' && /Donnerstag, 30\. August 2029, 06:00 Uhr/.test(r.text) && /Vertrauen: HOCH/.test(r.text) && /Verstanden als: heute \+ 1000 Tage \+ 6 Stunden/.test(r.text) && /ohne KI/.test(r.text));
   t('Weg: Plan 1 Aufruf, jede KI uebersetzt einmal, KEINE Formulierung (3 statt 4 Aufrufe)', k1.n.c===2 && k2.n.c===1);
   r=await K.frageStellenKI(FR,daten,null,[kiA('KI-1',GUT),kiA('KI-2',GUT.replace('1000','999'))],opt());
-  t('Weg: ein Uebersetzer erfindet eine Zahl -> verworfen, es bleibt Vertrauen MITTEL mit Begruendung', /Vertrauen: MITTEL/.test(r.text) && /Donnerstag, 30\. August 2029/.test(r.text) && /nur ein Uebersetzer/.test(r.text));
+  t('Weg: ein Uebersetzer erfindet eine Zahl -> Vertrag weist es ab, eine Nachforderung, dann Rueckfall auf die andere KI: Ergebnis kommt, aber nur MITTEL, weil beide Uebersetzungen von derselben KI stammen', /Vertrauen: MITTEL/.test(r.text) && /Donnerstag, 30\. August 2029/.test(r.text) && /derselben KI/.test(r.text) && !/HOCH/.test(r.text));
   r=await K.frageStellenKI(FR,daten,null,[kiA('KI-1',GUT),kiA('KI-2',GUT.replace('"anzahl":6','"anzahl":6').replace('stunden','minuten'))],opt());
   t('Weg: zwei gueltige, aber verschiedene Verstaendnisse (6 Stunden vs 6 Minuten) -> keine Antwort, NIEDRIG, beide gezeigt, Luecke', /Ich bin nicht sicher/.test(r.text) && /Vertrauen: NIEDRIG/.test(r.text) && !/August 2029/.test(r.text) && /6 Stunden/.test(r.text) && /6 Minuten/.test(r.text) && !!r.luecke);
   r=await K.frageStellenKI(FR,daten,null,[kiA('KI-1',GUT)],opt());
