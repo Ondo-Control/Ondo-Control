@@ -61,5 +61,36 @@ function wirft(f){ try{ f(); return null; }catch(e){ return String(e.message); }
   t('Browser-Adapter: localStorage-artiger Speicher, Schluessel mit Vorsatz, Wiederlesen', GD.neu(GD.webAdapter(ls), uhr).lesen('erfahrung').length===1 && GD.webAdapter(ls).schluessel().length===1);
   var kaputt=GD.speicherAdapter(); kaputt.schreiben('eintraege','{nix'); t('Beschaedigter Speicher: sichtbarer Fehler statt stillem Leeren', /beschaedigt/.test(wirft(function(){ GD.neu(kaputt, uhr).lesen(); })));
 
+  /* ---------- Websuche ueber das Quellen-Register (Punkt 3) ---------- */
+  var K=require('../core/model/sprache_ki.js'), AN=require('../core/model/anbieter.js');
+  var daten={ tipps:{ '1':{ p:[0.5,0.3,0.2], namen:'A - B' } } };
+  var tr=[{ titel:'Wetter Berlin', url:'https://example.org/w', text:'Morgen 5 Grad und Regen in Berlin.' },{ titel:'Wetter', url:'https://example.net/b', text:'Berlin: 5 Grad, Regen.' }];
+  var kiW={ name:'x', uebersetzen:async function(a){ return /Treffer einer Websuche/.test(a)?'Morgen sind es 5 Grad und es regnet.\nQUELLEN: 1,2':'KEINE_DATEN Nicht gemessen.'; } };
+  var frageW=function(opt){ return K.frageStellenKI('Wie wird das Wetter morgen?',daten,null,[kiW],Object.assign({ offen:true },opt)); };
+  var q1=QR.neu().eintragen({ name:'Tavily', typ:'websuche', vertrauen:'mittel', kosten:1, holen:async function(){ throw new Error('HTTP 432 Kontingent leer'); } })
+    .eintragen({ name:'Zweite', typ:'websuche', vertrauen:'niedrig', kosten:0, holen:async function(){ return tr; } });
+  var w=await frageW({ quellen:q1 });
+  t('Websuche: faellt die erste Quelle aus, antwortet die naechste; Herkunft und Ausfall stehen im Bericht', /5 Grad/.test(w.text) && w.bericht.some(function(b){ return b.name==='Quellen-Register' && /Herkunft Zweite/.test(b.ergebnis) && /Tavily: ausgefallen: HTTP 432/.test(b.ergebnis); }));
+  var q2=QR.neu().eintragen({ name:'Teuer', vertrauen:'niedrig', kosten:5, holen:async function(){ return tr; } }).eintragen({ name:'Gut', vertrauen:'mittel', kosten:1, holen:async function(){ return tr; } });
+  w=await frageW({ quellen:q2 });
+  t('Websuche: das Register fragt die Quelle mit dem hoeheren Vertrauen zuerst', w.bericht.some(function(b){ return b.name==='Quellen-Register' && /Herkunft Gut/.test(b.ergebnis) && !/Teuer/.test(b.ergebnis); }));
+  w=await frageW({ suche:async function(){ return tr; } });
+  t('Websuche: ein alter opt.suche wird als einzige Quelle ins Register eingetragen (immer ueber das Register)', /5 Grad/.test(w.text) && w.bericht.some(function(b){ return b.name==='Quellen-Register' && /Herkunft Websuche/.test(b.ergebnis); }));
+  var q3=QR.neu().eintragen({ name:'Leer', vertrauen:'mittel', kosten:0, holen:async function(){ return []; } });
+  w=await frageW({ quellen:q3 });
+  t('Websuche: liefert keine Quelle etwas, steht jeder Versuch im Bericht und der Core antwortet ehrlich ohne Treffer-Antwort', !/5 Grad/.test(w.text) && w.bericht.some(function(b){ return b.name==='Quellen-Register' && /keine Quelle lieferte etwas \(Leer: leer\)/.test(b.ergebnis); }));
+  var q4=QR.neu().eintragen({ name:'Aus', vertrauen:'mittel', kosten:0, holen:async function(){ throw new Error('HTTP 401'); } });
+  w=await frageW({ quellen:q4 });
+  t('Websuche: fallen ALLE Quellen aus, meldet der Core einen Ausfall (mit Grund), nicht "keine Treffer"', w.bericht.some(function(b){ return b.name==='Websuche' && /ausgefallen: Aus ausgefallen: HTTP 401/.test(b.ergebnis); }));
+  w=await frageW({ quellen:QR.neu() });
+  t('Websuche: ein leeres Register startet keine Suche (wie ohne Schluessel)', !w.bericht.some(function(b){ return b.name==='Quellen-Register' || b.name==='Websuche'; }));
+  /* Anbieter getrennt von der Sprach-Schicht */
+  var src=fs.readFileSync('core/model/sprache_ki.js','utf8'), html=fs.readFileSync('core/sprechen.html','utf8');
+  t('Anbieter: die Dienst-Adressen stehen nur in anbieter.js, nicht mehr in der Sprach-Schicht', !/generativelanguage|api\.groq|openrouter\.ai\/api|api\.tavily/.test(src) && /generativelanguage/.test(fs.readFileSync('core/model/anbieter.js','utf8')) && K.DIENSTE===AN.DIENSTE);
+  t('Anbieter: die Seite laedt anbieter.js und quellenregister.js vor der Sprach-Schicht', html.indexOf('model/anbieter.js')>0 && html.indexOf('model/quellenregister.js')>0 && html.indexOf('model/anbieter.js')<html.indexOf('model/sprache_ki.js') && html.indexOf('model/quellenregister.js')<html.indexOf('model/sprache_ki.js') && /tavilyQuelle/.test(html));
+  var gesendet=[], tq=AN.tavilyQuelle(async function(u,k,b){ gesendet.push([u,k,b]); return { results:[{ title:'T', url:'https://a.de', content:'Inhalt' }] }; },'KEY');
+  var tg=await tq.holen('Frage');
+  t('Tavily-Quelle: Vertrauen mittel, Kosten 1, Treffer im Register-Format, Schluessel nur im Kopf', tq.vertrauen==='mittel' && tq.kosten===1 && tg[0].titel==='T' && tg[0].text==='Inhalt' && gesendet[0][1].authorization==='Bearer KEY' && JSON.stringify(gesendet[0][2]).indexOf('KEY')<0);
+
   console.log('\n'+ok+' bestanden, '+bad+' fehlgeschlagen'); process.exit(bad?1:0);
 })();

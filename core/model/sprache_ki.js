@@ -12,6 +12,8 @@
   var RS=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./regelschreiber.js'):window.OndoRegelschreiber;
   var GR=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./grundsaetze.js'):window.OndoGrundsaetze;
   var AB=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./askbrain.js'):window.OndoAskBrain;   /* die EINE Tuer zur KI (Architektur Abschnitt 0): nur askbrain.js ruft einen Anbieter auf */
+  var AN=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./anbieter.js'):window.OndoAnbieter;   /* Adressen der Dienste und Suchquellen */
+  var QR=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./quellenregister.js'):window.OndoQuellenRegister;   /* Data Layer (Architektur Abschnitt 6) */
   /* Grundsatz-Pruefung (Ondo 4.12.): Antworten, die eine KI beigesteuert hat (Denkschleife, offene Frage, Websuche), werden maschinell gegen das
      Verzeichnis eigener Grundsaetze gehalten (grundsaetze.js). Verstoss: deutliche Warnung vorweg, Vertrauen NIEDRIG. Hinweis: Zeile darunter. */
   function grundsatz(r, opt){
@@ -109,13 +111,6 @@
   async function websuche(text, suche, kette, ms, bericht){
     return DK.sucheWeg(text, { ki:function(a, ausser, pr){ return kiFrage(kette, a, ms, bericht, ausser, pr); }, bericht:bericht, suche:suche, formulierungPruefen:formulierungPruefen, ms:ms });
   }
-  /* Tavily: POST https://api.tavily.com/search, Schluessel im Kopf (Bearer). senden(url,kopf,koerper)->json wie bei den KI-Diensten. */
-  function tavilySuche(senden, key){
-    return async function(frage){
-      var j=await senden('https://api.tavily.com/search', { 'content-type':'application/json', authorization:'Bearer '+key }, { query:String(frage).slice(0,300), max_results:4, search_depth:'basic' });
-      return ((j&&j.results)||[]).map(function(x){ return { titel:x.title, url:x.url, text:x.content }; });
-    };
-  }
   /* Eine Anfrage an die Kette: der Reihe nach, bei 503 einmal wiederholen. ausser = Name einer KI, die nur zuletzt drankommt
      (zweiter, unabhaengiger Weg bei der Nachpruefung). Rueckgabe { roh, name } oder null. */
   async function kiFrage(kette, auftrag, ms, bericht, ausser, pruefer){
@@ -212,8 +207,27 @@
     }
     return null;
   }
+  /* Websuche ueber das Quellen-Register (Architektur Abschnitt 6): Quellen in Vertrauens-, dann Kosten-Reihenfolge, Rueckfall bei Ausfall oder leerem Ergebnis,
+     Herkunft und jeder Versuch stehen im Bericht. Rueckgabe: Funktion frage -> Treffer (leer, wenn keine Quelle etwas liefert). */
+  function registerSuche(reg, bericht){
+    var f=async function(frage){
+      var r=await reg.holen(frage, {});
+      var versuche=r.versucht.map(function(v){ return v.name+': '+v.ergebnis; }).join(' | ');
+      bericht.push({ name:'Quellen-Register', ergebnis:r.ok?('Herkunft '+r.herkunft+' (Vertrauen '+r.vertrauen+', Kosten '+r.kosten+')'+(r.versucht.length>1?' nach: '+versuche:'')):('keine Quelle lieferte etwas ('+(versuche||'keine Quelle eingetragen')+')') });
+      if(r.ok) return r.daten;
+      var aus=r.versucht.filter(function(v){ return /^ausgefallen/.test(v.ergebnis); });
+      if(aus.length && aus.length===r.versucht.length) throw new Error(aus.map(function(v){ return v.name+' '+v.ergebnis; }).join(' | '));   /* alle Quellen ausgefallen: als Ausfall melden, nicht als "keine Treffer" */
+      return [];
+    };
+    f.ueberRegister=true; return f;
+  }
   async function frageStellenKI(text, daten, zustand, kette, opt){
     opt=Object.assign({}, opt||{}); var ms=opt.timeoutMs||12000, bericht=[];
+    /* Websuche immer ueber das Quellen-Register: opt.quellen (ein Register) oder, wie bisher, opt.suche (wird als einzige Quelle eingetragen) */
+    if(QR && !(opt.suche&&opt.suche.ueberRegister)){
+      var rg=opt.quellen||(opt.suche?QR.neu().eintragen({ name:'Websuche', typ:'websuche', vertrauen:'mittel', kosten:0, rolle:'Websuche bei Luecken', holen:opt.suche }):null);
+      if(rg && rg.liste().length) opt.suche=registerSuche(rg, bericht); else delete opt.suche;
+    }
     zustand=zustand||{ lexikon:S.neuesLexikon(), offen:null };
     /* Denkmodus waehlen (Architektur Abschnitt 2 und 7): "Tiefenanalyse: <Frage>" = mindestens zwei Perspektiven, "Entscheidung: <Frage>" = Pflichtfelder
        Empfehlung, Begruendung, Chance, Risiko, Alternativen, Quellenlage. Beides laeuft ueber den Denk-Vertrag der offenen Frage, nicht ueber die Denkschleife. */
@@ -287,23 +301,6 @@
     }
     var r2=S.frageStellen(text, daten, zustand); r2.bericht=bericht; return r2;
   }
-  /* Adapter fuer Dienste mit OpenAI-kompatibler Schnittstelle. senden(url, kopf, koerper) -> geparste JSON-Antwort
-     (in der Seite: fetch, in Tests: Attrappe). Google live getestet 3.12.2026 (Modell gemini-3.5-flash-lite, gemini-2.5-flash ist fuer neue Nutzer gesperrt); Groq/OpenRouter-Modellnamen NICHT getestet; Browser-Zugriff (CORS) aller drei per Vorabfrage bestaetigt.
-     GitHub Models ist seit 30.7.2026 eingestellt und deshalb entfernt. */
-  var DIENSTE={
-    google:{ name:'Google Gemini', url:'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', modell:'gemini-3.5-flash-lite' },
-    groq:{ name:'Groq', url:'https://api.groq.com/openai/v1/chat/completions', modell:'openai/gpt-oss-20b' },
-    openrouter:{ name:'OpenRouter', url:'https://openrouter.ai/api/v1/chat/completions', modell:'openrouter/free' }
-  };
-  function dienstUebersetzer(dienst, senden, token, modell){
-    var d=DIENSTE[dienst]; if(!d) throw new Error('unbekannter Dienst: '+dienst);
-    return { name:d.name, uebersetzen:async function(t){
-      var a=await senden(d.url, { Authorization:'Bearer '+token, 'Content-Type':'application/json' },
-        { model:modell||d.modell, temperature:0, messages:[{ role:'user', content:t }] });
-      var c=a&&a.choices&&a.choices[0]&&a.choices[0].message&&a.choices[0].message.content; if(typeof c!=='string') throw new Error('Antwort ohne Text'); return c; } };
-  }
-  /* KI in der App: die App reicht eine Funktion text -> Rohtext herein (ihr eigener Aufruf mit eigenem Schluessel) */
-  function appKIUebersetzer(name, aufruf){ return { name:name||'KI in der App', uebersetzen:aufruf }; }
-  var API={ formulierungPruefen:formulierungPruefen, frageOffen:frageOffen, wissen:wissen, auftrag:auftrag, pruefen:pruefen, frageStellenKI:frageStellenKI, dienstUebersetzer:dienstUebersetzer, DIENSTE:DIENSTE, appKIUebersetzer:appKIUebersetzer, tavilySuche:tavilySuche };
+  var API={ formulierungPruefen:formulierungPruefen, frageOffen:frageOffen, wissen:wissen, auftrag:auftrag, pruefen:pruefen, frageStellenKI:frageStellenKI, dienstUebersetzer:AN.dienstUebersetzer, DIENSTE:AN.DIENSTE, appKIUebersetzer:AN.appKIUebersetzer, tavilySuche:AN.tavilySuche, tavilyQuelle:AN.tavilyQuelle, registerSuche:registerSuche };
   if(typeof module!=='undefined' && module.exports) module.exports=API; else window.OndoSpracheKI=API;
 })();
