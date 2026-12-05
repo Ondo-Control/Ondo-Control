@@ -182,6 +182,34 @@
     }
     return { hinweise:hinweise, freigabeNoetig:freigabe, aktionVerboten:verboten };
   }
+  /* Nachpruefung durch den Core auf einem ZWEITEN Weg (Architektur Abschnitt 3): Nur wenn die KI HOCH behauptet und der Core es wegen fehlender Nachpruefung auf MITTEL gedeckelt hat,
+     fragt der Core eine ANDERE KI nach demselben Vertrag und vergleicht selbst: dieselben Zahlen (mindestens eine) und dieselbe Aktion -> HOCH ist erlaubt. Verschieden -> NIEDRIG
+     (meine zwei Wege widersprechen sich). Ohne Zahlen kann der Core Text nicht selbst vergleichen: dann bleibt es bei MITTEL. Keine zweite KI oder Vertrag nicht erfuellt: MITTEL, Grund genannt.
+     Rueckgabe { gemacht, ergebnis:'bestaetigt'|'widerspruch', grund }. Veraendert a. */
+  function zahlenMenge(a){
+    var t=[a.ergebnis,a.empfehlung].filter(function(s){ return typeof s==='string'; }).join(' '), o={};
+    (t.match(/\d+(?:[.,]\d+)?/g)||[]).forEach(function(z){ o[z.replace(',','.')]=1; });
+    return Object.keys(o).sort();
+  }
+  function aktionNorm(a){ return nichtLeer(a.aktion)?String(a.aktion).trim().toLowerCase():''; }
+  async function nachpruefen(kette, anf, a, name, o){
+    if(!a||a.vertrauenKI!=='HOCH'||a.vertrauen==='HOCH'||a.nachgeprueft) return { gemacht:false, grund:'nicht noetig' };
+    var za=zahlenMenge(a); if(!za.length) return { gemacht:false, grund:'keine Zahlen: Text kann der Core nicht selbst vergleichen' };
+    var andere=(kette||[]).filter(function(u){ return u.name!==name; });
+    if(!andere.length) return { gemacht:false, grund:'keine zweite KI in der Kette' };
+    var v2=await fragen(andere, Object.assign({}, anf, { nachgeprueft:false }), o);
+    if(!v2.ok) return { gemacht:false, grund:'keine zweite KI hat den Vertrag erfuellt' };
+    var zb=zahlenMenge(v2.antwort), gleich=(za.join('|')===zb.join('|')&&aktionNorm(a)===aktionNorm(v2.antwort));
+    if(gleich){
+      a.vertrauen='HOCH'; a.nachgeprueft=true;
+      a.vertrauenGruende=a.vertrauenGruende.filter(function(g){ return !/^- nur eine KI, vom Core nicht auf einem zweiten Weg/.test(g); });
+      a.vertrauenGruende.push('+ zweite KI ('+v2.name+') hat unabhaengig nach demselben Vertrag geantwortet und nennt dieselben Zahlen'+(aktionNorm(a)?' und dieselbe Aktion':'')+' (vom Core verglichen)');
+      return { gemacht:true, ergebnis:'bestaetigt', name:v2.name };
+    }
+    a.vertrauen='NIEDRIG';
+    a.vertrauenGruende.push('- meine zwei Wege widersprechen sich: '+name+' nennt '+(za.join(', ')||'keine Zahl')+', '+v2.name+' nennt '+(zb.join(', ')||'keine Zahl')+(aktionNorm(a)!==aktionNorm(v2.antwort)?' (und eine andere Aktion)':''));
+    return { gemacht:true, ergebnis:'widerspruch', name:v2.name };
+  }
   /* Antwort fuer den Menschen: Ergebnis, Vertrauensstufe mit Begruendungszeilen, Gegenargumente, Risiken */
   function anzeigen(a){
     var z=[a.ergebnis];
@@ -212,7 +240,7 @@
         if(!pr.ok){ var g=u.name+': Vertrag nicht erfuellt ('+pr.fehlt.join('; ')+')'; gruende.push(g); bericht.push({ name:u.name, ergebnis:'Vertrag nicht erfuellt nach Nachforderung: '+pr.fehlt.join('; ') }); continue; }
         var d=deckeln(ob, anf), rp=regelnPruefen(ob, anf.regelwerte, anf.eigene);
         var a={ ergebnis:ob.ergebnis.trim(), fakten:ob.fakten, annahmen:ob.annahmen, gegenargumente:ob.gegenargumente, risiken:ob.risiken, quellen:ob.quellen,
-          vertrauen:d.stufe, vertrauenGruende:d.gruende, perspektiven:ob.perspektiven||null, einsatz:(ob.einsatz!=null&&String(ob.einsatz).trim()!=='')?ob.einsatz:null, aktion:nichtLeer(ob.aktion)?ob.aktion:null,
+          vertrauen:d.stufe, vertrauenKI:ob.vertrauen, nachgeprueft:!!anf.nachgeprueft, vertrauenGruende:d.gruende, perspektiven:ob.perspektiven||null, einsatz:(ob.einsatz!=null&&String(ob.einsatz).trim()!=='')?ob.einsatz:null, aktion:nichtLeer(ob.aktion)?ob.aktion:null,
           regelHinweise:rp.hinweise, freigabeNoetig:rp.freigabeNoetig, aktionVerboten:rp.aktionVerboten, nachgefordert:versuch>0 };
         if(anf.art==='entscheidung'){ a.empfehlung=ob.empfehlung; a.begruendung=ob.begruendung; a.chance=ob.chance; a.alternativen=ob.alternativen; a.quellenlage=ob.quellenlage; }
         bericht.push({ name:u.name, ergebnis:'Vertrag erfuellt'+(versuch>0?' (nach Nachforderung)':'') });
@@ -223,5 +251,5 @@
   }
 
   return { STUFEN:STUFEN, mitZeit:mitZeit, einzeln:einzeln, roh:roh, aufgabe:aufgabe, reihenfolge:reihenfolge, vertragAuftrag:vertragAuftrag, antwortLesen:antwortLesen,
-           pruefenAntwort:pruefenAntwort, deckeln:deckeln, regelnPruefen:regelnPruefen, regelnText:regelnText, anzeigen:anzeigen, fragen:fragen, feldListe:feldListe };
+           pruefenAntwort:pruefenAntwort, deckeln:deckeln, regelnPruefen:regelnPruefen, regelnText:regelnText, anzeigen:anzeigen, fragen:fragen, nachpruefen:nachpruefen, zahlenMenge:zahlenMenge, feldListe:feldListe };
 });

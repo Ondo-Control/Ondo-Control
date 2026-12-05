@@ -145,5 +145,41 @@ var P=0;   /* keine Wartezeit bei 503 in Tests */
   pw=await DK.programmWeg('Was ist eins plus eins?',{ ki:function(a,ausser,pr){ return AB.aufgabe([prog2],a,pr,{ ms:1000, bericht:ber3, ausser:ausser, pause:P }).then(function(x){ return x.ok?{ roh:x.roh, name:x.name }:null; }); }, bericht:ber3, laufMs:3000 });
   t('Programm-Weg: verbotenes Wort -> der Vertrag weist es mit Begruendung ab, die Nachforderung liefert ein sauberes Programm', !!pw && /abgeschotteten Bereich/.test(prog2.n.auftraege[1]));
 
+  /* ---------- Nachpruefung durch den Core auf einem zweiten Weg (Punkt 2, Architektur Abschnitt 3) ---------- */
+  var d3={ tipps:{ '1':{ p:[0.5,0.3,0.2], namen:'A - B' },'2':{ p:[0.4,0.3,0.3], namen:'C - D' },'3':{ p:[0.4,0.3,0.3], namen:'E - F' } } };
+  var FR3='Erzaehl mir etwas ueber dich', E3='Ich bin der Ondo Core mit 3 Tipps.', O3={ offen:true, denken:false, immerKI:true };
+  var hoch=function(e,x){ return gut(Object.assign({ ergebnis:e, vertrauen:'HOCH', vertrauen_gruende:['+ steht im Kontext','- keine'] }, x||{})); };
+  var n1=ki('N1',[hoch(E3)]), n2=ki('N2',[hoch(E3)]);
+  o=await K.frageStellenKI(FR3,d3,null,[n1,n2],O3);
+  t('Nachpruefung: KI sagt HOCH, eine andere KI nennt dieselben Zahlen -> der Core erlaubt HOCH mit Begruendung', o.vertrauen==='HOCH' && /Vertrauen: HOCH/.test(o.text) && /zweite KI \(N2\)/.test(o.text) && !/nur eine KI, vom Core nicht/.test(o.text) && n2.n.c===1);
+  n1=ki('N1',[hoch(E3)]); n2=ki('N2',[hoch('Ich bin der Ondo Core mit 2 Tipps.')]);
+  o=await K.frageStellenKI(FR3,d3,null,[n1,n2],O3);
+  t('Nachpruefung: die andere KI nennt andere Zahlen -> NIEDRIG, "meine zwei Wege widersprechen sich"', o.vertrauen==='NIEDRIG' && /zwei Wege widersprechen sich/.test(o.text) && !/unabhaengig nach demselben Vertrag/.test(o.text));
+  n1=ki('N1',[hoch(E3)]); n2=ki('N2',[hoch(E3,{ aktion:'wette platzieren' })]);
+  o=await K.frageStellenKI(FR3,d3,null,[n1,n2],O3);
+  t('Nachpruefung: gleiche Zahlen, aber die andere KI schlaegt eine Aktion vor -> NIEDRIG (anderes Ergebnis)', o.vertrauen==='NIEDRIG' && /andere Aktion/.test(o.text));
+  n1=ki('N1',[hoch('Ich bin der Ondo Core.')]); n2=ki('N2',[hoch('Ich bin der Ondo Core.')]);
+  o=await K.frageStellenKI(FR3,d3,null,[n1,n2],O3);
+  t('Nachpruefung: ohne Zahlen kann der Core nicht vergleichen -> bleibt MITTEL, die zweite KI wird gar nicht gefragt', o.vertrauen==='MITTEL' && n2.n.c===0 && /nur eine KI, vom Core nicht/.test(o.text));
+  n1=ki('N1',[hoch(E3)]);
+  o=await K.frageStellenKI(FR3,d3,null,[n1],O3);
+  t('Nachpruefung: nur eine KI in der Kette -> MITTEL', o.vertrauen==='MITTEL' && n1.n.c===1);
+  n1=ki('N1',[gut({ ergebnis:E3 })]); n2=ki('N2',[hoch(E3)]);
+  o=await K.frageStellenKI(FR3,d3,null,[n1,n2],O3);
+  t('Nachpruefung: sagt die KI selbst nur MITTEL, gibt es keinen zweiten Aufruf (Kosten sparen)', o.vertrauen==='MITTEL' && n2.n.c===0);
+  n1=ki('N1',[hoch(E3)]); n2=ki('N2',[hoch(E3)]);
+  o=await K.frageStellenKI(FR3,d3,null,[n1,n2],Object.assign({ nachpruefen:false },O3));
+  t('Nachpruefung: Schalter nachpruefen:false -> kein zweiter Aufruf, MITTEL', o.vertrauen==='MITTEL' && n2.n.c===0);
+  n1=ki('N1',[hoch(E3)]); n2=ki('N2',['kein JSON','weiter kein JSON']);
+  o=await K.frageStellenKI(FR3,d3,null,[n1,n2],O3);
+  t('Nachpruefung: die zweite KI erfuellt den Vertrag nicht -> MITTEL (nie HOCH ohne Bestaetigung)', o.vertrauen==='MITTEL' && !/unabhaengig nach demselben Vertrag/.test(o.text));
+  n1=ki('N1',[hoch(E3)]); n2=ki('N2',[hoch(E3)]);
+  o=await K.frageStellenKI(FR3,d3,null,[n1,n2],Object.assign({ gespraech:true },O3));
+  t('Nachpruefung: Gespraechsantworten werden nicht nachgeprueft (kurz, kein zweiter Aufruf)', n2.n.c===0);
+  t('Nachpruefung: Zahlenmenge ist unabhaengig von Komma/Punkt und Reihenfolge', JSON.stringify(AB.zahlenMenge({ ergebnis:'0,5 und 3, dann 0.5' }))===JSON.stringify(['0.5','3']));
+  var ua={ ergebnis:'3 Tipps', vertrauen:'MITTEL', vertrauenKI:'HOCH', nachgeprueft:false, vertrauenGruende:['+ x'], aktion:null };
+  var un=await AB.nachpruefen([ki('N1',['x']),ki('N2',['kein JSON','kein JSON'])], { aufgabe:'x', kontext:'k' }, ua, 'N1', { ms:1000, pause:P });
+  t('Nachpruefung (direkt): zweite KI ohne Vertrag -> gemacht:false mit Grund, die Antwort bleibt unveraendert', un.gemacht===false && /Vertrag/.test(un.grund) && ua.vertrauen==='MITTEL' && ua.vertrauenGruende.length===1);
+
   console.log('\n'+ok+' bestanden, '+bad+' fehlgeschlagen'); process.exit(bad?1:0);
 })();

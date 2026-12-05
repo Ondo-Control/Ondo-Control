@@ -85,6 +85,7 @@
     'Rechenaufgaben rechne ich selbst, ohne KI und exakt: Grundrechenarten, Klammern, Potenzen, Wurzeln, Prozent, Fakultaet, Logarithmus, Winkelfunktionen, auch mit sehr grossen ganzen Zahlen und Bruechen. '+
     'Datum, Wochentag, Tage/Wochen/Monate/Jahre/Stunden dazu oder weg und Tage bis oder seit einem Datum rechne ich selbst mit meiner eigenen Zeitrechnung (gregorianischer Kalender, Uhr deines Geraets): meine eigenen Regeln verstehen die Frage oder eine KI uebersetzt sie nur in meine feste Zeitsprache, zwei Uebersetzer muessen sie gleich verstehen. Alles andere Berechenbare (Einheiten, Textaufgaben) loese ich, wenn ein KI-Schluessel da ist, mit einer Denkschleife: Die KI schreibt ein kleines Programm, ich fuehre es selbst in einem abgeschotteten Bereich ohne Internet aus und pruefe das Ergebnis mit einem zweiten Programm auf anderem Weg nach. '+
     'Meine Antworten, die nicht aus meinen eigenen Messungen stammen, tragen eine Vertrauensstufe HOCH, MITTEL oder NIEDRIG mit Begruendung; Websuche-Antworten sind hoechstens MITTEL und nur dann, wenn zwei verschiedene Webseiten sie stuetzen. '+
+    'Behauptet eine einzelne KI hohes Vertrauen, begrenze ich es auf MITTEL, ausser eine andere KI hat unabhaengig mit denselben Zahlen und derselben Aktion geantwortet; ohne Zahlen kann ich Text nicht selbst vergleichen. '+
     'Antworten, die eine KI beigesteuert hat, halte ich zusaetzlich gegen ein kleines Verzeichnis eigener Grundsaetze mit Quellen (Wahrscheinlichkeit, Zufallsfunde, Kalender) und nenne einen Widerspruch, aber nur dort, wo ich selbst nachrechnen kann; Psychologie, Politik und andere Gebiete kann ich so nicht pruefen.';
   function wissen(daten){
     var teile=['Ueber mich: '+SELBST];
@@ -140,12 +141,19 @@
     var fakten=wissen(daten), vertragsNotiz=null; opt=opt||{};
     /* Denk-Vertrag (Architektur Abschnitt 2): Pflichtprozess und Pflichtschema, maschinelle Pruefung, Nachforderung, Vertrauensstufe mit Begruendung. */
     if(opt.vertrag!==false && AB && kette && kette.length){
-      var vr=await AB.fragen(kette, { aufgabe:offenAufgabe(text), kontext:fakten, modus:opt.modus==='tiefenanalyse'?'tiefenanalyse':'schnell', art:opt.art==='entscheidung'?'entscheidung':'antwort', regelwerte:opt.regelwerte, regeln:opt.regelwerte, eigene:opt.eigene, maxZeichen:600 }, { ms:ms, bericht:bericht });
+      var anfV={ aufgabe:offenAufgabe(text), kontext:fakten, modus:opt.modus==='tiefenanalyse'?'tiefenanalyse':'schnell', art:opt.art==='entscheidung'?'entscheidung':'antwort', regelwerte:opt.regelwerte, regeln:opt.regelwerte, eigene:opt.eigene, maxZeichen:600 };
+      var vr=await AB.fragen(kette, anfV, { ms:ms, bericht:bericht });
       if(vr.ok){
         var a=vr.antwort, lue=/^\s*KEINE_DATEN\b/.test(a.ergebnis)&&!opt.gespraech, tt=formulierungPruefen(a.ergebnis.replace(/^\s*KEINE_DATEN\b[:.,;\s-]*/,''), fakten, true);
         if(tt && !zahlenAllerFelderOk(a, fakten)){ tt=null; bericht.push({ name:vr.name, ergebnis:'Zahl in Gegenargumenten, Risiken oder Empfehlung nicht aus dem Wissen' }); }
         if(tt){
           a.ergebnis=tt; bericht.push({ name:vr.name, ergebnis:lue?'ok: Luecke (Vertrag)':'ok: offen (Vertrag)' });
+          /* Nachpruefung durch den Core auf einem zweiten Weg (Arch. 3): nur wenn die KI HOCH sagt, Zahlen vorkommen und eine andere KI da ist */
+          if(!lue && !opt.gespraech && opt.nachpruefen!==false){
+            try{ var np=await AB.nachpruefen(kette, anfV, a, vr.name, { ms:ms, bericht:bericht });
+              if(np&&np.gemacht) bericht.push({ name:'Nachpruefung', ergebnis:np.name+': '+(np.ergebnis==='bestaetigt'?'gleiche Zahlen, HOCH erlaubt':'Widerspruch, NIEDRIG') });
+            }catch(e){ bericht.push({ name:'Nachpruefung', ergebnis:'ausgefallen: '+(e&&e.message||e) }); }
+          }
           if(lue && suche){ var w0=await websuche(text, suche, kette, ms, bericht); if(w0) return { text:w0.text, name:vr.name, luecke:w0.luecke, stufe:w0.stufe }; }
           if(opt.gespraech) return { text:a.ergebnis+((a.regelHinweise||[]).length?'\n'+a.regelHinweise.map(function(h){ return '! '+h; }).join('\n'):'')+'\n[Gespraech: beantwortet von '+vr.name+' nach meinem Denk-Vertrag, Vertrauen: '+a.vertrauen+']', name:vr.name, luecke:null, stufe:a.vertrauen, vertrag:a };
           return { text:AB.anzeigen(a)+'\n['+(lue?'Luecke gemerkt: Das steht nicht in meinen Daten | ':'')+'beantwortet von '+vr.name+' nach meinem Denk-Vertrag, Zahlen aus meinem Wissen geprueft]', name:vr.name, luecke:lue?{ frage:String(text).slice(0,300) }:null, stufe:a.vertrauen, vertrag:a };
