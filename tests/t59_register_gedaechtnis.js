@@ -105,5 +105,45 @@ function wirft(f){ try{ f(); return null; }catch(e){ return String(e.message); }
   t('Register: Tavily (mittel) kommt vor Wikipedia (niedrig); faellt Tavily aus, antwortet Wikipedia', rTW.herkunft==='Tavily' && (await QR.neu().eintragen(wq).eintragen({ name:'Tavily', typ:'websuche', vertrauen:'mittel', kosten:1, holen:async function(){ throw new Error('HTTP 432'); } }).holen('Frage',{})).herkunft==='Wikipedia');
   t('Seite: Wikipedia steht immer im Register, Tavily nur mit Schluessel', /QRg\.eintragen\(K\.wikipediaQuelle/.test(html) && /if\(tv\) QRg\.eintragen\(K\.tavilyQuelle/.test(html));
 
+  /* ---------- Punkt 4: Gedaechtnis ehrlich und durchgaengig ---------- */
+  var KI=require('../core/model/sprache_ki.js'), SP=require('../core/model/sprache.js');
+  function fakeLS(modus){ var m={}; return { length:0, key:function(){ return null; }, getItem:function(k){ return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null; },
+    setItem:function(k,v){ if(modus==='wirft') throw new Error('QuotaExceededError'); if(modus==='verschluckt') return; m[k]=String(v); }, removeItem:function(k){ delete m[k]; } }; }
+  t('Speicherart: Arbeitsspeicher meldet fluechtig, Datei und Browser-Speicher dauerhaft', GD.neu().art()==='fluechtig' && GD.neu(GD.dateiAdapter({ readFileSync:function(){ return '{}'; }, writeFileSync:function(){} },'x')).art()==='dauerhaft' && GD.neu(GD.bestes(fakeLS('ok'))).art()==='dauerhaft');
+  t('Speicherart: gesperrter Browser-Speicher (setItem wirft) -> Arbeitsspeicher, ehrlich fluechtig', GD.neu(GD.bestes(fakeLS('wirft'))).art()==='fluechtig');
+  t('Speicherart: Speicher, der stillschweigend nichts behaelt, wird erkannt -> fluechtig', GD.neu(GD.bestes(fakeLS('verschluckt'))).art()==='fluechtig');
+  var verl={ lesen:function(){ return null; }, schreiben:function(){}, schluessel:function(){ return []; } };
+  t('Schreiben: behaelt der Speicher den Eintrag nicht, ist es ein Fehler, nie "gespeichert"', /nicht uebernommen/.test(wirft(function(){ GD.neu(verl).schreiben('entscheidung',{ text:'a', begruendung:'b' }); })||''));
+  var gx=GD.neu(GD.bestes(fakeLS('ok'))), zx={ lexikon:SP.neuesLexikon(), offen:null };
+  async function sag(g, txt){ return (await KI.frageStellenKI(txt, {}, zx, [], { gedaechtnis:g })).text; }
+  var r1=await sag(gx,'Merke Entscheidung: Kein Einsatz ueber 10 Euro weil das Budget klein ist');
+  var e1=gx.lesen('entscheidung');
+  t('Merken: Entscheidung mit Begruendung wird in Ondos Worten gespeichert (ohne KI, ohne Warnung bei dauerhaftem Speicher)', e1.length===1 && e1[0].inhalt.text==='Kein Einsatz ueber 10 Euro' && e1[0].inhalt.begruendung==='das Budget klein ist' && /Gemerkt/.test(r1) && !/ACHTUNG/.test(r1));
+  var r2=await sag(gx,'Merke Entscheidung: nur so');
+  t('Merken: Entscheidung ohne Begruendung wird NICHT gespeichert', gx.lesen('entscheidung').length===1 && /Begruendung/.test(r2) && /nichts gespeichert/.test(r2));
+  await sag(gx,'Merke Erfahrung: Tipp 1 | verloren | zu frueh gewettet');
+  var ex=gx.lesen('erfahrung');
+  t('Merken: Erfahrung mit Wette, Ausgang und Lehre', ex.length===1 && ex[0].inhalt.wette==='Tipp 1' && ex[0].inhalt.ausgang==='verloren' && ex[0].inhalt.lehre==='zu frueh gewettet');
+  var r3=await sag(gx,'Merke Erfahrung: nur zwei | Teile');
+  t('Merken: Erfahrung mit nur zwei Teilen wird NICHT gespeichert', gx.lesen('erfahrung').length===1 && /drei Teile/.test(r3));
+  await sag(gx,'Merke Strategie Fokus: nur Ligen mit Daten'); var r4=await sag(gx,'Merke Strategie Fokus: Daten und Quoten');
+  t('Merken: Strategie wird versioniert, die alte bleibt lesbar', gx.lesen('strategie','Fokus').length===2 && gx.aktuell('strategie','Fokus').version===2 && gx.lesen('strategie','Fokus')[0].inhalt.text==='nur Ligen mit Daten' && /Version 2/.test(r4));
+  var r5=await sag(gx,'Gedaechtnis'), r6=await sag(gx,'Gedächtnis zeigen strategie');
+  t('Gedaechtnis zeigen: Anzahl je Art, Speicherart, bei "zeigen strategie" die Eintraege', /dauerhaft auf diesem Geraet/.test(r5) && /strategie: 2/.test(r5) && /V2/.test(r6) && /Daten und Quoten/.test(r6));
+  var gf=GD.neu(), r7=await sag(gf,'Merke Strategie Test: x');
+  t('Fluechtiger Speicher: jede Merk-Antwort warnt, dass es beim Schliessen verloren geht', /ACHTUNG/.test(r7) && /Gedaechtnis sichern/.test(r7) && /NUR Arbeitsspeicher/.test(await sag(gf,'Gedaechtnis')));
+  var gv=GD.neu(verl), r8=await sag(gv,'Merke Strategie Test: x');
+  t('Speicher behaelt nichts: Antwort sagt ehrlich "nicht gespeichert", nicht "Gemerkt"', /nicht gespeichert werden/.test(r8) && !/Gemerkt/.test(r8));
+  var ge=GD.neu(); await sag(ge,'Merke Entscheidung: A weil B'); var exp=ge.exportieren(), gi=GD.neu();
+  var im1=gi.importieren(exp), im2=gi.importieren(exp);
+  t('Export/Import: ein Geraet nimmt die Eintraege auf, nochmal Einlesen nimmt nichts doppelt auf', im1.neu===1 && im2.neu===0 && gi.auflisten().anzahl===1);
+  t('Export/Import: Datei im falschen Format wird abgelehnt, nichts aendert sich', /falsches Format|keine gueltige/.test(wirft(function(){ gi.importieren('{"format":"x"}'); })||'') && gi.auflisten().anzahl===1);
+  var seite=fs.readFileSync('core/sprechen.html','utf8');
+  t('Seite: Knoepfe sichern/einlesen, Speicher mit Schreibprobe (bestes), Speicherart in der Statuszeile', /id="gsave"/.test(seite) && /id="gload"/.test(seite) && /OndoGedaechtnis\.bestes\(localStorage\)/.test(seite) && !/webAdapter\(localStorage\)/.test(seite) && /Gedaechtnis: '\+gedArt\(\)/.test(seite));
+  var kst=[{ name:'T', uebersetzen:async function(){ return 'Aktion strategie aendern: verboten'; } }];
+  async function regelJa(g){ var zz=null, aa=await KI.frageStellenKI('Regel: Der Core darf nie selbst die Strategie aendern',{},zz,kst,{ gedaechtnis:g }); aa=await KI.frageStellenKI('Ja',{},aa.zustand,kst,{ gedaechtnis:g }); return aa.text; }
+  var rjF=await regelJa(GD.neu()), rjD=await regelJa(GD.neu(GD.bestes(fakeLS('ok'))));
+  t('Regeln: die Bestaetigung einer Regel warnt bei fluechtigem Speicher, bei dauerhaftem nicht', /gilt ab jetzt/.test(rjF) && /ACHTUNG/.test(rjF) && /gilt ab jetzt/.test(rjD) && !/ACHTUNG/.test(rjD) && /Gespeichert mit Datum/.test(rjD));
+
   console.log('\n'+ok+' bestanden, '+bad+' fehlgeschlagen'); process.exit(bad?1:0);
 })();

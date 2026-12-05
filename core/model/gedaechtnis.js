@@ -14,22 +14,35 @@
   var PFLICHT={ entscheidung:['text','begruendung'], erfahrung:['wette','ausgang','lehre'], strategie:['name','text'], praeferenz:['name','wert'] };
   var SCHL='ondo-core-gedaechtnis-v1';
 
-  function speicherAdapter(){ var m={}; return { lesen:function(k){ return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null; }, schreiben:function(k,t){ m[k]=t; }, schluessel:function(){ return Object.keys(m); } }; }
+  function speicherAdapter(){ var m={}; return { art:'fluechtig', lesen:function(k){ return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null; }, schreiben:function(k,t){ m[k]=t; }, schluessel:function(){ return Object.keys(m); } }; }
   /* Datei-Adapter fuer Node: ein JSON-Text je Schluessel in einer Datei. fs wird hineingereicht. */
   function dateiAdapter(fs, pfad){
     function alles(){ try{ return JSON.parse(fs.readFileSync(pfad,'utf8')); }catch(e){ return {}; } }
-    return { lesen:function(k){ var a=alles(); return Object.prototype.hasOwnProperty.call(a,k)?a[k]:null; }, schreiben:function(k,t){ var a=alles(); a[k]=t; fs.writeFileSync(pfad, JSON.stringify(a)); }, schluessel:function(){ return Object.keys(alles()); } };
+    return { art:'dauerhaft', lesen:function(k){ var a=alles(); return Object.prototype.hasOwnProperty.call(a,k)?a[k]:null; }, schreiben:function(k,t){ var a=alles(); a[k]=t; fs.writeFileSync(pfad, JSON.stringify(a)); }, schluessel:function(){ return Object.keys(alles()); } };
   }
   /* Browser: localStorage (oder ein Objekt mit getItem/setItem/key/length) */
   function webAdapter(ls){
-    return { lesen:function(k){ return ls.getItem(SCHL+':'+k); }, schreiben:function(k,t){ ls.setItem(SCHL+':'+k, t); },
+    return { art:'dauerhaft', lesen:function(k){ return ls.getItem(SCHL+':'+k); }, schreiben:function(k,t){ ls.setItem(SCHL+':'+k, t); },
       schluessel:function(){ var o=[]; for(var i=0;i<ls.length;i++){ var k=ls.key(i); if(k&&k.indexOf(SCHL+':')===0) o.push(k.slice(SCHL.length+1)); } return o; } };
+  }
+
+  /* Browser: den besten Speicher waehlen UND ehrlich sagen, welcher es ist. Schreibprobe (nicht nur Lesen): ist localStorage gesperrt (privater Modus, Speicher voll,
+     Einstellung), nimmt die Seite den Arbeitsspeicher; art() sagt dann 'fluechtig' (geht beim Schliessen der Seite verloren). */
+  function bestes(ls){
+    try{
+      var p=SCHL+':__probe', z=String(Date.now()); ls.setItem(p,z); var ok=ls.getItem(p)===z; ls.removeItem(p);
+      if(ok) return webAdapter(ls);
+    }catch(e){}
+    return speicherAdapter();
   }
 
   function neu(adapter, uhr){
     adapter=adapter||speicherAdapter(); uhr=uhr||function(){ return new Date().toISOString(); };
     function lesenListe(){ var t=adapter.lesen('eintraege'); if(t==null) return []; try{ var a=JSON.parse(t); return Array.isArray(a)?a:[]; }catch(e){ throw new Error('Gedaechtnis beschaedigt: Eintraege nicht lesbar'); } }
-    function speichern(a){ adapter.schreiben('eintraege', JSON.stringify(a)); }
+    function speichern(a){
+      var t=JSON.stringify(a); adapter.schreiben('eintraege', t);
+      if(adapter.lesen('eintraege')!==t) throw new Error('Der Speicher hat den Eintrag nicht uebernommen');   /* nie "gespeichert" sagen, wenn es nicht zurueckgelesen werden kann */
+    }
     /* Anhaengen. Rueckgabe der Eintrag mit id, zeit, version. Fehlende Pflichtfelder: Fehler, nichts wird gespeichert. */
     function schreiben(typ, inhalt){
       if(TYPEN.indexOf(typ)<0) throw new Error('unbekannter Typ "'+typ+'"');
@@ -67,7 +80,8 @@
       });
       speichern(a); return { neu:neuAnz };
     }
-    return { schreiben:schreiben, lesen:lesen, aktuell:aktuell, auflisten:auflisten, exportieren:exportieren, importieren:importieren };
+    function art(){ return adapter.art||'unbekannt'; }
+    return { art:art, schreiben:schreiben, lesen:lesen, aktuell:aktuell, auflisten:auflisten, exportieren:exportieren, importieren:importieren };
   }
-  return { neu:neu, speicherAdapter:speicherAdapter, dateiAdapter:dateiAdapter, webAdapter:webAdapter, TYPEN:TYPEN };
+  return { neu:neu, bestes:bestes, speicherAdapter:speicherAdapter, dateiAdapter:dateiAdapter, webAdapter:webAdapter, TYPEN:TYPEN };
 });

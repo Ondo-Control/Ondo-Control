@@ -16,6 +16,7 @@ button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3
 <div id="st">Lade Core-Daten ...</div>
 <div id="log"></div>
 <details style="padding:4px 12px;font-size:12px;color:#999"><summary>Freie Sprache und Websuche (Google, Groq, OpenRouter, Tavily)</summary><div style="padding:6px 0">Eigene Schluessel hier eintragen (jeder ist optional). Sie bleiben nur auf diesem Geraet. Reihenfolge: Google, dann Groq, dann OpenRouter, zuletzt Stufe 1 ohne KI. Ohne Schluessel laeuft nur Stufe 1. Der Tavily-Schluessel ist die Websuche fuer Fragen, die ich nicht aus meinen Daten beantworten kann.<br><span id="tokst"></span><br><input id="tok_google" type="password" placeholder="Google-Gemini-Schluessel (optional)" style="width:100%;margin-top:6px"><input id="tok_groq" type="password" placeholder="Groq-Schluessel (optional)" style="width:100%;margin-top:6px"><input id="tok_openrouter" type="password" placeholder="OpenRouter-Schluessel (optional)" style="width:100%;margin-top:6px"><input id="tok_tavily" type="password" placeholder="Tavily-Schluessel (Websuche, optional)" style="width:100%;margin-top:6px"></div></details>
+<div style="display:flex;gap:8px;padding:4px 12px;background:#1b1b1b"><button type="button" id="gsave" style="font-size:13px;padding:6px 10px;background:#444">Gedaechtnis sichern</button><button type="button" id="gload" style="font-size:13px;padding:6px 10px;background:#444">Gedaechtnis einlesen</button><input type="file" id="gfile" accept=".json,application/json" style="display:none"></div>
 <form id="f"><input id="t" autocomplete="off" placeholder="Frage, z. B. Tipp fuer Spiel 1  /  hilfe"><button>Senden</button></form>
 <script src="model/sprache.js"></script>
 <script src="model/sprechen_daten.js"></script>
@@ -37,7 +38,8 @@ button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3
   var K=window.OndoSpracheKI, daten={}, zustand={ lexikon:S.neuesLexikon(), offen:null }, KEY='ondoCoreLexikon';
   try{ var g=localStorage.getItem(KEY); if(g) zustand.lexikon=JSON.parse(g); }catch(e){}
   var GED=null, regelText='';   /* eigene Regeln: bestaetigte Zeilen liegen im Gedaechtnis dieses Geraets (localStorage); ist der Speicher gesperrt, nimmt es den Arbeitsspeicher der Seite */
-  try{ GED=window.OndoGedaechtnis.neu(window.OndoGedaechtnis.webAdapter(localStorage)); GED.auflisten(); }catch(e){ try{ GED=window.OndoGedaechtnis.neu(); }catch(e2){ GED=null; } }
+  try{ GED=window.OndoGedaechtnis.neu(window.OndoGedaechtnis.bestes(localStorage)); GED.auflisten(); }catch(e){ try{ GED=window.OndoGedaechtnis.neu(); }catch(e2){ GED=null; } }   /* bestes(): Schreibprobe; gesperrt -> Arbeitsspeicher, und art() sagt es ehrlich */
+  function gedArt(){ return !GED?'KEIN Gedaechtnis (Regeln und Merken gehen nicht)':(GED.art()==='dauerhaft'?'dauerhaft auf diesem Geraet':'NUR Arbeitsspeicher (geht beim Schliessen der Seite verloren)'); }
   fetch('REGELN.md').then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(t){ regelText=t; }).catch(function(){ regelText=''; });
   var DIENSTE=['google','groq','openrouter','tavily'];
   function tokStatus(){ var n=DIENSTE.filter(function(d){ try{ return !!localStorage.getItem('ondoCoreTok_'+d); }catch(x){ return false; } }); document.getElementById('tokst').textContent=n.length?('Auf diesem Geraet gespeichert: '+n.join(', ')):'Noch kein Schluessel gespeichert.'; }
@@ -49,9 +51,28 @@ button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3
   Promise.all([holen('prognose'),holen('luecken'),holen('markt_bericht'),holen('lagen_bericht')]).then(function(a){
     daten=D.bauen({ prognose:a[0], luecken:a[1], markt:a[2], lagen:a[3] });
     var n=['Prognose','Luecken','Markt','Lagen'].filter(function(x,i){ return !a[i]; });
-    st.textContent=n.length?('Nicht geladen: '+n.join(', ')+' (dazu gibt es dann keine Zahlen)'):'Alle Core-Daten geladen.';
+    st.textContent=(n.length?('Nicht geladen: '+n.join(', ')+' (dazu gibt es dann keine Zahlen)'):'Alle Core-Daten geladen.')+' | Gedaechtnis: '+gedArt();
     zeig('core','Hallo. Frag mich, was du willst. Mit einem Schluessel antworte ich frei aus meinem Wissen und meinen eigenen Zahlen, was ich nicht gemessen habe, merke ich mir als Luecke. Ohne Schluessel verstehe ich nur feste Fragen (schreib \"hilfe\").');
   });
+  /* Gedaechtnis sichern (Datei) und einlesen: Export/Import aus gedaechtnis.js. Eingelesen wird nur angehaengt; Doppelte werden nicht noch einmal aufgenommen. */
+  document.getElementById('gsave').onclick=function(){
+    if(!GED){ zeig('core','Es gibt kein Gedaechtnis auf dieser Seite, deshalb kann ich nichts sichern.'); return; }
+    try{
+      var txt=GED.exportieren(), n=GED.auflisten().anzahl, a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([txt],{ type:'application/json' })); a.download='ondo-core-gedaechtnis-'+new Date().toISOString().slice(0,10)+'.json';
+      document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1000);
+      zeig('core','Gedaechtnis als Datei angeboten: '+n+' Eintraege. Speicher: '+gedArt()+'. Pruefe, dass die Datei wirklich in deinen Dateien liegt.');
+    }catch(x){ zeig('core','Sichern hat nicht geklappt: '+(x&&x.message||x)); }
+  };
+  document.getElementById('gload').onclick=function(){ document.getElementById('gfile').click(); };
+  document.getElementById('gfile').onchange=function(){
+    var f=this.files&&this.files[0], inp=this; if(!f) return;
+    if(!GED){ zeig('core','Es gibt kein Gedaechtnis auf dieser Seite, deshalb kann ich nichts einlesen.'); return; }
+    var r=new FileReader();
+    r.onload=function(){ try{ var o=GED.importieren(String(r.result)); zeig('core','Eingelesen: '+o.neu+' neue Eintraege (Doppelte uebersprungen). Speicher: '+gedArt()+'. Regeln aus der Datei gelten jetzt; schau mit "Regeln" nach, was gilt.'); }catch(x){ zeig('core','Einlesen hat nicht geklappt, es hat sich nichts geaendert: '+(x&&x.message||x)); } inp.value=''; };
+    r.onerror=function(){ zeig('core','Die Datei konnte nicht gelesen werden.'); };
+    r.readAsText(f);
+  };
   document.getElementById('f').onsubmit=function(e){
     e.preventDefault(); var i=document.getElementById('t'), v=i.value.trim(); if(!v) return; i.value=''; zeig('du',v);
     var kette=[], senden=function(u,hd,b){ return fetch(u,{ method:'POST', headers:hd, body:JSON.stringify(b) }).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }); };

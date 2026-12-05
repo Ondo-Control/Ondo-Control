@@ -90,7 +90,8 @@
     'Datum, Wochentag, Tage/Wochen/Monate/Jahre/Stunden dazu oder weg und Tage bis oder seit einem Datum rechne ich selbst mit meiner eigenen Zeitrechnung (gregorianischer Kalender, Uhr deines Geraets): meine eigenen Regeln verstehen die Frage oder eine KI uebersetzt sie nur in meine feste Zeitsprache, zwei Uebersetzer muessen sie gleich verstehen. Alles andere Berechenbare (Einheiten, Textaufgaben) loese ich, wenn ein KI-Schluessel da ist, mit einer Denkschleife: Die KI schreibt ein kleines Programm, ich fuehre es selbst in einem abgeschotteten Bereich ohne Internet aus und pruefe das Ergebnis mit einem zweiten Programm auf anderem Weg nach. '+
     'Meine Antworten, die nicht aus meinen eigenen Messungen stammen, tragen eine Vertrauensstufe HOCH, MITTEL oder NIEDRIG mit Begruendung; Websuche-Antworten sind hoechstens MITTEL und nur dann, wenn zwei verschiedene Webseiten sie stuetzen. '+
     'Behauptet eine einzelne KI hohes Vertrauen, begrenze ich es auf MITTEL, ausser eine andere KI hat unabhaengig mit denselben Zahlen und derselben Aktion geantwortet; ohne Zahlen kann ich Text nicht selbst vergleichen. '+
-    'Antworten, die eine KI beigesteuert hat, halte ich zusaetzlich gegen ein kleines Verzeichnis eigener Grundsaetze mit Quellen (Wahrscheinlichkeit, Zufallsfunde, Kalender) und nenne einen Widerspruch, aber nur dort, wo ich selbst nachrechnen kann; Psychologie, Politik und andere Gebiete kann ich so nicht pruefen.';
+    'Antworten, die eine KI beigesteuert hat, halte ich zusaetzlich gegen ein kleines Verzeichnis eigener Grundsaetze mit Quellen (Wahrscheinlichkeit, Zufallsfunde, Kalender) und nenne einen Widerspruch, aber nur dort, wo ich selbst nachrechnen kann; Psychologie, Politik und andere Gebiete kann ich so nicht pruefen.'+
+    ' Ich habe ein Gedaechtnis auf diesem Geraet: mit "Merke Entscheidung: ... weil ...", "Merke Erfahrung: Wette | Ausgang | Lehre" und "Merke Strategie Name: Text" schreibe ich nur auf, was Ondo mir sagt, mit Datum, nur angehaengt, nie ueberschrieben; "Gedaechtnis" zeigt es. Ich lese das Gedaechtnis aber noch nicht, um Antworten zu beeinflussen (ausser bestaetigte Regeln). Ist der Browser-Speicher gesperrt, gilt es nur bis die Seite geschlossen wird, und ich sage das dazu.';
   function wissen(daten){
     var teile=['Ueber mich: '+SELBST];
     ['sicherheit','daneben','fehlt','besser','geprueft','quellen','warnung','markt'].forEach(function(a){ try{ teile.push(a+': '+S.antwort(a,daten)); }catch(e){} });
@@ -172,6 +173,44 @@
     }
     return null;
   }
+  /* Gedaechtnis (Architektur Abschnitt 4): ehrliche Meldung, wo gespeichert wird, und Befehle zum Merken. Der Core schreibt NUR, was Ondo ihm sagt (Ondos Worte, mit Datum),
+     nie eigene Schluesse. Nur anhaengen, nie ueberschreiben (gedaechtnis.js erzwingt das). Ohne KI. */
+  function speicherHinweis(g){
+    var a=g&&g.art?g.art():'unbekannt';
+    if(a==='fluechtig') return 'ACHTUNG: Dein Browser erlaubt auf diesem Geraet kein dauerhaftes Speichern (zum Beispiel privater Modus). Es gilt nur, solange diese Seite offen ist, und ist danach weg. Mit dem Knopf "Gedaechtnis sichern" bekommst du eine Datei davon.';
+    return '';
+  }
+  function gedAntwort(text, zustand){ return { text:text, zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null, regelOffen:zustand.regelOffen||null }, art:'gedaechtnis', bericht:[] }; }
+  function kurz(x, n){ x=String(x==null?'':x).replace(/\s+/g,' ').trim(); return x.length>n?x.slice(0,n-1)+'…':x; }
+  function gedaechtnisBefehl(text, zustand, g){
+    var m, ok='Gemerkt (mit Datum, nur angehaengt, nie ueberschrieben).', h=speicherHinweis(g), schluss=h?'. '+h:'';
+    try{
+      if((m=/^\s*merke?\s+entscheidung\s*:\s*([\s\S]+?)\s+(?:weil|begruendung\s*:|begründung\s*:)\s*([\s\S]+)$/i.exec(text))){
+        var e1=g.schreiben('entscheidung', { text:m[1].trim(), begruendung:m[2].trim() });
+        return gedAntwort(ok+' Entscheidung Nr. '+e1.id+': '+kurz(m[1],120)+schluss, zustand);
+      }
+      if(/^\s*merke?\s+entscheidung\s*:/i.test(text)) return gedAntwort('Eine Entscheidung braucht eine Begruendung. Schreib: "Merke Entscheidung: <was> weil <warum>". Es wurde nichts gespeichert.', zustand);
+      if((m=/^\s*merke?\s+erfahrung\s*:\s*([^|]+)\|([^|]+)\|([\s\S]+)$/i.exec(text))){
+        var e2=g.schreiben('erfahrung', { wette:m[1].trim(), ausgang:m[2].trim(), lehre:m[3].trim() });
+        return gedAntwort(ok+' Erfahrung Nr. '+e2.id+': '+kurz(m[1],60)+' -> '+kurz(m[2],40)+' -> '+kurz(m[3],60)+schluss, zustand);
+      }
+      if(/^\s*merke?\s+erfahrung\s*:/i.test(text)) return gedAntwort('Eine Erfahrung hat drei Teile. Schreib: "Merke Erfahrung: <Wette> | <Ausgang> | <Lehre>". Es wurde nichts gespeichert.', zustand);
+      if((m=/^\s*merke?\s+strategie\s+([^:]{1,60}?)\s*:\s*([\s\S]+)$/i.exec(text))){
+        var e3=g.schreiben('strategie', { name:m[1].trim(), text:m[2].trim() });
+        return gedAntwort(ok+' Strategie "'+m[1].trim()+'", Version '+e3.version+(e3.version>1?' (die frueheren Versionen bleiben lesbar)':'')+': '+kurz(m[2],120)+schluss, zustand);
+      }
+      if(/^\s*merke?\s+strategie\b/i.test(text)) return gedAntwort('Schreib: "Merke Strategie <Name>: <Text>". Es wurde nichts gespeichert.', zustand);
+      if((m=/^\s*ged(?:ae|ä)chtnis(?:\s+(?:zeigen|anzeigen)(?:\s+(entscheidung|erfahrung|strategie|praeferenz))?)?\s*\??\s*$/i.exec(text))){
+        var u=g.auflisten(), z=['Mein Gedaechtnis ('+(g.art()==='fluechtig'?'NUR Arbeitsspeicher, geht beim Schliessen der Seite verloren':'dauerhaft auf diesem Geraet')+'): '+u.anzahl+' Eintraege.'];
+        Object.keys(u.nachTyp).forEach(function(k){ if(u.nachTyp[k]) z.push('- '+k+': '+u.nachTyp[k]); });
+        var typ=m[1]?m[1].toLowerCase():null;
+        (typ?g.lesen(typ):[]).slice(-8).forEach(function(e){ var i=e.inhalt; z.push('  Nr. '+e.id+' ('+String(e.zeit).slice(0,10)+(e.version?', V'+e.version:'')+'): '+kurz(i.text||i.wette||i.name||i.wert,90)+(i.begruendung?' | weil '+kurz(i.begruendung,60):'')+(i.lehre?' | Lehre: '+kurz(i.lehre,60):'')); });
+        z.push(typ?'(letzte 8 dieser Art)':'Zeigen: "Gedaechtnis zeigen entscheidung / erfahrung / strategie". Merken: "Merke Entscheidung: ... weil ...", "Merke Erfahrung: Wette | Ausgang | Lehre", "Merke Strategie Name: Text". Sichern und Einlesen: die Knoepfe unter dem Chat.');
+        return gedAntwort(z.join('\n'), zustand);
+      }
+    }catch(e){ return gedAntwort('Das konnte nicht gespeichert werden: '+(e&&e.message||e)+'. Es hat sich nichts geaendert.', zustand); }
+    return null;
+  }
   /* Eigene Regeln (Ondo 4.12.): "Regel: <in normalen Worten>" -> Core zeigt, wie er sie versteht, gilt erst nach "Ja" (regelschreiber.js) */
   function regelAntwort(text, zustand, ro){ return { text:text, zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null, regelOffen:ro||null }, art:'regel', bericht:[] }; }
   async function regelBefehl(text, zustand, kette, opt, ms, bericht){
@@ -179,8 +218,8 @@
     if(po){
       if(/^\s*(ja|j|ok|okay|yes|oui)\s*[.!]*\s*$/i.test(text)){
         try{
-          if(po.zurueck){ RS.zurueckziehen(g, po.zeile, 'Ondo hat die Regel zurueckgezogen'); return regelAntwort('Erledigt: Diese Regel gilt nicht mehr: '+po.zeile+'. (Die Aenderung steht mit Datum im Gedaechtnis.)', zustand); }
-          RS.uebernehmen(g, po); return regelAntwort('Die Regel gilt ab jetzt: '+po.zeile+'. (Gespeichert mit Datum und deinem Text. Zurueckziehen: "Regel zurueckziehen: '+po.zeile+'".)', zustand);
+          if(po.zurueck){ RS.zurueckziehen(g, po.zeile, 'Ondo hat die Regel zurueckgezogen'); return regelAntwort('Erledigt: Diese Regel gilt nicht mehr: '+po.zeile+'. '+(speicherHinweis(g)||'(Die Aenderung steht mit Datum im Gedaechtnis.)'), zustand); }
+          RS.uebernehmen(g, po); return regelAntwort('Die Regel gilt ab jetzt: '+po.zeile+'. '+(speicherHinweis(g)||'(Gespeichert mit Datum und deinem Text. Zurueckziehen: "Regel zurueckziehen: '+po.zeile+'".)'), zustand);
         }catch(e){ return regelAntwort('Die Regel konnte nicht gespeichert werden: '+(e&&e.message||e)+'. Es hat sich nichts geaendert.', zustand); }
       }
       if(/^\s*(nein|n|no|non)\s*[.!]*\s*$/i.test(text)) return regelAntwort('Gut, ich habe die Regel verworfen. Es hat sich nichts geaendert.', zustand);
@@ -247,6 +286,7 @@
         opt.eigene=rl.eigene; if(!opt.regelwerte) opt.regelwerte=rl.werte;
       }
       var rb=await regelBefehl(text, zustand, kette, opt, ms, bericht); if(rb) return rb;
+      var gb=gedaechtnisBefehl(text, zustand, opt.gedaechtnis); if(gb) return gb;
     }
     /* Rechenaufgaben rechnet der Core selbst (rechnen.js), ohne KI, auch ohne Schluessel (Ondo 4.12.) */
     if(opt.rechnen!==false && !zustand.offen && !zustand.erwartet){
