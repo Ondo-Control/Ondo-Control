@@ -188,7 +188,7 @@
      Rueckgabe { gemacht, ergebnis:'bestaetigt'|'widerspruch', grund }. Veraendert a. */
   function zahlenMenge(a){
     var t=[a.ergebnis,a.empfehlung].filter(function(s){ return typeof s==='string'; }).join(' '), o={};
-    (t.match(/\d+(?:[.,]\d+)?/g)||[]).forEach(function(z){ o[z.replace(',','.')]=1; });
+    (String(t).replace(/\d+(?:\.\d{3})+(?!\d)/g, function(m){ return /^[1-9]\d{0,2}(?:\.\d{3})+$/.test(m)?m.replace(/\./g,''):m; }).match(/\d+(?:[.,]\d+)?/g)||[]).forEach(function(z){ o[z.replace(',','.')]=1; });  /* Tausenderpunkt wie in sprache_ki.js zahlTausender */
     return Object.keys(o).sort();
   }
   function aktionNorm(a){ return nichtLeer(a.aktion)?String(a.aktion).trim().toLowerCase():''; }

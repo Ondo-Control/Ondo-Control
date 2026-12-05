@@ -43,7 +43,9 @@
   /* Formulierung: die KI bekommt NUR die Fakten (die fertige Antwort aus den eigenen Zahlen) und formuliert sie freier.
      Pruefung: jede Zahl der Formulierung muss in den Fakten stehen, mindestens eine Zahl der Fakten muss vorkommen (wenn es welche gibt),
      keine JSON-/Code-/Link-Ausgabe, hoechstens 700 Zeichen. Sonst wird verworfen und die Vorlage genommen. */
-  function zahlen(t){ return (String(t).match(/\d+(?:[.,]\d+)?/g)||[]).map(function(z){ return z.replace(',','.'); }); }
+  /* Deutsche Tausenderpunkte: "3.878.100" ist EINE Zahl (3878100), nicht "3.878" und "100". Gleiche Regel in sprache_ki.js, denken.js und askbrain.js (Test haelt sie gleich). */
+  function zahlTausender(t){ return String(t).replace(/\d+(?:\.\d{3})+(?!\d)/g, function(m){ return /^[1-9]\d{0,2}(?:\.\d{3})+$/.test(m)?m.replace(/\./g,''):m; }); }
+  function zahlen(t){ return (zahlTausender(t).match(/\d+(?:[.,]\d+)?/g)||[]).map(function(z){ return z.replace(',','.'); }); }
   function formulierungAuftrag(frage, fakten){
     return 'Du bist der Core. Du hast die Frage des Nutzers verstanden und beantwortest sie jetzt selbst. Die Fakten sind dein Wissen. Sprich den Nutzer direkt an, wie in einem Gespraech, und gehe auf das ein, was er wirklich gefragt hat.\n'+
       'Beginne mit der direkten Antwort, hoechstens 4 Saetze, einfach, in der Sprache, in der der Nutzer schreibt.\n'+

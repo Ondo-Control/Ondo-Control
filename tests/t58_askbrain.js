@@ -176,6 +176,19 @@ var P=0;   /* keine Wartezeit bei 503 in Tests */
   n1=ki('N1',[hoch(E3)]); n2=ki('N2',[hoch(E3)]);
   o=await K.frageStellenKI(FR3,d3,null,[n1,n2],Object.assign({ gespraech:true },O3));
   t('Nachpruefung: Gespraechsantworten werden nicht nachgeprueft (kurz, kein zweiter Aufruf)', n2.n.c===0);
+  /* Tausenderpunkt: "3.878.100" ist eine Zahl, in allen vier Zahlenpruefungen gleich */
+  var DN=require('../core/model/denken.js');
+  t('Tausenderpunkt: Zahlenmenge liest 3.878.100 als eine Zahl, 0,5 und 2.5 bleiben Dezimalzahlen', JSON.stringify(AB.zahlenMenge({ ergebnis:'3.878.100 und 0,5 und 2.5 und 1.000' }))===JSON.stringify(['0.5','1000','2.5','3878100']));
+  var tr=[{ titel:'A', url:'https://a.de/x', text:'Berlin hat 3.878.100 Einwohner.' },{ titel:'B', url:'https://b.de/y', text:'Es sind 3.878.100 Menschen.' }];
+  var qp=DN.quellenPruefen('Berlin hat 3.878.100 Einwohner.', [1,2], tr);
+  t('Tausenderpunkt: eine Zahl, die in zwei Treffern steht, gilt als bestaetigt (nicht als 3.878 und 100 zerlegt)', !/stehen nicht in zwei/.test(qp.zeilen.join(' ')) && qp.stufe!=='NIEDRIG');
+  var qp2=DN.quellenPruefen('Berlin hat 3.878.101 Einwohner.', [1,2], tr);
+  t('Tausenderpunkt: eine andere Zahl (…101) bleibt unbestaetigt', /3878101/.test(qp2.zeilen.join(' ')) && /stehen nicht in zwei/.test(qp2.zeilen.join(' ')));
+  t('Tausenderpunkt: Formulierung mit 3.878.100 aus Fakten mit 3.878.100 ist erlaubt, mit erfundener Zahl nicht', K.formulierungPruefen('Es sind 3.878.100.', 'Einwohner: 3.878.100', true)!==null && K.formulierungPruefen('Es sind 3.878.200.', 'Einwohner: 3.878.100', true)===null);
+  t('Tausenderpunkt: ein Bruchstueck der Zahl (3.878 aus 3.878.100) gilt in der Formulierung NICHT als belegt', K.formulierungPruefen('Rund 3.878 Einwohner', 'Einwohner: 3.878.100', true)===null && K.formulierungPruefen('Rund 100 Einwohner', 'Einwohner: 3.878.100', true)===null);
+  t('Tausenderpunkt: Datum 30.06.2023 und Dezimalzahl 0.250 werden nicht als Tausender gelesen (Verhalten wie vorher)', JSON.stringify(AB.zahlenMenge({ ergebnis:'30.06.2023 und 0.250' }))===JSON.stringify(['0.250','2023','30.06']));
+  var gleichQ=['core/model/sprache_ki.js','core/model/denken.js','core/model/askbrain.js'].map(function(f){ return (fs.readFileSync(f,'utf8').match(/replace\(\/\\d\+\(\?:\\\.\\d\{3\}\)\+\(\?!\\d\)\/g, function\(m\)\{ return \/\^\[1-9\]\\d\{0,2\}\(\?:\\\.\\d\{3\}\)\+\$\/\.test\(m\)\?m\.replace\(\/\\\.\/g,''\):m; \}\)/g)||[]).length; });
+  t('Tausenderpunkt: die gleiche Regel steht in sprache_ki.js, denken.js und askbrain.js', gleichQ.join()==='1,1,1');
   t('Nachpruefung: Zahlenmenge ist unabhaengig von Komma/Punkt und Reihenfolge', JSON.stringify(AB.zahlenMenge({ ergebnis:'0,5 und 3, dann 0.5' }))===JSON.stringify(['0.5','3']));
   var ua={ ergebnis:'3 Tipps', vertrauen:'MITTEL', vertrauenKI:'HOCH', nachgeprueft:false, vertrauenGruende:['+ x'], aktion:null };
   var un=await AB.nachpruefen([ki('N1',['x']),ki('N2',['kein JSON','kein JSON'])], { aufgabe:'x', kontext:'k' }, ua, 'N1', { ms:1000, pause:P });

@@ -106,7 +106,9 @@
       'Frage: '+String(frage).slice(0,300)+'\nTreffer:\n'+treffer;
   }
   function host(u){ var m=/^https?:\/\/([^\/?#]+)/i.exec(String(u||'')); return m?m[1].toLowerCase().replace(/^www\./,''):''; }
-  function zahlen(t){ return (String(t).match(/\d+(?:[.,]\d+)?/g)||[]).map(function(z){ return z.replace(',','.'); }); }
+  /* Deutsche Tausenderpunkte: "3.878.100" ist EINE Zahl (3878100), nicht "3.878" und "100". Gleiche Regel in sprache_ki.js, denken.js und askbrain.js (Test haelt sie gleich). */
+  function zahlTausender(t){ return String(t).replace(/\d+(?:\.\d{3})+(?!\d)/g, function(m){ return /^[1-9]\d{0,2}(?:\.\d{3})+$/.test(m)?m.replace(/\./g,''):m; }); }
+  function zahlen(t){ return (zahlTausender(t).match(/\d+(?:[.,]\d+)?/g)||[]).map(function(z){ return z.replace(',','.'); }); }
   /* Pruefung der Quellen: gibt { stufe, zeilen, urls } zurueck. antwort = Text ohne QUELLEN-Zeile, zitiert = Nummern (1-basiert) */
   function quellenPruefen(antwort, zitiert, treffer){
     var zl=[], urls=[], hosts={}, tz=[], gute=[];
