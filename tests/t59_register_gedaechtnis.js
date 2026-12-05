@@ -145,5 +145,30 @@ function wirft(f){ try{ f(); return null; }catch(e){ return String(e.message); }
   var rjF=await regelJa(GD.neu()), rjD=await regelJa(GD.neu(GD.bestes(fakeLS('ok'))));
   t('Regeln: die Bestaetigung einer Regel warnt bei fluechtigem Speicher, bei dauerhaftem nicht', /gilt ab jetzt/.test(rjF) && /ACHTUNG/.test(rjF) && /gilt ab jetzt/.test(rjD) && !/ACHTUNG/.test(rjD) && /Gespeichert mit Datum/.test(rjD));
 
+  /* ---------- Punkt 4b: Gedaechtnis wird fuer offene Fragen GELESEN ---------- */
+  function gutV(x){ return Object.assign({ ergebnis:'Ich beachte deine Strategie Fokus.', fakten:['Ich bin ein Rechenmodell'], annahmen:[], gegenargumente:['Ich kenne nicht alle Fragen'], risiken:['Veraltetes Wissen'], vertrauen:'MITTEL', vertrauen_gruende:['+ steht im Kontext','- nur eine Quelle'], quellen:['Kontext'], aktion:'keine', einsatz:0 }, x||{}); }
+  function kiV(name, antw){ var o={ auftraege:[] }; o.name=name; o.uebersetzen=async function(a){ o.auftraege.push(a); return JSON.stringify(antw); }; return o; }
+  var gl=GD.neu(); await KI.frageStellenKI('Merke Strategie Fokus: nur Ligen mit Daten', {}, { lexikon:SP.neuesLexikon(), offen:null }, [], { gedaechtnis:gl });
+  await KI.frageStellenKI('Merke Strategie Fokus: nur Ligen mit Daten und Quoten', {}, { lexikon:SP.neuesLexikon(), offen:null }, [], { gedaechtnis:gl });
+  await KI.frageStellenKI('Merke Entscheidung: Einsatz hoechstens 7 Euro weil das Budget klein ist', {}, { lexikon:SP.neuesLexikon(), offen:null }, [], { gedaechtnis:gl });
+  await KI.frageStellenKI('Merke Erfahrung: Tipp 1 | verloren | zu frueh gewettet', {}, { lexikon:SP.neuesLexikon(), offen:null }, [], { gedaechtnis:gl });
+  var kv=kiV('K', gutV({ ergebnis:'Nach deiner Strategie Fokus nehme ich nur Ligen mit Daten, und dein Einsatz bleibt bei 7 Euro.' }));
+  var rv=await KI.frageStellenKI('Worauf soll ich achten?', { tipps:{} }, { lexikon:SP.neuesLexikon(), offen:null }, [kv], { gedaechtnis:gl, offen:true, denken:false, immerKI:true, nachpruefen:false });
+  var auftr=kv.auftraege.join('\n');
+  t('Gedaechtnis lesen: die KI bekommt die neueste Strategie-Version, Entscheidung und Erfahrung als Vorgabe von Ondo (nicht die alte Version)', /Vorgaben von Ondo/.test(auftr) && /Fokus" \(Version 2\): nur Ligen mit Daten und Quoten/.test(auftr) && !/\(Version 1\)/.test(auftr) && /Einsatz hoechstens 7 Euro/.test(auftr) && /zu frueh gewettet/.test(auftr));
+  t('Gedaechtnis lesen: die Antwort nennt, was benutzt wurde, und die Zahl 7 aus Ondos Entscheidung darf vorkommen', /Gedaechtnis benutzt: Strategie Fokus V2, 1 Entscheidung, 1 Erfahrung/.test(rv.text) && /7 Euro/.test(rv.text) && rv.bericht.some(function(b){ return b.name==='Gedaechtnis' && /gelesen/.test(b.ergebnis); }));
+  var kv2=kiV('K2', gutV({ ergebnis:'Dein Einsatz soll 9 Euro sein.' }));
+  var rv2=await KI.frageStellenKI('Worauf soll ich achten?', { tipps:{} }, { lexikon:SP.neuesLexikon(), offen:null }, [kv2], { gedaechtnis:gl, offen:true, denken:false, immerKI:true, nachpruefen:false });
+  t('Gedaechtnis lesen: eine erfundene Zahl (9) bleibt verboten, auch mit Gedaechtnis', !/9 Euro/.test(rv2.text));
+  var kv3=kiV('K3', gutV()); await KI.frageStellenKI('Worauf soll ich achten?', { tipps:{} }, { lexikon:SP.neuesLexikon(), offen:null }, [kv3], { gedaechtnis:gl, gedaechtnisLesen:false, offen:true, denken:false, immerKI:true, nachpruefen:false });
+  t('Gedaechtnis lesen: abschaltbar (gedaechtnisLesen:false)', !/Vorgaben von Ondo/.test(kv3.auftraege.join('')));
+  var kv4=kiV('K4', gutV()), g0=GD.neu(); await KI.frageStellenKI('Worauf soll ich achten?', { tipps:{} }, { lexikon:SP.neuesLexikon(), offen:null }, [kv4], { gedaechtnis:g0, offen:true, denken:false, immerKI:true, nachpruefen:false });
+  t('Gedaechtnis lesen: ohne Eintraege kommt kein Vorgaben-Block und keine Notiz', !/Vorgaben von Ondo/.test(kv4.auftraege.join('')));
+  var gr=GD.neu(); gr.schreiben('entscheidung',{ text:'Regel uebernommen: Aktion strategie aendern: verboten', begruendung:'x', regelzeile:'Aktion strategie aendern: verboten', status:'aktiv' });
+  var kv5=kiV('K5', gutV()); await KI.frageStellenKI('Worauf soll ich achten?', { tipps:{} }, { lexikon:SP.neuesLexikon(), offen:null }, [kv5], { gedaechtnis:gr, offen:true, denken:false, immerKI:true, nachpruefen:false });
+  t('Gedaechtnis lesen: Regel-Eintraege gehen nicht doppelt als Vorgabe an die KI (sie wirken ueber die Regeln)', !/Vorgaben von Ondo/.test(kv5.auftraege.join('')));
+  var kv6=kiV('K6', gutV({ ergebnis:'Hallo, mir geht es gut.' })), rv6=await KI.frageStellenKI('Hast du Hunger?', { tipps:{} }, { lexikon:SP.neuesLexikon(), offen:null }, [kv6], { gedaechtnis:gl, offen:true, denken:false, immerKI:true, nachpruefen:false, gespraech:true });
+  t('Gedaechtnis lesen: im Gespraech (Smalltalk) wird nichts mitgegeben', !/Vorgaben von Ondo/.test(kv6.auftraege.join('')));
+
   console.log('\n'+ok+' bestanden, '+bad+' fehlgeschlagen'); process.exit(bad?1:0);
 })();

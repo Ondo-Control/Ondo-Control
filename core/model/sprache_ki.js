@@ -91,7 +91,7 @@
     'Meine Antworten, die nicht aus meinen eigenen Messungen stammen, tragen eine Vertrauensstufe HOCH, MITTEL oder NIEDRIG mit Begruendung; Websuche-Antworten sind hoechstens MITTEL und nur dann, wenn zwei verschiedene Webseiten sie stuetzen. '+
     'Behauptet eine einzelne KI hohes Vertrauen, begrenze ich es auf MITTEL, ausser eine andere KI hat unabhaengig mit denselben Zahlen und derselben Aktion geantwortet; ohne Zahlen kann ich Text nicht selbst vergleichen. '+
     'Antworten, die eine KI beigesteuert hat, halte ich zusaetzlich gegen ein kleines Verzeichnis eigener Grundsaetze mit Quellen (Wahrscheinlichkeit, Zufallsfunde, Kalender) und nenne einen Widerspruch, aber nur dort, wo ich selbst nachrechnen kann; Psychologie, Politik und andere Gebiete kann ich so nicht pruefen.'+
-    ' Ich habe ein Gedaechtnis auf diesem Geraet: mit "Merke Entscheidung: ... weil ...", "Merke Erfahrung: Wette | Ausgang | Lehre" und "Merke Strategie Name: Text" schreibe ich nur auf, was Ondo mir sagt, mit Datum, nur angehaengt, nie ueberschrieben; "Gedaechtnis" zeigt es. Ich lese das Gedaechtnis aber noch nicht, um Antworten zu beeinflussen (ausser bestaetigte Regeln). Ist der Browser-Speicher gesperrt, gilt es nur bis die Seite geschlossen wird, und ich sage das dazu.';
+    ' Ich habe ein Gedaechtnis auf diesem Geraet: mit "Merke Entscheidung: ... weil ...", "Merke Erfahrung: Wette | Ausgang | Lehre" und "Merke Strategie Name: Text" schreibe ich nur auf, was Ondo mir sagt, mit Datum, nur angehaengt, nie ueberschrieben; "Gedaechtnis" zeigt es. Bei offenen Fragen, Tiefenanalyse und Entscheidung gebe ich der KI deine gemerkten Strategien, Entscheidungen und Erfahrungen als Vorgabe mit und sage in der Antwort, welche; ob die KI sie richtig auslegt, pruefe ich nicht. Rechner, Zeitrechnung und feste Fragen nutzen sie nicht, bestaetigte Regeln gelten immer. Ist der Browser-Speicher gesperrt, gilt es nur bis die Seite geschlossen wird, und ich sage das dazu.';
   function wissen(daten){
     var teile=['Ueber mich: '+SELBST];
     ['sicherheit','daneben','fehlt','besser','geprueft','quellen','warnung','markt'].forEach(function(a){ try{ teile.push(a+': '+S.antwort(a,daten)); }catch(e){} });
@@ -135,8 +135,26 @@
     var t=[a.ergebnis,a.empfehlung,a.begruendung,a.chance,a.quellenlage].concat(a.gegenargumente||[],a.risiken||[],a.alternativen||[],a.vertrauenGruende||[],(a.perspektiven||[]).map(function(p){ return p&&p.aussage; }));
     return t.every(function(x){ return typeof x!=='string' || zahlen(x).every(function(z){ return erlaubt[z]; }); });
   }
+  /* Gedaechtnis LESEN (Architektur Abschnitt 4): Ondos gemerkte Strategien (neueste Version je Name), Entscheidungen (ohne die Regel-Eintraege, die wirken schon ueber regeln.js) und
+     Erfahrungen gehen als Vorgabe an die KI. Sie sind Ondos Worte, keine Fakten ueber die Welt; ihre Zahlen duerfen in der Antwort vorkommen (Ondo hat sie gesagt).
+     Die Antwort nennt, was benutzt wurde. Der Core prueft NICHT, ob die KI die Vorgabe richtig auslegt. */
+  function gedaechtnisKontext(g){
+    if(!g||!g.lesen) return null;
+    var k=function(x,n){ x=String(x==null?'':x).replace(/\s+/g,' ').trim(); return x.length>n?x.slice(0,n-1)+'…':x; }, z=[], teile=[], n={ strategie:0, entscheidung:0, erfahrung:0 };
+    try{
+      var namen=[], neuest={}; g.lesen('strategie').forEach(function(e){ var nm=String(e.inhalt.name); if(!(nm in neuest)) namen.push(nm); neuest[nm]=e; });
+      namen.slice(-5).forEach(function(nm){ var e=neuest[nm]; n.strategie++; z.push('Strategie "'+nm+'" (Version '+e.version+'): '+k(e.inhalt.text,220)); teile.push('Strategie '+nm+' V'+e.version); });
+      g.lesen('entscheidung').filter(function(e){ return !e.inhalt.regelzeile; }).slice(-5).forEach(function(e){ n.entscheidung++; z.push('Entscheidung vom '+String(e.zeit).slice(0,10)+': '+k(e.inhalt.text,160)+' (Begruendung: '+k(e.inhalt.begruendung,120)+')'); });
+      g.lesen('erfahrung').slice(-5).forEach(function(e){ n.erfahrung++; z.push('Erfahrung: '+k(e.inhalt.wette,80)+' -> '+k(e.inhalt.ausgang,60)+' -> Lehre: '+k(e.inhalt.lehre,120)); });
+    }catch(e){ return null; }
+    if(!z.length) return null;
+    if(n.entscheidung) teile.push(n.entscheidung+' Entscheidung'+(n.entscheidung>1?'en':'')); if(n.erfahrung) teile.push(n.erfahrung+' Erfahrung'+(n.erfahrung>1?'en':''));
+    return { text:'Vorgaben von Ondo (von ihm selbst gemerkt; keine Fakten ueber die Welt; beachte sie, soweit sie zur Frage passen, und sage kurz, welche du benutzt hast):\n- '+z.join('\n- ').slice(0,1800), notiz:'Gedaechtnis benutzt: '+teile.join(', '), anzahl:n };
+  }
   async function frageOffen(text, daten, kette, ms, bericht, suche, opt){
     var fakten=wissen(daten), vertragsNotiz=null; opt=opt||{};
+    var gk=(opt.gedaechtnisLesen!==false && !opt.gespraech)?gedaechtnisKontext(opt.gedaechtnis):null, gNotiz='';
+    if(gk){ fakten=fakten+'\n'+gk.text; gNotiz=' | '+gk.notiz; bericht.push({ name:'Gedaechtnis', ergebnis:'gelesen: '+gk.notiz.replace(/^Gedaechtnis benutzt: /,'')+' (der Core prueft nicht, ob die KI es richtig auslegt)' }); }
     /* Denk-Vertrag (Architektur Abschnitt 2): Pflichtprozess und Pflichtschema, maschinelle Pruefung, Nachforderung, Vertrauensstufe mit Begruendung. */
     if(opt.vertrag!==false && AB && kette && kette.length){
       var anfV={ aufgabe:offenAufgabe(text), kontext:fakten, modus:opt.modus==='tiefenanalyse'?'tiefenanalyse':'schnell', art:opt.art==='entscheidung'?'entscheidung':'antwort', regelwerte:opt.regelwerte, regeln:opt.regelwerte, eigene:opt.eigene, maxZeichen:600 };
@@ -154,7 +172,7 @@
           }
           if(lue && suche){ var w0=await websuche(text, suche, kette, ms, bericht); if(w0) return { text:w0.text, name:vr.name, luecke:w0.luecke, stufe:w0.stufe }; }
           if(opt.gespraech) return { text:a.ergebnis+((a.regelHinweise||[]).length?'\n'+a.regelHinweise.map(function(h){ return '! '+h; }).join('\n'):'')+'\n[Gespraech: beantwortet von '+vr.name+' nach meinem Denk-Vertrag, Vertrauen: '+a.vertrauen+']', name:vr.name, luecke:null, stufe:a.vertrauen, vertrag:a };
-          return { text:AB.anzeigen(a)+'\n['+(lue?'Luecke gemerkt: Das steht nicht in meinen Daten | ':'')+'beantwortet von '+vr.name+' nach meinem Denk-Vertrag, Zahlen aus meinem Wissen geprueft]', name:vr.name, luecke:lue?{ frage:String(text).slice(0,300) }:null, stufe:a.vertrauen, vertrag:a };
+          return { text:AB.anzeigen(a)+'\n['+(lue?'Luecke gemerkt: Das steht nicht in meinen Daten | ':'')+'beantwortet von '+vr.name+' nach meinem Denk-Vertrag, Zahlen aus meinem Wissen geprueft'+gNotiz+']', name:vr.name, luecke:lue?{ frage:String(text).slice(0,300) }:null, stufe:a.vertrauen, vertrag:a };
         }
         bericht.push({ name:vr.name, ergebnis:'Vertragsantwort verworfen (Zahl nicht aus dem Wissen oder unbrauchbar)' });
         vertragsNotiz='Vertragsantwort enthielt Zahlen, die nicht aus meinem Wissen stammen';
@@ -168,7 +186,7 @@
         var roh=ar.roh, t=ar.wert, luecke=/^\s*KEINE_DATEN\b/.test(String(roh||''))&&!opt.gespraech;
         bericht.push({ name:u.name, ergebnis:luecke?'ok: Luecke':'ok: offen' });
         if(luecke && suche){ var w=await websuche(text, suche, kette, ms, bericht); if(w) return { text:w.text, name:u.name, luecke:w.luecke, stufe:w.stufe }; }
-        return { text:t+'\n['+(luecke?'Luecke gemerkt: Das steht nicht in meinen Daten | ':'')+'beantwortet von '+u.name+' aus den Core-Daten, Zahlen geprueft'+(vertragsNotiz?' | OHNE erfuellten Denk-Vertrag, Vertrauen: NIEDRIG ('+vertragsNotiz+')':'')+']', name:u.name, luecke:luecke?{ frage:String(text).slice(0,300) }:null, stufe:vertragsNotiz?'NIEDRIG':undefined };
+        return { text:t+'\n['+(luecke?'Luecke gemerkt: Das steht nicht in meinen Daten | ':'')+'beantwortet von '+u.name+' aus den Core-Daten, Zahlen geprueft'+gNotiz+(vertragsNotiz?' | OHNE erfuellten Denk-Vertrag, Vertrauen: NIEDRIG ('+vertragsNotiz+')':'')+']', name:u.name, luecke:luecke?{ frage:String(text).slice(0,300) }:null, stufe:vertragsNotiz?'NIEDRIG':undefined };
       }catch(e){ bericht.push({ name:u.name, ergebnis:'ausgefallen: '+(e&&e.message||e) }); }
     }
     return null;
