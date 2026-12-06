@@ -25,13 +25,20 @@
       return liste.slice().sort(function(a,b){ return RANG[a.vertrauen]-RANG[b.vertrauen] || a.kosten-b.kosten || (a.name<b.name?-1:1); });
     }
     /* Rueckgabe { ok, herkunft, vertrauen, daten, versucht:[{name,ergebnis}] }. nurBis = niedrigste erlaubte Vertrauensstufe ('hoch'|'mittel'|'niedrig'). */
+    /* Zeitgrenze je Quelle: haengt eine Quelle, gilt sie als ausgefallen und die naechste wird versucht. */
+    function mitZeit(p, ms){
+      return new Promise(function(ok, nein){
+        var t=setTimeout(function(){ nein(new Error('Zeitueberschreitung')); }, ms);
+        Promise.resolve(p).then(function(v){ clearTimeout(t); ok(v); }, function(e){ clearTimeout(t); nein(e); });
+      });
+    }
     async function holen(frage, ctx, o){
       o=o||{}; var grenze=RANG[o.nurBis||'niedrig'], versucht=[], reihe=reihenfolge();
       for(var i=0;i<reihe.length;i++){
         var q=reihe[i];
         if(RANG[q.vertrauen]>grenze){ versucht.push({ name:q.name, ergebnis:'uebersprungen (Vertrauen '+q.vertrauen+' unter der erlaubten Stufe)' }); continue; }
         try{
-          var d=await q.holen(frage, ctx);
+          var d=await mitZeit(q.holen(frage, ctx), o.ms||12000);
           var leer=d==null || (Array.isArray(d)&&!d.length) || (typeof d==='string'&&!d.trim());
           if(leer){ versucht.push({ name:q.name, ergebnis:'leer' }); continue; }
           versucht.push({ name:q.name, ergebnis:'ok' });

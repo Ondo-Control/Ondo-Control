@@ -98,7 +98,7 @@ function vertrag(x){ return Object.assign({ ergebnis:'Antwort.', fakten:['a'], a
   var S=seite(401,true); await new Promise(function(r){ setTimeout(r,300); });
   S.ctx.navigator={ userAgent:'TestGeraet', onLine:true }; S.ctx.location={ href:'https://x.test/core/sprechen.html?a=1' }; S.el('dbericht').style={};
   t('Seite mit Diagnose laedt ohne Fehler', S.fehler.length===0, S.fehler.join('|'));
-  t('Die Seite hat die Knoepfe und das Berichtsfeld', ['dsb','dki','dcp','dbericht'].every(function(id){ return /id="'+id+'"/.test(HTML)||new RegExp('id="'+id+'"').test(HTML); }) && /<script src="model\/diagnose\.js">/.test(HTML) && /<script src="model\/sync\.js">/.test(HTML));
+  t('Die Seite hat die Knoepfe und das Berichtsfeld', ['dsb','dki','dcp','dbericht'].every(function(id){ return /id="'+id+'"/.test(HTML)||new RegExp('id="'+id+'"').test(HTML); }) && /<script src="model\/diagnose\.js\?v=/.test(HTML) && /<script src="model\/sync\.js\?v=/.test(HTML));
   await S.senden('hilfe');
   await S.senden('Merke Entscheidung: Kein Echtgeld weil Test');
   var gedVor=JSON.parse(S.ctx.localStorage.getItem('ondoCoreGedaechtnis')||'null');

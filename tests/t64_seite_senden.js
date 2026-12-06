@@ -7,7 +7,7 @@ var ok=0,bad=0; function t(n,c){ if(c){ ok++; console.log('  ✓ '+n); } else { 
 var HTML=fs.readFileSync(ROOT+'sprechen.html','utf8');
 
 function seite(modus, mitSchluessel){
-  var els={}; function el(id){ return els[id]||(els[id]={ id:id, value:'', textContent:'', className:'', children:[], scrollTop:0, scrollHeight:0, appendChild:function(c){ this.children.push(c); }, addEventListener:function(){}, click:function(){}, remove:function(){} }); }
+  var els={}; function el(id){ return els[id]||(els[id]={ id:id, value:'', textContent:'', className:'', children:[], style:{}, scrollTop:0, scrollHeight:0, appendChild:function(c){ this.children.push(c); }, addEventListener:function(){}, click:function(){}, remove:function(){} }); }
   var ls={}; var localStorage={ getItem:function(k){ return k in ls?ls[k]:null; }, setItem:function(k,v){ ls[k]=String(v); }, removeItem:function(k){ delete ls[k]; }, key:function(i){ return Object.keys(ls)[i]; }, get length(){ return Object.keys(ls).length; } };
   if(mitSchluessel){ ls.ondoCoreTok_google='FAKE-G'; ls.ondoCoreTok_groq='FAKE-Q'; }
   var kiAufrufe=0;
@@ -17,10 +17,10 @@ function seite(modus, mitSchluessel){
     kiAufrufe++; return Promise.resolve({ ok:false, status:modus||401, json:function(){ return Promise.resolve({}); } });
   }
   var doc={ getElementById:el, createElement:function(){ return { className:'', textContent:'', style:{}, appendChild:function(){}, click:function(){}, remove:function(){} }; }, body:{ appendChild:function(){} } };
-  var ctx={ document:doc, localStorage:localStorage, fetch:fetchF, console:console, setTimeout:setTimeout, clearTimeout:clearTimeout, Promise:Promise, URL:{ createObjectURL:function(){ return 'x'; }, revokeObjectURL:function(){} }, Blob:function(){}, FileReader:function(){} };
+  var ctx={ document:doc, localStorage:localStorage, fetch:fetchF, console:console, setTimeout:setTimeout, clearTimeout:clearTimeout, setInterval:setInterval, clearInterval:clearInterval, Promise:Promise, URL:{ createObjectURL:function(){ return 'x'; }, revokeObjectURL:function(){} }, Blob:function(){}, FileReader:function(){} };
   ctx.window=ctx; vm.createContext(ctx);
   var fehler=[]; var tags=[]; HTML.replace(/<script src="([^"]+)"><\/script>/g,function(_,s){ tags.push(s); });
-  tags.forEach(function(s){ try{ vm.runInContext(fs.readFileSync(ROOT+s,'utf8'), ctx, { filename:s }); }catch(e){ fehler.push('Laden '+s+': '+e.message); } });
+  tags.forEach(function(s){ try{ vm.runInContext(fs.readFileSync(ROOT+s.split('?')[0],'utf8'), ctx, { filename:s }); }catch(e){ fehler.push('Laden '+s+': '+e.message); } });
   try{ vm.runInContext(/<script>([\s\S]*?)<\/script>\s*<\/body>/.exec(HTML)[1], ctx, { filename:'seite' }); }catch(e){ fehler.push('Seiten-Skript: '+e.message); }
   return { ctx:ctx, el:el, fehler:fehler, ki:function(){ return kiAufrufe; },
     senden:function(text){ return new Promise(function(res){ var vor=el('log').children.length; el('t').value=text;
@@ -29,6 +29,9 @@ function seite(modus, mitSchluessel){
 }
 
 (async function(){
+  var stand=/var STAND='([^']+)'/.exec(HTML); var sk=[]; HTML.replace(/<script src="([^"]+)"><\/script>/g,function(_,x){ sk.push(x); });
+  t('Jede Skript-Adresse der Seite traegt dieselbe Versionsnummer wie STAND (sonst laedt Safari alte Skripte)', !!stand && sk.length>10 && sk.every(function(x){ return x.split('?v=')[1]===stand[1]; }), sk.filter(function(x){ return !stand || x.split('?v=')[1]!==stand[1]; }).join(' '));
+  t('Die Seite zeigt ihren Stand (Zeile oben und im Diagnose-Bericht)', /' \| Stand: '\+STAND/.test(HTML) && /'Seite '\+STAND/.test(HTML));
   var S=seite(401,true); await new Promise(function(r){ setTimeout(r,300); });
   t('Alle Skripte der Seite laden ohne Fehler', S.fehler.length===0);
   t('Die Seite kennt die Wikipedia-Quelle (Werkzeug aus sprache_ki.js)', typeof S.ctx.OndoSpracheKI.wikipediaQuelle==='function' && typeof S.ctx.OndoSpracheKI.tavilyQuelle==='function');

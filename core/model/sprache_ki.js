@@ -418,7 +418,7 @@
       var of=await frageOffen(text, daten, kette, ms, bericht, opt.suche, opt);
       if(of){
         var fa=(FG&&opt.gedaechtnis&&of.vertrag)?FG.anfrage(of.vertrag, text, jetztIso(opt)):null;
-        return grundsatz({ text:of.text+(fa?'\n'+FG.anfrageText(fa):''), zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null, freigabeOffen:fa }, art:'offen', bericht:bericht, formuliert:true, luecke:of.luecke, vertrauen:of.stufe||null, freigabeFrage:fa }, opt);
+        return grundsatz({ text:of.text+(fa?'\n'+FG.anfrageText(fa):''), zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null, freigabeOffen:fa }, art:'offen', bericht:bericht, formuliert:true, luecke:of.luecke, vertrauen:of.stufe||null, freigabeFrage:fa, vertrag:of.vertrag||null }, opt);
       }
       var r3=S.frageStellen(text, daten, zustand); r3.bericht=bericht; return r3;
     }
