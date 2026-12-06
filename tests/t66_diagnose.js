@@ -70,6 +70,12 @@ function vertrag(x){ return Object.assign({ ergebnis:'Antwort.', fakten:['a'], a
   var g3=await lauf({ nur:'Muell' });
   t('Rueckfall wegen unbrauchbarer Vertragsantwort: der Bericht nennt die Ablehnung', /Grund: zweite Vertragsantwort abgelehnt/.test(g3), g3);
 
+  /* 6b) Anlass Diagnose 6.12.: die KI meldete trotz Websuche-Fakten KEINE_DATEN. Die zweite Aufgabe muss die Fakten ausdruecklich als Wissen benennen. */
+  var kz={ name:'Z', uebersetzen:async function(a){ if(/Du bist das Gehirn hinter dem Ondo Core/.test(a)){ if(/Websuche-Ergebnis \(nicht vom Core gemessen/.test(a)){ if(!/Beginne NICHT mit KEINE_DATEN/.test(a)) return JSON.stringify(vertrag({ ergebnis:'KEINE_DATEN Nicht gemessen.', perspektiven:PERS2 })); return JSON.stringify(vertrag({ ergebnis:'Berlin hat nach den Treffern 3.866.385 Einwohner.', perspektiven:PERS2 })); } return JSON.stringify(vertrag({ ergebnis:'KEINE_DATEN Nicht gemessen.', perspektiven:[{ name:'a', aussage:'x' },{ name:'b', aussage:'y' }] })); } return 'Berlin hatte laut den Treffern 3.866.385 Einwohner.\nQUELLEN: 1,2'; } };
+  var PERS2=[{ name:'statistisch', aussage:'Die Treffer nennen 3.866.385 Einwohner.' },{ name:'langfristig', aussage:'Die Zahl aendert sich mit der Zeit.' }];
+  var rz=await K.frageStellenKI('Tiefenanalyse: Wie viele Einwohner hat Berlin?',{},null,[kz],{ offen:true, nachpruefen:false, suche:async function(){ return treffer; } });
+  t('Tiefenanalyse: die zweite Aufgabe sagt der KI, dass die Websuche-Fakten Wissen sind (sonst KEINE_DATEN, nur Websuche)', /statistisch:/.test(rz.text) && /langfristig:/.test(rz.text), rz.text.slice(0,200));
+
   /* 7) Protokoll */
   var mem={}, sp={ getItem:function(k){ return k in mem?mem[k]:null; }, setItem:function(k,v){ mem[k]=String(v); } };
   var p=D.protokoll(3,sp,'pk'); for(var i=0;i<5;i++) p.eintragen('Frage '+i,{ art:'offen', text:'Antwort '+i, bericht:[{ name:'Plan', ergebnis:'ok' }], vertrauen:'MITTEL' },100);

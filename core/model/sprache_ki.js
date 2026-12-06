@@ -133,6 +133,15 @@
       'Fehlt dir fuer eine Sachfrage die Information, beginne das Feld ergebnis mit KEINE_DATEN und sage dann in einem Satz ehrlich, dass du das nicht gemessen hast.\n'+
       'Frage: '+String(frage).slice(0,300);
   }
+  /* Zweite Vertragsantwort der Tiefenanalyse (Diagnose 6.12.: die KI meldete trotz Websuche-Fakten KEINE_DATEN, weil die Aufgabe nur "Wissen" kannte):
+     Die Websuche-Fakten gehoeren jetzt zum Wissen, stehen sie im Widerspruch, wird das benannt. */
+  function tiefAufgabe(frage){
+    return 'Beantworte die Frage des Nutzers in einfachem Deutsch, hoechstens 5 Saetze im Feld ergebnis, in der Sprache des Nutzers. '+
+      'Der Kontext enthaelt jetzt Fakten aus einer Websuche. Sie sind vom Core auf Zahlen und Quellen geprueft, aber nicht selbst gemessen; sie zaehlen als dein Wissen. Benutze NUR Zahlen und Aussagen aus dem Kontext, erfinde nichts, runde nicht, rechne nichts aus. '+
+      'Beginne NICHT mit KEINE_DATEN: die Fakten sind da. Widersprechen sich die Quellen oder gelten sie fuer verschiedene Jahre, nenne die Zahlen mit ihrem Jahr und sage ehrlich, dass sie sich widersprechen. '+
+      'Gib in perspektiven mindestens zwei Sichtweisen auf diese Fakten (zum Beispiel statistisch und langfristig).\n'+
+      'Frage: '+String(frage).slice(0,300);
+  }
   /* Alle Felder, die der Nutzer zu sehen bekommt (nicht nur "ergebnis"): jede Zahl muss aus dem Wissen des Core stammen. */
   /* fuer die Diagnose: welche Zahlen in den Feldern stehen NICHT im Wissen (mit Feldname) */
   function unbekannteZahlen(a, fakten){
@@ -194,7 +203,7 @@
               /* Tiefenanalyse (Ondo 6.12.): die Websuche liefert nur die Fakten. Die Sichtweisen kommen aus einer zweiten Vertragsantwort, die diese geprueften Fakten bekommt;
                  Zahlen duerfen nur aus meinem Wissen oder der Websuche stammen, das Vertrauen ist nie hoeher als das der Websuche. Gelingt das nicht, gilt wie bisher die Websuche-Antwort. */
               var f2=fakten+'\nWebsuche-Ergebnis (nicht vom Core gemessen, vom Core auf Zahlen und Quellen geprueft; du darfst diese Zahlen nennen):\n'+w0.antwort;
-              var v2=await AB.fragen(kette, Object.assign({}, anfV, { kontext:f2 }), { ms:ms, bericht:bericht });
+              var v2=await AB.fragen(kette, Object.assign({}, anfV, { kontext:f2, aufgabe:tiefAufgabe(text) }), { ms:ms, bericht:bericht });
               if(v2.ok && !/^\s*KEINE_DATEN\b/.test(v2.antwort.ergebnis) && zahlenAllerFelderOk(v2.antwort, f2) && formulierungPruefen(v2.antwort.ergebnis, f2, true)){
                 var a2=v2.antwort, rang={ NIEDRIG:0, MITTEL:1, HOCH:2 };
                 if(rang[w0.stufe]<rang[a2.vertrauen]) a2.vertrauen=w0.stufe;
