@@ -214,6 +214,7 @@ jobs:
           node tests/t63_punkt7_vorbereitung.js
           node tests/t64_seite_senden.js
           node tests/t65_tiefenanalyse_hilfe.js
+          node tests/t66_diagnose.js
           node tests/t53_finanzen_angelegt.js
 
       - name: Aenderung committen, falls vorhanden

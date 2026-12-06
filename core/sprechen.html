@@ -17,6 +17,8 @@ button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3
 <div id="log"></div>
 <details style="padding:4px 12px;font-size:12px;color:#999"><summary>Freie Sprache und Websuche (Google, Groq, OpenRouter, Tavily)</summary><div style="padding:6px 0">Eigene Schluessel hier eintragen (jeder ist optional). Sie bleiben nur auf diesem Geraet. Reihenfolge: Google, dann Groq, dann OpenRouter, zuletzt Stufe 1 ohne KI. Ohne Schluessel laeuft nur Stufe 1. Der Tavily-Schluessel ist die Websuche fuer Fragen, die ich nicht aus meinen Daten beantworten kann.<br><span id="tokst"></span><br><input id="tok_google" type="password" placeholder="Google-Gemini-Schluessel (optional)" style="width:100%;margin-top:6px"><input id="tok_groq" type="password" placeholder="Groq-Schluessel (optional)" style="width:100%;margin-top:6px"><input id="tok_openrouter" type="password" placeholder="OpenRouter-Schluessel (optional)" style="width:100%;margin-top:6px"><input id="tok_tavily" type="password" placeholder="Tavily-Schluessel (Websuche, optional)" style="width:100%;margin-top:6px"></div></details>
 <div style="display:flex;gap:8px;padding:4px 12px;background:#1b1b1b"><button type="button" id="gsave" style="font-size:13px;padding:6px 10px;background:#444">Gedaechtnis sichern</button><button type="button" id="gload" style="font-size:13px;padding:6px 10px;background:#444">Gedaechtnis einlesen</button><input type="file" id="gfile" accept=".json,application/json" style="display:none"></div>
+<div style="display:flex;gap:8px;padding:4px 12px;background:#1b1b1b;flex-wrap:wrap"><button type="button" id="dsb" style="font-size:13px;padding:6px 10px;background:#444">Diagnose (ohne KI)</button><button type="button" id="dki" style="font-size:13px;padding:6px 10px;background:#444">Diagnose mit KI</button><button type="button" id="dcp" style="font-size:13px;padding:6px 10px;background:#2b6cb0">Bericht kopieren</button></div>
+<textarea id="dbericht" readonly rows="6" style="display:none;margin:4px 12px;width:calc(100% - 24px);box-sizing:border-box;font:12px/1.3 ui-monospace,monospace;background:#181818;color:#ddd;border:1px solid #444;border-radius:8px;padding:6px"></textarea>
 <form id="f"><input id="t" autocomplete="off" placeholder="Frage, z. B. Tipp fuer Spiel 1  /  hilfe"><button>Senden</button></form>
 <script src="model/sprache.js"></script>
 <script src="model/sprechen_daten.js"></script>
@@ -33,11 +35,16 @@ button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3
 <script src="model/regelschreiber.js"></script>
 <script src="model/denken.js"></script>
 <script src="model/sprache_ki.js"></script>
+<script src="model/handeln.js"></script>
+<script src="model/anbindung.js"></script>
+<script src="model/sync.js"></script>
+<script src="model/diagnose.js"></script>
 <script>
 (function(){
   var S=window.OndoSprache, D=window.OndoSprechenDaten, log=document.getElementById('log'), st=document.getElementById('st');
   var K=window.OndoSpracheKI, daten={}, zustand={ lexikon:S.neuesLexikon(), offen:null }, KEY='ondoCoreLexikon';
   try{ var g=localStorage.getItem(KEY); if(g) zustand.lexikon=JSON.parse(g); }catch(e){}
+  var PR=window.OndoDiagnose.protokoll(12, (function(){ try{ return localStorage; }catch(e){ return null; } })());
   var GED=null, regelText='';   /* eigene Regeln: bestaetigte Zeilen liegen im Gedaechtnis dieses Geraets (localStorage); ist der Speicher gesperrt, nimmt es den Arbeitsspeicher der Seite */
   try{ GED=window.OndoGedaechtnis.neu(window.OndoGedaechtnis.bestes(localStorage)); GED.auflisten(); }catch(e){ try{ GED=window.OndoGedaechtnis.neu(); }catch(e2){ GED=null; } }   /* bestes(): Schreibprobe; gesperrt -> Arbeitsspeicher, und art() sagt es ehrlich */
   function gedArt(){ return !GED?'KEIN Gedaechtnis (Regeln und Merken gehen nicht)':(GED.art()==='dauerhaft'?'dauerhaft auf diesem Geraet':'NUR Arbeitsspeicher (geht beim Schliessen der Seite verloren)'); }
@@ -74,6 +81,44 @@ button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3
     r.onerror=function(){ zeig('core','Die Datei konnte nicht gelesen werden.'); };
     r.readAsText(f);
   };
+  /* Diagnose (Ondo 6.12.2026): Selbsttest aller Module, Live-Test der KIs und Quellen, Protokoll der letzten Antworten; ein Bericht zum Kopieren. Schluessel stehen nie darin. */
+  (function(){
+    var DG=window.OndoDiagnose, ta=document.getElementById('dbericht'), laeuft=false;
+    var NAMEN={ Sprache:'OndoSprache', SprechenDaten:'OndoSprechenDaten', Rechnen:'OndoRechnen', Grundsaetze:'OndoGrundsaetze', Zeit:'OndoZeit', Laeufer:'OndoLaeufer', CoreRegeln:'OndoCoreRegeln', AskBrain:'OndoAskBrain', Freigabe:'OndoFreigabe', Anbieter:'OndoAnbieter', QuellenRegister:'OndoQuellenRegister', Gedaechtnis:'OndoGedaechtnis', Regelschreiber:'OndoRegelschreiber', Denken:'OndoDenken', SpracheKI:'OndoSpracheKI', Handeln:'OndoHandeln', Anbindung:'OndoAnbindung', Sync:'OndoSync' };
+    function umgebung(){ var env={ regelText:regelText }, fehlt=[]; Object.keys(NAMEN).forEach(function(k){ if(window[NAMEN[k]]) env[k]=window[NAMEN[k]]; else fehlt.push(NAMEN[k]); }); return { env:env, fehlt:fehlt }; }
+    function tokens(){ var t={}; DIENSTE.forEach(function(d){ var v=''; try{ v=(document.getElementById('tok_'+d).value.trim())||localStorage.getItem('ondoCoreTok_'+d)||''; }catch(x){} if(v) t[d]=v; }); return t; }
+    function info(tk, fehlt){
+      var sp='nicht pruefbar'; try{ localStorage.setItem('ondoCoreProbe','1'); localStorage.removeItem('ondoCoreProbe'); sp='localStorage schreibbar'; }catch(x){ sp='localStorage GESPERRT'; }
+      var nl=0; try{ nl=JSON.parse(localStorage.getItem('ondoCoreLuecken')||'[]').length; }catch(x){}
+      var ga='?'; try{ ga=gedArt()+(GED?' ('+GED.auflisten().anzahl+' Eintraege)':''); }catch(x){}
+      return { zeit:new Date().toISOString(), seite:location.href.replace(/[?#].*$/,''), geraet:navigator.userAgent, online:navigator.onLine, gedaechtnis:ga, speicher:sp, daten:st.textContent, regeln:regelText?('REGELN.md geladen, '+regelText.length+' Zeichen'):'REGELN.md NICHT geladen', schluessel:DIENSTE.map(function(d){ return d+': '+(tk[d]?'ja':'nein'); }).join(', '), luecken:nl+' gemerkt', skripte:fehlt.length?('FEHLT: '+fehlt.join(', ')):'alle geladen' };
+    }
+    function zeigBericht(t){ ta.style.display='block'; ta.value=t; ta.scrollTop=0; ta.rows=14; }
+    function lauf(mitKI){
+      if(laeuft) return; laeuft=true; var b1=document.getElementById('dsb'), b2=document.getElementById('dki'); b1.disabled=b2.disabled=true;
+      zeigBericht('Diagnose laeuft'+(mitKI?' (mit KI, das dauert bis zu 2 Minuten)':'')+' ...');
+      var u=umgebung(), tk=tokens(), geheim=Object.keys(tk).map(function(k){ return tk[k]; });
+      DG.selbsttest(u.env).then(function(selbst){
+        if(!mitKI) return { selbst:selbst, live:null };
+        var senden=function(url,hd,b){ return fetch(url,{ method:'POST', headers:hd, body:JSON.stringify(b) }).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }); };
+        var holenJson=function(url){ return fetch(url).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }); };
+        zeigBericht('Selbsttest fertig. Jetzt die echten Anbieter und zwei echte Core-Laeufe ...');
+        return DG.live(u.env,{ tokens:tk, senden:senden, holenJson:holenJson, daten:daten, gedaechtnis:GED, regelText:regelText }).then(function(l){ return { selbst:selbst, live:l }; });
+      }).then(function(x){
+        zeigBericht(DG.bericht({ info:info(tk,u.fehlt), selbst:x.selbst, live:x.live, protokoll:PR.liste() }, geheim));
+      }).catch(function(x){
+        zeigBericht(DG.schwaerzen('=== ONDO CORE DIAGNOSE ===\nDie Diagnose selbst ist abgestuerzt: '+((x&&x.stack)||(x&&x.message)||x),geheim));
+      }).then(function(){ laeuft=false; b1.disabled=b2.disabled=false; });
+    }
+    document.getElementById('dsb').onclick=function(){ lauf(false); };
+    document.getElementById('dki').onclick=function(){ lauf(true); };
+    document.getElementById('dcp').onclick=function(){
+      var t=ta.value; if(!t||ta.style.display==='none'){ zeigBericht('Noch kein Bericht. Erst "Diagnose mit KI" druecken.'); return; }
+      var fertig=function(ok){ var b=document.getElementById('dcp'); b.textContent=ok?'Kopiert':'Markiert, bitte selbst kopieren'; setTimeout(function(){ b.textContent='Bericht kopieren'; },2500); };
+      var alt=function(){ try{ ta.focus(); ta.select(); ta.setSelectionRange(0,t.length); fertig(!!document.execCommand('copy')); }catch(x){ fertig(false); } };
+      try{ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ fertig(true); },alt); else alt(); }catch(x){ alt(); }
+    };
+  })();
   document.getElementById('f').onsubmit=function(e){
     e.preventDefault(); var i=document.getElementById('t'), v=i.value.trim(); if(!v) return; i.value=''; zeig('du',v);
     try{
@@ -85,7 +130,8 @@ button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3
     });
     var tv=''; try{ tv=document.getElementById('tok_tavily').value.trim()||localStorage.getItem('ondoCoreTok_tavily')||''; }catch(x){}
     var opt={}; var QRg=window.OndoQuellenRegister.neu(); if(tv) QRg.eintragen(K.tavilyQuelle(senden,tv)); QRg.eintragen(K.wikipediaQuelle(function(u){ return fetch(u).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }); })); opt.quellen=QRg; if(GED) opt.gedaechtnis=GED; if(regelText) opt.regelText=regelText;
-    var fertig=K.frageStellenKI(v,daten,zustand,kette,opt);
+    var t0P=Date.now(), fertig=K.frageStellenKI(v,daten,zustand,kette,opt);
+    fertig.then(function(r){ PR.eintragen(v,r,Date.now()-t0P); },function(x){ PR.eintragen(v,null,Date.now()-t0P,(x&&x.message)||x); });
     fertig.then(function(r){ zustand=r.zustand; if(r.luecke){ try{ var L=JSON.parse(localStorage.getItem('ondoCoreLuecken')||'[]'); L.push({ frage:r.luecke.frage, am:new Date().toISOString() }); localStorage.setItem('ondoCoreLuecken',JSON.stringify(L.slice(-200))); }catch(x){} } zeig('core',r.text+(function(){ var d=(r.bericht||[]).filter(function(b){ return b.name==='Plan'||b.name==='Weg A'||b.name==='Weg B'||b.name==='Websuche'; }); return d.length?'\n[Denken: '+d.map(function(b){ return b.name+': '+b.ergebnis; }).join(' | ')+']':''; })()+(!r.formuliert&&r.bericht&&r.bericht.length&&!r.bericht.some(function(b){ return /^ok/.test(b.ergebnis); })?'\n['+r.bericht.map(function(b){ return b.name+': '+b.ergebnis; }).join('; ')+' -> Stufe 1]':''));
     try{ localStorage.setItem(KEY,JSON.stringify(zustand.lexikon)); }catch(x){} });
     fertig.catch(function(x){ zeig('core','Fehler im Core, keine Antwort: '+(x&&x.message||x)); });

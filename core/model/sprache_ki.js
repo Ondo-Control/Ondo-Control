@@ -134,6 +134,15 @@
       'Frage: '+String(frage).slice(0,300);
   }
   /* Alle Felder, die der Nutzer zu sehen bekommt (nicht nur "ergebnis"): jede Zahl muss aus dem Wissen des Core stammen. */
+  /* fuer die Diagnose: welche Zahlen in den Feldern stehen NICHT im Wissen (mit Feldname) */
+  function unbekannteZahlen(a, fakten){
+    var erlaubt={}; zahlen(fakten).forEach(function(z){ erlaubt[z]=1; }); var aus=[];
+    var felder=[['ergebnis',a.ergebnis],['empfehlung',a.empfehlung],['begruendung',a.begruendung],['chance',a.chance],['quellenlage',a.quellenlage]];
+    ['gegenargumente','risiken','alternativen','vertrauenGruende'].forEach(function(n){ (a[n]||[]).forEach(function(x,i){ felder.push([n+'['+i+']',x]); }); });
+    (a.perspektiven||[]).forEach(function(p,i){ felder.push(['perspektiven['+i+']',p&&p.aussage]); });
+    felder.forEach(function(f){ if(typeof f[1]==='string') zahlen(f[1]).forEach(function(z){ if(!erlaubt[z]) aus.push(f[0]+': '+z); }); });
+    return aus;
+  }
   function zahlenAllerFelderOk(a, fakten){
     var erlaubt={}; zahlen(fakten).forEach(function(z){ erlaubt[z]=1; });
     var t=[a.ergebnis,a.empfehlung,a.begruendung,a.chance,a.quellenlage].concat(a.gegenargumente||[],a.risiken||[],a.alternativen||[],a.vertrauenGruende||[],(a.perspektiven||[]).map(function(p){ return p&&p.aussage; }));
@@ -193,7 +202,8 @@
                 bericht.push({ name:v2.name, ergebnis:'ok: Tiefenanalyse mit Fakten aus der Websuche' });
                 return { text:AB.anzeigen(a2)+'\n[Luecke gemerkt: Das steht nicht in meinen Daten | Fakten aus der Websuche, nicht vom Core gemessen'+((w0.quellen||[]).length?' | Quelle: '+w0.quellen.join(' '):'')+' | beantwortet von '+v2.name+' nach meinem Denk-Vertrag, Zahlen aus meinem Wissen und der Websuche geprueft'+gNotiz+']', name:v2.name, luecke:w0.luecke, stufe:a2.vertrauen, vertrag:a2 };
               }
-              bericht.push({ name:'Tiefenanalyse', ergebnis:'Sichtweisen mit Websuche-Fakten nicht gelungen, es gilt die Websuche-Antwort' });
+              var grundT=!v2.ok?('zweite Vertragsantwort abgelehnt: '+((v2.gruende||[]).join(' | ')||'unbekannt')):(/^\s*KEINE_DATEN\b/.test(v2.antwort.ergebnis)?'die KI meldete trotz Websuche-Fakten KEINE_DATEN':(!zahlenAllerFelderOk(v2.antwort, f2)?('Zahlen nicht aus Wissen/Websuche: '+unbekannteZahlen(v2.antwort, f2).slice(0,6).join('; ')):'Formulierungspruefung des Ergebnisses verworfen (Zahl, Laenge oder Link): '+String(v2.antwort.ergebnis).slice(0,160)));
+              bericht.push({ name:'Tiefenanalyse', ergebnis:'Sichtweisen mit Websuche-Fakten nicht gelungen, es gilt die Websuche-Antwort. Grund: '+grundT });
             }
             if(w0) return { text:w0.text, name:vr.name, luecke:w0.luecke, stufe:w0.stufe };
           }
