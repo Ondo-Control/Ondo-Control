@@ -18,6 +18,10 @@ var ok=0,bad=0; function t(n,c){ if(c){ok++;console.log('  ✓ '+n);}else{bad++;
   var kinder=[], log={ appendChild:function(c){ kinder.push(c); }, scrollTop:0, scrollHeight:0 };
   function mk(){ return { className:'', textContent:'', style:{}, kids:[], appendChild:function(c){ this.kids.push(c); } }; }
   new Function('document','log',m[0]+'; zeig("core","Ergebnis A\\nEmpfehlung: Nicht wetten (Begruendung: x)\\nGegenargumente: g\\nRisiken: r\\nVertrauen: MITTEL\\n+ Pruefzeile"); zeig("core","hilfe Text");')({ createElement:mk },log);
+  new Function('document','log',m[0]+'; zeig("core","Je m\'appelle Ondo.\\n[Gespraech: beantwortet von Google Gemini, Vertrauen: MITTEL]\\n[Denken: Plan: gespraech (Die Frage ist x.)]"); zeig("core","Antwort hier [Luecke gemerkt: nicht in meinen Daten]");')({ createElement:mk },log);
+  var g=kinder[2], l=kinder[3];
+  t('Gespraech: nur Antwort oben, Klammer-Zeilen aufklappbar',g.textContent==="Je m'appelle Ondo."&&g.kids.length===1&&/Gespraech: beantwortet/.test(g.kids[0].kids[1].textContent)&&/Denken: Plan/.test(g.kids[0].kids[1].textContent));
+  t('Luecke-Hinweis am Zeilenende aufklappbar',l.textContent==='Antwort hier'&&/Luecke gemerkt/.test(l.kids[0].kids[1].textContent));
   var a=kinder[0];
   t('lange Antwort: oben Empfehlung und Vertrauen, Gegenargumente nicht',/Empfehlung: Nicht wetten/.test(a.textContent)&&/Vertrauen: MITTEL/.test(a.textContent)&&!/Gegenargumente/.test(a.textContent));
   t('Gegenargumente, Risiken, Pruefzeile aufklappbar',a.kids.length===1&&/Gegenargumente: g/.test(a.kids[0].kids[1].textContent)&&/Pruefzeile/.test(a.kids[0].kids[1].textContent));
