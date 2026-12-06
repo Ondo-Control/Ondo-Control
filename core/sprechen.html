@@ -21,28 +21,28 @@ button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3
 <textarea id="dbericht" readonly rows="6" style="display:none;margin:4px 12px;width:calc(100% - 24px);box-sizing:border-box;font:12px/1.3 ui-monospace,monospace;background:#181818;color:#ddd;border:1px solid #444;border-radius:8px;padding:6px"></textarea>
 <div id="arbeit" style="display:none"></div>
 <form id="f"><input id="t" autocomplete="off" placeholder="Frage, z. B. Tipp fuer Spiel 1  /  hilfe"><button>Senden</button></form>
-<script src="model/sprache.js?v=6.12.2026-20:40"></script>
-<script src="model/sprechen_daten.js?v=6.12.2026-20:40"></script>
-<script src="model/rechnen.js?v=6.12.2026-20:40"></script>
-<script src="model/grundsaetze.js?v=6.12.2026-20:40"></script>
-<script src="model/zeit.js?v=6.12.2026-20:40"></script>
-<script src="model/laeufer.js?v=6.12.2026-20:40"></script>
-<script src="regeln.js?v=6.12.2026-20:40"></script>
-<script src="model/askbrain.js?v=6.12.2026-20:40"></script>
-<script src="model/freigabe.js?v=6.12.2026-20:40"></script>
-<script src="model/anbieter.js?v=6.12.2026-20:40"></script>
-<script src="model/quellenregister.js?v=6.12.2026-20:40"></script>
-<script src="model/gedaechtnis.js?v=6.12.2026-20:40"></script>
-<script src="model/regelschreiber.js?v=6.12.2026-20:40"></script>
-<script src="model/denken.js?v=6.12.2026-20:40"></script>
-<script src="model/sprache_ki.js?v=6.12.2026-20:40"></script>
-<script src="model/handeln.js?v=6.12.2026-20:40"></script>
-<script src="model/anbindung.js?v=6.12.2026-20:40"></script>
-<script src="model/sync.js?v=6.12.2026-20:40"></script>
-<script src="model/diagnose.js?v=6.12.2026-20:40"></script>
+<script src="model/sprache.js?v=6.12.2026-20:55"></script>
+<script src="model/sprechen_daten.js?v=6.12.2026-20:55"></script>
+<script src="model/rechnen.js?v=6.12.2026-20:55"></script>
+<script src="model/grundsaetze.js?v=6.12.2026-20:55"></script>
+<script src="model/zeit.js?v=6.12.2026-20:55"></script>
+<script src="model/laeufer.js?v=6.12.2026-20:55"></script>
+<script src="regeln.js?v=6.12.2026-20:55"></script>
+<script src="model/askbrain.js?v=6.12.2026-20:55"></script>
+<script src="model/freigabe.js?v=6.12.2026-20:55"></script>
+<script src="model/anbieter.js?v=6.12.2026-20:55"></script>
+<script src="model/quellenregister.js?v=6.12.2026-20:55"></script>
+<script src="model/gedaechtnis.js?v=6.12.2026-20:55"></script>
+<script src="model/regelschreiber.js?v=6.12.2026-20:55"></script>
+<script src="model/denken.js?v=6.12.2026-20:55"></script>
+<script src="model/sprache_ki.js?v=6.12.2026-20:55"></script>
+<script src="model/handeln.js?v=6.12.2026-20:55"></script>
+<script src="model/anbindung.js?v=6.12.2026-20:55"></script>
+<script src="model/sync.js?v=6.12.2026-20:55"></script>
+<script src="model/diagnose.js?v=6.12.2026-20:55"></script>
 <script>
 (function(){
-  var STAND='6.12.2026-20:40';   /* gleiche Nummer an allen Skript-Adressen (?v=): bei jeder Aenderung neu setzen, sonst laedt Safari alte Skripte aus dem Zwischenspeicher */
+  var STAND='6.12.2026-20:55';   /* gleiche Nummer an allen Skript-Adressen (?v=): bei jeder Aenderung neu setzen, sonst laedt Safari alte Skripte aus dem Zwischenspeicher */
   var S=window.OndoSprache, D=window.OndoSprechenDaten, log=document.getElementById('log'), st=document.getElementById('st');
   var K=window.OndoSpracheKI, daten={}, zustand={ lexikon:S.neuesLexikon(), offen:null }, KEY='ondoCoreLexikon';
   try{ var g=localStorage.getItem(KEY); if(g) zustand.lexikon=JSON.parse(g); }catch(e){}
@@ -56,7 +56,15 @@ button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3
   DIENSTE.forEach(function(d){ var el=document.getElementById('tok_'+d); try{ var v=localStorage.getItem('ondoCoreTok_'+d); if(v) el.value=v; }catch(x){}
     el.addEventListener('change',function(){ try{ var t=el.value.trim(); if(t) localStorage.setItem('ondoCoreTok_'+d,t); else localStorage.removeItem('ondoCoreTok_'+d); }catch(x){} tokStatus(); }); });
   tokStatus();
-  function zeig(w,t){ var d=document.createElement('div'); d.className='m '+w; d.textContent=t; log.appendChild(d); log.scrollTop=log.scrollHeight; }
+  function zeig(w,t){ var d=document.createElement('div'); d.className='m '+w;
+    /* lange Core-Antwort: oben Ergebnis, Empfehlung und Vertrauen; Gegenargumente, Risiken, Pruefzeilen aufklappbar */
+    var i=(w==='core')?String(t).indexOf('\nGegenargumente:'):-1, vm=i>=0?/\nVertrauen: [A-Z]+/.exec(t):null;
+    if(i>=0&&vm&&document.createElement('details')){
+      d.textContent=t.slice(0,i)+vm[0]; var dt=document.createElement('details'), sm=document.createElement('summary');
+      sm.textContent='Mehr: Gegenargumente, Risiken, Pruefung'; dt.appendChild(sm);
+      var rest=document.createElement('div'); rest.style.whiteSpace='pre-wrap'; rest.textContent=(t.slice(i)).replace(vm[0],'').trim(); dt.appendChild(rest); d.appendChild(dt);
+    } else d.textContent=t;
+    log.appendChild(d); log.scrollTop=log.scrollHeight; }
   function holen(n){ return fetch('model/generated/'+n+'.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).catch(function(){ return null; }); }
   Promise.all([holen('prognose'),holen('luecken'),holen('markt_bericht'),holen('lagen_bericht')]).then(function(a){
     daten=D.bauen({ prognose:a[0], luecken:a[1], markt:a[2], lagen:a[3] });

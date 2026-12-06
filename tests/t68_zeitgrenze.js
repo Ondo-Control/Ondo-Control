@@ -14,5 +14,13 @@ var ok=0,bad=0; function t(n,c){ if(c){ok++;console.log('  ✓ '+n);}else{bad++;
   var h=fs.readFileSync(__dirname+'/../core/sprechen.html','utf8');
   t('Seite zeigt "Der Core arbeitet"',/Der Core arbeitet/.test(h));
   t('Seite hat Gesamtgrenze 120 s mit Meldung',/GRENZE=120/.test(h)&&/keine Antwort nach/.test(h));
+  var m=/function zeig\(w,t\)\{[\s\S]*?log\.scrollTop=log\.scrollHeight; \}/.exec(h);
+  var kinder=[], log={ appendChild:function(c){ kinder.push(c); }, scrollTop:0, scrollHeight:0 };
+  function mk(){ return { className:'', textContent:'', style:{}, kids:[], appendChild:function(c){ this.kids.push(c); } }; }
+  new Function('document','log',m[0]+'; zeig("core","Ergebnis A\\nEmpfehlung: Nicht wetten (Begruendung: x)\\nGegenargumente: g\\nRisiken: r\\nVertrauen: MITTEL\\n+ Pruefzeile"); zeig("core","hilfe Text");')({ createElement:mk },log);
+  var a=kinder[0];
+  t('lange Antwort: oben Empfehlung und Vertrauen, Gegenargumente nicht',/Empfehlung: Nicht wetten/.test(a.textContent)&&/Vertrauen: MITTEL/.test(a.textContent)&&!/Gegenargumente/.test(a.textContent));
+  t('Gegenargumente, Risiken, Pruefzeile aufklappbar',a.kids.length===1&&/Gegenargumente: g/.test(a.kids[0].kids[1].textContent)&&/Pruefzeile/.test(a.kids[0].kids[1].textContent));
+  t('kurze Antwort bleibt unveraendert',kinder[1].textContent==='hilfe Text'&&!kinder[1].kids.length);
   console.log(ok+' ok, '+bad+' fehlerhaft'); process.exit(bad?1:0);
 })();
