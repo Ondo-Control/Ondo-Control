@@ -184,9 +184,9 @@
     var k=function(x,n){ x=String(x==null?'':x).replace(/\s+/g,' ').trim(); return x.length>n?x.slice(0,n-1)+'…':x; }, z=[], teile=[], n={ strategie:0, entscheidung:0, erfahrung:0 };
     try{
       var namen=[], neuest={}; g.lesen('strategie').forEach(function(e){ var nm=String(e.inhalt.name); if(!(nm in neuest)) namen.push(nm); neuest[nm]=e; });
-      namen.slice(-5).forEach(function(nm){ var e=neuest[nm]; n.strategie++; z.push('Strategie "'+nm+'" (Version '+e.version+'): '+k(e.inhalt.text,220)); teile.push('Strategie '+nm+' V'+e.version); });
-      g.lesen('entscheidung').filter(function(e){ return !e.inhalt.regelzeile && !e.inhalt.freigabe; }).slice(-5).forEach(function(e){ n.entscheidung++; z.push('Entscheidung vom '+String(e.zeit).slice(0,10)+': '+k(e.inhalt.text,160)+' (Begruendung: '+k(e.inhalt.begruendung,120)+')'); });
-      g.lesen('erfahrung').slice(-5).forEach(function(e){ n.erfahrung++; z.push('Erfahrung: '+k(e.inhalt.wette,80)+' -> '+k(e.inhalt.ausgang,60)+' -> Lehre: '+k(e.inhalt.lehre,120)); });
+      namen.forEach(function(nm){ var e=neuest[nm]; n.strategie++; z.push('Strategie "'+nm+'" (Version '+e.version+'): '+k(e.inhalt.text,220)); teile.push('Strategie '+nm+' V'+e.version); });
+      g.lesen('entscheidung').filter(function(e){ return !e.inhalt.regelzeile && !e.inhalt.freigabe; }).forEach(function(e){ n.entscheidung++; z.push('Entscheidung vom '+String(e.zeit).slice(0,10)+': '+k(e.inhalt.text,160)+' (Begruendung: '+k(e.inhalt.begruendung,120)+')'); });
+      g.lesen('erfahrung').forEach(function(e){ n.erfahrung++; z.push('Erfahrung: '+k(e.inhalt.wette,80)+' -> '+k(e.inhalt.ausgang,60)+' -> Lehre: '+k(e.inhalt.lehre,120)); });
     }catch(e){ return null; }
     if(!z.length) return null;
     if(n.entscheidung) teile.push(n.entscheidung+' Entscheidung'+(n.entscheidung>1?'en':'')); if(n.erfahrung) teile.push(n.erfahrung+' Erfahrung'+(n.erfahrung>1?'en':''));
@@ -441,6 +441,6 @@
     }
     var r2=S.frageStellen(text, daten, zustand); r2.bericht=bericht; return r2;
   }
-  var API={ formulierungPruefen:formulierungPruefen, frageOffen:frageOffen, wissen:wissen, wissenFuer:wissenFuer, tippsFuer:tippsFuer, auftrag:auftrag, pruefen:pruefen, frageStellenKI:frageStellenKI, dienstUebersetzer:AN.dienstUebersetzer, DIENSTE:AN.DIENSTE, appKIUebersetzer:AN.appKIUebersetzer, tavilySuche:AN.tavilySuche, tavilyQuelle:AN.tavilyQuelle, wikipediaSuche:AN.wikipediaSuche, wikipediaQuelle:AN.wikipediaQuelle, registerSuche:registerSuche };
+  var API={ formulierungPruefen:formulierungPruefen, frageOffen:frageOffen, wissen:wissen, wissenFuer:wissenFuer, tippsFuer:tippsFuer, auftrag:auftrag, pruefen:pruefen, frageStellenKI:frageStellenKI, dienstUebersetzer:AN.dienstUebersetzer, DIENSTE:AN.DIENSTE, appKIUebersetzer:AN.appKIUebersetzer, tavilySuche:AN.tavilySuche, tavilyQuelle:AN.tavilyQuelle, wikipediaSuche:AN.wikipediaSuche, wikipediaQuelle:AN.wikipediaQuelle, registerSuche:registerSuche, gedaechtnisKontext:gedaechtnisKontext };
   if(typeof module!=='undefined' && module.exports) module.exports=API; else window.OndoSpracheKI=API;
 })();

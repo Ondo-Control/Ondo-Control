@@ -24,10 +24,12 @@
   /* KI in der App: die App reicht eine Funktion text -> Rohtext herein (ihr eigener Aufruf mit eigenem Schluessel) */
   function appKIUebersetzer(name, aufruf){ return { name:name||'KI in der App', uebersetzen:aufruf }; }
   /* Tavily: POST https://api.tavily.com/search, Schluessel im Kopf (Bearer). Rueckgabe: Funktion frage -> [{titel,url,text}] */
+  var VIDEO=/^https?:\/\/(?:[a-z0-9-]+\.)*(?:youtube\.com|youtu\.be|vimeo\.com|tiktok\.com|dailymotion\.com|twitch\.tv)(?:[\/?#:]|$)/i;
   function tavilySuche(senden, key){
     return async function(frage){
       var j=await senden('https://api.tavily.com/search', { 'content-type':'application/json', authorization:'Bearer '+key }, { query:String(frage).slice(0,300), max_results:4, search_depth:'basic' });
-      return ((j&&j.results)||[]).map(function(x){ return { titel:x.title, url:x.url, text:x.content }; });
+      /* Videoseiten (YouTube, Vimeo, TikTok ...) sind keine Quelle fuer Fakten, nur Titel und Beschreibung */
+      return ((j&&j.results)||[]).filter(function(x){ return !VIDEO.test(String(x&&x.url||'')); }).map(function(x){ return { titel:x.title, url:x.url, text:x.content }; });
     };
   }
   /* Tavily als Quelle fuers Register: Vertrauen mittel (Treffer sind fremde Seiten, der Core prueft sie selbst), 1 Credit je Suche (1.000 im Monat frei). */

@@ -187,8 +187,9 @@
   var STOPRE=new RegExp('(^|[^a-z0-9])('+STOP+')(?![a-z0-9])','g');
   function normalisieren(text){
     var s=' '+String(text).toLowerCase()+' ';
-    s=s.replace(/\*\*/g,'^').replace(/[×·⋅]/g,'*').replace(/÷/g,'/').replace(/[−–—]/g,'-').replace(/²/g,'^2').replace(/³/g,'^3').replace(/√/g,' sqrt ').replace(/π/g,' pi ').replace(/ä/g,'a').replace(/é|è|ê/g,'e');
+    s=s.replace(/\*\*/g,'^').replace(/[×·⋅]/g,'*').replace(/÷/g,'/').replace(/[−–—]/g,'-').replace(/²/g,'^2').replace(/³/g,'^3').replace(/√/g,' sqrt ').replace(/π/g,' pi ').replace(/ä/g,'a').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ß/g,'ss').replace(/é|è|ê/g,'e');
     s=s.replace(/\bgeteilt durch\b|\bdividiert durch\b|\bdivided by\b|\bdivise par\b|\bdivisé par\b/g,' / ')
+      .replace(/\bdurch\b/g,' / ')
       .replace(/\bmultipliziert mit\b|\bmal\b|\btimes\b|\bfois\b|\bmultiplied by\b|\bmultiplie par\b/g,' * ')
       .replace(/(\d)\s*et\s*(\d)/g,'$1 + $2').replace(/\bplus\b/g,' + ').replace(/\bminus\b|\bmoins\b/g,' - ')
       .replace(/\bhoch\b|\bto the power of\b|\bpuissance\b|\bpower\b/g,' ^ ')
@@ -213,6 +214,53 @@
       out+=c;
     }
     return out;
+  }
+
+  /* ---------- Zahlwoerter (de/en) und Tausenderpunkte ---------- */
+  var DE_E={ null:0, eins:1, ein:1, eine:1, zwei:2, drei:3, vier:4, funf:5, sechs:6, sieben:7, acht:8, neun:9, zehn:10, elf:11, zwolf:12, dreizehn:13, vierzehn:14, funfzehn:15, sechzehn:16, siebzehn:17, achtzehn:18, neunzehn:19 };
+  var DE_Z={ zwanzig:20, dreissig:30, vierzig:40, funfzig:50, sechzig:60, siebzig:70, achtzig:80, neunzig:90 };
+  function deWort(w){
+    if(w===''||w==null) return null;
+    if(Object.prototype.hasOwnProperty.call(DE_E,w)) return DE_E[w];
+    if(Object.prototype.hasOwnProperty.call(DE_Z,w)) return DE_Z[w];
+    var i, a, b, m;
+    if((i=w.indexOf('tausend'))>=0){ a=i===0?1:deWort(w.slice(0,i)); b=i+7>=w.length?0:deWort(w.slice(i+7)); return (a==null||b==null)?null:a*1000+b; }
+    if((i=w.indexOf('hundert'))>=0){ a=i===0?1:deWort(w.slice(0,i)); b=i+7>=w.length?0:deWort(w.slice(i+7)); return (a==null||b==null||a>9)?null:a*100+b; }
+    if((m=/^(ein|zwei|drei|vier|funf|sechs|sieben|acht|neun)und(zwanzig|dreissig|vierzig|funfzig|sechzig|siebzig|achtzig|neunzig)$/.exec(w))) return DE_E[m[1]]+DE_Z[m[2]];
+    return null;
+  }
+  var EN_E={ zero:0, one:1, two:2, three:3, four:4, five:5, six:6, seven:7, eight:8, nine:9, ten:10, eleven:11, twelve:12, thirteen:13, fourteen:14, fifteen:15, sixteen:16, seventeen:17, eighteen:18, nineteen:19, twenty:20, thirty:30, forty:40, fifty:50, sixty:60, seventy:70, eighty:80, ninety:90 };
+  function zahlwoerter(s, l){
+    if(l==='de'){
+      return s.replace(/[a-z]+/g,function(w){ if(w==='ein'||w==='eine') return w; var v=deWort(w.replace(/ü/g,'u').replace(/ö/g,'o').replace(/ß/g,'ss')); return v==null?w:String(v); });
+    }
+    if(l==='en'){
+      var t=s.split(/(\s+)/), out=[], i=0;
+      while(i<t.length){
+        if(Object.prototype.hasOwnProperty.call(EN_E,t[i])){
+          var sum=0, cur=0, j=i, ok=false;
+          while(j<t.length){
+            var w=t[j];
+            if(/^\s+$/.test(w)){ j++; continue; }
+            if(Object.prototype.hasOwnProperty.call(EN_E,w)){ cur+=EN_E[w]; ok=true; j++; }
+            else if(w==='hundred'&&ok){ cur*=100; j++; }
+            else if(w==='thousand'&&ok){ sum+=cur*1000; cur=0; j++; }
+            else if(w==='and'&&ok&&Object.prototype.hasOwnProperty.call(EN_E,t[j+2]||'')){ j++; }
+            else break;
+          }
+          out.push(String(sum+cur)); i=j; if(t[i-1]&&/^\s+$/.test(t[i-1])) out.push(' ');
+        } else { out.push(t[i]); i++; }
+      }
+      return out.join('');
+    }
+    return s;
+  }
+  /* de/fr: 1.000 und 1.000.000 sind Tausender (Punkt), 1.000,5 ist 1000,5; en: 1,000 ist Tausender */
+  function tausender(s, l){
+    var hinweis=false, r;
+    if(l==='en') r=s.replace(/\b\d{1,3}(?:,\d{3})+(?![\d,])/g,function(m){ hinweis=true; return m.replace(/,/g,''); });
+    else r=s.replace(/\b\d{1,3}(?:\.\d{3})+(?!\d)/g,function(m){ hinweis=true; return m.replace(/\./g,''); });
+    return { s:r, hinweis:hinweis };
   }
   function sprache(text){
     var t=String(text).toLowerCase();
@@ -252,8 +300,9 @@
     if(roh.length>400) return null;
     var l=sprache(roh);
     if(/\b\d{4}[-./]\d{1,2}[-./]\d{1,2}\b/.test(roh) || /\b\d{1,2}[-./]\d{1,2}[-./]\d{4}\b/.test(roh) || /\b\d{1,2}:\d{2}\b/.test(roh)) return null;
-    var s=normalisieren(roh);
+    var s=zahlwoerter(normalisieren(roh), l);
     s=s.replace(/(\d)\s*:\s*(\d)/g,'$1 / $2').replace(/\s:\s/g,' / ');
+    var tz=tausender(s,l); s=tz.s;
     s=kommaBehandeln(s);
     if(!s) return null;
     /* nur erlaubte Zeichen und Woerter, sonst ist es keine Rechenaufgabe */
@@ -270,7 +319,7 @@
       var w=auswerten(zerlegen(ausdruck)), f=w.t==='r'?formatR(w,l):{ text:formatFloat(w.v,l), exakt:false };
       var hinweis=(f.exakt?TX[l].exakt:TX[l].rund);
       var anz=l==='en'?ausdruck:ausdruck.replace(/(\d)\.(\d)/g,'$1,$2');
-      var ber=TX[l].selbst+': '+anz+' = '+f.text+(f.bruch?' ('+f.bruch+')':'')+', '+hinweis;
+      var ber=TX[l].selbst+': '+anz+' = '+f.text+(f.bruch?' ('+f.bruch+')':'')+', '+hinweis+(tz.hinweis?(l==='en'?'; commas read as thousands separators':l==='fr'?'; point lu comme separateur de milliers':'; Punkt als Tausendertrenner gelesen'):'');
       return { text:TX[l].erg+f.text+'.\n['+ber+']', ausdruck:ausdruck, ergebnis:f.text, exakt:f.exakt, fehler:null };
     }catch(e){
       if(!(e instanceof Fehler)) throw e;
