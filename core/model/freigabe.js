@@ -1,7 +1,7 @@
 /* ===================================================================================
    ONDO CORE - Freigabe-Dialog und Zaehlregeln (Architektur Abschnitt 5: "kritische Aktion -> Freigabe-Dialog").
    Der Core fuehrt nie selbst eine Handlung aus. Schlaegt eine Antwort eine Aktion "mit Freigabe" vor, fragt der Core Ondo ("Freigabe Ja / Nein") und VERMERKT
-   nur seine Antwort im Gedaechtnis (Ondos Wort, mit Datum). Zaehlregeln (meine Lesart, von Ondo nicht bestaetigt): Der Core zaehlt die erteilten Freigaben mit Einsatz je Tag
+   nur seine Antwort im Gedaechtnis (Ondos Wort, mit Datum). Zaehlregeln (Claudes eigene Idee, nicht aus der Architektur 0.4; Ondo hat am 6.12.2026 entschieden: behalten, voreingestellt aus): Der Core zaehlt die erteilten Freigaben mit Einsatz je Tag
    (aus dem Gedaechtnis) und setzt zwei Grenzen im Code durch: hoechste Zahl Freigaben je Tag und hoechster Gesamteinsatz je Tag. 0 = keine Grenze.
    Kein Netz, keine KI.
    =================================================================================== */

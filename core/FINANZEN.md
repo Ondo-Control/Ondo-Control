@@ -1,4 +1,4 @@
-# Core Stufe 7: Fachgebiet Finanzen (angelegt und vorbereitet, NICHT gebaut)
+# Core Stufe 7: Fachgebiet Finanzen (vorbereitet, NICHT eingeschaltet)
 
 Stand 3.12.2026. Auf Ondos Wunsch (3.12.): zweites Fachgebiet ist Finanzen, nicht Strompreis. Ausgebaut wird es spaeter nach den Erkenntnissen aus dem Fussball.
 
@@ -32,3 +32,10 @@ Gesucht wird nur, was kostenlos ist UND dessen Lizenz auf der Positivliste steht
 - Stufe 7: Finanzen als Fachmodul bauen (nur Prognose und Tipp, kein Geld).
 - Stufe 8: Anbindung des Core an die App (nach abgeschlossenem Training, Ondos Entscheidung).
 - Stufe 9: Handeln mit festem Betrag. **Ondo hat das am 3.12.2026 als Option freigegeben und entscheidet selbst, ob und wann er sie nutzt** (Blueprint Abschnitt 7/10; nicht auf Finanzen beschränkt, keine Vorbedingung von anderen). Nicht gebaut, nicht eingeschaltet. Was beim Bau sinnvoll ist (Vorschlag, keine Bedingung): harte Betragsgrenze im Code, Bestätigung je Aktion, Protokoll jeder Aktion, Notaus; nur Ondos eigenes Geld, Einzahlen und Auszahlen macht Ondo selbst; belegter Vorteil gegen „kaufen und halten“ als Information, nicht als Sperre.
+
+## Vorbereitet am 6.12.2026 (alles ausgeschaltet, nur mit erfundenen Testkursen geprüft)
+- `core/model/fachmodul_finanzen.js`: Fall-Bau (drei Klassen, 20 Handelstage, Schwelle ±3 % als Vorschlag), Grundquote ohne Blick in die Zukunft, Merkmalsgruppen trend/schwankung/hoch. `bereit:false`, nicht im Fachmodul-Verzeichnis. Es fehlen echte Kurse mit belegter Lizenz.
+- `core/model/handeln.js` (Stufe 9): Rahmen ohne Ausführer. Handeln nur mit erteilter, noch nicht verbrauchter Freigabe, eingeschaltetem Schalter (Präferenz „handeln“ = ein, „aus“ = Notaus) und angeschlossenem Ausführer. Protokoll zuerst „begonnen“, dann Ergebnis. Es gibt keinen Ausführer, keine Schlüssel, kein Netz.
+- `core/model/anbindung.js` (Stufe 8): Nachrichtenform App ↔ Core, nicht angeschlossen.
+- `core/model/sync.js`: Abgleich des Gedächtnisses mit einem fernen Speicher über einen Adapter, nur anhängend; kein Anbieter gewählt.
+- Test: `tests/t63_punkt7_vorbereitung.js`.
