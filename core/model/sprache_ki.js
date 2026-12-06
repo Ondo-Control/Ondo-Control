@@ -103,6 +103,25 @@
     if(nr.length) teile.push('Tipps: '+nr.map(function(n){ return S.antwort('tipp',daten,{ spiel:n }); }).join(' '));
     return teile.join('\n');
   }
+  /* Wissen FUER DIESE FRAGE (Ondo 6.12.): nicht das ganze Wissen, sondern was zur Frage passt. Der Core schneidet nichts ab; die Tipps kommen nur fuer Spiele, die die Frage nennt
+     (Spielnummer oder Mannschaft). Nennt sie keins, sagt der Core das, damit die KI nicht rät. */
+  function tippsFuer(frage, daten){
+    var t=(daten&&daten.tipps)||{}, nr=Object.keys(t), q=String(frage==null?'':frage).toLowerCase(), treffer=[];
+    var nums={}; String(frage).replace(/(?:spiel|nr\.?|nummer|tipp)\s*(\d+)/gi,function(_,n){ nums[n]=1; });
+    var wort={}; (q.match(/[a-z\u00e4\u00f6\u00fc\u00df0-9]+/g)||[]).forEach(function(w){ if(w.length>=4) wort[w]=1; });
+    nr.forEach(function(n){ var ok=!!nums[n];
+      if(!ok){ var namen=String((t[n]&&t[n].namen)||'').toLowerCase().split(/[^a-z\u00e4\u00f6\u00fc\u00df0-9]+/); ok=namen.some(function(w){ return w.length>=4 && wort[w]; }); }
+      if(ok) treffer.push(n); });
+    return { alle:nr.length, treffer:treffer };
+  }
+  function wissenFuer(frage, daten){
+    var teile=['Ueber mich: '+SELBST];
+    ['sicherheit','daneben','fehlt','besser','geprueft','quellen','warnung','markt'].forEach(function(a){ try{ teile.push(a+': '+S.antwort(a,daten)); }catch(e){} });
+    var tf=tippsFuer(frage, daten);
+    if(tf.treffer.length) teile.push('Tipps zu den Spielen, die die Frage nennt: '+tf.treffer.map(function(n){ return S.antwort('tipp',daten,{ spiel:n }); }).join(' '));
+    else if(tf.alle) teile.push('Tipps: Ich habe '+tf.alle+' Tipps, die Frage nennt aber kein Spiel (Nummer oder Mannschaft); darum gebe ich keine Tipps mit. Nenne keinen Tipp.');
+    return teile.join('\n');
+  }
   function offenAuftrag(frage, fakten){
     return 'Du bist der Core. Beantworte die Frage des Nutzers selbst, wie in einem Gespraech, in einfachem Deutsch, hoechstens 5 Saetze, und beginne mit der direkten Antwort. '+
       'Antworte in der Sprache, in der der Nutzer schreibt.\n'+
@@ -171,12 +190,12 @@
     }catch(e){ return null; }
     if(!z.length) return null;
     if(n.entscheidung) teile.push(n.entscheidung+' Entscheidung'+(n.entscheidung>1?'en':'')); if(n.erfahrung) teile.push(n.erfahrung+' Erfahrung'+(n.erfahrung>1?'en':''));
-    return { text:'Vorgaben von Ondo (von ihm selbst gemerkt; keine Fakten ueber die Welt; beachte sie, soweit sie zur Frage passen, und sage kurz, welche du benutzt hast):\n- '+z.join('\n- ').slice(0,1800), notiz:'Gedaechtnis benutzt: '+teile.join(', '), anzahl:n };
+    return { text:'Vorgaben von Ondo (von ihm selbst gemerkt; keine Fakten ueber die Welt; beachte sie, soweit sie zur Frage passen, und sage kurz, welche du benutzt hast):\n- '+z.join('\n- '), notiz:'Gedaechtnis benutzt: '+teile.join(', '), anzahl:n };
   }
   async function frageOffen(text, daten, kette, ms, bericht, suche, opt){
-    var fakten=wissen(daten), vertragsNotiz=null; opt=opt||{};
+    var fakten=wissenFuer(text, daten), vertragsNotiz=null; opt=opt||{};
     var gk=(opt.gedaechtnisLesen!==false && !opt.gespraech)?gedaechtnisKontext(opt.gedaechtnis):null, gNotiz='';
-    if(gk){ fakten=fakten+'\n'+gk.text; gNotiz=' | '+gk.notiz; bericht.push({ name:'Gedaechtnis', ergebnis:'gelesen: '+gk.notiz.replace(/^Gedaechtnis benutzt: /,'')+' (der Core prueft nicht, ob die KI es richtig auslegt)' }); }
+    if(gk){ fakten=gk.text+'\n'+fakten; gNotiz=' | '+gk.notiz; bericht.push({ name:'Gedaechtnis', ergebnis:'gelesen: '+gk.notiz.replace(/^Gedaechtnis benutzt: /,'')+' (der Core prueft nicht, ob die KI es richtig auslegt)' }); }
     /* Denk-Vertrag (Architektur Abschnitt 2): Pflichtprozess und Pflichtschema, maschinelle Pruefung, Nachforderung, Vertrauensstufe mit Begruendung. */
     if(opt.vertrag!==false && AB && kette && kette.length){
       var anfV={ aufgabe:offenAufgabe(text), kontext:fakten, modus:opt.modus==='tiefenanalyse'?'tiefenanalyse':'schnell', art:opt.art==='entscheidung'?'entscheidung':'antwort', regelwerte:opt.regelwerte, regeln:opt.regelwerte, eigene:opt.eigene, maxZeichen:600 };
@@ -202,7 +221,8 @@
             if(w0 && opt.modus==='tiefenanalyse' && w0.antwort){
               /* Tiefenanalyse (Ondo 6.12.): die Websuche liefert nur die Fakten. Die Sichtweisen kommen aus einer zweiten Vertragsantwort, die diese geprueften Fakten bekommt;
                  Zahlen duerfen nur aus meinem Wissen oder der Websuche stammen, das Vertrauen ist nie hoeher als das der Websuche. Gelingt das nicht, gilt wie bisher die Websuche-Antwort. */
-              var f2=fakten+'\nWebsuche-Ergebnis (nicht vom Core gemessen, vom Core auf Zahlen und Quellen geprueft; du darfst diese Zahlen nennen):\n'+w0.antwort;
+              /* Websuche VORNE: der Vertrag schneidet den Kontext bei 6000 Zeichen ab, mein Wissen ist ueber 15000 lang (Diagnose 6.12.: die Websuche-Fakten wurden abgeschnitten, die KI meldete KEINE_DATEN) */
+              var f2='Websuche-Ergebnis (nicht vom Core gemessen, vom Core auf Zahlen und Quellen geprueft; du darfst diese Zahlen nennen):\n'+w0.antwort+'\n\nMein sonstiges Wissen:\n'+fakten;
               var v2=await AB.fragen(kette, Object.assign({}, anfV, { kontext:f2, aufgabe:tiefAufgabe(text) }), { ms:ms, bericht:bericht });
               if(v2.ok && !/^\s*KEINE_DATEN\b/.test(v2.antwort.ergebnis) && zahlenAllerFelderOk(v2.antwort, f2) && formulierungPruefen(v2.antwort.ergebnis, f2, true)){
                 var a2=v2.antwort, rang={ NIEDRIG:0, MITTEL:1, HOCH:2 };
@@ -421,6 +441,6 @@
     }
     var r2=S.frageStellen(text, daten, zustand); r2.bericht=bericht; return r2;
   }
-  var API={ formulierungPruefen:formulierungPruefen, frageOffen:frageOffen, wissen:wissen, auftrag:auftrag, pruefen:pruefen, frageStellenKI:frageStellenKI, dienstUebersetzer:AN.dienstUebersetzer, DIENSTE:AN.DIENSTE, appKIUebersetzer:AN.appKIUebersetzer, tavilySuche:AN.tavilySuche, tavilyQuelle:AN.tavilyQuelle, wikipediaSuche:AN.wikipediaSuche, wikipediaQuelle:AN.wikipediaQuelle, registerSuche:registerSuche };
+  var API={ formulierungPruefen:formulierungPruefen, frageOffen:frageOffen, wissen:wissen, wissenFuer:wissenFuer, tippsFuer:tippsFuer, auftrag:auftrag, pruefen:pruefen, frageStellenKI:frageStellenKI, dienstUebersetzer:AN.dienstUebersetzer, DIENSTE:AN.DIENSTE, appKIUebersetzer:AN.appKIUebersetzer, tavilySuche:AN.tavilySuche, tavilyQuelle:AN.tavilyQuelle, wikipediaSuche:AN.wikipediaSuche, wikipediaQuelle:AN.wikipediaQuelle, registerSuche:registerSuche };
   if(typeof module!=='undefined' && module.exports) module.exports=API; else window.OndoSpracheKI=API;
 })();

@@ -76,6 +76,12 @@ function vertrag(x){ return Object.assign({ ergebnis:'Antwort.', fakten:['a'], a
   var rz=await K.frageStellenKI('Tiefenanalyse: Wie viele Einwohner hat Berlin?',{},null,[kz],{ offen:true, nachpruefen:false, suche:async function(){ return treffer; } });
   t('Tiefenanalyse: die zweite Aufgabe sagt der KI, dass die Websuche-Fakten Wissen sind (sonst KEINE_DATEN, nur Websuche)', /statistisch:/.test(rz.text) && /langfristig:/.test(rz.text), rz.text.slice(0,200));
 
+  /* 6c) Ursache vom 6.12. (Diagnose): mein Wissen ist >15000 Zeichen, der Vertrag schneidet bei 6000 ab -> die Websuche-Fakten hinten gingen verloren. */
+  var kl={ name:'L', uebersetzen:async function(a){ if(/Du bist das Gehirn hinter dem Ondo Core/.test(a)){ var kont=a.slice(a.indexOf('Kontext:\n')); if(/Websuche-Ergebnis \(nicht vom Core gemessen/.test(a) && a.length>0){ if(kont.indexOf('3.866.385')<0) return JSON.stringify(vertrag({ ergebnis:'KEINE_DATEN Nicht gemessen.', perspektiven:[{ name:'a', aussage:'x' },{ name:'b', aussage:'y' }] })); return JSON.stringify(vertrag({ ergebnis:'Berlin hat nach den Treffern 3.866.385 Einwohner.', perspektiven:PERS2 })); } return JSON.stringify(vertrag({ ergebnis:'KEINE_DATEN Nicht gemessen.', perspektiven:[{ name:'a', aussage:'x' },{ name:'b', aussage:'y' }] })); } return 'Berlin hatte laut den Treffern 3.866.385 Einwohner.\nQUELLEN: 1,2'; } };
+  var grossDaten=(function(){ var tipps={}; for(var q=1;q<=400;q++) tipps[q]={ p:[0.5,0.3,0.2], namen:'Mannschaft '+q+' - Gegner '+q }; return { tipps:tipps }; })();
+  var rl=await K.frageStellenKI('Tiefenanalyse: Wie viele Einwohner hat Berlin?',grossDaten,null,[kl],{ offen:true, nachpruefen:false, suche:async function(){ return treffer; } });
+  t('Tiefenanalyse mit sehr grossem Wissen: die Websuche-Fakten werden nicht abgeschnitten (Sichtweisen kommen)', K.wissen(grossDaten).length>6000 && /statistisch:/.test(rl.text), K.wissen(grossDaten).length+' / '+rl.text.slice(0,160));
+
   /* 7) Protokoll */
   var mem={}, sp={ getItem:function(k){ return k in mem?mem[k]:null; }, setItem:function(k,v){ mem[k]=String(v); } };
   var p=D.protokoll(3,sp,'pk'); for(var i=0;i<5;i++) p.eintragen('Frage '+i,{ art:'offen', text:'Antwort '+i, bericht:[{ name:'Plan', ergebnis:'ok' }], vertrauen:'MITTEL' },100);

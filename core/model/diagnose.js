@@ -184,7 +184,7 @@
     z.push('ERGEBNIS: '+(pf.length-fe.length)+' von '+pf.length+' Pruefungen bestanden'+(fe.length?', '+fe.length+' FEHLER':'')+(teile.live?'':'  (nur Selbsttest, ohne KI und Netz)'));
     if(fe.length){ z.push(''); z.push('--- FEHLER (zuerst) ---'); fe.forEach(function(x){ z.push('['+x.gruppe+'] '+zeile(x)); }); }
     z.push(''); z.push('--- Umgebung ---');
-    ['gedaechtnis','speicher','daten','regeln','schluessel','luecken','skripte'].forEach(function(k){ if(i[k]!=null) z.push(k+': '+i[k]); });
+    ['gedaechtnis','speicher','daten','regeln','schluessel','luecken','stand','skripte'].forEach(function(k){ if(i[k]!=null) z.push(k+': '+i[k]); });
     var grp=null;
     (teile.selbst||[]).forEach(function(x){ if(x.gruppe!==grp){ grp=x.gruppe; z.push(''); z.push('--- '+grp+' ---'); } z.push(zeile(x)); });
     if(teile.live){

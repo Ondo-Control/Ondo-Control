@@ -118,7 +118,7 @@
       (tief?'Tiefenanalyse: betrachte die Frage aus mindestens zwei dieser Perspektiven: '+PERSPEKTIVEN+'.\n':'')+
       regelnText(anf.regeln, anf.eigene)+
       'Erfinde keine Zahlen und keine Quellen. Antworte NUR mit JSON in genau diesem Schema, ohne Text davor oder danach:\n'+schema+'\n'+
-      'Aufgabe: '+String(anf.aufgabe).slice(0,1500)+(anf.kontext?('\nKontext:\n'+String(anf.kontext).slice(0,6000)):'');
+      'Aufgabe: '+String(anf.aufgabe).slice(0,1500)+(anf.kontext?('\nKontext:\n'+String(anf.kontext)):'');
   }
   function antwortLesen(text){
     var t=String(text==null?'':text), a=t.indexOf('{'), b=t.lastIndexOf('}'); if(a<0||b<a) return null;
