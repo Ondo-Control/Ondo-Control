@@ -4,7 +4,7 @@ var fs=require('fs'), path=require('path');
 var AB=require('../core/model/askbrain.js'), RG=require('../core/regeln.js'), K=require('../core/model/sprache_ki.js');
 var ok=0,bad=0; function t(n,c){ if(c){ ok++; console.log('  ✓ '+n); } else { bad++; console.log('  ✗ '+n); } }
 function gut(x){ return Object.assign({ ergebnis:'Ich bin der Ondo Core.', fakten:['Ich bin ein Rechenmodell'], annahmen:[], gegenargumente:['Ich kenne nicht alle Fragen'], risiken:['Veraltetes Wissen'],
-  vertrauen:'MITTEL', vertrauen_gruende:['+ steht im Kontext','- nur eine Quelle'], quellen:['Kontext'] }, x||{}); }
+  vertrauen:'MITTEL', vertrauen_gruende:['+ steht im Kontext','- nur eine Quelle'], quellen:['Kontext'] }, x||{}, (x&&((x.aktion&&x.aktion!=='keine')||(x.einsatz!=null&&x.einsatz!==''&&Number(x.einsatz)!==0)))?{ empfehlung:'abwarten', begruendung:'Datenlage duenn', chance:'kleine Quote', alternativen:['nichts tun'], quellenlage:'eine Quelle' }:{}); }
 function ki(name, antworten){ var n={ c:0, auftraege:[] }; var o={ name:name, n:n, uebersetzen:async function(a){ n.auftraege.push(a); var r=antworten[Math.min(n.c, antworten.length-1)]; n.c++; if(r instanceof Error) throw r; return typeof r==='string'?r:JSON.stringify(r); } }; return o; }
 var P=0;   /* keine Wartezeit bei 503 in Tests */
 

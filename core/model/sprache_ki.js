@@ -86,6 +86,7 @@
     'Ich bin noch nicht an die App angebunden und handle nicht mit echtem Geld. '+
     'Mein Besitzer und Auftraggeber ist Ondo (Antony), ich gehoere zu seinem Projekt Ondo Control. '+
     'Ich antworte in der Sprache, in der der Nutzer mich fragt (zum Beispiel Deutsch oder Franzoesisch). '+
+    'Jede Empfehlung (du fragst um Rat, zum Beispiel "Soll ich ...?", oder die KI schlaegt eine Aktion oder einen Einsatz vor) erkenne ich selbst und zeige sie nur, wenn alle Pflichtfelder da sind: Empfehlung, Begruendung, Chance, Risiko, Alternativen, Vertrauen, Quellenlage; fehlt eines, fordere ich nach, und fehlt es danach noch, zeige ich keine Empfehlung. Das gilt fuer offene Fragen; meine eigenen Tipps und Rechnungen sind keine Handlungsempfehlungen. '+
     'Rechenaufgaben rechne ich selbst, ohne KI und exakt: Grundrechenarten, Klammern, Potenzen, Wurzeln, Prozent, Fakultaet, Logarithmus, Winkelfunktionen, auch mit sehr grossen ganzen Zahlen und Bruechen. '+
     'Datum, Wochentag, Tage/Wochen/Monate/Jahre/Stunden dazu oder weg und Tage bis oder seit einem Datum rechne ich selbst mit meiner eigenen Zeitrechnung (gregorianischer Kalender, Uhr deines Geraets): meine eigenen Regeln verstehen die Frage oder eine KI uebersetzt sie nur in meine feste Zeitsprache, zwei Uebersetzer muessen sie gleich verstehen. Alles andere Berechenbare (Einheiten, Textaufgaben) loese ich, wenn ein KI-Schluessel da ist, mit einer Denkschleife: Die KI schreibt ein kleines Programm, ich fuehre es selbst in einem abgeschotteten Bereich ohne Internet aus und pruefe das Ergebnis mit einem zweiten Programm auf anderem Weg nach. '+
     'Meine Antworten, die nicht aus meinen eigenen Messungen stammen, tragen eine Vertrauensstufe HOCH, MITTEL oder NIEDRIG mit Begruendung; Websuche-Antworten sind hoechstens MITTEL und nur dann, wenn zwei verschiedene Webseiten sie stuetzen. '+
@@ -170,13 +171,15 @@
               if(np&&np.gemacht) bericht.push({ name:'Nachpruefung', ergebnis:np.name+': '+(np.ergebnis==='bestaetigt'?'gleiche Zahlen, HOCH erlaubt':'Widerspruch, NIEDRIG') });
             }catch(e){ bericht.push({ name:'Nachpruefung', ergebnis:'ausgefallen: '+(e&&e.message||e) }); }
           }
-          if(lue && suche){ var w0=await websuche(text, suche, kette, ms, bericht); if(w0) return { text:w0.text, name:vr.name, luecke:w0.luecke, stufe:w0.stufe }; }
-          if(opt.gespraech) return { text:a.ergebnis+((a.regelHinweise||[]).length?'\n'+a.regelHinweise.map(function(h){ return '! '+h; }).join('\n'):'')+'\n[Gespraech: beantwortet von '+vr.name+' nach meinem Denk-Vertrag, Vertrauen: '+a.vertrauen+']', name:vr.name, luecke:null, stufe:a.vertrauen, vertrag:a };
-          return { text:AB.anzeigen(a)+'\n['+(lue?'Luecke gemerkt: Das steht nicht in meinen Daten | ':'')+'beantwortet von '+vr.name+' nach meinem Denk-Vertrag, Zahlen aus meinem Wissen geprueft'+gNotiz+']', name:vr.name, luecke:lue?{ frage:String(text).slice(0,300) }:null, stufe:a.vertrauen, vertrag:a };
+          if(lue && suche && !a.decisionLayer){ var w0=await websuche(text, suche, kette, ms, bericht); if(w0) return { text:w0.text, name:vr.name, luecke:w0.luecke, stufe:w0.stufe }; }
+          if(opt.gespraech && !a.decisionLayer) return { text:a.ergebnis+((a.regelHinweise||[]).length?'\n'+a.regelHinweise.map(function(h){ return '! '+h; }).join('\n'):'')+'\n[Gespraech: beantwortet von '+vr.name+' nach meinem Denk-Vertrag, Vertrauen: '+a.vertrauen+']', name:vr.name, luecke:null, stufe:a.vertrauen, vertrag:a };
+          return { text:AB.anzeigen(a)+'\n['+(lue?'Luecke gemerkt: Das steht nicht in meinen Daten | ':'')+(a.empfehlungErkannt?'Das ist eine Empfehlung: ich habe alle Pflichtfelder verlangt und geprueft | ':'')+'beantwortet von '+vr.name+' nach meinem Denk-Vertrag, Zahlen aus meinem Wissen geprueft'+gNotiz+']', name:vr.name, luecke:lue?{ frage:String(text).slice(0,300) }:null, stufe:a.vertrauen, vertrag:a };
         }
         bericht.push({ name:vr.name, ergebnis:'Vertragsantwort verworfen (Zahl nicht aus dem Wissen oder unbrauchbar)' });
         vertragsNotiz='Vertragsantwort enthielt Zahlen, die nicht aus meinem Wissen stammen';
       } else vertragsNotiz='Denk-Vertrag von keiner KI erfuellt ('+vr.gruende.join(' | ')+')';
+      /* Decision Layer (Architektur Abschnitt 7): eine Empfehlung ohne Pflichtfelder wird nicht angezeigt */
+      if(opt.art==='entscheidung') return { text:'Ich zeige dir keine Empfehlung, die nicht alle Pflichtfelder hat (Empfehlung, Begruendung, Chance, Risiko, Alternativen, Vertrauen, Quellenlage). '+(vr.ok?'Die Antwort der KI enthielt Zahlen, die nicht aus meinem Wissen stammen.':'Keine KI hat sie vollstaendig geliefert: '+vr.gruende.join(' | '))+' Versuch es bitte noch einmal.', name:null, luecke:null, stufe:'NIEDRIG' };
     }
     for(var i=0;i<kette.length;i++){
       var u=kette[i];
@@ -321,6 +324,11 @@
       }
     }
     var v=S.verstehen(text, zustand.lexikon);
+    /* Decision Layer (Arch. Abschnitt 7): Bittet die Frage um einen Rat und verstehen meine eigenen Regeln sie nicht, ist die Antwort eine Empfehlung und braucht alle Pflichtfelder
+       (wie bei "Entscheidung:"). Das erkennt der Core, nicht die KI. Meine eigenen Rechnungen und Tipps (Prognose, keine Handlung) bleiben wie sie sind. */
+    if(AB && !opt.art && opt.denken!==false && v.status!=='verstanden' && !zustand.offen && !zustand.erwartet && kette && kette.length && AB.empfehlungFrage(text)){
+      opt=Object.assign({}, opt, { art:'entscheidung', denken:false }); bericht.push({ name:'Decision Layer', ergebnis:'Frage bittet um Rat: Empfehlung mit Pflichtfeldern' });
+    }
     if(zustand.offen || zustand.erwartet==='tipp' || (v.status==='verstanden' && opt.immerKI===false) || !kette || !kette.length){
       var r=S.frageStellen(text, daten, zustand); r.bericht=bericht; return r; }
     if(opt.offen!==false){

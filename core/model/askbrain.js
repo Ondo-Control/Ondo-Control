@@ -125,6 +125,17 @@
     try{ var o=JSON.parse(t.slice(a,b+1)); return (o&&typeof o==='object'&&!Array.isArray(o))?o:null; }catch(e){ return null; }
   }
   function nichtLeer(s){ return typeof s==='string' && s.trim().length>0; }
+  /* Decision Layer (Architektur Abschnitt 7): Was eine Empfehlung ist, entscheidet der CORE, nicht die KI. Frage-Seite: Wer um Rat bittet (soll ich, empfiehlst du, ...).
+     Antwort-Seite: Die KI schlaegt eine Aktion oder einen Einsatz vor, oder das Ergebnis sagt selbst "ich empfehle / du solltest". Beides macht aus der Antwort eine Empfehlung. */
+  var FRAGE_RAT=/\b(soll(?:te)?\s+(?:ich|wir)|sollen\s+wir|empfiehl(?:st|t)?\b|empfehl(?:e|en|ung)\b|r(?:ae|ä)t(?:st)?\s+(?:du|man|mir)|rat\s+(?:du|mir)|lohnt\s+(?:es\s+)?sich|ist\s+es\s+(?:klug|ratsam|sinnvoll)|was\s+(?:soll|sollte)\s+ich|should\s+(?:i|we)\b|do\s+you\s+(?:recommend|advise|suggest)|would\s+you\s+(?:recommend|advise)|is\s+it\s+(?:worth|wise|a\s+good\s+idea)|dois-je|devrais-je|me\s+conseill|recommandes?-tu|conseilles-tu)/i;
+  var ANTWORT_RAT=/\b(ich\s+empfehle|ich\s+(?:rate|raete)\s+(?:dir|ihnen|dazu)|ich\s+w(?:ue|ü)rde\s+(?:dir\s+)?(?:raten|empfehlen)|du\s+solltest|sie\s+sollten|ich\s+schlage\s+vor|am\s+besten\s+(?:setzt|wettest|kaufst|verkaufst|wartest)|i\s+recommend|i\s+(?:would\s+)?advise|you\s+should|je\s+(?:te|vous)\s+(?:recommande|conseille)|tu\s+devrais|vous\s+devriez)/i;
+  function empfehlungFrage(text){ return FRAGE_RAT.test(String(text==null?'':text)); }
+  function empfehlungAntwort(o){
+    if(!o||typeof o!=='object') return false;
+    if(nichtLeer(o.aktion) && !/^\s*(keine?|nichts|none|n\/a|-|–|entf(?:ae|ä)llt)\.?\s*$/i.test(o.aktion)) return true;   /* "keine" ist keine Aktion */
+    if(o.einsatz!=null && String(o.einsatz).trim()!=='' && Number(o.einsatz)!==0) return true;
+    return ANTWORT_RAT.test([o.ergebnis,o.empfehlung].filter(function(x){ return typeof x==='string'; }).join(' '));
+  }
   function liste(a){ return Array.isArray(a) && a.every(function(x){ return nichtLeer(x); }); }
   /* Maschinelle Pruefung der Pflichtfelder. Rueckgabe { ok, fehlt:[Text] } */
   function pruefenAntwort(o, anf){
@@ -145,6 +156,7 @@
     }
     if(anf.art==='entscheidung'){
       ['empfehlung','begruendung','chance','quellenlage'].forEach(function(k){ if(!nichtLeer(o[k])) fehlt.push(k+' fehlt'); });
+      if(!Array.isArray(o.risiken)||!o.risiken.length||!liste(o.risiken)) fehlt.push('risiken duerfen bei einer Empfehlung nicht leer sein (Pflichtfeld Risiko)');
       if(!Array.isArray(o.alternativen)||!o.alternativen.length||!liste(o.alternativen)) fehlt.push('alternativen fehlen');
     }
     if(RG&&anf.eigene&&anf.eigene.woerter&&anf.eigene.woerter.length){
@@ -228,13 +240,17 @@
   async function fragen(kette, anf, o){
     o=o||{}; anf=Object.assign({ modus:'schnell', art:'antwort' }, anf||{}); if(!anf.eigene&&RG) anf.eigene=RG.eigeneStandard();
     var ms=o.ms||12000, bericht=o.bericht||[], reihe=reihenfolge(kette, anf.ausser), gruende=[];
-    var auftrag0=vertragAuftrag(anf);
+    var erkannt=false;   /* Decision Layer: der Core hat in der ANTWORT eine Empfehlung erkannt, die nicht als Entscheidung angefragt war */
     for(var i=0;i<reihe.length;i++){
       var u=reihe[i], letzte='', ob=null, pr=null, versuch=0;
       try{
         for(versuch=0; versuch<2; versuch++){
-          var text=await einzeln(u, versuch===0?auftrag0:nachforderung(anf, letzte, pr.fehlt), ms, o.pause);
+          var text=await einzeln(u, versuch===0?vertragAuftrag(anf):nachforderung(anf, letzte, pr.fehlt), ms, o.pause);
           letzte=String(text==null?'':text); ob=antwortLesen(letzte); pr=pruefenAntwort(ob, anf);
+          if(pr.ok && anf.art!=='entscheidung' && empfehlungAntwort(ob)){
+            anf=Object.assign({}, anf, { art:'entscheidung' }); erkannt=true; pr=pruefenAntwort(ob, anf);
+            if(!pr.ok) pr.fehlt.unshift('das ist eine Empfehlung: sie braucht alle Pflichtfelder des Decision Layers (empfehlung, begruendung, chance, risiken, alternativen, quellenlage)');
+          }
           if(pr.ok) break;
         }
         if(!pr.ok){ var g=u.name+': Vertrag nicht erfuellt ('+pr.fehlt.join('; ')+')'; gruende.push(g); bericht.push({ name:u.name, ergebnis:'Vertrag nicht erfuellt nach Nachforderung: '+pr.fehlt.join('; ') }); continue; }
@@ -242,8 +258,9 @@
         var a={ ergebnis:ob.ergebnis.trim(), fakten:ob.fakten, annahmen:ob.annahmen, gegenargumente:ob.gegenargumente, risiken:ob.risiken, quellen:ob.quellen,
           vertrauen:d.stufe, vertrauenKI:ob.vertrauen, nachgeprueft:!!anf.nachgeprueft, vertrauenGruende:d.gruende, perspektiven:ob.perspektiven||null, einsatz:(ob.einsatz!=null&&String(ob.einsatz).trim()!=='')?ob.einsatz:null, aktion:nichtLeer(ob.aktion)?ob.aktion:null,
           regelHinweise:rp.hinweise, freigabeNoetig:rp.freigabeNoetig, aktionVerboten:rp.aktionVerboten, nachgefordert:versuch>0 };
+        a.decisionLayer=(anf.art==='entscheidung'); a.empfehlungErkannt=erkannt;
         if(anf.art==='entscheidung'){ a.empfehlung=ob.empfehlung; a.begruendung=ob.begruendung; a.chance=ob.chance; a.alternativen=ob.alternativen; a.quellenlage=ob.quellenlage; }
-        bericht.push({ name:u.name, ergebnis:'Vertrag erfuellt'+(versuch>0?' (nach Nachforderung)':'') });
+        bericht.push({ name:u.name, ergebnis:'Vertrag erfuellt'+(versuch>0?' (nach Nachforderung)':'')+(erkannt?' | Empfehlung in der Antwort erkannt, Decision-Layer-Pflichtfelder geprueft':'') });
         return { ok:true, antwort:a, name:u.name, text:anzeigen(a) };
       }catch(e){ gruende.push(u.name+': ausgefallen ('+(e&&e.message||e)+')'); bericht.push({ name:u.name, ergebnis:'ausgefallen: '+(e&&e.message||e) }); }
     }
@@ -251,5 +268,5 @@
   }
 
   return { STUFEN:STUFEN, mitZeit:mitZeit, einzeln:einzeln, roh:roh, aufgabe:aufgabe, reihenfolge:reihenfolge, vertragAuftrag:vertragAuftrag, antwortLesen:antwortLesen,
-           pruefenAntwort:pruefenAntwort, deckeln:deckeln, regelnPruefen:regelnPruefen, regelnText:regelnText, anzeigen:anzeigen, fragen:fragen, nachpruefen:nachpruefen, zahlenMenge:zahlenMenge, feldListe:feldListe };
+           pruefenAntwort:pruefenAntwort, empfehlungFrage:empfehlungFrage, empfehlungAntwort:empfehlungAntwort, deckeln:deckeln, regelnPruefen:regelnPruefen, regelnText:regelnText, anzeigen:anzeigen, fragen:fragen, nachpruefen:nachpruefen, zahlenMenge:zahlenMenge, feldListe:feldListe };
 });
