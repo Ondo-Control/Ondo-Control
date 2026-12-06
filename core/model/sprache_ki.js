@@ -12,6 +12,8 @@
   var RS=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./regelschreiber.js'):window.OndoRegelschreiber;
   var GR=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./grundsaetze.js'):window.OndoGrundsaetze;
   var AB=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./askbrain.js'):window.OndoAskBrain;   /* die EINE Tuer zur KI (Architektur Abschnitt 0): nur askbrain.js ruft einen Anbieter auf */
+  var FG=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./freigabe.js'):window.OndoFreigabe;   /* Freigabe-Dialog und Zaehlregeln (Architektur Abschnitt 5) */
+  function jetztIso(opt){ var j=opt&&opt.jetzt; return j instanceof Date?j.toISOString():(typeof j==='string'?j:new Date().toISOString()); }
   var AN=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./anbieter.js'):window.OndoAnbieter;   /* Adressen der Dienste und Suchquellen */
   var QR=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./quellenregister.js'):window.OndoQuellenRegister;   /* Data Layer (Architektur Abschnitt 6) */
   /* Grundsatz-Pruefung (Ondo 4.12.): Antworten, die eine KI beigesteuert hat (Denkschleife, offene Frage, Websuche), werden maschinell gegen das
@@ -87,6 +89,7 @@
     'Mein Besitzer und Auftraggeber ist Ondo (Antony), ich gehoere zu seinem Projekt Ondo Control. '+
     'Ich antworte in der Sprache, in der der Nutzer mich fragt (zum Beispiel Deutsch oder Franzoesisch). '+
     'Jede Empfehlung (du fragst um Rat, zum Beispiel "Soll ich ...?", oder die KI schlaegt eine Aktion oder einen Einsatz vor) erkenne ich selbst und zeige sie nur, wenn alle Pflichtfelder da sind: Empfehlung, Begruendung, Chance, Risiko, Alternativen, Vertrauen, Quellenlage; fehlt eines, fordere ich nach, und fehlt es danach noch, zeige ich keine Empfehlung. Das gilt fuer offene Fragen; meine eigenen Tipps und Rechnungen sind keine Handlungsempfehlungen. '+
+    'Schlaegt eine Antwort eine Aktion "mit Freigabe" vor, frage ich dich ("Freigabe Ja" oder "Freigabe Nein") und vermerke nur deine Antwort mit Datum im Gedaechtnis; ich fuehre nie selbst etwas aus. Zwei Zaehlregeln aus REGELN.md setze ich im Code durch (voreingestellt aus): hoechste Zahl Freigaben mit Einsatz je Tag und hoechster Gesamteinsatz je Tag, gezaehlt aus deinen erteilten Freigaben im Gedaechtnis dieses Geraets. '+
     'Rechenaufgaben rechne ich selbst, ohne KI und exakt: Grundrechenarten, Klammern, Potenzen, Wurzeln, Prozent, Fakultaet, Logarithmus, Winkelfunktionen, auch mit sehr grossen ganzen Zahlen und Bruechen. '+
     'Datum, Wochentag, Tage/Wochen/Monate/Jahre/Stunden dazu oder weg und Tage bis oder seit einem Datum rechne ich selbst mit meiner eigenen Zeitrechnung (gregorianischer Kalender, Uhr deines Geraets): meine eigenen Regeln verstehen die Frage oder eine KI uebersetzt sie nur in meine feste Zeitsprache, zwei Uebersetzer muessen sie gleich verstehen. Alles andere Berechenbare (Einheiten, Textaufgaben) loese ich, wenn ein KI-Schluessel da ist, mit einer Denkschleife: Die KI schreibt ein kleines Programm, ich fuehre es selbst in einem abgeschotteten Bereich ohne Internet aus und pruefe das Ergebnis mit einem zweiten Programm auf anderem Weg nach. '+
     'Meine Antworten, die nicht aus meinen eigenen Messungen stammen, tragen eine Vertrauensstufe HOCH, MITTEL oder NIEDRIG mit Begruendung; Websuche-Antworten sind hoechstens MITTEL und nur dann, wenn zwei verschiedene Webseiten sie stuetzen. '+
@@ -145,7 +148,7 @@
     try{
       var namen=[], neuest={}; g.lesen('strategie').forEach(function(e){ var nm=String(e.inhalt.name); if(!(nm in neuest)) namen.push(nm); neuest[nm]=e; });
       namen.slice(-5).forEach(function(nm){ var e=neuest[nm]; n.strategie++; z.push('Strategie "'+nm+'" (Version '+e.version+'): '+k(e.inhalt.text,220)); teile.push('Strategie '+nm+' V'+e.version); });
-      g.lesen('entscheidung').filter(function(e){ return !e.inhalt.regelzeile; }).slice(-5).forEach(function(e){ n.entscheidung++; z.push('Entscheidung vom '+String(e.zeit).slice(0,10)+': '+k(e.inhalt.text,160)+' (Begruendung: '+k(e.inhalt.begruendung,120)+')'); });
+      g.lesen('entscheidung').filter(function(e){ return !e.inhalt.regelzeile && !e.inhalt.freigabe; }).slice(-5).forEach(function(e){ n.entscheidung++; z.push('Entscheidung vom '+String(e.zeit).slice(0,10)+': '+k(e.inhalt.text,160)+' (Begruendung: '+k(e.inhalt.begruendung,120)+')'); });
       g.lesen('erfahrung').slice(-5).forEach(function(e){ n.erfahrung++; z.push('Erfahrung: '+k(e.inhalt.wette,80)+' -> '+k(e.inhalt.ausgang,60)+' -> Lehre: '+k(e.inhalt.lehre,120)); });
     }catch(e){ return null; }
     if(!z.length) return null;
@@ -163,6 +166,11 @@
       if(vr.ok){
         var a=vr.antwort, lue=/^\s*KEINE_DATEN\b/.test(a.ergebnis)&&!opt.gespraech, tt=formulierungPruefen(a.ergebnis.replace(/^\s*KEINE_DATEN\b[:.,;\s-]*/,''), fakten, true);
         if(tt && !zahlenAllerFelderOk(a, fakten)){ tt=null; bericht.push({ name:vr.name, ergebnis:'Zahl in Gegenargumenten, Risiken oder Empfehlung nicht aus dem Wissen' }); }
+        if(tt && FG && opt.regelwerte && a.einsatz!=null && Number(a.einsatz)>0){   /* Zaehlregeln: Tagesgrenzen aus dem Gedaechtnis, im Code */
+          var zr=FG.zaehlregeln(opt.regelwerte, FG.tagesStand(opt.gedaechtnis, jetztIso(opt)), a.einsatz);
+          if(zr.hinweise.length) a.regelHinweise=(a.regelHinweise||[]).concat(zr.hinweise);
+          a.einsatz=zr.einsatz; if(zr.gesperrt){ a.gesperrt=true; a.freigabeNoetig=false; }
+        }
         if(tt){
           a.ergebnis=tt; bericht.push({ name:vr.name, ergebnis:lue?'ok: Luecke (Vertrag)':'ok: offen (Vertrag)' });
           /* Nachpruefung durch den Core auf einem zweiten Weg (Arch. 3): nur wenn die KI HOCH sagt, Zahlen vorkommen und eine andere KI da ist */
@@ -306,6 +314,11 @@
         if(!rl.ok) return regelAntwort('Meine Regeln lassen sich nicht lesen, deshalb antworte ich nicht: '+rl.fehler.join(' | '), zustand);
         opt.eigene=rl.eigene; if(!opt.regelwerte) opt.regelwerte=rl.werte;
       }
+      if(FG && zustand.freigabeOffen){   /* Freigabe-Dialog: nur "Ja"/"Nein" beantwortet ihn, alles andere laesst ihn verfallen */
+        var fo=zustand.freigabeOffen, ja=FG.istJa(text), nein=FG.istNein(text);
+        zustand.freigabeOffen=null;
+        if(ja||nein){ var fe=FG.entscheiden(opt.gedaechtnis, fo, ja, opt.regelwerte||{}, jetztIso(opt)); return { text:fe.text+(speicherHinweis(opt.gedaechtnis)?' '+speicherHinweis(opt.gedaechtnis):''), zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null }, art:'freigabe', bericht:[], freigabe:fe }; }
+      }
       var rb=await regelBefehl(text, zustand, kette, opt, ms, bericht); if(rb) return rb;
       var gb=gedaechtnisBefehl(text, zustand, opt.gedaechtnis); if(gb) return gb;
     }
@@ -347,7 +360,10 @@
       var plan=(bericht.filter(function(b){ return b.name==='Plan'; }).pop()||{}).ergebnis||'';
       if(/^gespraech\b/.test(plan)) opt=Object.assign({}, opt, { gespraech:true });
       var of=await frageOffen(text, daten, kette, ms, bericht, opt.suche, opt);
-      if(of) return grundsatz({ text:of.text, zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null }, art:'offen', bericht:bericht, formuliert:true, luecke:of.luecke, vertrauen:of.stufe||null }, opt);
+      if(of){
+        var fa=(FG&&opt.gedaechtnis&&of.vertrag)?FG.anfrage(of.vertrag, text, jetztIso(opt)):null;
+        return grundsatz({ text:of.text+(fa?'\n'+FG.anfrageText(fa):''), zustand:{ lexikon:zustand.lexikon, offen:null, erwartet:null, freigabeOffen:fa }, art:'offen', bericht:bericht, formuliert:true, luecke:of.luecke, vertrauen:of.stufe||null, freigabeFrage:fa }, opt);
+      }
       var r3=S.frageStellen(text, daten, zustand); r3.bericht=bericht; return r3;
     }
     for(var i=0;i<kette.length;i++){

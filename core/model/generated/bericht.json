@@ -474,6 +474,16 @@
     "wert": 20
    },
    {
+    "id": "maxFreigabenTag",
+    "text": "Höchste Zahl Freigaben mit Einsatz je Tag (0 = keine Grenze)",
+    "wert": 0
+   },
+   {
+    "id": "maxEinsatzTag",
+    "text": "Höchster Gesamteinsatz freigegebener Aktionen je Tag in Euro (0 = keine Grenze)",
+    "wert": 0
+   },
+   {
     "id": "mindestSpieleUrteil",
     "text": "Mindestzahl Spiele für ein Urteil",
     "wert": 1000

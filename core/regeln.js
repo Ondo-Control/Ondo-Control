@@ -15,6 +15,8 @@
   var REGELN=[
     { id:'echtesGeld', text:'Echtes Geld erlaubt', art:'janein', std:false },
     { id:'maxEinsatz', text:'Höchster Einsatz je Wette in Euro', art:'zahl', min:0, max:1000, std:20 },
+    { id:'maxFreigabenTag', text:'Höchste Zahl Freigaben mit Einsatz je Tag (0 = keine Grenze)', art:'ganz', min:0, max:1000, std:0 },
+    { id:'maxEinsatzTag', text:'Höchster Gesamteinsatz freigegebener Aktionen je Tag in Euro (0 = keine Grenze)', art:'zahl', min:0, max:100000, std:0 },
     { id:'mindestSpieleUrteil', text:'Mindestzahl Spiele für ein Urteil', art:'ganz', min:100, max:100000, std:1000, pruefregel:true },
     { id:'sicherheit', text:'Sicherheit für ein Urteil in Prozent', art:'wahl', werte:[90,95,99], std:95, pruefregel:true },
     { id:'mindestSpieleBelastbar', text:'Mindestzahl Spiele je Mannschaft für eine belastbare Einschätzung', art:'ganz', min:1, max:500, std:20 },

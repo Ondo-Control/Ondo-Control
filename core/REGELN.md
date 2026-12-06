@@ -11,6 +11,8 @@ nichts. Alles, was nicht mit einem Spiegelstrich beginnt, ist nur Erklärung.
 
 - Echtes Geld erlaubt: nein
 - Höchster Einsatz je Wette in Euro: 20
+- Höchste Zahl Freigaben mit Einsatz je Tag (0 = keine Grenze): 0
+- Höchster Gesamteinsatz freigegebener Aktionen je Tag in Euro (0 = keine Grenze): 0
 
 "Echtes Geld erlaubt: ja" reicht allein nicht. Zusätzlich muss ein Vorteil gegen die Wettquote
 belegt sein. Solange das fehlt, bleibt es bei virtuellen Probeeinsätzen.
