@@ -385,6 +385,6 @@
     }
     var r2=S.frageStellen(text, daten, zustand); r2.bericht=bericht; return r2;
   }
-  var API={ formulierungPruefen:formulierungPruefen, frageOffen:frageOffen, wissen:wissen, auftrag:auftrag, pruefen:pruefen, frageStellenKI:frageStellenKI, dienstUebersetzer:AN.dienstUebersetzer, DIENSTE:AN.DIENSTE, appKIUebersetzer:AN.appKIUebersetzer, tavilySuche:AN.tavilySuche, tavilyQuelle:AN.tavilyQuelle, registerSuche:registerSuche };
+  var API={ formulierungPruefen:formulierungPruefen, frageOffen:frageOffen, wissen:wissen, auftrag:auftrag, pruefen:pruefen, frageStellenKI:frageStellenKI, dienstUebersetzer:AN.dienstUebersetzer, DIENSTE:AN.DIENSTE, appKIUebersetzer:AN.appKIUebersetzer, tavilySuche:AN.tavilySuche, tavilyQuelle:AN.tavilyQuelle, wikipediaSuche:AN.wikipediaSuche, wikipediaQuelle:AN.wikipediaQuelle, registerSuche:registerSuche };
   if(typeof module!=='undefined' && module.exports) module.exports=API; else window.OndoSpracheKI=API;
 })();

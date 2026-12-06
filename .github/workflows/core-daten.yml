@@ -212,6 +212,7 @@ jobs:
           node tests/t61_decision_layer.js
           node tests/t62_freigabe_zaehlregeln.js
           node tests/t63_punkt7_vorbereitung.js
+          node tests/t64_seite_senden.js
           node tests/t53_finanzen_angelegt.js
 
       - name: Aenderung committen, falls vorhanden
