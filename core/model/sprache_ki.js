@@ -179,7 +179,24 @@
               if(np&&np.gemacht) bericht.push({ name:'Nachpruefung', ergebnis:np.name+': '+(np.ergebnis==='bestaetigt'?'gleiche Zahlen, HOCH erlaubt':'Widerspruch, NIEDRIG') });
             }catch(e){ bericht.push({ name:'Nachpruefung', ergebnis:'ausgefallen: '+(e&&e.message||e) }); }
           }
-          if(lue && suche && !a.decisionLayer){ var w0=await websuche(text, suche, kette, ms, bericht); if(w0) return { text:w0.text, name:vr.name, luecke:w0.luecke, stufe:w0.stufe }; }
+          if(lue && suche && !a.decisionLayer){
+            var w0=await websuche(text, suche, kette, ms, bericht);
+            if(w0 && opt.modus==='tiefenanalyse' && w0.antwort){
+              /* Tiefenanalyse (Ondo 6.12.): die Websuche liefert nur die Fakten. Die Sichtweisen kommen aus einer zweiten Vertragsantwort, die diese geprueften Fakten bekommt;
+                 Zahlen duerfen nur aus meinem Wissen oder der Websuche stammen, das Vertrauen ist nie hoeher als das der Websuche. Gelingt das nicht, gilt wie bisher die Websuche-Antwort. */
+              var f2=fakten+'\nWebsuche-Ergebnis (nicht vom Core gemessen, vom Core auf Zahlen und Quellen geprueft; du darfst diese Zahlen nennen):\n'+w0.antwort;
+              var v2=await AB.fragen(kette, Object.assign({}, anfV, { kontext:f2 }), { ms:ms, bericht:bericht });
+              if(v2.ok && !/^\s*KEINE_DATEN\b/.test(v2.antwort.ergebnis) && zahlenAllerFelderOk(v2.antwort, f2) && formulierungPruefen(v2.antwort.ergebnis, f2, true)){
+                var a2=v2.antwort, rang={ NIEDRIG:0, MITTEL:1, HOCH:2 };
+                if(rang[w0.stufe]<rang[a2.vertrauen]) a2.vertrauen=w0.stufe;
+                a2.vertrauenGruende=(a2.vertrauenGruende||[]).concat(['- Fakten stammen aus der Websuche, nicht vom Core gemessen: Vertrauen der Websuche '+w0.stufe].concat(w0.zeilen||[]));
+                bericht.push({ name:v2.name, ergebnis:'ok: Tiefenanalyse mit Fakten aus der Websuche' });
+                return { text:AB.anzeigen(a2)+'\n[Luecke gemerkt: Das steht nicht in meinen Daten | Fakten aus der Websuche, nicht vom Core gemessen'+((w0.quellen||[]).length?' | Quelle: '+w0.quellen.join(' '):'')+' | beantwortet von '+v2.name+' nach meinem Denk-Vertrag, Zahlen aus meinem Wissen und der Websuche geprueft'+gNotiz+']', name:v2.name, luecke:w0.luecke, stufe:a2.vertrauen, vertrag:a2 };
+              }
+              bericht.push({ name:'Tiefenanalyse', ergebnis:'Sichtweisen mit Websuche-Fakten nicht gelungen, es gilt die Websuche-Antwort' });
+            }
+            if(w0) return { text:w0.text, name:vr.name, luecke:w0.luecke, stufe:w0.stufe };
+          }
           if(opt.gespraech && !a.decisionLayer) return { text:a.ergebnis+((a.regelHinweise||[]).length?'\n'+a.regelHinweise.map(function(h){ return '! '+h; }).join('\n'):'')+'\n[Gespraech: beantwortet von '+vr.name+' nach meinem Denk-Vertrag, Vertrauen: '+a.vertrauen+']', name:vr.name, luecke:null, stufe:a.vertrauen, vertrag:a };
           return { text:AB.anzeigen(a)+'\n['+(lue?'Luecke gemerkt: Das steht nicht in meinen Daten | ':'')+(a.empfehlungErkannt?'Das ist eine Empfehlung: ich habe alle Pflichtfelder verlangt und geprueft | ':'')+'beantwortet von '+vr.name+' nach meinem Denk-Vertrag, Zahlen aus meinem Wissen geprueft'+gNotiz+']', name:vr.name, luecke:lue?{ frage:String(text).slice(0,300) }:null, stufe:a.vertrauen, vertrag:a };
         }
@@ -342,7 +359,7 @@
     if(AB && !opt.art && opt.denken!==false && v.status!=='verstanden' && !zustand.offen && !zustand.erwartet && kette && kette.length && AB.empfehlungFrage(text)){
       opt=Object.assign({}, opt, { art:'entscheidung', denken:false }); bericht.push({ name:'Decision Layer', ergebnis:'Frage bittet um Rat: Empfehlung mit Pflichtfeldern' });
     }
-    if(zustand.offen || zustand.erwartet==='tipp' || (v.status==='verstanden' && opt.immerKI===false) || !kette || !kette.length){
+    if(zustand.offen || zustand.erwartet==='tipp' || (v.status==='verstanden' && opt.immerKI===false) || (v.status==='verstanden' && v.art==='hilfe') || !kette || !kette.length){
       var r=S.frageStellen(text, daten, zustand); r.bericht=bericht; return r; }
     if(opt.offen!==false){
       /* Denkschleife (Ondo 4.12.): Verstehen die eigenen Regeln die Frage nicht sicher, plant der Core zuerst, womit sie zuverlaessig zu beantworten ist

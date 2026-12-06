@@ -134,7 +134,7 @@ function antwort(art, daten, slot){
       'Auf '+m.spiele+' versiegelten Spielen: Core allein '+zahl(m.coreAllein,4)+', Pinnacle '+zahl(m.pinnacle,4)+', Core mit Quote '+zahl(m.kombi,4)+' (kleiner ist besser).'+
       (schlechter&&m.kombi<=m.pinnacle+0.001?' Mit der Quote zusammen liegt er auf Pinnacle-Niveau.':''); }
   case 'hilfe':
-    return 'Du kannst mich fragen: Tipp fuer ein Spiel (mit Nummer) / wie sicher er ist / wo ich danebenliege / was mir fehlt / ob ich besser geworden bin / ob alle Pruefungen bestanden sind / woher ich Wissen hole / ob die Warnlampe an ist / wie er gegen den Markt steht / wie der Stand ist.';
+    return 'Du kannst mich fragen: Tipp fuer ein Spiel (mit Nummer) / wie sicher er ist / wo ich danebenliege / was mir fehlt / ob ich besser geworden bin / ob alle Pruefungen bestanden sind / woher ich Wissen hole / ob die Warnlampe an ist / wie er gegen den Markt steht / wie der Stand ist. Ohne diese festen Fragen: Rechenaufgaben und Datum rechne ich selbst. "Merke Entscheidung: ... weil ...", "Merke Erfahrung: Wette | Ausgang | Lehre", "Merke Strategie Name: Text" und "Gedaechtnis" schreiben bzw. zeigen mein Gedaechtnis; "Regeln" zeigt meine Regeln. Mit einem Schluessel auch frei: "Tiefenanalyse: <Frage>" (mindestens zwei Sichtweisen), "Entscheidung: <Frage>" (Empfehlung mit allen Pflichtfeldern) und "Regel: <in normalen Worten>".';
   case 'stand': {
     var teile=[]; if(daten.markt) teile.push(antwort('markt',daten)); if(daten.pruefungen) teile.push(antwort('geprueft',daten)); if(daten.luecken) teile.push(antwort('daneben',daten)); if(daten.unsicherheit && typeof daten.unsicherheit.warnung==='boolean') teile.push(antwort('warnung',daten));
     return teile.length?teile.join(' '):keine('Stand'); }

@@ -147,7 +147,7 @@
     ctx.bericht.push({ name:'Websuche', ergebnis:'ok, Vertrauen '+q.stufe });
     var zeig=q.urls.length?q.urls:tr.filter(function(x){ return x.url; }).slice(0,2).map(function(x){ return x.url; });
     return { text:t+'\n[aus der Websuche, nicht vom Core gemessen'+(zeig.length?' | Quelle'+(q.urls.length?'':' (Treffer, nicht einzeln zugeordnet)')+': '+zeig.slice(0,2).join(' '):'')+' | Luecke gemerkt]\nVertrauen: '+q.stufe+'\n'+q.zeilen.join('\n'),
-      stufe:q.stufe, weg:'suche', luecke:{ frage:String(frage).slice(0,300) }, name:k.name };
+      stufe:q.stufe, weg:'suche', luecke:{ frage:String(frage).slice(0,300) }, name:k.name, antwort:t, zeilen:q.zeilen, quellen:zeig.slice(0,2) };
   }
 
   /* ---------- Schleife ----------
