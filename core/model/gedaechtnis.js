@@ -51,6 +51,8 @@
       var v=''; a.forEach(function(e, i){ if(e.pruef) v=e.pruef; else if(i>=alt){ e.pruef=siegel(e, v); v=e.pruef; } });
       return a;
     }
+    function naechsteId(a){ var m=0; a.forEach(function(e){ if(e.id>m) m=e.id; }); return m+1; }
+    function naechsteVersion(l){ var m=0; l.forEach(function(e){ if((e.version||0)>m) m=e.version; }); return m+1; }
     function speichern(a, alt){
       versiegeln(a, alt);
       var t=JSON.stringify(a); adapter.schreiben('eintraege', t);
@@ -62,10 +64,10 @@
       if(TYPEN.indexOf(typ)<0) throw new Error('unbekannter Typ "'+typ+'"');
       inhalt=inhalt||{};
       PFLICHT[typ].forEach(function(f){ if(inhalt[f]==null||String(inhalt[f]).trim()==='') throw new Error('Feld fehlt: '+f+' ('+typ+')'); });
-      var a=lesenListe(), e={ id:a.length+1, typ:typ, zeit:uhr(), inhalt:JSON.parse(JSON.stringify(inhalt)) };
+      var a=lesenListe(), e={ id:naechsteId(a), typ:typ, zeit:uhr(), inhalt:JSON.parse(JSON.stringify(inhalt)) };
       if(typ==='strategie'||typ==='praeferenz'){
         var key=String(inhalt.name), vorher=a.filter(function(x){ return x.typ===typ && String(x.inhalt.name)===key; });
-        e.version=vorher.length+1;
+        e.version=naechsteVersion(vorher);
       }
       a.push(e); speichern(a, a.length-1); return e;
     }
@@ -88,8 +90,8 @@
       d.eintraege.forEach(function(e){
         if(!e||TYPEN.indexOf(e.typ)<0||!e.inhalt) return;
         var k=e.zeit+'|'+e.typ+'|'+JSON.stringify(e.inhalt); if(bekannt[k]) return;
-        var x={ id:a.length+1, typ:e.typ, zeit:e.zeit, inhalt:e.inhalt };
-        if(e.typ==='strategie'||e.typ==='praeferenz') x.version=a.filter(function(y){ return y.typ===e.typ&&String(y.inhalt.name)===String(e.inhalt.name); }).length+1;
+        var x={ id:naechsteId(a), typ:e.typ, zeit:e.zeit, inhalt:e.inhalt };
+        if(e.typ==='strategie'||e.typ==='praeferenz') x.version=naechsteVersion(a.filter(function(y){ return y.typ===e.typ&&String(y.inhalt.name)===String(e.inhalt.name); }));
         a.push(x); bekannt[k]=1; neuAnz++;
       });
       speichern(a, alt); return { neu:neuAnz };
@@ -110,8 +112,27 @@
       else if(st && a.length===st.anzahl && st.letzte && (a[a.length-1]||{}).pruef!==st.letzte){ if(abw.indexOf((a[a.length-1]||{}).id)<0) gruende.push('Der letzte Eintrag ist nicht mehr der vom letzten Schreiben'); fehlt=true; }
       return { ok:!abw.length && !fehlt, geprueft:gepr, ohneSiegel:ohne, abweichend:abw, fehlt:fehlt, gruende:gruende };
     }
+    /* Eigenes Aendern/Loeschen durch Ondo. Nur wenn die Pruefung sauber ist (sonst wuerde eine fremde Aenderung still zugedeckt): erst bestaetigen().
+       Die Kette wird ab der geaenderten Stelle neu gesiegelt; Nummern bleiben, wie sie sind (keine Neunummerierung). */
+    function sauber(){ var p=pruefen(); if(!p.ok) throw new Error('Die Pruefung zeigt eine Abweichung ('+p.gruende.join('; ')+'). Erst bestaetigen, dass der jetzige Stand stimmt.'); }
+    function neuSiegeln(a, ab){ for(var i=ab;i<a.length;i++) delete a[i].pruef; versiegeln(a, ab); }
+    function loeschen(id){
+      sauber(); var a=lesenListe(), i=-1; a.forEach(function(e,k){ if(e.id===Number(id)) i=k; });
+      if(i<0) throw new Error('Nr. '+id+' gibt es nicht');
+      var weg=a.splice(i,1)[0]; neuSiegeln(a, i); speichernNach(a); return weg;
+    }
+    function aendern(id, inhalt){
+      sauber(); var a=lesenListe(), i=-1; a.forEach(function(e,k){ if(e.id===Number(id)) i=k; });
+      if(i<0) throw new Error('Nr. '+id+' gibt es nicht');
+      var e=a[i]; inhalt=inhalt||{};
+      PFLICHT[e.typ].forEach(function(f){ if(inhalt[f]==null||String(inhalt[f]).trim()==='') throw new Error('Feld fehlt: '+f+' ('+e.typ+')'); });
+      e.inhalt=JSON.parse(JSON.stringify(inhalt)); e.geaendert=uhr(); neuSiegeln(a, i); speichernNach(a); return e;
+    }
+    function speichernNach(a){ speichern(a, a.length); }   /* alle schon gesiegelt: nur schreiben + Stand */
+    /* Ondo sagt: "So wie es jetzt ist, stimmt es." Siegelt alles neu und setzt den Stand. */
+    function bestaetigen(){ var a=lesenListe(); neuSiegeln(a, 0); speichernNach(a); return { anzahl:a.length }; }
     function art(){ return adapter.art||'unbekannt'; }
-    return { art:art, pruefen:pruefen, schreiben:schreiben, lesen:lesen, aktuell:aktuell, auflisten:auflisten, exportieren:exportieren, importieren:importieren };
+    return { art:art, loeschen:loeschen, aendern:aendern, bestaetigen:bestaetigen, pruefen:pruefen, schreiben:schreiben, lesen:lesen, aktuell:aktuell, auflisten:auflisten, exportieren:exportieren, importieren:importieren };
   }
   return { neu:neu, bestes:bestes, speicherAdapter:speicherAdapter, dateiAdapter:dateiAdapter, webAdapter:webAdapter, TYPEN:TYPEN };
 });

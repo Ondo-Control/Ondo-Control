@@ -15,43 +15,44 @@ button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3
 <h1>Core – Gespraech (Stufe 1 eigene Regeln, Stufe 2 mit KI als Uebersetzer)</h1>
 <div id="st">Lade Core-Daten ...</div>
 <div id="log"></div>
-<details style="padding:4px 12px;font-size:12px;color:#999"><summary>Freie Sprache und Websuche (Google, Groq, OpenRouter, Tavily)</summary><div style="padding:6px 0">Eigene Schluessel hier eintragen (jeder ist optional). Sie bleiben nur auf diesem Geraet. Reihenfolge: Google, dann Groq, dann OpenRouter, zuletzt Stufe 1 ohne KI. Ohne Schluessel laeuft nur Stufe 1. Der Tavily-Schluessel ist die Websuche fuer Fragen, die ich nicht aus meinen Daten beantworten kann.<br><span id="tokst"></span><br><input id="tok_google" type="password" placeholder="Google-Gemini-Schluessel (optional)" style="width:100%;margin-top:6px"><input id="tok_groq" type="password" placeholder="Groq-Schluessel (optional)" style="width:100%;margin-top:6px"><input id="tok_openrouter" type="password" placeholder="OpenRouter-Schluessel (optional)" style="width:100%;margin-top:6px"><input id="tok_tavily" type="password" placeholder="Tavily-Schluessel (Websuche, optional)" style="width:100%;margin-top:6px"></div></details>
-<div style="display:flex;gap:8px;padding:4px 12px;background:#1b1b1b"><button type="button" id="gsave" style="font-size:13px;padding:6px 10px;background:#444">Gedaechtnis sichern</button><button type="button" id="gload" style="font-size:13px;padding:6px 10px;background:#444">Gedaechtnis einlesen</button><input type="file" id="gfile" accept=".json,application/json" style="display:none"></div>
-<div style="display:flex;gap:8px;padding:4px 12px;background:#1b1b1b;flex-wrap:wrap"><button type="button" id="dsb" style="font-size:13px;padding:6px 10px;background:#444">Diagnose (ohne KI)</button><button type="button" id="dki" style="font-size:13px;padding:6px 10px;background:#444">Diagnose mit KI</button><button type="button" id="dcp" style="font-size:13px;padding:6px 10px;background:#2b6cb0">Bericht kopieren</button></div>
-<textarea id="dbericht" readonly rows="6" style="display:none;margin:4px 12px;width:calc(100% - 24px);box-sizing:border-box;font:12px/1.3 ui-monospace,monospace;background:#181818;color:#ddd;border:1px solid #444;border-radius:8px;padding:6px"></textarea>
+<div style="display:flex;gap:8px;padding:4px 12px;background:#1b1b1b"><button type="button" id="mbtn" style="font-size:14px;padding:8px 14px;background:#2a6">Menue</button></div>
+<div id="menue" style="display:none;padding:8px 12px;background:#161616"><div id="mkopf"></div><div id="minhalt"></div><div id="mp_schl" style="display:none"><details open style="padding:4px 12px;font-size:12px;color:#999"><summary>Freie Sprache und Websuche (Google, Groq, OpenRouter, Tavily)</summary><div style="padding:6px 0">Eigene Schluessel hier eintragen (jeder ist optional). Sie bleiben nur auf diesem Geraet. Reihenfolge: Google, dann Groq, dann OpenRouter, zuletzt Stufe 1 ohne KI. Ohne Schluessel laeuft nur Stufe 1. Der Tavily-Schluessel ist die Websuche fuer Fragen, die ich nicht aus meinen Daten beantworten kann.<br><span id="tokst"></span><br><input id="tok_google" type="password" placeholder="Google-Gemini-Schluessel (optional)" style="width:100%;margin-top:6px"><input id="tok_groq" type="password" placeholder="Groq-Schluessel (optional)" style="width:100%;margin-top:6px"><input id="tok_openrouter" type="password" placeholder="OpenRouter-Schluessel (optional)" style="width:100%;margin-top:6px"><input id="tok_tavily" type="password" placeholder="Tavily-Schluessel (Websuche, optional)" style="width:100%;margin-top:6px"></div></details></div><div id="mp_sich" style="display:none"><div style="display:flex;gap:8px;padding:4px 12px;background:#1b1b1b"><button type="button" id="gsave" style="font-size:13px;padding:6px 10px;background:#444">Gedaechtnis sichern</button><button type="button" id="gload" style="font-size:13px;padding:6px 10px;background:#444">Gedaechtnis einlesen</button><input type="file" id="gfile" accept=".json,application/json" style="display:none"></div></div><div id="mp_diag" style="display:none"><div style="display:flex;gap:8px;padding:4px 12px;background:#1b1b1b;flex-wrap:wrap"><button type="button" id="dsb" style="font-size:13px;padding:6px 10px;background:#444">Diagnose (ohne KI)</button><button type="button" id="dki" style="font-size:13px;padding:6px 10px;background:#444">Diagnose mit KI</button><button type="button" id="dcp" style="font-size:13px;padding:6px 10px;background:#2b6cb0">Bericht kopieren</button></div>
+<textarea id="dbericht" readonly rows="6" style="display:none;margin:4px 12px;width:calc(100% - 24px);box-sizing:border-box;font:12px/1.3 ui-monospace,monospace;background:#181818;color:#ddd;border:1px solid #444;border-radius:8px;padding:6px"></textarea></div></div>
 <div id="arbeit" style="display:none"></div>
 <form id="f"><input id="t" autocomplete="off" placeholder="Frage, z. B. Tipp fuer Spiel 1  /  hilfe"><button>Senden</button></form>
-<script src="model/sprache.js?v=7.12.2026-06:20"></script>
-<script src="model/sprechen_daten.js?v=7.12.2026-06:20"></script>
-<script src="model/rechnen.js?v=7.12.2026-06:20"></script>
-<script src="model/grundsaetze.js?v=7.12.2026-06:20"></script>
-<script src="model/zeit.js?v=7.12.2026-06:20"></script>
-<script src="model/laeufer.js?v=7.12.2026-06:20"></script>
-<script src="regeln.js?v=7.12.2026-06:20"></script>
-<script src="model/askbrain.js?v=7.12.2026-06:20"></script>
-<script src="model/freigabe.js?v=7.12.2026-06:20"></script>
-<script src="model/quoten.js?v=7.12.2026-06:20"></script>
-<script src="model/anbieter.js?v=7.12.2026-06:20"></script>
-<script src="model/quellenregister.js?v=7.12.2026-06:20"></script>
-<script src="model/gedaechtnis.js?v=7.12.2026-06:20"></script>
-<script src="model/regelschreiber.js?v=7.12.2026-06:20"></script>
-<script src="model/denken.js?v=7.12.2026-06:20"></script>
-<script src="model/sprache_ki.js?v=7.12.2026-06:20"></script>
-<script src="model/handeln.js?v=7.12.2026-06:20"></script>
-<script src="model/anbindung.js?v=7.12.2026-06:20"></script>
-<script src="model/sync.js?v=7.12.2026-06:20"></script>
-<script src="model/diagnose.js?v=7.12.2026-06:20"></script>
+<script src="model/sprache.js?v=7.12.2026-07:25"></script>
+<script src="model/sprechen_daten.js?v=7.12.2026-07:25"></script>
+<script src="model/rechnen.js?v=7.12.2026-07:25"></script>
+<script src="model/grundsaetze.js?v=7.12.2026-07:25"></script>
+<script src="model/zeit.js?v=7.12.2026-07:25"></script>
+<script src="model/laeufer.js?v=7.12.2026-07:25"></script>
+<script src="regeln.js?v=7.12.2026-07:25"></script>
+<script src="model/askbrain.js?v=7.12.2026-07:25"></script>
+<script src="model/freigabe.js?v=7.12.2026-07:25"></script>
+<script src="model/quoten.js?v=7.12.2026-07:25"></script>
+<script src="model/anbieter.js?v=7.12.2026-07:25"></script>
+<script src="model/quellenregister.js?v=7.12.2026-07:25"></script>
+<script src="model/gedaechtnis.js?v=7.12.2026-07:25"></script>
+<script src="model/menue.js?v=7.12.2026-07:25"></script>
+<script src="model/regelschreiber.js?v=7.12.2026-07:25"></script>
+<script src="model/denken.js?v=7.12.2026-07:25"></script>
+<script src="model/sprache_ki.js?v=7.12.2026-07:25"></script>
+<script src="model/handeln.js?v=7.12.2026-07:25"></script>
+<script src="model/anbindung.js?v=7.12.2026-07:25"></script>
+<script src="model/sync.js?v=7.12.2026-07:25"></script>
+<script src="model/diagnose.js?v=7.12.2026-07:25"></script>
 <script>
 (function(){
-  var STAND='7.12.2026-06:20';   /* gleiche Nummer an allen Skript-Adressen (?v=): bei jeder Aenderung neu setzen, sonst laedt Safari alte Skripte aus dem Zwischenspeicher */
+  var STAND='7.12.2026-07:25';   /* gleiche Nummer an allen Skript-Adressen (?v=): bei jeder Aenderung neu setzen, sonst laedt Safari alte Skripte aus dem Zwischenspeicher */
   var S=window.OndoSprache, D=window.OndoSprechenDaten, log=document.getElementById('log'), st=document.getElementById('st');
   var K=window.OndoSpracheKI, daten={}, zustand={ lexikon:S.neuesLexikon(), offen:null }, KEY='ondoCoreLexikon';
   try{ var g=localStorage.getItem(KEY); if(g) zustand.lexikon=JSON.parse(g); }catch(e){}
   var PR=window.OndoDiagnose.protokoll(12, (function(){ try{ return localStorage; }catch(e){ return null; } })());
-  var GED=null, regelText='';   /* eigene Regeln: bestaetigte Zeilen liegen im Gedaechtnis dieses Geraets (localStorage); ist der Speicher gesperrt, nimmt es den Arbeitsspeicher der Seite */
+  var GED=null, regelText='', regelBasis='';   /* eigene Regeln: bestaetigte Zeilen liegen im Gedaechtnis dieses Geraets (localStorage); ist der Speicher gesperrt, nimmt es den Arbeitsspeicher der Seite */
   try{ GED=window.OndoGedaechtnis.neu(window.OndoGedaechtnis.bestes(localStorage)); GED.auflisten(); }catch(e){ try{ GED=window.OndoGedaechtnis.neu(); }catch(e2){ GED=null; } }   /* bestes(): Schreibprobe; gesperrt -> Arbeitsspeicher, und art() sagt es ehrlich */
   function gedArt(){ return !GED?'KEIN Gedaechtnis (Regeln und Merken gehen nicht)':(GED.art()==='dauerhaft'?'dauerhaft auf diesem Geraet':'NUR Arbeitsspeicher (geht beim Schliessen der Seite verloren)'); }
-  fetch('REGELN.md').then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(t){ regelText=t; }).catch(function(){ regelText=''; });
+  fetch('REGELN.md').then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(t){ regelBasis=t; regelNeu(); }).catch(function(){ regelText=''; });
+  function regelNeu(){ try{ regelText=(GED&&window.OndoMenue)?window.OndoMenue.regelTextAngewendet(regelBasis, GED):regelBasis; }catch(e){ regelText=regelBasis; } }   /* Datei + Ondos Werte aus dem Menue */
   var DIENSTE=['google','groq','openrouter','tavily'];
   function tokStatus(){ var n=DIENSTE.filter(function(d){ try{ return !!localStorage.getItem('ondoCoreTok_'+d); }catch(x){ return false; } }); document.getElementById('tokst').textContent=n.length?('Auf diesem Geraet gespeichert: '+n.join(', ')):'Noch kein Schluessel gespeichert.'; }
   DIENSTE.forEach(function(d){ var el=document.getElementById('tok_'+d); try{ var v=localStorage.getItem('ondoCoreTok_'+d); if(v) el.value=v; }catch(x){}
@@ -167,4 +168,65 @@ button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3
     try{ localStorage.setItem(KEY,JSON.stringify(zustand.lexikon)); }catch(x){}
   };
 })();
+
+  /* ---------- Menue: sehen, eintragen, korrigieren, loeschen, Regelwerte aendern ---------- */
+  (function(){
+    var M=window.OndoMenue, menue=document.getElementById('menue'), box=document.getElementById('minhalt'), kopfBox=document.getElementById('mkopf'), btn=document.getElementById('mbtn'), ansicht='start';
+    function el(t, txt, st){ var e=document.createElement(t); if(txt!=null) e.textContent=txt; if(st) e.style.cssText=st; return e; }
+    function knopf(txt, f, st){ var b=el('button', txt, 'font-size:13px;padding:6px 10px;margin:2px;background:#444;'+(st||'')); b.type='button'; b.onclick=f; return b; }
+    function meld(txt){ var m=el('div', txt, 'padding:6px;margin:4px 0;background:#333'); box.insertBefore(m, box.children[1]||null); }
+    var FELDER={ entscheidung:['text','begruendung'], erfahrung:['wette','ausgang','lehre'], strategie:['name','text'], praeferenz:['name','wert'] };
+    function kopf(){ box.textContent=''; kopfBox.textContent=''; var z=el('div'); ['schl','sich','diag'].forEach(function(n){ document.getElementById('mp_'+n).style.display=ansicht===n?'block':'none'; }); [['start','Start'],['ged','Gedaechtnis'],['regeln','Regeln'],['speicher','Speicher'],['schl','Schluessel'],['sich','Sichern'],['diag','Diagnose']].forEach(function(x){ z.appendChild(knopf(x[1], function(){ ansicht=x[0]; zeichnen(); }, ansicht===x[0]?'background:#2a6':'')); }); kopfBox.appendChild(z); }
+    function zeichnen(){
+      kopf();
+      if(!M||!GED){ box.appendChild(el('p','Menue nicht verfuegbar: '+(!M?'Baustein fehlt':'kein Gedaechtnis'))); return; }
+      try{ ({ start:start, ged:ged, regeln:regeln, speicher:speicher, schl:function(){}, sich:function(){}, diag:function(){} })[ansicht](); }catch(e){ box.appendChild(el('p','Fehler im Menue: '+e.message,'color:#f88')); }
+    }
+    function start(){
+      var p=GED.pruefen(), l=GED.auflisten();
+      box.appendChild(el('p','Hier siehst du, was der Core gespeichert hat, und kannst es selbst aendern. Nichts davon geht an eine KI, ausser du sendest es.'));
+      box.appendChild(el('p','Gedaechtnis: '+l.anzahl+' Eintraege, '+gedArt()+'. Pruefung: '+(p.ok?'unveraendert':'ACHTUNG, Abweichung')));
+      box.appendChild(el('p','Befehle (zum Nachschlagen): "Gedaechtnis zeigen", "Regel: ...". Schluessel, Sichern und Diagnose liegen in den Reitern oben.','color:#aaa'));
+    }
+    function ged(){
+      var f=el('div','', 'padding:6px;background:#222;margin-bottom:8px'); f.appendChild(el('div','Neu eintragen','font-weight:bold'));
+      var sel=el('select'); Object.keys(FELDER).forEach(function(k){ var o=el('option',k); o.value=k; sel.appendChild(o); }); f.appendChild(sel);
+      var fd=el('div'); f.appendChild(fd); var ein={};
+      function felder(){ fd.textContent=''; ein={}; FELDER[sel.value].forEach(function(n){ var i=el('input'); i.placeholder=n; i.style.cssText='display:block;width:95%;margin:3px 0'; ein[n]=i; fd.appendChild(i); }); }
+      sel.onchange=felder; felder();
+      f.appendChild(knopf('Eintragen', function(){ var inh={}; Object.keys(ein).forEach(function(n){ inh[n]=ein[n].value; }); try{ var e=M.eintragen(GED, sel.value, inh); regelNeu(); zeichnen(); meld('Eingetragen als Nr. '+e.id+'.'); }catch(x){ meld('Nicht gespeichert: '+x.message); } }));
+      box.appendChild(f);
+      var liste=M.eintraege(GED); if(!liste.length) box.appendChild(el('p','Noch nichts gespeichert.'));
+      liste.forEach(function(e){
+        var k=el('div','', 'border-top:1px solid #333;padding:6px 0'); k.appendChild(el('div','Nr. '+e.nr+' | '+e.typ+' | '+String(e.zeit).slice(0,16).replace('T',' ')+(e.geaendert?' | von dir geaendert':''),'color:#aaa;font-size:12px'));
+        k.appendChild(el('div', Object.keys(e.inhalt).map(function(n){ return n+': '+e.inhalt[n]; }).join('\n'),'white-space:pre-wrap'));
+        k.appendChild(knopf('Korrigieren', function(){ kor(e, k); })); k.appendChild(knopf('Loeschen', function(){ if(confirm('Nr. '+e.nr+' wirklich loeschen? Das geht nicht rueckgaengig.')){ try{ GED.loeschen(e.nr); regelNeu(); zeichnen(); meld('Nr. '+e.nr+' geloescht.'); }catch(x){ meld('Nicht geloescht: '+x.message); } } }, 'background:#833'));
+        box.appendChild(k);
+      });
+    }
+    function kor(e, k){
+      var neu={}, w=el('div'); Object.keys(e.inhalt).forEach(function(n){ w.appendChild(el('div',n,'font-size:12px;color:#aaa')); var i=el('textarea'); i.value=String(e.inhalt[n]); i.style.cssText='display:block;width:95%;margin:2px 0'; neu[n]=i; w.appendChild(i); });
+      w.appendChild(knopf('Speichern', function(){ var inh={}; Object.keys(neu).forEach(function(n){ inh[n]=neu[n].value; }); try{ GED.aendern(e.nr, inh); regelNeu(); zeichnen(); meld('Nr. '+e.nr+' geaendert.'); }catch(x){ meld('Nicht geaendert: '+x.message); } })); w.appendChild(knopf('Abbrechen', zeichnen)); k.appendChild(w);
+    }
+    function regeln(){
+      if(!regelBasis){ box.appendChild(el('p','Regeldatei nicht geladen.')); return; }
+      box.appendChild(el('p','Werte, nach denen sich der Core richtet. Aenderungen gelten sofort und liegen auf diesem Geraet; die Datei REGELN.md bleibt unveraendert.'));
+      M.regelListe(regelBasis, GED).forEach(function(r){
+        var k=el('div','', 'border-top:1px solid #333;padding:6px 0'); k.appendChild(el('div', r.text+': '+(typeof r.wert==='boolean'?(r.wert?'ja':'nein'):r.wert)+(r.geaendert?' (von dir, Standard '+(typeof r.std==='boolean'?(r.std?'ja':'nein'):r.std)+')':'')));
+        var i=el('input'); i.style.cssText='width:90px'; i.placeholder=r.art==='janein'?'ja/nein':(r.art==='wahl'?r.werte.join('/'):r.min+'-'+r.max); k.appendChild(i);
+        k.appendChild(knopf('Aendern', function(){ try{ M.wertSetzen(GED, r.id, i.value); regelNeu(); zeichnen(); meld('Gespeichert: '+r.text+' = '+i.value); }catch(x){ meld(x.message); } }));
+        if(r.geaendert) k.appendChild(knopf('Zurueck', function(){ M.wertZuruecksetzen(GED, r.id); regelNeu(); zeichnen(); }));
+        box.appendChild(k);
+      });
+      box.appendChild(el('p','Eigene Regeln in normalen Worten schreibst du weiter im Eingabefeld ("Regel: ...").','color:#aaa'));
+    }
+    function speicher(){
+      var s=M.speicherInfo(GED);
+      box.appendChild(el('p','Wo: '+gedArt()+'. Anzahl: '+s.anzahl+' ('+Object.keys(s.nachTyp).map(function(t){ return t+' '+s.nachTyp[t]; }).join(', ')+').'));
+      box.appendChild(el('p','Pruefung: '+(s.pruefung.ok?'unveraendert ('+s.pruefung.geprueft+' geprueft)':'ACHTUNG: '+s.pruefung.gruende.join('; '))));
+      if(!s.pruefung.ok) box.appendChild(knopf('Jetziger Stand stimmt, bestaetigen', function(){ if(confirm('Sicher? Der jetzige Stand gilt dann als richtig.')){ GED.bestaetigen(); zeichnen(); } }));
+      box.appendChild(el('p','Sichern und Einlesen: Reiter Sichern.','color:#aaa'));
+    }
+    btn.onclick=function(){ var an=menue.style.display==='none'; menue.style.display=an?'block':'none'; if(an) zeichnen(); };
+  })();
 </script></body></html>
