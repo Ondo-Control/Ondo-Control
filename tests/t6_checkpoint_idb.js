@@ -28,7 +28,10 @@ function netzPruef(c){
   return z;
 }
 function extern(z){ return z.fdArchiv+z.espnArchiv+z.espnLive+z.openliga+z.gemini+z.sonnet; }
+/* Anpfiff in 'min' Minuten, aber nie ueber Mitternacht hinaus: nach 21:00 sprang +180 min auf den naechsten Tag, die App sah das Spiel als vorbei und der Test wurde (nur abends) rot. */
 function berlinPlus(min){
+  var fj=new Intl.DateTimeFormat('sv-SE',{ timeZone:'Europe/Berlin', hour:'2-digit', minute:'2-digit', hour12:false }).format(new Date()).split(':');
+  var rest=1439-(Number(fj[0])*60+Number(fj[1])); min=Math.max(1, Math.min(min, rest-1));
   var f=new Intl.DateTimeFormat('sv-SE',{ timeZone:'Europe/Berlin', hour:'2-digit', minute:'2-digit', hour12:false });
   var t=f.format(new Date()).split(':'); var g=Number(t[0])*60+Number(t[1])+min; g=((g%1440)+1440)%1440;
   return ('0'+Math.floor(g/60)).slice(-2)+':'+('0'+(g%60)).slice(-2);
