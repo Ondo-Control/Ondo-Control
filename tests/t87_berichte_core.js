@@ -16,4 +16,10 @@ u.pruef('Pruefungen nennt Ideen, Huerde, Versuche der Aufnahme und fehlendes Gew
 var q=B.quellen({ kriterien:{ kriterien:[{ name:'a', quelle:'X', status:'aktiv' },{ name:'b', quelle:'Y', status:'ohne_quelle' },{ name:'c', quelle:'Y', status:'offen' }] } });
 u.pruef('Quellen zaehlt Quellenangaben, ohne_quelle, offen; ohne suche.json steht "noch nicht gelaufen"', /3 Kriterien/.test(q.text) && /1 haben keine freie/.test(q.text) && /noch nicht gelaufen/.test(q.text));
 u.pruef('Erlaubte Lizenzen kommen aus der Positivliste (nicht NC)', q.erlaubteLizenzen.indexOf('cc0')>=0 && q.erlaubteLizenzen.every(function(l){ return !/nc/.test(l.split(' ').pop()) ; }));
+u.block('e-Werte');
+var ew=B.eWerte({ mengen:[{ menge:'a', versuche:[{gruppe:'x',schritt:1,z:6},{gruppe:'y',schritt:1,z:1},{gruppe:'z',schritt:1,z:0.5}] }] }, 10, 3.2);
+u.pruef('Starker Effekt (z 6) wird von e-BH angenommen, schwache nicht; Bonferroni zaehlt 1', ew.ebhAnnahmen===1 && ew.bonferroniAnnahmen===1 && ew.versuche===3);
+var ew0=B.eWerte({ mengen:[{ menge:'a', versuche:[{gruppe:'x',schritt:1,z:0},{gruppe:'y',schritt:1,z:-1}] }] }, 190, 3.47);
+u.pruef('Gegenprobe: nur Rauschen -> nichts angenommen', ew0.ebhAnnahmen===0 && ew0.bonferroniAnnahmen===0);
+u.pruef('Gegenprobe: keine Versuche -> zu wenige, kein Absturz', B.eWerte(null,10,3).status==='zu wenige');
 process.exit(u.bilanz()?1:0);

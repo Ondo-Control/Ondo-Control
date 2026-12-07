@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "status": "ok",
+ "versuche": 61,
+ "ideen": 192,
+ "alpha": 0.05,
+ "ebhAnnahmen": 0,
+ "bonferroniAnnahmen": 1,
+ "staerksteE": [
+  {
+   "menge": "mitAufstellung",
+   "gruppe": "aufst",
+   "schritt": 1,
+   "z": 4.79,
+   "e": 547.18
+  },
+  {
+   "menge": "mitAufstellung",
+   "gruppe": "angriff",
+   "schritt": 2,
+   "z": 3.42,
+   "e": 28.25
+  },
+  {
+   "menge": "mitAufstellung",
+   "gruppe": "staerke",
+   "schritt": 1,
+   "z": 3.06,
+   "e": 15.03
+  }
+ ],
+ "text": "Zur Gegenprobe der Huerde: Bei 61 Versuchen und 192 Ideen nimmt das e-Wert-Verfahren (e-BH, FDR 5 %) 0 an, meine Huerde (z 3.47) 1. Das ist nur ein zweiter Bericht; entscheidend bleibt die Huerde."
+}

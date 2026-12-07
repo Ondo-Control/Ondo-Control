@@ -45,13 +45,31 @@ function quellen(d){
   b.text='Meine '+kr.length+' Kriterien stuetzen sich auf '+Object.keys(je).length+' verschiedene Quellenangaben; '+ohne+' haben keine freie erlaubte Quelle, '+offen+' sind noch offen. '+(d.suche?('Die Suche hat '+b.suche.hinweise+' Hinweise gefunden ('+b.suche.brauchbar+' mit passender Lizenz); '):'Die Quellensuche ist noch nicht gelaufen; ')+b.aufgenommen.length+' Merkmal(e) aus gefundenen Daten sind aufgenommen. Erlaubt sind nur Lizenzen: '+b.erlaubteLizenzen.join(', ')+'.';
   return b;
 }
+function phiUpper(z){ /* 1-Phi(z) per Abramowitz-Stegun 7.1.26 */
+  var x=Math.abs(z)/Math.SQRT2, t=1/(1+0.3275911*x);
+  var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);
+  var c=0.5*(1+(z<0?-y:y)); return Math.max(1-c,1e-12);
+}
+/* e-Werte (nur Bericht, aendert nichts an der Huerde): p-zu-e-Eichung e=0,5/sqrt(p) (gueltig bei jeder Abhaengigkeit), e-BH bei FDR alpha ueber alle Versuche. */
+function eWerte(lagen, ideen, huerde, alpha){
+  alpha=alpha||0.05; var ver=[];
+  ((lagen&&lagen.mengen)||[]).forEach(function(m){ (m.versuche||[]).forEach(function(v){ if(typeof v.z==='number') ver.push({ menge:m.menge, gruppe:v.gruppe, schritt:v.schritt, z:v.z, p:phiUpper(v.z) }); }); });
+  if(!ver.length) return { schema:1, status:'zu wenige', versuche:0, text:'Keine Versuche vorhanden, also keine e-Werte.' };
+  ver.forEach(function(v){ v.e=0.5/Math.sqrt(v.p); });
+  var M=Math.max(ideen||0, ver.length), srt=ver.slice().sort(function(a,b){ return b.e-a.e; }), k=0;
+  for(var i=0;i<srt.length;i++){ if(srt[i].e>=M/((i+1)*alpha)) k=i+1; }
+  var bonf=ver.filter(function(v){ return huerde!=null && v.z>=huerde; }).length;
+  var top=srt.slice(0,3).map(function(v){ return { menge:v.menge, gruppe:v.gruppe, schritt:v.schritt, z:v.z, e:Math.round(v.e*100)/100 }; });
+  return { schema:1, status:'ok', versuche:ver.length, ideen:M, alpha:alpha, ebhAnnahmen:k, bonferroniAnnahmen:bonf, staerksteE:top,
+    text:'Zur Gegenprobe der Huerde: Bei '+ver.length+' Versuchen und '+M+' Ideen nimmt das e-Wert-Verfahren (e-BH, FDR '+Math.round(alpha*100)+' %) '+k+' an, meine Huerde (z '+huerde+') '+bonf+'. Das ist nur ein zweiter Bericht; entscheidend bleibt die Huerde.' };
+}
 function lauf(hier){
   hier=hier||path.join(__dirname,'generated');
   var LL=require('./lagen_lauf.js'), ideen=LL.anzahlIdeen(__dirname);
   var d={ ideen:ideen, huerde:LL.HUERDE, kriterien:lesen(path.join(hier,'kriterien.json')), aufgenommen:lesen(path.join(hier,'aufgenommen.json')), gewicht:lesen(path.join(hier,'markt_gewicht.json')), uneinigkeit:lesen(path.join(hier,'uneinigkeit.json')), lagen:lesen(path.join(hier,'lagen.json')), suche:lesen(path.join(hier,'suche.json')) };
-  return { pruefungen:pruefungen(d), unsicherheit:unsicherheit(lesen(path.join(hier,'prognose_archiv.json'))), quellen:quellen(d) };
+  return { pruefungen:pruefungen(d), unsicherheit:unsicherheit(lesen(path.join(hier,'prognose_archiv.json'))), quellen:quellen(d), e_werte:eWerte(d.lagen, ideen, LL.HUERDE) };
 }
-module.exports={ unsicherheit:unsicherheit, pruefungen:pruefungen, quellen:quellen, lauf:lauf };
+module.exports={ eWerte:eWerte, unsicherheit:unsicherheit, pruefungen:pruefungen, quellen:quellen, lauf:lauf };
 if(require.main===module){
   var r=lauf(), g=path.join(__dirname,'generated');
   Object.keys(r).forEach(function(k){ fs.writeFileSync(path.join(g,k+'.json'), JSON.stringify(r[k],null,1)+'\n'); console.log(k+': '+r[k].text); });
