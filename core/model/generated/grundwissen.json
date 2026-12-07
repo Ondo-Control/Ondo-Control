@@ -1,19 +1,46 @@
 {
- "schema": 1,
+ "schema": 2,
  "anzahl": {
-  "luecke": 4,
-  "wirkt": 6,
+  "luecke": 9,
+  "wirkt": 11,
   "nicht-bewiesen": 6
  },
- "hinweis": "Quellen aus dem Wissen von Claude genannt, Abgleich mit der Originalarbeit nicht gemacht; Eintraege ohne Quelle sind Hypothesen.",
+ "hinweis": "Allgemeine Grundsaetze mit Quellen (Recherche 7.12.2026). Angaben der Quellen gegen Crossref/OpenAlex abgeglichen; den Volltext der Originalarbeiten hat niemand gelesen, die Aussagen stuetzen sich auf Zusammenfassungen. Staerke zeigt, wie gut die Forschung den Grundsatz stuetzt, nicht ob er in meinen Daten wirkt.",
  "eintraege": [
   {
    "id": "psy-verlustaversion",
    "gebiet": "Psychologie",
-   "aussage": "Verluste wiegen subjektiv schwerer als gleich grosse Gewinne; wer verloren hat, geht oft mehr Risiko ein, um auszugleichen.",
-   "quelle": "Kahneman & Tversky 1979, Prospect Theory, Econometrica 47",
-   "hypothese": false,
-   "quelleGeprueft": false,
+   "aussage": "Verluste wiegen im Mittel etwa doppelt so schwer wie gleich grosse Gewinne; Groesse und Allgemeingueltigkeit sind umstritten (Schaetzungen von etwa 1,3 bis 2).",
+   "staerke": "umstritten",
+   "quellen": [
+    {
+     "kurz": "Kahneman & Tversky 1979, Prospect Theory, Econometrica 47(2)",
+     "doi": "10.2307/1914185",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Brown, Imai, Vieider & Camerer 2024, Journal of Economic Literature (Meta-Analyse, Mittel 1,955)",
+     "doi": "10.1257/jel.20221698",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Walasek, Mullett & Stewart 2024, J. Economic Psychology 103 (Wert 1,31)",
+     "doi": "10.1016/j.joep.2024.102740",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Gal & Rucker 2018, J. Consumer Psychology (Kritik)",
+     "doi": "10.1002/jcpy.1047",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Ruggeri u.a. 2020, Nature Human Behaviour (19 Laender, Muster bestaetigt)",
+     "doi": "10.1038/s41562-020-0886-x",
+     "pruefung": "abstract"
+    }
+   ],
+   "grenzen": "Keine belegte Aussage, wie sich die Staerke mit der Hoehe des Einsatzes aendert.",
+   "originalGelesen": false,
    "wirkt": "luecke",
    "stand": "luecke",
    "text": "Luecke: Hilft, Verlustjagen nach einem Geldverlust zu erkennen; der Core hat noch keine Regel dafuer, nur die Fehlerart Geldverlust je Ursache."
@@ -21,10 +48,32 @@
   {
    "id": "psy-anker",
    "gebiet": "Psychologie",
-   "aussage": "Eine genannte Zahl zieht spaetere Schaetzungen zu sich hin (Ankereffekt); der Marktpreis kann so die eigene Einschaetzung verzerren.",
-   "quelle": "Tversky & Kahneman 1974, Judgment under Uncertainty, Science 185",
-   "hypothese": false,
-   "quelleGeprueft": false,
+   "aussage": "Eine genannte Zahl zieht spaetere Schaetzungen zu sich hin (Ankereffekt). Bei Schaetzaufgaben gut belegt, bei der Zahlungsbereitschaft kleiner und vom Versuchsaufbau abhaengig; Fachleute sind nicht geschuetzt.",
+   "staerke": "belegt",
+   "quellen": [
+    {
+     "kurz": "Tversky & Kahneman 1974, Judgment under Uncertainty, Science 185",
+     "doi": "10.1126/science.185.4157.1124",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Jacowitz & Kahneman 1995, Personality and Social Psychology Bulletin",
+     "doi": "10.1177/01461672952111004",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Furnham & Boo 2011, Review, J. Socio-Economics",
+     "doi": "10.1016/j.socec.2010.10.008",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Englich, Mussweiler & Strack 2006 (Richter), PSPB",
+     "doi": "10.1177/0146167205282152",
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Ob der Ankereffekt in der Grossstudie Many Labs 2 wiederholt wurde, habe ich nicht gesehen.",
+   "originalGelesen": false,
    "wirkt": "gebaut",
    "stand": "wirkt",
    "text": "Ich wende ihn schon an: Meine Prognose entsteht ohne Quote; die Quote wird erst danach als getrennter Vergleich gemischt (Walk-forward-Regel)."
@@ -32,10 +81,32 @@
   {
    "id": "psy-hotHand",
    "gebiet": "Psychologie",
-   "aussage": "Menschen sehen Serien (\"laeuft heiss\") in Zufallsfolgen; Serien sagen weniger voraus, als sie wirken.",
-   "quelle": "Gilovich, Vallone & Tversky 1985, The hot hand in basketball, Cognitive Psychology 17",
-   "hypothese": false,
-   "quelleGeprueft": false,
+   "aussage": "Menschen sehen Serien in Zufallsfolgen und glauben, nach einer Serie komme das Gegenteil (Spielerfehlschluss); ob es echte Serien (\"heisse Hand\") gibt, ist umstritten: die Studie von 1985 war verzerrt, weder \"Mythos\" noch \"bewiesen\".",
+   "staerke": "umstritten",
+   "quellen": [
+    {
+     "kurz": "Gilovich, Vallone & Tversky 1985, The hot hand in basketball, Cognitive Psychology 17",
+     "doi": "10.1016/0010-0285(85)90010-6",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Miller & Sanjurjo 2018, Surprised by the hot hand fallacy?, Econometrica 86",
+     "doi": "10.3982/ECTA14943",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Chen, Moskowitz & Shue 2016, Decision making under the gambler's fallacy, QJE",
+     "doi": "10.1093/qje/qjw017",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Croson & Sundali 2005, Casino-Daten, J. Risk and Uncertainty",
+     "doi": "10.1007/s11166-005-1153-2",
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Fuer Fussballergebnisse habe ich keinen belegten Serieneffekt gefunden; Studien zu Torserien und Siegesserien sprechen eher dagegen.",
+   "originalGelesen": false,
    "wirkt": "merkmal",
    "stand": "nicht-bewiesen",
    "text": "In meinen Daten nicht bewiesen: Merkmalsgruppe \"Serien (ohne Niederlage / ohne Sieg)\" hat die Huerde 3.46 nicht bestanden. Ich nutze sie nicht fuer die Prognose; das heisst nicht, dass der Grundsatz falsch ist, nur dass ich ihn nicht belegen kann."
@@ -43,21 +114,88 @@
   {
    "id": "psy-heimvorteil",
    "gebiet": "Psychologie",
-   "aussage": "Heimmannschaften gewinnen messbar oefter (Publikum, Gewohnheit, Reise der Gaeste).",
-   "quelle": "Pollard 1986, Home advantage in soccer, Journal of Sports Sciences 4",
-   "hypothese": false,
-   "quelleGeprueft": false,
+   "aussage": "Ortseffekt: im Mannschaftssport gewinnt die Heimseite messbar oefter; in leeren Stadien war er in fast allen Studien kleiner. Heimvorteil ist allgemein bekannt und deshalb meist schon in Quoten eingepreist.",
+   "staerke": "belegt",
+   "quellen": [
+    {
+     "kurz": "Pollard 1986, Home advantage in soccer, J. Sports Sciences 4(3)",
+     "doi": "10.1080/02640418608732122",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Jamieson 2010, Home field advantage (Meta-Analyse, Heimsieg-Anteil im Mittel 0,604), J. Applied Social Psychology",
+     "doi": "10.1111/j.1559-1816.2010.00641.x",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Leitner u.a. 2023, Leere Stadien in der Pandemie (Uebersicht, 26 Studien), Management Review Quarterly 73",
+     "doi": "10.1007/s11301-021-00254-5",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Nevill & Holder 1999, Home advantage in sport, Sports Medicine 28",
+     "doi": "10.2165/00007256-199928040-00001",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Coval & Moskowitz 1999, Heimatnaehe bei Anlegern, J. Finance",
+     "doi": "10.1111/0022-1082.00181",
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Ursache streitig: Schiedsrichter-Einfluss durch das Publikum oder kaum Publikumseffekt (Nevill & Holder gegen Pollard & Pollard 2005).",
+   "originalGelesen": false,
    "wirkt": "merkmal",
    "stand": "nicht-bewiesen",
    "text": "In meinen Daten nicht bewiesen: Merkmalsgruppe \"Heim-/Auswaertsform\" hat die Huerde 3.46 nicht bestanden. Ich nutze sie nicht fuer die Prognose; das heisst nicht, dass der Grundsatz falsch ist, nur dass ich ihn nicht belegen kann."
   },
   {
+   "id": "psy-ueberzuversicht",
+   "gebiet": "Psychologie",
+   "aussage": "Menschen setzen ihre Schaetzbereiche zu eng (Uebergenauigkeit); \"Uebermut\" ist keine einheitliche Verzerrung, sondern hat drei Formen, die von der Aufgabe abhaengen. Gute Prognostiker sind ungefaehr richtig kalibriert.",
+   "staerke": "belegt",
+   "quellen": [
+    {
+     "kurz": "Moore & Healy 2008, The trouble with overconfidence, Psychological Review 115",
+     "doi": "10.1037/0033-295X.115.2.502",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Moore, Tenney & Haran 2015, Overprecision in Judgment, Handbuchkapitel (nur Angaben)",
+     "doi": null,
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Wie weit Intervalle im Mittel danebenliegen, habe ich nicht belegt gefunden.",
+   "originalGelesen": false,
+   "wirkt": "gebaut",
+   "stand": "wirkt",
+   "text": "Ich wende ihn schon an: Ich begrenze das Vertrauen einer KI (\"gekappt\") und messe die Kalibrierung meiner Prognosen."
+  },
+  {
    "id": "psy-motivation",
    "gebiet": "Psychologie",
-   "aussage": "Mannschaften mit viel auf dem Spiel (Titel, Europa, Abstieg) spielen anders als Mannschaften ohne Ziel.",
-   "quelle": null,
-   "hypothese": true,
-   "quelleGeprueft": false,
+   "aussage": "Innere Motivation sagt Leistung voraus (Zusammenhang 0,21 bis 0,45); Anreize steigern vor allem die Menge, weniger die Qualitaet; Belohnungen koennen die innere Motivation senken (von anderen bestritten). Wer nichts mehr zu gewinnen hat, spielt anders, aber gut belegt ist das nur in einem Arbeitspapier.",
+   "staerke": "umstritten",
+   "quellen": [
+    {
+     "kurz": "Cerasoli, Nicklin & Ford 2014, Meta-Analyse (183 Studien), Psychological Bulletin",
+     "doi": "10.1037/a0035661",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Locke & Latham 2002, Goal setting, American Psychologist 57",
+     "doi": "10.1037/0003-066X.57.9.705",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Feddersen, Humphreys & Soebbing 2012, Arbeitspapier Univ. Alberta 2012-13 (31.746 Spiele, nichts mehr zu gewinnen: Siegchance etwa 0,80 bis 0,85 mal)",
+     "doi": null,
+     "pruefung": "abstract"
+    }
+   ],
+   "grenzen": "Die Fussball-Studie ist ein Arbeitspapier ohne bekannte Wiederholung; ob der Effekt ueber die Quote hinaus etwas bringt, hat keine Studie getestet.",
+   "originalGelesen": false,
    "wirkt": "merkmal",
    "stand": "nicht-bewiesen",
    "text": "In meinen Daten nicht bewiesen: Merkmalsgruppe \"Motivation: Naehe zu Titel, Europa-Rang, Abstieg aus der Tabelle\" hat die Huerde 3.46 nicht bestanden. Ich nutze sie nicht fuer die Prognose; das heisst nicht, dass der Grundsatz falsch ist, nur dass ich ihn nicht belegen kann."
@@ -65,21 +203,70 @@
   {
    "id": "psy-erschoepfung",
    "gebiet": "Psychologie",
-   "aussage": "Wenig Ruhe und viele Spiele in kurzer Zeit mindern die Leistung.",
-   "quelle": null,
-   "hypothese": true,
-   "quelleGeprueft": false,
+   "aussage": "Schlafmangel mindert die Leistung, dosisabhaengig und fuer Menschen allgemein gut belegt. \"Willenskraft laesst durch Anstrengung nach\" (Ego-Depletion) hat grosse Wiederholungsstudien nicht bestanden (Effekt etwa 0,04). Ein dichter Spielplan zeigt im Fussball nur schwache oder keine Wirkung.",
+   "staerke": "umstritten",
+   "quellen": [
+    {
+     "kurz": "Pilcher & Huffcutt 1996, Meta-Analyse Schlafentzug, Sleep 19",
+     "doi": "10.1093/sleep/19.4.318",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Van Dongen u.a. 2003, chronische Schlafeinschraenkung, Sleep 26",
+     "doi": "10.1093/sleep/26.2.117",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Lim & Dinges 2010, Meta-Analyse, Psychological Bulletin",
+     "doi": "10.1037/a0018883",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Hagger u.a. 2016, Mehrlabor-Wiederholung Ego-Depletion, Perspectives on Psychological Science",
+     "doi": "10.1177/1745691616652873",
+     "pruefung": "abstract"
+    }
+   ],
+   "grenzen": "Zum Spielplan: Julian u.a. 2020 (Meta-Analyse) fand fast keinen Einfluss auf die Laufleistung; Studien zu Ruhetagen und Ergebnissen sind gemischt.",
+   "originalGelesen": false,
    "wirkt": "merkmal",
    "stand": "nicht-bewiesen",
    "text": "In meinen Daten nicht bewiesen: Merkmalsgruppe \"Spiele in 7/14/21 Tagen\" hat die Huerde 3.46 nicht bestanden. Ich nutze sie nicht fuer die Prognose; das heisst nicht, dass der Grundsatz falsch ist, nur dass ich ihn nicht belegen kann."
   },
   {
-   "id": "psy-trainer",
+   "id": "psy-fuehrung",
    "gebiet": "Psychologie",
-   "aussage": "Ein Trainerwechsel kann die Mannschaft kurzfristig veraendern.",
-   "quelle": null,
-   "hypothese": true,
-   "quelleGeprueft": false,
+   "aussage": "Wie viel eine Fuehrungsperson ausmacht, haengt von der Messmethode ab und ist umstritten. Der kurze Aufschwung nach einem Wechsel an der Spitze ist meist Rueckkehr zur Mitte nach einer Schwaeche, nicht Wirkung der neuen Person.",
+   "staerke": "umstritten",
+   "quellen": [
+    {
+     "kurz": "Lieberson & O'Connor 1972, Leadership and organizational performance, American Sociological Review",
+     "doi": "10.2307/2094020",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Mackey 2008, The effect of CEOs on firm performance, Strategic Management Journal",
+     "doi": "10.1002/smj.708",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Quigley & Hambrick 2015, Has the CEO effect increased?, Strategic Management Journal",
+     "doi": "10.1002/smj.2192",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Bruinshoofd & ter Weel 2003, Trainerwechsel im Fussball, Eur. J. Operational Research 148(2)",
+     "doi": null,
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "De Paola & Scoppa 2012, J. Sports Economics",
+     "doi": null,
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Obergrenze fuer den Trainerwechsel im Fussball etwa +0,075 Punkte je Spiel (Bryson u.a. 2024), nur ohne weiteren Wechsel.",
+   "originalGelesen": false,
    "wirkt": "merkmal",
    "stand": "nicht-bewiesen",
    "text": "In meinen Daten nicht bewiesen: Merkmalsgruppe \"Trainerwechsel (neuer Trainer, Amtsdauer)\" hat die Huerde 3.46 nicht bestanden. Ich nutze sie nicht fuer die Prognose; das heisst nicht, dass der Grundsatz falsch ist, nur dass ich ihn nicht belegen kann."
@@ -87,10 +274,37 @@
   {
    "id": "psy-stimmung",
    "gebiet": "Psychologie",
-   "aussage": "Unruhe und negative Nachrichten rund um einen Verein koennen die Leistung druecken.",
-   "quelle": null,
-   "hypothese": true,
-   "quelleGeprueft": false,
+   "aussage": "Stimmung beeinflusst Urteile, aber messbare Wirkung auf Ergebnisse oder Maerkte ist klein oder umstritten: Wetter beeinflusst Zufriedenheitsurteile nicht verlaesslich, Sonnenschein-Effekt an der Boerse verschwindet mit Handelskosten, Sportniederlagen der Nationalmannschaft bewegen Aktien nach Korrektur der Veroeffentlichungsverzerrung nicht.",
+   "staerke": "schwach",
+   "quellen": [
+    {
+     "kurz": "Lucas & Lawless 2013, Weather and life satisfaction, J. Personality and Social Psychology",
+     "doi": "10.1037/a0032124",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Edmans, Garcia & Norli 2007, Sports sentiment and stock returns, J. Finance 62",
+     "doi": "10.1111/j.1540-6261.2007.01262.x",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Geyer-Klingeberg u.a. 2018, Meta-Analyse (1.126 Schaetzungen), Applied Economics 50",
+     "doi": "10.1080/00036846.2017.1392002",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Tetlock 2007, Giving content to investor sentiment, J. Finance",
+     "doi": "10.1111/j.1540-6261.2007.01232.x",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Baker & Wurgler 2006, Investor sentiment, J. Finance",
+     "doi": "10.1111/j.1540-6261.2006.00885.x",
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Fuer Stimmung oder Nachrichten rund um einen Verein und das Spielergebnis habe ich keine verlaessliche Studie gefunden (die Suche war flach, das ist keine bewiesene Null).",
+   "originalGelesen": false,
    "wirkt": "merkmal",
    "stand": "nicht-bewiesen",
    "text": "In meinen Daten nicht bewiesen: Merkmalsgruppe \"Nachrichtenlage je Verein (Ton, Menge, Unruhe-Themen)\" hat die Huerde 3.46 nicht bestanden. Ich nutze sie nicht fuer die Prognose; das heisst nicht, dass der Grundsatz falsch ist, nur dass ich ihn nicht belegen kann."
@@ -98,10 +312,32 @@
   {
    "id": "wis-kleine-zahlen",
    "gebiet": "Wissenschaft",
-   "aussage": "Kleine Stichproben taeuschen: sie zeigen oft grosse Unterschiede, die nicht bleiben.",
-   "quelle": "Tversky & Kahneman 1971, Belief in the law of small numbers, Psychological Bulletin 76",
-   "hypothese": false,
-   "quelleGeprueft": false,
+   "aussage": "Kleine Stichproben liefern die extremsten Ergebnisse allein durch Zufall, und Menschen trauen ihnen zu sehr.",
+   "staerke": "mathematisch",
+   "quellen": [
+    {
+     "kurz": "Tversky & Kahneman 1971, Belief in the law of small numbers, Psychological Bulletin 76(2)",
+     "doi": "10.1037/h0031322",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Wainer 2007, The most dangerous equation, American Scientist",
+     "doi": "10.1511/2007.65.249",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Button u.a. 2013, Power failure, Nature Reviews Neuroscience",
+     "doi": "10.1038/nrn3475",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Gelman & Carlin 2014, Beyond power calculations, Perspectives on Psychological Science",
+     "doi": "10.1177/1745691614551642",
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Der Wortlaut der Originalarbeit von 1971 wurde nur an einer inoffiziellen Kopie gesehen.",
+   "originalGelesen": false,
    "wirkt": "gebaut",
    "stand": "wirkt",
    "text": "Ich wende ihn schon an: Eine Lehre aus Spielen braucht mindestens 8 aehnliche Spiele; \"gilt\" erst nach mindestens 20 neuen Spielen (spielfehler.js, lehren.js)."
@@ -109,21 +345,108 @@
   {
    "id": "wis-falsche-funde",
    "gebiet": "Wissenschaft",
-   "aussage": "Wer viele Zusammenhaenge pruefen laesst, findet viele, die nur Zufall sind; veroeffentlichte Funde sind oft falsch.",
-   "quelle": "Ioannidis 2005, Why most published research findings are false, PLoS Medicine 2",
-   "hypothese": false,
-   "quelleGeprueft": false,
+   "aussage": "Viele veroeffentlichte Befunde halten Wiederholung nicht stand: Psychologie 36 % der Wiederholungen signifikant (Originale 97 %), Wirtschaftsexperimente etwa 61 bis 62 %; Wiederholte Effekte sind etwa halb so gross. \"Die meisten Funde sind falsch\" (Ioannidis) ist ein Modell; eine Schaetzung an Medizin-Studien liegt bei etwa 14 % falschen Funden.",
+   "staerke": "belegt",
+   "quellen": [
+    {
+     "kurz": "Open Science Collaboration 2015, Estimating the reproducibility of psychological science, Science",
+     "doi": "10.1126/science.aac4716",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Camerer u.a. 2016, Wirtschaftsexperimente, Science",
+     "doi": "10.1126/science.aaf0918",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Camerer u.a. 2018, Nature Human Behaviour",
+     "doi": "10.1038/s41562-018-0399-z",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Ioannidis 2005, Why most published research findings are false, PLoS Medicine 2(8)",
+     "doi": "10.1371/journal.pmed.0020124",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Goodman & Greenland 2007, Kritik an Ioannidis, PLoS Medicine 4(4)",
+     "doi": "10.1371/journal.pmed.0040168",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Jager & Leek 2014, Science-wise false discovery rate, Biostatistics 15(1)",
+     "doi": "10.1093/biostatistics/kxt007",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Simmons, Nelson & Simonsohn 2011, False-positive psychology, Psychological Science",
+     "doi": "10.1177/0956797611417632",
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Die oft genannte Zahl \"61 % falsch positiv\" bei Simmons u.a. habe ich nicht gesehen und nenne sie nicht.",
+   "originalGelesen": false,
    "wirkt": "gebaut",
    "stand": "wirkt",
-   "text": "Ich wende ihn schon an: Huerde je Pruefung hebt sich mit jedem Versuch; ein Kriterium gilt nur, wenn es sie besteht (kriterien.js, lagen.js)."
+   "text": "Ich wende ihn schon an: Ein Merkmal gilt erst, wenn es an neuen Daten eine Huerde besteht; ein Spiel erst vorhersagen, dann messen, dann lernen (kriterien.js, lagen.js)."
+  },
+  {
+   "id": "wis-mehrfachtests",
+   "gebiet": "Wissenschaft",
+   "aussage": "Wer viele Merkmale oder Strategien probiert, findet zufaellig gute; die Huerde muss mit jedem Versuch steigen. Strategien, die auf Altdaten gut aussehen, brechen oft ausserhalb ein; neue Faktoren in der Finanzforschung brauchen deshalb ein Verhaeltnis ueber 3,0 statt 2,0.",
+   "staerke": "belegt",
+   "quellen": [
+    {
+     "kurz": "Harvey, Liu & Zhu 2016, ...and the cross-section of expected returns, Review of Financial Studies",
+     "doi": "10.1093/rfs/hhv059",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Bailey, Borwein, Lopez de Prado & Zhu 2014, Pseudo-Mathematics and Financial Charlatanism (Ueberanpassung bei Rueckrechnungen), Notices of the AMS 61(5)",
+     "doi": "10.1090/noti1105",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Gelman & Loken 2014, The statistical crisis in science, American Scientist",
+     "doi": "10.1511/2014.111.460",
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Die Zahl \"316 Faktoren\" bei Harvey u.a. habe ich nicht gesehen.",
+   "originalGelesen": false,
+   "wirkt": "gebaut",
+   "stand": "wirkt",
+   "text": "Ich wende ihn schon an: Die Huerde je Pruefung hebt sich mit jedem Versuch (aktuell 3,46); ein Kriterium gilt nur, wenn es sie besteht (kriterien.js)."
   },
   {
    "id": "wis-simpson",
    "gebiet": "Wissenschaft",
-   "aussage": "Eine Gesamtzahl kann das Gegenteil dessen zeigen, was in jeder Teilgruppe gilt (Simpson-Paradox).",
-   "quelle": "Simpson 1951, The interpretation of interaction in contingency tables, JRSS B 13",
-   "hypothese": false,
-   "quelleGeprueft": false,
+   "aussage": "Eine Gesamtzahl kann einen Zusammenhang zeigen, der in jeder Teilgruppe verschwindet oder umgekehrt ist (Simpson-Paradox); beruehmtes Beispiel: Berkeley 1973, wo die Gesamtzahl einen Nachteil fuer Frauen zeigte, die Abteilungen aber nicht.",
+   "staerke": "mathematisch",
+   "quellen": [
+    {
+     "kurz": "Simpson 1951, The interpretation of interaction in contingency tables, JRSS B 13(2) (verschwindender Zusammenhang; die Umkehr als \"Paradox\" kam spaeter)",
+     "doi": "10.1111/j.2517-6161.1951.tb00088.x",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Yule 1903, Biometrika 2",
+     "doi": "10.1093/biomet/2.2.121",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Blyth 1972, J. American Statistical Association",
+     "doi": "10.1080/01621459.1972.10482387",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Bickel, Hammel & O'Connell 1975, Sex bias in graduate admissions, Science 187",
+     "doi": "10.1126/science.187.4175.398",
+     "pruefung": "abstract"
+    }
+   ],
+   "grenzen": "Dass Blyth 1972 den Namen \"Simpson-Paradox\" gepraegt hat, ist nicht belegt.",
+   "originalGelesen": false,
    "wirkt": "gebaut",
    "stand": "wirkt",
    "text": "Ich wende ihn schon an: Spielfehler werden je Lage (aehnliche Spiele) bewertet, nicht nur im Gesamtschnitt (spielfehler.js)."
@@ -131,21 +454,162 @@
   {
    "id": "wis-ursache",
    "gebiet": "Wissenschaft",
-   "aussage": "Ein Zusammenhang in Daten ist noch keine Ursache; erst die Pruefung an neuen Daten zeigt, ob er traegt.",
-   "quelle": null,
-   "hypothese": true,
-   "quelleGeprueft": false,
+   "aussage": "Ein Zusammenhang in Daten ist noch keine Ursache. Hinweise auf Ursache: zeitliche Reihenfolge, Staerke, Wiederholbarkeit, Mechanismus; am sichersten ein Versuch mit Zufallszuteilung oder ein natuerliches Experiment.",
+   "staerke": "belegt",
+   "quellen": [
+    {
+     "kurz": "Hill 1965, The environment and disease: association or causation?, Proc. Royal Society of Medicine 58",
+     "doi": "10.1177/003591576505800503",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Pearl 2009, Causality, Cambridge University Press (Buch)",
+     "doi": "10.1017/CBO9780511803161",
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Ob die zeitliche Reihenfolge das einzige zwingende Hill-Kriterium ist, habe ich nicht bestaetigt.",
+   "originalGelesen": false,
    "wirkt": "gebaut",
    "stand": "wirkt",
    "text": "Ich wende ihn schon an: Prognose-Archiv und Walk-forward: jedes Spiel erst vorhersagen, dann messen, dann lernen."
   },
   {
+   "id": "wis-regression-mitte",
+   "gebiet": "Wissenschaft",
+   "aussage": "Nach einem extremen Ergebnis folgt im Mittel ein weniger extremes, auch ohne jeden Eingriff (Rueckkehr zur Mitte). Viele scheinbare Wirkungen von Massnahmen (neuer Chef, Strafe nach schlechter Leistung) sind nur das.",
+   "staerke": "mathematisch",
+   "quellen": [
+    {
+     "kurz": "Kahneman & Tversky 1973, On the psychology of prediction, Psychological Review 80",
+     "doi": "10.1037/h0034747",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Barnett, van der Pols & Dobson 2005, Regression to the mean, Int. J. Epidemiology",
+     "doi": "10.1093/ije/dyh299",
+     "pruefung": "abstract"
+    }
+   ],
+   "grenzen": "Die bekannte Fluglehrer-Geschichte von Kahneman habe ich nicht belegen koennen.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Der Core hat noch keine eigene Regel, die nach einer Serie oder einem Wechsel zuerst die Rueckkehr zur Mitte abzieht."
+  },
+  {
+   "id": "wis-basisraten",
+   "gebiet": "Wissenschaft",
+   "aussage": "Menschen vernachlaessigen die Grundhaeufigkeit (Basisrate) und ueberschaetzen den Einzelfall; mit natuerlichen Haeufigkeiten (\"von 1000 Fallen...\") statt Prozenten rechnen sie deutlich besser.",
+   "staerke": "belegt",
+   "quellen": [
+    {
+     "kurz": "Kahneman & Tversky 1973, Psychological Review 80",
+     "doi": "10.1037/h0034747",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Bar-Hillel 1980, The base-rate fallacy in probability judgments, Acta Psychologica",
+     "doi": "10.1016/0001-6918(80)90046-3",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Gigerenzer & Hoffrage 1995, How to improve Bayesian reasoning, Psychological Review 102",
+     "doi": "10.1037/0033-295X.102.4.684",
+     "pruefung": "abstract"
+    }
+   ],
+   "grenzen": "Den Inhalt von Bar-Hillel 1980 habe ich nicht gelesen.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Nicht geprueft, ob jede Antwort die Grundrate der Lage beruecksichtigt."
+  },
+  {
+   "id": "wis-kalibrierung",
+   "gebiet": "Wissenschaft",
+   "aussage": "Prognosen misst man mit einem \"streng wahrheitsfoerdernden\" Guetemass (z. B. Brier-Wert, Logarithmus-Wert): nur solche Masse belohnen ehrliche Wahrscheinlichkeiten; der Brier-Wert laesst sich in Zuverlaessigkeit und Trennschaerfe zerlegen.",
+   "staerke": "mathematisch",
+   "quellen": [
+    {
+     "kurz": "Brier 1950, Verification of forecasts expressed in terms of probability, Monthly Weather Review 78",
+     "doi": "10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Murphy 1973, A new vector partition of the probability score, J. Applied Meteorology 12",
+     "doi": "10.1175/1520-0450(1973)012<0595:ANVPOT>2.0.CO;2",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Gneiting & Raftery 2007, Strictly proper scoring rules, J. American Statistical Association 102",
+     "doi": "10.1198/016214506000001437",
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Inhalt von Brier 1950 nicht gelesen; bei Gneiting & Raftery sah ich nur die Zusammenfassung eines Berichts.",
+   "originalGelesen": false,
+   "wirkt": "gebaut",
+   "stand": "wirkt",
+   "text": "Ich wende ihn schon an: Prognosen werden mit dem Brier-Wert und Kalibrierung gemessen (prognose.js, unsicherheit.js)."
+  },
+  {
+   "id": "wis-ausserhalb",
+   "gebiet": "Wissenschaft",
+   "aussage": "Wie gut ein Modell die bekannten Daten trifft, sagt wenig darueber, wie gut es neue trifft; wichtig ist die Pruefung an Daten, die es nie gesehen hat.",
+   "staerke": "mathematisch",
+   "quellen": [
+    {
+     "kurz": "Hastie, Tibshirani & Friedman 2009, The Elements of Statistical Learning (Buch, nur Angaben)",
+     "doi": "10.1007/978-0-387-84858-7",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Akaike 1974, A new look at the statistical model identification, IEEE Trans. Automatic Control (nur Angaben)",
+     "doi": "10.1109/TAC.1974.1100705",
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Inhalte beider Quellen nicht gelesen, nur die bibliografischen Angaben stimmen.",
+   "originalGelesen": false,
+   "wirkt": "gebaut",
+   "stand": "wirkt",
+   "text": "Ich wende ihn schon an: Walk-forward: das Modell wird nur an Spielen geprueft, die nach seinem Stand liegen."
+  },
+  {
    "id": "mkt-effizienz",
    "gebiet": "Maerkte",
-   "aussage": "Preise im Markt enthalten schon die verfuegbare Information; ohne neue Information ist ein Markt schwer zu schlagen.",
-   "quelle": "Fama 1970, Efficient capital markets, Journal of Finance 25",
-   "hypothese": false,
-   "quelleGeprueft": false,
+   "aussage": "Maerkte sind naeherungsweise effizient, nie vollkommen (sonst lohnte sich Information nicht); Vorsprung aus Altdaten schrumpft nach Veroeffentlichung deutlich (ausserhalb der Stichprobe etwa -26 %, nach Veroeffentlichung etwa -58 %).",
+   "staerke": "belegt",
+   "quellen": [
+    {
+     "kurz": "Fama 1970, Efficient capital markets, J. Finance 25(2) (Wertpapiermaerkte)",
+     "doi": "10.2307/2325486",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Fama 1991, Efficient capital markets II, J. Finance 46",
+     "doi": "10.1111/j.1540-6261.1991.tb04636.x",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Grossman & Stiglitz 1980, American Economic Review 70(3)",
+     "doi": "10.7916/d8765r99",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "McLean & Pontiff 2016, Does academic research destroy stock return predictability?, J. Finance 71",
+     "doi": "10.1111/jofi.12365",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Shleifer & Vishny 1997, The limits of arbitrage, J. Finance 52",
+     "doi": "10.1111/j.1540-6261.1997.tb03807.x",
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Fama gilt fuer Wertpapiere; auf Fussballquoten ist es eine Analogie. \"Pinnacle-Schlussquoten sind effizient\" ist nicht belegt: Constantinou & Fenton 2013 halten den Fussballmarkt fuer ineffizient, Kaunitz u.a. nennen Durchschnittsquoten sehr genau und den Markt trotzdem ineffizient. Die Quote ist eine starke Basis, keine Wahrheit.",
+   "originalGelesen": false,
    "wirkt": "gebaut",
    "stand": "wirkt",
    "text": "Ich wende ihn schon an: Messstand: Core allein schlechter als Pinnacle, Markt-Mischung auf Pinnacle-Niveau; der Core zeigt \"Quote nicht geprueft\" statt zu behaupten, er schlage den Markt."
@@ -153,35 +617,238 @@
   {
    "id": "mkt-aggregation",
    "gebiet": "Maerkte",
-   "aussage": "Wettmaerkte fassen viele Einzelmeinungen zusammen und prognostizieren oft besser als einzelne Experten.",
-   "quelle": "Wolfers & Zitzewitz 2004, Prediction markets, Journal of Economic Perspectives 18",
-   "hypothese": false,
-   "quelleGeprueft": false,
+   "aussage": "Der Durchschnitt vieler unabhaengiger Urteile ist oft besser als der einzelne Experte; er versagt bei gleichgerichteten Fehlern und Herdenverhalten. Marktpreise sind nicht automatisch Wahrscheinlichkeiten, kleine Wahrscheinlichkeiten werden oft falsch bepreist.",
+   "staerke": "belegt",
+   "quellen": [
+    {
+     "kurz": "Galton 1907, Vox populi, Nature 75",
+     "doi": "10.1038/075450a0",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Wolfers & Zitzewitz 2004, Prediction markets, J. Economic Perspectives 18(2)",
+     "doi": "10.1257/0895330041371321",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Manski 2006, Interpreting the predictions of prediction markets, Economics Letters 91",
+     "doi": "10.1016/j.econlet.2006.01.004",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Lorenz u.a. 2011, How social influence can undermine the wisdom of crowd effect, PNAS 108",
+     "doi": "10.1073/pnas.1008636108",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Arrow u.a. 2008, The promise of prediction markets, Science 320",
+     "doi": "10.1126/science.1157679",
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Die Zahlen zu Galtons Ochsen stammen aus einer Neuauswertung, nicht aus dem Originaltext.",
+   "originalGelesen": false,
    "wirkt": "luecke",
    "stand": "luecke",
    "text": "Luecke: Quoten als Merkmal sind nur fuer 872 Spiele vorhanden; eigener Test steht aus (siehe Kriterienkatalog)."
   },
   {
+   "id": "mkt-mittelung",
+   "gebiet": "Maerkte",
+   "aussage": "Das einfache Mittel mehrerer Prognosen schlaegt oft jede komplizierte Gewichtung (Prognosekombination); der Grund ist Schaetzfehler der Gewichte bei wenig Daten.",
+   "staerke": "belegt",
+   "quellen": [
+    {
+     "kurz": "Bates & Granger 1969, The combination of forecasts, J. Operational Research Society 20",
+     "doi": "10.1057/jors.1969.103",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Clemen 1989, Combining forecasts, Int. J. Forecasting 5",
+     "doi": "10.1016/0169-2070(89)90012-5",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Smith & Wallis 2009, A simple explanation of the forecast combination puzzle, Oxford Bulletin of Economics and Statistics 71",
+     "doi": "10.1111/j.1468-0084.2008.00541.x",
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Die Schlussfolgerungen von Clemen 1989 habe ich nur als Angaben geprueft.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Ich mische Quote und eigene Prognose; ob das einfache Mittel gegen gelernte Gewichte getestet wurde, ist offen."
+  },
+  {
    "id": "mkt-favorit-aussenseiter",
    "gebiet": "Maerkte",
-   "aussage": "Aussenseiter werden in Quoten oft zu hoch bewertet, Favoriten zu niedrig (Favorite-Longshot-Bias).",
-   "quelle": "Griffith 1949, Odds adjustments by American horse-race bettors, American Journal of Psychology 62; Snowberg & Wolfers 2010, Journal of Political Economy 118",
-   "hypothese": false,
-   "quelleGeprueft": false,
+   "aussage": "Kleine Wahrscheinlichkeiten werden ueberschaetzt, grosse unterschaetzt: Aussenseiter sind in Wetten oft zu billig bewertet (Favorit-Aussenseiter-Verzerrung), auch in Lotterien und Optionen.",
+   "staerke": "belegt",
+   "quellen": [
+    {
+     "kurz": "Griffith 1949, Odds adjustments by American horse-race bettors, American Journal of Psychology 62(2)",
+     "doi": "10.2307/1418469",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Thaler & Ziemba 1988, Parimutuel betting markets, J. Economic Perspectives 2(2)",
+     "doi": "10.1257/jep.2.2.161",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Snowberg & Wolfers 2010, Explaining the favorite-long shot bias, J. Political Economy 118(4)",
+     "doi": "10.1086/655844",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Tversky & Kahneman 1992, Cumulative prospect theory, J. Risk and Uncertainty 5",
+     "doi": "10.1007/bf00122574",
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Belegt fuer Pferdewetten und Lotterien; fuer Fussballquoten habe ich keinen verifizierten Beleg.",
+   "originalGelesen": false,
    "wirkt": "luecke",
    "stand": "luecke",
    "text": "Luecke: Waere an Quoten-Archiv testbar; Archiv ist noch zu klein (Aussage ab 300 Wetten)."
   },
   {
-   "id": "pol-ereignisse",
-   "gebiet": "Politik",
-   "aussage": "Politische Ereignisse (Wahlen, Sanktionen, Gesetze) bewegen Maerkte; fuer Finanzen muesste der Core sie kennen.",
-   "quelle": null,
-   "hypothese": true,
-   "quelleGeprueft": false,
+   "id": "mkt-herden",
+   "gebiet": "Maerkte",
+   "aussage": "Wenn viele dem Vorgaenger folgen statt eigene Information zu nutzen, entstehen Herdenverhalten und Fehler, die alle teilen; Einigkeit vieler Quellen ist dann kein Beweis.",
+   "staerke": "modell",
+   "quellen": [
+    {
+     "kurz": "Bikhchandani, Hirshleifer & Welch 1992, A theory of fads, fashion, custom, and cultural change as informational cascades, J. Political Economy 100",
+     "doi": "10.1086/261849",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Banerjee 1992, A simple model of herd behavior, Quarterly Journal of Economics 107",
+     "doi": "10.2307/2118364",
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Theoretische Modelle; empirische Staerke nicht gesondert geprueft.",
+   "originalGelesen": false,
    "wirkt": "luecke",
    "stand": "luecke",
-   "text": "Luecke: Keine Datenquelle und kein belegter Grundsatz gesammelt; fuer den Fussball nicht noetig, fuer das Finanzen-Fachmodul offen."
+   "text": "Luecke: Mehrere KIs koennen vom selben Wissen abhaengen; ein eigenes Uneinigkeits-Signal gibt es noch nicht."
+  },
+  {
+   "id": "mkt-zufall-koennen",
+   "gebiet": "Maerkte",
+   "aussage": "Bei Fondsmanagern ist wenig echtes Koennen von Glueck unterscheidbar; die richtige Einsatzgroesse haengt am geschaetzten Vorteil (Kelly): wer doppelt so viel einsetzt wie Kelly, erreicht ein Wachstum nahe null; kein Einsatzsystem macht ein Spiel mit negativem Erwartungswert positiv.",
+   "staerke": "belegt",
+   "quellen": [
+    {
+     "kurz": "Fama & French 2010, Luck versus skill in the cross-section of mutual fund returns, J. Finance 65",
+     "doi": "10.1111/j.1540-6261.2010.01598.x",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Kelly 1956, A new interpretation of information rate, Bell System Technical Journal 35",
+     "doi": "10.1002/j.1538-7305.1956.tb03809.x",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Thorp 2006, The Kelly criterion in blackjack, sports betting and the stock market, Handbuchkapitel",
+     "doi": "10.1016/s1872-0978(06)01009-x",
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Die Aussage ueber doppelte Kelly stammt aus einer Sekundaerquelle; \"kein System\" nur aus Wikipedia, geringe Autoritaet.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Der Core kappt Einsaetze ueber einer Grenze, rechnet aber noch keine Einsatzgroesse nach Kelly."
+  },
+  {
+   "id": "pol-ereignisse",
+   "gebiet": "Politik",
+   "aussage": "Politische Ereignisse mit offenem Ausgang (Wahlen, Gesetze) erhoehen die Unsicherheit und verzoegern Entscheidungen: Firmen investieren in Wahljahren etwa 4,8 % weniger und warten ab. Eine Richtung, Parteieffekte oder Wirkung auf Sport sind nicht belegt.",
+   "staerke": "belegt",
+   "quellen": [
+    {
+     "kurz": "Julio & Yook 2012, Political uncertainty and corporate investment cycles, J. Finance 67(1)",
+     "doi": "10.1111/j.1540-6261.2011.01707.x",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Bloom 2009, The impact of uncertainty shocks, Econometrica 77(3)",
+     "doi": "10.3982/ECTA6248",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Pastor & Veronesi 2012, Uncertainty about government policy and stock prices, J. Finance 67(4)",
+     "doi": "10.1111/j.1540-6261.2012.01746.x",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Pastor & Veronesi 2013, Political uncertainty and risk premia, J. Financial Economics 110(3)",
+     "doi": "10.1016/j.jfineco.2013.08.007",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Baker, Bloom & Davis 2016, Measuring economic policy uncertainty, QJE 131(4); Wiederholung von Bae, Jo & Shim 2025 findet fuer 2008-2019 keinen Effekt",
+     "doi": "10.1093/qje/qjw024",
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Wie schnell die Wirkung von Anschlaegen oder Katastrophen abklingt, dafuer habe ich keine verlaessliche Quelle. Fuer \"Politik beeinflusst Fussball\" gibt es keine verifizierte Studie.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Keine Datenquelle angebunden. Frei nutzbar waeren GDELT (mit Quellenangabe), der EPU-Index (CC BY 4.0) und Wikimedia-Seitenaufrufe (CC0); ACLED braucht fuer kommerzielle Nutzung eine Lizenz."
+  },
+  {
+   "id": "pol-prognose",
+   "gebiet": "Politik",
+   "aussage": "Wahlumfragen liegen etwa doppelt so weit daneben, wie ihre angegebene Fehlerspanne sagt (etwa 3,5 Prozentpunkte). Prognosen mit Zahlen sind besser als mit Worten; Training und Teamarbeit helfen, wie stark ist umstritten. Ob Maerkte oder Umfragen besser sind, haengt vom Zeitpunkt ab.",
+   "staerke": "umstritten",
+   "quellen": [
+    {
+     "kurz": "Shirani-Mehr, Rothschild, Goel & Gelman 2018, Disentangling bias and variance in election polls, J. American Statistical Association",
+     "doi": "10.1080/01621459.2018.1448823",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Mellers u.a. 2014, Psychological strategies for winning a geopolitical forecasting tournament, Psychological Science",
+     "doi": "10.1177/0956797614524255",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Moore u.a. 2016, Confidence calibration in a multiyear geopolitical forecasting competition, Management Science",
+     "doi": "10.1287/mnsc.2016.2525",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Friedman u.a. 2018, The value of precision in probability assessment, International Studies Quarterly",
+     "doi": "10.1093/isq/sqx078",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Erikson & Wlezien 2008, Are political markets really superior to polls?, Public Opinion Quarterly",
+     "doi": "10.1093/poq/nfn010",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Hauenstein u.a. 2024, stellt die Wirkung von Training und Teamarbeit infrage, Psychological Science",
+     "doi": "10.1177/09567976241266481",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Tetlock 2005, Expert Political Judgment, Princeton University Press (nur Angaben, Hauptbefund nicht aus erster Hand)",
+     "doi": "10.1515/9781400830312",
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Bei Tetlock gesicherte Einzelzahlen (284 Experten, 82.000 Prognosen) habe ich nicht gesehen und nenne sie nicht.",
+   "originalGelesen": false,
+   "wirkt": "gebaut",
+   "stand": "wirkt",
+   "text": "Ich wende ihn schon an: Der Core rechnet mit Zahlen (Vertrauen, Chance in Prozent), nicht mit Worten."
   }
  ]
 }
