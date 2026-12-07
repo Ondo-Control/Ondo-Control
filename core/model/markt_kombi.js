@@ -134,6 +134,11 @@ else if(require.main===module){
     var zo=zuordnen(zeilen, csvLesen(fs.readFileSync(taPfad,'utf8')), ident.aliasIndex(aliases), vs.stichtag);
     bericht.versiegelt=Object.assign({ quelle:'TipsAudit (CC BY 4.0), nur Spiele ab dem Stichtag '+vs.stichtag, core:'K6, vor jedem Spiel vorhergesagt', zuordnung:zo.stat }, messen(zo.paare, regel));
     console.log(JSON.stringify(bericht.versiegelt,null,1));
+    /* Ondo 7.12.2026: der Core sucht selbst, wo der Markt und wo er selbst systematisch danebenliegt (Schnitte nur Bereich/Zeit/Stufen, da die Paare keine Merkmale tragen) */
+    var UN=require('./uneinigkeit.js'), ue=UN.analysieren(zo.paare.map(function(x){ return { r:x.r, y:x.y, core:x.core, markt:x.schluss }; }));
+    ue.markt='Pinnacle-Schlussquote, entmargt (Potenz-Methode)'; ue.text=UN.text(ue);
+    fs.writeFileSync(path.join(hier,'generated','uneinigkeit.json'), JSON.stringify(ue,null,1)+'\n');
+    console.log('Uneinigkeit: '+ue.text);
   }
   fs.writeFileSync(ziel, JSON.stringify(bericht,null,1)+'\n');
 }

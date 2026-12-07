@@ -14,6 +14,7 @@
   var AB=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./askbrain.js'):window.OndoAskBrain;   /* die EINE Tuer zur KI (Architektur Abschnitt 0): nur askbrain.js ruft einen Anbieter auf */
   var FG=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./freigabe.js'):window.OndoFreigabe;   /* Freigabe-Dialog und Zaehlregeln (Architektur Abschnitt 5) */
   var LH=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./lehren.js'):window.OndoLehren;   /* Lehren aus Fehlern (Gedaechtnis-Typ lehre) */
+  var VJ=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./verlustjagen.js'):window.OndoVerlustjagen;   /* Verlustjagen-Empfehlung: neu rechnen, Einsatz wegen Verlust nicht erhoehen, keine Sperre */
   var QU=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./quoten.js'):window.OndoQuoten;   /* Quoten-Gatter: keine Wettposition ohne geprueftes Quote */
   function wettAktion(x){ return typeof x==='string' && /wett|tipp|setz|platzier|einsatz|kombi/i.test(x); }
   function jetztIso(opt){ var j=opt&&opt.jetzt; return j instanceof Date?j.toISOString():(typeof j==='string'?j:new Date().toISOString()); }
@@ -243,6 +244,10 @@
           var qg=QU.quoteGeprueft(opt.quote);
           if(!qg.ok){ a.regelHinweise=(a.regelHinweise||[]).concat(['Quote nicht geprueft ('+qg.grund+'): ob sich das lohnt, kann ich nicht pruefen. Einsatz und Aktion bleiben, der Wert ist offen']); a.quoteOffen=true; fehlerMerken(opt, 'quote-fehlt', qg.grund, bericht, a); }
         }
+        if(tt && VJ && opt.gedaechtnis && (Number(a.einsatz)>0 || wettAktion(a.aktion))){
+          var vj=VJ.empfehlung(opt.gedaechtnis, jetztIso(opt), a);
+          if(vj){ a.regelHinweise=(a.regelHinweise||[]).concat([vj.hinweis]); a.verlustjagen={ einsatzEmpfohlen:vj.einsatzEmpfohlen, stunden:vj.verloren.stunden }; }
+        }
         if(tt && FG && opt.regelwerte && a.einsatz!=null && Number(a.einsatz)>0){   /* Zaehlregeln: Tagesgrenzen aus dem Gedaechtnis, im Code */
           var zr=FG.zaehlregeln(opt.regelwerte, FG.tagesStand(opt.gedaechtnis, jetztIso(opt)), a.einsatz);
           if(zr.hinweise.length) a.regelHinweise=(a.regelHinweise||[]).concat(zr.hinweise);
@@ -323,6 +328,7 @@
       if(LH && (m=/^\s*wette\s+ergebnis\s*:\s*([^|]+)\|\s*(verloren|gewonnen)\s*(?:\|([\s\S]+))?$/i.exec(text))){   /* Ondo 7.12. 13:17: Geldverlust kennt der Core nur, wenn Ondo es meldet; er handelt nie selbst */
         if(/gewonnen/i.test(m[2])) return gedAntwort('Danke, gewonnen. Das ist kein Fehler, ich trage nichts ein.', zustand);
         var grd=String(m[3]||''), ua=/quote/i.test(grd)?'quote-nicht-geprueft':/vertrauen|niedrig/i.test(grd)?'vertrauen-niedrig':/gekappt|regel|grenze/i.test(grd)?'regel-gekappt':/schwaech|lage/i.test(grd)?'bekannte-schwaeche':'ursache-offen';
+        g.schreiben('erfahrung', { wette:'Einsatz '+m[1].trim().slice(0,30), ausgang:'verloren', lehre:'Verlust gemeldet; '+(grd.trim().slice(0,100)||'Grund offen') });
         var gl=LH.automatisch(g, 'geldverlust', 'Einsatz '+m[1].trim().slice(0,30)+(grd?'; '+grd.trim().slice(0,100):''), ua);
         return gedAntwort('Verlust vermerkt ('+ua.replace(/-/g,' ')+'). '+(ua==='ursache-offen'?'Welche meiner Pruefungen gefehlt hat, kann ich aus deiner Angabe nicht erkennen; schreib hinter den Verlust einen Grund, z. B. Quote, Vertrauen, Regel oder Schwaeche. ':'')+(gl&&gl.rueckfall?gl.hinweis:'Ein einzelner Verlust beweist keinen Denkfehler; ich zaehle sie je Ursache.'), zustand);
       }

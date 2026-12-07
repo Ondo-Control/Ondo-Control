@@ -232,6 +232,8 @@ jobs:
           node tests/t75_fehlerarten.js
           node tests/t76_core_begruendung.js
           node tests/t77_grundwissen.js
+          node tests/t78_uneinigkeit.js
+          node tests/t79_verlustjagen.js
           node tests/t53_finanzen_angelegt.js
 
       - name: Aenderung committen, falls vorhanden

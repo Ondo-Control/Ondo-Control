@@ -1,9 +1,9 @@
 {
  "schema": 2,
  "anzahl": {
-  "luecke": 34,
-  "wirkt": 11,
-  "nicht-bewiesen": 6
+  "luecke": 31,
+  "wirkt": 13,
+  "nicht-bewiesen": 7
  },
  "hinweis": "Allgemeine Grundsaetze mit Quellen (Recherche 7.12.2026). Angaben der Quellen gegen Crossref/OpenAlex abgeglichen; den Volltext der Originalarbeiten hat niemand gelesen, die Aussagen stuetzen sich auf Zusammenfassungen. Staerke zeigt, wie gut die Forschung den Grundsatz stuetzt, nicht ob er in meinen Daten wirkt.",
  "eintraege": [
@@ -493,9 +493,9 @@
    ],
    "grenzen": "Die bekannte Fluglehrer-Geschichte von Kahneman habe ich nicht belegen koennen.",
    "originalGelesen": false,
-   "wirkt": "luecke",
-   "stand": "luecke",
-   "text": "Luecke: Der Core hat noch keine eigene Regel, die nach einer Serie oder einem Wechsel zuerst die Rueckkehr zur Mitte abzieht."
+   "wirkt": "merkmal",
+   "stand": "nicht-bewiesen",
+   "text": "In meinen Daten nicht bewiesen: Merkmalsgruppe \"Form (Punkte und Tordifferenz letzte 3/5/10 Spiele)\" hat die Huerde 3.46 nicht bestanden. Ich nutze sie nicht fuer die Prognose; das heisst nicht, dass der Grundsatz falsch ist, nur dass ich ihn nicht belegen kann."
   },
   {
    "id": "wis-basisraten",
@@ -521,9 +521,9 @@
    ],
    "grenzen": "Den Inhalt von Bar-Hillel 1980 habe ich nicht gelesen.",
    "originalGelesen": false,
-   "wirkt": "luecke",
-   "stand": "luecke",
-   "text": "Luecke: Nicht geprueft, ob jede Antwort die Grundrate der Lage beruecksichtigt."
+   "wirkt": "gebaut",
+   "stand": "wirkt",
+   "text": "Ich wende ihn schon an: Meine Prognose wird je Liga gegen die Grundquote gemessen (Vergleich mit dem Modell). Nicht geprueft: ob jede KI-Antwort die Grundrate nennt."
   },
   {
    "id": "wis-kalibrierung",
@@ -1151,9 +1151,9 @@
    ],
    "grenzen": "Lesieur \"The Chase\": Erscheinungsjahr 1977 und Verlag nicht bestaetigt (nur eine Rezension von 1981 gefunden). Eine Uebersicht zu Schutzmassnahmen habe ich nicht gefunden.",
    "originalGelesen": false,
-   "wirkt": "luecke",
-   "stand": "luecke",
-   "text": "Luecke: Der Core kennt die Fehlerart Geldverlust je Ursache, hat aber keine Regel gegen Verlustjagen."
+   "wirkt": "gebaut",
+   "stand": "wirkt",
+   "text": "Ich wende ihn schon an: Meldet Ondo einen Verlust, rechne ich die naechste Wette neu und raete, den Einsatz deswegen nicht zu erhoehen (Empfehlung, keine Sperre). Ob das Geld bringt, ist nicht gemessen."
   },
   {
    "id": "han-zuviel",
