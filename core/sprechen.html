@@ -20,30 +20,31 @@ button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3
 <textarea id="dbericht" readonly rows="6" style="display:none;margin:4px 12px;width:calc(100% - 24px);box-sizing:border-box;font:12px/1.3 ui-monospace,monospace;background:#181818;color:#ddd;border:1px solid #444;border-radius:8px;padding:6px"></textarea></div></div>
 <div id="arbeit" style="display:none"></div>
 <form id="f"><input id="t" autocomplete="off" placeholder="Frage, z. B. Tipp fuer Spiel 1  /  hilfe"><button>Senden</button></form>
-<script src="model/sprache.js?v=7.12.2026-07:25"></script>
-<script src="model/sprechen_daten.js?v=7.12.2026-07:25"></script>
-<script src="model/rechnen.js?v=7.12.2026-07:25"></script>
-<script src="model/grundsaetze.js?v=7.12.2026-07:25"></script>
-<script src="model/zeit.js?v=7.12.2026-07:25"></script>
-<script src="model/laeufer.js?v=7.12.2026-07:25"></script>
-<script src="regeln.js?v=7.12.2026-07:25"></script>
-<script src="model/askbrain.js?v=7.12.2026-07:25"></script>
-<script src="model/freigabe.js?v=7.12.2026-07:25"></script>
-<script src="model/quoten.js?v=7.12.2026-07:25"></script>
-<script src="model/anbieter.js?v=7.12.2026-07:25"></script>
-<script src="model/quellenregister.js?v=7.12.2026-07:25"></script>
-<script src="model/gedaechtnis.js?v=7.12.2026-07:25"></script>
-<script src="model/menue.js?v=7.12.2026-07:25"></script>
-<script src="model/regelschreiber.js?v=7.12.2026-07:25"></script>
-<script src="model/denken.js?v=7.12.2026-07:25"></script>
-<script src="model/sprache_ki.js?v=7.12.2026-07:25"></script>
-<script src="model/handeln.js?v=7.12.2026-07:25"></script>
-<script src="model/anbindung.js?v=7.12.2026-07:25"></script>
-<script src="model/sync.js?v=7.12.2026-07:25"></script>
-<script src="model/diagnose.js?v=7.12.2026-07:25"></script>
+<script src="model/sprache.js?v=7.12.2026-13:30"></script>
+<script src="model/sprechen_daten.js?v=7.12.2026-13:30"></script>
+<script src="model/rechnen.js?v=7.12.2026-13:30"></script>
+<script src="model/grundsaetze.js?v=7.12.2026-13:30"></script>
+<script src="model/zeit.js?v=7.12.2026-13:30"></script>
+<script src="model/laeufer.js?v=7.12.2026-13:30"></script>
+<script src="regeln.js?v=7.12.2026-13:30"></script>
+<script src="model/askbrain.js?v=7.12.2026-13:30"></script>
+<script src="model/freigabe.js?v=7.12.2026-13:30"></script>
+<script src="model/quoten.js?v=7.12.2026-13:30"></script>
+<script src="model/anbieter.js?v=7.12.2026-13:30"></script>
+<script src="model/quellenregister.js?v=7.12.2026-13:30"></script>
+<script src="model/gedaechtnis.js?v=7.12.2026-13:30"></script>
+<script src="model/lehren.js?v=7.12.2026-13:30"></script>
+<script src="model/menue.js?v=7.12.2026-13:30"></script>
+<script src="model/regelschreiber.js?v=7.12.2026-13:30"></script>
+<script src="model/denken.js?v=7.12.2026-13:30"></script>
+<script src="model/sprache_ki.js?v=7.12.2026-13:30"></script>
+<script src="model/handeln.js?v=7.12.2026-13:30"></script>
+<script src="model/anbindung.js?v=7.12.2026-13:30"></script>
+<script src="model/sync.js?v=7.12.2026-13:30"></script>
+<script src="model/diagnose.js?v=7.12.2026-13:30"></script>
 <script>
 (function(){
-  var STAND='7.12.2026-07:25';   /* gleiche Nummer an allen Skript-Adressen (?v=): bei jeder Aenderung neu setzen, sonst laedt Safari alte Skripte aus dem Zwischenspeicher */
+  var STAND='7.12.2026-13:30';   /* gleiche Nummer an allen Skript-Adressen (?v=): bei jeder Aenderung neu setzen, sonst laedt Safari alte Skripte aus dem Zwischenspeicher */
   var S=window.OndoSprache, D=window.OndoSprechenDaten, log=document.getElementById('log'), st=document.getElementById('st');
   var K=window.OndoSpracheKI, daten={}, zustand={ lexikon:S.neuesLexikon(), offen:null }, KEY='ondoCoreLexikon';
   try{ var g=localStorage.getItem(KEY); if(g) zustand.lexikon=JSON.parse(g); }catch(e){}
@@ -176,11 +177,11 @@ button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3
     function knopf(txt, f, st){ var b=el('button', txt, 'font-size:13px;padding:6px 10px;margin:2px;background:#444;'+(st||'')); b.type='button'; b.onclick=f; return b; }
     function meld(txt){ var m=el('div', txt, 'padding:6px;margin:4px 0;background:#333'); box.insertBefore(m, box.children[1]||null); }
     var FELDER={ entscheidung:['text','begruendung'], erfahrung:['wette','ausgang','lehre'], strategie:['name','text'], praeferenz:['name','wert'] };
-    function kopf(){ box.textContent=''; kopfBox.textContent=''; var z=el('div'); ['schl','sich','diag'].forEach(function(n){ document.getElementById('mp_'+n).style.display=ansicht===n?'block':'none'; }); [['start','Start'],['ged','Gedaechtnis'],['regeln','Regeln'],['speicher','Speicher'],['schl','Schluessel'],['sich','Sichern'],['diag','Diagnose']].forEach(function(x){ z.appendChild(knopf(x[1], function(){ ansicht=x[0]; zeichnen(); }, ansicht===x[0]?'background:#2a6':'')); }); kopfBox.appendChild(z); }
+    function kopf(){ box.textContent=''; kopfBox.textContent=''; var z=el('div'); ['schl','sich','diag'].forEach(function(n){ document.getElementById('mp_'+n).style.display=ansicht===n?'block':'none'; }); [['start','Start'],['ged','Gedaechtnis'],['lehren','Lehren'],['regeln','Regeln'],['speicher','Speicher'],['schl','Schluessel'],['sich','Sichern'],['diag','Diagnose']].forEach(function(x){ z.appendChild(knopf(x[1], function(){ ansicht=x[0]; zeichnen(); }, ansicht===x[0]?'background:#2a6':'')); }); kopfBox.appendChild(z); }
     function zeichnen(){
       kopf();
       if(!M||!GED){ box.appendChild(el('p','Menue nicht verfuegbar: '+(!M?'Baustein fehlt':'kein Gedaechtnis'))); return; }
-      try{ ({ start:start, ged:ged, regeln:regeln, speicher:speicher, schl:function(){}, sich:function(){}, diag:function(){} })[ansicht](); }catch(e){ box.appendChild(el('p','Fehler im Menue: '+e.message,'color:#f88')); }
+      try{ ({ start:start, ged:ged, lehren:lehren, regeln:regeln, speicher:speicher, schl:function(){}, sich:function(){}, diag:function(){} })[ansicht](); }catch(e){ box.appendChild(el('p','Fehler im Menue: '+e.message,'color:#f88')); }
     }
     function start(){
       var p=GED.pruefen(), l=GED.auflisten();
@@ -204,9 +205,38 @@ button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3
         box.appendChild(k);
       });
     }
+
+    function lehren(){
+      var L=window.OndoLehren; if(!L){ box.appendChild(el('p','Baustein Lehren fehlt.')); return; }
+      box.appendChild(el('p','Lehren: Was der Core aus Fehlern gelernt hat. Nur Lehren mit Status "gilt" wendet der Core an und nennt sie dann in der Antwort. Eine Lehre aus Spielen wirkt erst nach bestandener Pruefung an neuen Spielen.'));
+      var f=el('div','', 'padding:6px;background:#222;margin-bottom:8px'); f.appendChild(el('div','Neue Lehre (Kandidat)','font-weight:bold')); var ein={};
+      [['fehler','Fehler: was ist passiert?'],['ursache','Ursache: wie ist es entstanden?'],['lehre','Lehre: was gilt kuenftig?'],['verhalten','Verhalten danach: was tut der Core selbst?'],['wenn','Stichwoerter, einzeln (z. B. wette; wetten)']].forEach(function(x){ var i=el('input'); i.placeholder=x[1]; i.style.cssText='display:block;width:95%;margin:3px 0'; ein[x[0]]=i; f.appendChild(i); });
+      f.appendChild(knopf('Eintragen', function(){ var v={ quelle:'core' }; Object.keys(ein).forEach(function(n){ v[n]=ein[n].value; }); v.schluessel=v.fehler; try{ var r=L.fehlerMelden(GED, v); zeichnen(); meld(r.neu?('Lehre Nr. '+r.eintrag.id+' als Kandidat eingetragen.'):(r.rueckfall?r.hinweis:'Diese Lehre gab es schon (Nr. '+r.nr+'), Beleg zaehlt eins mehr.')); }catch(x){ meld('Nicht gespeichert: '+x.message); } }));
+      box.appendChild(f);
+      var sfBox=el('div','', 'padding:6px;background:#1b2a1b;margin-bottom:8px'); box.appendChild(sfBox); sfBox.appendChild(el('div','Lehren aus Spielen (der Core traegt sie selbst ein, nur Ansicht): wird geladen ...','color:#aaa'));
+      Promise.all([holen('spiel_lehren'), holen('spielfehler_bericht')]).then(function(r){
+        sfBox.textContent=''; var d=r[0], b=r[1];
+        if(!d||!b){ sfBox.appendChild(el('div','Lehren aus Spielen: noch nichts vorhanden (der taegliche Lauf hat noch keine Datei angelegt).','color:#aaa')); return; }
+        sfBox.appendChild(el('div','Lehren aus Spielen, Stand '+b.stand+': '+b.archivSpiele+' Spiele im Archiv, davon '+b.mitZahlen+' mit Zahlen der Lage; Erfahrungsvorrat '+b.poolPruefspiele+' Pruefspiele. Neue Fehler im letzten Lauf: '+b.neu.fehler+' (Einzelfaelle '+b.neu.einzel+', neue Lehren '+b.neu.neueLehren+', moegliche Muster '+b.neu.muster+', Gegenbelege '+b.neu.gegen+').','font-weight:bold'));
+        var arten=Object.keys(b.fehlerarten||{}).map(function(k){ return k+': '+b.fehlerarten[k].anzahl+'x ('+b.fehlerarten[k].status+')'; }); if(arten.length) sfBox.appendChild(el('div','Fehlerarten, die der Core selbst gemessen hat: '+arten.join('; '),'font-size:12px;color:#ccc;white-space:pre-wrap'));
+        try{ var ad=window.OndoGedaechtnis.speicherAdapter(); ad.schreiben('eintraege', d.eintraege); L.alle(window.OndoGedaechtnis.neu(ad)).filter(function(l){ return l.quelle==='spiele'; }).reverse().forEach(function(l){
+          sfBox.appendChild(el('div','Nr. '+l.nr+' | '+l.status.toUpperCase()+' | passt wieder '+(l.beleg.passt||0)+'x, Gegenbelege '+(l.beleg.gegen||0)+(l.beleg.geprueft?(' | Pruefung an '+l.beleg.geprueft+' neuen Spielen: '+(l.beleg.urteil||'offen')):' | noch keine Pruefung an neuen Spielen')+(l.beleg.muster?' | moegliches Muster':''),'color:#aaa;font-size:12px;border-top:1px solid #333;margin-top:6px;padding-top:4px'));
+          sfBox.appendChild(el('div','Fehler: '+l.fehler+'\nUrsache: '+l.ursache+'\nLehre: '+l.lehre+'\nVerhalten: '+l.verhalten,'white-space:pre-wrap;font-size:13px')); }); }catch(x){ sfBox.appendChild(el('div','Lehren aus Spielen nicht lesbar: '+x.message,'color:#f88')); }
+        if(!b.lehrenAusSpielen.length) sfBox.appendChild(el('div','Noch keine Lehre aus Spielen: dafuer braucht der Core mindestens 8 aehnliche bewertete Spiele mit belegter Abweichung (z ab 1,96). Einzelne Fehler zaehlt er nur.','color:#aaa;font-size:12px'));
+      });
+      var liste=L.alle(GED).reverse(); if(!liste.length) box.appendChild(el('p','Noch keine Lehre.'));
+      liste.forEach(function(l){
+        var k=el('div','', 'border-top:1px solid #333;padding:6px 0');
+        k.appendChild(el('div','Nr. '+l.nr+' | '+l.status.toUpperCase()+' | Quelle: '+(l.quelle==='spiele'?'Spiele':(l.automatisch?'vom Core selbst erkannt':'Core-Fehler'))+' | Beleg '+(l.beleg.anzahl||0)+(l.rueckfaelle?' | '+l.rueckfaelle+' Rueckfall':''),'color:#aaa;font-size:12px'+(l.rueckfaelle?';color:#f88':'')));
+        k.appendChild(el('div','Fehler: '+l.fehler+'\nUrsache: '+l.ursache+'\nLehre: '+l.lehre+'\nVerhalten: '+l.verhalten+(l.wenn.length?'\nGreift bei: '+l.wenn.join(', '):'')+(l.beleg.geprueft?('\nPruefung: '+l.beleg.geprueft+' Spiele, Unterschied '+(l.beleg.differenz==null?'-':l.beleg.differenz.toFixed(3))):''),'white-space:pre-wrap'));
+        ['gilt','kandidat','verworfen'].forEach(function(st){ if(l.status!==st) k.appendChild(knopf(st==='gilt'?'Gilt':(st==='kandidat'?'Kandidat':'Verwerfen'), function(){ try{ L.statusSetzen(GED, l.nr, st, true); zeichnen(); }catch(x){ meld(x.message); } })); });
+        k.appendChild(knopf('Loeschen', function(){ if(confirm('Lehre Nr. '+l.nr+' wirklich loeschen?')){ try{ GED.loeschen(l.nr); zeichnen(); }catch(x){ meld(x.message); } } }, 'background:#833'));
+        box.appendChild(k);
+      });
+    }
     function kor(e, k){
-      var neu={}, w=el('div'); Object.keys(e.inhalt).forEach(function(n){ w.appendChild(el('div',n,'font-size:12px;color:#aaa')); var i=el('textarea'); i.value=String(e.inhalt[n]); i.style.cssText='display:block;width:95%;margin:2px 0'; neu[n]=i; w.appendChild(i); });
-      w.appendChild(knopf('Speichern', function(){ var inh={}; Object.keys(neu).forEach(function(n){ inh[n]=neu[n].value; }); try{ GED.aendern(e.nr, inh); regelNeu(); zeichnen(); meld('Nr. '+e.nr+' geaendert.'); }catch(x){ meld('Nicht geaendert: '+x.message); } })); w.appendChild(knopf('Abbrechen', zeichnen)); k.appendChild(w);
+      var neu={}, w=el('div'); Object.keys(e.inhalt).filter(function(n){ return typeof e.inhalt[n]==='string'; }).forEach(function(n){ w.appendChild(el('div',n,'font-size:12px;color:#aaa')); var i=el('textarea'); i.value=String(e.inhalt[n]); i.style.cssText='display:block;width:95%;margin:2px 0'; neu[n]=i; w.appendChild(i); });
+      w.appendChild(knopf('Speichern', function(){ var inh=Object.assign({}, e.inhalt); Object.keys(neu).forEach(function(n){ inh[n]=neu[n].value; }); try{ GED.aendern(e.nr, inh); regelNeu(); zeichnen(); meld('Nr. '+e.nr+' geaendert.'); }catch(x){ meld('Nicht geaendert: '+x.message); } })); w.appendChild(knopf('Abbrechen', zeichnen)); k.appendChild(w);
     }
     function regeln(){
       if(!regelBasis){ box.appendChild(el('p','Regeldatei nicht geladen.')); return; }

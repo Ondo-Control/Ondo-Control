@@ -1,0 +1,38 @@
+/* ===================================================================================
+   ONDO CORE - Lauf "Spielfehler lernen" (taeglich nach dem Prognose-Archiv).
+   Liest Archiv + prognose.json, traegt Fehler selbst ein, legt Lehren an, prueft sie an neuen Spielen, befoerdert eindeutig gemessene Core-Fehler
+   (gilt nach 3 Belegen) und schreibt generated/spiel_lehren.json (Gedaechtnis mit Pruefsummen-Kette), spielfehler_stand.json und spielfehler_bericht.json.
+   Aufruf: node core/model/spielfehler_lauf.js [--ab JJJJ-MM-TT]   (ohne --ab: das "ab" der prognose.json)
+   =================================================================================== */
+var fs=require('fs'), path=require('path'), hier=__dirname, lies=function(p){ return JSON.parse(fs.readFileSync(p,'utf8')); };
+var GD=require('./gedaechtnis.js'), LH=require('./lehren.js'), SF=require('./spielfehler.js');
+var gen=path.join(hier,'generated'), pa=path.join(gen,'prognose_archiv.json'), pp=path.join(gen,'prognose.json');
+var a=process.argv, i=a.indexOf('--ab'), heute=i>=0?a[i+1]:null;
+if(!fs.existsSync(pa)){ console.log('Spielfehler: kein Archiv, nichts zu tun'); process.exit(0); }
+var archiv=lies(pa), prog=fs.existsSync(pp)?lies(pp):null; heute=heute||(prog&&prog.ab);
+if(!/^\d{4}-\d{2}-\d{2}$/.test(heute||'')){ console.error('Spielfehler: kein Datum (--ab JJJJ-MM-TT)'); process.exit(2); }
+var sf=path.join(gen,'spiel_lehren.json'), stf=path.join(gen,'spielfehler_stand.json');
+var g=GD.neu(GD.dateiAdapter(fs, sf), function(){ return heute+'T00:00:00.000Z'; });
+var stand=fs.existsSync(stf)?lies(stf):{ verarbeitet:{}, band:{} };
+/* Erfahrung aus den Pruefspielen (bewertet, mit Zahlen): dient nur zum Auffinden aehnlicher Lagen; die Pruefung der Lehre laeuft an NEUEN Archivspielen. */
+var extra=[];
+try{
+  var LA=require('./lagen.js'), FM=require('./fachmodul.js').aktiv(), L=require('./lauf.js');
+  var vers=lies(path.join(hier,'versiegelt.json')), par=lies(path.join(gen,'modell.json')).parameter, lg=lies(path.join(gen,'lagen.json'));
+  var alle=lg.mengen.filter(function(m){ return m.menge==='alle'; })[0];
+  var bestand=L.bestandLaden(path.join(hier,'..','data','generated'), lies(path.join(hier,'..','data','aliases.json')));
+  FM.faelleBauen(bestand, par, null).filter(function(z){ return z.r.rolle==='pruefen' && !z.r.zusatz && z.r.datum<vers.stichtag; }).forEach(function(z,n){
+    extra.push({ key:'pz'+n, x:z.x, p:LA.vorhersage(alle.lernstand, z.x), i:z.y, datum:z.r.datum }); });
+}catch(e){ console.log('Hinweis: Pruefspiele nicht geladen ('+(e&&e.message||e)+'); es zaehlen nur Archivspiele mit Zahlen'); }
+var ber=SF.verarbeiten(g, archiv, extra, stand, heute), nOhne=prog?SF.ohnePrognose(g, prog, stand):0;
+var pr=SF.pruefen(g, archiv), bef=LH.befoerdern(g, 3);
+var lehren=LH.alle(g), arten={};
+lehren.forEach(function(l){ if(l.automatisch && /^auto:/.test(l.schluessel)) arten[l.schluessel.slice(5)]={ anzahl:l.beleg.anzahl, status:l.status, rueckfaelle:l.rueckfaelle }; });
+var bericht={ schema:1, stand:heute, archivSpiele:Object.keys(archiv.eintraege).length, mitZahlen:Object.keys(archiv.eintraege).filter(function(k){ return archiv.eintraege[k].x; }).length, poolPruefspiele:extra.length,
+  neu:ber, ohnePrognoseNeu:nOhne, pruefung:pr, befoerdert:bef, fehlerarten:arten,
+  lehrenAusSpielen:lehren.filter(function(l){ return l.quelle==='spiele'; }).map(function(l){ return { nr:l.nr, status:l.status, ausgang:SF.AUSG[l.korrektur.ausgang], delta:l.korrektur.delta, n:l.korrektur.n, passt:l.beleg.passt, gegen:l.beleg.gegen, geprueft:l.beleg.geprueft, urteil:l.beleg.urteil||null }; }) };
+fs.writeFileSync(stf, JSON.stringify(stand)+'\n'); fs.writeFileSync(path.join(gen,'spielfehler_bericht.json'), JSON.stringify(bericht,null,1)+'\n');
+var pruef=g.pruefen();
+console.log('Spielfehler '+heute+': Fehler '+ber.fehler+' (Einzelfaelle '+ber.einzel+', neue Lehren '+ber.neueLehren+', Muster '+ber.muster+', Gegenbelege '+ber.gegen+'), ohne Prognose '+nOhne+', Lehren aus Spielen '+bericht.lehrenAusSpielen.length+', befoerdert '+bef.length+', Kette '+(pruef.ok?'sauber':'ABWEICHUNG'));
+ber.meldungen.concat(bef).forEach(function(m){ console.log('  '+m); });
+if(!pruef.ok){ console.error('Pruefsummen-Kette der Spiel-Lehren weicht ab: '+pruef.gruende.join(' | ')); process.exit(1); }

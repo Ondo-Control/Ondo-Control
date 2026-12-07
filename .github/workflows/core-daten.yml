@@ -165,6 +165,9 @@ jobs:
       - name: Prognose-Archiv (Vorab-Tipps ablegen, Ergebnisse bewerten)
         run: node core/model/prognose_archiv.js
 
+      - name: Spielfehler lernen (Fehler selbst eintragen, Lehren anlegen und an neuen Spielen pruefen)
+        run: node core/model/spielfehler_lauf.js
+
       - name: Test Prognose, Quote-Gatter, Archiv
         run: |
           node tests/t18_prognose.js
@@ -221,6 +224,8 @@ jobs:
           node tests/t70_quoten_gatter.js
           node tests/t71_gedaechtnis_pruefung.js
           node tests/t72_menue.js
+          node tests/t73_lehren.js
+          node tests/t74_spielfehler.js
           node tests/t53_finanzen_angelegt.js
 
       - name: Aenderung committen, falls vorhanden

@@ -10,8 +10,8 @@
   if(typeof module==='object' && module.exports) module.exports=fabrik();
   else wurzel.OndoGedaechtnis=fabrik();
 })(this, function(){
-  var TYPEN=['entscheidung','erfahrung','strategie','praeferenz'];
-  var PFLICHT={ entscheidung:['text','begruendung'], erfahrung:['wette','ausgang','lehre'], strategie:['name','text'], praeferenz:['name','wert'] };
+  var TYPEN=['entscheidung','erfahrung','strategie','praeferenz','lehre'];
+  var PFLICHT={ entscheidung:['text','begruendung'], erfahrung:['wette','ausgang','lehre'], strategie:['name','text'], praeferenz:['name','wert'], lehre:['fehler','ursache','lehre','verhalten'] };
   var SCHL='ondo-core-gedaechtnis-v1';
 
   function speicherAdapter(){ var m={}; return { art:'fluechtig', lesen:function(k){ return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null; }, schreiben:function(k,t){ m[k]=t; }, schluessel:function(){ return Object.keys(m); } }; }

@@ -53,8 +53,16 @@ function prognose(opt){
     var x=zk&&zk[i]?zk[i].x:LA.GRUNDVORHERSAGE.merkmale(v.p);
     var q=LA.vorhersageMitFallback(lsMit, lsOhne, x, {});      /* keine Aufstellung vorhanden -> Rueckfall */
     if(nlEingesetzt && /Rueckfall/.test(q.quelle)) q={ p:NLM.vorhersageNetz(nlProd, x), quelle:q.quelle+' (nichtlineares Netz)' };
-    var p=q.p, tipp=p[0]>=p[1]&&p[0]>=p[2]?'Heimsieg':(p[2]>=p[1]?'Auswaertssieg':'Remis');
+    var p=q.p, pRoh=null, lehreAng=null;
+    if(opt.spielLehren){   /* Lehren aus Spielen wirken nur mit Status "gilt" und nur, wenn die Zahlen zur Lage passen (spielfehler.js) */
+      var an=require('./spielfehler.js').anwenden(opt.spielLehren, x, p);
+      if(an.angewendet.length){ pRoh=p; p=an.p; lehreAng=an.angewendet; }
+    }
+    var tipp=p[0]>=p[1]&&p[0]>=p[2]?'Heimsieg':(p[2]>=p[1]?'Auswaertssieg':'Remis');
     eintrag.prognose={ heimsieg:r3(p[0]), remis:r3(p[1]), auswaertssieg:r3(p[2]) };
+    if(pRoh) eintrag.pRoh=[r3(pRoh[0]),r3(pRoh[1]),r3(pRoh[2])];
+    if(lehreAng) eintrag.lehren=lehreAng;
+    eintrag.x=Object.keys(x).reduce(function(o,k){ if(typeof x[k]==='number'&&isFinite(x[k])) o[k]=Math.round(x[k]*1000)/1000; return o; },{});   /* die Zahlen der Lage, damit ein Fehler spaeter zugeordnet werden kann */
     eintrag.tipp=tipp; eintrag.erwarteteTore={ heim:r3(v.lh), gast:r3(v.la) }; eintrag.haeufigsteTorfolge=haeufigstes(v.lh, v.la);
     eintrag.modell={ lagenStand:lagenStand, merkmale:zk?'fuer kommende Spiele berechnet':'nur K6', quelle:q.quelle, belastbar:v.belastbar, hinweis:v.belastbar?'':v.grund };
     eintrag.position={ empfehlung:'keine Wette', grund:'keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt' };
@@ -72,7 +80,9 @@ if(require.main===module){
   var of=wert('--of'), ab=wert('--ab'), tage=Number(wert('--tage')||7);
   if(!of || !/^\d{4}-\d{2}-\d{2}$/.test(ab||'')){ console.error('Aufruf: node core/model/prognose.js --of <Ordner> --ab JJJJ-MM-TT [--tage 7]'); process.exit(2); }
   var hier=__dirname, lies=function(p){ return JSON.parse(fs.readFileSync(p,'utf8')); };
-  var e=prognose({ ofWurzel:of, ab:ab, tage:tage, aliases:lies(path.join(hier,'..','data','aliases.json')), modell:lies(path.join(hier,'generated','modell.json')), lagen:lies(path.join(hier,'generated','lagen.json')), produktion:fs.existsSync(path.join(hier,'generated','lagen_produktion.json'))?lies(path.join(hier,'generated','lagen_produktion.json')):null,
+  var slf=path.join(hier,'generated','spiel_lehren.json'), GD=require('./gedaechtnis.js');
+  var spielLehren=fs.existsSync(slf)?GD.neu(GD.dateiAdapter(fs, slf)):null;
+  var e=prognose({ spielLehren:spielLehren, ofWurzel:of, ab:ab, tage:tage, aliases:lies(path.join(hier,'..','data','aliases.json')), modell:lies(path.join(hier,'generated','modell.json')), lagen:lies(path.join(hier,'generated','lagen.json')), produktion:fs.existsSync(path.join(hier,'generated','lagen_produktion.json'))?lies(path.join(hier,'generated','lagen_produktion.json')):null,
     bestand:require('./lauf.js').bestandLaden(path.join(hier,'..','data','generated'), lies(path.join(hier,'..','data','aliases.json'))) });
   fs.writeFileSync(path.join(hier,'generated','prognose.json'), JSON.stringify(e,null,1)+'\n');
   console.log('Prognose '+e.ab+' bis '+e.bis+': '+e.anzahl+' Spiele, ohne Prognose '+e.ohnePrognose);

@@ -13,6 +13,7 @@
   var GR=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./grundsaetze.js'):window.OndoGrundsaetze;
   var AB=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./askbrain.js'):window.OndoAskBrain;   /* die EINE Tuer zur KI (Architektur Abschnitt 0): nur askbrain.js ruft einen Anbieter auf */
   var FG=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./freigabe.js'):window.OndoFreigabe;   /* Freigabe-Dialog und Zaehlregeln (Architektur Abschnitt 5) */
+  var LH=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./lehren.js'):window.OndoLehren;   /* Lehren aus Fehlern (Gedaechtnis-Typ lehre) */
   var QU=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./quoten.js'):window.OndoQuoten;   /* Quoten-Gatter: keine Wettposition ohne geprueftes Quote */
   function wettAktion(x){ return typeof x==='string' && /wett|tipp|setz|platzier|einsatz|kombi/i.test(x); }
   function jetztIso(opt){ var j=opt&&opt.jetzt; return j instanceof Date?j.toISOString():(typeof j==='string'?j:new Date().toISOString()); }
@@ -198,20 +199,31 @@
     if(n.entscheidung) teile.push(n.entscheidung+' Entscheidung'+(n.entscheidung>1?'en':'')); if(n.erfahrung) teile.push(n.erfahrung+' Erfahrung'+(n.erfahrung>1?'en':''));
     return { text:'Vorgaben von Ondo (von ihm selbst gemerkt; keine Fakten ueber die Welt; beachte sie, soweit sie zur Frage passen, und sage kurz, welche du benutzt hast):\n- '+z.join('\n- '), notiz:'Gedaechtnis benutzt: '+teile.join(', ')+pz, anzahl:n, pruefung:pr };
   }
+  /* Der Core merkt eigene Fehler selbst (Ondo 7.12.): nur was er im Code gemessen hat, immer als Kandidat; ein Fehler beim Eintragen stoert die Antwort nie. */
+  function fehlerMerken(opt, art, detail, bericht, a){
+    if(!LH || !opt || !opt.gedaechtnis || opt.fehlerMerken===false || opt.gespraech) return;
+    try{ var r=LH.automatisch(opt.gedaechtnis, art, detail);
+      if(r&&r.rueckfall){ bericht.push({ name:'Lehren', ergebnis:r.hinweis }); if(a) a.regelHinweise=(a.regelHinweise||[]).concat([r.hinweis]); }
+      else bericht.push({ name:'Lehren', ergebnis:'Fehler vermerkt: '+art+(r&&r.neu?' (neu, als Kandidat)':' (Beleg +1)') });
+    }catch(e){ bericht.push({ name:'Lehren', ergebnis:'Fehler konnte nicht vermerkt werden: '+(e&&e.message||e) }); }
+  }
   async function frageOffen(text, daten, kette, ms, bericht, suche, opt){
     var fakten=wissenFuer(text, daten), vertragsNotiz=null; opt=opt||{};
     var gk=(opt.gedaechtnisLesen!==false && !opt.gespraech)?gedaechtnisKontext(opt.gedaechtnis):null, gNotiz='';
+    var lehren=(LH && opt.gedaechtnisLesen!==false && !opt.gespraech && opt.gedaechtnis)?LH.passende(opt.gedaechtnis, text):[];
+    if(lehren.length){ fakten='Lehren, die der Core aus eigenen Fehlern gezogen hat und selbst anwendet (beachte sie):\n- '+lehren.map(function(l){ return 'Lehre Nr. '+l.nr+': '+l.lehre+' -> '+l.verhalten; }).join('\n- ')+'\n'+fakten; bericht.push({ name:'Lehren', ergebnis:'angewendet: '+lehren.map(function(l){ return 'Nr. '+l.nr; }).join(', ') }); }
     if(gk){ if(gk.text) fakten=gk.text+'\n'+fakten; gNotiz=' | '+gk.notiz; bericht.push({ name:'Gedaechtnis', ergebnis:'gelesen: '+gk.notiz.replace(/^Gedaechtnis benutzt: /,'')+' (der Core prueft nicht, ob die KI es richtig auslegt)' }); }
     /* Denk-Vertrag (Architektur Abschnitt 2): Pflichtprozess und Pflichtschema, maschinelle Pruefung, Nachforderung, Vertrauensstufe mit Begruendung. */
     if(opt.vertrag!==false && AB && kette && kette.length){
       var anfV={ aufgabe:offenAufgabe(text), kontext:fakten, modus:opt.modus==='tiefenanalyse'?'tiefenanalyse':'schnell', art:opt.art==='entscheidung'?'entscheidung':'antwort', regelwerte:opt.regelwerte, regeln:opt.regelwerte, eigene:opt.eigene, maxZeichen:600 };
-      var vr=await AB.fragen(kette, anfV, { ms:ms, bericht:bericht });
+      var vr=await AB.fragen(kette, anfV, { ms:ms, bericht:bericht }), fremdGemerkt=false;
       if(vr.ok){
         var a=vr.antwort, lue=/^\s*KEINE_DATEN\b/.test(a.ergebnis)&&!opt.gespraech, tt=formulierungPruefen(a.ergebnis.replace(/^\s*KEINE_DATEN\b[:.,;\s-]*/,''), fakten, true);
-        if(tt && !zahlenAllerFelderOk(a, fakten)){ tt=null; bericht.push({ name:vr.name, ergebnis:'Zahl in Gegenargumenten, Risiken oder Empfehlung nicht aus dem Wissen' }); }
+        if(tt && !zahlenAllerFelderOk(a, fakten)){ tt=null; bericht.push({ name:vr.name, ergebnis:'Zahl in Gegenargumenten, Risiken oder Empfehlung nicht aus dem Wissen' }); fehlerMerken(opt, 'zahl-fremd', 'in Gegenargumenten, Risiken oder Empfehlung', bericht); fremdGemerkt=true; }
+        if(tt && lehren.length) a.regelHinweise=(a.regelHinweise||[]).concat(lehren.map(function(l){ return 'Lehre Nr. '+l.nr+' angewendet: '+l.lehre+' (Verhalten: '+l.verhalten+')'; }));
         if(tt && QU && (Number(a.einsatz)>0 || wettAktion(a.aktion))){   /* Quoten-Hinweis (Ondo 7.12.: nichts sperren): ohne geprueftes Quote kann der Core den Wert nicht pruefen, Einsatz und Aktion bleiben */
           var qg=QU.quoteGeprueft(opt.quote);
-          if(!qg.ok){ a.regelHinweise=(a.regelHinweise||[]).concat(['Quote nicht geprueft ('+qg.grund+'): ob sich das lohnt, kann ich nicht pruefen. Einsatz und Aktion bleiben, der Wert ist offen']); a.quoteOffen=true; }
+          if(!qg.ok){ a.regelHinweise=(a.regelHinweise||[]).concat(['Quote nicht geprueft ('+qg.grund+'): ob sich das lohnt, kann ich nicht pruefen. Einsatz und Aktion bleiben, der Wert ist offen']); a.quoteOffen=true; fehlerMerken(opt, 'quote-fehlt', qg.grund, bericht, a); }
         }
         if(tt && FG && opt.regelwerte && a.einsatz!=null && Number(a.einsatz)>0){   /* Zaehlregeln: Tagesgrenzen aus dem Gedaechtnis, im Code */
           var zr=FG.zaehlregeln(opt.regelwerte, FG.tagesStand(opt.gedaechtnis, jetztIso(opt)), a.einsatz);
@@ -242,16 +254,16 @@
                 return { text:AB.anzeigen(a2)+'\n[Luecke gemerkt: Das steht nicht in meinen Daten | Fakten aus der Websuche, nicht vom Core gemessen'+((w0.quellen||[]).length?' | Quelle: '+w0.quellen.join(' '):'')+' | beantwortet von '+v2.name+' nach meinem Denk-Vertrag, Zahlen aus meinem Wissen und der Websuche geprueft'+gNotiz+']', name:v2.name, luecke:w0.luecke, stufe:a2.vertrauen, vertrag:a2 };
               }
               var grundT=!v2.ok?('zweite Vertragsantwort abgelehnt: '+((v2.gruende||[]).join(' | ')||'unbekannt')):(/^\s*KEINE_DATEN\b/.test(v2.antwort.ergebnis)?'die KI meldete trotz Websuche-Fakten KEINE_DATEN':(!zahlenAllerFelderOk(v2.antwort, f2)?('Zahlen nicht aus Wissen/Websuche: '+unbekannteZahlen(v2.antwort, f2).slice(0,6).join('; ')):'Formulierungspruefung des Ergebnisses verworfen (Zahl, Laenge oder Link): '+String(v2.antwort.ergebnis).slice(0,160)));
-              bericht.push({ name:'Tiefenanalyse', ergebnis:'Sichtweisen mit Websuche-Fakten nicht gelungen, es gilt die Websuche-Antwort. Grund: '+grundT });
+              bericht.push({ name:'Tiefenanalyse', ergebnis:'Sichtweisen mit Websuche-Fakten nicht gelungen, es gilt die Websuche-Antwort. Grund: '+grundT }); if(/KEINE_DATEN/.test(grundT)) fehlerMerken(opt, 'keine-daten-trotz-suche', grundT, bericht);
             }
             if(w0) return { text:w0.text, name:vr.name, luecke:w0.luecke, stufe:w0.stufe };
           }
           if(opt.gespraech && !a.decisionLayer) return { text:a.ergebnis+((a.regelHinweise||[]).length?'\n'+a.regelHinweise.map(function(h){ return '! '+h; }).join('\n'):'')+'\n[Gespraech: beantwortet von '+vr.name+' nach meinem Denk-Vertrag, Vertrauen: '+a.vertrauen+']', name:vr.name, luecke:null, stufe:a.vertrauen, vertrag:a };
           return { text:AB.anzeigen(a)+'\n['+(lue?'Luecke gemerkt: Das steht nicht in meinen Daten | ':'')+(a.empfehlungErkannt?'Das ist eine Empfehlung: ich habe alle Pflichtfelder verlangt und geprueft | ':'')+'beantwortet von '+vr.name+' nach meinem Denk-Vertrag, Zahlen aus meinem Wissen geprueft'+gNotiz+']', name:vr.name, luecke:lue?{ frage:String(text).slice(0,300) }:null, stufe:a.vertrauen, vertrag:a };
         }
-        bericht.push({ name:vr.name, ergebnis:'Vertragsantwort verworfen (Zahl nicht aus dem Wissen oder unbrauchbar)' });
+        bericht.push({ name:vr.name, ergebnis:'Vertragsantwort verworfen (Zahl nicht aus dem Wissen oder unbrauchbar)' }); if(!fremdGemerkt) fehlerMerken(opt, 'zahl-fremd', 'Antwort unbrauchbar oder Zahl nicht aus dem Wissen', bericht);
         vertragsNotiz='Vertragsantwort enthielt Zahlen, die nicht aus meinem Wissen stammen';
-      } else vertragsNotiz='Denk-Vertrag von keiner KI erfuellt ('+vr.gruende.join(' | ')+')';
+      } else { vertragsNotiz='Denk-Vertrag von keiner KI erfuellt ('+vr.gruende.join(' | ')+')'; fehlerMerken(opt, 'vertrag-nicht-erfuellt', vr.gruende.join(' | '), bericht); }
       /* Decision Layer (Architektur Abschnitt 7): eine Empfehlung ohne Pflichtfelder wird nicht angezeigt */
       if(opt.art==='entscheidung') return { text:'Ich zeige dir keine Empfehlung, die nicht alle Pflichtfelder hat (Empfehlung, Begruendung, Chance, Risiko, Alternativen, Vertrauen, Quellenlage). '+(vr.ok?'Die Antwort der KI enthielt Zahlen, die nicht aus meinem Wissen stammen.':'Keine KI hat sie vollstaendig geliefert: '+vr.gruende.join(' | '))+' Versuch es bitte noch einmal.', name:null, luecke:null, stufe:'NIEDRIG' };
     }
@@ -264,12 +276,11 @@
         bericht.push({ name:u.name, ergebnis:luecke?'ok: Luecke':'ok: offen' });
         if(luecke && suche){ var w=await websuche(text, suche, kette, ms, bericht); if(w) return { text:w.text, name:u.name, luecke:w.luecke, stufe:w.stufe }; }
         return { text:t+'\n['+(luecke?'Luecke gemerkt: Das steht nicht in meinen Daten | ':'')+'beantwortet von '+u.name+' aus den Core-Daten, Zahlen geprueft'+gNotiz+(vertragsNotiz?' | OHNE erfuellten Denk-Vertrag, Vertrauen: NIEDRIG ('+vertragsNotiz+')':'')+']', name:u.name, luecke:luecke?{ frage:String(text).slice(0,300) }:null, stufe:vertragsNotiz?'NIEDRIG':undefined };
-      }catch(e){ bericht.push({ name:u.name, ergebnis:'ausgefallen: '+(e&&e.message||e) }); }
+      }catch(e){ bericht.push({ name:u.name, ergebnis:'ausgefallen: '+(e&&e.message||e) }); fehlerMerken(opt, /zeit|timeout|abort/i.test(String(e&&e.message||e))?'zeitueberschreitung':'anbieter-ausfall', u.name+': '+String(e&&e.message||e).slice(0,100), bericht); }
     }
     return null;
   }
-  /* Gedaechtnis (Architektur Abschnitt 4): ehrliche Meldung, wo gespeichert wird, und Befehle zum Merken. Der Core schreibt NUR, was Ondo ihm sagt (Ondos Worte, mit Datum),
-     nie eigene Schluesse. Nur anhaengen, nie ueberschreiben (gedaechtnis.js erzwingt das). Ohne KI. */
+  /* Gedaechtnis (Architektur Abschnitt 4): ehrliche Meldung, wo gespeichert wird, und Befehle zum Merken. Der Core schreibt, was Ondo ihm sagt (Ondos Worte, mit Datum), und seit 7.12. (Ondos Auftrag) Fehler, die er im Code selbst gemessen hat (Typ lehre, immer Kandidat, nie eigene Schluesse darueber hinaus). Nur anhaengen, nie ueberschreiben (gedaechtnis.js erzwingt das). Ohne KI. */
   function speicherHinweis(g){
     var a=g&&g.art?g.art():'unbekannt';
     if(a==='fluechtig') return 'ACHTUNG: Dein Browser erlaubt auf diesem Geraet kein dauerhaftes Speichern (zum Beispiel privater Modus). Es gilt nur, solange diese Seite offen ist, und ist danach weg. Mit dem Knopf "Gedaechtnis sichern" bekommst du eine Datei davon.';
@@ -290,17 +301,22 @@
         return gedAntwort(ok+' Erfahrung Nr. '+e2.id+': '+kurz(m[1],60)+' -> '+kurz(m[2],40)+' -> '+kurz(m[3],60)+schluss, zustand);
       }
       if(/^\s*merke?\s+erfahrung\s*:/i.test(text)) return gedAntwort('Eine Erfahrung hat drei Teile. Schreib: "Merke Erfahrung: <Wette> | <Ausgang> | <Lehre>". Es wurde nichts gespeichert.', zustand);
+      if(LH && (m=/^\s*merke?\s+lehre\s*:\s*([^|]+)\|([^|]+)\|([^|]+)\|([^|]+?)(?:\|([^|]+))?(?:\|([\s\S]+))?$/i.exec(text))){
+        var lr=LH.fehlerMelden(g, { fehler:m[1].trim(), ursache:m[2].trim(), lehre:m[3].trim(), verhalten:m[4].trim(), wenn:m[5]||'', schluessel:m[6]||m[1], quelle:'core' });
+        return gedAntwort(lr.neu?(ok+' Lehre Nr. '+lr.eintrag.id+' als Kandidat: '+kurz(m[3],100)+'. Sie wirkt erst, wenn du im Menue (Reiter Lehren) "gilt" setzt.'):(lr.rueckfall?lr.hinweis:'Diese Lehre gab es schon (Nr. '+lr.nr+'); der Beleg zaehlt jetzt eins mehr.'), zustand);
+      }
+      if(/^\s*merke?\s+lehre\b/i.test(text)) return gedAntwort('Eine Lehre hat vier Teile. Schreib: "Merke Lehre: <Fehler> | <Ursache> | <Lehre> | <Verhalten danach> | <Stichwoerter, optional>". Es wurde nichts gespeichert.', zustand);
       if((m=/^\s*merke?\s+strategie\s+([^:]{1,60}?)\s*:\s*([\s\S]+)$/i.exec(text))){
         var e3=g.schreiben('strategie', { name:m[1].trim(), text:m[2].trim() });
         return gedAntwort(ok+' Strategie "'+m[1].trim()+'", Version '+e3.version+(e3.version>1?' (die frueheren Versionen bleiben lesbar)':'')+': '+kurz(m[2],120)+schluss, zustand);
       }
       if(/^\s*merke?\s+strategie\b/i.test(text)) return gedAntwort('Schreib: "Merke Strategie <Name>: <Text>". Es wurde nichts gespeichert.', zustand);
-      if((m=/^\s*ged(?:ae|ä)chtnis(?:\s+(?:zeigen|anzeigen)(?:\s+(entscheidung|erfahrung|strategie|praeferenz))?)?\s*\??\s*$/i.exec(text))){
+      if((m=/^\s*ged(?:ae|ä)chtnis(?:\s+(?:zeigen|anzeigen)(?:\s+(entscheidung|erfahrung|strategie|praeferenz|lehre))?)?\s*\??\s*$/i.exec(text))){
         var u=g.auflisten(), z=['Mein Gedaechtnis ('+(g.art()==='fluechtig'?'NUR Arbeitsspeicher, geht beim Schliessen der Seite verloren':'dauerhaft auf diesem Geraet')+'): '+u.anzahl+' Eintraege.'];
         Object.keys(u.nachTyp).forEach(function(k){ if(u.nachTyp[k]) z.push('- '+k+': '+u.nachTyp[k]); });
         if(g.pruefen){ var pp=g.pruefen(); z.push(pp.ok?('Pruefung: unveraendert ('+pp.geprueft+' Eintraege geprueft'+(pp.ohneSiegel?', '+pp.ohneSiegel+' aeltere ohne Pruefsumme':'')+')'):('ACHTUNG Pruefung: '+pp.gruende.join('; ')+'. Betroffene Eintraege gebe ich der KI nicht.')); }
         var typ=m[1]?m[1].toLowerCase():null;
-        (typ?g.lesen(typ):[]).slice(-8).forEach(function(e){ var i=e.inhalt; z.push('  Nr. '+e.id+' ('+String(e.zeit).slice(0,10)+(e.version?', V'+e.version:'')+'): '+kurz(i.text||i.wette||i.name||i.wert,90)+(i.begruendung?' | weil '+kurz(i.begruendung,60):'')+(i.lehre?' | Lehre: '+kurz(i.lehre,60):'')); });
+        (typ?g.lesen(typ):[]).slice(-8).forEach(function(e){ var i=e.inhalt; z.push('  Nr. '+e.id+' ('+String(e.zeit).slice(0,10)+(e.version?', V'+e.version:'')+'): '+kurz(i.text||i.wette||i.name||i.wert||i.fehler,90)+(i.begruendung?' | weil '+kurz(i.begruendung,60):'')+(i.lehre?' | Lehre: '+kurz(i.lehre,60):'')+(i.status?' | '+i.status+(i.rueckfaelle?', '+i.rueckfaelle+' Rueckfall':''):'')); });
         z.push(typ?'(letzte 8 dieser Art)':'Zeigen: "Gedaechtnis zeigen entscheidung / erfahrung / strategie". Merken: "Merke Entscheidung: ... weil ...", "Merke Erfahrung: Wette | Ausgang | Lehre", "Merke Strategie Name: Text". Sichern und Einlesen: die Knoepfe unter dem Chat.');
         return gedAntwort(z.join('\n'), zustand);
       }
@@ -448,7 +464,7 @@
         var f=(opt.formulieren!==false && !nachfrage)?await formulieren(kette, i, text, aw, ms, bericht):null;
         if(f) return { text:f.text+'\n[verstanden als: '+S.ARTEN[g.art].frage+' | uebersetzt und formuliert von '+f.name+', Zahlen aus dem Core geprueft]', zustand:neu, art:g.art, bericht:bericht, formuliert:true };
         return { text:'Ich habe verstanden (uebersetzt von '+u.name+'): '+S.ARTEN[g.art].frage+' '+aw, zustand:neu, art:g.art, bericht:bericht };
-      }catch(e){ bericht.push({ name:u.name, ergebnis:'ausgefallen: '+(e&&e.message||e) }); }
+      }catch(e){ bericht.push({ name:u.name, ergebnis:'ausgefallen: '+(e&&e.message||e) }); fehlerMerken(opt, /zeit|timeout|abort/i.test(String(e&&e.message||e))?'zeitueberschreitung':'anbieter-ausfall', u.name+': '+String(e&&e.message||e).slice(0,100), bericht); }
     }
     var r2=S.frageStellen(text, daten, zustand); r2.bericht=bericht; return r2;
   }
