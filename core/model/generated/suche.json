@@ -1,0 +1,194 @@
+{
+ "schema": 1,
+ "auftraege": [
+  {
+   "spur": "gesamt",
+   "schnitt": "Gesamt",
+   "wert": "alle Spiele",
+   "klasse": "alle",
+   "spiele": 0
+  }
+ ],
+ "hinweise": 22,
+ "brauchbar": 12,
+ "abgelehnt": 0,
+ "fehler": [],
+ "kandidaten": [
+  {
+   "name": "serayd61/football-predictions-open-data",
+   "quelle": "https://github.com/serayd61/football-predictions-open-data",
+   "lizenz": "CC-BY-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "github"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "name": "talben1975-bot/punditrival-ai-vs-bookmakers",
+   "quelle": "https://github.com/talben1975-bot/punditrival-ai-vs-bookmakers",
+   "lizenz": "CC-BY-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "github"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "name": "ANALYSIS OF THE TECHNICAL, TACTICAL AND PHYSICAL PERFORMANCE CHARACTERISTICS OF THE FRANCE NATIONAL FOOTBALL TEAM",
+   "quelle": "https://zenodo.org/records/21337969",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "name": "THE EFFECTIVENESS OF MODERN TRAINING METHODS IN DEVELOPING THE PHYSICAL FITNESS OF YOUNG FOOTBALLERS",
+   "quelle": "https://zenodo.org/records/21382969",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "name": "SCIENTIFIC AND METHODOLOGICAL FOUNDATIONS FOR DEVELOPING SPEED AND AGILITY IN FOOTBALLERS",
+   "quelle": "https://zenodo.org/records/21385495",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "name": "Statistics for different european teams",
+   "quelle": "https://zenodo.org/records/7838607",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "name": "Soccer match events",
+   "quelle": "https://zenodo.org/records/14041931",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "name": "O'ZBEKISTON SPORT ILMIDA RAQAMLI TEXNOLOGIYALARNI RIVOJLANTIRISH ISTIQBOLLARI",
+   "quelle": "https://zenodo.org/records/18437829",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "name": "La Liga Stats 2021",
+   "quelle": "https://zenodo.org/records/5636156",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "name": "YOSH FUTBOLCHILARNING HARAKAT KOORDINATSIYASINI MAXSUS MASHQLAR YORDAMIDA RIVOJLANTIRISH SAMARADORLIGI",
+   "quelle": "https://zenodo.org/records/24392944",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "name": "TECHNOLOGY FOR DEVELOPING THE ACCURACY AND SPEED OF TECHNICAL ACTIONS IN FIRST LEAGUE FOOTBALL PLAYERS THROUGH SIMULATOR-BASED EXERCISES",
+   "quelle": "https://zenodo.org/records/20108711",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "name": "PEDAGOGICAL DIAGNOSTIC CRITERIA FOR ASSESSING THE TECHNICAL PREPAREDNESS OF FIRST LEAGUE FOOTBALL PLAYERS THROUGH TRAINING EQUIPMENT",
+   "quelle": "https://zenodo.org/records/20103388",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  }
+ ],
+ "nurLiteratur": [
+  {
+   "name": "Associations between Hamstring Fatigue and Sprint Kinematics during a Simulated Football (Soccer) Match",
+   "quelle": "https://openalex.org/W3179195868"
+  },
+  {
+   "name": "Neophyte experiences of football (soccer) match analysis: a multiple case study approach",
+   "quelle": "https://openalex.org/W2789714181"
+  },
+  {
+   "name": "Hamstrings on focus: Are 72 hours sufficient for recovery after a football (soccer) match? A multidisciplinary approach based on hamstring injury risk factors and histology",
+   "quelle": "https://openalex.org/W4401220272"
+  },
+  {
+   "name": "Psychological stress in referees during a football (soccer) match: a potential cause of burnout and cardiac risk",
+   "quelle": "https://openalex.org/W7172533791"
+  },
+  {
+   "name": "Football (soccer) match-derived hamstring muscles residual fatigue can be monitored using early rate of torque development",
+   "quelle": "https://openalex.org/W4405852580"
+  },
+  {
+   "name": "Total Distance Covered During Football (Soccer) Matches Predict Performance in the FIFA World Cup Brazil 2014",
+   "quelle": "https://openalex.org/W2468403816"
+  },
+  {
+   "name": "Development and Validation of W-SAFT90: A Simulation Designed to Elicit the Physical and Physiological Responses of Women’s Football (Soccer) Matches",
+   "quelle": "https://openalex.org/W4414317211"
+  },
+  {
+   "name": "Activity profiles of professional soccer, rugby league and Australian football match play",
+   "quelle": "https://openalex.org/W2027760398"
+  },
+  {
+   "name": "Adatelemzésre irányuló igények feltérképezése és megvalósítása a futball játék elemzésében = Discovering and implementing data analytics needs in football(soccer)match analysis",
+   "quelle": "https://openalex.org/W3157148012"
+  },
+  {
+   "name": "Timing of ACL injuries during elite male football (soccer) matches—Impact of player position, substitutes, contact mechanisms, possession status and situational pattern: An analysis of 369 ACL injuries",
+   "quelle": "https://openalex.org/W4415631709"
+  }
+ ],
+ "hinweis": "Alles hier ist ein Hinweis, kein Beleg. Ein Datensatz wird erst Merkmal, wenn seine Lizenz auf der Seite steht, er ins Repo aufgenommen ist und das Merkmal die Zeit- und Huerdenpruefung besteht.",
+ "text": "Ich habe 1 Suchauftraege gestellt (Spuren: gesamt) und 22 Hinweise gefunden, davon 12 mit passender Lizenz. Kandidaten: serayd61/football-predictions-open-data; talben1975-bot/punditrival-ai-vs-bookmakers; ANALYSIS OF THE TECHNICAL, TACTICAL AND PHYSICAL PERFORMANCE CHARACTERISTICS OF THE FRANCE NATIONAL FOOTBALL TEAM. Aufnahme und Pruefung als Merkmal sind der naechste Schritt."
+}

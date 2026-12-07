@@ -1,11 +1,11 @@
 {
  "schema": 1,
  "huerde": 3.46,
- "zaehlerVersuche": 55,
+ "zaehlerVersuche": 58,
  "anzahl": {
-  "geprueft": 19,
-  "offen": 9,
+  "geprueft": 20,
   "aktiv": 1,
+  "offen": 8,
   "ohne_quelle": 3
  },
  "regel": "Verworfene Kriterien bleiben im Katalog (Status geprueft) und werden nicht abgerufen. Wiederpruefung nur bei deutlich mehr Daten, neuer Luecke (luecken.json) oder neuer Kombination; jede Wiederpruefung ist ein neuer Versuch in ideen.json.",
@@ -432,8 +432,19 @@
    "name": "Rueckkehr zur Mitte (extreme Serien, stark zum Mittelwert gezogene Form)",
    "gruppe": "mitte",
    "quelle": "Ergebnisdaten",
-   "status": "offen",
-   "messung": {},
+   "status": "geprueft",
+   "messung": {
+    "alle": {
+     "z": 0,
+     "vorsprung": 0,
+     "besteHuerde": false
+    },
+    "mitAufstellung": {
+     "z": 0.36,
+     "vorsprung": 0.00006,
+     "besteHuerde": false
+    }
+   },
    "merkmale": [
     "dFormExtrem",
     "dFormSchrumpf"

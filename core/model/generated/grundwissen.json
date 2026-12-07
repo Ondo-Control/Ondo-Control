@@ -1,9 +1,9 @@
 {
  "schema": 2,
  "anzahl": {
-  "luecke": 31,
+  "luecke": 30,
   "wirkt": 14,
-  "nicht-bewiesen": 6
+  "nicht-bewiesen": 7
  },
  "hinweis": "Allgemeine Grundsaetze mit Quellen (Recherche 7.12.2026). Angaben der Quellen gegen Crossref/OpenAlex abgeglichen; den Volltext der Originalarbeiten hat niemand gelesen, die Aussagen stuetzen sich auf Zusammenfassungen. Staerke zeigt, wie gut die Forschung den Grundsatz stuetzt, nicht ob er in meinen Daten wirkt.",
  "eintraege": [
@@ -494,8 +494,8 @@
    "grenzen": "Die bekannte Fluglehrer-Geschichte von Kahneman habe ich nicht belegen koennen.",
    "originalGelesen": false,
    "wirkt": "merkmal",
-   "stand": "luecke",
-   "text": "Luecke: Merkmalsgruppe \"Rueckkehr zur Mitte (extreme Serien, stark zum Mittelwert gezogene Form)\" ist offen, noch nicht getestet."
+   "stand": "nicht-bewiesen",
+   "text": "In meinen Daten nicht bewiesen: Merkmalsgruppe \"Rueckkehr zur Mitte (extreme Serien, stark zum Mittelwert gezogene Form)\" hat die Huerde 3.46 nicht bestanden. Ich nutze sie nicht fuer die Prognose; das heisst nicht, dass der Grundsatz falsch ist, nur dass ich ihn nicht belegen kann."
   },
   {
    "id": "wis-basisraten",

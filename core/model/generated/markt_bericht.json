@@ -41,45 +41,45 @@
   "hinweis": "vorsprung positiv = der zweitgenannte (Kombination) ist besser; Standardfehler nach Spieltag"
  },
  "kommend": {
-  "spieleGesamt": 91,
-  "mitPinnacle": 46,
+  "spieleGesamt": 89,
+  "mitPinnacle": 43,
   "hinweis": "Die Kombi-Tipps je Spiel liegen nur im privaten Actions-Artefakt markt-prognose (AGB der Odds API); hier nur die Anzahl."
  },
  "laufend": {
   "konsens": {
-   "spiele": 47,
-   "vorsprungGegenPinnacle": 0.001,
-   "standardfehler": 0.0033,
-   "z": 0.32,
+   "spiele": 116,
+   "vorsprungGegenPinnacle": -0.0002,
+   "standardfehler": 0.0023,
+   "z": -0.07,
    "hinweis": "positiv = Durchschnitt aller Buchmacher ist genauer als Pinnacle"
   },
   "wertBesteQuote": {
    "alle": {
     "1": {
-     "wetten": 44,
-     "gewinnJeEinsatz": -0.3755,
+     "wetten": 108,
+     "gewinnJeEinsatz": -0.1448,
      "aussage": "noch keine Aussage"
     },
     "1.03": {
-     "wetten": 16,
-     "gewinnJeEinsatz": -0.3275,
+     "wetten": 34,
+     "gewinnJeEinsatz": -0.1438,
      "aussage": "noch keine Aussage"
     },
     "1.05": {
-     "wetten": 5,
-     "gewinnJeEinsatz": -0.744,
+     "wetten": 12,
+     "gewinnJeEinsatz": -0.8933,
      "aussage": "noch keine Aussage"
     }
    },
    "deutschland": {
     "1": {
-     "wetten": 0,
-     "gewinnJeEinsatz": null,
+     "wetten": 1,
+     "gewinnJeEinsatz": -1,
      "aussage": "noch keine Aussage"
     },
     "1.03": {
-     "wetten": 0,
-     "gewinnJeEinsatz": null,
+     "wetten": 1,
+     "gewinnJeEinsatz": -1,
      "aussage": "noch keine Aussage"
     },
     "1.05": {
@@ -90,21 +90,21 @@
    }
   },
   "quelle": "eigenes privates Quoten-Archiv (Odds API, Pinnacle letzter Abruf vor Anstoss) und vorab abgelegte Core-Tipps",
-  "spiele": 139,
+  "spiele": 195,
   "logLoss": {
-   "coreAllein": 1.0061,
-   "pinnacle": 0.9996,
-   "kombi": 0.9993
+   "coreAllein": 1.0257,
+   "pinnacle": 1.0219,
+   "kombi": 1.0215
   },
   "kombiGegenCore": {
-   "vorsprung": 0.0068,
-   "standardfehler": 0.0118,
-   "z": 0.58
+   "vorsprung": 0.0042,
+   "standardfehler": 0.0101,
+   "z": 0.41
   },
   "kombiGegenPinnacle": {
-   "vorsprung": 0.0003,
-   "standardfehler": 0.0006,
-   "z": 0.48
+   "vorsprung": 0.0004,
+   "standardfehler": 0.0005,
+   "z": 0.76
   },
   "hinweis": "Prospektiv: Tipps und Regel standen vor dem Spiel fest. Aussage erst mit vielen Spielen."
  }

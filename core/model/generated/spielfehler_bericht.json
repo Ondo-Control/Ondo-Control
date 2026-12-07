@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "stand": "2026-12-07",
+ "archivSpiele": 336,
+ "mitZahlen": 76,
+ "poolPruefspiele": 5928,
+ "neu": {
+  "meldungen": [
+   "Kalibrierung: im Band 50-59 Prozent behaupte ich 55, es trat in 44,2 Prozent ein (52 Aussagen)."
+  ],
+  "fehler": 67,
+  "einzel": 37,
+  "neueLehren": 0,
+  "muster": 0,
+  "gegen": 0
+ },
+ "ohnePrognoseNeu": 0,
+ "pruefung": [],
+ "befoerdert": [
+  "Lehre Nr. 4 (\"Zu einem Spiel, das mehr als 7 Tage zurueckliegt, habe ich kein Ergebnis zugeordnet\") gilt jetzt, weil ich den Fehler 29 Mal selbst gemessen habe. Du kannst das im Menue zuruecksetzen."
+ ],
+ "fehlerarten": {
+  "spiel-ueberraschung": {
+   "anzahl": 18,
+   "status": "kandidat",
+   "rueckfaelle": 0
+  },
+  "spiel-sicher-falsch": {
+   "anzahl": 19,
+   "status": "kandidat",
+   "rueckfaelle": 0
+  },
+  "kalibrierung-band-abweicht": {
+   "anzahl": 1,
+   "status": "kandidat",
+   "rueckfaelle": 0
+  },
+  "ergebnis-nicht-zuordenbar": {
+   "anzahl": 29,
+   "status": "gilt",
+   "rueckfaelle": 0
+  }
+ },
+ "lehrenAusSpielen": []
+}
