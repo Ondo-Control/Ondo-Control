@@ -218,6 +218,7 @@ jobs:
           node tests/t67_wissen_fuer_frage.js
           node tests/t68_zeitgrenze.js
           node tests/t69_rechnen_zahlen_quellen.js
+          node tests/t70_quoten_gatter.js
           node tests/t53_finanzen_angelegt.js
 
       - name: Aenderung committen, falls vorhanden

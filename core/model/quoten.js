@@ -45,4 +45,5 @@ function messen(paare){
   });
   return n?{ spiele:n, logLossCore:Math.round(a/n*10000)/10000, logLossQuote:Math.round(b/n*10000)/10000, vorsprungCore:Math.round((b-a)/n*10000)/10000 }:{ spiele:0 };
 }
-module.exports={ quoteGeprueft:quoteGeprueft, fair:fair, position:position, PUFFER:PUFFER, messen:messen, istUtc:istUtc };
+var API={ quoteGeprueft:quoteGeprueft, fair:fair, position:position, PUFFER:PUFFER, messen:messen, istUtc:istUtc };
+if(typeof module==='object' && module.exports) module.exports=API; else if(typeof window!=='undefined') window.OndoQuoten=API;

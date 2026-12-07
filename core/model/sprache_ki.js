@@ -13,6 +13,8 @@
   var GR=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./grundsaetze.js'):window.OndoGrundsaetze;
   var AB=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./askbrain.js'):window.OndoAskBrain;   /* die EINE Tuer zur KI (Architektur Abschnitt 0): nur askbrain.js ruft einen Anbieter auf */
   var FG=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./freigabe.js'):window.OndoFreigabe;   /* Freigabe-Dialog und Zaehlregeln (Architektur Abschnitt 5) */
+  var QU=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./quoten.js'):window.OndoQuoten;   /* Quoten-Gatter: keine Wettposition ohne geprueftes Quote */
+  function wettAktion(x){ return typeof x==='string' && /wett|tipp|setz|platzier|einsatz|kombi/i.test(x); }
   function jetztIso(opt){ var j=opt&&opt.jetzt; return j instanceof Date?j.toISOString():(typeof j==='string'?j:new Date().toISOString()); }
   var AN=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./anbieter.js'):window.OndoAnbieter;   /* Adressen der Dienste und Suchquellen */
   var QR=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./quellenregister.js'):window.OndoQuellenRegister;   /* Data Layer (Architektur Abschnitt 6) */
@@ -203,6 +205,10 @@
       if(vr.ok){
         var a=vr.antwort, lue=/^\s*KEINE_DATEN\b/.test(a.ergebnis)&&!opt.gespraech, tt=formulierungPruefen(a.ergebnis.replace(/^\s*KEINE_DATEN\b[:.,;\s-]*/,''), fakten, true);
         if(tt && !zahlenAllerFelderOk(a, fakten)){ tt=null; bericht.push({ name:vr.name, ergebnis:'Zahl in Gegenargumenten, Risiken oder Empfehlung nicht aus dem Wissen' }); }
+        if(tt && QU && (Number(a.einsatz)>0 || wettAktion(a.aktion))){   /* Quoten-Hinweis (Ondo 7.12.: nichts sperren): ohne geprueftes Quote kann der Core den Wert nicht pruefen, Einsatz und Aktion bleiben */
+          var qg=QU.quoteGeprueft(opt.quote);
+          if(!qg.ok){ a.regelHinweise=(a.regelHinweise||[]).concat(['Quote nicht geprueft ('+qg.grund+'): ob sich das lohnt, kann ich nicht pruefen. Einsatz und Aktion bleiben, der Wert ist offen']); a.quoteOffen=true; }
+        }
         if(tt && FG && opt.regelwerte && a.einsatz!=null && Number(a.einsatz)>0){   /* Zaehlregeln: Tagesgrenzen aus dem Gedaechtnis, im Code */
           var zr=FG.zaehlregeln(opt.regelwerte, FG.tagesStand(opt.gedaechtnis, jetztIso(opt)), a.einsatz);
           if(zr.hinweise.length) a.regelHinweise=(a.regelHinweise||[]).concat(zr.hinweise);

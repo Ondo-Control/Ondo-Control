@@ -5,9 +5,10 @@ var ENT={ empfehlung:'Wette platzieren', begruendung:'Quote passt', chance:'klei
 function gut(x){ return Object.assign({ ergebnis:'Ich schlage eine Wette vor.', fakten:['Quelle nennt Quote'], annahmen:[], gegenargumente:['Stichprobe klein'], risiken:['Verlust'], vertrauen:'MITTEL', vertrauen_gruende:['+ im Kontext','- eine Quelle'], quellen:['Kontext'] }, ENT, x||{}); }
 function ki(name, antw){ var n={ c:0, auftraege:[] }; return { name:name, n:n, uebersetzen:async function(a){ n.auftraege.push(a); var r=antw[Math.min(n.c, antw.length-1)]; n.c++; return typeof r==='string'?r:JSON.stringify(r); } }; }
 var WERTE=RG.lesen(fs.readFileSync('core/REGELN.md','utf8')).werte;
+var QUOTE_OK={ quelle:'test', markt:'h2h', abgerufenUtc:'2026-12-06T09:00:00Z', anstossUtc:'2026-12-06T18:00:00Z', heim:2.1, remis:3.4, gast:3.5 };
 var TAG='2026-12-06T10:00:00Z', uhr=function(){ return TAG; };
 function st(){ return { lexikon:SP.neuesLexikon(), offen:null }; }
-async function frage(text, zustand, g, kette, extra){ return K.frageStellenKI(text, {}, zustand, kette||[], Object.assign({ gedaechtnis:g, regelText:fs.readFileSync('core/REGELN.md','utf8'), jetzt:new Date(TAG), offen:true, immerKI:true, nachpruefen:false, denken:false }, extra||{})); }
+async function frage(text, zustand, g, kette, extra){ return K.frageStellenKI(text, {}, zustand, kette||[], Object.assign({ quote:QUOTE_OK, gedaechtnis:g, regelText:fs.readFileSync('core/REGELN.md','utf8'), jetzt:new Date(TAG), offen:true, immerKI:true, nachpruefen:false, denken:false }, extra||{})); }
 
 (async function(){
   /* ---- Zaehlregeln pur ---- */
