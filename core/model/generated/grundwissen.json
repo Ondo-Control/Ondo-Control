@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "anzahl": {
-  "luecke": 9,
+  "luecke": 34,
   "wirkt": 11,
   "nicht-bewiesen": 6
  },
@@ -849,6 +849,696 @@
    "wirkt": "gebaut",
    "stand": "wirkt",
    "text": "Ich wende ihn schon an: Der Core rechnet mit Zahlen (Vertrauen, Chance in Prozent), nicht mit Worten."
+  },
+  {
+   "id": "fin-kosten",
+   "gebiet": "Finanzen",
+   "aussage": "Kosten und Gebuehren zehren Rendite auf. Bei aktiv verwalteten US-Aktienfonds erklaeren Kosten und gemeinsame Faktoren fast die ganze Dauerhaftigkeit der Ergebnisse; nur die schlechtesten Fonds bleiben schlecht. Die Suche nach Rendite kostete 1980 bis 2006 etwa 0,67 % des Marktwerts je Jahr.",
+   "staerke": "belegt",
+   "quellen": [
+    {
+     "kurz": "Carhart 1997, On persistence in mutual fund performance, J. Finance 52(1)",
+     "doi": "10.1111/j.1540-6261.1997.tb03808.x",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "French 2008, The cost of active investing, J. Finance 63(4)",
+     "doi": "10.1111/j.1540-6261.2008.01368.x",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Sharpe 1991, The arithmetic of active management, Financial Analysts Journal 47(1)",
+     "doi": "10.2469/faj.v47.n1.7",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Pedersen 2018, Sharpening the arithmetic of active management (Kritik an Sharpe; der Autor arbeitet bei einem aktiven Verwalter), FAJ 74(1)",
+     "doi": "10.2469/faj.v74.n1.4",
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Belegt fuer US-Aktienfonds. Die oft genannten SPIVA-Quoten (Anteil schlechterer aktiver Fonds) habe ich nur aus einer Zusammenfassung, nicht aus den Tabellen, und nenne sie nicht. Fuer Bogles Kostenhypothese fand ich keine eigene begutachtete Arbeit; die Stuetze kommt indirekt aus Carhart und French.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Das Finanzen-Fachmodul ist angelegt, aber nicht bereit (keine echten Kurse); der Core hat keine Kostenregel fuer Geldanlagen."
+  },
+  {
+   "id": "fin-streuung",
+   "gebiet": "Finanzen",
+   "aussage": "Rendite und Risiko haengen zusammen. Wie gross die Aktienpraemie ist, haengt stark von der Methode ab (US 1951 bis 2000: etwa 2,6 bis 4,3 % aus Gewinnen und Dividenden, aber 7,4 % aus dem Mittel der Aktienrenditen); die hohen US-Zahlen sind auch eine Auswahl, in anderen Laendern war der reale Kursgewinn viel kleiner (4,3 % gegen 0,8 % im Median, 1921 bis 1996).",
+   "staerke": "umstritten",
+   "quellen": [
+    {
+     "kurz": "Markowitz 1952, Portfolio selection, J. Finance 7(1) (nur Angaben, ohne Zusammenfassung)",
+     "doi": "10.1111/j.1540-6261.1952.tb01525.x",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Mehra & Prescott 1985, The equity premium, J. Monetary Economics 15(2)",
+     "doi": "10.1016/0304-3932(85)90061-3",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Fama & French 2002, The equity premium, J. Finance",
+     "doi": "10.1111/1540-6261.00437",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Jorion & Goetzmann 1999, Global stock markets in the twentieth century, J. Finance 54(3)",
+     "doi": "10.1111/0022-1082.00133",
+     "pruefung": "abstract"
+    }
+   ],
+   "grenzen": "Den Inhalt von Markowitz 1952 habe ich nicht gesehen (keine Zusammenfassung), nur die Angaben stimmen; das Buch von Dimson, Marsh und Staunton (2002) habe ich nicht gelesen.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Keine Finanzdaten angebunden; der Core rechnet keine Streuung oder Risiko-Rendite-Abwaegung."
+  },
+  {
+   "id": "fin-sparen",
+   "gebiet": "Finanzen",
+   "aussage": "Wer standardmaessig automatisch spart, spart mehr als wer jedes Mal aktiv entscheiden muss: bei einem Programm stieg die Sparquote in 40 Monaten von 3,5 auf 13,6 %; staatliche Anreize, die eine aktive Entscheidung brauchen, verschieben meist nur Geld zwischen Konten, automatische Beitraege erhoehen das Vermoegen.",
+   "staerke": "belegt",
+   "quellen": [
+    {
+     "kurz": "Thaler & Benartzi 2004, Save More Tomorrow, J. Political Economy 112(S1)",
+     "doi": "10.1086/380085",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Chetty u.a. 2014, Active vs. passive decisions and crowd-out in retirement savings accounts (Daenemark), QJE 129(3)",
+     "doi": "10.1093/qje/qju013",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Madrian & Shea 2001, The power of suggestion (401(k)), QJE 116(4) (nur Angaben)",
+     "doi": "10.1162/003355301753265543",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Lusardi & Mitchell 2014, The economic importance of financial literacy, J. Economic Literature 52(1) (Zusammenfassung nennt keine Groesse)",
+     "doi": "10.1257/jel.52.1.5",
+     "pruefung": "abstract"
+    }
+   ],
+   "grenzen": "Daten aus den USA und Daenemark, nicht aus Deutschland; ich habe keine deutsche Studie gesucht. Eine Wirkungsgroesse fuer Finanzwissen auf Vermoegen habe ich nicht belegt.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Kein Bezug zu einer Fachaufgabe des Core; nur Wissen."
+  },
+  {
+   "id": "aut-anlagebuecher",
+   "gebiet": "Finanzen",
+   "aussage": "Klassische Anlagebuecher (Graham, Malkiel, Bogle) sind Meinungen von Autoren, keine Belege. Was davon empirisch gestuetzt ist (niedrige Kosten, Streuung, Markteffizienz), steht oben mit Studien; der Rest ist nicht belegt.",
+   "staerke": "autor",
+   "quellen": [
+    {
+     "kurz": "Graham 1949, The Intelligent Investor, Harper & Brothers (Buch; Erscheinen laut OpenLibrary)",
+     "doi": null,
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Malkiel 1973, A Random Walk Down Wall Street, Norton (Buch; Erscheinen laut OpenLibrary)",
+     "doi": null,
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Bogle 1999, Common Sense on Mutual Funds, Wiley (Buch; Erscheinen laut OpenLibrary)",
+     "doi": null,
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Malkiel 2003, The efficient market hypothesis and its critics, J. Economic Perspectives 17(1) (Aufsatz, nur Angaben)",
+     "doi": "10.1257/089533003321164958",
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Ich habe nur geprueft, dass die Buecher existieren, nicht ihre Behauptungen. Stanley & Danko, The Millionaire Next Door: Ausgabe und Verlag nicht bestaetigt.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Keine Anwendung; der Core zeigt Buchaussagen nie als Beleg."
+  },
+  {
+   "id": "ent-erwartungswert",
+   "gebiet": "Entscheiden",
+   "aussage": "Bei negativem Erwartungswert macht kein Einsatzsystem (Verdoppeln, Staffeln, Abbrechen nach Gewinn) ein Spiel gewinnbar; der Optional-Stopping-Satz zeigt das fuer faire und unfaire Spiele. Entscheidend ist der Erwartungswert je Wette.",
+   "staerke": "mathematisch",
+   "quellen": [
+    {
+     "kurz": "Roch 2012, MATH275B Vorlesungsnotizen Univ. Wisconsin (Optional-Stopping-Satz; nicht begutachtet)",
+     "doi": null,
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Dubins & Savage 1965, How to Gamble If You Must, Buch (nur ueber Rezensionen gesehen)",
+     "doi": null,
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Beste gefundene Quelle ist eine Vorlesungsnotiz; der Schluss auf Gluecksspiel ist meine Lesart, die Notiz nennt ihn nicht. Das Buch habe ich nicht gelesen; Williams 1991 und Ethier 2010 sind nicht geprueft.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Der Core kappt Einsaetze, rechnet aber noch keinen Erwartungswert je Wette."
+  },
+  {
+   "id": "ent-kelly-unsicher",
+   "gebiet": "Entscheiden",
+   "aussage": "Der Einsatz nach Kelly gilt fuer einen sicher bekannten Vorteil. Ist der Vorteil nur geschaetzt, sollte man weniger einsetzen: ein verkleinerter Kelly-Einsatz schnitt in Simulation und in Tennisdaten besser ab als der rohe.",
+   "staerke": "modell",
+   "quellen": [
+    {
+     "kurz": "Baker & McHale 2013, Optimal betting under parameter uncertainty, Decision Analysis 10(3)",
+     "doi": "10.1287/deca.2013.0271",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "MacLean, Thorp & Ziemba 2010, Good and bad properties of the Kelly criterion, Quantitative Finance 10(7) (nur Angaben)",
+     "doi": "10.1080/14697688.2010.506108",
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Eine Studie mit Simulation und einem Datensatz; MacLean u.a. habe ich nur als Angaben geprueft, ohne Zusammenfassung.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Der Core rechnet keine Einsatzgroesse nach Kelly (siehe mkt-zufall-koennen)."
+  },
+  {
+   "id": "ent-wettmarkt",
+   "gebiet": "Entscheiden",
+   "aussage": "Wettmaerkte unterscheiden sich in ihrer Effizienz; Buchmacher verdienen im Mittel daran, dass Wettende verzerrt setzen. Dass eine Wette, die gegen die spaetere Schlussquote gewonnen hat, Koennen zeigt (\"Closing Line Value\"), ist eine Vermutung: ich fand dafuer keine begutachtete Quelle.",
+   "staerke": "umstritten",
+   "quellen": [
+    {
+     "kurz": "Levitt 2004, Why are gambling markets organised so differently from financial markets?, Economic Journal 114(495)",
+     "doi": "10.1111/j.1468-0297.2004.00207.x",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Sauer 1998, The economics of wagering markets, J. Economic Literature 36(4) (Zusammenfassung gesehen, keine DOI gefunden)",
+     "doi": null,
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Forrest, Goddard & Simmons 2005, Odds-setters as forecasters, Int. J. Forecasting 21(3) (nur Angaben)",
+     "doi": "10.1016/j.ijforecast.2005.03.003",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Kaunitz u.a. 2017, Beating the bookies with their own numbers, arXiv 1710.02824 (nur Vorabdruck)",
+     "doi": null,
+     "pruefung": "abstract"
+    }
+   ],
+   "grenzen": "Zum Closing Line Value sah ich nur einen Blogbeitrag zu NBA-Daten ohne Fachquellen. Forrest u.a. nur Angaben. Vergleich Buchmacher und Boerse (Franck u.a.) nicht geprueft.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Quoten-Archiv noch zu klein fuer eine eigene Messung (Aussage ab 300 Wetten)."
+  },
+  {
+   "id": "ent-ergebnis",
+   "gebiet": "Entscheiden",
+   "aussage": "Menschen bewerten eine Entscheidung besser, wenn das Ergebnis gut war, auch wenn die Lage bei der Entscheidung gleich war (Ergebnis-Verzerrung); im Nachhinein wirkt Eingetretenes zudem vorhersehbarer. Eine gute Entscheidung kann schlecht ausgehen.",
+   "staerke": "belegt",
+   "quellen": [
+    {
+     "kurz": "Baron & Hershey 1988, Outcome bias in decision evaluation, J. Personality and Social Psychology 54(4)",
+     "doi": "10.1037/0022-3514.54.4.569",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Fischhoff 1975, Hindsight is not equal to foresight, J. Experimental Psychology: Human Perception and Performance 1(3) (nur Angaben)",
+     "doi": "10.1037/0096-1523.1.3.288",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Duke 2018, Thinking in Bets, Portfolio/Penguin (Buch; Meinung eines Autors, nicht gelesen)",
+     "doi": null,
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Laborstudien; wie stark der Effekt bei echtem Geld ist, habe ich nicht belegt. Duke ist Meinung eines Autors.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Der Core speichert Entscheidung und Erfahrung getrennt; ob er Entscheidung und Ergebnis getrennt bewertet, ist nicht geprueft."
+  },
+  {
+   "id": "ent-spieltheorie",
+   "gebiet": "Entscheiden",
+   "aussage": "Wer gegen einen Gegner entscheidet, sollte so zufaellig mischen, dass der Gegner ihn nicht ausnutzen kann (Nash-Gleichgewicht). Elfmeter im Profifussball sind mit solchem Mischen vereinbar; ob geuebte Profis das auch im Labor koennen, ist umstritten.",
+   "staerke": "umstritten",
+   "quellen": [
+    {
+     "kurz": "Nash 1950, Equilibrium points in n-person games, PNAS 36(1) (Zusammenfassung abgeschnitten)",
+     "doi": "10.1073/pnas.36.1.48",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Palacios-Huerta 2003, Professionals play minimax, Review of Economic Studies 70(2)",
+     "doi": "10.1111/1467-937x.00249",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Chiappori, Levitt & Groseclose 2002, Testing mixed-strategy equilibria when players are heterogeneous, AER 92(4) (nur Angaben)",
+     "doi": "10.1257/00028280260344678",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Palacios-Huerta & Volij 2008, Experientia docet, Econometrica 76(1) (dafuer)",
+     "doi": "10.1111/j.0012-9682.2008.00818.x",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Levitt, List & Reiley 2010, What happens in the field stays in the field, Econometrica 78(4) (dagegen)",
+     "doi": "10.3982/ecta7405",
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Die Ergebnisse von Chiappori u.a. habe ich nicht gesehen (die Zusammenfassung brach vorher ab).",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Kein Merkmal fuer das Verhalten von Gegnern im Fachmodul."
+  },
+  {
+   "id": "ent-verlustjagen",
+   "gebiet": "Entscheiden",
+   "aussage": "Dem Verlust hinterherzujagen (nach Verlusten weiter oder hoeher setzen) wird in der Forschung als Verhalten untersucht, aber die Begriffe sind uneinheitlich und die Belege duenn: eine kleine bildgebende Studie mit Gesunden und eine Uebersicht, die stark abweichende Definitionen fand.",
+   "staerke": "schwach",
+   "quellen": [
+    {
+     "kurz": "Campbell-Meiklejohn u.a. 2008, Knowing when to stop: the brain mechanisms of chasing losses, Biological Psychiatry 63(3)",
+     "doi": "10.1016/j.biopsych.2007.05.014",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Banerjee u.a. 2023, Loss chasing (Uebersicht), Neuroscience & Biobehavioral Reviews 153",
+     "doi": "10.1016/j.neubiorev.2023.105377",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Breen & Zuckerman 1999, Chasing in gambling behavior, Personality and Individual Differences 27(6) (nur Angaben)",
+     "doi": "10.1016/s0191-8869(99)00052-5",
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Lesieur \"The Chase\": Erscheinungsjahr 1977 und Verlag nicht bestaetigt (nur eine Rezension von 1981 gefunden). Eine Uebersicht zu Schutzmassnahmen habe ich nicht gefunden.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Der Core kennt die Fehlerart Geldverlust je Ursache, hat aber keine Regel gegen Verlustjagen."
+  },
+  {
+   "id": "han-zuviel",
+   "gebiet": "Handeln",
+   "aussage": "Zu haeufiges Handeln schadet: bei US-Privatanlegern schnitten gekaufte Aktien schlechter ab als verkaufte (10.000 Konten); die aktivsten Haushalte erzielten 11,4 % gegen 17,9 % im Markt (66.465 Haushalte); Maenner handelten 45 % mehr und verloren dadurch mehr Rendite (2,65 gegen 1,72 Prozentpunkte).",
+   "staerke": "belegt",
+   "quellen": [
+    {
+     "kurz": "Odean 1999, Do investors trade too much?, American Economic Review 89(5)",
+     "doi": "10.1257/aer.89.5.1279",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Barber & Odean 2000, Trading is hazardous to your wealth, J. Finance 55(2)",
+     "doi": "10.1111/0022-1082.00226",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Barber & Odean 2001, Boys will be boys, QJE 116(1)",
+     "doi": "10.1162/003355301556400",
+     "pruefung": "abstract"
+    }
+   ],
+   "grenzen": "Alle drei Arbeiten stammen von denselben Autoren mit gleichen Daten (US-Discount-Broker), sind also nicht unabhaengig. Uebermut als Ursache ist die Deutung der Autoren. Ob das fuer Wetten gilt, ist nicht belegt.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Zaehlregeln (hoechste Zahl Freigaben mit Einsatz je Tag, Gesamteinsatz je Tag) gibt es, sie sind aber aus (0); ob sie fuer Wetten sinnvoll sind, ist nicht belegt."
+  },
+  {
+   "id": "han-disposition",
+   "gebiet": "Handeln",
+   "aussage": "Anleger verkaufen Gewinner zu frueh und halten Verlierer zu lang (Dispositionseffekt): Gewinne wurden deutlich lieber realisiert, die spaetere Rendite rechtfertigt das nicht, nach Steuern war das Ergebnis schlechter.",
+   "staerke": "belegt",
+   "quellen": [
+    {
+     "kurz": "Shefrin & Statman 1985, The disposition to sell winners too early and ride losers too long, J. Finance 40(3) (nur Zusammenfassung, Theorie)",
+     "doi": "10.1111/j.1540-6261.1985.tb05002.x",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Odean 1998, Are investors reluctant to realize their losses?, J. Finance 53(5)",
+     "doi": "10.1111/0022-1082.00072",
+     "pruefung": "abstract"
+    }
+   ],
+   "grenzen": "US-Daten eines Discount-Brokers; Wiederholungen von Odean und die Literatur nach 1998 habe ich nicht geprueft.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Der Core hat keine Regel, die Halten oder Verkaufen nach Gewinn oder Verlust prueft."
+  },
+  {
+   "id": "han-ueberleben",
+   "gebiet": "Handeln",
+   "aussage": "Wer Geld ganz verliert, kann nicht mehr mitspielen; das Wachstum eines Einzelnen ueber die Zeit unterscheidet sich vom Mittel ueber viele (Ergodizitaetsargument). Ob das Argument die Wirtschaftstheorie so grundlegend veraendert, wie behauptet, ist umstritten.",
+   "staerke": "umstritten",
+   "quellen": [
+    {
+     "kurz": "Peters 2019, The ergodicity problem in economics, Nature Physics 15(12)",
+     "doi": "10.1038/s41567-019-0732-0",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Peters & Gell-Mann 2016, Evaluating gambles using dynamics, Chaos 26(2)",
+     "doi": "10.1063/1.4940236",
+     "pruefung": "abstract"
+    }
+   ],
+   "grenzen": "Die Nature-Seite nennt eine Berichtigung vom 6.12.2019, Inhalt unbekannt. Gegenposition von Doctor, Wakker & Wang 2020 (Nature Physics 16) kenne ich nur aus einer Pressemitteilung. Taleb ist Meinung eines Autors; eine begutachtete Arbeit von ihm habe ich nicht geprueft. Eine begutachtete Studie zu Ruin und Drawdowns echter Haendler fand ich nicht.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Einsaetze werden gekappt (Grenze nach Ondos Regel); der Core misst keinen Drawdown und kein Ruinrisiko."
+  },
+  {
+   "id": "han-kosten",
+   "gebiet": "Handeln",
+   "aussage": "Handelskosten, Steuern und Gebuehren koennen einen Vorteil auffressen: von den bekannten Anomalien an der Boerse ueberleben die mit wenig Umschlag (unter 50 % je Monat) meist die Kosten, die mit hohem Umschlag kaum. Wie hoch die Kosten wirklich sind, ist umstritten: ein Arbeitspapier mit Echtdaten eines Verwalters schaetzt sie etwa zehnmal kleiner als fruehere Arbeiten.",
+   "staerke": "umstritten",
+   "quellen": [
+    {
+     "kurz": "Novy-Marx & Velikov 2016, A taxonomy of anomalies and their trading costs, Review of Financial Studies 29(1)",
+     "doi": "10.1093/rfs/hhv063",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Frazzini, Israel & Moskowitz 2018, Trading costs, SSRN 3229719 (Arbeitspapier, Autoren stehen dem Verwalter der Daten nahe)",
+     "doi": null,
+     "pruefung": "abstract"
+    }
+   ],
+   "grenzen": "Das zweite ist ein Arbeitspapier ohne gefundene Zeitschriftenfassung und mit Interessenbindung. Beide betreffen Aktien, nicht Wetten.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Der Core rechnet bei Quoten noch keine Abzuege (Marge, Steuer) in den Wert ein."
+  },
+  {
+   "id": "han-regeln",
+   "gebiet": "Handeln",
+   "aussage": "Feste Regeln und Listen vor dem Handeln koennen Fehler senken, die Belege sind aber schmal: auf 103 Intensivstationen fiel die Infektionsrate nach einem Programm um bis zu 66 %, ohne Kontrollgruppe, und die Wirkung wird eher dem ganzen Programm samt Kultur zugeschrieben als der Liste. Zur Selbstbindung (\"Ulysses-Vertrag\") gibt es ein Modell, aber keine verlaessliche Versuchsstuetze mehr.",
+   "staerke": "umstritten",
+   "quellen": [
+    {
+     "kurz": "Pronovost u.a. 2006, An intervention to decrease catheter-related bloodstream infections in the ICU, NEJM 355(26)",
+     "doi": "10.1056/NEJMoa061115",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Dixon-Woods u.a. 2011, Explaining Matching Michigan, Milbank Quarterly 89(2)",
+     "doi": "10.1111/j.1468-0009.2011.00625.x",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Thaler & Shefrin 1981, An economic theory of self-control, J. Political Economy 89(2) (nur Modell)",
+     "doi": "10.1086/260971",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Gawande 2009, The Checklist Manifesto, Metropolitan Books (Buch; Meinung eines Autors)",
+     "doi": null,
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Ariely & Wertenbroch 2002 (Psychological Science 13(3)) wurde 2026 zurueckgezogen; ich nutze die Arbeit nicht und kenne den Grund nicht. Das Wort \"Checkliste\" stammt aus Zweitquellen, nicht aus der Zusammenfassung von Pronovost. Studie zur WHO-Operations-Checkliste (Haynes 2009) nicht geprueft.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Ich habe Regeln vor und nach der Antwort (REGELN.md) und einen Freigabe-Dialog vor einer Aktion mit Einsatz; dass sie Fehler senken, ist nicht gemessen."
+  },
+  {
+   "id": "rec-gluecksspiel",
+   "gebiet": "Recht",
+   "aussage": "Fuer Online-Glueckspiel und Sportwetten in Deutschland setzt der Gluecksspielstaatsvertrag 2021 den Rahmen: Anbieter brauchen eine Erlaubnis, unerlaubte Angebote und die Zahlungsabwicklung dafuer sind verboten (§ 4). Das monatliche Einzahlungslimit gilt ueber alle Anbieter zusammen und liegt im Regelfall bei 1.000 Euro, eine Erlaubnis kann im Einzelfall mehr zulassen (§ 6c). Es gibt ein zentrales Sperrsystem (§§ 8, 8a). Stand der gelesenen Fassung: 29.10.2020, in Kraft seit 1.1.2023.",
+   "staerke": "gesetz",
+   "quellen": [
+    {
+     "kurz": "Gluecksspielstaatsvertrag 2021, §§ 4, 6c, 8, 8a (Landesrecht Bayern, Fassung 29.10.2020, gelesen 7.12.2026 als gespeicherte Kopie)",
+     "doi": null,
+     "pruefung": "abstract"
+    }
+   ],
+   "grenzen": "Gesetze aendern sich; das ist keine Rechtsberatung. Nicht verifiziert: die Seiten der Gemeinsamen Gluecksspielbehoerde (gesperrt), § 27a, der Name \"OASIS\" (steht nicht auf den gelesenen Seiten), ob die Ausnahmen von § 6c fuer Sportwetten gelten, und welche Folgen die Nutzung unerlaubter Anbieter fuer Spieler hat.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Der Core nennt Rechtsregeln nur als Hinweis (wer setzt sie, wo pruefen, Stand), gibt keine Rechtsberatung und sperrt nichts."
+  },
+  {
+   "id": "rec-wettsteuer",
+   "gebiet": "Recht",
+   "aussage": "Die Sportwettensteuer betraegt 5,3 % des Wetteinsatzes ohne die Steuer selbst (das sind rund 5 % des Bruttoeinsatzes; die 5 % sind meine Rechnung, nicht amtlich). Steuerschuldner ist der Veranstalter, nicht der Spieler; Anmeldung monatlich bis zum 15. (§§ 17 bis 19, 21 RennwLottG). Die Seite wurde zuletzt am 23.5.2022 geaendert.",
+   "staerke": "gesetz",
+   "quellen": [
+    {
+     "kurz": "Rennwett- und Lotteriegesetz 2021, §§ 17 bis 19, 21 (gelesen 7.12.2026 als gespeicherte Kopie, letzte Aenderung 23.5.2022)",
+     "doi": null,
+     "pruefung": "abstract"
+    }
+   ],
+   "grenzen": "Nicht verifiziert: ob und wie Gewinne privater Spieler besteuert werden und die Ausnahme fuer berufsmaessiges Spielen (keine amtliche Quelle gefunden). Gesetze aendern sich; keine Rechtsberatung.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Der Core rechnet keine Steuer in einen Wettwert ein."
+  },
+  {
+   "id": "rec-kapital",
+   "gebiet": "Recht",
+   "aussage": "Einkommensteuergesetz, wie gelesen: Abgeltungsteuer 25 % mit Option auf Guenstigerpruefung (§ 32d); Sparer-Pauschbetrag 1.000 Euro, bei zusammen veranlagten Ehegatten 2.000 Euro (§ 20 Abs. 9); Verluste aus Aktienverkaeufen nur mit Gewinnen aus Aktienverkaeufen verrechenbar (§ 20 Abs. 6); private Veraeusserungsgeschaefte: Einjahresfrist, zehn Jahre bei Einkunftserzielung, Freigrenze 1.000 Euro (§ 23).",
+   "staerke": "gesetz",
+   "quellen": [
+    {
+     "kurz": "Einkommensteuergesetz §§ 20, 23, 32d (gesetze-im-internet.de, gespeicherte Kopien ohne Stand-Datum, gelesen 7.12.2026)",
+     "doi": null,
+     "pruefung": "abstract"
+    }
+   ],
+   "grenzen": "Stand der Seiten nicht erkennbar. Nicht verifiziert: Grenze bei Termingeschaeften (Suchtreffer deuten auf eine rueckwirkende Aufhebung durch das Jahressteuergesetz 2024, nur aus Nebenquellen), Solidaritaetszuschlag und Kirchensteuer, Kryptowerte (stehen nicht auf der gelesenen § 23-Seite). Keine Steuerberatung; ein Steuerberater oder die amtliche Fassung entscheidet.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Der Core rechnet keine Steuern; Finanzen-Fachmodul nicht bereit."
+  },
+  {
+   "id": "rec-aufsicht",
+   "gebiet": "Recht",
+   "aussage": "Insiderhandel ist laut Aufsichtsbehoerde BaFin verboten und strafbar, Marktmanipulation verboten (BaFin-Seite zu Marktmissbrauch, aktualisiert 15.5.2019).",
+   "staerke": "gesetz",
+   "quellen": [
+    {
+     "kurz": "BaFin, Marktmissbrauch (Seite aktualisiert 15.5.2019, gelesen 7.12.2026)",
+     "doi": null,
+     "pruefung": "abstract"
+    }
+   ],
+   "grenzen": "Wertpapierhandelsgesetz, Marktmissbrauchsverordnung und die Unternehmensdatenbank der BaFin habe ich nicht gelesen (Abruf scheiterte oder nicht versucht). Keine Rechtsberatung.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Der Core handelt nicht selbst und prueft keine Zulassung eines Brokers."
+  },
+  {
+   "id": "erf-ueberleben",
+   "gebiet": "Erfolg",
+   "aussage": "Wer nur die Erfolgreichen betrachtet, sieht ein falsches Bild, weil die Gescheiterten fehlen (Ueberlebensverzerrung): Wald schaetzte im Krieg die Verwundbarkeit von Flugzeugen aus den Daten der Zurueckgekehrten; Fondsdaten ohne eingestellte Fonds sind zu gut.",
+   "staerke": "belegt",
+   "quellen": [
+    {
+     "kurz": "Mangel & Samaniego 1984, Abraham Wald's work on aircraft survivability, J. American Statistical Association 79(386)",
+     "doi": "10.1080/01621459.1984.10478038",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Elton, Gruber & Blake 1996, Survivor bias and mutual fund performance, Review of Financial Studies 9(4) (nur Angaben)",
+     "doi": "10.1093/rfs/9.4.1097",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Brown, Goetzmann & Ibbotson 1999, Offshore hedge funds: survival and performance, J. Business 72(1) (nur Angaben)",
+     "doi": "10.1086/209603",
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Wie gross die Verzerrung in den beiden Fondsarbeiten ist, habe ich nicht gesehen; der Volltext von Wald ebenfalls nicht.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Ob mein Prognose-Archiv alle Prognosen vollstaendig bewertet (auch die ohne Ergebnis), habe ich hier nicht geprueft."
+  },
+  {
+   "id": "erf-uebung",
+   "gebiet": "Erfolg",
+   "aussage": "Gezielte Uebung hilft, aber wie viel sie erklaert, haengt vom Bereich ab: Spiele 26 %, Musik 21 %, Sport 18 %, Bildung 4 %, Berufe unter 1 % der Unterschiede. Die Regel \"10.000 Stunden\" steht nicht in der Ausgangsarbeit (dort: mindestens 10 Jahre) und ist Meinung eines Autors. Eine Wiederholung bestaetigte den Kernbefund nicht.",
+   "staerke": "umstritten",
+   "quellen": [
+    {
+     "kurz": "Ericsson, Krampe & Tesch-Roemer 1993, The role of deliberate practice, Psychological Review 100(3)",
+     "doi": "10.1037/0033-295x.100.3.363",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Macnamara, Hambrick & Oswald 2014, Meta-Analyse, Psychological Science 25(8)",
+     "doi": "10.1177/0956797614535810",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Macnamara & Maitra 2019, A replication of Ericsson et al., Royal Society Open Science 6(8) (Effekt kleiner, 26 % gegen 48 %, 39 Teilnehmende; aus einer Zusammenfassung des Volltexts)",
+     "doi": "10.1098/rsos.190327",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Gladwell 2008, Outliers, Little Brown (Buch; Meinung eines Autors, nicht geprueft)",
+     "doi": null,
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Zu Macnamara 2014 gibt es eine Berichtigung von 2018 (DOI 10.1177/0956797618769891), deren Inhalt ich nicht gelesen habe; Ericssons Gegenschriften kenne ich nicht.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Kein Bezug zu einer Aufgabe des Core."
+  },
+  {
+   "id": "erf-grit",
+   "gebiet": "Erfolg",
+   "aussage": "Durchhaltevermoegen (\"Grit\") erklaerte etwa 4 % der Unterschiede im Erfolg; eine Meta-Analyse (88 Stichproben, 66.807 Personen) fand nur einen maessigen Zusammenhang mit Leistung, einen sehr starken mit Gewissenhaftigkeit und stellte die Eigenstaendigkeit des Begriffs infrage. Gewissenhaftigkeit war das einzige Persoenlichkeitsmerkmal, das ueber alle Berufe hinweg die Berufsleistung vorhersagte.",
+   "staerke": "umstritten",
+   "quellen": [
+    {
+     "kurz": "Duckworth, Peterson, Matthews & Kelly 2007, Grit, J. Personality and Social Psychology 92(6)",
+     "doi": "10.1037/0022-3514.92.6.1087",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Crede, Tynan & Harms 2017, Much ado about grit, J. Personality and Social Psychology 113(3)",
+     "doi": "10.1037/pspp0000102",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Barrick & Mount 1991, The Big Five personality dimensions and job performance, Personnel Psychology 44(1)",
+     "doi": "10.1111/j.1744-6570.1991.tb00688.x",
+     "pruefung": "abstract"
+    }
+   ],
+   "grenzen": "Den Zahlenwert der Gewissenhaftigkeit bei Barrick & Mount habe ich nicht gesehen; Kritik an Crede u.a. ist nicht geprueft.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Kein Bezug zu einer Aufgabe des Core."
+  },
+  {
+   "id": "erf-glueck",
+   "gebiet": "Erfolg",
+   "aussage": "Zufall und anfaengliche Vorteile zaehlen bei Erfolg viel: in einem Versuch mit 14.341 Teilnehmenden machte staerkerer sozialer Einfluss Erfolg ungleicher und weniger vorhersagbar; ein Rechenmodell (Simulation) liefert, dass die Erfolgreichsten oft nicht die Begabtesten sind.",
+   "staerke": "schwach",
+   "quellen": [
+    {
+     "kurz": "Salganik, Dodds & Watts 2006, Experimental study of inequality and unpredictability in an artificial cultural market, Science 311(5762)",
+     "doi": "10.1126/science.1121066",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Pluchino, Biondo & Rapisarda 2018, Talent vs luck, Advances in Complex Systems 21(3n4) (Simulation)",
+     "doi": "10.1142/s0219525918500145",
+     "pruefung": "abstract"
+    },
+    {
+     "kurz": "Merton 1968, The Matthew effect in science, Science 159(3810) (theoretischer Aufsatz)",
+     "doi": "10.1126/science.159.3810.56",
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Das Modell von Pluchino ist eine Simulation und beweist nichts ueber die Wirklichkeit; Parameter und Kritik habe ich nicht gelesen. Salganik ist ein Versuch in einem kuenstlichen Musikmarkt.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Kein Bezug zu einer Aufgabe des Core."
+  },
+  {
+   "id": "erf-gewohnheit",
+   "gebiet": "Erfolg",
+   "aussage": "Wenn-dann-Plaene (\"Wenn X eintritt, tue ich Y\") helfen, Vorsaetze umzusetzen (Meta-Analyse). Eine neue Gewohnheit brauchte im Mittel etwa 66 Tage, aber sehr unterschiedlich lang (18 bis 254 Tage, 82 auswertbare Personen).",
+   "staerke": "belegt",
+   "quellen": [
+    {
+     "kurz": "Gollwitzer & Sheeran 2006, Implementation intentions and goal achievement, Advances in Experimental Social Psychology 38",
+     "doi": "10.1016/s0065-2601(06)38002-1",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Gollwitzer 1999, Implementation intentions, American Psychologist 54(7) (nur Angaben)",
+     "doi": "10.1037/0003-066x.54.7.493",
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Lally, van Jaarsveld, Potts & Wardle 2010, How are habits formed, European Journal of Social Psychology 40(6)",
+     "doi": "10.1002/ejsp.674",
+     "pruefung": "abstract"
+    }
+   ],
+   "grenzen": "Die Zahlen der Meta-Analyse (94 Studien, ueber 8.000 Teilnehmende, Wirkung 0,65) kenne ich nur aus einer Zweitquelle. Ob 66 Tage ein Mittelwert oder Median ist, ist nicht sicher. Kleine Stichprobe bei Lally.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Kein Bezug zu einer Aufgabe des Core."
+  },
+  {
+   "id": "aut-ratgeber",
+   "gebiet": "Erfolg",
+   "aussage": "Bekannte Ratgeber (Hill, Carnegie, Covey, Kiyosaki, Clear) sind Meinungen von Autoren. Ihre Kernaussagen sind kein Beleg, solange keine Studie dafuer genannt wird; ich gebe sie nicht als Tatsachen wieder.",
+   "staerke": "autor",
+   "quellen": [
+    {
+     "kurz": "Hill 1937, Think and Grow Rich (Buch; frueheste gesehene Ausgabe 1939)",
+     "doi": null,
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Carnegie 1936, How to Win Friends and Influence People (Buch)",
+     "doi": null,
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Covey 1989, The 7 Habits of Highly Effective People (Buch)",
+     "doi": null,
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Kiyosaki 1997, Rich Dad Poor Dad (Buch)",
+     "doi": null,
+     "pruefung": "angaben"
+    },
+    {
+     "kurz": "Clear 2018, Atomic Habits (Buch; Jahr nicht an Verlagsseite bestaetigt)",
+     "doi": null,
+     "pruefung": "angaben"
+    }
+   ],
+   "grenzen": "Ich habe nur ihr Erscheinen geprueft (OpenLibrary), keine einzige Behauptung der Buecher.",
+   "originalGelesen": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Keine Anwendung; der Core zeigt Ratgeberaussagen nie als Beleg."
   }
  ]
 }

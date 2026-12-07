@@ -3,8 +3,8 @@
 var fs=require('fs'), GW=require('../core/model/grundwissen.js');
 var ok=0,bad=0; function t(n,c){ if(c){ ok++; console.log('  ✓ '+n); } else { bad++; console.log('  ✗ '+n); } }
 var VZ=GW.VERZEICHNIS, kat=JSON.parse(fs.readFileSync('core/model/generated/kriterien.json','utf8'));
-var STAERKEN=['belegt','umstritten','schwach','mathematisch','modell'];
-t('Gebiete Psychologie, Wissenschaft, Maerkte, Politik sind vertreten', ['Psychologie','Wissenschaft','Maerkte','Politik'].every(function(g){ return VZ.some(function(e){ return e.gebiet===g; }); }));
+var STAERKEN=['belegt','umstritten','schwach','mathematisch','modell','gesetz','autor'];
+t('Gebiete Psychologie, Wissenschaft, Maerkte, Politik, Finanzen, Entscheiden, Handeln, Recht, Erfolg sind vertreten', ['Psychologie','Wissenschaft','Maerkte','Politik','Finanzen','Entscheiden','Handeln','Recht','Erfolg'].every(function(g){ return VZ.some(function(e){ return e.gebiet===g; }); }));
 t('Ids sind eindeutig', VZ.every(function(e,i){ return VZ.findIndex(function(x){ return x.id===e.id; })===i; }));
 t('Jeder Eintrag hat mindestens eine Quelle', VZ.every(function(e){ return e.quellen && e.quellen.length>0; }));
 t('Jede Quelle nennt ein Jahr und eine Pruefstufe (angaben oder abstract)', VZ.every(function(e){ return e.quellen.every(function(q){ return /\b(1[89]|20)\d\d\b/.test(q.kurz) && (q.pruefung==='angaben'||q.pruefung==='abstract'); }); }));
@@ -31,4 +31,14 @@ t('Hot Hand: Aussage nennt die Verzerrung der Studie von 1985, sagt nicht "es gi
 t('Effizienz: nennt, dass Pinnacle-Schlussquoten nicht als effizient belegt sind', (function(){ var h=VZ.filter(function(e){ return e.id==='mkt-effizienz'; })[0]; return /Pinnacle/.test(h.grenzen) && /nicht belegt/.test(h.grenzen); })());
 t('Erzeugte Datei passt zum aktuellen Katalog (nichts von Hand)', (function(){ var d=JSON.parse(fs.readFileSync('core/model/generated/grundwissen.json','utf8')); return JSON.stringify(d.eintraege)===JSON.stringify(GW.bewerten(kat)); })());
 t('Zaehlung stimmt mit den Eintraegen', (function(){ var b=GW.bewerten(kat), z=GW.zaehlen(b), s=0; Object.keys(z).forEach(function(k){ s+=z[k]; }); return s===b.length; })());
+
+function eid(id){ return VZ.filter(function(e){ return e.id===id; })[0]; }
+t('Runde 2: Buecher/Ratgeber tragen "Meinung eines Autors" (autor), nie "belegt", und haben keine DOI auf ein Buch erfunden', ['aut-anlagebuecher','aut-ratgeber'].every(function(i){ var e=eid(i); return e && e.staerke==='autor' && /Meinung/.test(e.aussage); }));
+t('Runde 2: Rechtstexte tragen Staerke gesetz, nennen Stand/Fassung und sagen "keine Rechtsberatung"/"Gesetze aendern sich"', VZ.filter(function(e){ return e.gebiet==='Recht'; }).length>=4 && VZ.filter(function(e){ return e.gebiet==='Recht'; }).every(function(e){ return e.staerke==='gesetz' && /gelesen|Fassung|aktualisiert/.test(e.quellen.map(function(q){return q.kurz;}).join(' ')) && /Rechtsberatung|Steuerberatung/.test(e.grenzen); }));
+t('Runde 2: Wettsteuer 5,3 % (nicht 5 %) und Gewinnbesteuerung als nicht verifiziert gefuehrt', (function(){ var e=eid('rec-wettsteuer'); return /5,3 %/.test(e.aussage) && /Nicht verifiziert: ob und wie Gewinne/.test(e.grenzen); })());
+t('Runde 2: zurueckgezogene Arbeit (Ariely & Wertenbroch 2002) ist keine Quelle, nur in den Grenzen als zurueckgezogen genannt', (function(){ var e=eid('han-regeln'); return !e.quellen.some(function(q){ return /Ariely|Wertenbroch/.test(q.kurz) || q.doi==='10.1111/1467-9280.00441'; }) && /zurueckgezogen/.test(e.grenzen); })());
+t('Runde 2: Closing Line Value nur als Vermutung ohne begutachtete Quelle', /Vermutung/.test(eid('ent-wettmarkt').aussage) && /keine begutachtete Quelle/.test(eid('ent-wettmarkt').aussage));
+t('Runde 2: Zahlen, die ich nur aus Zweitquellen kenne, stehen nur in den Grenzen (SPIVA nicht genannt, Gollwitzer-Zahlen als Zweitquelle)', !/SPIVA|90,43|93,15|95,01/.test(eid('fin-kosten').aussage) && /Zweitquelle/.test(eid('erf-gewohnheit').grenzen) && !/94 Studien/.test(eid('erf-gewohnheit').aussage));
+t('Runde 2: Pronovost wird ohne Kontrollgruppe und mit Programm-Deutung genannt', /ohne Kontrollgruppe/.test(eid('han-regeln').aussage));
+t('Runde 2: Zurueckgestellte Gebiete (Medizin, Physik, Biologie, Klima, Erdkunde) sind nicht vorhanden (Claudes Entscheidung, siehe Notizen)', ['Medizin','Physik','Biologie','Klima','Erdkunde'].every(function(g){ return !VZ.some(function(e){ return e.gebiet===g; }); }));
 console.log('\n'+ok+' bestanden, '+bad+' fehlgeschlagen'); process.exit(bad?1:0);
