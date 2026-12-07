@@ -140,7 +140,7 @@ function mit(z){ return DATEI+'\n'+z+'\n'; }
   t('Tiefenanalyse ohne zwei Perspektiven wird nachgefordert und dann nicht als Tiefenanalyse angezeigt (der Core faellt auf Stufe 1 zurueck)', kt.n.c>=2 && a.art!=='offen' && !/Gegenargumente:/.test(a.text));
   var kn=ki('N',[gut({ empfehlung:'Abwarten', begruendung:'Zu wenig Daten', chance:'Mehr Daten spaeter', alternativen:['Jetzt handeln'], quellenlage:'duenn' })]);
   a=await K.frageStellenKI('Entscheidung: Soll ich warten',d0,null,[kn],{});
-  t('"Entscheidung: ..." nutzt den Decision-Layer-Vertrag und zeigt Empfehlung, Begruendung, Chance, Alternativen und Quellenlage', /Pflichtfelder|empfehlung/.test(kn.n.auftraege[0]) && /Empfehlung: Abwarten \(Begruendung: Zu wenig Daten; Chance: Mehr Daten spaeter; Quellenlage: duenn\)/.test(a.text) && /Alternativen: Jetzt handeln/.test(a.text));
+  t('"Entscheidung: ..." nutzt den Decision-Layer-Vertrag und zeigt Empfehlung, Begruendung, Chance, Alternativen und Quellenlage', /Pflichtfelder|empfehlung/.test(kn.n.auftraege[0]) && /Empfehlung: Abwarten/.test(a.text) && /Sichtweise der KI[^\n]*Zu wenig Daten \| Chance: Mehr Daten spaeter \| Quellenlage: duenn/.test(a.text) && /Alternativen: Jetzt handeln/.test(a.text));
   kn=ki('N',[gut({ empfehlung:'Abwarten' })]); a=await K.frageStellenKI('Entscheidung: Soll ich warten',d0,null,[kn],{});
   t('Entscheidung mit fehlenden Pflichtfeldern wird nachgefordert und nie als Entscheidung angezeigt', !/Empfehlung: Abwarten/.test(a.text) && kn.n.c>=2);
   a=await K.frageStellenKI('Entscheidung: Soll ich warten',d0,null,[],{});

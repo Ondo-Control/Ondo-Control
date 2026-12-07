@@ -227,6 +227,7 @@ jobs:
           node tests/t73_lehren.js
           node tests/t74_spielfehler.js
           node tests/t75_fehlerarten.js
+          node tests/t76_core_begruendung.js
           node tests/t53_finanzen_angelegt.js
 
       - name: Aenderung committen, falls vorhanden

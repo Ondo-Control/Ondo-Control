@@ -30,7 +30,7 @@ var daten={ spiele:[], teams:[] };
   var r=await AB.fragen([k1],{ aufgabe:'Was tun?' },{ ms:1000, pause:0 });
   t('Aktion ohne Felder: Core erkennt Empfehlung, fordert nach, zweite Antwort gilt', r.ok && r.antwort.decisionLayer===true && r.antwort.empfehlungErkannt===true && r.antwort.nachgefordert===true && k1.n.c===2);
   t('Nachforderung nennt, dass es eine Empfehlung ist und welche Felder fehlen', /das ist eine Empfehlung/.test(k1.n.auftraege[1]) && /empfehlung fehlt/.test(k1.n.auftraege[1]) && /"empfehlung"/.test(k1.n.auftraege[1]));
-  t('Angezeigter Text enthaelt Empfehlung, Begruendung, Chance, Risiken, Alternativen, Vertrauen, Quellenlage', /Empfehlung: abwarten \(Begruendung: Datenlage duenn; Chance: kleine Quote; Quellenlage: eine Quelle\)/.test(r.text) && /Risiken: /.test(r.text) && /Alternativen: /.test(r.text) && /Vertrauen: /.test(r.text));
+  t('Angezeigter Text enthaelt Empfehlung, Begruendung, Chance, Risiken, Alternativen, Vertrauen, Quellenlage', /Empfehlung: abwarten/.test(r.text) && /Meine Begruendung/.test(r.text) && /Sichtweise der KI[^\n]*Datenlage duenn \| Chance: kleine Quote \| Quellenlage: eine Quelle/.test(r.text) && /Risiken: /.test(r.text) && /Alternativen: /.test(r.text) && /Vertrauen: /.test(r.text));
   var k2=ki('B',[gut({ ergebnis:'Du solltest abwarten.' })]);
   r=await AB.fragen([k2],{ aufgabe:'x' },{ ms:1000, pause:0 });
   t('"Du solltest ..." ohne Felder und ohne Nachbesserung: NICHT angezeigt (abgelehnt)', r.ok===false && /Vertrag nicht erfuellt/.test(r.gruende[0]) && /empfehlung fehlt/.test(r.gruende[0]));

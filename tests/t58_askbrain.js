@@ -81,7 +81,7 @@ var P=0;   /* keine Wartezeit bei 503 in Tests */
   r=await AB.fragen([ki('D',[gut()])],{ aufgabe:'x', art:'entscheidung' },{ ms:1000, pause:P });
   t('Decision Layer: Entscheidung ohne Empfehlung, Begruendung, Chance, Alternativen, Quellenlage wird nicht angezeigt', r.ok===false && /empfehlung fehlt/.test(r.gruende[0]) && /alternativen fehlen/.test(r.gruende[0]));
   r=await AB.fragen([ki('D',[gut(ent)])],{ aufgabe:'x', art:'entscheidung' },{ ms:1000 });
-  t('Decision Layer: vollstaendige Entscheidung wird mit allen Feldern angezeigt', r.ok && /Empfehlung: abwarten \(Begruendung: Datenlage duenn; Chance: kleine Quote; Quellenlage: eine Quelle\)/.test(r.text) && /Alternativen: nichts tun/.test(r.text));
+  t('Decision Layer: vollstaendige Entscheidung wird mit allen Feldern angezeigt', r.ok && /Empfehlung: abwarten/.test(r.text) && /Meine Begruendung \(nur aus dem, was ich selbst geprueft habe\): Vertrauen/.test(r.text) && /Sichtweise der KI \(ich habe nur ihre Zahlen geprueft\): Datenlage duenn \| Chance: kleine Quote \| Quellenlage: eine Quelle/.test(r.text) && /Alternativen: nichts tun/.test(r.text));
 
   /* Regeln: vor der Anfrage im Auftrag, nach der Antwort im Code */
   var werte=RG.standard(), kr=ki('R',[gut({ einsatz:50 })]);

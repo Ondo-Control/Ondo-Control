@@ -222,11 +222,25 @@
     a.vertrauenGruende.push('- meine zwei Wege widersprechen sich: '+name+' nennt '+(za.join(', ')||'keine Zahl')+', '+v2.name+' nennt '+(zb.join(', ')||'keine Zahl')+(aktionNorm(a)!==aktionNorm(v2.antwort)?' (und eine andere Aktion)':''));
     return { gemacht:true, ergebnis:'widerspruch', name:v2.name };
   }
+  /* Begruendung aus Dingen, die der Core selbst im Code festgestellt hat; keine Zahl und kein Urteil von der KI uebernommen. */
+  function coreBegruendung(a){
+    var z=[];
+    z.push('Vertrauen '+a.vertrauen+(a.vertrauenKI&&a.vertrauenKI!==a.vertrauen?' (die KI sagte '+a.vertrauenKI+', ich habe es begrenzt)':''));
+    z.push(a.nachgeprueft?'ein zweiter Weg hat dieselben Zahlen geliefert':'ein zweiter Weg hat es nicht bestaetigt');
+    z.push('alle Zahlen im Text stammen aus meinem Wissen');
+    if(a.quoteOffen) z.push('die Quote ist nicht geprueft, den Wert kann ich nicht beurteilen');
+    var r=(a.regelHinweise||[]).length; z.push(r?(r+' Regel-Hinweis'+(r>1?'e':'')+' (siehe unten)'):'keine Regel hat eingegriffen');
+    return z;
+  }
   /* Antwort fuer den Menschen: Ergebnis, Vertrauensstufe mit Begruendungszeilen, Gegenargumente, Risiken */
   function anzeigen(a){
     var z=[a.ergebnis];
     if(a.perspektiven&&a.perspektiven.length) a.perspektiven.forEach(function(p){ z.push(p.name+': '+p.aussage); });
-    if(a.empfehlung) z.push('Empfehlung: '+a.empfehlung+' (Begruendung: '+a.begruendung+'; Chance: '+a.chance+'; Quellenlage: '+a.quellenlage+')');
+    if(a.empfehlung){   /* Ondo 7.12.: der Core denkt, die KI formuliert. Die Begruendung des Core steht aus Gemessenem, der Text der KI ist gekennzeichnet. */
+      z.push('Empfehlung: '+a.empfehlung);
+      z.push('Meine Begruendung (nur aus dem, was ich selbst geprueft habe): '+coreBegruendung(a).join('; '));
+      z.push('Sichtweise der KI (ich habe nur ihre Zahlen geprueft): '+a.begruendung+' | Chance: '+a.chance+' | Quellenlage: '+a.quellenlage);
+    }
     z.push('Gegenargumente: '+a.gegenargumente.join('; '));
     if(a.risiken&&a.risiken.length) z.push('Risiken: '+a.risiken.join('; '));
     if(a.alternativen&&a.alternativen.length) z.push('Alternativen: '+a.alternativen.join('; '));
@@ -268,5 +282,5 @@
   }
 
   return { STUFEN:STUFEN, mitZeit:mitZeit, einzeln:einzeln, roh:roh, aufgabe:aufgabe, reihenfolge:reihenfolge, vertragAuftrag:vertragAuftrag, antwortLesen:antwortLesen,
-           pruefenAntwort:pruefenAntwort, empfehlungFrage:empfehlungFrage, empfehlungAntwort:empfehlungAntwort, deckeln:deckeln, regelnPruefen:regelnPruefen, regelnText:regelnText, anzeigen:anzeigen, fragen:fragen, nachpruefen:nachpruefen, zahlenMenge:zahlenMenge, feldListe:feldListe };
+           pruefenAntwort:pruefenAntwort, empfehlungFrage:empfehlungFrage, empfehlungAntwort:empfehlungAntwort, deckeln:deckeln, regelnPruefen:regelnPruefen, regelnText:regelnText, anzeigen:anzeigen, coreBegruendung:coreBegruendung, fragen:fragen, nachpruefen:nachpruefen, zahlenMenge:zahlenMenge, feldListe:feldListe };
 });
