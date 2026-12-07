@@ -22,9 +22,10 @@ archiv.eintraege['k1']=s1;
 var b1=SF.verarbeiten(g, archiv, extra, stand, HEUTE);
 var l=LH.alle(g).filter(function(x){ return x.quelle==='spiele'; });
 t('Belegte Abweichung in aehnlichen Spielen -> eine neue Lehre aus Spielen', b1.neueLehren===1 && l.length===1);
-t('Lehre ist Kandidat und wirkt nicht', l[0].status==='kandidat' && SF.anwenden(g, xs(0,5), [0.4,0.3,0.3]).p[0]===0.4);
-t('Lehre nennt Zahlen, Parameterstand, Korrektur und das Pruefen der aehnlichen Situation', /Zahlen/.test(l[0].fehler) && /Test-Parameter 1/.test(l[0].fehler) && /Prozentpunkte hoeher/.test(l[0].lehre) && /ganz anderer Fall/.test(l[0].verhalten) && /Muster/.test(l[0].verhalten));
-t('Korrektur zeigt in die belegte Richtung (Heimsieg hoeher)', l[0].korrektur.ausgang===0 && l[0].korrektur.delta>0.05);
+t('Lehre ist Kandidat: kein Hinweis bei der Prognose', l[0].status==='kandidat' && SF.hinweise(g, xs(0,5)).hinweise.length===0 && SF.hinweise(g, xs(0,5)).nurKandidat.length===1);
+t('Lehre haelt die LOGIK fest: Fehlerart, zwei moegliche Ursachen, Verhalten (Aehnlichkeit pruefen, Muster) und Parameterstand', /Test-Parameter 1/.test(l[0].fehler) && /Gewichtung/.test(l[0].ursache) && /fehlt eine Information|mir fehlt eine Information/.test(l[0].ursache) && /ganz anderer Fall/.test(l[0].verhalten) && /Muster/.test(l[0].verhalten) && /Luecken-Suche/.test(l[0].verhalten) && l[0].ursachenart==='ausgang-zu-niedrig');
+t('Keine Zahlenkorrektur in der Lehre (kein Pflaster): weder Feld "korrektur" noch Prozentpunkte-Anweisung', l[0].korrektur===undefined && !/Prozentpunkte (hoeher|niedriger)/.test(l[0].lehre) && /nicht von Hand/.test(l[0].lehre) && l[0].schwaeche.richtung===1 && l[0].schwaeche.ausgang===0);
+t('Pruefauftrag nennt die Merkmale der Lage und die Frage nach Gewichtung oder zusaetzlichem Merkmal', l[0].pruefauftrag && l[0].pruefauftrag.merkmale.length===3 && /Gewichtung/.test(l[0].pruefauftrag.frage) && /bewiesener Ersatz/.test(l[0].pruefauftrag.frage));
 t('Lage und Streuung stehen in der Lehre', l[0].lage && Object.keys(l[0].lage.mitte).length===6 && l[0].lage.schwelle===0.6 && l[0].beleg.abDatum===HEUTE);
 // nicht doppelt zaehlen
 var b1b=SF.verarbeiten(g, archiv, extra, stand, HEUTE);
@@ -54,19 +55,29 @@ var p0=SF.pruefen(g, archiv);
 t('Ohne neue Spiele: Urteil offen, Status bleibt Kandidat', p0[0].urteil==='offen' && LH.alle(g).filter(function(x){ return x.nr===nr; })[0].status==='kandidat');
 for(n=0;n<30;n++){ var pp=[0.35+(n%4)*0.02,0.33,0.32-(n%4)*0.02]; archiv.eintraege['n'+n]=spiel(0,200+n,pp,(n%10<7?0:1),'2026-12-0'+(1+n%7),'2026-12-0'+(1+n%7)>'2026-12-07'?'2026-12-07':'2026-12-0'+(1+n%7)); archiv.eintraege['n'+n].erstelltAm='2026-12-08'; }
 var p1=SF.pruefen(g, archiv);
-t('An 30 neuen Spielen in der Lage besser als ohne: Status gilt', p1[0].urteil==='gilt' && p1[0].n===30 && LH.alle(g).filter(function(x){ return x.nr===nr; })[0].status==='gilt');
-var an=SF.anwenden(g, xs(0,9), [0.4,0.3,0.3]);
-t('Gilt: passt die Lage, wirkt die Korrektur (Summe 1, Heimsieg hoeher), Lehre wird genannt', an.angewendet.length===1 && an.p[0]>0.4 && Math.abs(an.p[0]+an.p[1]+an.p[2]-1)<1e-9);
-t('Gilt, aber anderer Fall (Lage B): p bleibt unveraendert', SF.anwenden(g, xs(5,9), [0.4,0.3,0.3]).p[0]===0.4 && SF.anwenden(g, xs(5,9), [0.4,0.3,0.3]).angewendet.length===0);
+t('Schwaeche tritt an 30 neuen Spielen in der Lage wieder auf: Status gilt (bestaetigt)', p1[0].urteil==='gilt' && p1[0].n===30 && LH.alle(g).filter(function(x){ return x.nr===nr; })[0].status==='gilt');
+var an=SF.hinweise(g, xs(0,9));
+t('Gilt und Lage passt: Hinweis bei der Prognose, Lehre wird genannt, Zahl nicht angefasst', an.hinweise.length===1 && /Zahl ist nicht korrigiert/.test(an.hinweise[0].text) && an.hinweise[0].nr===nr && SF.korrigiert===undefined);
+t('Gilt, aber anderer Fall (Lage B): kein Hinweis', SF.hinweise(g, xs(5,9)).hinweise.length===0);
 // Gegenprobe: Lehre, die an neuen Spielen nicht hilft, wird verworfen
 var g2=neuGed(), st2={}, ar2={ eintraege:{ k1:s1 } }; SF.verarbeiten(g2, ar2, extra, st2, HEUTE);
 for(n=0;n<30;n++){ ar2.eintraege['n'+n]=spiel(0,300+n,[0.4+(n%3)*0.01,0.3,0.3-(n%3)*0.01],1+(n%2),'2026-12-05','2026-12-08'); }
 var q=SF.pruefen(g2, ar2);
-t('Hilft die Korrektur an neuen Spielen nicht: verworfen, wirkt nie', q[0].urteil==='verworfen' && SF.anwenden(g2, xs(0,9), [0.4,0.3,0.3]).angewendet.length===0);
+t('Tritt die Schwaeche an neuen Spielen nicht wieder auf: verworfen, nie ein Hinweis', q[0].urteil==='verworfen' && SF.hinweise(g2, xs(0,9)).hinweise.length===0);
 // Zu wenige aehnliche Spiele: keine Lehre, auch bei starker Abweichung
 var g4=neuGed(), ex4=extra.filter(function(z){ return /^B/.test(z.key); }); for(n=0;n<6;n++) ex4.push({ key:'C'+n, x:xs(-5,n), p:[0.3,0.3,0.4], i:0 });
 var b6=SF.verarbeiten(g4, { eintraege:{ k:spiel(-5,50,[0.1,0.35,0.55],0,'2026-11-01','2026-10-30') } }, ex4, {}, HEUTE);
 t('Nur 6 aehnliche Spiele (unter 8): keine Lehre, Fall wird als Einzelfall gezaehlt', b6.neueLehren===0 && b6.einzel===1);
+// Richtung "zu hoch" (sichere Prognose, die zu oft falsch ist): eigene Lehre, Pruefung an neuen Spielen in dieser Richtung
+var ex5=extra.filter(function(z){ return /^B/.test(z.key); }); for(n=0;n<40;n++) ex5.push({ key:'D'+n, x:xs(10,n), p:[0.7,0.2,0.1], i:(n%10<4?0:1) });
+var g5=neuGed(), ar5={ eintraege:{ k:spiel(10,60,[0.7,0.2,0.1],1,'2026-11-01','2026-10-30') } };
+SF.verarbeiten(g5, ar5, ex5, {}, HEUTE); var l5=LH.alle(g5).filter(function(x){ return x.quelle==='spiele'; });
+t('Sichere Prognose, die in der Lage zu oft falsch ist: Lehre "sicherheit-zu-hoch", Richtung zu hoch', l5.length===1 && l5[0].ursachenart==='sicherheit-zu-hoch' && l5[0].schwaeche.richtung===-1 && /zu hoch/.test(l5[0].lehre));
+for(n=0;n<30;n++) ar5.eintraege['m'+n]=spiel(10,400+n,[0.7,0.2,0.1],(n%10<4?0:1),'2026-12-05','2026-12-08');
+t('Neue Spiele zeigen wieder zu hohe Sicherheit: Schwaeche bestaetigt (gilt)', SF.pruefen(g5, ar5)[0].urteil==='gilt');
+var g6=neuGed(), ex6=extra.filter(function(z){ return /^B/.test(z.key); }); for(n=0;n<40;n++) ex6.push({ key:'E'+n, x:xs(10,n), p:[0.7,0.2,0.1], i:(n%10<9?0:1) });   /* hier ist Heimsieg eher UNTERschaetzt */
+var b7=SF.verarbeiten(g6, { eintraege:{ k:spiel(10,61,[0.7,0.2,0.1],1,'2026-11-01','2026-10-30') } }, ex6, {}, HEUTE);
+t('Einzelner Fehler "zu sicher", aber aehnliche Spiele zeigen die Gegenrichtung: keine Lehre (kein Zufallsfund in falscher Richtung)', b7.neueLehren===0 && b7.einzel===1);
 // Spiel-Arten werden nicht automatisch befoerdert; eindeutige Core-Fehler schon (gilt nach 3 Belegen)
 var g3=neuGed(); LH.automatisch(g3,'spiel-ueberraschung','a'); LH.automatisch(g3,'spiel-ueberraschung','b'); LH.automatisch(g3,'spiel-ueberraschung','c'); LH.automatisch(g3,'zahl-fremd','a'); LH.automatisch(g3,'zahl-fremd','b');
 t('Weniger als 3 Belege: nichts befoerdert', LH.befoerdern(g3,3).length===0);

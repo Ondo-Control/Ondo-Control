@@ -41,12 +41,12 @@
   }
 
   function lesen(g){ /* neueste Fassung je Nummer, geordnet */ return g.lesen('lehre'); }
-  function zeile(e){ var i=e.inhalt; return { nr:e.id, fehler:i.fehler, ursache:i.ursache, lehre:i.lehre, verhalten:i.verhalten, wenn:woerter(i.wenn), schluessel:i.schluessel||'', quelle:i.quelle, status:i.status, beleg:i.beleg||{}, rueckfaelle:i.rueckfaelle||0, automatisch:!!i.automatisch, lage:i.lage||null, korrektur:i.korrektur||null, beispiele:i.beispiele||[], parameter:i.parameter||'' }; }
+  function zeile(e){ var i=e.inhalt; return { nr:e.id, fehler:i.fehler, ursache:i.ursache, lehre:i.lehre, verhalten:i.verhalten, wenn:woerter(i.wenn), schluessel:i.schluessel||'', quelle:i.quelle, status:i.status, beleg:i.beleg||{}, rueckfaelle:i.rueckfaelle||0, automatisch:!!i.automatisch, lage:i.lage||null, schwaeche:i.schwaeche||null, ursachenart:i.ursachenart||'', pruefauftrag:i.pruefauftrag||null, beispiele:i.beispiele||[], parameter:i.parameter||'' }; }
   function alle(g){ return lesen(g).map(zeile); }
   function inhaltNeu(f){
     ['fehler','ursache','lehre','verhalten'].forEach(function(k){ if(f[k]==null||String(f[k]).trim()==='') throw new Error('Feld fehlt: '+k+' (lehre)'); });
     var q=f.quelle||'core'; if(QUELLEN.indexOf(q)<0) throw new Error('Quelle muss spiele oder core sein');
-    return { fehler:String(f.fehler).trim(), ursache:String(f.ursache).trim(), lehre:String(f.lehre).trim(), verhalten:String(f.verhalten).trim(), wenn:woerter(f.wenn).join('; '), schluessel:norm(f.schluessel||''), quelle:q, status:'kandidat', beleg:{ anzahl:Number(f.anzahl)||1, geprueft:0, differenz:null, z:null }, rueckfaelle:0, automatisch:!!f.automatisch, lage:f.lage||null, korrektur:f.korrektur||null, beispiele:f.beispiele||[], parameter:String(f.parameter||'') };
+    return { fehler:String(f.fehler).trim(), ursache:String(f.ursache).trim(), lehre:String(f.lehre).trim(), verhalten:String(f.verhalten).trim(), wenn:woerter(f.wenn).join('; '), schluessel:norm(f.schluessel||''), quelle:q, status:'kandidat', beleg:{ anzahl:Number(f.anzahl)||1, geprueft:0, differenz:null, z:null }, rueckfaelle:0, automatisch:!!f.automatisch, lage:f.lage||null, schwaeche:f.schwaeche||null, ursachenart:String(f.ursachenart||''), pruefauftrag:f.pruefauftrag||null, beispiele:f.beispiele||[], parameter:String(f.parameter||'') };
   }
   function eintragen(g, f){ return g.schreiben('lehre', inhaltNeu(f||{})); }
   /* Lehre aus Spielen: nur aus sicher bewerteten. Ohne ein sicheres Spiel entsteht nichts. */

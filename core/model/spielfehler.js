@@ -4,12 +4,15 @@
      - Fehlerarten (fest im Code, lehren.js FEHLERARTEN): spiel-ueberraschung, spiel-sicher-falsch, spiel-tore-daneben,
        kalibrierung-band-abweicht, ergebnis-nicht-zuordenbar, prognose-nicht-moeglich.
      - Ein einzelnes Spiel beweist nichts. Darum sucht der Core aehnliche bewertete Spiele (Abstand der Zahlen in Streuungen)
-       und leitet nur dann eine Lehre mit Korrektur ab, wenn die Abweichung dort belegt ist (z >= 1,96, mindestens 8 Spiele).
-     - Die Lehre nennt die Zahlen (Lage), den Parameterstand und die Korrektur; Status zuerst "kandidat".
+       und leitet nur dann eine Lehre (Schwaeche der Logik) ab, wenn die Abweichung dort belegt ist (z >= 1,96, mindestens 8 Spiele).
+     - Die Lehre haelt die LOGIK fest, nicht eine Zahl (Ondo 7.12. 13:01: sonst wuerde die falsche Logik nur versteckt): Fehlerart, die Merkmale,
+       die die Lage ausmachen, die zwei moeglichen Ursachen (Gewichtung in dieser Lage falsch ODER es fehlt eine Information), das Verhalten und
+       einen Pruefauftrag an die Luecken-Suche. Zahlen stehen nur als Beleg (wie viele Spiele, z-Wert). Die Prognose wird nie von Hand verschoben.
      - Kommt eine aehnliche Lage wieder, prueft der Core, ob die Zahlen passen oder ob es ein ganz anderer Fall ist.
        Passt sie und der Fehler ist gleich, meldet er "moegliches Muster"; ein anderer Ausgang in dieser Lage zaehlt als Gegenbeleg.
-     - Wirken darf die Korrektur erst, wenn sie an neuen Spielen (nach dem Anlegen der Lehre) besser war als ohne
-       (lehren.js pruefenAnNeuen: mindestens 20 Spiele, z nach Sicherheitsstufe). Alles andere bleibt Kandidat.
+     - "gilt" heisst: Die Schwaeche ist an neuen Spielen (nach dem Anlegen der Lehre) in derselben Richtung wieder aufgetreten
+       (lehren.js pruefenAnNeuen: mindestens 20 Spiele, z nach Sicherheitsstufe). Dann weist der Core bei jeder Prognose in dieser Lage darauf hin.
+       Behoben ist die Schwaeche damit nicht: das Modell aendert nur ein BEWIESENER Ersatz der Luecken-Suche.
    Reine Funktionen: keine Uhr (heute kommt vom Aufrufer), kein Netz, deterministisch.
    =================================================================================== */
 (function(wurzel, fabrik){
@@ -17,13 +20,13 @@
   else wurzel.OndoSpielfehler=fabrik(wurzel.OndoLehren);
 })(this, function(LH){
   var AUSG=['Heimsieg','Remis','Auswaertssieg'];
-  var K={ UEBERRASCHUNG:0.20, SICHER:0.60, TORE:2.5, BAND_PUNKTE:10, BAND_MIN:30, OFFEN_TAGE:7, AEHNLICH:0.6, MIN_NACHBARN:8, Z_LEHRE:1.96, DAEMPFUNG:20 };
+  var K={ UEBERRASCHUNG:0.20, SICHER:0.60, TORE:2.5, BAND_PUNKTE:10, BAND_MIN:30, OFFEN_TAGE:7, AEHNLICH:0.6, MIN_NACHBARN:8, Z_LEHRE:1.96, KATEGORIEN_MAX:4 };
   function r3(x){ return Math.round(x*1000)/1000; }
   function de(x, st){ return (Math.round(x*Math.pow(10,st||1))/Math.pow(10,st||1)).toString().replace('.',','); }
   function tageDazu(d,n){ var x=new Date(d+'T00:00:00Z'); x.setUTCDate(x.getUTCDate()+n); return x.toISOString().slice(0,10); }
   function ausgangIndex(e){ return e&&e.ergebnis?AUSG.indexOf(e.ergebnis.ausgang):-1; }
   function argmax(p){ return p[0]>=p[1]&&p[0]>=p[2]?0:(p[2]>=p[1]?2:1); }
-  function pBasis(e){ return e.pRoh||e.p; }                    /* Prognose ohne Lehre (falls eine Lehre schon eingerechnet wurde) */
+  function pBasis(e){ return e.p; }                            /* die Prognose bleibt immer unverschoben (keine Zahlenkorrektur) */
 
   /* Pool: bewertete Archivspiele mit Zahlen (x) plus optional weitere bewertete Spiele { key, x, p, i } (z. B. Pruefspiele). */
   function pool(archiv, extra){
@@ -41,10 +44,13 @@
     var sum=0, n=0; Object.keys(sd||{}).forEach(function(k){ if(typeof a[k]==='number'&&typeof b[k]==='number'){ sum+=Math.abs(a[k]-b[k])/sd[k]; n++; } });
     return n>=5?sum/n:Infinity;
   }
-  function hervor(x, st){   /* die drei Zahlen, die am weitesten vom Durchschnitt abweichen */
+  /* die drei Merkmale, die diese Lage am staerksten vom Durchschnitt unterscheiden (nur Namen und Richtung, keine Rezeptzahlen) */
+  function merkmale(x, st){
     return Object.keys(st.streuung).filter(function(k){ return typeof x[k]==='number'; }).map(function(k){ return { k:k, z:(x[k]-st.mittel[k])/st.streuung[k] }; })
-      .sort(function(a,b){ return Math.abs(b.z)-Math.abs(a.z); }).slice(0,3).map(function(o){ return o.k+' '+(o.z>=0?'+':'')+de(o.z,1)+' Streuungen (Wert '+de(x[o.k],2)+')'; }).join('; ');
+      .sort(function(a,b){ return Math.abs(b.z)-Math.abs(a.z); }).slice(0,3).map(function(o){ return { name:o.k, richtung:o.z>=0?'hoch':'niedrig' }; });
   }
+  function hervor(x, st){ return merkmale(x, st).map(function(m){ return m.name+' '+m.richtung; }).join(', '); }
+  function kategorien(ms){ var KA=require('./fehleranalyse.js').KANDIDATEN, o=[]; ms.forEach(function(m){ var c=KA[m.name]; if(c&&o.indexOf(c)<0) o.push(c); }); return o.slice(0,K.KATEGORIEN_MAX); }
 
   /* Welche Fehlerarten treffen auf dieses bewertete Spiel zu? (nur Messung, kein Urteil) */
   function erkennen(e){
@@ -55,41 +61,38 @@
     if(e.erwTore && e.ergebnis.tore){ var t2=e.ergebnis.tore.split(':'), ist=Number(t2[0])+Number(t2[1]), soll=Number(e.erwTore.heim)+Number(e.erwTore.gast); if(isFinite(ist)&&isFinite(soll)&&Math.abs(ist-soll)>=K.TORE) arten.push('spiel-tore-daneben'); }
     return arten;
   }
-  /* Der Fall, an dem eine Lehre mit Korrektur ansetzt: Ausgang i und die Richtung (+1: ich war zu niedrig, -1: ich war zu hoch). */
+  /* Der Fall, an dem eine Lehre ansetzt: Ausgang i und die Richtung (+1: ich war zu niedrig, -1: ich war zu hoch). */
   function fall(art, e){ var p=pBasis(e), i=ausgangIndex(e); if(art==='spiel-ueberraschung') return { i:i, richtung:1 }; if(art==='spiel-sicher-falsch') return { i:argmax(p), richtung:-1 }; return null; }
 
   function statistik(pl, x, sd, i, ohneKey){
     var n=0, sp=0, sa=0, v=0; pl.forEach(function(z){ if(z.key===ohneKey) return; if(abstand(x, z.x, sd)>K.AEHNLICH) return; n++; sp+=z.p[i]; sa+=(z.i===i?1:0); v+=z.p[i]*(1-z.p[i]); });
-    var diff=sa-sp; return { n:n, behauptet:n?sp/n:null, echt:n?sa/n:null, z:v>0?diff/Math.sqrt(v):0, delta:n?(diff/n)*n/(n+K.DAEMPFUNG):0 };
+    var diff=sa-sp; return { n:n, behauptet:n?sp/n:null, echt:n?sa/n:null, z:v>0?diff/Math.sqrt(v):0, richtung:diff>0?1:(diff<0?-1:0) };
   }
-  function korrigiert(p, i, delta){
-    var q=p.slice(), neu=Math.min(0.97, Math.max(0.01, p[i]+delta)), rest=1-neu, andere=0; for(var j=0;j<3;j++) if(j!==i) andere+=p[j];
-    for(var j2=0;j2<3;j2++) q[j2]= j2===i?neu:(andere>0?p[j2]*rest/andere:rest/2);
-    return q;
-  }
-  function brier(p, i){ var s=0; for(var j=0;j<3;j++) s+=Math.pow(p[j]-(j===i?1:0),2); return s; }
 
-  function lehrenMitLage(g){ return LH.alle(g).filter(function(l){ return l.quelle==='spiele' && l.lage && l.korrektur && l.status!=='verworfen'; }); }
+  function lehrenMitLage(g){ return LH.alle(g).filter(function(l){ return l.quelle==='spiele' && l.lage && l.schwaeche && l.status!=='verworfen'; }); }
   function runden(x){ var o={}; Object.keys(x).forEach(function(k){ if(typeof x[k]==='number') o[k]=r3(x[k]); }); return o; }
 
   function neueLehre(g, key, e, art, pl, st, heute){
     var f=fall(art, e); if(!f) return null;
     var s=statistik(pl, e.x, st.streuung, f.i, key);
-    if(s.n<K.MIN_NACHBARN || Math.abs(s.z)<K.Z_LEHRE || (s.delta>0?1:-1)!==f.richtung) return { grund:'keine belegte Abweichung (aehnliche Spiele: '+s.n+', z='+de(s.z,2)+')' };
-    var a=AUSG[f.i], pc=Math.round(pBasis(e)[f.i]*100), d=Math.abs(s.delta), dpp=de(d*100,1);
-    var mitte=runden(e.x), spiel=e.heim+' gegen '+e.gast+' ('+e.liga+', '+e.datum+')';
+    if(s.n<K.MIN_NACHBARN || Math.abs(s.z)<K.Z_LEHRE || s.richtung!==f.richtung) return { grund:'keine belegte Abweichung (aehnliche Spiele: '+s.n+', z='+de(s.z,2)+')' };
+    var a=AUSG[f.i], pc=Math.round(pBasis(e)[f.i]*100), zu=f.richtung>0?'zu niedrig':'zu hoch', ms=merkmale(e.x, st), kat=kategorien(ms), mtxt=ms.map(function(m){ return m.name+' '+m.richtung; }).join(', ');
+    var ursachenart=f.richtung>0?'ausgang-zu-niedrig':'sicherheit-zu-hoch';
+    var spiel=e.heim+' gegen '+e.gast+' ('+e.liga+', '+e.datum+')';
     var neu=LH.ausSpielen(g, {
-      fehler:'Ich habe das Spiel '+spiel+' aus den Zahlen ('+hervor(e.x, st)+') und dem Parameterstand "'+(e.lagenStand||'unbekannt')+'" falsch eingeschaetzt: '+a+' hatte bei mir '+pc+' Prozent'+(f.richtung>0?', trat aber ein':', ich war mir sicher, und es kam anders')+'.',
-      ursache:'In '+s.n+' aehnlichen bewerteten Spielen lag mein Wert fuer '+a+' im Schnitt bei '+de(s.behauptet*100,1)+' Prozent, tatsaechlich trat er in '+de(s.echt*100,1)+' Prozent ein (z='+de(s.z,2)+'). In dieser Lage fehlt mir Information, oder meine Gewichte sind verschoben.',
-      lehre:'Nach Pruefung der Ergebnisse gilt fuer aehnliche Situationen: '+a+' um '+dpp+' Prozentpunkte '+(f.richtung>0?'hoeher':'niedriger')+' ansetzen. Zahlen AA = Lage wie oben (Abstand hoechstens '+de(K.AEHNLICH,1)+' Streuungen), Parameter BB = Korrektur '+(f.richtung>0?'+':'-')+dpp+' Punkte auf '+a+'.',
-      verhalten:'Kommt eine aehnliche Situation, pruefe ich zuerst sorgfaeltig, ob die Zahlen zu dieser Lage passen oder ob es ein ganz anderer Fall ist. Passt sie wieder, melde ich: moegliches Muster. Die Korrektur wirkt erst, wenn sie an mindestens 20 neuen Spielen besser war als ohne.',
+      fehler:'Ich habe das Spiel '+spiel+' falsch eingeschaetzt: '+a+' hatte bei mir '+pc+' Prozent'+(f.richtung>0?', trat aber ein':', ich war mir sicher, und es kam anders')+'. Die Lage war gekennzeichnet durch: '+mtxt+'. Parameterstand: "'+(e.lagenStand||'unbekannt')+'".',
+      ursache:'In '+s.n+' aehnlichen bewerteten Spielen lag ich beim Ausgang '+a+' in dieselbe Richtung daneben (zu '+(f.richtung>0?'niedrig':'hoch')+', z='+de(s.z,2)+'). Das ist mehr als Zufall und deutet auf eine falsche Logik in dieser Lage. Aus den Zahlen allein kann ich zwei Ursachen nicht trennen: (1) Meine Gewichtung der Merkmale '+ms.map(function(m){ return m.name; }).join(', ')+' stimmt in dieser Lage nicht (Zusammenspiel), oder (2) mir fehlt eine Information, die diese Lage unterscheidet'+(kat.length?' (Kategorien: '+kat.join(', ')+')':'')+'.',
+      lehre:'In Lagen mit diesen Merkmalen schaetze ich '+a+' systematisch '+zu+' ein. Ich behandle das als Schwaeche meiner Logik. Ich verschiebe die Prognose dafuer nicht von Hand, denn ein Zahlenpflaster wuerde die falsche Logik nur verstecken.',
+      verhalten:'Kommt eine aehnliche Situation, pruefe ich zuerst sorgfaeltig, ob die Merkmale zu dieser Lage passen oder ob es ein ganz anderer Fall ist. Passt sie wieder, melde ich: moegliches Muster. Ist die Schwaeche an neuen Spielen bestaetigt, weise ich bei jeder Prognose in dieser Lage darauf hin. Die Ursache kläre ich ueber meine Luecken-Suche (Gewichtung oder fehlende Information); meine Logik aendert nur ein bewiesener Ersatz.'.replace('kläre','klaere'),
       schluessel:'spiel:'+art+':'+key, wenn:'',
-      lage:{ mitte:mitte, schwelle:K.AEHNLICH, streuung:Object.keys(st.streuung).reduce(function(o,k){ o[k]=r3(st.streuung[k]); return o; },{}) },
-      korrektur:{ ausgang:f.i, delta:f.richtung*d, n:s.n, z:r3(s.z) }, beispiele:[key], parameter:e.lagenStand||'', automatisch:true
-    }, pl.filter(function(z){ return abstand(e.x, z.x, st.streuung)<=K.AEHNLICH; }).slice(0,Math.max(1,s.n)).map(function(){ return {}; }));
+      lage:{ mitte:runden(e.x), schwelle:K.AEHNLICH, streuung:Object.keys(st.streuung).reduce(function(o,k){ o[k]=r3(st.streuung[k]); return o; },{}), merkmale:ms },
+      schwaeche:{ ausgang:f.i, richtung:f.richtung, n:s.n, z:r3(s.z), behauptet:r3(s.behauptet), echt:r3(s.echt) }, ursachenart:ursachenart,
+      pruefauftrag:{ merkmale:ms.map(function(m){ return m.name; }), kategorien:kat, frage:'Hilft eine eigene Gewichtung fuer diese Lage (Zusammenspiel der Merkmale) oder ein zusaetzliches Merkmal aus den Kategorien? Nur ein bewiesener Ersatz darf mein Modell aendern.' },
+      beispiele:[key], parameter:e.lagenStand||'', automatisch:true
+    }, new Array(s.n).fill({}));
     var b=Object.assign({}, neu.inhalt.beleg, { abDatum:heute, passt:0, gegen:0, muster:false });
     LH.aendernInhalt(g, neu.id, { beleg:b });
-    return { nr:neu.id, text:'Neue Lehre Nr. '+neu.id+' (Kandidat): '+a+' in aehnlichen Lagen um '+dpp+' Punkte '+(f.richtung>0?'hoeher':'niedriger')+', belegt an '+s.n+' Spielen.' };
+    return { nr:neu.id, text:'Neue Lehre Nr. '+neu.id+' (Kandidat): in Lagen mit '+mtxt+' schaetze ich '+a+' systematisch '+zu+' ein, belegt an '+s.n+' Spielen. Ursache offen: Gewichtung oder fehlende Information.' };
   }
 
   /* Hauptlauf: neue bewertete Spiele mit Zahlen durchgehen. stand = { verarbeitet:{key:1}, band:{bandKey:n} } wird veraendert und gehoert dem Aufrufer.
@@ -107,7 +110,7 @@
         if(f && e.x){
           lehrenMitLage(g).forEach(function(l){
             var a=abstand(e.x, l.lage.mitte, l.lage.streuung); if(a>(l.lage.schwelle||K.AEHNLICH)) return;
-            if(l.korrektur.ausgang===f.i && Math.sign(l.korrektur.delta)===f.richtung) treffer={ l:l, a:a }; else gegen={ l:l, a:a };
+            if(l.schwaeche.ausgang===f.i && l.schwaeche.richtung===f.richtung) treffer={ l:l, a:a }; else gegen={ l:l, a:a };
           });
         }
         if(treffer){
@@ -146,29 +149,31 @@
     return n;
   }
 
-  /* Pruefung an NEUEN Spielen: nur Archivspiele, die nach dem Anlegen der Lehre abgelegt wurden und in ihrer Lage liegen. Setzt Status ueber lehren.js. */
+  /* Pruefung an NEUEN Spielen: Tritt die Schwaeche dort wieder auf? Nur Archivspiele, die nach dem Anlegen der Lehre abgelegt wurden und in ihrer Lage liegen.
+     Mass je Spiel: Abweichung des Ausgangs (eingetreten minus vorhergesagt) in Richtung der Schwaeche. "gilt" = Schwaeche bestaetigt, "verworfen" = nicht wieder aufgetreten. */
   function pruefen(g, archiv){
     var aus=[];
     lehrenMitLage(g).forEach(function(l){
       var ab=l.beleg.abDatum||''; var ev=[];
       Object.keys(archiv.eintraege).forEach(function(k){ var e=archiv.eintraege[k], i=ausgangIndex(e); if(i<0||!e.x||!(e.erstelltAm>ab)) return;
         if(abstand(e.x, l.lage.mitte, l.lage.streuung)>(l.lage.schwelle||K.AEHNLICH)) return;
-        var p=pBasis(e); ev.push({ lage:true, sicher:true, fehlerOhne:brier(p,i), fehlerMit:brier(korrigiert(p, l.korrektur.ausgang, l.korrektur.delta), i) }); });
+        var p=pBasis(e), d=l.schwaeche.richtung*((i===l.schwaeche.ausgang?1:0)-p[l.schwaeche.ausgang]);
+        ev.push({ lage:true, sicher:true, fehlerOhne:d, fehlerMit:0 }); });
       var vorher=l.status, r=LH.pruefenAnNeuen(g, l.nr, ev);
       aus.push({ nr:l.nr, vorher:vorher, urteil:r.urteil, n:r.n, differenz:r.differenz, hinweis:r.hinweis });
     });
     return aus;
   }
-  /* Beim Rechnen einer neuen Prognose: nur Lehren mit Status "gilt" wirken, und nur wenn die Zahlen zur Lage passen. Sonst bleibt p unveraendert. */
-  function anwenden(g, x, p){
-    var q=p, ang=[], ande=[];
+  /* Beim Rechnen einer neuen Prognose: p bleibt UNVERAENDERT. Bei Lehren mit Status "gilt" (Schwaeche bestaetigt), deren Lage passt, kommt ein Hinweis zur Prognose. */
+  function hinweise(g, x){
+    var h=[], ande=[];
     lehrenMitLage(g).forEach(function(l){
       var a=abstand(x, l.lage.mitte, l.lage.streuung);
       if(a>(l.lage.schwelle||K.AEHNLICH)) return;
-      if(l.status==='gilt'){ q=korrigiert(q, l.korrektur.ausgang, l.korrektur.delta); ang.push({ nr:l.nr, delta:l.korrektur.delta, ausgang:AUSG[l.korrektur.ausgang], abstand:r3(a) }); }
+      if(l.status==='gilt') h.push({ nr:l.nr, ausgang:AUSG[l.schwaeche.ausgang], richtung:l.schwaeche.richtung, abstand:r3(a), text:'Lage mit bestaetigter Schwaeche (Lehre Nr. '+l.nr+'): '+AUSG[l.schwaeche.ausgang]+' schaetze ich hier systematisch '+(l.schwaeche.richtung>0?'zu niedrig':'zu hoch')+' ein. Die Zahl ist nicht korrigiert.' });
       else ande.push({ nr:l.nr, status:l.status, abstand:r3(a) });
     });
-    return { p:q, angewendet:ang, nurKandidat:ande };
+    return { hinweise:h, nurKandidat:ande };
   }
-  return { K:K, AUSG:AUSG, pool:pool, streuung:streuung, abstand:abstand, erkennen:erkennen, statistik:statistik, korrigiert:korrigiert, verarbeiten:verarbeiten, ohnePrognose:ohnePrognose, pruefen:pruefen, anwenden:anwenden, hervor:hervor };
+  return { K:K, AUSG:AUSG, pool:pool, streuung:streuung, abstand:abstand, erkennen:erkennen, statistik:statistik, verarbeiten:verarbeiten, ohnePrognose:ohnePrognose, pruefen:pruefen, hinweise:hinweise, hervor:hervor, merkmale:merkmale };
 });

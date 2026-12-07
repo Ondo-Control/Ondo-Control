@@ -53,15 +53,13 @@ function prognose(opt){
     var x=zk&&zk[i]?zk[i].x:LA.GRUNDVORHERSAGE.merkmale(v.p);
     var q=LA.vorhersageMitFallback(lsMit, lsOhne, x, {});      /* keine Aufstellung vorhanden -> Rueckfall */
     if(nlEingesetzt && /Rueckfall/.test(q.quelle)) q={ p:NLM.vorhersageNetz(nlProd, x), quelle:q.quelle+' (nichtlineares Netz)' };
-    var p=q.p, pRoh=null, lehreAng=null;
-    if(opt.spielLehren){   /* Lehren aus Spielen wirken nur mit Status "gilt" und nur, wenn die Zahlen zur Lage passen (spielfehler.js) */
-      var an=require('./spielfehler.js').anwenden(opt.spielLehren, x, p);
-      if(an.angewendet.length){ pRoh=p; p=an.p; lehreAng=an.angewendet; }
+    var p=q.p, schwaechen=null;
+    if(opt.spielLehren){   /* Lehren aus Spielen aendern die Zahl NIE (kein Pflaster); bei bestaetigter Schwaeche in dieser Lage steht ein Hinweis dabei (spielfehler.js) */
+      var hw=require('./spielfehler.js').hinweise(opt.spielLehren, x); if(hw.hinweise.length) schwaechen=hw.hinweise;
     }
     var tipp=p[0]>=p[1]&&p[0]>=p[2]?'Heimsieg':(p[2]>=p[1]?'Auswaertssieg':'Remis');
     eintrag.prognose={ heimsieg:r3(p[0]), remis:r3(p[1]), auswaertssieg:r3(p[2]) };
-    if(pRoh) eintrag.pRoh=[r3(pRoh[0]),r3(pRoh[1]),r3(pRoh[2])];
-    if(lehreAng) eintrag.lehren=lehreAng;
+    if(schwaechen) eintrag.schwaechen=schwaechen;
     eintrag.x=Object.keys(x).reduce(function(o,k){ if(typeof x[k]==='number'&&isFinite(x[k])) o[k]=Math.round(x[k]*1000)/1000; return o; },{});   /* die Zahlen der Lage, damit ein Fehler spaeter zugeordnet werden kann */
     eintrag.tipp=tipp; eintrag.erwarteteTore={ heim:r3(v.lh), gast:r3(v.la) }; eintrag.haeufigsteTorfolge=haeufigstes(v.lh, v.la);
     eintrag.modell={ lagenStand:lagenStand, merkmale:zk?'fuer kommende Spiele berechnet':'nur K6', quelle:q.quelle, belastbar:v.belastbar, hinweis:v.belastbar?'':v.grund };

@@ -30,7 +30,7 @@ var lehren=LH.alle(g), arten={};
 lehren.forEach(function(l){ if(l.automatisch && /^auto:/.test(l.schluessel)) arten[l.schluessel.slice(5)]={ anzahl:l.beleg.anzahl, status:l.status, rueckfaelle:l.rueckfaelle }; });
 var bericht={ schema:1, stand:heute, archivSpiele:Object.keys(archiv.eintraege).length, mitZahlen:Object.keys(archiv.eintraege).filter(function(k){ return archiv.eintraege[k].x; }).length, poolPruefspiele:extra.length,
   neu:ber, ohnePrognoseNeu:nOhne, pruefung:pr, befoerdert:bef, fehlerarten:arten,
-  lehrenAusSpielen:lehren.filter(function(l){ return l.quelle==='spiele'; }).map(function(l){ return { nr:l.nr, status:l.status, ausgang:SF.AUSG[l.korrektur.ausgang], delta:l.korrektur.delta, n:l.korrektur.n, passt:l.beleg.passt, gegen:l.beleg.gegen, geprueft:l.beleg.geprueft, urteil:l.beleg.urteil||null }; }) };
+  lehrenAusSpielen:lehren.filter(function(l){ return l.quelle==='spiele'; }).map(function(l){ return { nr:l.nr, status:l.status, ausgang:SF.AUSG[l.schwaeche.ausgang], richtung:l.schwaeche.richtung, ursachenart:l.ursachenart, merkmale:(l.lage&&l.lage.merkmale)||[], pruefauftrag:l.pruefauftrag, n:l.schwaeche.n, z:l.schwaeche.z, passt:l.beleg.passt, gegen:l.beleg.gegen, geprueft:l.beleg.geprueft, urteil:l.beleg.urteil||null }; }) };
 fs.writeFileSync(stf, JSON.stringify(stand)+'\n'); fs.writeFileSync(path.join(gen,'spielfehler_bericht.json'), JSON.stringify(bericht,null,1)+'\n');
 var pruef=g.pruefen();
 console.log('Spielfehler '+heute+': Fehler '+ber.fehler+' (Einzelfaelle '+ber.einzel+', neue Lehren '+ber.neueLehren+', Muster '+ber.muster+', Gegenbelege '+ber.gegen+'), ohne Prognose '+nOhne+', Lehren aus Spielen '+bericht.lehrenAusSpielen.length+', befoerdert '+bef.length+', Kette '+(pruef.ok?'sauber':'ABWEICHUNG'));
