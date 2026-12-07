@@ -10,7 +10,7 @@
    =================================================================================== */
 var LA=require('./lagen.js'), FM=require('./fachmodul.js').aktiv();
 var KANDIDATEN={
-  dPpg3:'Form', dPpg5:'Form', dPpg10:'Form', dGd5:'Form', dGd10:'Form', dOrt:'Heim-/Auswaertsstaerke', dRuhe:'Terminlast (Pausen)', dSaisonPpg:'Saisonstand', dSaisonGd:'Saisonstand',
+  dFormExtrem:'Form',dFormSchrumpf:'Form',dPpg3:'Form', dPpg5:'Form', dPpg10:'Form', dGd5:'Form', dGd10:'Form', dOrt:'Heim-/Auswaertsstaerke', dRuhe:'Terminlast (Pausen)', dSaisonPpg:'Saisonstand', dSaisonGd:'Saisonstand',
   dElo:'Staerke', tempo10:'Torniveau', dSerieU:'Serien', dSerieS:'Serien', dLast7:'Terminlast', dLast14:'Terminlast', dLast21:'Terminlast', dGf10:'Angriff/Abwehr', dGa10:'Angriff/Abwehr',
   dDuell:'Direkte Duelle', saisonFortschritt:'Saisonphase, Motivation (Tabellenlage)', dEuLast7:'Terminlast mit Europapokal', dEuLast14:'Terminlast mit Europapokal', dEuLast21:'Terminlast mit Europapokal', dEuRuhe:'Terminlast mit Europapokal', dEu14:'Terminlast mit Europapokal',
   dLnStart:'Aufstellung', dLnBest:'Aufstellung', dFehlt:'Ausfaelle', lnH:'Kalibrierung Heimsieg', lnD:'Kalibrierung Remis', lnA:'Kalibrierung Auswaertssieg',

@@ -2,8 +2,8 @@
  "schema": 2,
  "anzahl": {
   "luecke": 31,
-  "wirkt": 13,
-  "nicht-bewiesen": 7
+  "wirkt": 14,
+  "nicht-bewiesen": 6
  },
  "hinweis": "Allgemeine Grundsaetze mit Quellen (Recherche 7.12.2026). Angaben der Quellen gegen Crossref/OpenAlex abgeglichen; den Volltext der Originalarbeiten hat niemand gelesen, die Aussagen stuetzen sich auf Zusammenfassungen. Staerke zeigt, wie gut die Forschung den Grundsatz stuetzt, nicht ob er in meinen Daten wirkt.",
  "eintraege": [
@@ -494,8 +494,8 @@
    "grenzen": "Die bekannte Fluglehrer-Geschichte von Kahneman habe ich nicht belegen koennen.",
    "originalGelesen": false,
    "wirkt": "merkmal",
-   "stand": "nicht-bewiesen",
-   "text": "In meinen Daten nicht bewiesen: Merkmalsgruppe \"Form (Punkte und Tordifferenz letzte 3/5/10 Spiele)\" hat die Huerde 3.46 nicht bestanden. Ich nutze sie nicht fuer die Prognose; das heisst nicht, dass der Grundsatz falsch ist, nur dass ich ihn nicht belegen kann."
+   "stand": "luecke",
+   "text": "Luecke: Merkmalsgruppe \"Rueckkehr zur Mitte (extreme Serien, stark zum Mittelwert gezogene Form)\" ist offen, noch nicht getestet."
   },
   {
    "id": "wis-basisraten",
@@ -1024,9 +1024,9 @@
    ],
    "grenzen": "Eine Studie mit Simulation und einem Datensatz; MacLean u.a. habe ich nur als Angaben geprueft, ohne Zusammenfassung.",
    "originalGelesen": false,
-   "wirkt": "luecke",
-   "stand": "luecke",
-   "text": "Luecke: Der Core rechnet keine Einsatzgroesse nach Kelly (siehe mkt-zufall-koennen)."
+   "wirkt": "gebaut",
+   "stand": "wirkt",
+   "text": "Ich wende ihn schon an: Vorbereitet (wert.js): mit gepruefter Quote rechnet der Core Wert und ein Viertel Kelly als Anteil der Bankroll, bisher nur bei gemeldetem Verlust angezeigt. Nicht gemessen, ob das Gewinn bringt (Rueckrechnung auf alten Spielen braucht die rohen Quoten, die ich nur als faire Anteile habe)."
   },
   {
    "id": "ent-wettmarkt",
@@ -1153,7 +1153,7 @@
    "originalGelesen": false,
    "wirkt": "gebaut",
    "stand": "wirkt",
-   "text": "Ich wende ihn schon an: Meldet Ondo einen Verlust, rechne ich die naechste Wette neu und raete, den Einsatz deswegen nicht zu erhoehen (Empfehlung, keine Sperre). Ob das Geld bringt, ist nicht gemessen."
+   "text": "Ich wende ihn schon an: Meldet Ondo einen Verlust, rechne ich die naechste Wette neu (Wert und Kelly-Anteil, wert.js) und sage, ob sie einen Verlust zurueckholen kann (Empfehlung, keine Sperre). Mit der festen Regel (95 % Markt) liegt der Wert meist unter 1. Ob das Geld bringt, ist nicht gemessen."
   },
   {
    "id": "han-zuviel",

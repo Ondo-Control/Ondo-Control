@@ -234,7 +234,30 @@ jobs:
           node tests/t77_grundwissen.js
           node tests/t78_uneinigkeit.js
           node tests/t79_verlustjagen.js
+          node tests/t80_mitte.js
+          node tests/t81_suche_lauf.js
+          node tests/t82_wert_kelly.js
           node tests/t53_finanzen_angelegt.js
+
+      - name: TipsAudit holen (CC BY 4.0, Rohdatei nur im Lauf, nie im Repo; faellt aus = weiter)
+        continue-on-error: true
+        run: |
+          set -e
+          datei=$(curl -sf "https://huggingface.co/api/datasets/tipsaudit/football-predictions-closing" | python3 -c "import sys,json; s=[x['rfilename'] for x in json.load(sys.stdin).get('siblings',[]) if x['rfilename'].endswith('.csv')]; print(s[0] if s else '')")
+          [ -n "$datei" ] || { echo "Keine CSV im TipsAudit-Datensatz gefunden."; exit 1; }
+          curl -sfL "https://huggingface.co/datasets/tipsaudit/football-predictions-closing/resolve/main/$datei" -o "$RUNNER_TEMP/tipsaudit.csv"
+          echo "TipsAudit: $datei geladen"
+
+      - name: Uneinigkeit Core gegen Markt (nur wenn TipsAudit da ist; schreibt Summenzahlen, keine Rohdaten)
+        continue-on-error: true
+        run: |
+          if [ -f "$RUNNER_TEMP/tipsaudit.csv" ]; then node core/model/markt_kombi.js --ta "$RUNNER_TEMP/tipsaudit.csv"; else echo "Keine TipsAudit-Datei - uebersprungen."; fi
+
+      - name: Quellensuche (Auftraege aus Uneinigkeit und Fehleranalyse; freie Quellen, Hinweise, keine Belege)
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node core/model/suche_lauf.js
 
       - name: Aenderung committen, falls vorhanden
         run: |

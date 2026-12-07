@@ -1,0 +1,55 @@
+/* ===================================================================================
+   ONDO CORE - Lauf der Quellensuche (Ondo 7.12.2026: "Wenn die vorhandenen nicht reichen, muss er neue finden. Dafuer haben wir doch die Suche gebaut").
+   Bisher gab es Luecken-Suche (Stufe 3) und Wissen holen (Stufe 5) nur als Module mit Tests; kein Lauf hat sie gestartet. Dieser Lauf schliesst das:
+   1. Auftraege: aus generated/uneinigkeit.json (Uneinigkeit Core gegen Markt) UND aus generated/luecken.json (Fehleranalyse, bestaetigte Funde). Gibt es
+      sonst nichts, bleibt der Gesamtauftrag "Welche Information kennt der Markt, die dem Core fehlt?" - der Core bleibt nie stehen.
+   2. Suche in den freien Quellen (Zenodo, GitHub, Wikidata, OpenAlex; kostenlos, ohne KI). Alles Gefundene ist ein HINWEIS, kein Beleg.
+   3. Je Hinweis mit maschinell bestaetigter Lizenz (Positivliste) wird die Lizenz auf der Seite selbst nachgelesen (lizenzPruefen).
+   4. Bericht generated/suche.json: was gefunden, was geprueft, was fehlt (kein Schluessel im Bericht). Die AUFNAHME der Daten und der Merkmalsbau mit
+      Pruefung (Zeitpruefung, Huerde) sind der naechste Schritt; er braucht Ondos Ja je Datensatz (Daten kommen ins Repo).
+   Aufruf: node core/model/suche_lauf.js   (Netz noetig; faellt eine Quelle aus, laeuft der Core weiter)
+   =================================================================================== */
+var fs=require('fs'), path=require('path');
+var W=require('./wissen_holen.js'), QL=require('./quellen.js'), UN=require('./uneinigkeit.js'), LA=require('./lagen.js');
+var MAX_AUFTRAEGE=6;
+function lesen(p){ try{ return JSON.parse(fs.readFileSync(p,'utf8')); }catch(e){ return null; } }
+/* Auftraege: Uneinigkeit zuerst, dann bestaetigte Luecken der Fehleranalyse; ohne beides der Gesamtauftrag */
+function auftraege(un, luecken){
+  var a=UN.auftraege(un||{ ausreichend:false });
+  ((luecken&&luecken.funde)||[]).slice(0,3).forEach(function(f){
+    a.push({ schnitt:f.schnitt||f.name||'Luecke', wert:f.wert!=null?f.wert:(f.ergebnis||''), klasse:f.klasse||f.ergebnis||'alle', abweichung:f.abweichung!=null?f.abweichung:(f.abweichungProzentpunkte||0)/100, richtung:f.richtung||'Fehleranalyse: Modell liegt hier systematisch daneben', spiele:f.spiele||f.n||0, spur:'fehleranalyse' });
+  });
+  return a.slice(0,MAX_AUFTRAEGE);
+}
+function ctxFuer(){
+  var bekannt=[]; Object.keys(LA.MERKMALE).forEach(function(g){ LA.MERKMALE[g].forEach(function(n){ bekannt.push(n); }); });
+  return { fachgebiet:'Fussball-Ergebnisse (Heimsieg/Remis/Auswaertssieg)', bekannt:bekannt, suchwoerter:['football','soccer','match'] };
+}
+/* Hinweise ohne Netz bewerten: zaehlen, Lizenz-Pruefung nur wenn seitenText geliefert wird */
+function bericht(auf, erg, lizenzen){
+  var br=erg.hinweise.filter(W.brauchbar);
+  return { schema:1, auftraege:auf.map(function(x){ return { spur:x.spur, schnitt:x.schnitt, wert:x.wert, klasse:x.klasse, spiele:x.spiele }; }),
+    hinweise:erg.hinweise.length, brauchbar:br.length, abgelehnt:erg.abgelehnt.length, fehler:erg.fehler,
+    kandidaten:br.map(function(h){ var l=lizenzen&&lizenzen[h.quelle]; return { name:h.name, quelle:h.quelle, lizenz:h.lizenzBehauptet, lizenzSeite:l?(l.ok?'auf der Seite bestaetigt':l.grund):'nicht geprueft', genanntVon:h.genanntVon, mehrfach:!!h.mehrfach, felder:h.felder }; }),
+    nurLiteratur:erg.hinweise.filter(function(h){ return h.nurLiteratur; }).slice(0,10).map(function(h){ return { name:h.name, quelle:h.quelle }; }),
+    hinweis:'Alles hier ist ein Hinweis, kein Beleg. Ein Datensatz wird erst Merkmal, wenn seine Lizenz auf der Seite steht, er ins Repo aufgenommen ist und das Merkmal die Zeit- und Huerdenpruefung besteht.' };
+}
+function text(b){
+  if(!b) return 'Die Quellensuche ist noch nicht gelaufen.';
+  var s='Ich habe '+b.auftraege.length+' Suchauftraege gestellt (Spuren: '+b.auftraege.map(function(x){ return x.spur; }).filter(function(v,i,a){ return a.indexOf(v)===i; }).join(', ')+') und '+b.hinweise+' Hinweise gefunden, davon '+b.brauchbar+' mit passender Lizenz.';
+  if(b.fehler&&b.fehler.length) s+=' '+b.fehler.length+' Abruf(e) sind ausgefallen.';
+  if(b.kandidaten.length) s+=' Kandidaten: '+b.kandidaten.slice(0,3).map(function(k){ return k.name; }).join('; ')+'.';
+  return s+' Aufnahme und Pruefung als Merkmal sind der naechste Schritt.';
+}
+async function lauf(opt){
+  opt=opt||{}; var hier=opt.hier||path.join(__dirname,'generated'), un=lesen(path.join(hier,'uneinigkeit.json')), lu=lesen(path.join(hier,'luecken.json'));
+  var auf=auftraege(un, lu), beschaffer=opt.beschaffer||QL.alle(opt.holer, process.env.GITHUB_TOKEN);
+  var erg=await W.beschaffen(auf, beschaffer, ctxFuer(), { sparmodus:true, seed:7 });
+  var lizenzen={}, holer=opt.seitenHoler||(async function(u){ var r=await fetch(u,{ headers:{ 'User-Agent':'ondo-control/1.0 (Forschungsprojekt)' } }); if(!r.ok) throw new Error('HTTP '+r.status); return (await r.text()).slice(0,200000); });
+  for(var i=0;i<erg.hinweise.length;i++){ var h=erg.hinweise[i]; if(!W.brauchbar(h)) continue; try{ lizenzen[h.quelle]=W.lizenzPruefen(h, await holer(h.quelle)); }catch(e){ lizenzen[h.quelle]={ ok:false, grund:'Seite nicht lesbar: '+String(e&&e.message||e).slice(0,60) }; } }
+  var b=bericht(auf, erg, lizenzen); b.text=text(b); return b;
+}
+module.exports={ auftraege:auftraege, bericht:bericht, text:text, lauf:lauf };
+if(require.main===module){
+  lauf().then(function(b){ fs.writeFileSync(path.join(__dirname,'generated','suche.json'), JSON.stringify(b,null,1)+'\n'); console.log('Suche: '+b.text); }).catch(function(e){ console.error('Quellensuche fehlgeschlagen: '+(e&&e.message||e)); process.exit(0); });
+}

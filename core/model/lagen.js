@@ -67,6 +67,10 @@ var MERKMALE = {
   /* Fassung v9 (27.11.2026): Trainerwechsel (trainer.json, Wikidata CC0): neuer Trainer seit hoechstens 45 Tagen (1/0) und Amtsdauer (ln(1+Tage)/7),
      Heim minus Gast. Nur wenn die Amtszeit BEIDER Mannschaften am Spieltag bekannt ist, sonst 0 = neutral. Gilt fuer ALLE Spiele. */
   trainer:['dTrNeu','dTrDauer'],
+  /* Fassung v11 (7.12.2026, Ondo: "Rueckkehr zur Mitte"): Die Gruppe form misst nur die Form selbst (kurz gegen lang) und hat die Huerde nicht geschafft.
+     Rueckkehr zur Mitte heisst: EXTREME Serien kehren zurueck. dFormExtrem = Formunterschied der letzten 5 Spiele mal sein Betrag (nur Extreme zaehlen stark),
+     dFormSchrumpf = Formunterschied der letzten 10 Spiele, stark zum Ligamittel gezogen (Vorwissen 10 Spiele statt 3). Beides nur aus Spielen VOR dem Spiel. */
+  mitte:  ['dFormExtrem','dFormSchrumpf'],
   /* Fassung v10 (27.11.2026): Nachrichtenlage je Verein (nachrichten.json, GDELT): Ton, ungewoehnlich viel Berichterstattung, Unruhe-Themen,
      letzte 7 Tage gegen die 8 Wochen davor, Heim minus Gast; nur wenn BEIDE bekannt, sonst 0 = neutral. Nur Summenzahlen, keine Personen. */
   nachrichten:['dNaTon','dNaSpitze','dNaUnruhe'],
@@ -80,7 +84,7 @@ var MERKMALE = {
      Nur fuer abgeschlossene Spiele belegbar; fuer kommende Spiele braeuchte es eine Vorhersage-Quelle (nicht gebaut). */
   wetter: ['regen','wind','temp']
 };
-var GRUPPEN = ['form','ort','ruhe','saison','staerke','tempo','serie','last','angriff','duell','kalender','termin','motiv','reise','wetter','pokal','trainer','nachrichten'];   /* waehlbare Gruppen, alle Spiele */
+var GRUPPEN = ['form','ort','ruhe','saison','staerke','tempo','serie','last','angriff','duell','kalender','termin','motiv','reise','wetter','pokal','trainer','nachrichten','mitte'];   /* waehlbare Gruppen, alle Spiele */
 var GRUPPEN_AUFST = GRUPPEN.concat(['aufst']);                  /* waehlbar nur auf Spielen mit Aufstellungsdaten */
 
 var PRIOR_PPG = 1.4, PRIOR_N = 3, ELO_START = 1500, ELO_K = 20, ELO_HEIM = 60, ELO_STUFE = 80;
@@ -89,6 +93,8 @@ var LAENDER_MITTEL_TORE = 2.7;
 function tage(a, b){ return Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/86400000); }
 function stufe(ligaId){ return Number(String(ligaId).split('.')[1])||1; }
 
+/* Punkte je Spiel, letzte n Eintraege, mit Vorwissen k Spiele beim Ligamittel (stark zur Mitte gezogen) */
+function schrumpf(liste, n, k){ var s=liste.slice(-n), pts=0; s.forEach(function(e){ pts+=e.pts; }); return (pts+PRIOR_PPG*k)/(s.length+k); }
 /* Form ueber die letzten n Eintraege der Liste (neueste zuletzt). */
 function formWert(liste, n){
   var s=liste.slice(-n), pts=0, gd=0;
@@ -188,6 +194,8 @@ function zeilenFuerLand(spiele, par, europa, stadien, wetter, pokal, trainer, na
       dPo7:poOk?zaehleMit([],pH0,r.datum,7)-zaehleMit([],pG0,r.datum,7):0,
       dPo14:poOk?zaehleMit([],pH0,r.datum,14)-zaehleMit([],pG0,r.datum,14):0,
       dPoRuhe:poOk?(ruheMit([],pH0,r.datum)-ruheMit([],pG0,r.datum))/7:0,
+      dFormExtrem:(f5[0].ppg-f5[1].ppg)*Math.abs(f5[0].ppg-f5[1].ppg)/2,
+      dFormSchrumpf:schrumpf(hh,10,10)-schrumpf(hg,10,10),
       dTrNeu:trOk?((trTage(trH)<=45?1:0)-(trTage(trG)<=45?1:0)):0,
       dTrDauer:trOk?(Math.log(1+trTage(trH))-Math.log(1+trTage(trG)))/7:0,
       dNaTon:na.dNaTon, dNaSpitze:na.dNaSpitze, dNaUnruhe:na.dNaUnruhe,

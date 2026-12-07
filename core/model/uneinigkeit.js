@@ -98,4 +98,19 @@ function text(e){
   z.push(e.mitZahlenmerkmalen?'Zahlenmerkmale waren dabei.':'Ohne Zahlenmerkmale der Spiele (nur Bereich, Zeit und Wahrscheinlichkeitsstufen) ist der Suchraum eng.');
   return z.join(' ');
 }
-module.exports={ analysieren:analysieren, text:text };
+/* Ondo 7.12.: "Es reicht nicht, dass er sagt, es gibt nichts weiteres, und stehen bleibt." Aus der Uneinigkeit macht der Core Auftraege fuer die Quellensuche
+   (Format wie Luecken-Suche Stufe 3 -> wissen_holen.anfrage). Reihenfolge: bestaetigte Funde (Markt, Core), Gruppen, in denen der Markt nachweislich recht hatte,
+   die auffaelligsten noch nicht bestaetigten Lagen (Verdacht). Gibt es nichts davon, bleibt IMMER ein Gesamtauftrag: Welche Information kennt der Markt, die mir fehlt? */
+function auftraege(e){
+  var a=[];
+  if(!e || !e.ausreichend){ return [{ schnitt:'Gesamt', wert:'alle Spiele', klasse:'alle', abweichung:0, richtung:'Der Markt prognostiziert nachweislich besser als der Core, dem Core fehlt Information', spiele:0, spur:'gesamt' }]; }
+  function neu(f, spur, richtung){ return { schnitt:f.schnitt, wert:f.ergebnis, klasse:f.ergebnis, abweichung:f.abweichungProzentpunkte/100, richtung:richtung+(f.dimension?'':''), spiele:f.n, spur:spur }; }
+  e.fundeMarkt.forEach(function(f){ a.push(neu(f,'markt-fund','Der Markt liegt hier systematisch daneben; der Core koennte hier etwas wissen, was der Markt nicht einpreist')); });
+  e.fundeCore.forEach(function(f){ a.push(neu(f,'core-fund','Der Core liegt hier systematisch daneben; ihm fehlt Information')); });
+  e.werHatteRecht.filter(function(w){ return w.besser==='Markt'; }).forEach(function(w){ a.push({ schnitt:'Widerspruch Core gegen Markt', wert:'Quartil '+w.quartilWiderspruch, klasse:w.ergebnis, abweichung:0, richtung:'Wenn Core und Markt sich widersprechen, hat der Markt recht: er kennt etwas, was dem Core fehlt', spiele:w.n||0, spur:'markt-recht' }); });
+  e.auffaelligsteCore.slice(0,3).forEach(function(f){ a.push(neu(f,'verdacht-core','Verdacht (nicht bestaetigt): der Core liegt hier eher daneben')); });
+  e.auffaelligsteMarkt.slice(0,3).forEach(function(f){ a.push(neu(f,'verdacht-markt','Verdacht (nicht bestaetigt): der Markt liegt hier eher daneben')); });
+  if(!a.length) a.push({ schnitt:'Gesamt', wert:'alle Spiele', klasse:'alle', abweichung:0, richtung:'Kein einzelner Schnitt bestaetigt, aber der Markt ist im Mittel besser als der Core: dem Core fehlt Information, die nicht an einem einzelnen Schnitt haengt', spiele:e.spiele, spur:'gesamt' });
+  return a.slice(0,8);
+}
+module.exports={ analysieren:analysieren, text:text, auftraege:auftraege };

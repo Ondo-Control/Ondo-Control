@@ -1,8 +1,7 @@
 /* ===================================================================================
    ONDO CORE - Verlustjagen-Empfehlung (Ondo 7.12.2026: "Alles bauen"; der Core soll helfen zu gewinnen, nicht nur Hinweise geben).
    Der Core liest aus dem Gedaechtnis, ob Ondo kurz zuvor einen Verlust gemeldet hat ("Wette Ergebnis: ... | verloren"), und gibt bei einer neuen Wette eine
-   EMPFEHLUNG: Die Chance dieser Wette haengt nicht vom Verlust ab; der Core rechnet sie neu (Vorteil belegt / offen), und der Einsatz soll wegen des Verlusts
-   nicht steigen. Der Core sperrt nichts und aendert den Einsatz nicht; Ondo entscheidet. Kein Netz, keine KI.
+   EMPFEHLUNG: Der Core rechnet die Wette neu (wert.js: Wert und Kelly-Anteil mit gepruefter Quote) und sagt, ob sie einen Verlust zurueckholen kann. Der Core sperrt nichts und aendert den Einsatz nicht; Ondo entscheidet. Kein Netz, keine KI.
    =================================================================================== */
 (function(wurzel, fabrik){
   if(typeof module==='object' && module.exports) module.exports=fabrik(); else wurzel.OndoVerlustjagen=fabrik();
@@ -22,15 +21,17 @@
     });
     return best;
   }
-  /* Empfehlung zu einem Antwort-Vorschlag a ({ einsatz, quoteOffen }). Rueckgabe { hinweis, einsatzEmpfohlen|null, verloren } oder null (kein juengster Verlust). */
-  function empfehlung(g, jetztIso, a){
+  /* Empfehlung zu einem Antwort-Vorschlag a ({ einsatz, quoteOffen }). rechnung = Ergebnis von wert.rechnen (oder null: Spiel/Quote fehlt).
+     Ondo 7.12.: kein Seelen-Rat, sondern Hilfe zum Gewinnen: der Core rechnet die Wette NEU und sagt, ob sie Wert hat und wie gross der Kelly-Anteil waere. */
+  function empfehlung(g, jetztIso, a, rechnung, WT){
     var v=letzterVerlust(g, jetztIso); if(!v) return null;
-    var e=Number(a&&a.einsatz), vorteil=(a&&a.quoteOffen)?'offen (Quote nicht geprueft, ich kann den Wert nicht pruefen)':'nur so gross, wie ich ihn aus Quote und Modell rechne';
-    var t='Du hast vor '+(v.stunden<1?'weniger als einer Stunde':euro(v.stunden)+' Stunden')+' einen Verlust gemeldet. Ich rechne diese Wette neu, unabhaengig davon: der Verlust aendert ihre Chance nicht. Vorteil '+vorteil+'.';
+    var e=Number(a&&a.einsatz), t='Verlust vor '+(v.stunden<1?'weniger als einer Stunde':euro(v.stunden)+' Stunden')+' gemeldet. Die Chance dieser Wette haengt nicht davon ab, darum rechne ich sie neu. ';
+    if(rechnung && WT) t+=WT.text(rechnung);
+    else t+='Ich kann den Wert nicht rechnen: dafuer brauche ich das Spiel (Nummer oder Mannschaft) mit meinem Tipp und eine geprueftes Quote.';
     var emp=null;
-    if(v.einsatz>0 && e>v.einsatz){ emp=v.einsatz; t+=' Mein Rat: Einsatz nicht auf '+euro(e)+' erhoehen, um den Verlust zurueckzuholen, sondern hoechstens '+euro(emp)+' lassen. Zurueckholen geht nur ueber Wetten mit belegtem Vorteil.'; }
-    else t+=' Mein Rat: den Einsatz wegen des Verlusts nicht erhoehen; zurueckholen geht nur ueber Wetten mit belegtem Vorteil. Du entscheidest.';
-    return { hinweis:t, einsatzEmpfohlen:emp, verloren:v };
+    if(rechnung && rechnung.ok && !rechnung.vorteil && e>0) t+=' Einsatz '+euro(e)+' Euro ohne Wert: besser kein Einsatz.';
+    else if(rechnung && rechnung.ok && rechnung.vorteil && e>0 && v.einsatz>0 && e>v.einsatz){ emp=v.einsatz; t+=' Der Einsatz '+euro(e)+' Euro liegt ueber dem verlorenen ('+euro(v.einsatz)+'); der Wert rechtfertigt hoechstens den Kelly-Anteil, nicht den Verlust.'; }
+    return { hinweis:t, einsatzEmpfohlen:emp, verloren:v, wert:rechnung||null };
   }
   return { empfehlung:empfehlung, letzterVerlust:letzterVerlust, FENSTER_STUNDEN:FENSTER_STUNDEN };
 });

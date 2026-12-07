@@ -14,6 +14,7 @@
   var AB=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./askbrain.js'):window.OndoAskBrain;   /* die EINE Tuer zur KI (Architektur Abschnitt 0): nur askbrain.js ruft einen Anbieter auf */
   var FG=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./freigabe.js'):window.OndoFreigabe;   /* Freigabe-Dialog und Zaehlregeln (Architektur Abschnitt 5) */
   var LH=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./lehren.js'):window.OndoLehren;   /* Lehren aus Fehlern (Gedaechtnis-Typ lehre) */
+  var WT=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./wert.js'):window.OndoWert;   /* Wert und Kelly-Anteil mit geprueftem Quote */
   var VJ=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./verlustjagen.js'):window.OndoVerlustjagen;   /* Verlustjagen-Empfehlung: neu rechnen, Einsatz wegen Verlust nicht erhoehen, keine Sperre */
   var QU=(typeof require!=='undefined'&&typeof module!=='undefined')?require('./quoten.js'):window.OndoQuoten;   /* Quoten-Gatter: keine Wettposition ohne geprueftes Quote */
   function wettAktion(x){ return typeof x==='string' && /wett|tipp|setz|platzier|einsatz|kombi/i.test(x); }
@@ -245,7 +246,9 @@
           if(!qg.ok){ a.regelHinweise=(a.regelHinweise||[]).concat(['Quote nicht geprueft ('+qg.grund+'): ob sich das lohnt, kann ich nicht pruefen. Einsatz und Aktion bleiben, der Wert ist offen']); a.quoteOffen=true; fehlerMerken(opt, 'quote-fehlt', qg.grund, bericht, a); }
         }
         if(tt && VJ && opt.gedaechtnis && (Number(a.einsatz)>0 || wettAktion(a.aktion))){
-          var vj=VJ.empfehlung(opt.gedaechtnis, jetztIso(opt), a);
+          var tfv=tippsFuer(text, daten), rech=null;
+          if(tfv.treffer.length===1 && daten.tipps[tfv.treffer[0]] && opt.quote){ try{ rech=WT.rechnen(daten.tipps[tfv.treffer[0]].p, opt.quote, {}); }catch(e){ rech=null; } }
+          var vj=VJ.empfehlung(opt.gedaechtnis, jetztIso(opt), a, rech, WT);
           if(vj){ a.regelHinweise=(a.regelHinweise||[]).concat([vj.hinweis]); a.verlustjagen={ einsatzEmpfohlen:vj.einsatzEmpfohlen, stunden:vj.verloren.stunden }; }
         }
         if(tt && FG && opt.regelwerte && a.einsatz!=null && Number(a.einsatz)>0){   /* Zaehlregeln: Tagesgrenzen aus dem Gedaechtnis, im Code */
