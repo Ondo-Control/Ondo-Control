@@ -16,6 +16,7 @@ var GRUPPEN_INFO={
   motiv:['Motivation: Naehe zu Titel, Europa-Rang, Abstieg aus der Tabelle','Ergebnisdaten (Tabelle)'], reise:['Reise der Gastmannschaft (Entfernung)','Wikidata (CC0), 405 von 428 Stadien'],
   wetter:['Wetter am Spieltag (Regen, Wind, Temperatur)','NASA POWER (offene Daten)'],
   pokal:['Nationale Pokalspiele (DFB-Pokal, FA Cup, EFL Cup, Copa del Rey, Coppa Italia)','OpenFootball (CC0) und Wikipedia, Tage nur aus belegt vollstaendigen Land-Saisons; sonst neutral 0'],
+  pi:['pi-Ratings (Heim- und Auswaertsstaerke in Toren, nach jedem Spiel nachgestellt)','Ergebnisdaten; Constantinou & Fenton 2013'],
   mitte:['Rueckkehr zur Mitte (extreme Serien, stark zum Mittelwert gezogene Form)','Ergebnisdaten'],
   trainer:['Trainerwechsel (neuer Trainer, Amtsdauer)','Wikidata (CC0), Amtszeiten P286; unbekannt = neutral 0'],
   nachrichten:['Nachrichtenlage je Verein (Ton, Menge, Unruhe-Themen)','GDELT (frei), nur Summenzahlen je Verein und Tag; unbekannt = neutral 0']

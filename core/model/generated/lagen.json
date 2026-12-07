@@ -1,8 +1,8 @@
 {
  "schema": 2,
  "stichtag": "2026-08-01",
- "huerde": 3.46,
- "zaehlerVersuche": 55,
+ "huerde": 3.47,
+ "zaehlerVersuche": 61,
  "mengen": [
   {
    "menge": "alle",
@@ -211,6 +211,28 @@
      "standardfehler": 0,
      "z": 0,
      "besteHuerde": false
+    },
+    {
+     "menge": "alle",
+     "schritt": 1,
+     "gruppe": "mitte",
+     "zu": [],
+     "verlustPruefen": 1.0278,
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0,
+     "besteHuerde": false
+    },
+    {
+     "menge": "alle",
+     "schritt": 1,
+     "gruppe": "pi",
+     "zu": [],
+     "verlustPruefen": 1.0278,
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0,
+     "besteHuerde": false
     }
    ],
    "gewaehlt": [],
@@ -297,15 +319,17 @@
      "wetter",
      "pokal",
      "trainer",
-     "nachrichten"
+     "nachrichten",
+     "mitte",
+     "pi"
     ],
     "verlustPruefenLinear": 1.0278,
-    "verlustPruefenNichtlinear": 1.0266,
-    "vorsprung": 0.00125,
-    "standardfehler": 0.00112,
-    "z": 1.12,
+    "verlustPruefenNichtlinear": 1.0278,
+    "vorsprung": 0,
+    "standardfehler": 0,
+    "z": 0,
     "besteHuerde": false,
-    "runde": 27,
+    "runde": 0,
     "spiele": 5928,
     "uebernommen": false
    }
@@ -516,6 +540,28 @@
      "vorsprung": 0,
      "standardfehler": 0,
      "z": 0,
+     "besteHuerde": false
+    },
+    {
+     "menge": "mitAufstellung",
+     "schritt": 1,
+     "gruppe": "mitte",
+     "zu": [],
+     "verlustPruefen": 0.9918,
+     "vorsprung": 0.00006,
+     "standardfehler": 0.00015,
+     "z": 0.36,
+     "besteHuerde": false
+    },
+    {
+     "menge": "mitAufstellung",
+     "schritt": 1,
+     "gruppe": "pi",
+     "zu": [],
+     "verlustPruefen": 0.9918,
+     "vorsprung": 0.00006,
+     "standardfehler": 0.00015,
+     "z": 0.36,
      "besteHuerde": false
     },
     {
@@ -762,6 +808,32 @@
      "standardfehler": 0,
      "z": 0,
      "besteHuerde": false
+    },
+    {
+     "menge": "mitAufstellung",
+     "schritt": 2,
+     "gruppe": "mitte",
+     "zu": [
+      "aufst"
+     ],
+     "verlustPruefen": 0.9801,
+     "vorsprung": 0.00101,
+     "standardfehler": 0.00056,
+     "z": 1.78,
+     "besteHuerde": false
+    },
+    {
+     "menge": "mitAufstellung",
+     "schritt": 2,
+     "gruppe": "pi",
+     "zu": [
+      "aufst"
+     ],
+     "verlustPruefen": 0.9829,
+     "vorsprung": -0.00182,
+     "standardfehler": 0.00058,
+     "z": -3.15,
+     "besteHuerde": false
     }
    ],
    "gewaehlt": [
@@ -883,15 +955,17 @@
      "pokal",
      "trainer",
      "nachrichten",
+     "mitte",
+     "pi",
      "aufst"
     ],
     "verlustPruefenLinear": 0.9811,
-    "verlustPruefenNichtlinear": 0.9835,
-    "vorsprung": -0.0024,
-    "standardfehler": 0.00249,
-    "z": -0.96,
+    "verlustPruefenNichtlinear": 0.9856,
+    "vorsprung": -0.0045,
+    "standardfehler": 0.00269,
+    "z": -1.67,
     "besteHuerde": false,
-    "runde": 24,
+    "runde": 11,
     "spiele": 2168,
     "uebernommen": false
    }

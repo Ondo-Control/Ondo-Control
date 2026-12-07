@@ -4,7 +4,7 @@
      Nur askbrain.js ruft einen Anbieter auf (Test t58).
    - Suchquellen (fuer das Quellen-Register, quellenregister.js): Tavily, Wikipedia. Jede Quelle ist { name, typ, vertrauen, kosten, rolle, holen(frage) -> [{titel,url,text}] }.
    Kein Netz in dieser Datei selbst: senden(url, kopf, koerper) -> geparste JSON-Antwort kommt von aussen (in der Seite fetch, in Tests eine Attrappe).
-   Stand: Google live getestet 3.12.2026 (Modell gemini-3.5-flash-lite, gemini-2.5-flash ist fuer neue Nutzer gesperrt); Groq/OpenRouter-Modellnamen NICHT getestet;
+   Stand: Google live getestet 3.12.2026 (Modell gemini-3.5-flash-lite, gemini-2.5-flash ist fuer neue Nutzer gesperrt); Groq (openai/gpt-oss-20b) und OpenRouter (openrouter/free) laut Diagnose vom 6.12.2026 live ok;
    Browser-Zugriff (CORS) aller drei per Vorabfrage bestaetigt. GitHub Models ist seit 30.7.2026 eingestellt und deshalb entfernt.
    =================================================================================== */
 (function(){

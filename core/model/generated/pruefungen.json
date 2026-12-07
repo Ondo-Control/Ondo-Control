@@ -1,0 +1,17 @@
+{
+ "schema": 1,
+ "ideenGesamt": 192,
+ "huerde": 3.47,
+ "aufnahmeVersuche": 0,
+ "aufgenommen": 0,
+ "kriterien": {
+  "geprueft": 21,
+  "aktiv": 1,
+  "offen": 8,
+  "ohne_quelle": 3
+ },
+ "gewaehlteGruppen": [],
+ "gewichtGelernt": null,
+ "uneinigkeit": null,
+ "text": "Ich habe bisher 192 Ideen geprueft (dazu 0 Versuche mit gefundenen Daten); darum liegt meine Huerde bei z = 3,47. Kriterien: 21 geprueft, 1 aktiv, 8 offen, 3 ohne_quelle. Das Gewicht gegen den Markt wird erst mit der ersten TipsAudit-Messung gelernt."
+}

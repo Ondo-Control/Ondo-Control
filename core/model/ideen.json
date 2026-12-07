@@ -411,6 +411,27 @@
    "geprueftAuf": "laufende Spiele",
    "ergebnis": "siehe markt_bericht.json",
    "art": "formal"
+  },
+  {
+   "nr": 22,
+   "datum": "2026-12-07",
+   "name": "Zwei neue Gruppen: 'mitte' (Rueckkehr zur Mitte: dFormExtrem, dFormSchrumpf) und 'pi' (pi-Ratings nach Constantinou & Fenton 2013: piErw, dPiAlle), beide auf ALLEN Spielen, nur aus Spielen vor dem Spiel. 'mitte' war am 7.12. ohne Eintragung gebaut worden und wird hier nachgetragen, bevor es erstmals gemessen wird. Vorab-Eintragung inkl. Schritt-2-Reserve und Netz.",
+   "namen": [
+    "L-v11-alle-mitte",
+    "L-v11-alle-pi",
+    "L-v11-auf1-mitte",
+    "L-v11-auf1-pi",
+    "L-v11-auf2-mitte",
+    "L-v11-auf2-pi",
+    "L-v11-alle2-mitte",
+    "L-v11-alle2-pi",
+    "NL-alle-v11",
+    "NL-mitAufstellung-v11"
+   ],
+   "versuche": 10,
+   "geprueftAuf": "Pruefsaisons",
+   "ergebnis": "siehe lagen.json",
+   "art": "formal"
   }
  ]
 }

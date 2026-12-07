@@ -71,6 +71,9 @@ var MERKMALE = {
      Rueckkehr zur Mitte heisst: EXTREME Serien kehren zurueck. dFormExtrem = Formunterschied der letzten 5 Spiele mal sein Betrag (nur Extreme zaehlen stark),
      dFormSchrumpf = Formunterschied der letzten 10 Spiele, stark zum Ligamittel gezogen (Vorwissen 10 Spiele statt 3). Beides nur aus Spielen VOR dem Spiel. */
   mitte:  ['dFormExtrem','dFormSchrumpf'],
+  /* pi-Ratings (Constantinou & Fenton 2013, Journal of Quantitative Analysis in Sports; Ondo 7.12.: Idee aus der Tiefenrecherche): je Mannschaft eine Heim- und eine Auswaertsstaerke in Toren,
+     nach jedem Spiel aus dem Fehler der erwarteten Tordifferenz nachgestellt (lambda 0,06, gamma 0,6). piErw = erwartete Tordifferenz Heim gegen Gast, dPiAlle = Staerkeunterschied ueber beide Ratings. */
+  pi:     ['piErw','dPiAlle'],
   /* Fassung v10 (27.11.2026): Nachrichtenlage je Verein (nachrichten.json, GDELT): Ton, ungewoehnlich viel Berichterstattung, Unruhe-Themen,
      letzte 7 Tage gegen die 8 Wochen davor, Heim minus Gast; nur wenn BEIDE bekannt, sonst 0 = neutral. Nur Summenzahlen, keine Personen. */
   nachrichten:['dNaTon','dNaSpitze','dNaUnruhe'],
@@ -84,9 +87,12 @@ var MERKMALE = {
      Nur fuer abgeschlossene Spiele belegbar; fuer kommende Spiele braeuchte es eine Vorhersage-Quelle (nicht gebaut). */
   wetter: ['regen','wind','temp']
 };
-var GRUPPEN = ['form','ort','ruhe','saison','staerke','tempo','serie','last','angriff','duell','kalender','termin','motiv','reise','wetter','pokal','trainer','nachrichten','mitte'];   /* waehlbare Gruppen, alle Spiele */
+var GRUPPEN = ['form','ort','ruhe','saison','staerke','tempo','serie','last','angriff','duell','kalender','termin','motiv','reise','wetter','pokal','trainer','nachrichten','mitte','pi'];   /* waehlbare Gruppen, alle Spiele */
 var GRUPPEN_AUFST = GRUPPEN.concat(['aufst']);                  /* waehlbar nur auf Spielen mit Aufstellungsdaten */
 
+/* pi-Ratings: Rating R in Einheiten, erwartete Tore g(R) = Vorzeichen * (10^(|R|/3) - 1) */
+var PI_LAMBDA = 0.06, PI_GAMMA = 0.6;
+function piTore(R){ return (R<0?-1:1)*(Math.pow(10,Math.abs(R)/3)-1); }
 var PRIOR_PPG = 1.4, PRIOR_N = 3, ELO_START = 1500, ELO_K = 20, ELO_HEIM = 60, ELO_STUFE = 80;
 var LAENDER_MITTEL_TORE = 2.7;
 
@@ -132,7 +138,7 @@ function wetterWerte(wetter, H, datum){
   return { regen:Math.min(30,w[0])/10, wind:w[2]/10, temp:(w[1]-15)/10 };
 }
 function zeilenFuerLand(spiele, par, europa, stadien, wetter, pokal, trainer, nachrichten){
-  var z=M.neuerZustand(), hist={}, elo={}, ligaVon={}, saison={}, ligaTeams={}, duelle={}, zeilen=[], nachher=[], tag=null;
+  var z=M.neuerZustand(), hist={}, elo={}, pi={}, ligaVon={}, saison={}, ligaTeams={}, duelle={}, zeilen=[], nachher=[], tag=null;
   /* Alle Spiele EINES Kalendertags werden mit demselben Stand vom Vortag vorhergesagt; erst wenn der Tag zu Ende ist,
      gehen ihre Ergebnisse in Staerken, Form, Elo und Ligawerte ein (kein Spiel nutzt das Ergebnis eines Spiels desselben Tags). */
   function tagAbschliessen(){ nachher.forEach(function(f){ f(); }); nachher=[]; }
@@ -170,7 +176,9 @@ function zeilenFuerLand(spiele, par, europa, stadien, wetter, pokal, trainer, na
     var poOk=!!(pokal&&pokal.abgedeckt&&String(r.liga).split('.')[1]==='1'&&(pokal.abgedeckt[String(r.liga).split('.')[0]]||{})[r.saison]);
     var pk=H<G?H+'|'+G:G+'|'+H, dl=(duelle[pk]||[]).slice(-5), dp=0;
     dl.forEach(function(e){ dp+=(e.a===H?e.pa:e.pg); });
+    var piH=pi[H]||(pi[H]={ h:0, a:0 }), piG=pi[G]||(pi[G]={ h:0, a:0 }), piE=piTore(piH.h)-piTore(piG.a);
     var x=Object.assign(GRUNDVORHERSAGE.merkmale(v.p), {
+      piErw:piE/2, dPiAlle:((piH.h+piH.a)/2-(piG.h+piG.a)/2)/3,
       dPpg3:f3[0].ppg-f3[1].ppg, dPpg5:f5[0].ppg-f5[1].ppg, dPpg10:f10[0].ppg-f10[1].ppg,
       dGd5:f5[0].gd-f5[1].gd, dGd10:f10[0].gd-f10[1].gd,
       dOrt:oh.ppg-og.ppg,
@@ -216,6 +224,8 @@ function zeilenFuerLand(spiele, par, europa, stadien, wetter, pokal, trainer, na
     var erw=1/(1+Math.pow(10, -((elo[H]+ELO_HEIM)-elo[G])/400)), ist=r.th>r.tg?1:r.th===r.tg?0.5:0;
     var marge=Math.min(3, Math.abs(r.th-r.tg)), mult=marge<=1?1:marge===2?1.5:1.75;
     var dlt=ELO_K*mult*(ist-erw); elo[H]+=dlt; elo[G]-=dlt;
+    var fehlPi=Math.max(-4,Math.min(4,r.th-r.tg))-piE, dPi=PI_LAMBDA*3*Math.log10(1+Math.abs(fehlPi))*(fehlPi<0?-1:1);
+    piH.h+=dPi; piH.a+=PI_GAMMA*dPi; piG.a-=dPi; piG.h-=PI_GAMMA*dPi;
     });
   });
   tagAbschliessen();

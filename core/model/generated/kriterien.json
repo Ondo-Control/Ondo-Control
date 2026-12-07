@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "huerde": 3.46,
- "zaehlerVersuche": 55,
+ "huerde": 3.47,
+ "zaehlerVersuche": 61,
  "anzahl": {
-  "geprueft": 19,
-  "offen": 9,
+  "geprueft": 21,
   "aktiv": 1,
+  "offen": 8,
   "ohne_quelle": 3
  },
  "regel": "Verworfene Kriterien bleiben im Katalog (Status geprueft) und werden nicht abgerufen. Wiederpruefung nur bei deutlich mehr Daten, neuer Luecke (luecken.json) oder neuer Kombination; jede Wiederpruefung ist ein neuer Versuch in ideen.json.",
@@ -34,7 +34,7 @@
     "dGd5",
     "dGd10"
    ],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Heim-/Auswaertsform",
@@ -56,7 +56,7 @@
    "merkmale": [
     "dOrt"
    ],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Ruhetage seit letztem Spiel (nur Liga)",
@@ -78,7 +78,7 @@
    "merkmale": [
     "dRuhe"
    ],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Saisonstand (Punkte, Tordifferenz)",
@@ -101,7 +101,7 @@
     "dSaisonPpg",
     "dSaisonGd"
    ],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Staerke (Elo)",
@@ -123,7 +123,7 @@
    "merkmale": [
     "dElo"
    ],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Torniveau der letzten Spiele",
@@ -145,7 +145,7 @@
    "merkmale": [
     "tempo10"
    ],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Serien (ohne Niederlage / ohne Sieg)",
@@ -168,7 +168,7 @@
     "dSerieU",
     "dSerieS"
    ],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Spiele in 7/14/21 Tagen",
@@ -192,7 +192,7 @@
     "dLast14",
     "dLast21"
    ],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Tore und Gegentore getrennt",
@@ -215,7 +215,7 @@
     "dGf10",
     "dGa10"
    ],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Direkte Duelle (letzte 5)",
@@ -237,7 +237,7 @@
    "merkmale": [
     "dDuell"
    ],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Saisonfortschritt",
@@ -259,7 +259,7 @@
    "merkmale": [
     "saisonFortschritt"
    ],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Terminlast mit Europapokal",
@@ -285,7 +285,7 @@
     "dEuRuhe",
     "dEu14"
    ],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Motivation: Naehe zu Titel, Europa-Rang, Abstieg aus der Tabelle",
@@ -309,7 +309,7 @@
     "dEuropa",
     "dAbstieg"
    ],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Reise der Gastmannschaft (Entfernung)",
@@ -331,7 +331,7 @@
    "merkmale": [
     "reiseKm"
    ],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Wetter am Spieltag (Regen, Wind, Temperatur)",
@@ -355,7 +355,7 @@
     "wind",
     "temp"
    ],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Nationale Pokalspiele (DFB-Pokal, FA Cup, EFL Cup, Copa del Rey, Coppa Italia)",
@@ -379,7 +379,7 @@
     "dPo14",
     "dPoRuhe"
    ],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Trainerwechsel (neuer Trainer, Amtsdauer)",
@@ -402,7 +402,7 @@
     "dTrNeu",
     "dTrDauer"
    ],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Nachrichtenlage je Verein (Ton, Menge, Unruhe-Themen)",
@@ -426,19 +426,53 @@
     "dNaSpitze",
     "dNaUnruhe"
    ],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Rueckkehr zur Mitte (extreme Serien, stark zum Mittelwert gezogene Form)",
    "gruppe": "mitte",
    "quelle": "Ergebnisdaten",
-   "status": "offen",
-   "messung": {},
+   "status": "geprueft",
+   "messung": {
+    "alle": {
+     "z": 0,
+     "vorsprung": 0,
+     "besteHuerde": false
+    },
+    "mitAufstellung": {
+     "z": 0.36,
+     "vorsprung": 0.00006,
+     "besteHuerde": false
+    }
+   },
    "merkmale": [
     "dFormExtrem",
     "dFormSchrumpf"
    ],
-   "huerde": 3.46
+   "huerde": 3.47
+  },
+  {
+   "name": "pi-Ratings (Heim- und Auswaertsstaerke in Toren, nach jedem Spiel nachgestellt)",
+   "gruppe": "pi",
+   "quelle": "Ergebnisdaten; Constantinou & Fenton 2013",
+   "status": "geprueft",
+   "messung": {
+    "alle": {
+     "z": 0,
+     "vorsprung": 0,
+     "besteHuerde": false
+    },
+    "mitAufstellung": {
+     "z": 0.36,
+     "vorsprung": 0.00006,
+     "besteHuerde": false
+    }
+   },
+   "merkmale": [
+    "piErw",
+    "dPiAlle"
+   ],
+   "huerde": 3.47
   },
   {
    "name": "Aufstellung und Marktwert der Startelf, Ausfaelle",
@@ -457,7 +491,7 @@
     "dLnBest",
     "dFehlt"
    ],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "xG / Schussqualitaet",
@@ -466,7 +500,7 @@
    "status": "offen",
    "messung": {},
    "merkmale": [],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Schiedsrichter (Strenge, Heimneigung)",
@@ -475,7 +509,7 @@
    "status": "offen",
    "messung": {},
    "merkmale": [],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Verletzte und Sperren ueber die ganze Geschichte",
@@ -484,7 +518,7 @@
    "status": "ohne_quelle",
    "messung": {},
    "merkmale": [],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Aufstellung vor Anstoss fuer kommende Spiele",
@@ -493,7 +527,7 @@
    "status": "offen",
    "messung": {},
    "merkmale": [],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Quoten als Merkmal",
@@ -502,7 +536,7 @@
    "status": "offen",
    "messung": {},
    "merkmale": [],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Sharp Money / Wettvolumen",
@@ -511,7 +545,7 @@
    "status": "ohne_quelle",
    "messung": {},
    "merkmale": [],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Wettervorhersage fuer kommende Spiele",
@@ -520,7 +554,7 @@
    "status": "offen",
    "messung": {},
    "merkmale": [],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Hoehe des Stadions",
@@ -529,7 +563,7 @@
    "status": "ohne_quelle",
    "messung": {},
    "merkmale": [],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Laenderspiel-Pausen je Mannschaft",
@@ -538,7 +572,7 @@
    "status": "offen",
    "messung": {},
    "merkmale": [],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Trainerwechsel",
@@ -547,7 +581,7 @@
    "status": "offen",
    "messung": {},
    "merkmale": [],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Derby / Rivalitaet",
@@ -556,7 +590,7 @@
    "status": "offen",
    "messung": {},
    "merkmale": [],
-   "huerde": 3.46
+   "huerde": 3.47
   },
   {
    "name": "Anstosszeit und Wochentag",
@@ -565,7 +599,7 @@
    "status": "geprueft",
    "messung": {},
    "merkmale": [],
-   "huerde": 3.46
+   "huerde": 3.47
   }
  ]
 }

@@ -240,6 +240,9 @@ jobs:
           node tests/t83_gewicht_lernen.js
           node tests/t84_aufnahme.js
           node tests/t85_aufnahme_lauf.js
+          node tests/t86_kalendertag.js
+          node tests/t87_berichte_core.js
+          node tests/t88_pi_ratings.js
           node tests/t53_finanzen_angelegt.js
 
       - name: TipsAudit holen (CC BY 4.0, Rohdatei nur im Lauf, nie im Repo; faellt aus = weiter)
@@ -268,6 +271,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node core/model/aufnahme_lauf.js
+
+      - name: Berichtsdateien (Pruefungen, Unsicherheit, Quellen)
+        continue-on-error: true
+        run: node core/model/berichte_core.js
 
       - name: Aenderung committen, falls vorhanden
         run: |

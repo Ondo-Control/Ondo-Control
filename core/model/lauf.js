@@ -76,17 +76,24 @@ function durchlauf(bestand, par, opt){
   var zeilen=[], zustand={};
   Object.keys(bestand.jeLand).sort().forEach(function(land){
     var z=zustand[land]=M.neuerZustand(), gq={};
+    var tagNachher=[], tag=null;
+    function tagAbschliessen(){ tagNachher.forEach(function(f){ f(); }); tagNachher=[]; }
     bestand.jeLand[land].forEach(function(r){
       if(opt.ohneHoldout && r.rolle==='holdout') return;
+      /* Kalendertag-Korrektur (opt.kalendertag): alle Spiele EINES Tages werden mit dem Stand vom Vortag vorhergesagt, gelernt wird am Tagesende
+         (wie in lagen.js zeilenFuerLand). Ohne die Option lernt jedes Spiel sofort, ein Spiel desselben Tags sieht dann das Ergebnis des vorigen. */
+      if(opt.kalendertag && r.datum!==tag){ tagAbschliessen(); tag=r.datum; }
       gq[r.liga]=gq[r.liga]||Object.assign({}, VORRAT);
       var basis=grundquote(gq[r.liga]);
-      var v=M.schritt(z, r, par, true);
+      var v=M.schritt(z, r, par, opt.kalendertag?false:true);
       var e=ergebnis(r);
       zeilen.push({ liga:r.liga, saison:r.saison, rolle:r.rolle, datum:r.datum, zusatz:r.zusatz, heimKey:r.heimKey, gastKey:r.gastKey,
         e:e, p:v.p, basis:basis, bekannt:Math.min(v.heimSpiele, v.gastSpiele) });
-      MAERKTE.m1x2.concat(MAERKTE.tore, MAERKTE.btts).forEach(function(k){
-        if(e.m1x2===k||e.tore===k||e.btts===k) gq[r.liga][k]++; });
+      function buchen(){ MAERKTE.m1x2.concat(MAERKTE.tore, MAERKTE.btts).forEach(function(k){
+        if(e.m1x2===k||e.tore===k||e.btts===k) gq[r.liga][k]++; }); }
+      if(opt.kalendertag){ tagNachher.push(function(){ M.schritt(z, r, par, true); buchen(); }); } else buchen();
     });
+    tagAbschliessen();
   });
   return { zeilen:zeilen, zustand:zustand };
 }
