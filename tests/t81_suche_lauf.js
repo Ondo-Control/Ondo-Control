@@ -21,5 +21,9 @@ var holer=async function(url){ if(/zenodo/.test(url)) return { hits:{ hits:[{ me
   var b3=await S.lauf({ hier:'/nicht/vorhanden', holer:async function(url){ if(/zenodo/.test(url)) throw new Error('HTTP 500'); return holer(url); }, seitenHoler:async function(){ return ''; } });
   u.pruef('Gegenprobe: faellt eine Quelle aus, laeuft der Lauf weiter und meldet den Fehler', b3.fehler.length>=1 && b3.hinweise>=1);
   u.pruef('Text nennt Auftraege, Hinweise und dass Aufnahme noch aussteht', /Suchauftraege/.test(b.text) && /Aufnahme/.test(b.text));
+  var al=S.auftraege({ ausreichend:false },null,[{ nr:3, status:'gilt', ursachenart:'x', pruefauftrag:{ frage:'Spielen Reisetage mit?' } },{ nr:4, status:'kandidat', pruefauftrag:{ frage:'nur Hinweis' } },{ nr:5, status:'gilt' }]);
+  u.pruef('Lehre mit Status gilt wird Suchauftrag (Spur lehre), Kandidat und Lehre ohne Pruefauftrag nicht', al.filter(function(x){ return x.spur==='lehre'; }).length===1 && /Reisetage/.test(al.filter(function(x){ return x.spur==='lehre'; })[0].schnitt));
+  var viele=S.auftraege({ ausreichend:false },{ funde:[1,2,3,4,5].map(function(i){ return { schnitt:'s'+i, wert:'w', abweichung:0.1 }; }) },[{ nr:1, status:'gilt', pruefauftrag:{ frage:'F' } }]);
+  u.pruef('Auch bei vielen anderen Auftraegen bleibt Platz fuer die Lehre (hoechstens 6 gesamt)', viele.length<=6 && viele.some(function(x){ return x.spur==='lehre'; }));
   process.exit(u.bilanz()?1:0);
 })();

@@ -238,6 +238,8 @@ jobs:
           node tests/t81_suche_lauf.js
           node tests/t82_wert_kelly.js
           node tests/t83_gewicht_lernen.js
+          node tests/t84_aufnahme.js
+          node tests/t85_aufnahme_lauf.js
           node tests/t53_finanzen_angelegt.js
 
       - name: TipsAudit holen (CC BY 4.0, Rohdatei nur im Lauf, nie im Repo; faellt aus = weiter)
@@ -259,6 +261,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node core/model/suche_lauf.js
+
+      - name: Aufnahme gefundener Daten (nur Lizenz auf der Seite bestaetigt; CSV nur im Lauf; Zeitpruefung und Huerde wie jedes Merkmal)
+        continue-on-error: true
+        timeout-minutes: 40
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node core/model/aufnahme_lauf.js
 
       - name: Aenderung committen, falls vorhanden
         run: |

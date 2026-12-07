@@ -14,10 +14,15 @@ var W=require('./wissen_holen.js'), QL=require('./quellen.js'), UN=require('./un
 var MAX_AUFTRAEGE=6;
 function lesen(p){ try{ return JSON.parse(fs.readFileSync(p,'utf8')); }catch(e){ return null; } }
 /* Auftraege: Uneinigkeit zuerst, dann bestaetigte Luecken der Fehleranalyse; ohne beides der Gesamtauftrag */
-function auftraege(un, luecken){
+function auftraege(un, luecken, lehren){
   var a=UN.auftraege(un||{ ausreichend:false });
   ((luecken&&luecken.funde)||[]).slice(0,3).forEach(function(f){
     a.push({ schnitt:f.schnitt||f.name||'Luecke', wert:f.wert!=null?f.wert:(f.ergebnis||''), klasse:f.klasse||f.ergebnis||'alle', abweichung:f.abweichung!=null?f.abweichung:(f.abweichungProzentpunkte||0)/100, richtung:f.richtung||'Fehleranalyse: Modell liegt hier systematisch daneben', spiele:f.spiele||f.n||0, spur:'fehleranalyse' });
+  });
+  /* Lehren aus Spielen mit Status gilt: ihre Pruefaufgabe wird ein Suchauftrag (Ondo 7.12.: Lehren sollen die Suche selbst ausloesen) */
+  var vorne=a.slice(0, MAX_AUFTRAEGE-2); a=vorne;
+  (lehren||[]).filter(function(l){ return l && l.status==='gilt' && l.pruefauftrag; }).slice(0,2).forEach(function(l){
+    a.push({ schnitt:String(l.pruefauftrag.frage||('Lehre '+l.nr)).slice(0,120), wert:'Lehre '+l.nr, klasse:'alle', abweichung:0, richtung:'Spiel-Lehre mit Status gilt: '+String(l.ursachenart||'Ursache offen'), spiele:0, spur:'lehre' });
   });
   return a.slice(0,MAX_AUFTRAEGE);
 }
@@ -43,7 +48,7 @@ function text(b){
 }
 async function lauf(opt){
   opt=opt||{}; var hier=opt.hier||path.join(__dirname,'generated'), un=lesen(path.join(hier,'uneinigkeit.json')), lu=lesen(path.join(hier,'luecken.json'));
-  var auf=auftraege(un, lu), beschaffer=opt.beschaffer||QL.alle(opt.holer, process.env.GITHUB_TOKEN);
+  var sf=lesen(path.join(hier,'spielfehler_bericht.json')), auf=auftraege(un, lu, (sf&&sf.lehrenAusSpielen)||[]), beschaffer=opt.beschaffer||QL.alle(opt.holer, process.env.GITHUB_TOKEN);
   var erg=await W.beschaffen(auf, beschaffer, ctxFuer(), { sparmodus:true, seed:7 });
   var lizenzen={}, holer=opt.seitenHoler||(async function(u){ var r=await fetch(u,{ headers:{ 'User-Agent':'ondo-control/1.0 (Forschungsprojekt)' } }); if(!r.ok) throw new Error('HTTP '+r.status); return (await r.text()).slice(0,200000); });
   for(var i=0;i<erg.hinweise.length;i++){ var h=erg.hinweise[i]; if(!W.brauchbar(h)) continue; try{ lizenzen[h.quelle]=W.lizenzPruefen(h, await holer(h.quelle)); }catch(e){ lizenzen[h.quelle]={ ok:false, grund:'Seite nicht lesbar: '+String(e&&e.message||e).slice(0,60) }; } }
