@@ -157,6 +157,9 @@ jobs:
       - name: Kriterienkatalog (aktiv / geprueft / offen) aus lagen.json rechnen
         run: node core/model/kriterien.js
 
+      - name: Grundwissen des Core (Grundsaetze gegen den Kriterienkatalog bewerten)
+        run: node core/model/grundwissen.js
+
       - name: Test der Quelle Bzzoiro (nur Zaehlwerte, nur mit Secret BSD_API_KEY)
         env:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
@@ -228,6 +231,7 @@ jobs:
           node tests/t74_spielfehler.js
           node tests/t75_fehlerarten.js
           node tests/t76_core_begruendung.js
+          node tests/t77_grundwissen.js
           node tests/t53_finanzen_angelegt.js
 
       - name: Aenderung committen, falls vorhanden

@@ -1,0 +1,187 @@
+{
+ "schema": 1,
+ "anzahl": {
+  "luecke": 4,
+  "wirkt": 6,
+  "nicht-bewiesen": 6
+ },
+ "hinweis": "Quellen aus dem Wissen von Claude genannt, Abgleich mit der Originalarbeit nicht gemacht; Eintraege ohne Quelle sind Hypothesen.",
+ "eintraege": [
+  {
+   "id": "psy-verlustaversion",
+   "gebiet": "Psychologie",
+   "aussage": "Verluste wiegen subjektiv schwerer als gleich grosse Gewinne; wer verloren hat, geht oft mehr Risiko ein, um auszugleichen.",
+   "quelle": "Kahneman & Tversky 1979, Prospect Theory, Econometrica 47",
+   "hypothese": false,
+   "quelleGeprueft": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Hilft, Verlustjagen nach einem Geldverlust zu erkennen; der Core hat noch keine Regel dafuer, nur die Fehlerart Geldverlust je Ursache."
+  },
+  {
+   "id": "psy-anker",
+   "gebiet": "Psychologie",
+   "aussage": "Eine genannte Zahl zieht spaetere Schaetzungen zu sich hin (Ankereffekt); der Marktpreis kann so die eigene Einschaetzung verzerren.",
+   "quelle": "Tversky & Kahneman 1974, Judgment under Uncertainty, Science 185",
+   "hypothese": false,
+   "quelleGeprueft": false,
+   "wirkt": "gebaut",
+   "stand": "wirkt",
+   "text": "Ich wende ihn schon an: Meine Prognose entsteht ohne Quote; die Quote wird erst danach als getrennter Vergleich gemischt (Walk-forward-Regel)."
+  },
+  {
+   "id": "psy-hotHand",
+   "gebiet": "Psychologie",
+   "aussage": "Menschen sehen Serien (\"laeuft heiss\") in Zufallsfolgen; Serien sagen weniger voraus, als sie wirken.",
+   "quelle": "Gilovich, Vallone & Tversky 1985, The hot hand in basketball, Cognitive Psychology 17",
+   "hypothese": false,
+   "quelleGeprueft": false,
+   "wirkt": "merkmal",
+   "stand": "nicht-bewiesen",
+   "text": "In meinen Daten nicht bewiesen: Merkmalsgruppe \"Serien (ohne Niederlage / ohne Sieg)\" hat die Huerde 3.46 nicht bestanden. Ich nutze sie nicht fuer die Prognose; das heisst nicht, dass der Grundsatz falsch ist, nur dass ich ihn nicht belegen kann."
+  },
+  {
+   "id": "psy-heimvorteil",
+   "gebiet": "Psychologie",
+   "aussage": "Heimmannschaften gewinnen messbar oefter (Publikum, Gewohnheit, Reise der Gaeste).",
+   "quelle": "Pollard 1986, Home advantage in soccer, Journal of Sports Sciences 4",
+   "hypothese": false,
+   "quelleGeprueft": false,
+   "wirkt": "merkmal",
+   "stand": "nicht-bewiesen",
+   "text": "In meinen Daten nicht bewiesen: Merkmalsgruppe \"Heim-/Auswaertsform\" hat die Huerde 3.46 nicht bestanden. Ich nutze sie nicht fuer die Prognose; das heisst nicht, dass der Grundsatz falsch ist, nur dass ich ihn nicht belegen kann."
+  },
+  {
+   "id": "psy-motivation",
+   "gebiet": "Psychologie",
+   "aussage": "Mannschaften mit viel auf dem Spiel (Titel, Europa, Abstieg) spielen anders als Mannschaften ohne Ziel.",
+   "quelle": null,
+   "hypothese": true,
+   "quelleGeprueft": false,
+   "wirkt": "merkmal",
+   "stand": "nicht-bewiesen",
+   "text": "In meinen Daten nicht bewiesen: Merkmalsgruppe \"Motivation: Naehe zu Titel, Europa-Rang, Abstieg aus der Tabelle\" hat die Huerde 3.46 nicht bestanden. Ich nutze sie nicht fuer die Prognose; das heisst nicht, dass der Grundsatz falsch ist, nur dass ich ihn nicht belegen kann."
+  },
+  {
+   "id": "psy-erschoepfung",
+   "gebiet": "Psychologie",
+   "aussage": "Wenig Ruhe und viele Spiele in kurzer Zeit mindern die Leistung.",
+   "quelle": null,
+   "hypothese": true,
+   "quelleGeprueft": false,
+   "wirkt": "merkmal",
+   "stand": "nicht-bewiesen",
+   "text": "In meinen Daten nicht bewiesen: Merkmalsgruppe \"Spiele in 7/14/21 Tagen\" hat die Huerde 3.46 nicht bestanden. Ich nutze sie nicht fuer die Prognose; das heisst nicht, dass der Grundsatz falsch ist, nur dass ich ihn nicht belegen kann."
+  },
+  {
+   "id": "psy-trainer",
+   "gebiet": "Psychologie",
+   "aussage": "Ein Trainerwechsel kann die Mannschaft kurzfristig veraendern.",
+   "quelle": null,
+   "hypothese": true,
+   "quelleGeprueft": false,
+   "wirkt": "merkmal",
+   "stand": "nicht-bewiesen",
+   "text": "In meinen Daten nicht bewiesen: Merkmalsgruppe \"Trainerwechsel (neuer Trainer, Amtsdauer)\" hat die Huerde 3.46 nicht bestanden. Ich nutze sie nicht fuer die Prognose; das heisst nicht, dass der Grundsatz falsch ist, nur dass ich ihn nicht belegen kann."
+  },
+  {
+   "id": "psy-stimmung",
+   "gebiet": "Psychologie",
+   "aussage": "Unruhe und negative Nachrichten rund um einen Verein koennen die Leistung druecken.",
+   "quelle": null,
+   "hypothese": true,
+   "quelleGeprueft": false,
+   "wirkt": "merkmal",
+   "stand": "nicht-bewiesen",
+   "text": "In meinen Daten nicht bewiesen: Merkmalsgruppe \"Nachrichtenlage je Verein (Ton, Menge, Unruhe-Themen)\" hat die Huerde 3.46 nicht bestanden. Ich nutze sie nicht fuer die Prognose; das heisst nicht, dass der Grundsatz falsch ist, nur dass ich ihn nicht belegen kann."
+  },
+  {
+   "id": "wis-kleine-zahlen",
+   "gebiet": "Wissenschaft",
+   "aussage": "Kleine Stichproben taeuschen: sie zeigen oft grosse Unterschiede, die nicht bleiben.",
+   "quelle": "Tversky & Kahneman 1971, Belief in the law of small numbers, Psychological Bulletin 76",
+   "hypothese": false,
+   "quelleGeprueft": false,
+   "wirkt": "gebaut",
+   "stand": "wirkt",
+   "text": "Ich wende ihn schon an: Eine Lehre aus Spielen braucht mindestens 8 aehnliche Spiele; \"gilt\" erst nach mindestens 20 neuen Spielen (spielfehler.js, lehren.js)."
+  },
+  {
+   "id": "wis-falsche-funde",
+   "gebiet": "Wissenschaft",
+   "aussage": "Wer viele Zusammenhaenge pruefen laesst, findet viele, die nur Zufall sind; veroeffentlichte Funde sind oft falsch.",
+   "quelle": "Ioannidis 2005, Why most published research findings are false, PLoS Medicine 2",
+   "hypothese": false,
+   "quelleGeprueft": false,
+   "wirkt": "gebaut",
+   "stand": "wirkt",
+   "text": "Ich wende ihn schon an: Huerde je Pruefung hebt sich mit jedem Versuch; ein Kriterium gilt nur, wenn es sie besteht (kriterien.js, lagen.js)."
+  },
+  {
+   "id": "wis-simpson",
+   "gebiet": "Wissenschaft",
+   "aussage": "Eine Gesamtzahl kann das Gegenteil dessen zeigen, was in jeder Teilgruppe gilt (Simpson-Paradox).",
+   "quelle": "Simpson 1951, The interpretation of interaction in contingency tables, JRSS B 13",
+   "hypothese": false,
+   "quelleGeprueft": false,
+   "wirkt": "gebaut",
+   "stand": "wirkt",
+   "text": "Ich wende ihn schon an: Spielfehler werden je Lage (aehnliche Spiele) bewertet, nicht nur im Gesamtschnitt (spielfehler.js)."
+  },
+  {
+   "id": "wis-ursache",
+   "gebiet": "Wissenschaft",
+   "aussage": "Ein Zusammenhang in Daten ist noch keine Ursache; erst die Pruefung an neuen Daten zeigt, ob er traegt.",
+   "quelle": null,
+   "hypothese": true,
+   "quelleGeprueft": false,
+   "wirkt": "gebaut",
+   "stand": "wirkt",
+   "text": "Ich wende ihn schon an: Prognose-Archiv und Walk-forward: jedes Spiel erst vorhersagen, dann messen, dann lernen."
+  },
+  {
+   "id": "mkt-effizienz",
+   "gebiet": "Maerkte",
+   "aussage": "Preise im Markt enthalten schon die verfuegbare Information; ohne neue Information ist ein Markt schwer zu schlagen.",
+   "quelle": "Fama 1970, Efficient capital markets, Journal of Finance 25",
+   "hypothese": false,
+   "quelleGeprueft": false,
+   "wirkt": "gebaut",
+   "stand": "wirkt",
+   "text": "Ich wende ihn schon an: Messstand: Core allein schlechter als Pinnacle, Markt-Mischung auf Pinnacle-Niveau; der Core zeigt \"Quote nicht geprueft\" statt zu behaupten, er schlage den Markt."
+  },
+  {
+   "id": "mkt-aggregation",
+   "gebiet": "Maerkte",
+   "aussage": "Wettmaerkte fassen viele Einzelmeinungen zusammen und prognostizieren oft besser als einzelne Experten.",
+   "quelle": "Wolfers & Zitzewitz 2004, Prediction markets, Journal of Economic Perspectives 18",
+   "hypothese": false,
+   "quelleGeprueft": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Quoten als Merkmal sind nur fuer 872 Spiele vorhanden; eigener Test steht aus (siehe Kriterienkatalog)."
+  },
+  {
+   "id": "mkt-favorit-aussenseiter",
+   "gebiet": "Maerkte",
+   "aussage": "Aussenseiter werden in Quoten oft zu hoch bewertet, Favoriten zu niedrig (Favorite-Longshot-Bias).",
+   "quelle": "Griffith 1949, Odds adjustments by American horse-race bettors, American Journal of Psychology 62; Snowberg & Wolfers 2010, Journal of Political Economy 118",
+   "hypothese": false,
+   "quelleGeprueft": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Waere an Quoten-Archiv testbar; Archiv ist noch zu klein (Aussage ab 300 Wetten)."
+  },
+  {
+   "id": "pol-ereignisse",
+   "gebiet": "Politik",
+   "aussage": "Politische Ereignisse (Wahlen, Sanktionen, Gesetze) bewegen Maerkte; fuer Finanzen muesste der Core sie kennen.",
+   "quelle": null,
+   "hypothese": true,
+   "quelleGeprueft": false,
+   "wirkt": "luecke",
+   "stand": "luecke",
+   "text": "Luecke: Keine Datenquelle und kein belegter Grundsatz gesammelt; fuer den Fussball nicht noetig, fuer das Finanzen-Fachmodul offen."
+  }
+ ]
+}
