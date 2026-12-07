@@ -58,7 +58,7 @@ function wirft(f){ try{ f(); return null; }catch(e){ return String(e.message); }
   t('Datei-Adapter: ein neuer Start liest, was geschrieben wurde', GF2.lesen('entscheidung').length===1 && GF2.lesen('entscheidung')[0].inhalt.text==='a'); try{ fs.unlinkSync(tmp); }catch(e){}
   var ls=(function(){ var m={}; return { getItem:function(k){ return k in m?m[k]:null; }, setItem:function(k,v){ m[k]=v; }, key:function(i){ return Object.keys(m)[i]; }, get length(){ return Object.keys(m).length; } }; })();
   var GW=GD.neu(GD.webAdapter(ls), uhr); GW.schreiben('erfahrung',{ wette:'w', ausgang:'g', lehre:'l' });
-  t('Browser-Adapter: localStorage-artiger Speicher, Schluessel mit Vorsatz, Wiederlesen', GD.neu(GD.webAdapter(ls), uhr).lesen('erfahrung').length===1 && GD.webAdapter(ls).schluessel().length===1);
+  t('Browser-Adapter: localStorage-artiger Speicher, Schluessel mit Vorsatz, Wiederlesen', GD.neu(GD.webAdapter(ls), uhr).lesen('erfahrung').length===1 && GD.webAdapter(ls).schluessel().slice().sort().join(',')==='eintraege,stand');
   var kaputt=GD.speicherAdapter(); kaputt.schreiben('eintraege','{nix'); t('Beschaedigter Speicher: sichtbarer Fehler statt stillem Leeren', /beschaedigt/.test(wirft(function(){ GD.neu(kaputt, uhr).lesen(); })));
 
   /* ---------- Websuche ueber das Quellen-Register (Punkt 3) ---------- */

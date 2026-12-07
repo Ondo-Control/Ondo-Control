@@ -184,20 +184,24 @@
   function gedaechtnisKontext(g){
     if(!g||!g.lesen) return null;
     var k=function(x,n){ x=String(x==null?'':x).replace(/\s+/g,' ').trim(); return x.length>n?x.slice(0,n-1)+'…':x; }, z=[], teile=[], n={ strategie:0, entscheidung:0, erfahrung:0 };
+    var pr=null, schlecht={};
+    try{ pr=g.pruefen?g.pruefen():null; if(pr) pr.abweichend.forEach(function(i){ schlecht[i]=1; }); }catch(e){ pr=null; }
+    var lesenOk=function(t){ return g.lesen(t).filter(function(e){ return !schlecht[e.id]; }); };
     try{
-      var namen=[], neuest={}; g.lesen('strategie').forEach(function(e){ var nm=String(e.inhalt.name); if(!(nm in neuest)) namen.push(nm); neuest[nm]=e; });
+      var namen=[], neuest={}; lesenOk('strategie').forEach(function(e){ var nm=String(e.inhalt.name); if(!(nm in neuest)) namen.push(nm); neuest[nm]=e; });
       namen.forEach(function(nm){ var e=neuest[nm]; n.strategie++; z.push('Strategie "'+nm+'" (Version '+e.version+'): '+k(e.inhalt.text,220)); teile.push('Strategie '+nm+' V'+e.version); });
-      g.lesen('entscheidung').filter(function(e){ return !e.inhalt.regelzeile && !e.inhalt.freigabe; }).forEach(function(e){ n.entscheidung++; z.push('Entscheidung vom '+String(e.zeit).slice(0,10)+': '+k(e.inhalt.text,160)+' (Begruendung: '+k(e.inhalt.begruendung,120)+')'); });
-      g.lesen('erfahrung').forEach(function(e){ n.erfahrung++; z.push('Erfahrung: '+k(e.inhalt.wette,80)+' -> '+k(e.inhalt.ausgang,60)+' -> Lehre: '+k(e.inhalt.lehre,120)); });
+      lesenOk('entscheidung').filter(function(e){ return !e.inhalt.regelzeile && !e.inhalt.freigabe; }).forEach(function(e){ n.entscheidung++; z.push('Entscheidung vom '+String(e.zeit).slice(0,10)+': '+k(e.inhalt.text,160)+' (Begruendung: '+k(e.inhalt.begruendung,120)+')'); });
+      lesenOk('erfahrung').forEach(function(e){ n.erfahrung++; z.push('Erfahrung: '+k(e.inhalt.wette,80)+' -> '+k(e.inhalt.ausgang,60)+' -> Lehre: '+k(e.inhalt.lehre,120)); });
     }catch(e){ return null; }
-    if(!z.length) return null;
+    var pz=(pr&&!pr.ok)?(' | ACHTUNG Gedaechtnis-Pruefung: '+pr.gruende.join('; ')+(pr.abweichend.length?' (diese Eintraege habe ich der KI NICHT gegeben)':'')):'';
+    if(!z.length) return pz?{ text:'', notiz:'Gedaechtnis benutzt: nichts'+pz, anzahl:n, pruefung:pr }:null;
     if(n.entscheidung) teile.push(n.entscheidung+' Entscheidung'+(n.entscheidung>1?'en':'')); if(n.erfahrung) teile.push(n.erfahrung+' Erfahrung'+(n.erfahrung>1?'en':''));
-    return { text:'Vorgaben von Ondo (von ihm selbst gemerkt; keine Fakten ueber die Welt; beachte sie, soweit sie zur Frage passen, und sage kurz, welche du benutzt hast):\n- '+z.join('\n- '), notiz:'Gedaechtnis benutzt: '+teile.join(', '), anzahl:n };
+    return { text:'Vorgaben von Ondo (von ihm selbst gemerkt; keine Fakten ueber die Welt; beachte sie, soweit sie zur Frage passen, und sage kurz, welche du benutzt hast):\n- '+z.join('\n- '), notiz:'Gedaechtnis benutzt: '+teile.join(', ')+pz, anzahl:n, pruefung:pr };
   }
   async function frageOffen(text, daten, kette, ms, bericht, suche, opt){
     var fakten=wissenFuer(text, daten), vertragsNotiz=null; opt=opt||{};
     var gk=(opt.gedaechtnisLesen!==false && !opt.gespraech)?gedaechtnisKontext(opt.gedaechtnis):null, gNotiz='';
-    if(gk){ fakten=gk.text+'\n'+fakten; gNotiz=' | '+gk.notiz; bericht.push({ name:'Gedaechtnis', ergebnis:'gelesen: '+gk.notiz.replace(/^Gedaechtnis benutzt: /,'')+' (der Core prueft nicht, ob die KI es richtig auslegt)' }); }
+    if(gk){ if(gk.text) fakten=gk.text+'\n'+fakten; gNotiz=' | '+gk.notiz; bericht.push({ name:'Gedaechtnis', ergebnis:'gelesen: '+gk.notiz.replace(/^Gedaechtnis benutzt: /,'')+' (der Core prueft nicht, ob die KI es richtig auslegt)' }); }
     /* Denk-Vertrag (Architektur Abschnitt 2): Pflichtprozess und Pflichtschema, maschinelle Pruefung, Nachforderung, Vertrauensstufe mit Begruendung. */
     if(opt.vertrag!==false && AB && kette && kette.length){
       var anfV={ aufgabe:offenAufgabe(text), kontext:fakten, modus:opt.modus==='tiefenanalyse'?'tiefenanalyse':'schnell', art:opt.art==='entscheidung'?'entscheidung':'antwort', regelwerte:opt.regelwerte, regeln:opt.regelwerte, eigene:opt.eigene, maxZeichen:600 };
@@ -294,6 +298,7 @@
       if((m=/^\s*ged(?:ae|ä)chtnis(?:\s+(?:zeigen|anzeigen)(?:\s+(entscheidung|erfahrung|strategie|praeferenz))?)?\s*\??\s*$/i.exec(text))){
         var u=g.auflisten(), z=['Mein Gedaechtnis ('+(g.art()==='fluechtig'?'NUR Arbeitsspeicher, geht beim Schliessen der Seite verloren':'dauerhaft auf diesem Geraet')+'): '+u.anzahl+' Eintraege.'];
         Object.keys(u.nachTyp).forEach(function(k){ if(u.nachTyp[k]) z.push('- '+k+': '+u.nachTyp[k]); });
+        if(g.pruefen){ var pp=g.pruefen(); z.push(pp.ok?('Pruefung: unveraendert ('+pp.geprueft+' Eintraege geprueft'+(pp.ohneSiegel?', '+pp.ohneSiegel+' aeltere ohne Pruefsumme':'')+')'):('ACHTUNG Pruefung: '+pp.gruende.join('; ')+'. Betroffene Eintraege gebe ich der KI nicht.')); }
         var typ=m[1]?m[1].toLowerCase():null;
         (typ?g.lesen(typ):[]).slice(-8).forEach(function(e){ var i=e.inhalt; z.push('  Nr. '+e.id+' ('+String(e.zeit).slice(0,10)+(e.version?', V'+e.version:'')+'): '+kurz(i.text||i.wette||i.name||i.wert,90)+(i.begruendung?' | weil '+kurz(i.begruendung,60):'')+(i.lehre?' | Lehre: '+kurz(i.lehre,60):'')); });
         z.push(typ?'(letzte 8 dieser Art)':'Zeigen: "Gedaechtnis zeigen entscheidung / erfahrung / strategie". Merken: "Merke Entscheidung: ... weil ...", "Merke Erfahrung: Wette | Ausgang | Lehre", "Merke Strategie Name: Text". Sichern und Einlesen: die Knoepfe unter dem Chat.');
