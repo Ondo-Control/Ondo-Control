@@ -19,6 +19,9 @@ var ok=0,bad=0; function t(n,c){ if(c){ok++;console.log('  ✓ '+n);}else{bad++;
   function mk(){ return { className:'', textContent:'', style:{}, kids:[], appendChild:function(c){ this.kids.push(c); } }; }
   new Function('document','log',m[0]+'; zeig("core","Ergebnis A\\nEmpfehlung: Nicht wetten (Begruendung: x)\\nGegenargumente: g\\nRisiken: r\\nVertrauen: MITTEL\\n+ Pruefzeile"); zeig("core","hilfe Text");')({ createElement:mk },log);
   new Function('document','log',m[0]+'; zeig("core","Je m\'appelle Ondo.\\n[Gespraech: beantwortet von Google Gemini, Vertrauen: MITTEL]\\n[Denken: Plan: gespraech (Die Frage ist x.)]"); zeig("core","Antwort hier [Luecke gemerkt: nicht in meinen Daten]");')({ createElement:mk },log);
+  new Function('document','log',m[0]+'; zeig("core","Ergebnis B\\nEmpfehlung: Nicht wetten\\nMeine Begruendung (nur aus dem, was ich selbst geprueft habe): Vertrauen MITTEL\\nSichtweise der KI (ich habe nur ihre Zahlen geprueft): lang | Chance: c | Quellenlage: q\\nGegenargumente: g\\nRisiken: r\\nVertrauen: MITTEL\\n+ Pruefzeile");')({ createElement:mk },log);
+  var n5=kinder[4];
+  t('neue Form: oben nur Ergebnis, Empfehlung, Vertrauen; beide Begruendungen und Gegenargumente aufklappbar', /Empfehlung: Nicht wetten/.test(n5.textContent)&&/Vertrauen: MITTEL/.test(n5.textContent)&&!/Begruendung|Sichtweise|Gegenargumente/.test(n5.textContent)&&/Meine Begruendung/.test(n5.kids[0].kids[1].textContent)&&/Sichtweise der KI/.test(n5.kids[0].kids[1].textContent)&&/Gegenargumente: g/.test(n5.kids[0].kids[1].textContent));
   var g=kinder[2], l=kinder[3];
   t('Gespraech: nur Antwort oben, Klammer-Zeilen aufklappbar',g.textContent==="Je m'appelle Ondo."&&g.kids.length===1&&/Gespraech: beantwortet/.test(g.kids[0].kids[1].textContent)&&/Denken: Plan/.test(g.kids[0].kids[1].textContent));
   t('Luecke-Hinweis am Zeilenende aufklappbar',l.textContent==='Antwort hier'&&/Luecke gemerkt/.test(l.kids[0].kids[1].textContent));
