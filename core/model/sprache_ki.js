@@ -247,7 +247,7 @@
         }
         if(tt && VJ && opt.gedaechtnis && (Number(a.einsatz)>0 || wettAktion(a.aktion))){
           var tfv=tippsFuer(text, daten), rech=null;
-          if(tfv.treffer.length===1 && daten.tipps[tfv.treffer[0]] && opt.quote){ try{ rech=WT.rechnen(daten.tipps[tfv.treffer[0]].p, opt.quote, {}); }catch(e){ rech=null; } }
+          if(tfv.treffer.length===1 && daten.tipps[tfv.treffer[0]] && opt.quote){ try{ rech=WT.rechnen(daten.tipps[tfv.treffer[0]].p, opt.quote, daten.gewicht?{ regel:daten.gewicht }:{}); }catch(e){ rech=null; } }
           var vj=VJ.empfehlung(opt.gedaechtnis, jetztIso(opt), a, rech, WT);
           if(vj){ a.regelHinweise=(a.regelHinweise||[]).concat([vj.hinweis]); a.verlustjagen={ einsatzEmpfohlen:vj.einsatzEmpfohlen, stunden:vj.verloren.stunden }; }
         }

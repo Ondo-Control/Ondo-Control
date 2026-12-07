@@ -21,6 +21,7 @@
       var v=q.markt.versiegelt, ll=v.logLoss||{};
       if(typeof ll.coreAllein==='number') d.markt={ spiele:v.spiele, coreAllein:ll.coreAllein, pinnacle:ll.pinnacleEroeffnung, kombi:ll.kombiMitEroeffnung };
     }
+    if(q.gewicht && q.gewicht.gilt && typeof q.gewicht.gewichtCore==='number') d.gewicht={ gewichtCore:q.gewicht.gewichtCore, gewichtMarkt:1-q.gewicht.gewichtCore, spiele:q.gewicht.spiele };
     if(q.lagen && q.lagen.A_entwicklung && typeof q.lagen.A_entwicklung.vorsprung==='number'){
       d.besser={ vorsprung:q.lagen.A_entwicklung.vorsprung, spiele:q.lagen.A_entwicklung.spiele, vorsprungB:q.lagen.B_retrospektiv&&q.lagen.B_retrospektiv.vorsprung };
     }

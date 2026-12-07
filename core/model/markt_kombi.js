@@ -114,6 +114,8 @@ function kommend(prog, roh, regel){
 if(require.main===module && process.argv.indexOf('--kommend')>=0){
   var hier0=__dirname, lies0=function(p){ return JSON.parse(fs.readFileSync(p,'utf8')); }, rp=process.env.QUOTEN_ROH_PFAD, ziel0=process.env.MARKT_PROGNOSE_PFAD;
   var regel0=lies0(path.join(hier0,'markt_regel.json')), bf=path.join(hier0,'generated','markt_bericht.json'), b0=fs.existsSync(bf)?lies0(bf):{ schema:1 };
+  var gf=path.join(hier0,'generated','markt_gewicht.json'), gl=fs.existsSync(gf)?lies0(gf):null;
+  if(gl && gl.gilt) regel0=Object.assign({}, regel0, require('./gewicht_lernen.js').regel(gl));   /* gelerntes Gewicht, nur wenn es vorwaerts nicht schlechter war */
   var k=kommend(lies0(path.join(hier0,'generated','prognose.json')), rp&&fs.existsSync(rp)?lies0(rp):null, regel0);
   if(ziel0) fs.writeFileSync(ziel0, JSON.stringify(k,null,1));
   b0.kommend={ spieleGesamt:k.gesamt, mitPinnacle:k.mitQuote, hinweis:'Die Kombi-Tipps je Spiel liegen nur im privaten Actions-Artefakt markt-prognose (AGB der Odds API); hier nur die Anzahl.' };
@@ -135,10 +137,15 @@ else if(require.main===module){
     bericht.versiegelt=Object.assign({ quelle:'TipsAudit (CC BY 4.0), nur Spiele ab dem Stichtag '+vs.stichtag, core:'K6, vor jedem Spiel vorhergesagt', zuordnung:zo.stat }, messen(zo.paare, regel));
     console.log(JSON.stringify(bericht.versiegelt,null,1));
     /* Ondo 7.12.2026: der Core sucht selbst, wo der Markt und wo er selbst systematisch danebenliegt (Schnitte nur Bereich/Zeit/Stufen, da die Paare keine Merkmale tragen) */
-    var UN=require('./uneinigkeit.js'), ue=UN.analysieren(zo.paare.map(function(x){ return { r:x.r, y:x.y, core:x.core, markt:x.schluss }; }));
+    var GL=require('./gewicht_lernen.js'), UN=require('./uneinigkeit.js'), ue=UN.analysieren(zo.paare.map(function(x){ return { r:x.r, y:x.y, core:x.core, markt:x.schluss }; }));
     ue.markt='Pinnacle-Schlussquote, entmargt (Potenz-Methode)'; ue.text=UN.text(ue);
     fs.writeFileSync(path.join(hier,'generated','uneinigkeit.json'), JSON.stringify(ue,null,1)+'\n');
     console.log('Uneinigkeit: '+ue.text);
+    /* Ondo 7.12.2026: das Gewicht des Core in der Mischung lernt der Core selbst (vorwaerts gemessen), statt fest 0,05 */
+    var gw=GL.lernen(zo.paare.map(function(x){ return { r:x.r, y:x.y, core:x.core, markt:x.schluss }; }));
+    gw.text=GL.text(gw); gw.markt='Pinnacle-Schlussquote, entmargt (Potenz-Methode)';
+    fs.writeFileSync(path.join(hier,'generated','markt_gewicht.json'), JSON.stringify(gw,null,1)+'\n');
+    console.log('Gewicht: '+gw.text);
   }
   fs.writeFileSync(ziel, JSON.stringify(bericht,null,1)+'\n');
 }

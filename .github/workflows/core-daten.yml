@@ -237,6 +237,7 @@ jobs:
           node tests/t80_mitte.js
           node tests/t81_suche_lauf.js
           node tests/t82_wert_kelly.js
+          node tests/t83_gewicht_lernen.js
           node tests/t53_finanzen_angelegt.js
 
       - name: TipsAudit holen (CC BY 4.0, Rohdatei nur im Lauf, nie im Repo; faellt aus = weiter)
