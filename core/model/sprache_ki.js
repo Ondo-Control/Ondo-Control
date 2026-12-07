@@ -200,12 +200,30 @@
     return { text:'Vorgaben von Ondo (von ihm selbst gemerkt; keine Fakten ueber die Welt; beachte sie, soweit sie zur Frage passen, und sage kurz, welche du benutzt hast):\n- '+z.join('\n- '), notiz:'Gedaechtnis benutzt: '+teile.join(', ')+pz, anzahl:n, pruefung:pr };
   }
   /* Der Core merkt eigene Fehler selbst (Ondo 7.12.): nur was er im Code gemessen hat, immer als Kandidat; ein Fehler beim Eintragen stoert die Antwort nie. */
-  function fehlerMerken(opt, art, detail, bericht, a){
+  function fehlerMerken(opt, art, detail, bericht, a, unterart){
     if(!LH || !opt || !opt.gedaechtnis || opt.fehlerMerken===false || opt.gespraech) return;
-    try{ var r=LH.automatisch(opt.gedaechtnis, art, detail);
+    try{ var r=LH.automatisch(opt.gedaechtnis, art, detail, unterart);
       if(r&&r.rueckfall){ bericht.push({ name:'Lehren', ergebnis:r.hinweis }); if(a) a.regelHinweise=(a.regelHinweise||[]).concat([r.hinweis]); }
-      else bericht.push({ name:'Lehren', ergebnis:'Fehler vermerkt: '+art+(r&&r.neu?' (neu, als Kandidat)':' (Beleg +1)') });
+      else bericht.push({ name:'Lehren', ergebnis:'Fehler vermerkt: '+art+(unterart?' ('+unterart+')':'')+(r&&r.neu?' (neu, als Kandidat)':' (Beleg +1)') });
     }catch(e){ bericht.push({ name:'Lehren', ergebnis:'Fehler konnte nicht vermerkt werden: '+(e&&e.message||e) }); }
+  }
+  /* Regeln, die der Core im Code pruefen kann (Ondo 7.12. 13:17: Missachtung von Anweisungen). Freie Vorgaben ("Merke Strategie") kann nur Ondo oder Claude melden, der Core prueft sie nicht. */
+  function regelnMelden(opt, a, bericht){
+    if(!a) return;
+    var h=(a.regelHinweise||[]).join(' | ');
+    if(/gekappt/.test(h)) fehlerMerken(opt, 'regel-missachtet', h.slice(0,120), bericht, null, 'einsatz-ueber-grenze');
+    if(a.aktionVerboten) fehlerMerken(opt, 'regel-missachtet', 'Aktion verboten: '+String(a.aktion||'').slice(0,60), bericht, null, 'aktion-verboten');
+    if(a.gesperrt) fehlerMerken(opt, 'regel-missachtet', 'Zaehlregel greift: '+h.slice(0,100), bericht, null, 'zaehlregel');
+  }
+  /* Je fehlendem Pflichtfeld oder Pflichtschritt ein eigener Beleg, damit sichtbar wird, welcher Schritt oft fehlt (Logik, nicht Zahl). */
+  function schritteMelden(opt, gruende, bericht){
+    var seen={};
+    (gruende||[]).forEach(function(gr){
+      String(gr).replace(/^.*?[:(]\s*(?=[a-z_]{3,30}\s+(?:fehlt|ist|muss|braucht|duerfen|enthaelt))/i,'').replace(/\)\s*$/,'').split(/;\s*/).forEach(function(t){
+        var m=/^([a-z_]{3,30})\b/i.exec(t.trim()); if(!m) return; var n=m[1].toLowerCase();
+        if(!seen[n]){ seen[n]=1; fehlerMerken(opt, 'denkschritt-fehlt', 'Schritt '+n+': '+t.trim().slice(0,100), bericht, null, n); }
+      });
+    });
   }
   async function frageOffen(text, daten, kette, ms, bericht, suche, opt){
     var fakten=wissenFuer(text, daten), vertragsNotiz=null; opt=opt||{};
@@ -230,12 +248,13 @@
           if(zr.hinweise.length) a.regelHinweise=(a.regelHinweise||[]).concat(zr.hinweise);
           a.einsatz=zr.einsatz; if(zr.gesperrt){ a.gesperrt=true; a.freigabeNoetig=false; }
         }
+        if(tt) regelnMelden(opt, a, bericht);
         if(tt){
           a.ergebnis=tt; bericht.push({ name:vr.name, ergebnis:lue?'ok: Luecke (Vertrag)':'ok: offen (Vertrag)' });
           /* Nachpruefung durch den Core auf einem zweiten Weg (Arch. 3): nur wenn die KI HOCH sagt, Zahlen vorkommen und eine andere KI da ist */
           if(!lue && !opt.gespraech && opt.nachpruefen!==false){
             try{ var np=await AB.nachpruefen(kette, anfV, a, vr.name, { ms:ms, bericht:bericht });
-              if(np&&np.gemacht) bericht.push({ name:'Nachpruefung', ergebnis:np.name+': '+(np.ergebnis==='bestaetigt'?'gleiche Zahlen, HOCH erlaubt':'Widerspruch, NIEDRIG') });
+              if(np&&np.gemacht) bericht.push({ name:'Nachpruefung', ergebnis:np.name+': '+(np.ergebnis==='bestaetigt'?'gleiche Zahlen, HOCH erlaubt':'Widerspruch, NIEDRIG') }); if(np&&np.gemacht&&np.ergebnis!=='bestaetigt') fehlerMerken(opt, 'nachpruefung-widerspruch', np.name+': '+String(np.ergebnis||'').slice(0,80), bericht);
             }catch(e){ bericht.push({ name:'Nachpruefung', ergebnis:'ausgefallen: '+(e&&e.message||e) }); }
           }
           if(lue && suche && !a.decisionLayer){
@@ -263,7 +282,7 @@
         }
         bericht.push({ name:vr.name, ergebnis:'Vertragsantwort verworfen (Zahl nicht aus dem Wissen oder unbrauchbar)' }); if(!fremdGemerkt) fehlerMerken(opt, 'zahl-fremd', 'Antwort unbrauchbar oder Zahl nicht aus dem Wissen', bericht);
         vertragsNotiz='Vertragsantwort enthielt Zahlen, die nicht aus meinem Wissen stammen';
-      } else { vertragsNotiz='Denk-Vertrag von keiner KI erfuellt ('+vr.gruende.join(' | ')+')'; fehlerMerken(opt, 'vertrag-nicht-erfuellt', vr.gruende.join(' | '), bericht); }
+      } else { vertragsNotiz='Denk-Vertrag von keiner KI erfuellt ('+vr.gruende.join(' | ')+')'; fehlerMerken(opt, 'vertrag-nicht-erfuellt', vr.gruende.join(' | '), bericht); schritteMelden(opt, vr.gruende, bericht); }
       /* Decision Layer (Architektur Abschnitt 7): eine Empfehlung ohne Pflichtfelder wird nicht angezeigt */
       if(opt.art==='entscheidung') return { text:'Ich zeige dir keine Empfehlung, die nicht alle Pflichtfelder hat (Empfehlung, Begruendung, Chance, Risiko, Alternativen, Vertrauen, Quellenlage). '+(vr.ok?'Die Antwort der KI enthielt Zahlen, die nicht aus meinem Wissen stammen.':'Keine KI hat sie vollstaendig geliefert: '+vr.gruende.join(' | '))+' Versuch es bitte noch einmal.', name:null, luecke:null, stufe:'NIEDRIG' };
     }
@@ -301,6 +320,17 @@
         return gedAntwort(ok+' Erfahrung Nr. '+e2.id+': '+kurz(m[1],60)+' -> '+kurz(m[2],40)+' -> '+kurz(m[3],60)+schluss, zustand);
       }
       if(/^\s*merke?\s+erfahrung\s*:/i.test(text)) return gedAntwort('Eine Erfahrung hat drei Teile. Schreib: "Merke Erfahrung: <Wette> | <Ausgang> | <Lehre>". Es wurde nichts gespeichert.', zustand);
+      if(LH && (m=/^\s*wette\s+ergebnis\s*:\s*([^|]+)\|\s*(verloren|gewonnen)\s*(?:\|([\s\S]+))?$/i.exec(text))){   /* Ondo 7.12. 13:17: Geldverlust kennt der Core nur, wenn Ondo es meldet; er handelt nie selbst */
+        if(/gewonnen/i.test(m[2])) return gedAntwort('Danke, gewonnen. Das ist kein Fehler, ich trage nichts ein.', zustand);
+        var grd=String(m[3]||''), ua=/quote/i.test(grd)?'quote-nicht-geprueft':/vertrauen|niedrig/i.test(grd)?'vertrauen-niedrig':/gekappt|regel|grenze/i.test(grd)?'regel-gekappt':/schwaech|lage/i.test(grd)?'bekannte-schwaeche':'ursache-offen';
+        var gl=LH.automatisch(g, 'geldverlust', 'Einsatz '+m[1].trim().slice(0,30)+(grd?'; '+grd.trim().slice(0,100):''), ua);
+        return gedAntwort('Verlust vermerkt ('+ua.replace(/-/g,' ')+'). '+(ua==='ursache-offen'?'Welche meiner Pruefungen gefehlt hat, kann ich aus deiner Angabe nicht erkennen; schreib hinter den Verlust einen Grund, z. B. Quote, Vertrauen, Regel oder Schwaeche. ':'')+(gl&&gl.rueckfall?gl.hinweis:'Ein einzelner Verlust beweist keinen Denkfehler; ich zaehle sie je Ursache.'), zustand);
+      }
+      if(/^\s*wette\s+ergebnis\b/i.test(text)) return gedAntwort('Schreib: "Wette Ergebnis: <Einsatz> | verloren oder gewonnen | <Grund, optional>". Es wurde nichts gespeichert.', zustand);
+      if(LH && (m=/^\s*fehler\s+uebersehen\s*:\s*([^|]+)\|([\s\S]+)$/i.exec(text))){
+        var fu=LH.automatisch(g, 'fehler-uebersehen', m[1].trim().slice(0,100)+' | '+m[2].trim().slice(0,100), m[1].trim().toLowerCase().slice(0,40));
+        return gedAntwort('Vermerkt: Ich habe diesen Fehler nicht selbst bemerkt. '+(fu&&fu.rueckfall?fu.hinweis:'Er steht als Kandidat unter Lehren; eine Pruefung dafuer fehlt mir noch.'), zustand);
+      }
       if(LH && (m=/^\s*merke?\s+lehre\s*:\s*([^|]+)\|([^|]+)\|([^|]+)\|([^|]+?)(?:\|([^|]+))?(?:\|([\s\S]+))?$/i.exec(text))){
         var lr=LH.fehlerMelden(g, { fehler:m[1].trim(), ursache:m[2].trim(), lehre:m[3].trim(), verhalten:m[4].trim(), wenn:m[5]||'', schluessel:m[6]||m[1], quelle:'core' });
         return gedAntwort(lr.neu?(ok+' Lehre Nr. '+lr.eintrag.id+' als Kandidat: '+kurz(m[3],100)+'. Sie wirkt erst, wenn du im Menue (Reiter Lehren) "gilt" setzt.'):(lr.rueckfall?lr.hinweis:'Diese Lehre gab es schon (Nr. '+lr.nr+'); der Beleg zaehlt jetzt eins mehr.'), zustand);

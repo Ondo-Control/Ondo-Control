@@ -34,7 +34,20 @@ var OFFEN=[
   ['Anstosszeit und Wochentag','geprueft','Fehleranalyse: kein bestaetigter Fund nach Wochentag oder Monat']
 ];
 /* lagen: Inhalt von generated/lagen.json -> Katalog */
-function bauen(lagen){
+/* Ondo 7.12. 13:17: Der Pruefauftrag einer Spiel-Lehre (Merkmale der Lage + Kategorien) wird dem Merkmalsgruppen-Eintrag zugeordnet.
+   Status gilt = berechtigter Anlass zur Wiederpruefung (Regel oben, Fall b); Status kandidat = nur Hinweis, noch kein Anlass. Es startet NICHTS automatisch: jede Wiederpruefung hebt die Huerde. */
+function anlaesseFuer(g, lehren){
+  var ms=FM.merkmale[g]||[], anlass=[], hinweis=[];
+  (lehren||[]).forEach(function(l){
+    if(!l||!l.pruefauftrag||l.status==='verworfen') return;
+    var namen=(l.pruefauftrag.merkmale||[]).map(function(m){ return typeof m==='string'?m:(m&&m.name); });
+    if(!namen.some(function(n){ return ms.indexOf(n)>=0; })) return;
+    var z={ lehre:l.nr, ursachenart:l.ursachenart||'', frage:l.pruefauftrag.frage||'' };
+    (l.status==='gilt'?anlass:hinweis).push(z);
+  });
+  return { anlaesse:anlass, hinweise:hinweis };
+}
+function bauen(lagen, lehren){
   var eintraege=[];
   FM.gruppenMitZusatz.forEach(function(g){
     var info=GRUPPEN_INFO[g]||[g,'unbekannt'], mengen={}, aktiv=false;
@@ -43,7 +56,9 @@ function bauen(lagen){
       if(v) mengen[m.menge]={ z:v.z, vorsprung:v.vorsprung, besteHuerde:v.besteHuerde };
       if((m.gewaehlt||[]).indexOf(g)>=0) aktiv=true;
     });
-    eintraege.push({ name:info[0], gruppe:g, quelle:info[1], status:aktiv?'aktiv':'geprueft', messung:mengen, merkmale:FM.merkmale[g], huerde:lagen.huerde });
+    var an=anlaesseFuer(g, lehren), ek={ name:info[0], gruppe:g, quelle:info[1], status:aktiv?'aktiv':'geprueft', messung:mengen, merkmale:FM.merkmale[g], huerde:lagen.huerde };
+    if(an.anlaesse.length) ek.anlaesse=an.anlaesse; if(an.hinweise.length) ek.hinweise=an.hinweise;
+    eintraege.push(ek);
   });
   OFFEN.forEach(function(o){ eintraege.push({ name:o[0], gruppe:null, quelle:o[2], status:o[1], messung:{}, merkmale:[], huerde:lagen.huerde }); });
   var zaehl={}; eintraege.forEach(function(e){ zaehl[e.status]=(zaehl[e.status]||0)+1; });
@@ -58,9 +73,11 @@ function pruefe(katalog, lagen){
   katalog.kriterien.forEach(function(k){ if(!k.gruppe && Object.keys(k.messung).length) f.push('offenes Kriterium mit Messung: '+k.name); });
   return f;
 }
-module.exports={ bauen:bauen, pruefe:pruefe, OFFEN:OFFEN, GRUPPEN_INFO:GRUPPEN_INFO };
+module.exports={ anlaesseFuer:anlaesseFuer, bauen:bauen, pruefe:pruefe, OFFEN:OFFEN, GRUPPEN_INFO:GRUPPEN_INFO };
 if(require.main===module){
-  var fs=require('fs'), path=require('path'), g=path.join(__dirname,'generated'), lagen=JSON.parse(fs.readFileSync(path.join(g,'lagen.json'),'utf8')), k=bauen(lagen), f=pruefe(k,lagen);
+  var fs=require('fs'), path=require('path'), g=path.join(__dirname,'generated'), lagen=JSON.parse(fs.readFileSync(path.join(g,'lagen.json'),'utf8')), lehren=[];
+  try{ lehren=JSON.parse(fs.readFileSync(path.join(g,'spielfehler_bericht.json'),'utf8')).lehrenAusSpielen||[]; }catch(e){}   /* Bericht des vorigen Laufs; fehlt er, gibt es noch keine Anlaesse */
+  var k=bauen(lagen, lehren), f=pruefe(k,lagen);
   if(f.length){ console.error('Kriterienkatalog FEHL: '+f.join('; ')); process.exit(1); }
   fs.writeFileSync(path.join(g,'kriterien.json'), JSON.stringify(k,null,1)+'\n');
   console.log('Kriterienkatalog: '+JSON.stringify(k.anzahl)+', Huerde '+k.huerde);
