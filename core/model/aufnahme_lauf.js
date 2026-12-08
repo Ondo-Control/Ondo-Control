@@ -36,7 +36,7 @@ async function lauf(opt){
   var kand=((such&&such.kandidaten)||[]).filter(function(k){ return k.lizenzSeite==='auf der Seite bestaetigt' && /zenodo\.org|github\.com/.test(k.quelle); }).slice(0,MAX_QUELLEN);
   if(!kand.length){ bericht.text='Keine Quelle mit auf der Seite bestaetigter Lizenz zur Aufnahme vorhanden.'; return { bericht:bericht, aufgenommen:vorher }; }
   var ctx=opt.kontext||kontextLaden(), holerJson=opt.holerJson||jsonHoler, holerText=opt.holerText||textHoler;
-  var basis=ctx.basis, anz=LL.anzahlIdeen(path.join(__dirname)), zaehl=vorher.versucheGesamt||0, aufg=Object.assign({}, vorher, { merkmale:(vorher.merkmale||[]).slice() });
+  var basis=ctx.basis, anz=LL.anzahlIdeen(path.join(__dirname)), zaehl=vorher.versucheGesamt||0, aufg=Object.assign({}, vorher, { merkmale:(vorher.merkmale||[]).slice(), modelle:(vorher.modelle||[]).slice() });
   for(var i=0;i<kand.length;i++){
     var k=kand[i], q={ name:k.name, quelle:k.quelle, lizenz:k.lizenz, dateien:[] }; bericht.quellen.push(q);
     var dateien; try{ dateien=await dateienFinden(k.quelle, holerJson); }catch(e){ bericht.fehlerSumme++; q.grund='Dateiliste nicht abrufbar: '+String(e&&e.message||e).slice(0,60); continue; }
@@ -49,6 +49,7 @@ async function lauf(opt){
       zaehl+=r.versuche.length; rec.zugeordnet=r.zugeordnet; rec.abdeckung=r.abdeckung; rec.stand=r.stand; rec.versuche=r.versuche; rec.gewaehlt=r.gewaehlt; q.dateien.push(rec);
       q.gewaehlt=(q.gewaehlt||[]).concat(r.gewaehlt);
       r.versuche.forEach(function(v){ if(v.entscheidung==='angenommen') bericht.angenommen++; else bericht.abgelehnt++; });
+      if(r.modell && r.gewaehlt.length){ aufg.modelle=aufg.modelle.filter(function(m){ return !(m.quelle===k.quelle && m.datei===f.name); }); aufg.modelle.push({ quelle:k.quelle, datei:f.name, lizenz:k.lizenz, stand:r.stand, merkmale:r.gewaehlt.slice(), teamStand:r.teamStand, modell:r.modell }); }
       r.gewaehlt.forEach(function(n){ aufg.merkmale=aufg.merkmale.filter(function(m){ return !(m.name===n && m.quelle===k.quelle); }); aufg.merkmale.push({ name:n, quelle:k.quelle, datei:f.name, lizenz:k.lizenz, stand:r.stand, zugeordnet:r.zugeordnet, z:(r.versuche.filter(function(v){ return v.name===n; })[0]||{}).z, teamStand:r.teamStand[n]||{} }); });
     }
   }

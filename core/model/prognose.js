@@ -53,6 +53,8 @@ function prognose(opt){
     var x=zk&&zk[i]?zk[i].x:LA.GRUNDVORHERSAGE.merkmale(v.p);
     var q=LA.vorhersageMitFallback(lsMit, lsOhne, x, {});      /* keine Aufstellung vorhanden -> Rueckfall */
     if(nlEingesetzt && /Rueckfall/.test(q.quelle)) q={ p:NLM.vorhersageNetz(nlProd, x), quelle:q.quelle+' (nichtlineares Netz)' };
+    var erw=opt.aufgenommen?require('./aufnahme.js').vorhersageErweitert(opt.aufgenommen, x, hk, gk, r.datum):null;
+    if(erw){ eintrag.ohneAufgenommen={ heimsieg:r3(q.p[0]), remis:r3(q.p[1]), auswaertssieg:r3(q.p[2]) }; q={ p:erw.p, quelle:erw.quelle }; }
     var p=q.p, schwaechen=null;
     if(opt.spielLehren){   /* Lehren aus Spielen aendern die Zahl NIE (kein Pflaster); bei bestaetigter Schwaeche in dieser Lage steht ein Hinweis dabei (spielfehler.js) */
       var hw=require('./spielfehler.js').hinweise(opt.spielLehren, x); if(hw.hinweise.length) schwaechen=hw.hinweise;
@@ -80,7 +82,8 @@ if(require.main===module){
   var hier=__dirname, lies=function(p){ return JSON.parse(fs.readFileSync(p,'utf8')); };
   var slf=path.join(hier,'generated','spiel_lehren.json'), GD=require('./gedaechtnis.js');
   var spielLehren=fs.existsSync(slf)?GD.neu(GD.dateiAdapter(fs, slf)):null;
-  var e=prognose({ spielLehren:spielLehren, ofWurzel:of, ab:ab, tage:tage, aliases:lies(path.join(hier,'..','data','aliases.json')), modell:lies(path.join(hier,'generated','modell.json')), lagen:lies(path.join(hier,'generated','lagen.json')), produktion:fs.existsSync(path.join(hier,'generated','lagen_produktion.json'))?lies(path.join(hier,'generated','lagen_produktion.json')):null,
+  var af2=path.join(hier,'generated','aufgenommen.json'), aufgenommen=fs.existsSync(af2)?lies(af2):null;
+  var e=prognose({ aufgenommen:aufgenommen, spielLehren:spielLehren, ofWurzel:of, ab:ab, tage:tage, aliases:lies(path.join(hier,'..','data','aliases.json')), modell:lies(path.join(hier,'generated','modell.json')), lagen:lies(path.join(hier,'generated','lagen.json')), produktion:fs.existsSync(path.join(hier,'generated','lagen_produktion.json'))?lies(path.join(hier,'generated','lagen_produktion.json')):null,
     bestand:require('./lauf.js').bestandLaden(path.join(hier,'..','data','generated'), lies(path.join(hier,'..','data','aliases.json'))) });
   fs.writeFileSync(path.join(hier,'generated','prognose.json'), JSON.stringify(e,null,1)+'\n');
   console.log('Prognose '+e.ab+' bis '+e.bis+': '+e.anzahl+' Spiele, ohne Prognose '+e.ohnePrognose);

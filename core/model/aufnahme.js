@@ -130,8 +130,31 @@ function datei(csvText, zeilen, schluessel, basis, huerdeFuer, stichtag, opt){
     var r=pruefen(zu.zeilen, basis.concat(gewaehlt), n, huerdeFuer(i), stichtag, opt); r.name=n; erg.push(r);
     if(r.entscheidung==='angenommen') gewaehlt.push(n);
   });
-  return { ok:true, spalten:sp.paare.map(function(p){ return p.name; }), spieleInDatei:bau.spiele, stand:bau.stand, zugeordnet:zu.zugeordnet, abdeckung:Math.round(zu.abdeckung*100)/100, versuche:erg, gewaehlt:gewaehlt,
+  var modell=null;
+  if(gewaehlt.length){   /* das Modell MIT den aufgenommenen Merkmalen, trainiert nur auf den zugeordneten Lernspielen vor dem Stichtag; damit kann der Core kommende Spiele rechnen */
+    var lern=zu.zeilen.filter(function(z){ return z.r.rolle==='lernen' && !z.r.zusatz && z.r.datum<stichtag; }), sp3=LL.teile(lern), M3=Object.assign({}, LA.MERKMALE);
+    gewaehlt.forEach(function(n){ M3[n]=[n]; });
+    var mm=LA.trainieren(sp3.training, sp3.stopp, basis.concat(gewaehlt), Object.assign({ merkmale:M3 }, opt||LL.TRAINING));
+    modell={ namen:mm.namen, standardisierung:mm.standardisierung, gewichte:mm.gewichte.map(function(r){ return r.map(function(v){ return Math.round(v*1e5)/1e5; }); }), trainingsspiele:lern.length, pruefsumme:mm.pruefsumme };
+  }
+  return { ok:true, modell:modell, spalten:sp.paare.map(function(p){ return p.name; }), spieleInDatei:bau.spiele, stand:bau.stand, zugeordnet:zu.zugeordnet, abdeckung:Math.round(zu.abdeckung*100)/100, versuche:erg, gewaehlt:gewaehlt,
     teamStand:gewaehlt.reduce(function(o,n){ var b=n.slice(3); o[n]=bau.teamStand[b]; return o; }, {}) };
+}
+/* Kommendes Spiel mit aufgenommenen Merkmalen rechnen. auf = aufgenommen.json. Nur wenn ALLE Merkmale des Modells fuer beide Mannschaften vorliegen
+   und der Datenstand hoechstens MAX_ALTER Tage vor dem Spiel liegt (veraltete Staende werden NICHT benutzt). Sonst null, der Aufrufer rechnet wie bisher. */
+var MAX_ALTER=21;
+function tageZwischen(a,b){ return (Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/86400000; }
+function vorhersageErweitert(auf, x, hk, gk, datum){
+  if(!auf || !auf.modelle) return null;
+  for(var i=0;i<auf.modelle.length;i++){
+    var m=auf.modelle[i], md=m.modell; if(!md || !m.stand || tageZwischen(m.stand, datum)>MAX_ALTER || tageZwischen(m.stand, datum)<0) continue;
+    var x2=Object.assign({}, x), ok=true;
+    (m.merkmale||[]).forEach(function(n){ var ts=m.teamStand&&m.teamStand[n]; if(!ts || ts[hk]===undefined || ts[gk]===undefined){ ok=false; return; } x2[n]=ts[hk]-ts[gk]; });
+    if(!ok) continue;
+    var alleDa=md.namen.every(function(n){ return typeof x2[n]==='number' && isFinite(x2[n]); }); if(!alleDa) continue;
+    return { p:LA.vorhersage(md, x2), quelle:'Aufgenommene Daten ('+m.quelle+': '+(m.merkmale||[]).join(', ')+')' };
+  }
+  return null;
 }
 function text(b){
   if(!b) return 'Die Aufnahme ist noch nicht gelaufen.';
@@ -139,4 +162,4 @@ function text(b){
   var gut=b.quellen.filter(function(q){ return q.gewaehlt&&q.gewaehlt.length; }).map(function(q){ return q.name+': '+q.gewaehlt.join(', '); });
   return s+(gut.length?' Neu im Core: '+gut.join('; ')+'.':'')+(b.fehlerSumme?' '+b.fehlerSumme+' Abruf(e) ausgefallen.':'');
 }
-module.exports={ csvLesen:csvLesen, datumLesen:datumLesen, spalten:spalten, merkmaleBauen:merkmaleBauen, zuordnen:zuordnen, pruefen:pruefen, datei:datei, text:text, MIN_ZUGEORDNET:MIN_ZUGEORDNET, FENSTER:FENSTER };
+module.exports={ vorhersageErweitert:vorhersageErweitert, MAX_ALTER:MAX_ALTER, csvLesen:csvLesen, datumLesen:datumLesen, spalten:spalten, merkmaleBauen:merkmaleBauen, zuordnen:zuordnen, pruefen:pruefen, datei:datei, text:text, MIN_ZUGEORDNET:MIN_ZUGEORDNET, FENSTER:FENSTER };

@@ -243,6 +243,7 @@ jobs:
           node tests/t86_kalendertag.js
           node tests/t87_berichte_core.js
           node tests/t88_pi_ratings.js
+          node tests/t89_aufnahme_prognose.js
           node tests/t53_finanzen_angelegt.js
 
       - name: TipsAudit holen (CC BY 4.0, Rohdatei nur im Lauf, nie im Repo; faellt aus = weiter)
