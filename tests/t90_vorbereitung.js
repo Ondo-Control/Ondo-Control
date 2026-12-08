@@ -1,0 +1,34 @@
+/* Vorbereitete Bausteine (vorbereitung.js, gdelt_sammeln.js): Bedarf des Markt-Lehrers, Aufstellungs-Eingang, GDELT-Sammler aus/an, kein Blick in die Zukunft. */
+var u=require('./umgebung.js'), V=require('../core/model/vorbereitung.js'), G=require('../core/model/gdelt_sammeln.js');
+u.block('Markt-Lehrer');
+u.pruef('Bedarf: (z*sd/effekt)^2, Gegenprobe ungueltige Werte -> null', V.bedarf(0.2,0.01,3)===3600 && V.bedarf(0,0.01,3)===null && V.bedarf(0.2,0,3)===null);
+var mb={ versiegelt:{ spiele:671, kombiGegenCore:{ standardfehler:0.0067 } }, kommend:{ mitPinnacle:46 } };
+var m=V.marktLehrer(mb,3.47,{aktiv:false});
+u.pruef('671 Spiele: "zu wenige", Bedarf in Zahlen, kein Test erfunden', m.status==='zu wenige' && m.stufen[1].spieleNoetig>10000 && /reicht noch lange nicht/.test(m.text) && m.aktiv===false);
+u.pruef('Gegenprobe: ohne Messung -> zu wenige, kein Absturz', V.marktLehrer(null,3.47).status==='zu wenige');
+u.pruef('Gegenprobe: sehr viele Spiele -> genug', V.marktLehrer({ versiegelt:{ spiele:40000, kombiGegenCore:{ standardfehler:0.0008 } } },3.47).status==='genug');
+u.block('Aufstellungs-Eingang');
+var gut={ spielId:'x', lizenz:'CC0', erfasstUtc:'2026-12-10T10:00:00Z', anstossUtc:'2026-12-10T15:30:00Z', starterHeim:'abcdefghijk'.split(''), starterGast:'ABCDEFGHIJK'.split('') };
+u.pruef('Gueltiger Satz wird angenommen', V.aufstellungPruefen(gut).ok===true);
+u.pruef('Gegenprobe: nach Anstoss erfasst', V.aufstellungPruefen(Object.assign({},gut,{ erfasstUtc:'2026-12-10T16:00:00Z' })).ok===false);
+u.pruef('Gegenprobe: Zeit ohne Z / keine UTC', V.aufstellungPruefen(Object.assign({},gut,{ erfasstUtc:'2026-12-10 10:00' })).ok===false);
+u.pruef('Gegenprobe: nur 10 Starter', V.aufstellungPruefen(Object.assign({},gut,{ starterGast:'ABCDEFGHIJ'.split('') })).ok===false);
+u.pruef('Gegenprobe: Lizenz nicht erlaubt (CC BY-NC)', V.aufstellungPruefen(Object.assign({},gut,{ lizenz:'CC BY-NC 4.0' })).ok===false);
+u.pruef('Gegenprobe: ohne spielId / null', V.aufstellungPruefen(Object.assign({},gut,{ spielId:'' })).ok===false && V.aufstellungPruefen(null).ok===false);
+u.pruef('Eingang aus nicht vorhandenem Ordner: leer, kein Absturz', V.aufstellungEingang('/nicht/da').angenommen.length===0);
+u.block('GDELT-Sammler');
+var antwort={ timeline:[{ series:'Average Tone', data:[{ date:'20261201T000000Z', value:-1.5 },{ date:'20261202T000000Z', value:2.5 },{ date:'20261203T000000Z', value:0.5 },{ date:'20261204T000000Z', value:1 },{ date:'kaputt', value:1 }] }] };
+var tage=G.tageAus(antwort);
+u.pruef('Antwort wird zu Tagen, kaputte Eintraege fallen weg, falsche Form -> null', Object.keys(tage).length===4 && tage['2026-12-02']===2.5 && G.tageAus({ x:1 })===null);
+u.pruef('Ton nur aus Tagen STRENG VOR dem Spieltag (Spieltag selbst und spaeter zaehlen nicht)', (function(){ var v=G.zusammenfuehren(null,'T',Object.assign({},tage,{ '2026-12-05':50 })); var t=G.tonVorSpiel(v,'T','2026-12-05',7); return Math.abs(t-(-1.5+2.5+0.5+1)/4)<1e-9; })());
+u.pruef('Gegenprobe: weniger als 3 Tage -> null', G.tonVorSpiel(G.zusammenfuehren(null,'T',{ '2026-12-01':1 }),'T','2026-12-05')===null);
+var rufe=0, hol=async function(){ rufe++; return antwort; };
+(async function(){
+  var aus=await G.lauf({ flag:{ aktiv:false }, teams:['A','B'], alt:null, hol:hol });
+  u.pruef('Aus: kein einziger Abruf, nichts veraendert', rufe===0 && aus.bericht.aktiv===false && aus.verlauf===null);
+  var an=await G.lauf({ flag:{ aktiv:true, maxMannschaften:2 }, teams:['A','B','C'], alt:null, hol:hol });
+  u.pruef('An: hoechstens maxMannschaften Abrufe, Verlauf entsteht', rufe===2 && an.bericht.ok===2 && Object.keys(an.verlauf.teams).length===2);
+  var kaputt=await G.lauf({ flag:{ aktiv:true }, teams:['A','B'], alt:null, hol:async function(u2){ if(/A/.test(decodeURIComponent(u2).slice(60,64))) throw new Error('x'); return { unbekannt:1 }; } });
+  u.pruef('Gegenprobe: Fehler und unbekannte Form werden gezaehlt, nichts erfunden, kein Absturz', kaputt.bericht.fehler+kaputt.bericht.unbekannteForm===2 && kaputt.bericht.ok===0);
+  process.exit(u.bilanz()?1:0);
+})();

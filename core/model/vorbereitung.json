@@ -1,0 +1,5 @@
+{
+ "hinweis": "Schalter fuer vorbereitete Bausteine. aktiv=false heisst: Code und Tests stehen, es laeuft nichts. Einschalten nur mit Ondos Ja (und bei Daten: belegter Lizenz auf der Positivliste).",
+ "gdelt": { "aktiv": false, "grund": "Lizenz nicht auf der Positivliste (GDELT: frei mit Quellenangabe) - braucht Ondos Entscheidung", "maxMannschaften": 30 },
+ "marktLehrer": { "aktiv": false, "grund": "zu wenige Spiele mit Quoten; schaltet sich nicht selbst ein, bis der Bedarf erreicht ist" }
+}

@@ -1,0 +1,46 @@
+{
+ "markt_lehrer": {
+  "schema": 1,
+  "aktiv": false,
+  "spieleMitQuote": 671,
+  "streuungJeSpiel": 0.174,
+  "stufen": [
+   {
+    "effekt": 0.002,
+    "spieleNoetig": 90672
+   },
+   {
+    "effekt": 0.005,
+    "spieleNoetig": 14508
+   },
+   {
+    "effekt": 0.01,
+    "spieleNoetig": 3627
+   }
+  ],
+  "kommendMitQuote": 46,
+  "status": "zu wenige",
+  "text": "Markt-Lehrer: Ich habe 671 Spiele mit Pinnacle-Quote. Um einen Gewinn von 0,005 je Spiel ueber die Huerde (z 3.47) zu heben, braeuchte ich etwa 14508 (bei 0,01: 3627). Das reicht noch lange nicht; ich teste daher nicht, statt Rauschen zu melden."
+ },
+ "aufstellung": {
+  "schema": 1,
+  "historisch": 25564,
+  "vorab": 0,
+  "abgelehnt": 0,
+  "abgelehntBeispiele": [],
+  "text": "Aufstellung: fuer 25564 alte Spiele habe ich Marktwerte der Startelf (Transfermarkt CC0, seit 6.7.2026 nicht mehr gepflegt). Fuer kommende Spiele liegen 0 Aufstellung(en) mit Vorab-Zeitstempel im Eingang, 0 abgelehnt. Ohne laufende Quelle fuer Aufstellungen UND aktuelle Spielerwerte rechne ich weiter ohne."
+ },
+ "finanzen": {
+  "schema": 1,
+  "bereit": false,
+  "text": "Finanzen: Fall-Bau und Grundvorhersage stehen und sind mit erfundenen Testkursen geprueft; eingeschaltet ist es nicht. Es fehlen Ondos Ja, eine Datenquelle mit belegter Lizenz und der Eintrag in fachmodul.js (siehe core/FINANZEN.md)."
+ },
+ "gdelt": {
+  "schema": 1,
+  "aktiv": false,
+  "mannschaften": 0,
+  "tageMitDaten": 0,
+  "text": "GDELT: Sammler vorbereitet, aber aus. Grund: Lizenz nicht auf der Positivliste (GDELT: frei mit Quellenangabe) - braucht Ondos Entscheidung. Ausgewertet wird erst, wenn genug Verlauf da ist."
+ },
+ "text": "Markt-Lehrer: Ich habe 671 Spiele mit Pinnacle-Quote. Um einen Gewinn von 0,005 je Spiel ueber die Huerde (z 3.47) zu heben, braeuchte ich etwa 14508 (bei 0,01: 3627). Das reicht noch lange nicht; ich teste daher nicht, statt Rauschen zu melden.\nAufstellung: fuer 25564 alte Spiele habe ich Marktwerte der Startelf (Transfermarkt CC0, seit 6.7.2026 nicht mehr gepflegt). Fuer kommende Spiele liegen 0 Aufstellung(en) mit Vorab-Zeitstempel im Eingang, 0 abgelehnt. Ohne laufende Quelle fuer Aufstellungen UND aktuelle Spielerwerte rechne ich weiter ohne.\nFinanzen: Fall-Bau und Grundvorhersage stehen und sind mit erfundenen Testkursen geprueft; eingeschaltet ist es nicht. Es fehlen Ondos Ja, eine Datenquelle mit belegter Lizenz und der Eintrag in fachmodul.js (siehe core/FINANZEN.md).\nGDELT: Sammler vorbereitet, aber aus. Grund: Lizenz nicht auf der Positivliste (GDELT: frei mit Quellenangabe) - braucht Ondos Entscheidung. Ausgewertet wird erst, wenn genug Verlauf da ist."
+}

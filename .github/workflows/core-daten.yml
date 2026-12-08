@@ -244,6 +244,7 @@ jobs:
           node tests/t87_berichte_core.js
           node tests/t88_pi_ratings.js
           node tests/t89_aufnahme_prognose.js
+          node tests/t90_vorbereitung.js
           node tests/t53_finanzen_angelegt.js
 
       - name: TipsAudit holen (CC BY 4.0, Rohdatei nur im Lauf, nie im Repo; faellt aus = weiter)
@@ -276,6 +277,12 @@ jobs:
       - name: Berichtsdateien (Pruefungen, Unsicherheit, Quellen)
         continue-on-error: true
         run: node core/model/berichte_core.js
+
+      - name: Vorbereitete Bausteine (GDELT-Sammler nur wenn eingeschaltet; Bericht)
+        continue-on-error: true
+        run: |
+          node core/model/gdelt_sammeln.js
+          node core/model/vorbereitung.js
 
       - name: Aenderung committen, falls vorhanden
         run: |
