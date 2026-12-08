@@ -2,8 +2,8 @@
  "schema": 1,
  "spielePruef": 5928,
  "halbierung": "2022-11-06",
- "geprueft": 651,
- "huerdeZweiseitig": 3.95,
+ "geprueft": 681,
+ "huerdeZweiseitig": 3.97,
  "funde": [],
  "auffaelligsteNichtBestaetigt": [
   {
@@ -67,6 +67,42 @@
    "kandidaten": "Saisonstand"
   },
   {
+   "dimension": "piErw",
+   "schnitt": "piErw Stufe 3/5",
+   "ergebnis": "Auswaertssieg",
+   "n": 1185,
+   "abweichungProzentpunkte": -3.544,
+   "z": -2.695,
+   "zHaelfteA": -1.904,
+   "zHaelfteB": -1.921,
+   "bestaetigt": false,
+   "kandidaten": "Staerke (pi-Rating)"
+  },
+  {
+   "dimension": "dPiAlle",
+   "schnitt": "dPiAlle Stufe 5/5 (hoechste)",
+   "ergebnis": "Heimsieg",
+   "n": 1186,
+   "abweichungProzentpunkte": -3.651,
+   "z": -2.668,
+   "zHaelfteA": -4.132,
+   "zHaelfteB": 0,
+   "bestaetigt": false,
+   "kandidaten": "Staerke (pi-Rating)"
+  },
+  {
+   "dimension": "piErw",
+   "schnitt": "piErw Stufe 1/5 (niedrigste)",
+   "ergebnis": "Remis",
+   "n": 1185,
+   "abweichungProzentpunkte": -3.29,
+   "z": -2.605,
+   "zHaelfteA": -3,
+   "zHaelfteB": -0.905,
+   "bestaetigt": false,
+   "kandidaten": "Staerke (pi-Rating)"
+  },
+  {
    "dimension": "lnH",
    "schnitt": "lnH Stufe 1/5 (niedrigste)",
    "ergebnis": "Heimsieg",
@@ -89,42 +125,6 @@
    "zHaelfteB": -0.52,
    "bestaetigt": false,
    "kandidaten": "Kalibrierung Heimsieg"
-  },
-  {
-   "dimension": "liga",
-   "schnitt": "Liga fr.2",
-   "ergebnis": "Auswaertssieg",
-   "n": 380,
-   "abweichungProzentpunkte": -5.911,
-   "z": -2.558,
-   "zHaelfteA": -2.558,
-   "zHaelfteB": 0,
-   "bestaetigt": false,
-   "kandidaten": "Liga-Eigenschaften (Heimvorteil, Torschnitt)"
-  },
-  {
-   "dimension": "dDuell",
-   "schnitt": "dDuell Stufe 4/5",
-   "ergebnis": "Remis",
-   "n": 1488,
-   "abweichungProzentpunkte": -2.816,
-   "z": -2.479,
-   "zHaelfteA": -1.869,
-   "zHaelfteB": -1.633,
-   "bestaetigt": false,
-   "kandidaten": "Direkte Duelle"
-  },
-  {
-   "dimension": "liga",
-   "schnitt": "Liga en.3",
-   "ergebnis": "Auswaertssieg",
-   "n": 552,
-   "abweichungProzentpunkte": 4.686,
-   "z": 2.456,
-   "zHaelfteA": 2.456,
-   "zHaelfteB": 0,
-   "bestaetigt": false,
-   "kandidaten": "Liga-Eigenschaften (Heimvorteil, Torschnitt)"
   }
  ],
  "hinweis": "Fund = in dieser Lage weicht die tatsaechliche Haeufigkeit systematisch von der vorhergesagten ab (beide Haelften, Bonferroni ueber alle geprueften Schnitte). Es nennt die Lage, nicht die fehlende Information; die Kandidatenliste ist ein Vorschlag aus dem Katalog.",

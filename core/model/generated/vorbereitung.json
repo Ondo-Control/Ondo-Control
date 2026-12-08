@@ -24,7 +24,7 @@
     "spieleNoetig": 3627
    }
   ],
-  "kommendMitQuote": 46,
+  "kommendMitQuote": 45,
   "status": "ueber der Huerde",
   "text": "Markt-Lehrer (gemessen, keine Sperre): Mit der Quote als Lehrer ist der Core auf 671 Spielen um 0.0241 Log-Loss besser als allein (95 %-Intervall 0.011 bis 0.0372, z 3.6, Huerde 3.47). Gegen die Pinnacle-Quote selbst ist kein Vorsprung belegt. Zur Einordnung: Fuer weitere 0,005 Vorsprung waeren etwa 14508 Spiele noetig; das ist eine Auskunft, kein Hindernis. Offene alte Quoten gibt es nicht frei nutzbar (football-data.co.uk: nur Privatpersonen, kein KI-Training; BeatTheBookie: Datenlizenz nicht genannt)."
  },
@@ -43,9 +43,9 @@
  },
  "aufmerksamkeit": {
   "schema": 1,
-  "wiki": false,
+  "wiki": true,
   "gdeltAktiv": false,
-  "text": "Wikipedia-Aufmerksamkeit (CC0): noch nicht gelaufen (entsteht im Tageslauf). GDELT bleibt aus (Lizenz nicht auf der Positivliste); die Wikipedia-Seitenaufrufe sind CC0 und ersetzen es."
+  "text": "Wikipedia-Aufmerksamkeit (CC0): 120 von 399 Mannschaften mit Aufrufen (279 ohne sicheren Artikel, 0 Abruffehler). Nicht ausgewertet: nur 8579 Spiele zugeordnet (24 % im Zeitraum); verlangt 1500 und 60 %. GDELT bleibt aus (Lizenz nicht auf der Positivliste); die Wikipedia-Seitenaufrufe sind CC0 und ersetzen es."
  },
- "text": "Markt-Lehrer (gemessen, keine Sperre): Mit der Quote als Lehrer ist der Core auf 671 Spielen um 0.0241 Log-Loss besser als allein (95 %-Intervall 0.011 bis 0.0372, z 3.6, Huerde 3.47). Gegen die Pinnacle-Quote selbst ist kein Vorsprung belegt. Zur Einordnung: Fuer weitere 0,005 Vorsprung waeren etwa 14508 Spiele noetig; das ist eine Auskunft, kein Hindernis. Offene alte Quoten gibt es nicht frei nutzbar (football-data.co.uk: nur Privatpersonen, kein KI-Training; BeatTheBookie: Datenlizenz nicht genannt).\nAufstellung: fuer 25564 alte Spiele habe ich Marktwerte der Startelf (Transfermarkt CC0, seit 6.7.2026 nicht mehr gepflegt). Fuer kommende Spiele liegen 0 Aufstellung(en) mit Vorab-Zeitstempel im Eingang, 0 abgelehnt. Ohne laufende Quelle fuer Aufstellungen UND aktuelle Spielerwerte rechne ich weiter ohne.\nFinanzen: Fall-Bau und Grundvorhersage stehen und sind mit erfundenen Testkursen geprueft; eingeschaltet ist es nicht. Es fehlen Ondos Ja, eine Datenquelle mit belegter Lizenz und der Eintrag in fachmodul.js (siehe core/FINANZEN.md).\nWikipedia-Aufmerksamkeit (CC0): noch nicht gelaufen (entsteht im Tageslauf). GDELT bleibt aus (Lizenz nicht auf der Positivliste); die Wikipedia-Seitenaufrufe sind CC0 und ersetzen es."
+ "text": "Markt-Lehrer (gemessen, keine Sperre): Mit der Quote als Lehrer ist der Core auf 671 Spielen um 0.0241 Log-Loss besser als allein (95 %-Intervall 0.011 bis 0.0372, z 3.6, Huerde 3.47). Gegen die Pinnacle-Quote selbst ist kein Vorsprung belegt. Zur Einordnung: Fuer weitere 0,005 Vorsprung waeren etwa 14508 Spiele noetig; das ist eine Auskunft, kein Hindernis. Offene alte Quoten gibt es nicht frei nutzbar (football-data.co.uk: nur Privatpersonen, kein KI-Training; BeatTheBookie: Datenlizenz nicht genannt).\nAufstellung: fuer 25564 alte Spiele habe ich Marktwerte der Startelf (Transfermarkt CC0, seit 6.7.2026 nicht mehr gepflegt). Fuer kommende Spiele liegen 0 Aufstellung(en) mit Vorab-Zeitstempel im Eingang, 0 abgelehnt. Ohne laufende Quelle fuer Aufstellungen UND aktuelle Spielerwerte rechne ich weiter ohne.\nFinanzen: Fall-Bau und Grundvorhersage stehen und sind mit erfundenen Testkursen geprueft; eingeschaltet ist es nicht. Es fehlen Ondos Ja, eine Datenquelle mit belegter Lizenz und der Eintrag in fachmodul.js (siehe core/FINANZEN.md).\nWikipedia-Aufmerksamkeit (CC0): 120 von 399 Mannschaften mit Aufrufen (279 ohne sicheren Artikel, 0 Abruffehler). Nicht ausgewertet: nur 8579 Spiele zugeordnet (24 % im Zeitraum); verlangt 1500 und 60 %. GDELT bleibt aus (Lizenz nicht auf der Positivliste); die Wikipedia-Seitenaufrufe sind CC0 und ersetzen es."
 }

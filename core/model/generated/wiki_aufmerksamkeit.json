@@ -1,0 +1,18 @@
+{
+ "schema": 1,
+ "sammeln": {
+  "mannschaften": 399,
+  "titelNeu": 399,
+  "ohneTitel": 279,
+  "ohneVerlauf": 0,
+  "fehler": 0
+ },
+ "auswertung": {
+  "zugeordnet": 8579,
+  "abdeckung": 0.24,
+  "versuche": [],
+  "gewaehlt": [],
+  "grund": "nur 8579 Spiele zugeordnet (24 % im Zeitraum); verlangt 1500 und 60 %"
+ },
+ "text": "Wikipedia-Aufmerksamkeit (CC0): 120 von 399 Mannschaften mit Aufrufen (279 ohne sicheren Artikel, 0 Abruffehler). Nicht ausgewertet: nur 8579 Spiele zugeordnet (24 % im Zeitraum); verlangt 1500 und 60 %."
+}

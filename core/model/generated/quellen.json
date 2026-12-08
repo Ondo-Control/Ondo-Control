@@ -175,10 +175,83 @@
   "public domain"
  ],
  "suche": {
-  "hinweise": 0,
-  "brauchbar": 0,
-  "kandidaten": []
+  "hinweise": 22,
+  "brauchbar": 12,
+  "kandidaten": [
+   {
+    "name": "serayd61/football-predictions-open-data",
+    "quelle": "https://github.com/serayd61/football-predictions-open-data",
+    "lizenz": "CC-BY-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "talben1975-bot/punditrival-ai-vs-bookmakers",
+    "quelle": "https://github.com/talben1975-bot/punditrival-ai-vs-bookmakers",
+    "lizenz": "CC-BY-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "ANALYSIS OF THE TECHNICAL, TACTICAL AND PHYSICAL PERFORMANCE CHARACTERISTICS OF THE FRANCE NATIONAL FOOTBALL TEAM",
+    "quelle": "https://zenodo.org/records/21337969",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "THE EFFECTIVENESS OF MODERN TRAINING METHODS IN DEVELOPING THE PHYSICAL FITNESS OF YOUNG FOOTBALLERS",
+    "quelle": "https://zenodo.org/records/21382969",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "SCIENTIFIC AND METHODOLOGICAL FOUNDATIONS FOR DEVELOPING SPEED AND AGILITY IN FOOTBALLERS",
+    "quelle": "https://zenodo.org/records/21385495",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "Statistics for different european teams",
+    "quelle": "https://zenodo.org/records/7838607",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "Soccer match events",
+    "quelle": "https://zenodo.org/records/14041931",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "O'ZBEKISTON SPORT ILMIDA RAQAMLI TEXNOLOGIYALARNI RIVOJLANTIRISH ISTIQBOLLARI",
+    "quelle": "https://zenodo.org/records/18437829",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "IMPROVING THE METHODOLOGY OF APPLYING MODERN TRAINING METHODS TO ENHANCE FOOTBALL PLAYERS' SPECIFIC PHYSICAL PREPARATION",
+    "quelle": "https://zenodo.org/records/24985346",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "La Liga Stats 2021",
+    "quelle": "https://zenodo.org/records/5636156",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "YOSH FUTBOLCHILARNING HARAKAT KOORDINATSIYASINI MAXSUS MASHQLAR YORDAMIDA RIVOJLANTIRISH SAMARADORLIGI",
+    "quelle": "https://zenodo.org/records/24392944",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "TECHNOLOGY FOR DEVELOPING THE ACCURACY AND SPEED OF TECHNICAL ACTIONS IN FIRST LEAGUE FOOTBALL PLAYERS THROUGH SIMULATOR-BASED EXERCISES",
+    "quelle": "https://zenodo.org/records/20108711",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   }
+  ]
  },
  "aufgenommen": [],
- "text": "Meine 33 Kriterien stuetzen sich auf 22 verschiedene Quellenangaben; 3 haben keine freie erlaubte Quelle, 8 sind noch offen. Die Quellensuche ist noch nicht gelaufen; 0 Merkmal(e) aus gefundenen Daten sind aufgenommen. Erlaubt sind nur Lizenzen: cc0, cc by 4 0, odc by, pddl, public domain."
+ "text": "Meine 33 Kriterien stuetzen sich auf 22 verschiedene Quellenangaben; 3 haben keine freie erlaubte Quelle, 8 sind noch offen. Die Suche hat 22 Hinweise gefunden (12 mit passender Lizenz); 0 Merkmal(e) aus gefundenen Daten sind aufgenommen. Erlaubt sind nur Lizenzen: cc0, cc by 4 0, odc by, pddl, public domain."
 }
