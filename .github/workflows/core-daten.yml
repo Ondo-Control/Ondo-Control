@@ -245,6 +245,7 @@ jobs:
           node tests/t88_pi_ratings.js
           node tests/t89_aufnahme_prognose.js
           node tests/t90_vorbereitung.js
+          node tests/t91_wiki_aufmerksamkeit.js
           node tests/t53_finanzen_angelegt.js
 
       - name: TipsAudit holen (CC BY 4.0, Rohdatei nur im Lauf, nie im Repo; faellt aus = weiter)
@@ -273,6 +274,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node core/model/aufnahme_lauf.js
+
+      - name: Wikipedia-Aufmerksamkeit (CC0; Titel-Zuordnung, Seitenaufrufe, Pruefung mit Huerde)
+        continue-on-error: true
+        timeout-minutes: 70
+        run: node core/model/wiki_aufmerksamkeit.js
 
       - name: Berichtsdateien (Pruefungen, Unsicherheit, Quellen)
         continue-on-error: true

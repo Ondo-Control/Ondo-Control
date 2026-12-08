@@ -1,8 +1,7 @@
 /* ===================================================================================
    ONDO CORE - Vorbereitete Bausteine (Ondo, 8.12.2026: "vorbereiten"). Nichts davon aendert heute eine Prognose.
-   1. Markt-Lehrer: rechnet aus, WIE VIELE Spiele mit Quoten noetig sind, damit ein Gewinn von bestimmter Groesse die Huerde ueberhaupt erreichen kann,
-      und wann das bei der heutigen Sammelrate der Fall waere. Kein erfundener Test: ohne genug Spiele steht "zu wenige".
-   2. GDELT-Sammler (gdelt_sammeln.js): Tagestonwerte je Mannschaft als abgeleitete Zahlen, nur wenn vorbereitung.json gdelt.aktiv=true.
+   1. Markt-Lehrer: Messung mit Intervall aus markt_bericht.json (KEINE Sperre; die Zahl der noetigen Spiele ist nur eine Auskunft).
+   2. Aufmerksamkeit: Bericht der Wikipedia-Seitenaufrufe (wiki_aufmerksamkeit.js, CC0). GDELT-Sammler (gdelt_sammeln.js) bleibt aus.
    3. Aufstellung: Eingang fuer Aufstellungen mit Vorab-Zeitstempel (geprueft wie das harte Gatter in lagen.js), Lizenz muss auf der Positivliste stehen.
    4. Fachmodul Finanzen: Stand der Vorbereitung, was zum Einschalten fehlt.
    Ergebnis: generated/vorbereitung.json (Text im Lehren-Tab).
@@ -15,12 +14,12 @@ function lesen(p){ try{ return JSON.parse(fs.readFileSync(p,'utf8')); }catch(e){
 function bedarf(sd, effekt, huerde){ if(!(sd>0) || !(effekt>0) || !(huerde>0)) return null; return Math.ceil(Math.pow(huerde*sd/effekt,2)-1e-6); }
 function marktLehrer(mb, huerde, flag){
   var v=mb&&mb.versiegelt&&mb.versiegelt.kombiGegenCore, n=mb&&mb.versiegelt&&mb.versiegelt.spiele, ko=mb&&mb.kommend&&mb.kommend.mitPinnacle;
-  if(!v||!n) return { status:'zu wenige', aktiv:false, text:'Markt-Lehrer: noch keine Messung mit Quoten vorhanden.' };
-  var sd=v.standardfehler*Math.sqrt(n), stufen=[0.002,0.005,0.01].map(function(e){ return { effekt:e, spieleNoetig:bedarf(sd,e,huerde) }; });
-  var mit=stufen[1].spieleNoetig, rate=ko||0;
-  var b={ schema:1, aktiv:!!(flag&&flag.aktiv), spieleMitQuote:n, streuungJeSpiel:Math.round(sd*1000)/1000, stufen:stufen, kommendMitQuote:rate,
-    status:n>=mit?'genug':'zu wenige' };
-  b.text='Markt-Lehrer: Ich habe '+n+' Spiele mit Pinnacle-Quote. Um einen Gewinn von 0,005 je Spiel ueber die Huerde (z '+huerde+') zu heben, braeuchte ich etwa '+mit+' (bei 0,01: '+stufen[2].spieleNoetig+'). '+(b.status==='genug'?'Das reicht jetzt.':'Das reicht noch lange nicht; ich teste daher nicht, statt Rauschen zu melden.');
+  if(!v||!n) return { status:'keine Messung', aktiv:false, text:'Markt-Lehrer: noch keine Messung mit Quoten vorhanden.' };
+  var sd=v.standardfehler*Math.sqrt(n), unten=v.vorsprung-1.96*v.standardfehler, oben=v.vorsprung+1.96*v.standardfehler;
+  var stufen=[0.002,0.005,0.01].map(function(e){ return { effekt:e, spieleNoetig:bedarf(sd,e,huerde) }; });
+  var b={ schema:1, aktiv:true, spieleMitQuote:n, vorsprungKombiGegenCore:v.vorsprung, intervall95:[Math.round(unten*10000)/10000, Math.round(oben*10000)/10000], z:v.z, streuungJeSpiel:Math.round(sd*1000)/1000, stufen:stufen, kommendMitQuote:ko||0,
+    status:v.z>=huerde?'ueber der Huerde':'unter der Huerde' };
+  b.text='Markt-Lehrer (gemessen, keine Sperre): Mit der Quote als Lehrer ist der Core auf '+n+' Spielen um '+v.vorsprung+' Log-Loss besser als allein (95 %-Intervall '+b.intervall95[0]+' bis '+b.intervall95[1]+', z '+v.z+', Huerde '+huerde+'). Gegen die Pinnacle-Quote selbst ist kein Vorsprung belegt. Zur Einordnung: Fuer weitere 0,005 Vorsprung waeren etwa '+stufen[1].spieleNoetig+' Spiele noetig; das ist eine Auskunft, kein Hindernis. Offene alte Quoten gibt es nicht frei nutzbar (football-data.co.uk: nur Privatpersonen, kein KI-Training; BeatTheBookie: Datenlizenz nicht genannt).';
   return b;
 }
 
@@ -50,9 +49,9 @@ function aufstellung(eingang, zugeordnetHistorisch){
 function finanzen(){
   return { schema:1, bereit:false, text:'Finanzen: Fall-Bau und Grundvorhersage stehen und sind mit erfundenen Testkursen geprueft; eingeschaltet ist es nicht. Es fehlen Ondos Ja, eine Datenquelle mit belegter Lizenz und der Eintrag in fachmodul.js (siehe core/FINANZEN.md).' };
 }
-function gdelt(flag, verlauf){
-  var tage=0, teams=0; if(verlauf){ var s={}; Object.keys(verlauf.teams||{}).forEach(function(t){ teams++; Object.keys(verlauf.teams[t]).forEach(function(d){ s[d]=1; }); }); tage=Object.keys(s).length; }
-  return { schema:1, aktiv:!!(flag&&flag.aktiv), mannschaften:teams, tageMitDaten:tage, text:'GDELT: '+((flag&&flag.aktiv)?'Sammler eingeschaltet, '+teams+' Mannschaften, '+tage+' Tage mit Daten.':'Sammler vorbereitet, aber aus. Grund: '+((flag&&flag.grund)||'noch nicht freigegeben')+'. Ausgewertet wird erst, wenn genug Verlauf da ist.') };
+function aufmerksamkeit(wiki, gdeltFlag){
+  var t=wiki&&wiki.text?wiki.text:'Wikipedia-Aufmerksamkeit (CC0): noch nicht gelaufen (entsteht im Tageslauf).';
+  return { schema:1, wiki:!!wiki, gdeltAktiv:!!(gdeltFlag&&gdeltFlag.aktiv), text:t+' GDELT bleibt aus (Lizenz nicht auf der Positivliste); die Wikipedia-Seitenaufrufe sind CC0 und ersetzen es.' };
 }
 function lauf(hier){
   hier=hier||path.join(__dirname,'generated');
@@ -60,9 +59,9 @@ function lauf(hier){
   var auf=lesen(path.join(__dirname,'..','data','generated','aufstellung.json'));
   var r={ markt_lehrer:marktLehrer(lesen(path.join(hier,'markt_bericht.json')), LL.HUERDE, flags.marktLehrer),
     aufstellung:aufstellung(aufstellungEingang(path.join(__dirname,'..','data','aufstellung_eingang')), auf&&auf.zugeordnet),
-    finanzen:finanzen(), gdelt:gdelt(flags.gdelt, lesen(path.join(hier,'gdelt_ton.json'))) };
-  r.text=['markt_lehrer','aufstellung','finanzen','gdelt'].map(function(k){ return r[k].text; }).join('\n');
+    finanzen:finanzen(), aufmerksamkeit:aufmerksamkeit(lesen(path.join(hier,'wiki_aufmerksamkeit.json')), flags.gdelt) };
+  r.text=['markt_lehrer','aufstellung','finanzen','aufmerksamkeit'].map(function(k){ return r[k].text; }).join('\n');
   return r;
 }
-module.exports={ bedarf:bedarf, marktLehrer:marktLehrer, aufstellungPruefen:aufstellungPruefen, aufstellungEingang:aufstellungEingang, aufstellung:aufstellung, finanzen:finanzen, gdelt:gdelt, lauf:lauf };
+module.exports={ bedarf:bedarf, marktLehrer:marktLehrer, aufstellungPruefen:aufstellungPruefen, aufstellungEingang:aufstellungEingang, aufstellung:aufstellung, finanzen:finanzen, aufmerksamkeit:aufmerksamkeit, lauf:lauf };
 if(require.main===module){ var r=lauf(); fs.writeFileSync(path.join(__dirname,'generated','vorbereitung.json'), JSON.stringify(r,null,1)+'\n'); console.log(r.text); }

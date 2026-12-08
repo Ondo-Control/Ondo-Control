@@ -2,11 +2,11 @@
 var u=require('./umgebung.js'), V=require('../core/model/vorbereitung.js'), G=require('../core/model/gdelt_sammeln.js');
 u.block('Markt-Lehrer');
 u.pruef('Bedarf: (z*sd/effekt)^2, Gegenprobe ungueltige Werte -> null', V.bedarf(0.2,0.01,3)===3600 && V.bedarf(0,0.01,3)===null && V.bedarf(0.2,0,3)===null);
-var mb={ versiegelt:{ spiele:671, kombiGegenCore:{ standardfehler:0.0067 } }, kommend:{ mitPinnacle:46 } };
+var mb={ versiegelt:{ spiele:671, kombiGegenCore:{ vorsprung:0.0241, standardfehler:0.0067, z:3.6 } }, kommend:{ mitPinnacle:46 } };
 var m=V.marktLehrer(mb,3.47,{aktiv:false});
-u.pruef('671 Spiele: "zu wenige", Bedarf in Zahlen, kein Test erfunden', m.status==='zu wenige' && m.stufen[1].spieleNoetig>10000 && /reicht noch lange nicht/.test(m.text) && m.aktiv===false);
-u.pruef('Gegenprobe: ohne Messung -> zu wenige, kein Absturz', V.marktLehrer(null,3.47).status==='zu wenige');
-u.pruef('Gegenprobe: sehr viele Spiele -> genug', V.marktLehrer({ versiegelt:{ spiele:40000, kombiGegenCore:{ standardfehler:0.0008 } } },3.47).status==='genug');
+u.pruef('Markt-Lehrer misst und sperrt nicht: aktiv, Intervall um den Vorsprung, Bedarf nur als Auskunft', m.aktiv===true && m.intervall95[0]<0.0241 && m.intervall95[1]>0.0241 && m.stufen[1].spieleNoetig>10000 && !/nicht/.test(m.status) && /keine Sperre/.test(m.text));
+u.pruef('Status unter der Huerde wird ehrlich gesagt', V.marktLehrer({ versiegelt:{ spiele:671, kombiGegenCore:{ vorsprung:0.001, standardfehler:0.0067, z:0.15 } } },3.47).status==='unter der Huerde');
+u.pruef('Gegenprobe: ohne Messung -> keine Messung, kein Absturz', V.marktLehrer(null,3.47).status==='keine Messung');
 u.block('Aufstellungs-Eingang');
 var gut={ spielId:'x', lizenz:'CC0', erfasstUtc:'2026-12-10T10:00:00Z', anstossUtc:'2026-12-10T15:30:00Z', starterHeim:'abcdefghijk'.split(''), starterGast:'ABCDEFGHIJK'.split('') };
 u.pruef('Gueltiger Satz wird angenommen', V.aufstellungPruefen(gut).ok===true);
