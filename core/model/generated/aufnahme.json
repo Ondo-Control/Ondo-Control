@@ -1,0 +1,55 @@
+{
+ "schema": 1,
+ "quellen": [
+  {
+   "name": "serayd61/football-predictions-open-data",
+   "quelle": "https://github.com/serayd61/football-predictions-open-data",
+   "lizenz": "CC-BY-4.0",
+   "dateien": [
+    {
+     "datei": "data/all.csv",
+     "grund": "Spalten fuer Datum, Heim und Gast nicht erkannt"
+    },
+    {
+     "datei": "data/leagues/championship.csv",
+     "grund": "Spalten fuer Datum, Heim und Gast nicht erkannt"
+    }
+   ]
+  },
+  {
+   "name": "talben1975-bot/punditrival-ai-vs-bookmakers",
+   "quelle": "https://github.com/talben1975-bot/punditrival-ai-vs-bookmakers",
+   "lizenz": "CC-BY-4.0",
+   "dateien": [
+    {
+     "datei": "data/matches.csv",
+     "grund": "nur 2265 Spiele zugeordnet (40 % der Spiele im Zeitraum); verlangt 1500 und 60 %"
+    },
+    {
+     "datei": "data/by-league.csv",
+     "grund": "Spalten fuer Datum, Heim und Gast nicht erkannt"
+    }
+   ]
+  },
+  {
+   "name": "ANALYSIS OF THE TECHNICAL, TACTICAL AND PHYSICAL PERFORMANCE CHARACTERISTICS OF THE FRANCE NATIONAL FOOTBALL TEAM",
+   "quelle": "https://zenodo.org/records/21337969",
+   "lizenz": "cc-by-4.0",
+   "dateien": [],
+   "grund": "keine passende CSV-Datei (bis 25 MB) gefunden"
+  },
+  {
+   "name": "THE EFFECTIVENESS OF MODERN TRAINING METHODS IN DEVELOPING THE PHYSICAL FITNESS OF YOUNG FOOTBALLERS",
+   "quelle": "https://zenodo.org/records/21382969",
+   "lizenz": "cc-by-4.0",
+   "dateien": [],
+   "grund": "keine passende CSV-Datei (bis 25 MB) gefunden"
+  }
+ ],
+ "angenommen": 0,
+ "abgelehnt": 0,
+ "verworfeneQuellen": 6,
+ "fehlerSumme": 0,
+ "versucheGesamt": 0,
+ "text": "Ich habe 4 Datenquelle(n) angesehen: 0 Merkmal(e) uebernommen, 0 geprueft und verworfen, 6 Quelle(n) ohne passende Daten."
+}

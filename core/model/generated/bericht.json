@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "stand": "2026-12-03",
+ "stand": "2026-12-07",
  "festgelegt": "2026-11-14",
  "wahl": {
   "regel": "kleinster Log-Loss 1X2 auf den Pruefsaisons, Holdout weggelassen",
@@ -276,92 +276,92 @@
  "seitdem": {
   "hinweis": "Spiele nach dem Holdout (nur Beobachtung, kein Beschluss)",
   "alle": {
-   "spiele": 6806,
+   "spiele": 6920,
    "maerkte": {
     "m1x2": {
-     "n": 6806,
-     "logLossModell": 0.9993,
-     "logLossGrundquote": 1.0633,
-     "brierModell": 0.5966,
+     "n": 6920,
+     "logLossModell": 1.0006,
+     "logLossGrundquote": 1.0635,
+     "brierModell": 0.5975,
      "brierGrundquote": 0.6428
     },
     "tore": {
-     "n": 6806,
+     "n": 6920,
      "logLossModell": 0.685,
-     "logLossGrundquote": 0.6904,
-     "brierModell": 0.492,
-     "brierGrundquote": 0.4973
+     "logLossGrundquote": 0.6903,
+     "brierModell": 0.4921,
+     "brierGrundquote": 0.4971
     },
     "btts": {
-     "n": 6806,
+     "n": 6920,
      "logLossModell": 0.6855,
-     "logLossGrundquote": 0.6879,
-     "brierModell": 0.4924,
+     "logLossGrundquote": 0.6878,
+     "brierModell": 0.4923,
      "brierGrundquote": 0.4947
     }
    },
    "vorsprung": {
     "m1x2": {
-     "n": 6806,
-     "spieltage": 2125,
-     "differenz": 0.064,
-     "unten": 0.0568,
-     "oben": 0.072
+     "n": 6920,
+     "spieltage": 2163,
+     "differenz": 0.0629,
+     "unten": 0.0552,
+     "oben": 0.0705
     },
     "tore": {
-     "n": 6806,
-     "spieltage": 2125,
-     "differenz": 0.0055,
-     "unten": 0.0004,
-     "oben": 0.0109
+     "n": 6920,
+     "spieltage": 2163,
+     "differenz": 0.0053,
+     "unten": 0.0003,
+     "oben": 0.0099
     },
     "btts": {
-     "n": 6806,
-     "spieltage": 2125,
+     "n": 6920,
+     "spieltage": 2163,
      "differenz": 0.0023,
-     "unten": -0.0013,
-     "oben": 0.0062
+     "unten": -0.0014,
+     "oben": 0.0061
     }
    },
    "wieInDerApp": {
-    "aussagen": 20418,
-    "trefferquote": 54.1,
+    "aussagen": 20760,
+    "trefferquote": 54,
     "brier": 0.2433,
     "kalibrierung": [
      {
       "von": 0,
       "bis": 50,
-      "n": 4034,
-      "behauptet": 42.4,
+      "n": 4097,
+      "behauptet": 42.3,
       "eingetroffen": 44.2
      },
      {
       "von": 50,
       "bis": 60,
-      "n": 10900,
+      "n": 11078,
       "behauptet": 54.6,
-      "eingetroffen": 53.1
+      "eingetroffen": 53
      },
      {
       "von": 60,
       "bis": 70,
-      "n": 4434,
+      "n": 4504,
       "behauptet": 63.9,
-      "eingetroffen": 60.9
+      "eingetroffen": 60.8
      },
      {
       "von": 70,
       "bis": 80,
-      "n": 855,
+      "n": 879,
       "behauptet": 73.6,
-      "eingetroffen": 70.8
+      "eingetroffen": 70.6
      },
      {
       "von": 80,
       "bis": 100,
-      "n": 195,
-      "behauptet": 84.5,
-      "eingetroffen": 84.1
+      "n": 202,
+      "behauptet": 84.4,
+      "eingetroffen": 84.7
      }
     ]
    }
@@ -369,92 +369,92 @@
   "laufendeSaison": {
    "saison": "2026-27",
    "werte": {
-    "spiele": 1364,
+    "spiele": 1478,
     "maerkte": {
      "m1x2": {
-      "n": 1364,
-      "logLossModell": 0.9968,
-      "logLossGrundquote": 1.0669,
-      "brierModell": 0.5949,
-      "brierGrundquote": 0.6454
+      "n": 1478,
+      "logLossModell": 1.0032,
+      "logLossGrundquote": 1.0673,
+      "brierModell": 0.5992,
+      "brierGrundquote": 0.6456
      },
      "tore": {
-      "n": 1364,
-      "logLossModell": 0.6729,
-      "logLossGrundquote": 0.6876,
-      "brierModell": 0.4805,
-      "brierGrundquote": 0.4945
+      "n": 1478,
+      "logLossModell": 0.6741,
+      "logLossGrundquote": 0.6871,
+      "brierModell": 0.4818,
+      "brierGrundquote": 0.4941
      },
      "btts": {
-      "n": 1364,
-      "logLossModell": 0.677,
-      "logLossGrundquote": 0.6849,
-      "brierModell": 0.4841,
-      "brierGrundquote": 0.4918
+      "n": 1478,
+      "logLossModell": 0.6772,
+      "logLossGrundquote": 0.6848,
+      "brierModell": 0.4843,
+      "brierGrundquote": 0.4917
      }
     },
     "vorsprung": {
      "m1x2": {
-      "n": 1364,
-      "spieltage": 454,
-      "differenz": 0.0701,
-      "unten": 0.0519,
-      "oben": 0.0875
+      "n": 1478,
+      "spieltage": 492,
+      "differenz": 0.0641,
+      "unten": 0.0485,
+      "oben": 0.0822
      },
      "tore": {
-      "n": 1364,
-      "spieltage": 454,
-      "differenz": 0.0147,
-      "unten": 0.0043,
-      "oben": 0.0252
+      "n": 1478,
+      "spieltage": 492,
+      "differenz": 0.013,
+      "unten": 0.0019,
+      "oben": 0.0236
      },
      "btts": {
-      "n": 1364,
-      "spieltage": 454,
-      "differenz": 0.008,
-      "unten": 0.0001,
-      "oben": 0.0157
+      "n": 1478,
+      "spieltage": 492,
+      "differenz": 0.0076,
+      "unten": -0.0003,
+      "oben": 0.0154
      }
     },
     "wieInDerApp": {
-     "aussagen": 4092,
-     "trefferquote": 55.2,
-     "brier": 0.2397,
+     "aussagen": 4434,
+     "trefferquote": 54.8,
+     "brier": 0.2403,
      "kalibrierung": [
       {
        "von": 0,
        "bis": 50,
-       "n": 763,
-       "behauptet": 43.2,
+       "n": 826,
+       "behauptet": 43.1,
        "eingetroffen": 43
       },
       {
        "von": 50,
        "bis": 60,
-       "n": 2097,
-       "behauptet": 54.7,
-       "eingetroffen": 53.4
+       "n": 2275,
+       "behauptet": 54.6,
+       "eingetroffen": 52.8
       },
       {
        "von": 60,
        "bis": 70,
-       "n": 966,
+       "n": 1036,
        "behauptet": 64,
-       "eingetroffen": 63.7
+       "eingetroffen": 63.1
       },
       {
        "von": 70,
        "bis": 80,
-       "n": 221,
+       "n": 245,
        "behauptet": 74,
-       "eingetroffen": 71.9
+       "eingetroffen": 71.4
       },
       {
        "von": 80,
        "bis": 100,
-       "n": 45,
-       "behauptet": 84.3,
-       "eingetroffen": 80
+       "n": 52,
+       "behauptet": 84,
+       "eingetroffen": 82.7
       }
      ]
     }

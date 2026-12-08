@@ -636,6 +636,54 @@
    "torGast": 1,
    "quelle": "football-data.org",
    "halbzeit": "1:0"
+  },
+  {
+   "datum": "2026-12-07",
+   "anpfiff": "19:45",
+   "wettbewerb": "Serie A",
+   "heim": "ACF Fiorentina",
+   "gast": "Cagliari Calcio",
+   "status": "FT",
+   "torHeim": 3,
+   "torGast": 1,
+   "quelle": "football-data.org",
+   "halbzeit": "2:1"
+  },
+  {
+   "datum": "2026-12-07",
+   "anpfiff": "20:15",
+   "wettbewerb": "Primeira Liga",
+   "heim": "FC Alverca",
+   "gast": "Moreirense FC",
+   "status": "FT",
+   "torHeim": 4,
+   "torGast": 2,
+   "quelle": "football-data.org",
+   "halbzeit": "2:0"
+  },
+  {
+   "datum": "2026-12-07",
+   "anpfiff": "20:00",
+   "wettbewerb": "Primera Division",
+   "heim": "Sevilla FC",
+   "gast": "Málaga CF",
+   "status": "FT",
+   "torHeim": 6,
+   "torGast": 1,
+   "quelle": "football-data.org",
+   "halbzeit": "2:1"
+  },
+  {
+   "datum": "2026-12-07",
+   "anpfiff": "17:30",
+   "wettbewerb": "Serie A",
+   "heim": "Venezia FC",
+   "gast": "US Sassuolo Calcio",
+   "status": "FT",
+   "torHeim": 2,
+   "torGast": 1,
+   "quelle": "football-data.org",
+   "halbzeit": "0:1"
   }
  ]
 }
