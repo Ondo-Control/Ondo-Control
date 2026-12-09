@@ -252,9 +252,9 @@ jobs:
         continue-on-error: true
         run: |
           set -e
-          datei=$(curl -sf "https://huggingface.co/api/datasets/tipsaudit/football-predictions-closing" | python3 -c "import sys,json; s=[x['rfilename'] for x in json.load(sys.stdin).get('siblings',[]) if x['rfilename'].endswith('.csv')]; print(s[0] if s else '')")
+          datei=$(curl -sf "https://huggingface.co/api/datasets/tipsaudit/football-predictions-closing-odds-margins" | python3 -c "import sys,json; s=[x['rfilename'] for x in json.load(sys.stdin).get('siblings',[]) if x['rfilename'].endswith('.csv')]; print(s[0] if s else '')")
           [ -n "$datei" ] || { echo "Keine CSV im TipsAudit-Datensatz gefunden."; exit 1; }
-          curl -sfL "https://huggingface.co/datasets/tipsaudit/football-predictions-closing/resolve/main/$datei" -o "$RUNNER_TEMP/tipsaudit.csv"
+          curl -sfL "https://huggingface.co/datasets/tipsaudit/football-predictions-closing-odds-margins/resolve/main/$datei" -o "$RUNNER_TEMP/tipsaudit.csv"
           echo "TipsAudit: $datei geladen"
 
       - name: Uneinigkeit Core gegen Markt (nur wenn TipsAudit da ist; schreibt Summenzahlen, keine Rohdaten)
