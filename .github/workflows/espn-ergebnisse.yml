@@ -49,6 +49,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # aktueller Stand beim Start, nicht der Stand vom Zeitpunkt des Ausloesens (Lauf kann in der Warteschlange gestanden haben)
 
       - uses: actions/setup-node@v4
         with:
