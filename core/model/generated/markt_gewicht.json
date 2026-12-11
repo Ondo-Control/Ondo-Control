@@ -1,0 +1,85 @@
+{
+ "spiele": 565,
+ "ausreichend": true,
+ "raster": [
+  0,
+  0.02,
+  0.05,
+  0.1,
+  0.15,
+  0.2,
+  0.3,
+  0.4,
+  0.5,
+  0.6,
+  0.8,
+  1
+ ],
+ "gewichtCoreBest": 0,
+ "gewichtCore": 0,
+ "gilt": true,
+ "logLoss": {
+  "gelerntVorwaerts": 0.9696,
+  "fest": 0.9696,
+  "nurMarkt": 0.969,
+  "nurCore": 1.0019
+ },
+ "gelerntGegenFest": {
+  "vorsprung": 0,
+  "standardfehler": 0.0005,
+  "z": -0.1
+ },
+ "kurve": [
+  {
+   "gewichtCore": 0,
+   "logLoss": 0.969
+  },
+  {
+   "gewichtCore": 0.02,
+   "logLoss": 0.9692
+  },
+  {
+   "gewichtCore": 0.05,
+   "logLoss": 0.9696
+  },
+  {
+   "gewichtCore": 0.1,
+   "logLoss": 0.9702
+  },
+  {
+   "gewichtCore": 0.15,
+   "logLoss": 0.971
+  },
+  {
+   "gewichtCore": 0.2,
+   "logLoss": 0.9719
+  },
+  {
+   "gewichtCore": 0.3,
+   "logLoss": 0.974
+  },
+  {
+   "gewichtCore": 0.4,
+   "logLoss": 0.9765
+  },
+  {
+   "gewichtCore": 0.5,
+   "logLoss": 0.9795
+  },
+  {
+   "gewichtCore": 0.6,
+   "logLoss": 0.983
+  },
+  {
+   "gewichtCore": 0.8,
+   "logLoss": 0.9914
+  },
+  {
+   "gewichtCore": 1,
+   "logLoss": 1.0019
+  }
+ ],
+ "hinweis": "Vorwaerts gemessen: jedes Spiel mit dem Gewicht aus fruehren Spielen. vorsprung positiv = gelernt besser als fest 0,05.",
+ "text": "Mein Gewicht in der Mischung mit dem Markt: 0 % (Markt 100 %). Ich waehle es selbst aus 565 Spielen, jedes vorwaerts gemessen; es war dabei nicht schlechter als das alte feste 5 %.",
+ "markt": "Pinnacle-Schlussquote, entmargt (Potenz-Methode)"
+}

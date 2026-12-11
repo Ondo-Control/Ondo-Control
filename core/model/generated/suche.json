@@ -2,11 +2,32 @@
  "schema": 1,
  "auftraege": [
   {
-   "spur": "gesamt",
-   "schnitt": "Gesamt",
-   "wert": "alle Spiele",
-   "klasse": "alle",
-   "spiele": 0
+   "spur": "markt-recht",
+   "schnitt": "Widerspruch Core gegen Markt",
+   "wert": "Quartil 1",
+   "klasse": "Auswaertssieg",
+   "spiele": 141
+  },
+  {
+   "spur": "verdacht-core",
+   "schnitt": "Heimsieg Widerspruch-Stufe 5/5",
+   "wert": "Auswaertssieg",
+   "klasse": "Auswaertssieg",
+   "spiele": 113
+  },
+  {
+   "spur": "verdacht-core",
+   "schnitt": "Auswaertssieg Widerspruch-Stufe 1/5",
+   "wert": "Heimsieg",
+   "klasse": "Heimsieg",
+   "spiele": 113
+  },
+  {
+   "spur": "verdacht-core",
+   "schnitt": "Auswaertssieg Widerspruch-Stufe 1/5",
+   "wert": "Auswaertssieg",
+   "klasse": "Auswaertssieg",
+   "spiele": 113
   }
  ],
  "hinweise": 22,
@@ -190,5 +211,5 @@
   }
  ],
  "hinweis": "Alles hier ist ein Hinweis, kein Beleg. Ein Datensatz wird erst Merkmal, wenn seine Lizenz auf der Seite steht, er ins Repo aufgenommen ist und das Merkmal die Zeit- und Huerdenpruefung besteht.",
- "text": "Ich habe 1 Suchauftraege gestellt (Spuren: gesamt) und 22 Hinweise gefunden, davon 12 mit passender Lizenz. Kandidaten: serayd61/football-predictions-open-data; talben1975-bot/punditrival-ai-vs-bookmakers; ANALYSIS OF THE TECHNICAL, TACTICAL AND PHYSICAL PERFORMANCE CHARACTERISTICS OF THE FRANCE NATIONAL FOOTBALL TEAM. Aufnahme und Pruefung als Merkmal sind der naechste Schritt."
+ "text": "Ich habe 4 Suchauftraege gestellt (Spuren: markt-recht, verdacht-core) und 22 Hinweise gefunden, davon 12 mit passender Lizenz. Kandidaten: serayd61/football-predictions-open-data; talben1975-bot/punditrival-ai-vs-bookmakers; ANALYSIS OF THE TECHNICAL, TACTICAL AND PHYSICAL PERFORMANCE CHARACTERISTICS OF THE FRANCE NATIONAL FOOTBALL TEAM. Aufnahme und Pruefung als Merkmal sind der naechste Schritt."
 }

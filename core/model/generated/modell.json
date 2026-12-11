@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "stand": "2026-12-07",
+ "stand": "2026-12-09",
  "kandidat": "K6",
  "parameter": {
   "startNiveau": 0.18,
@@ -627,9 +627,9 @@
      "spiele": 6189
     },
     "en.2": {
-     "niveau": 0.1611,
-     "heim": 0.226,
-     "spiele": 7938
+     "niveau": 0.1592,
+     "heim": 0.2226,
+     "spiele": 7950
     },
     "en.3": {
      "niveau": 0.1724,
@@ -661,11 +661,11 @@
     },
     "albionbromwichwest": {
      "name": "West Bromwich Albion FC",
-     "a": 0.0581,
-     "d": 0.1512,
+     "a": 0.0242,
+     "d": 0.1535,
      "liga": "en.2",
-     "spiele": 679,
-     "zuletzt": "2026-12-05"
+     "spiele": 680,
+     "zuletzt": "2026-12-08"
     },
     "albionburton": {
      "name": "Burton Albion",
@@ -717,11 +717,11 @@
     },
     "athleticcharlton": {
      "name": "Charlton Athletic FC",
-     "a": -0.2387,
-     "d": -0.1268,
+     "a": -0.266,
+     "d": -0.1397,
      "liga": "en.2",
-     "spiele": 521,
-     "zuletzt": "2026-12-05"
+     "spiele": 522,
+     "zuletzt": "2026-12-08"
     },
     "athleticoldham": {
      "name": "Oldham Athletic",
@@ -765,19 +765,19 @@
     },
     "birminghamcity": {
      "name": "Birmingham City FC",
-     "a": 0.0636,
-     "d": 0.0758,
+     "a": 0.0951,
+     "d": 0.007,
      "liga": "en.2",
-     "spiele": 653,
-     "zuletzt": "2026-12-05"
+     "spiele": 654,
+     "zuletzt": "2026-12-08"
     },
     "blackburnrovers": {
      "name": "Blackburn Rovers FC",
-     "a": -0.1316,
-     "d": -0.0941,
+     "a": -0.111,
+     "d": -0.1073,
      "liga": "en.2",
-     "spiele": 642,
-     "zuletzt": "2026-12-05"
+     "spiele": 643,
+     "zuletzt": "2026-12-08"
     },
     "blackpool": {
      "name": "Blackpool FC",
@@ -789,11 +789,11 @@
     },
     "boltonwanderers": {
      "name": "Bolton Wanderers FC",
-     "a": -0.0022,
-     "d": -0.3216,
+     "a": 0.0211,
+     "d": -0.2785,
      "liga": "en.2",
-     "spiele": 472,
-     "zuletzt": "2026-12-05"
+     "spiele": 473,
+     "zuletzt": "2026-12-08"
     },
     "bournemouth": {
      "name": "AFC Bournemouth",
@@ -821,11 +821,11 @@
     },
     "bristolcity": {
      "name": "Bristol City FC",
-     "a": -0.2285,
-     "d": -0.2258,
+     "a": -0.2625,
+     "d": -0.2739,
      "liga": "en.2",
-     "spiele": 661,
-     "zuletzt": "2026-12-05"
+     "spiele": 662,
+     "zuletzt": "2026-12-09"
     },
     "bristolrovers": {
      "name": "Bristol Rovers",
@@ -845,11 +845,11 @@
     },
     "burnley": {
      "name": "Burnley FC",
-     "a": 0.0151,
-     "d": -0.1922,
+     "a": 0.0142,
+     "d": -0.1574,
      "liga": "en.2",
-     "spiele": 681,
-     "zuletzt": "2026-12-06"
+     "spiele": 682,
+     "zuletzt": "2026-12-09"
     },
     "bury": {
      "name": "Bury FC",
@@ -869,11 +869,11 @@
     },
     "cardiffcity": {
      "name": "Cardiff City FC",
-     "a": 0.0632,
-     "d": -0.3112,
+     "a": 0.061,
+     "d": -0.2773,
      "liga": "en.2",
-     "spiele": 622,
-     "zuletzt": "2026-12-05"
+     "spiele": 623,
+     "zuletzt": "2026-12-08"
     },
     "carlisleunited": {
      "name": "Carlisle United",
@@ -941,11 +941,11 @@
     },
     "citylincoln": {
      "name": "Lincoln City FC",
-     "a": -0.3827,
-     "d": -0.2761,
+     "a": -0.3506,
+     "d": -0.2341,
      "liga": "en.2",
-     "spiele": 259,
-     "zuletzt": "2026-12-05"
+     "spiele": 260,
+     "zuletzt": "2026-12-09"
     },
     "citymanchester": {
      "name": "Manchester City FC",
@@ -957,11 +957,11 @@
     },
     "citynorwich": {
      "name": "Norwich City FC",
-     "a": 0.1881,
-     "d": -0.0179,
+     "a": 0.2013,
+     "d": -0.0385,
      "liga": "en.2",
-     "spiele": 617,
-     "zuletzt": "2026-12-05"
+     "spiele": 618,
+     "zuletzt": "2026-12-08"
     },
     "citysalford": {
      "name": "Salford City",
@@ -973,19 +973,19 @@
     },
     "citystoke": {
      "name": "Stoke City FC",
-     "a": -0.1001,
-     "d": 0.0712,
+     "a": -0.1422,
+     "d": 0.0391,
      "liga": "en.2",
-     "spiele": 687,
-     "zuletzt": "2026-12-05"
+     "spiele": 688,
+     "zuletzt": "2026-12-09"
     },
     "cityswansea": {
      "name": "Swansea City AFC",
-     "a": 0.1812,
-     "d": -0.0403,
+     "a": 0.138,
+     "d": -0.0635,
      "liga": "en.2",
-     "spiele": 696,
-     "zuletzt": "2026-12-05"
+     "spiele": 697,
+     "zuletzt": "2026-12-08"
     },
     "cityyork": {
      "name": "York City",
@@ -1005,11 +1005,11 @@
     },
     "countyderby": {
      "name": "Derby County FC",
-     "a": -0.2737,
-     "d": -0.1938,
+     "a": -0.2257,
+     "d": -0.1598,
      "liga": "en.2",
-     "spiele": 571,
-     "zuletzt": "2026-12-05"
+     "spiele": 572,
+     "zuletzt": "2026-12-09"
     },
     "countynewport": {
      "name": "Newport County",
@@ -1077,11 +1077,11 @@
     },
     "endnorthpreston": {
      "name": "Preston North End FC",
-     "a": -0.1964,
-     "d": -0.1473,
+     "a": -0.232,
+     "d": -0.1431,
      "liga": "en.2",
-     "spiele": 661,
-     "zuletzt": "2026-12-06"
+     "spiele": 662,
+     "zuletzt": "2026-12-09"
     },
     "everton": {
      "name": "Everton FC",
@@ -1141,11 +1141,11 @@
     },
     "hamunitedwest": {
      "name": "West Ham United FC",
-     "a": 0.2783,
-     "d": 0.0776,
+     "a": 0.2248,
+     "d": 0.0546,
      "liga": "en.2",
-     "spiele": 633,
-     "zuletzt": "2026-12-04"
+     "spiele": 634,
+     "zuletzt": "2026-12-08"
     },
     "harrogatetown": {
      "name": "Harrogate Town",
@@ -1253,19 +1253,19 @@
     },
     "middlesbrough": {
      "name": "Middlesbrough FC",
-     "a": 0.1242,
-     "d": 0.0844,
+     "a": 0.1472,
+     "d": 0.1379,
      "liga": "en.2",
-     "spiele": 701,
-     "zuletzt": "2026-12-05"
+     "spiele": 702,
+     "zuletzt": "2026-12-08"
     },
     "millwall": {
      "name": "Millwall FC",
-     "a": -0.0627,
-     "d": -0.1057,
+     "a": -0.046,
+     "d": -0.1234,
      "liga": "en.2",
-     "spiele": 661,
-     "zuletzt": "2026-12-05"
+     "spiele": 662,
+     "zuletzt": "2026-12-08"
     },
     "morecambe": {
      "name": "Morecambe FC",
@@ -1301,11 +1301,11 @@
     },
     "parkqueensrangers": {
      "name": "Queens Park Rangers FC",
-     "a": 0.047,
-     "d": -0.0755,
+     "a": 0.0086,
+     "d": -0.0623,
      "liga": "en.2",
-     "spiele": 631,
-     "zuletzt": "2026-12-05"
+     "spiele": 632,
+     "zuletzt": "2026-12-08"
     },
     "peterboroughunited": {
      "name": "Peterborough United",
@@ -1317,11 +1317,11 @@
     },
     "portsmouth": {
      "name": "Portsmouth FC",
-     "a": -0.1786,
-     "d": 0.0175,
+     "a": -0.1828,
+     "d": 0.0531,
      "liga": "en.2",
-     "spiele": 511,
-     "zuletzt": "2026-12-05"
+     "spiele": 512,
+     "zuletzt": "2026-12-09"
     },
     "portvale": {
      "name": "Port Vale FC",
@@ -1373,11 +1373,11 @@
     },
     "sheffieldunited": {
      "name": "Sheffield United FC",
-     "a": 0.0757,
-     "d": -0.0494,
+     "a": 0.0934,
+     "d": -0.066,
      "liga": "en.2",
-     "spiele": 641,
-     "zuletzt": "2026-12-04"
+     "spiele": 642,
+     "zuletzt": "2026-12-08"
     },
     "sheffieldwednesday": {
      "name": "Sheffield Wednesday FC",
@@ -1397,11 +1397,11 @@
     },
     "southampton": {
      "name": "Southampton FC",
-     "a": 0.1944,
-     "d": 0.147,
+     "a": 0.1596,
+     "d": 0.1479,
      "liga": "en.2",
-     "spiele": 660,
-     "zuletzt": "2026-12-05"
+     "spiele": 661,
+     "zuletzt": "2026-12-09"
     },
     "southendunited": {
      "name": "Southend United",
@@ -1461,11 +1461,11 @@
     },
     "wandererswolverhampton": {
      "name": "Wolverhampton Wanderers FC",
-     "a": 0.1252,
-     "d": 0.181,
+     "a": 0.112,
+     "d": 0.2195,
      "liga": "en.2",
-     "spiele": 581,
-     "zuletzt": "2026-12-05"
+     "spiele": 582,
+     "zuletzt": "2026-12-08"
     },
     "wandererswycombe": {
      "name": "Wycombe Wanderers",
@@ -1477,11 +1477,11 @@
     },
     "watford": {
      "name": "Watford FC",
-     "a": -0.4323,
-     "d": -0.2191,
+     "a": -0.3635,
+     "d": -0.2506,
      "liga": "en.2",
-     "spiele": 705,
-     "zuletzt": "2026-12-05"
+     "spiele": 706,
+     "zuletzt": "2026-12-08"
     },
     "wimbledon": {
      "name": "AFC Wimbledon",
@@ -1493,40 +1493,40 @@
     },
     "wrexham": {
      "name": "Wrexham AFC",
-     "a": -0.0548,
-     "d": 0.0179,
+     "a": -0.042,
+     "d": 0.0452,
      "liga": "en.2",
-     "spiele": 108,
-     "zuletzt": "2026-12-05"
+     "spiele": 109,
+     "zuletzt": "2026-12-08"
     }
    }
   },
   "es": {
    "ligen": {
     "es.1": {
-     "niveau": 0.1655,
-     "heim": 0.2534,
-     "spiele": 5442
+     "niveau": 0.1684,
+     "heim": 0.2462,
+     "spiele": 5453
     },
     "es.2": {
-     "niveau": 0.0815,
-     "heim": 0.3083,
-     "spiele": 4843
+     "niveau": 0.0788,
+     "heim": 0.3079,
+     "spiele": 4846
     }
    },
    "teams": {
     "alavesdeportivo": {
      "name": "Deportivo Alavés",
-     "a": 0.0089,
-     "d": 0.0102,
+     "a": 0.01,
+     "d": 0.0105,
      "liga": "es.1",
-     "spiele": 481,
+     "spiele": 482,
      "zuletzt": "2026-12-04"
     },
     "albacete": {
      "name": "Albacete",
-     "a": 0.0564,
-     "d": -0.2123,
+     "a": 0.0557,
+     "d": -0.2128,
      "liga": "es.2",
      "spiele": 313,
      "zuletzt": "2026-12-06"
@@ -1541,27 +1541,27 @@
     },
     "almeria": {
      "name": "UD Almería",
-     "a": 0.2394,
-     "d": 0.0097,
+     "a": 0.2391,
+     "d": 0.0088,
      "liga": "es.2",
      "spiele": 510,
      "zuletzt": "2026-12-06"
     },
     "andorra": {
      "name": "FC Andorra",
-     "a": -0.0938,
-     "d": -0.2833,
+     "a": -0.0942,
+     "d": -0.238,
      "liga": "es.2",
-     "spiele": 21,
-     "zuletzt": "2026-12-05"
+     "spiele": 22,
+     "zuletzt": "2026-12-09"
     },
     "athletic": {
      "name": "Athletic Club",
-     "a": -0.0034,
-     "d": 0.0745,
+     "a": 0.1116,
+     "d": 0.1087,
      "liga": "es.1",
-     "spiele": 544,
-     "zuletzt": "2026-12-06"
+     "spiele": 546,
+     "zuletzt": "2026-12-09"
     },
     "athleticb": {
      "name": "Athletic Club B",
@@ -1573,10 +1573,10 @@
     },
     "atleticodemadrid": {
      "name": "Club Atlético de Madrid",
-     "a": 0.4148,
-     "d": 0.1578,
+     "a": 0.4186,
+     "d": 0.1612,
      "liga": "es.1",
-     "spiele": 546,
+     "spiele": 547,
      "zuletzt": "2026-12-06"
     },
     "atleticosevilla": {
@@ -1589,26 +1589,26 @@
     },
     "balompiebetisreal": {
      "name": "Real Betis Balompié",
-     "a": 0.2846,
-     "d": 0.01,
+     "a": 0.2849,
+     "d": 0.011,
      "liga": "es.1",
-     "spiele": 548,
+     "spiele": 549,
      "zuletzt": "2026-12-06"
     },
     "barcelona": {
      "name": "FC Barcelona",
-     "a": 0.9273,
-     "d": 0.2512,
+     "a": 0.9293,
+     "d": 0.2561,
      "liga": "es.1",
-     "spiele": 547,
+     "spiele": 548,
      "zuletzt": "2026-12-05"
     },
     "barcelonadeespanyol": {
      "name": "RCD Espanyol de Barcelona",
-     "a": -0.1708,
-     "d": 0.076,
+     "a": -0.1681,
+     "d": 0.0782,
      "liga": "es.1",
-     "spiele": 509,
+     "spiele": 510,
      "zuletzt": "2026-12-04"
     },
     "bbarcelona": {
@@ -1621,24 +1621,24 @@
     },
     "brealsociedad": {
      "name": "Real Sociedad B",
-     "a": -0.1693,
-     "d": -0.2374,
+     "a": -0.1696,
+     "d": -0.2386,
      "liga": "es.2",
      "spiele": 22,
      "zuletzt": "2026-12-05"
     },
     "burgos": {
      "name": "Burgos CF",
-     "a": -0.0242,
-     "d": -0.0799,
+     "a": -0.0244,
+     "d": -0.0798,
      "liga": "es.2",
      "spiele": 62,
      "zuletzt": "2026-12-07"
     },
     "cadiz": {
      "name": "Cádiz CF",
-     "a": 0.07,
-     "d": -0.0935,
+     "a": 0.0702,
+     "d": -0.0934,
      "liga": "es.2",
      "spiele": 382,
      "zuletzt": "2026-12-07"
@@ -1653,11 +1653,11 @@
     },
     "castellon": {
      "name": "CD Castellón",
-     "a": 0.1569,
-     "d": 0.1973,
+     "a": 0.1671,
+     "d": 0.223,
      "liga": "es.2",
-     "spiele": 106,
-     "zuletzt": "2026-12-06"
+     "spiele": 107,
+     "zuletzt": "2026-12-09"
     },
     "castillamadridreal": {
      "name": "Real Madrid Castilla",
@@ -1669,48 +1669,48 @@
     },
     "celtadevigo": {
      "name": "RC Celta de Vigo",
-     "a": -0.0818,
-     "d": 0.0634,
+     "a": -0.0785,
+     "d": 0.064,
      "liga": "es.1",
-     "spiele": 542,
+     "spiele": 543,
      "zuletzt": "2026-12-05"
     },
     "cesabadell": {
      "name": "CE Sabadell",
-     "a": -0.3259,
-     "d": 0.0568,
+     "a": -0.3258,
+     "d": 0.057,
      "liga": "es.2",
      "spiele": 179,
      "zuletzt": "2026-12-05"
     },
     "ceuta": {
      "name": "AD Ceuta FC",
-     "a": -0.2575,
-     "d": -0.2486,
+     "a": -0.2583,
+     "d": -0.2493,
      "liga": "es.2",
      "spiele": 22,
      "zuletzt": "2026-12-06"
     },
     "cordoba": {
      "name": "Córdoba CF",
-     "a": 0.3281,
-     "d": -0.0502,
+     "a": 0.3275,
+     "d": -0.051,
      "liga": "es.2",
      "spiele": 353,
      "zuletzt": "2026-12-07"
     },
     "corunadeportivola": {
      "name": "RC Deportivo La Coruña",
-     "a": -0.1058,
-     "d": -0.1211,
+     "a": -0.1053,
+     "d": -0.1204,
      "liga": "es.1",
      "spiele": 383,
      "zuletzt": "2026-12-05"
     },
     "culturalleonesa": {
      "name": "Cultural Leonesa",
-     "a": 0.014,
-     "d": -0.2435,
+     "a": 0.0133,
+     "d": -0.2444,
      "liga": "es.2",
      "spiele": 52,
      "zuletzt": "2025-11-01"
@@ -1725,11 +1725,11 @@
     },
     "demadridrayovallecano": {
      "name": "Rayo Vallecano de Madrid",
-     "a": -0.0893,
-     "d": 0.054,
+     "a": -0.1308,
+     "d": -0.06,
      "liga": "es.1",
-     "spiele": 558,
-     "zuletzt": "2026-12-05"
+     "spiele": 560,
+     "zuletzt": "2026-12-09"
     },
     "deportiureus": {
      "name": "CF Reus Deportiu",
@@ -1741,40 +1741,40 @@
     },
     "deracingrealsantander": {
      "name": "Real Racing Club de Santander",
-     "a": 0.0547,
-     "d": -0.3868,
+     "a": 0.0557,
+     "d": -0.3866,
      "liga": "es.1",
      "spiele": 194,
      "zuletzt": "2026-12-05"
     },
     "derealsociedad": {
      "name": "Real Sociedad de Fútbol",
-     "a": 0.1672,
-     "d": -0.352,
+     "a": 0.1671,
+     "d": -0.3511,
      "liga": "es.1",
-     "spiele": 546,
+     "spiele": 547,
      "zuletzt": "2026-12-05"
     },
     "eibarsd": {
      "name": "SD Eibar",
-     "a": -0.024,
-     "d": 0.0524,
+     "a": -0.0504,
+     "d": 0.0408,
      "liga": "es.2",
-     "spiele": 370,
-     "zuletzt": "2026-12-05"
+     "spiele": 371,
+     "zuletzt": "2026-12-09"
     },
     "elche": {
      "name": "Elche CF",
-     "a": -0.0896,
-     "d": -0.0842,
+     "a": -0.0877,
+     "d": -0.084,
      "liga": "es.1",
      "spiele": 492,
      "zuletzt": "2026-12-06"
     },
     "eldense": {
      "name": "CD Eldense",
-     "a": -0.124,
-     "d": -0.2039,
+     "a": -0.1246,
+     "d": -0.205,
      "liga": "es.2",
      "spiele": 53,
      "zuletzt": "2026-12-05"
@@ -1805,35 +1805,35 @@
     },
     "getafe": {
      "name": "Getafe CF",
-     "a": -0.4694,
-     "d": 0.0683,
+     "a": -0.469,
+     "d": 0.0663,
      "liga": "es.1",
-     "spiele": 548,
+     "spiele": 549,
      "zuletzt": "2026-12-06"
     },
     "gijonsporting": {
      "name": "Sporting Gijón",
-     "a": -0.1272,
-     "d": -0.0626,
+     "a": -0.1283,
+     "d": -0.0636,
      "liga": "es.2",
      "spiele": 434,
      "zuletzt": "2026-12-06"
     },
     "girona": {
      "name": "Girona FC",
-     "a": 0.0466,
-     "d": 0.2956,
+     "a": 0.0436,
+     "d": 0.2908,
      "liga": "es.2",
-     "spiele": 531,
+     "spiele": 532,
      "zuletzt": "2026-12-06"
     },
     "granada": {
      "name": "Granada CF",
-     "a": 0.1277,
-     "d": -0.0404,
+     "a": 0.0695,
+     "d": -0.0761,
      "liga": "es.2",
-     "spiele": 487,
-     "zuletzt": "2026-12-06"
+     "spiele": 488,
+     "zuletzt": "2026-12-09"
     },
     "guadalajara": {
      "name": "CD Guadalajara",
@@ -1861,7 +1861,7 @@
     },
     "huescasd": {
      "name": "SD Huesca",
-     "a": -0.1194,
+     "a": -0.1192,
      "d": -0.0502,
      "liga": "es.2",
      "spiele": 338,
@@ -1877,24 +1877,24 @@
     },
     "laspalmas": {
      "name": "UD Las Palmas",
-     "a": 0.0556,
-     "d": -0.0171,
+     "a": 0.0475,
+     "d": -0.0221,
      "liga": "es.2",
-     "spiele": 462,
+     "spiele": 463,
      "zuletzt": "2026-12-07"
     },
     "leganes": {
      "name": "CD Leganés",
-     "a": -0.0808,
-     "d": -0.1158,
+     "a": -0.0737,
+     "d": -0.1085,
      "liga": "es.2",
-     "spiele": 336,
+     "spiele": 337,
      "zuletzt": "2026-12-05"
     },
     "levante": {
      "name": "Levante UD",
-     "a": 0.0197,
-     "d": -0.2148,
+     "a": 0.0209,
+     "d": -0.2145,
      "liga": "es.1",
      "spiele": 474,
      "zuletzt": "2026-12-05"
@@ -1933,10 +1933,10 @@
     },
     "madridreal": {
      "name": "Real Madrid CF",
-     "a": 0.466,
-     "d": 0.4052,
+     "a": 0.467,
+     "d": 0.4083,
      "liga": "es.1",
-     "spiele": 546,
+     "spiele": 547,
      "zuletzt": "2026-12-06"
     },
     "majadahondarayo": {
@@ -1949,24 +1949,24 @@
     },
     "malaga": {
      "name": "Málaga CF",
-     "a": -0.3869,
-     "d": -0.4379,
+     "a": -0.3865,
+     "d": -0.4375,
      "liga": "es.1",
      "spiele": 421,
      "zuletzt": "2026-12-07"
     },
     "mallorca": {
      "name": "RCD Mallorca",
-     "a": 0.0602,
-     "d": 0.2717,
+     "a": 0.0119,
+     "d": 0.276,
      "liga": "es.2",
-     "spiele": 526,
-     "zuletzt": "2026-11-29"
+     "spiele": 528,
+     "zuletzt": "2026-12-09"
     },
     "mirandes": {
      "name": "CD Mirandés",
-     "a": -0.0679,
-     "d": -0.113,
+     "a": -0.0685,
+     "d": -0.1135,
      "liga": "es.2",
      "spiele": 346,
      "zuletzt": "2025-11-01"
@@ -1997,16 +1997,16 @@
     },
     "osasuna": {
      "name": "CA Osasuna",
-     "a": -0.116,
-     "d": -0.1059,
+     "a": -0.1145,
+     "d": -0.1054,
      "liga": "es.1",
-     "spiele": 559,
+     "spiele": 560,
      "zuletzt": "2026-12-06"
     },
     "oviedoreal": {
      "name": "Real Oviedo",
-     "a": -0.0415,
-     "d": -0.097,
+     "a": -0.0418,
+     "d": -0.0968,
      "liga": "es.2",
      "spiele": 337,
      "zuletzt": "2026-12-05"
@@ -2021,50 +2021,50 @@
     },
     "realvalladolid": {
      "name": "Real Valladolid",
-     "a": 0.0837,
-     "d": -0.1285,
+     "a": 0.077,
+     "d": -0.1361,
      "liga": "es.2",
-     "spiele": 455,
+     "spiele": 456,
      "zuletzt": "2026-12-06"
     },
     "realzaragoza": {
      "name": "Real Zaragoza",
-     "a": -0.3007,
-     "d": -0.3214,
+     "a": -0.3016,
+     "d": -0.3221,
      "liga": "es.2",
      "spiele": 427,
      "zuletzt": "2025-11-02"
     },
     "sevilla": {
      "name": "Sevilla FC",
-     "a": 0.1282,
-     "d": -0.0457,
+     "a": 0.1333,
+     "d": -0.0487,
      "liga": "es.1",
-     "spiele": 546,
+     "spiele": 547,
      "zuletzt": "2026-12-07"
     },
     "tenerife": {
      "name": "CD Tenerife",
-     "a": -0.3253,
-     "d": -0.1329,
+     "a": -0.2899,
+     "d": -0.0757,
      "liga": "es.2",
-     "spiele": 387,
-     "zuletzt": "2026-12-05"
+     "spiele": 388,
+     "zuletzt": "2026-12-09"
     },
     "valencia": {
      "name": "Valencia CF",
-     "a": -0.1139,
-     "d": 0.0333,
+     "a": -0.1132,
+     "d": 0.0351,
      "liga": "es.1",
-     "spiele": 544,
+     "spiele": 545,
      "zuletzt": "2026-12-06"
     },
     "villarreal": {
      "name": "Villarreal CF",
-     "a": 0.2226,
-     "d": 0.1206,
+     "a": 0.2265,
+     "d": 0.1178,
      "liga": "es.1",
-     "spiele": 550,
+     "spiele": 551,
      "zuletzt": "2026-12-05"
     },
     "xerez": {
@@ -2549,9 +2549,9 @@
      "spiele": 5034
     },
     "it.2": {
-     "niveau": 0.128,
-     "heim": 0.2491,
-     "spiele": 4257
+     "niveau": 0.1321,
+     "heim": 0.2482,
+     "spiele": 4266
     }
    },
    "teams": {
@@ -2565,11 +2565,11 @@
     },
     "ascoli": {
      "name": "Ascoli Calcio",
-     "a": -0.0062,
-     "d": -0.1313,
+     "a": 0.0337,
+     "d": -0.1877,
      "liga": "it.2",
-     "spiele": 250,
-     "zuletzt": "2026-12-05"
+     "spiele": 251,
+     "zuletzt": "2026-12-08"
     },
     "atalanta": {
      "name": "Atalanta BC",
@@ -2581,11 +2581,11 @@
     },
     "avellino": {
      "name": "US Avellino",
-     "a": -0.0805,
-     "d": -0.1357,
+     "a": -0.1114,
+     "d": -0.1202,
      "liga": "it.2",
-     "spiele": 253,
-     "zuletzt": "2026-12-06"
+     "spiele": 254,
+     "zuletzt": "2026-12-09"
     },
     "bari": {
      "name": "SSC Bari",
@@ -2597,11 +2597,11 @@
     },
     "benevento": {
      "name": "Benevento Calcio",
-     "a": -0.0324,
-     "d": -0.0601,
+     "a": 0.0061,
+     "d": -0.063,
      "liga": "it.2",
-     "spiele": 209,
-     "zuletzt": "2026-12-05"
+     "spiele": 210,
+     "zuletzt": "2026-12-08"
     },
     "bologna": {
      "name": "Bologna FC 1909",
@@ -2637,11 +2637,11 @@
     },
     "carrarese": {
      "name": "Carrarese Calcio",
-     "a": -0.0854,
-     "d": -0.0402,
+     "a": -0.0701,
+     "d": -0.004,
      "liga": "it.2",
-     "spiele": 74,
-     "zuletzt": "2026-12-05"
+     "spiele": 75,
+     "zuletzt": "2026-12-08"
     },
     "catania": {
      "name": "Calcio Catania",
@@ -2653,11 +2653,11 @@
     },
     "catanzaro": {
      "name": "US Catanzaro",
-     "a": 0.1303,
-     "d": -0.2032,
+     "a": 0.1608,
+     "d": -0.2067,
      "liga": "it.2",
-     "spiele": 79,
-     "zuletzt": "2026-12-06"
+     "spiele": 80,
+     "zuletzt": "2026-12-09"
     },
     "cesena": {
      "name": "Cesena FC",
@@ -2701,11 +2701,11 @@
     },
     "cremonese": {
      "name": "US Cremonese",
-     "a": -0.0285,
-     "d": 0.0477,
+     "a": -0.0027,
+     "d": 0.0467,
      "liga": "it.2",
-     "spiele": 275,
-     "zuletzt": "2026-12-06"
+     "spiele": 276,
+     "zuletzt": "2026-12-09"
     },
     "crotone": {
      "name": "FC Crotone",
@@ -2725,19 +2725,19 @@
     },
     "empoli": {
      "name": "Empoli FC",
-     "a": -0.1447,
-     "d": -0.3763,
+     "a": -0.1894,
+     "d": -0.3964,
      "liga": "it.2",
-     "spiele": 505,
-     "zuletzt": "2026-12-06"
+     "spiele": 506,
+     "zuletzt": "2026-12-09"
     },
     "entellavirtus": {
      "name": "Virtus Entella",
-     "a": -0.4581,
-     "d": -0.1733,
+     "a": -0.4546,
+     "d": -0.2037,
      "liga": "it.2",
-     "spiele": 289,
-     "zuletzt": "2026-12-06"
+     "spiele": 290,
+     "zuletzt": "2026-12-09"
     },
     "ferraraspal": {
      "name": "SPAL 2013 Ferrara",
@@ -2773,11 +2773,11 @@
     },
     "hellasverona": {
      "name": "Hellas Verona FC",
-     "a": -0.0992,
-     "d": 0.022,
+     "a": -0.1147,
+     "d": 0.0529,
      "liga": "it.2",
-     "spiele": 505,
-     "zuletzt": "2026-12-06"
+     "spiele": 506,
+     "zuletzt": "2026-12-09"
     },
     "internazionalemilano": {
      "name": "FC Internazionale Milano",
@@ -2797,11 +2797,11 @@
     },
     "juvestabia": {
      "name": "Juve Stabia",
-     "a": -0.1463,
-     "d": -0.1409,
+     "a": -0.0899,
+     "d": -0.1808,
      "liga": "it.2",
-     "spiele": 158,
-     "zuletzt": "2026-12-05"
+     "spiele": 159,
+     "zuletzt": "2026-12-08"
     },
     "lancianovirtus": {
      "name": "Virtus Lanciano",
@@ -2845,19 +2845,19 @@
     },
     "lrvicenzavirtus": {
      "name": "L.R. Vicenza Virtus",
-     "a": -0.1904,
-     "d": -0.2813,
+     "a": -0.2038,
+     "d": -0.3606,
      "liga": "it.2",
-     "spiele": 177,
-     "zuletzt": "2026-12-05"
+     "spiele": 178,
+     "zuletzt": "2026-12-08"
     },
     "mantovassd": {
      "name": "Mantova 1911 SSD",
-     "a": -0.1076,
-     "d": -0.1761,
+     "a": -0.0284,
+     "d": -0.1627,
      "liga": "it.2",
-     "spiele": 77,
-     "zuletzt": "2026-12-05"
+     "spiele": 78,
+     "zuletzt": "2026-12-08"
     },
     "milan": {
      "name": "AC Milan",
@@ -2869,11 +2869,11 @@
     },
     "modena": {
      "name": "Modena FC",
-     "a": 0.1345,
-     "d": 0.0898,
+     "a": 0.0887,
+     "d": 0.0924,
      "liga": "it.2",
-     "spiele": 204,
-     "zuletzt": "2026-11-29"
+     "spiele": 205,
+     "zuletzt": "2026-12-08"
     },
     "monza": {
      "name": "AC Monza",
@@ -2901,19 +2901,19 @@
     },
     "padova": {
      "name": "Calcio Padova",
-     "a": -0.293,
-     "d": -0.1915,
+     "a": -0.2901,
+     "d": -0.2301,
      "liga": "it.2",
-     "spiele": 118,
-     "zuletzt": "2026-12-05"
+     "spiele": 119,
+     "zuletzt": "2026-12-08"
     },
     "palermo": {
      "name": "Palermo FC",
-     "a": 0.3437,
-     "d": -0.0258,
+     "a": 0.3447,
+     "d": -0.0517,
      "liga": "it.2",
-     "spiele": 316,
-     "zuletzt": "2026-12-06"
+     "spiele": 317,
+     "zuletzt": "2026-12-09"
     },
     "parma": {
      "name": "Parma Calcio 1913",
@@ -2933,11 +2933,11 @@
     },
     "pisa": {
      "name": "AC Pisa 1909",
-     "a": 0.0168,
-     "d": -0.1031,
+     "a": -0.0194,
+     "d": -0.1183,
      "liga": "it.2",
-     "spiele": 200,
-     "zuletzt": "2026-12-04"
+     "spiele": 201,
+     "zuletzt": "2026-12-08"
     },
     "pordenone": {
      "name": "Pordenone Calcio",
@@ -2989,11 +2989,11 @@
     },
     "sampdoria": {
      "name": "Sampdoria",
-     "a": -0.2119,
-     "d": -0.1541,
+     "a": -0.2144,
+     "d": -0.1083,
      "liga": "it.2",
-     "spiele": 456,
-     "zuletzt": "2026-12-04"
+     "spiele": 457,
+     "zuletzt": "2026-12-08"
     },
     "sassuolo": {
      "name": "US Sassuolo Calcio",
@@ -3021,11 +3021,11 @@
     },
     "sudtirol": {
      "name": "FC Südtirol",
-     "a": -0.2249,
-     "d": -0.1595,
+     "a": -0.2048,
+     "d": -0.1148,
      "liga": "it.2",
-     "spiele": 74,
-     "zuletzt": "2026-12-06"
+     "spiele": 75,
+     "zuletzt": "2026-12-09"
     },
     "ternana": {
      "name": "Ternana Calcio",

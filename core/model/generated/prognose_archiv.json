@@ -4778,7 +4778,13 @@
     0.218,
     0.118
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "3:3",
+    "ausgang": "Remis",
+    "verlust": 1.5233,
+    "treffer": false
+   }
   },
   "en.2|2026-12-08|blackburnrovers|citynorwich": {
    "liga": "en.2",
@@ -4793,7 +4799,13 @@
     0.263,
     0.411
    ],
-   "tipp": "Auswaertssieg"
+   "tipp": "Auswaertssieg",
+   "ergebnis": {
+    "tore": "2:2",
+    "ausgang": "Remis",
+    "verlust": 1.3356,
+    "treffer": false
+   }
   },
   "en.2|2026-12-08|millwall|sheffieldunited": {
    "liga": "en.2",
@@ -4808,7 +4820,13 @@
     0.263,
     0.364
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "2:2",
+    "ausgang": "Remis",
+    "verlust": 1.3356,
+    "treffer": false
+   }
   },
   "en.2|2026-12-08|parkqueensrangers|wandererswolverhampton": {
    "liga": "en.2",
@@ -4823,7 +4841,13 @@
     0.274,
     0.361
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "0:1",
+    "ausgang": "Auswaertssieg",
+    "verlust": 1.0189,
+    "treffer": false
+   }
   },
   "en.2|2026-12-08|cityswansea|boltonwanderers": {
    "liga": "en.2",
@@ -4838,7 +4862,13 @@
     0.202,
     0.173
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "1:2",
+    "ausgang": "Auswaertssieg",
+    "verlust": 1.7545,
+    "treffer": false
+   }
   },
   "en.2|2026-12-08|albionbromwichwest|cardiffcity": {
    "liga": "en.2",
@@ -4853,7 +4883,13 @@
     0.225,
     0.192
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "1:1",
+    "ausgang": "Remis",
+    "verlust": 1.4917,
+    "treffer": false
+   }
   },
   "en.2|2026-12-08|hamunitedwest|middlesbrough": {
    "liga": "en.2",
@@ -4868,7 +4904,13 @@
     0.243,
     0.268
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "0:2",
+    "ausgang": "Auswaertssieg",
+    "verlust": 1.3168,
+    "treffer": false
+   }
   },
   "en.2|2026-12-08|wrexham|athleticcharlton": {
    "liga": "en.2",
@@ -4883,7 +4925,13 @@
     0.264,
     0.204
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "2:0",
+    "ausgang": "Heimsieg",
+    "verlust": 0.6311,
+    "treffer": true
+   }
   },
   "en.2|2026-12-09|countyderby|bristolcity": {
    "liga": "en.2",
@@ -4898,7 +4946,13 @@
     0.289,
     0.32
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "3:0",
+    "ausgang": "Heimsieg",
+    "verlust": 0.939,
+    "treffer": true
+   }
   },
   "en.2|2026-12-09|citylincoln|citystoke": {
    "liga": "en.2",
@@ -4913,7 +4967,13 @@
     0.29,
     0.459
    ],
-   "tipp": "Auswaertssieg"
+   "tipp": "Auswaertssieg",
+   "ergebnis": {
+    "tore": "2:0",
+    "ausgang": "Heimsieg",
+    "verlust": 1.3823,
+    "treffer": false
+   }
   },
   "en.2|2026-12-09|endnorthpreston|portsmouth": {
    "liga": "en.2",
@@ -4928,7 +4988,13 @@
     0.295,
     0.363
    ],
-   "tipp": "Auswaertssieg"
+   "tipp": "Auswaertssieg",
+   "ergebnis": {
+    "tore": "0:1",
+    "ausgang": "Auswaertssieg",
+    "verlust": 1.0134,
+    "treffer": true
+   }
   },
   "en.2|2026-12-09|southampton|burnley": {
    "liga": "en.2",
@@ -4943,7 +5009,13 @@
     0.204,
     0.15
    ],
-   "tipp": "Heimsieg"
+   "tipp": "Heimsieg",
+   "ergebnis": {
+    "tore": "1:1",
+    "ausgang": "Remis",
+    "verlust": 1.5896,
+    "treffer": false
+   }
   },
   "en.2|2026-12-11|boltonwanderers|wrexham": {
    "liga": "en.2",
@@ -9975,14 +10047,150 @@
     "heim": 1.248,
     "gast": 1.08
    }
+  },
+  "en.2|2026-12-18|albionbromwichwest|sheffieldunited": {
+   "liga": "en.2",
+   "datum": "2026-12-18",
+   "heim": "West Bromwich Albion FC",
+   "gast": "Sheffield United FC",
+   "erstelltAm": "2026-12-11",
+   "modellStand": "2026-12-09",
+   "lagenStand": "Produktion alle 6d5e6a08 (69152 Spiele bis 2026-12-09), kein Merkmalsgewinn",
+   "p": [
+    0.482,
+    0.263,
+    0.255
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -0.729,
+    "lnD": -1.337,
+    "lnA": -1.366,
+    "piErw": 0.238,
+    "dPiAlle": 0.037,
+    "dPpg3": 0.667,
+    "dPpg5": 0.5,
+    "dPpg10": 0.385,
+    "dGd5": 0.125,
+    "dGd10": 0.385,
+    "dOrt": 0.375,
+    "dRuhe": 0,
+    "dSaisonPpg": 0.393,
+    "dSaisonGd": 0.28,
+    "dElo": 0.27,
+    "tempo10": 0.05,
+    "dSerieU": 0.5,
+    "dSerieS": -0.3,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 0.308,
+    "dGa10": -0.077,
+    "dDuell": -0.125,
+    "saisonFortschritt": 0.633,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.125,
+    "dFormSchrumpf": 0.25,
+    "dTrNeu": 0,
+    "dTrDauer": 0.029,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.141,
+    "dEuropa": -0.03,
+    "dAbstieg": -0.163,
+    "reiseKm": 0.101,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.603,
+    "gast": 1.104
+   }
+  },
+  "nl.1|2026-12-18|telstar|iitilburgwillem": {
+   "liga": "nl.1",
+   "datum": "2026-12-18",
+   "heim": "Telstar 1963",
+   "gast": "Willem II Tilburg",
+   "erstelltAm": "2026-12-11",
+   "modellStand": "2026-12-09",
+   "lagenStand": "Produktion alle 6d5e6a08 (69152 Spiele bis 2026-12-09), kein Merkmalsgewinn",
+   "p": [
+    0.576,
+    0.227,
+    0.196
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -0.551,
+    "lnD": -1.481,
+    "lnA": -1.628,
+    "piErw": 0.348,
+    "dPiAlle": 0.189,
+    "dPpg3": -0.5,
+    "dPpg5": 0,
+    "dPpg10": 0.077,
+    "dGd5": 0.75,
+    "dGd10": 1.154,
+    "dOrt": 0.5,
+    "dRuhe": 0.143,
+    "dSaisonPpg": 0.213,
+    "dSaisonGd": 1.023,
+    "dElo": 0.472,
+    "tempo10": 0.95,
+    "dSerieU": -0.1,
+    "dSerieS": 0.4,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 0.462,
+    "dGa10": -0.692,
+    "dDuell": 0,
+    "saisonFortschritt": 0.483,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0.143,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0,
+    "dFormSchrumpf": 0.05,
+    "dTrNeu": 0,
+    "dTrDauer": 0.17,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.075,
+    "dEuropa": 0.067,
+    "dAbstieg": 0.055,
+    "reiseKm": 0.106,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.979,
+    "gast": 1.081
+   }
   }
  },
  "zusammenfassung": {
-  "abgelegt": 336,
-  "bewertet": 188,
-  "offen": 148,
-  "logLoss": 1.0488,
-  "trefferquote": 0.5,
+  "abgelegt": 338,
+  "bewertet": 200,
+  "offen": 138,
+  "logLoss": 1.0625,
+  "trefferquote": 0.485,
   "vergleichZufall": 1.0986,
   "hinweis": "Nur vorab abgelegte Tipps. Ohne Quote kein Vergleich mit dem Markt; die Zahl ist erst mit vielen Spielen aussagekraeftig."
  }

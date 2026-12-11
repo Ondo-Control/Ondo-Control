@@ -11,7 +11,14 @@
   "ohne_quelle": 3
  },
  "gewaehlteGruppen": [],
- "gewichtGelernt": null,
- "uneinigkeit": null,
- "text": "Ich habe bisher 192 Ideen geprueft (dazu 0 Versuche mit gefundenen Daten); darum liegt meine Huerde bei z = 3,47. Kriterien: 21 geprueft, 1 aktiv, 8 offen, 3 ohne_quelle. Das Gewicht gegen den Markt wird erst mit der ersten TipsAudit-Messung gelernt."
+ "gewichtGelernt": {
+  "spiele": 565,
+  "gilt": true,
+  "gewichtCore": 0
+ },
+ "uneinigkeit": {
+  "ausreichend": true,
+  "funde": 0
+ },
+ "text": "Ich habe bisher 192 Ideen geprueft (dazu 0 Versuche mit gefundenen Daten); darum liegt meine Huerde bei z = 3,47. Kriterien: 21 geprueft, 1 aktiv, 8 offen, 3 ohne_quelle. Gewicht gegen den Markt: selbst gelernt (0 % fuer den Core) nach 565 Spielen. Uneinigkeit mit dem Markt: 0 Funde."
 }

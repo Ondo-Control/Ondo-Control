@@ -1,22 +1,22 @@
 {
  "schema": 1,
- "heute": "2026-12-07",
+ "heute": "2026-12-09",
  "aktuelleSaison": "2026-27",
  "summen": {
   "ligen": 15,
   "saisons": 186,
-  "spiele": 69213,
+  "spiele": 69248,
   "lernbestand": 48852,
   "nachRolle": {
    "lernen": 48852,
    "pruefen": 5943,
    "holdout": 5867,
-   "spaeter": 6920,
+   "spaeter": 6955,
    "aus": 1631
   },
   "nachStatus": {
-   "vollstaendig": 151,
-   "unvollstaendig": 23,
+   "vollstaendig": 152,
+   "unvollstaendig": 22,
    "laufend": 12
   }
  },
@@ -31,13 +31,13 @@
    "bra.2": 104,
    "uefa.nations": 156,
    "den.1": 54,
-   "ned.2": 113,
+   "ned.2": 114,
    "jpn.1": 106,
    "sco.1": 65,
    "sco.2": 53,
    "bel.1": 63,
    "aut.1": 54,
-   "fifa.friendly": 115,
+   "fifa.friendly": 116,
    "tur.1": 81,
    "gre.1": 61,
    "concacaf.nations.league": 106,
@@ -46,21 +46,21 @@
    "esp.copa_del_rey": 104,
    "caf.nations_qual": 96,
    "usa.1": 162,
-   "uefa.champions": 72,
-   "uefa.europa": 72,
-   "uefa.europa.conf": 72,
+   "uefa.champions": 90,
+   "uefa.europa": 90,
+   "uefa.europa.conf": 90,
    "ger.dfb_pokal": 24,
    "eng.fa": 60,
    "fra.coupe_de_france": 137,
    "ita.coppa_italia": 3
   },
   "verarbeitet": {
-   "neu": 369,
-   "gefuellt": 668,
+   "neu": 381,
+   "gefuellt": 681,
    "bestaetigt": 74,
    "konflikt": 0,
    "doppelt": 0,
-   "unaufgeloest": 23
+   "unaufgeloest": 24
   }
  },
  "aliasZeilen": 64,
@@ -1434,16 +1434,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "221 von 552 Spielen der Doppelrunde",
+     "grund": "233 von 552 Spielen der Doppelrunde",
      "teams": 24,
      "soll": 552,
      "angesetzt": 552,
-     "mitErgebnis": 221,
+     "mitErgebnis": 233,
      "zusatz": 0,
-     "gespeichert": 221,
+     "gespeichert": 233,
      "quellen": {
       "of": 76,
-      "espn": 133,
+      "espn": 145,
       "beide": 12
      },
      "ofDatei": true,
@@ -2122,16 +2122,16 @@
      "rolle": "holdout"
     },
     "2024-25": {
-     "status": "unvollstaendig",
-     "grund": "370 von 380 Paarungen mit Ergebnis (10 angesetzte ohne Ergebnis)",
+     "status": "vollstaendig",
+     "grund": "",
      "teams": 20,
      "soll": 380,
      "angesetzt": 380,
-     "mitErgebnis": 370,
+     "mitErgebnis": 380,
      "zusatz": 0,
-     "gespeichert": 370,
+     "gespeichert": 380,
      "quellen": {
-      "of": 370,
+      "of": 380,
       "espn": 0,
       "beide": 0
      },
@@ -2161,16 +2161,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "147 von 380 Spielen der Doppelrunde",
+     "grund": "148 von 380 Spielen der Doppelrunde",
      "teams": 20,
      "soll": 380,
      "angesetzt": 380,
-     "mitErgebnis": 147,
+     "mitErgebnis": 148,
      "zusatz": 0,
-     "gespeichert": 147,
+     "gespeichert": 148,
      "quellen": {
       "of": 55,
-      "espn": 83,
+      "espn": 84,
       "beide": 9
      },
      "ofDatei": true,
@@ -2397,16 +2397,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "117 von 420 Spielen der Doppelrunde",
+     "grund": "120 von 420 Spielen der Doppelrunde",
      "teams": 21,
      "soll": 420,
-     "angesetzt": 117,
-     "mitErgebnis": 117,
+     "angesetzt": 120,
+     "mitErgebnis": 120,
      "zusatz": 0,
-     "gespeichert": 117,
+     "gespeichert": 120,
      "quellen": {
       "of": 0,
-      "espn": 117,
+      "espn": 120,
       "beide": 0
      },
      "ofDatei": false,
@@ -3343,16 +3343,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "99 von 342 Spielen der Doppelrunde",
+     "grund": "108 von 342 Spielen der Doppelrunde",
      "teams": 19,
      "soll": 342,
-     "angesetzt": 99,
-     "mitErgebnis": 99,
+     "angesetzt": 108,
+     "mitErgebnis": 108,
      "zusatz": 0,
-     "gespeichert": 99,
+     "gespeichert": 108,
      "quellen": {
       "of": 0,
-      "espn": 99,
+      "espn": 108,
       "beide": 0
      },
      "ofDatei": false,
@@ -3362,7 +3362,7 @@
     }
    },
    "espnUnaufgeloest": {
-    "Arezzo": 11
+    "Arezzo": 12
    }
   },
   "nl.1": {
