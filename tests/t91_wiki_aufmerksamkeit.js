@@ -1,4 +1,4 @@
-/* Wikipedia-Aufmerksamkeit (wiki_aufmerksamkeit.js): Artikelsuche ohne Raten, Aufrufe -> Merkmale nur aus Vortagen, Pruefung mit Huerde, Gegenprobe Rauschen, Mannschaftsstaende fuer kommende Spiele. */
+/* Wikipedia-Aufmerksamkeit (wiki_aufmerksamkeit.js): Zuordnung ueber Wikidata ohne Raten, Aufrufe -> Merkmale nur aus Vortagen, Pruefung mit Huerde, Gegenprobe Rauschen, Mannschaftsstaende fuer kommende Spiele. */
 var u=require('./umgebung.js'), W=require('../core/model/wiki_aufmerksamkeit.js'), A=require('../core/model/aufnahme.js');
 function rnd(s){ return function(){ s=(s*1664525+1013904223)%4294967296; return s/4294967296; }; }
 function welt(seed, info){
@@ -15,12 +15,19 @@ function welt(seed, info){
 }
 var opt={ maxRunden:60, geduld:6, lernrate:1, bremse:0.0001 };
 (async function(){
-u.block('Artikel finden, nichts raten');
-var hol1=async function(url){ return { pages:[{ title:'Arsenal F.C. Women', key:'Arsenal_F.C._Women', description:"English women's football club" },{ title:'Arsenal F.C.', key:'Arsenal_F.C.', description:'English association football club' }] }; };
-var t=await W.titelFinden('Arsenal', hol1);
-u.pruef('Frauen-Artikel wird uebersprungen, Verein gefunden', t && t.titel==='Arsenal_F.C.');
-u.pruef('Gegenprobe: kein Fussball in der Beschreibung -> keiner (nicht raten)', (await W.titelFinden('Union', async function(){ return { pages:[{ title:'Union', key:'Union', description:'Topic' }] }; }))===null);
-u.pruef('Gegenprobe: keine Treffer -> null', (await W.titelFinden('Xyz', async function(){ return { pages:[] }; }))===null);
+u.block('Zuordnung ueber Wikidata, nichts raten');
+function zl(id, lab, th, te, alt){ var o={ c:{ value:'http://www.wikidata.org/entity/'+id }, lab:{ value:lab } }; if(th) o.th={ value:th }; if(te) o.te={ value:te }; if(alt) o.alt={ value:alt }; return o; }
+var jl={ de:[ zl('Q1','FC Bayern München','FC Bayern München','FC Bayern Munich','Bayern München'), zl('Q2','FC Bayern München','FC Bayern München (Frauen)',null,'Bayern München'),
+              zl('Q3','Union','1. FC Union Berlin',null), zl('Q4','Union','SC Union',null), zl('Q5','Hamburger SV II','Hamburger SV II',null,'Hamburger SV') ],
+         en:[ zl('Q9','Arsenal F.C.',null,'Arsenal F.C.') ] };
+var zo=W.zuordnen(jl, [{ land:'de', name:'FC Bayern München', key:'bayernmunchen' },{ land:'de', name:'Union', key:'union' },{ land:'de', name:'Hamburger SV', key:'hamburg' },{ land:'en', name:'Arsenal F.C.', key:'arsenal' },{ land:'de', name:'Xyz', key:'xyz' }]);
+u.pruef('Bayern: Frauenmannschaft faellt heraus, Artikel der deutschen Wikipedia', zo.zuordnung.bayernmunchen && zo.zuordnung.bayernmunchen.titel==='FC_Bayern_München' && zo.zuordnung.bayernmunchen.projekt==='de.wikipedia');
+u.pruef('Gegenprobe: zwei Vereine gleichen Namens -> mehrdeutig, keiner zugeordnet (nicht raten)', !zo.zuordnung.union && zo.mehrdeutig.length===1);
+u.pruef('Gegenprobe: Reserve wird der ersten Mannschaft nicht zugeordnet', !zo.zuordnung.hamburg);
+u.pruef('Ohne Landes-Artikel: englische Wikipedia', zo.zuordnung.arsenal && zo.zuordnung.arsenal.projekt==='en.wikipedia' && zo.zuordnung.arsenal.titel==='Arsenal_F.C.');
+u.pruef('Unbekannter Verein -> keiner', !zo.zuordnung.xyz && zo.keiner.indexOf('de: Xyz')>=0);
+u.pruef('Aufrufe-Adresse nennt das Projekt', /\/de\.wikipedia\/all-access\/user\/FC_Bayern_M/.test(W.aufrufeUrl('FC_Bayern_München','20261201','de.wikipedia')));
+u.pruef('Wikidata-Abfrage: Fussballverein, Land, Artikel', /Q476028/.test(decodeURIComponent(W.abfrageUrl('Q183','de'))) && /wd:Q183/.test(decodeURIComponent(W.abfrageUrl('Q183','de'))));
 u.block('Aufrufe und Vortage');
 var ab=W.aufrufeAus({ items:[{ timestamp:'2026120100', views:10 },{ timestamp:'2026120200', views:20 },{ timestamp:'kaputt', views:5 }] });
 u.pruef('Aufrufe: kaputte Zeilen fallen weg, falsche Form -> null', Object.keys(ab).length===2 && ab['2026-12-02']===20 && W.aufrufeAus({ x:1 })===null);
@@ -43,12 +50,16 @@ var e=A.vorhersageErweitert(a1.aufgenommen, x, hk, gk, '2022-06-05');
 u.pruef('Frischer Stand, beide Mannschaften: Wahrscheinlichkeit, Quelle genannt', e && Math.abs(e.p[0]+e.p[1]+e.p[2]-1)<1e-9 && /Aufgenommene Daten/.test(e.quelle));
 u.pruef('Gegenprobe: 40 Tage spaeter -> nicht benutzt', A.vorhersageErweitert(a1.aufgenommen, x, hk, gk, '2022-07-20')===null);
 u.block('Sammeln');
-var ruf=0, hol=async function(url){ ruf++; if(/search/.test(url)) return { pages:[{ title:'X', key:'X_F.C.', description:'football club' }] }; return { items:[{ timestamp:'2026120100', views:7 }] }; };
-var s=await W.sammeln({ namen:{ a:'A', b:'B' }, cache:{}, holerJson:hol, bis:'20261201' });
-u.pruef('Sammeln: Titel gesucht und gespeichert, Verlauf geholt', Object.keys(s.reihen).length===2 && s.cache.a.titel==='X_F.C.' && s.bericht.titelNeu===2);
-var ruf0=ruf; await W.sammeln({ namen:{ a:'A' }, cache:s.cache, holerJson:hol, bis:'20261201' });
-u.pruef('Mit Zwischenspeicher: nur 1 Abruf (Verlauf), keine neue Suche', ruf-ruf0===1);
-var s2=await W.sammeln({ namen:{ a:'A', b:'B' }, cache:{}, holerJson:async function(){ throw new Error('x'); }, bis:'20261201' });
-u.pruef('Gegenprobe: Abruffehler werden gezaehlt, kein Absturz, nichts erfunden', s2.bericht.fehler===2 && Object.keys(s2.reihen).length===0);
+var ms=[{ land:'de', name:'FC Bayern München', key:'bayernmunchen' },{ land:'en', name:'Arsenal F.C.', key:'arsenal' }];
+var urls=[], hol=async function(url){ urls.push(url); return { items:[{ timestamp:'2026120100', views:7 }] }; };
+var s=await W.sammeln({ mannschaften:ms, jeLand:jl, holerJson:hol, bis:'20261201' });
+u.pruef('Sammeln: Zuordnung aus Wikidata, Verlauf je Mannschaft geholt', Object.keys(s.reihen).length===2 && s.bericht.zugeordnet===2 && urls.length===2 && urls.some(function(x){ return /de\.wikipedia/.test(x); }));
+var hw=async function(url){ if(/wikidata/.test(url)) return { results:{ bindings:jl.de } }; return { items:[{ timestamp:'2026120100', views:3 }] }; };
+var s3=await W.sammeln({ mannschaften:ms.slice(0,1), holerJson:hw, bis:'20261201' });
+u.pruef('Ohne Vorgabe: Wikidata wird je Land abgefragt, Bayern zugeordnet', s3.bericht.zugeordnet===1 && Object.keys(s3.reihen).length===1);
+var s2=await W.sammeln({ mannschaften:ms, holerJson:async function(){ throw new Error('x'); }, bis:'20261201' });
+u.pruef('Gegenprobe: Wikidata faellt aus -> Fehler je Land gezaehlt, nichts erfunden', s2.bericht.wikidataFehler.length===8 && Object.keys(s2.reihen).length===0 && s2.bericht.zugeordnet===0);
+var s4=await W.sammeln({ mannschaften:ms, jeLand:jl, holerJson:async function(){ throw new Error('x'); }, bis:'20261201' });
+u.pruef('Gegenprobe: Abruffehler der Aufrufe werden gezaehlt, kein Absturz', s4.bericht.fehler===2 && Object.keys(s4.reihen).length===0);
 process.exit(u.bilanz()?1:0);
 })();
