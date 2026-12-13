@@ -1,6 +1,6 @@
 /* ===================================================================================
    ONDO CORE - Bzzoiro Sports Data (BSD) sammeln: Aufstellungen und Ausfaelle je Spiel.
-   Lizenz (Data licence 4.0, gueltig ab 1.10.2026, am 13.12.2026 als Zusammenfassung gelesen): Speichern fuer
+   Lizenz (Data licence 4.0, gueltig ab 1.10.2026, Wortlaut am 13.12.2026 gelesen: Abschnitt 2 Speichern, Forschung, Modellbau, KI-Training erlaubt; Abschnitt 3 eigene Ergebnisse frei, solange die Rohdaten daraus nicht rekonstruierbar sind; Abschnitt 4 Rohdaten nicht weitergeben, Anfragegrenzen nicht umgehen): Speichern fuer
    den eigenen Gebrauch, Forschung und Training von KI-Modellen erlaubt; verboten ist, die Rohdaten weiterzugeben.
    Darum: Rohdaten NUR im privaten Zwischenspeicher des Laufs (actions/cache, Ordner --cache), NIE im Repo.
    Ins Repo kommt nur generated/bsd_stand.json mit Zaehlwerten.
