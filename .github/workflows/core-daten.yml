@@ -101,6 +101,32 @@ jobs:
       - name: Produktionspfad Lagen (Gewichte taeglich neu, versiegelt.json unveraendert)
         run: node core/model/lagen_produktion.js
 
+      - name: Bzzoiro-Zwischenspeicher laden (privat, Rohdaten nie ins Repo)
+        uses: actions/cache/restore@v4
+        with:
+          path: bsd_cache
+          key: bsd-${{ github.run_id }}
+          restore-keys: bsd-
+
+      - name: Bzzoiro-Aufstellungen sammeln (Data licence 4.0; nur mit Secret BSD_API_KEY; Bericht nur Zaehlwerte)
+        continue-on-error: true
+        timeout-minutes: 45
+        env:
+          BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
+        run: node core/data/bsd_sammeln.js --cache bsd_cache --budget 3000
+
+      - name: Bzzoiro-Zwischenspeicher sichern (auch wenn spaeter etwas scheitert)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: bsd_cache
+          key: bsd-${{ github.run_id }}
+
+      - name: Bzzoiro-Merkmale bauen und pruefen (Stammspieler in der Startelf, Huerde wie jedes Merkmal)
+        continue-on-error: true
+        timeout-minutes: 30
+        run: node core/model/bsd_merkmale.js --cache bsd_cache
+
       - name: Prognose je Spiel (naechste 7 Tage, Position ohne Quote = keine Wette)
         run: node core/model/prognose.js --of "$RUNNER_TEMP/football.json" --ab "$(date -u +%F)"
 
@@ -248,6 +274,7 @@ jobs:
           node tests/t89_aufnahme_prognose.js
           node tests/t90_vorbereitung.js
           node tests/t91_wiki_aufmerksamkeit.js
+          node tests/t92_bsd.js
           node tests/t53_finanzen_angelegt.js
 
       - name: TipsAudit holen (CC BY 4.0, Rohdatei nur im Lauf, nie im Repo; faellt aus = weiter)

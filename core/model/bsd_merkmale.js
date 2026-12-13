@@ -1,0 +1,81 @@
+/* ===================================================================================
+   ONDO CORE - Merkmale aus den Bzzoiro-Aufstellungen (Rohdaten nur im privaten Zwischenspeicher, siehe
+   core/data/bsd_sammeln.js) und Pruefung mit derselben Huerde wie jedes andere Merkmal.
+
+   Stammspieler einer Mannschaft = hat in mindestens 6 ihrer letzten 10 Spiele VOR diesem Spiel in der Startelf
+   gestanden (nur bestaetigte Aufstellungen zaehlen als Geschichte; mindestens 5 Vorspiele, sonst kein Wert).
+     dq_bsd_stamm = Stammspieler in der Startelf (Heim) minus (Gast)
+     dq_bsd_fehlt = als nicht verfuegbar gemeldete Stammspieler (Heim) minus (Gast); fehlt die Meldung: 0
+   Ehrliche Grenze: Die Geschichte benutzt die BESTAETIGTEN Aufstellungen (rund 1 Stunde vor Anstoss bekannt), kommende
+   Spiele die VORAUSGESAGTE Elf (laut Test 64-90 Stunden vor Anstoss). Ob die Wirkung mit der vorausgesagten Elf gleich
+   gross ist, misst erst das Prognose-Archiv an neuen Spielen.
+   Aufruf: node core/model/bsd_merkmale.js --cache <ordner>
+   =================================================================================== */
+var fs=require('fs'), path=require('path');
+var AU=require('./aufnahme.js'), LL=require('./lagen_lauf.js'), LA=require('./lagen.js');
+var NAMEN=['dq_bsd_stamm','dq_bsd_fehlt'], QUELLE='Bzzoiro Sports Data', DATEI='bsd-aufstellungen', LETZTE=10, MIN_STARTS=6, MIN_VORSPIELE=5;
+
+/* spiele: Liste { datum, hk, gk, aufst:{ status, elf_h, elf_a, fehlt_h, fehlt_a } } -> { jeSpiel:{ 'datum|hk|gk':{n:v} }, kommend:{...}, vorspieleFehlen } */
+function bauen(spiele, heute){
+  var liste=spiele.filter(function(s){ return s && s.aufst && s.datum && s.hk && s.gk; }).sort(function(a,b){ return a.datum<b.datum?-1:a.datum>b.datum?1:0; });
+  var geschichte={}, jeSpiel={}, kommend={}, ohne=0;
+  function stamm(team){ var g=(geschichte[team]||[]).slice(-LETZTE); if(g.length<MIN_VORSPIELE) return null; var n={}; g.forEach(function(elf){ elf.forEach(function(id){ n[id]=(n[id]||0)+1; }); }); var s={}; Object.keys(n).forEach(function(id){ if(n[id]>=MIN_STARTS) s[id]=1; }); return s; }
+  function werte(s){
+    var sh=stamm(s.hk), sa=stamm(s.gk); if(!sh || !sa) return null;
+    function imElf(st, elf){ return (elf||[]).filter(function(id){ return st[id]; }).length; }
+    function fehlt(st, f){ return Array.isArray(f) ? f.filter(function(u){ return u && st[u.id]; }).length : null; }
+    var fh=fehlt(sh, s.aufst.fehlt_h), fa=fehlt(sa, s.aufst.fehlt_a);
+    var o={ dq_bsd_stamm:imElf(sh, s.aufst.elf_h)-imElf(sa, s.aufst.elf_a), dq_bsd_fehlt:(fh===null||fa===null)?0:fh-fa };
+    return (s.aufst.elf_h||[]).length===11 && (s.aufst.elf_a||[]).length===11 ? o : null;
+  }
+  liste.forEach(function(s){
+    var k=s.datum+'|'+s.hk+'|'+s.gk, w=werte(s);
+    if(s.datum>=heute){ if(w) kommend[k]=w; else ohne++; return; }       /* kommend: keine Geschichte daraus */
+    if(w) jeSpiel[k]=w; else ohne++;
+    if(s.aufst.status==='confirmed'){ [['hk','elf_h'],['gk','elf_a']].forEach(function(p){ var e=s.aufst[p[1]]; if(e && e.length===11) (geschichte[s[p[0]]]=geschichte[s[p[0]]]||[]).push(e); }); }
+  });
+  return { jeSpiel:jeSpiel, kommend:kommend, ohneWert:ohne };
+}
+
+/* Pruefung wie bei allen aufgenommenen Daten. ctx = { zeilen, basis, stichtag }. */
+function auswerten(ctx, bau, vorher, heute, opt){
+  opt=opt||LL.TRAINING; vorher=vorher||{}; var anz=LL.anzahlIdeen(__dirname), zaehl=vorher.versucheGesamt||0;
+  var zu=AU.zuordnen(ctx.zeilen, bau, NAMEN), b={ zugeordnet:zu.zugeordnet, abdeckung:Math.round(zu.abdeckung*100)/100, kommend:Object.keys(bau.kommend).length, versuche:[], gewaehlt:[] };
+  if(zu.zugeordnet<AU.MIN_ZUGEORDNET || zu.abdeckung<0.6){ b.grund='sammle noch: '+zu.zugeordnet+' Spiele mit Werten ('+Math.round(zu.abdeckung*100)+' % im gesammelten Zeitraum); verlangt '+AU.MIN_ZUGEORDNET+' und 60 %'; return { bericht:b, aufgenommen:vorher }; }
+  NAMEN.forEach(function(n,i){
+    var r=AU.pruefen(zu.zeilen, ctx.basis.concat(b.gewaehlt), n, LL.zFuer(0.05/(anz+zaehl+i+1)), ctx.stichtag, opt); r.name=n; b.versuche.push(r);
+    if(r.entscheidung==='angenommen') b.gewaehlt.push(n);
+  });
+  var aufg=Object.assign({}, vorher, { merkmale:(vorher.merkmale||[]).filter(function(m){ return NAMEN.indexOf(m.name)<0; }), modelle:(vorher.modelle||[]).filter(function(m){ return m.datei!==DATEI; }), versucheGesamt:zaehl+b.versuche.filter(function(v){ return v.entscheidung!=='zuwenig'; }).length });
+  if(b.gewaehlt.length){
+    var lern=zu.zeilen.filter(function(z){ return z.r.rolle==='lernen' && !z.r.zusatz && z.r.datum<ctx.stichtag; }), sp=LL.teile(lern), M=Object.assign({}, LA.MERKMALE);
+    b.gewaehlt.forEach(function(n){ M[n]=[n]; });
+    var mm=LA.trainieren(sp.training, sp.stopp, ctx.basis.concat(b.gewaehlt), Object.assign({ merkmale:M }, opt));
+    var sw={}; Object.keys(bau.kommend).forEach(function(k){ sw[k]={}; b.gewaehlt.forEach(function(n){ sw[k][n]=bau.kommend[k][n]; }); });
+    b.gewaehlt.forEach(function(n){ aufg.merkmale.push({ name:n, quelle:QUELLE, datei:DATEI, lizenz:'Bzzoiro Data licence 4.0', stand:heute, zugeordnet:zu.zugeordnet, z:(b.versuche.filter(function(v){ return v.name===n; })[0]||{}).z }); });
+    aufg.modelle.push({ quelle:QUELLE, datei:DATEI, lizenz:'Bzzoiro Data licence 4.0', stand:heute, merkmale:b.gewaehlt.slice(), spielWerte:sw,
+      modell:{ namen:mm.namen, standardisierung:mm.standardisierung, gewichte:mm.gewichte.map(function(r){ return r.map(function(v){ return Math.round(v*1e5)/1e5; }); }), trainingsspiele:lern.length, pruefsumme:mm.pruefsumme } });
+  }
+  return { bericht:b, aufgenommen:aufg };
+}
+function text(b){
+  if(!b) return 'Bzzoiro-Merkmale: noch nicht gelaufen.';
+  if(b.grund) return 'Bzzoiro-Aufstellungen: '+b.grund+'.';
+  var t='Bzzoiro-Aufstellungen: '+b.zugeordnet+' Spiele mit Werten geprueft. ';
+  b.versuche.forEach(function(v){ t+=v.name+': '+v.entscheidung+(v.z!==undefined?' (z '+v.z+', Huerde '+v.huerde+')':'')+'. '; });
+  return t+(b.gewaehlt.length?'Fliesst in Tipps fuer '+b.kommend+' kommende Spiele mit vorausgesagter Elf ein.':'Fliesst nicht in die Tipps ein.');
+}
+module.exports={ bauen:bauen, auswerten:auswerten, text:text, NAMEN:NAMEN, DATEI:DATEI };
+
+if(require.main===module){
+  var args=process.argv.slice(2), i=args.indexOf('--cache'), cache=i>=0?args[i+1]:null, g=path.join(__dirname,'generated');
+  var lies=function(f){ return fs.existsSync(f)?JSON.parse(fs.readFileSync(f,'utf8')):null; };
+  var heute=new Date().toISOString().slice(0,10), spiele=[];
+  if(cache && fs.existsSync(cache)) fs.readdirSync(cache).filter(function(f){ return /^spiele_\d{4}-\d{2}\.json$/.test(f); }).forEach(function(f){ var M=lies(path.join(cache,f))||{}; Object.keys(M).forEach(function(k){ spiele.push(M[k]); }); });
+  if(!spiele.length){ console.log('Keine Bzzoiro-Daten im Zwischenspeicher.'); fs.writeFileSync(path.join(g,'bsd_merkmale.json'), JSON.stringify({ schema:1, text:'Bzzoiro-Aufstellungen: noch keine Daten gesammelt.' },null,1)+'\n'); process.exit(0); }
+  var bau=bauen(spiele, heute), ctx=require('./aufnahme_lauf.js').kontextLaden();
+  var a=auswerten(ctx, bau, lies(path.join(g,'aufgenommen.json')), heute);
+  if(!a.bericht.grund) fs.writeFileSync(path.join(g,'aufgenommen.json'), JSON.stringify(a.aufgenommen,null,1)+'\n');
+  var out={ schema:1, stand:heute, gesammelt:spiele.length, ohneWert:bau.ohneWert, bericht:a.bericht, text:text(a.bericht) };
+  fs.writeFileSync(path.join(g,'bsd_merkmale.json'), JSON.stringify(out,null,1)+'\n'); console.log(out.text);
+}

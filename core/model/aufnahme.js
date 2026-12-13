@@ -149,7 +149,8 @@ function vorhersageErweitert(auf, x, hk, gk, datum){
   for(var i=0;i<auf.modelle.length;i++){
     var m=auf.modelle[i], md=m.modell; if(!md || !m.stand || tageZwischen(m.stand, datum)>MAX_ALTER || tageZwischen(m.stand, datum)<0) continue;
     var x2=Object.assign({}, x), ok=true;
-    (m.merkmale||[]).forEach(function(n){ var ts=m.teamStand&&m.teamStand[n]; if(!ts || ts[hk]===undefined || ts[gk]===undefined){ ok=false; return; } x2[n]=ts[hk]-ts[gk]; });
+    var sw=m.spielWerte&&m.spielWerte[datum+'|'+hk+'|'+gk];   /* Werte je Spiel (z. B. vorausgesagte Aufstellung) */
+    (m.merkmale||[]).forEach(function(n){ if(m.spielWerte){ if(!sw || typeof sw[n]!=='number'){ ok=false; return; } x2[n]=sw[n]; return; } var ts=m.teamStand&&m.teamStand[n]; if(!ts || ts[hk]===undefined || ts[gk]===undefined){ ok=false; return; } x2[n]=ts[hk]-ts[gk]; });
     if(!ok) continue;
     var alleDa=md.namen.every(function(n){ return typeof x2[n]==='number' && isFinite(x2[n]); }); if(!alleDa) continue;
     return { p:LA.vorhersage(md, x2), quelle:'Aufgenommene Daten ('+m.quelle+': '+(m.merkmale||[]).join(', ')+')' };
