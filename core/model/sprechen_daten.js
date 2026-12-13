@@ -10,7 +10,7 @@
       d.tipps={};
       q.prognose.spiele.forEach(function(s,i){
         var p=s.prognose||{}; if(typeof p.heimsieg!=='number') return;
-        d.tipps[String(i+1)]={ p:[p.heimsieg,p.remis,p.auswaertssieg], namen:s.heim+' - '+s.gast, datum:s.datum };
+        d.tipps[String(i+1)]={ p:[p.heimsieg,p.remis,p.auswaertssieg], namen:s.heim+' - '+s.gast, datum:s.datum }; if(s.pruefung) d.tipps[String(i+1)].pruefung=s.pruefung;
       });
     }
     if(q.luecken){

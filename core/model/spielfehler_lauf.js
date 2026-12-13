@@ -22,12 +22,23 @@ try{
   var alle=lg.mengen.filter(function(m){ return m.menge==='alle'; })[0];
   var bestand=L.bestandLaden(path.join(hier,'..','data','generated'), lies(path.join(hier,'..','data','aliases.json')));
   FM.faelleBauen(bestand, par, null).filter(function(z){ return z.r.rolle==='pruefen' && !z.r.zusatz && z.r.datum<vers.stichtag; }).forEach(function(z,n){
-    extra.push({ key:'pz'+n, x:z.x, p:LA.vorhersage(alle.lernstand, z.x), i:z.y, datum:z.r.datum }); });
+    extra.push({ key:'pz'+n, x:z.x, p:LA.vorhersage(alle.lernstand, z.x), i:z.y, datum:z.r.datum, r:{ datum:z.r.datum, liga:z.r.liga } }); });
 }catch(e){ console.log('Hinweis: Pruefspiele nicht geladen ('+(e&&e.message||e)+'); es zaehlen nur Archivspiele mit Zahlen'); }
 var ber=SF.verarbeiten(g, archiv, extra, stand, heute), nOhne=prog?SF.ohnePrognose(g, prog, stand):0;
 var pr=SF.pruefen(g, archiv), bef=LH.befoerdern(g, 3);
+/* Fehler-Logik an den Pruefspielen bewerten (fehlerlogik.js): Ergebnis in den Beleg jeder automatischen Lehre; bestaetigte Logik gilt.
+   Korrektur der Prozentzahlen nur, wenn sie auf der zweiten Haelfte der Pruefspiele nachweislich besser ist. */
+var FL=require('./fehlerlogik.js'), LLx=require('./lagen_lauf.js'), flBericht=null;
+if(extra.length>=600){
+  var flb=FL.bewerten(extra), flk=FL.korrektur(extra, LLx.HUERDE);
+  LH.alle(g).forEach(function(l){ var art=/^auto:/.test(l.schluessel)?l.schluessel.slice(5):null, a=art&&flb.arten[art]; if(!a) return;
+    var st=a.tests.slice().sort(function(x,y){ return Math.abs(y.z)-Math.abs(x.z); })[0];
+    LH.aendernInhalt(g, l.nr, { beleg:Object.assign({}, l.beleg, { geprueft:st.n, z:st.z, differenz:st.echt!==null&&st.behauptet!==null?Math.round((st.echt-st.behauptet)*1000)/1000:null, urteil:a.bestaetigt?'gilt':'nicht bestaetigt', anPruefspielen:flb.spiele, stand:heute }), status:a.bestaetigt?'gilt':(l.status==='gilt'?'gilt':'kandidat') }); });
+  flBericht={ schema:1, stand:heute, bewertung:flb, korrektur:flk, text:FL.text(flb, flk) };
+  fs.writeFileSync(path.join(gen,'fehlerlogik.json'), JSON.stringify(flBericht,null,1)+'\n'); console.log(flBericht.text);
+}
 var lehren=LH.alle(g), arten={};
-lehren.forEach(function(l){ if(l.automatisch && /^auto:/.test(l.schluessel)) arten[l.schluessel.slice(5)]={ anzahl:l.beleg.anzahl, status:l.status, rueckfaelle:l.rueckfaelle }; });
+lehren.forEach(function(l){ if(l.automatisch && /^auto:/.test(l.schluessel)) arten[l.schluessel.slice(5)]={ anzahl:l.beleg.anzahl, status:l.status, rueckfaelle:l.rueckfaelle, geprueft:l.beleg.geprueft||0, z:l.beleg.z, urteil:l.beleg.urteil||null }; });
 var bericht={ schema:1, stand:heute, archivSpiele:Object.keys(archiv.eintraege).length, mitZahlen:Object.keys(archiv.eintraege).filter(function(k){ return archiv.eintraege[k].x; }).length, poolPruefspiele:extra.length,
   neu:ber, ohnePrognoseNeu:nOhne, pruefung:pr, befoerdert:bef, fehlerarten:arten,
   lehrenAusSpielen:lehren.filter(function(l){ return l.quelle==='spiele'; }).map(function(l){ return { nr:l.nr, status:l.status, ausgang:SF.AUSG[l.schwaeche.ausgang], richtung:l.schwaeche.richtung, ursachenart:l.ursachenart, merkmale:(l.lage&&l.lage.merkmale)||[], pruefauftrag:l.pruefauftrag, n:l.schwaeche.n, z:l.schwaeche.z, passt:l.beleg.passt, gegen:l.beleg.gegen, geprueft:l.beleg.geprueft, urteil:l.beleg.urteil||null }; }) };

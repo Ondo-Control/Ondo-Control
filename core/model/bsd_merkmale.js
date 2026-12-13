@@ -76,6 +76,6 @@ if(require.main===module){
   var bau=bauen(spiele, heute), ctx=require('./aufnahme_lauf.js').kontextLaden();
   var a=auswerten(ctx, bau, lies(path.join(g,'aufgenommen.json')), heute);
   if(!a.bericht.grund) fs.writeFileSync(path.join(g,'aufgenommen.json'), JSON.stringify(a.aufgenommen,null,1)+'\n');
-  var out={ schema:1, stand:heute, gesammelt:spiele.length, ohneWert:bau.ohneWert, bericht:a.bericht, text:text(a.bericht) };
+  var out={ schema:1, stand:heute, gesammelt:spiele.length, ohneWert:bau.ohneWert, kommendKeys:Object.keys(bau.kommend), bericht:a.bericht, text:text(a.bericht) };
   fs.writeFileSync(path.join(g,'bsd_merkmale.json'), JSON.stringify(out,null,1)+'\n'); console.log(out.text);
 }

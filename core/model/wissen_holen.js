@@ -103,5 +103,7 @@ function bewerten(hinweis, zeilen, K, reihen, opt){
   return { gewaehlt:r.gewaehlt, runden:r.runden, protokoll:r.protokoll };
 }
 /* kurzes Suchwort aus Auftrag und Fachgebiet (ctx.suchwoerter vom Fachmodul hat Vorrang) */
-function suchwort(auftrag, ctx){ ctx=ctx||{}; return (ctx.suchwoerter&&ctx.suchwoerter.length?ctx.suchwoerter.join(' '):String(ctx.fachgebiet||'')+' '+String(auftrag&&auftrag.schnitt||'')).trim().slice(0,100); }
+/* Ein Auftrag mit eigenen Suchwoertern (z. B. aus einer Luecke eines Spiels: "football lineups injuries") hat Vorrang; sonst Fachmodul, sonst Schnitt.
+   (Bis 13.12. suchte jeder Auftrag mit denselben Wortern des Fachmoduls - die Luecke selbst kam in der Suche nicht vor.) */
+function suchwort(auftrag, ctx){ ctx=ctx||{}; if(auftrag && auftrag.suchwoerter && auftrag.suchwoerter.length) return auftrag.suchwoerter.join(' ').slice(0,100); return (ctx.suchwoerter&&ctx.suchwoerter.length?ctx.suchwoerter.join(' '):String(ctx.fachgebiet||'')+' '+String(auftrag&&auftrag.schnitt||'')).trim().slice(0,100); }
 module.exports={ merkeQuellen:merkeQuellen, ordneBeschaffer:ordneBeschaffer, brauchbar:brauchbar, suchwort:suchwort, kanon:kanon, POSITIV:POSITIV, lizenzOk:lizenzOk, anfrage:anfrage, ausKI:ausKI, ausGoogle:ausGoogle, beschaffen:beschaffen, lizenzPruefen:lizenzPruefen, bewerten:bewerten };

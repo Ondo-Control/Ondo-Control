@@ -97,7 +97,7 @@ function antwort(art, daten, slot){
     if(!nr) return 'Fuer welches Spiel? Nenne die Nummer oder ein Team, zum Beispiel "Tipp fuer Spiel 12".';
     var t=tipps[nr]; if(!t) return keine('Spiel '+nr);
     var ord=t.p.map(function(x,i){ return k[i]+' '+proz(x); }).join(', ');
-    return 'Spiel '+nr+(t.namen?' ('+t.namen+(t.datum?', '+t.datum:'')+')':'')+': '+ord+'.'+(t.menge?' Mit 90 % Sicherheit liegt das Ergebnis bei: '+t.menge.map(function(i){ return k[i]; }).join(' oder ')+'.':''); }
+    return 'Spiel '+nr+(t.namen?' ('+t.namen+(t.datum?', '+t.datum:'')+')':'')+': '+ord+'.'+(t.menge?' Mit 90 % Sicherheit liegt das Ergebnis bei: '+t.menge.map(function(i){ return k[i]; }).join(' oder ')+'.':'')+(t.pruefung?' Mein Vertrauen in diesen Tipp: '+t.pruefung.vertrauen+(t.pruefung.gruende&&t.pruefung.gruende.length?' ('+t.pruefung.gruende.join('; ')+').':'.'):''); }
   case 'sicherheit': {
     var u=daten.unsicherheit; if(!u) return keine('Unsicherheit');
     return 'Bei gleichbleibender Welt liegt das Ergebnis in '+proz(u.abdeckung)+' der Faelle in der genannten Auswahl'+(u.ziel?' (Ziel '+proz(u.ziel)+')':'')+

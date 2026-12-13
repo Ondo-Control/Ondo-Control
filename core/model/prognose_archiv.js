@@ -30,7 +30,12 @@ function bewerten(archiv, zeilen){
   var neu=0;
   Object.keys(archiv.eintraege).forEach(function(k){
     var e=archiv.eintraege[k]; if(e.ergebnis) return;
-    var r=idx[k]; if(!r) return;
+    var r=idx[k];
+    if(!r){ /* Datum weicht ab (Anstoss nach Mitternacht, Verlegung): gleiche Liga und Paarung bis 3 Tage daneben, nur wenn eindeutig */
+      var t=k.split('|'), d0=Date.parse(t[1]+'T00:00:00Z'), kand=[]; if(t.length!==4 || !isFinite(d0)) return;
+      for(var dd=-3; dd<=3; dd++){ if(!dd) continue; var d=new Date(d0+dd*86400000).toISOString().slice(0,10), rr=idx[t[0]+'|'+d+'|'+t[2]+'|'+t[3]]; if(rr) kand.push(rr); }
+      if(kand.length!==1) return; r=kand[0]; e.ergebnisDatum=r.datum;
+    }
     var i=ergebnisIndex(r);
     e.ergebnis={ tore:r.th+':'+r.tg, ausgang:['Heimsieg','Remis','Auswaertssieg'][i], verlust:Math.round(-Math.log(Math.max(1e-12,e.p[i]))*10000)/10000, treffer:['Heimsieg','Remis','Auswaertssieg'][i]===e.tipp };
     neu++;

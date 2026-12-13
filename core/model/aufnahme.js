@@ -39,7 +39,7 @@ function datumLesen(s){
 }
 function norm(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,''); }
 /* Spalten erkennen: Datum, Heim, Gast, Tore beider Seiten, und Paare je Seite (home_x/away_x, x_home/x_away, Hx/Ax) */
-var A_DATUM=['date','datum','match_date','matchdate','kickoff','kick_off'], A_HEIM=['home','hometeam','home_team','heim','team1','team_1','hteam'], A_GAST=['away','awayteam','away_team','gast','team2','team_2','ateam'];
+var A_DATUM=['date','datum','match_date','matchdate','kickoff','kick_off','kickoff_utc','kickoff_time','utc_date','utcdate','date_utc','match_datetime','datetime','start_time','event_date'], A_HEIM=['home','hometeam','home_team','heim','team1','team_1','hteam'], A_GAST=['away','awayteam','away_team','gast','team2','team_2','ateam'];
 var A_TH=['fthg','hg','home_goals','homegoals','home_score','tore_heim','score1','goals_home','homescore'], A_TG=['ftag','ag','away_goals','awaygoals','away_score','tore_gast','score2','goals_away','awayscore'];
 function finde(kopfN, liste){ for(var i=0;i<liste.length;i++){ var k=kopfN.indexOf(liste[i]); if(k>=0) return k; } return -1; }
 function spalten(kopf){
@@ -90,15 +90,17 @@ function merkmaleBauen(tab, sp, schluessel){
 /* zeilen: Zeilen des Core (r:{datum,heimKey,gastKey,rolle}, x, y). Rueckgabe: { zugeordnet, abdeckung } und die Zeilen mit neuen Merkmalen in x */
 function zuordnen(zeilen, bau, namen){
   var von='9999', bis='0000'; Object.keys(bau.jeSpiel).forEach(function(k){ var d=k.slice(0,10); if(d<von) von=d; if(d>bis) bis=d; });
-  var imBereich=0, treffer=[];
+  var imBereich=0, treffer=[], jeLiga={}, trLiga={};   /* Abdeckung nur in den Ligen, die die Quelle ueberhaupt fuehrt (eine Quelle nur fuer erste Ligen ist kein Mangel) */
   zeilen.forEach(function(z){
-    if(z.r.datum<von || z.r.datum>bis) return; imBereich++;
+    if(z.r.datum<von || z.r.datum>bis) return; var lg=z.r.liga||'?'; jeLiga[lg]=(jeLiga[lg]||0)+1;
     var w=bau.jeSpiel[z.r.datum+'|'+z.r.heimKey+'|'+z.r.gastKey]; if(!w) return;
     var x=Object.assign({}, z.x), st=Object.assign({}, z.stand||{});
     namen.forEach(function(n){ x[n]=w[n]===undefined?0:w[n]; st[n]=prev(z.r.datum); });
-    treffer.push(Object.assign({}, z, { x:x, stand:st }));
+    treffer.push(Object.assign({}, z, { x:x, stand:st })); trLiga[z.r.liga||'?']=(trLiga[z.r.liga||'?']||0)+1;
   });
-  return { zeilen:treffer, zugeordnet:treffer.length, imBereich:imBereich, abdeckung:imBereich?treffer.length/imBereich:0 };
+  Object.keys(trLiga).forEach(function(lg){ if(trLiga[lg]>=20) imBereich+=jeLiga[lg]; });
+  var nGez=Object.keys(trLiga).filter(function(lg){ return trLiga[lg]>=20; }).reduce(function(a,lg){ return a+trLiga[lg]; },0);
+  return { zeilen:treffer, zugeordnet:treffer.length, imBereich:imBereich, abdeckung:imBereich?nGez/imBereich:0, ligen:Object.keys(trLiga).filter(function(lg){ return trLiga[lg]>=20; }) };
 }
 function prev(d){ var t=new Date(d+'T00:00:00Z'); t.setUTCDate(t.getUTCDate()-1); return t.toISOString().slice(0,10); }   /* Informationszeit = Vortag: nur Spiele davor */
 
@@ -119,6 +121,11 @@ function pruefen(zugeordnet, basis, name, huerde, stichtag, opt){
 function datei(csvText, zeilen, schluessel, basis, huerdeFuer, stichtag, opt){
   var tab=csvLesen(csvText), sp=spalten(tab.kopf);
   if(!sp.ok) return { ok:false, grund:'Spalten fuer Datum, Heim und Gast nicht erkannt' };
+  /* Herkunft: Quotenspalten im Format von football-data.co.uk (PSH/PSCH/B365H/ps_h/psc_h ...) - deren Bedingungen erlauben nur Privatpersonen, kein KI-Training.
+     Eine fremde Lizenz auf einer Kopie aendert die Herkunft nicht (Ondo 8.12.). */
+  if(tab.kopf.map(norm).some(function(k){ return /^(psh|psch|b365h|ps_h|psc_h|avgh|maxh|bwh|iwh|whh|vch)$/.test(k); })) return { ok:false, grund:'Herkunft football-data.co.uk (Quotenspalten); deren Bedingungen verbieten KI-Nutzung - nicht verwendet' };
+  var vorStichtag=tab.zeilen.filter(function(z){ var d=datumLesen(z[sp.datum]); return d && d<stichtag; }).length;
+  if(vorStichtag<MIN_ZUGEORDNET) return { ok:false, grund:'nur '+vorStichtag+' Spiele vor dem Stichtag '+stichtag+' - zum Lernen und Pruefen ohne Blick auf neue Spiele zu wenig; die Datei wird bei jedem Lauf neu angesehen' };
   if(!sp.paare.length) return { ok:false, grund:'keine Spalten je Seite (Heim/Gast) gefunden, aus denen ein Merkmal vor dem Spiel entstehen kann' };
   var bau=merkmaleBauen(tab, sp, schluessel);
   if(bau.zeitFehler) return { ok:false, grund:'Zeitpruefung: '+bau.zeitFehler+' Eintraege nicht vor dem Spieltag' };

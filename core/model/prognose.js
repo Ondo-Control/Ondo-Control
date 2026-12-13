@@ -55,6 +55,8 @@ function prognose(opt){
     if(nlEingesetzt && /Rueckfall/.test(q.quelle)) q={ p:NLM.vorhersageNetz(nlProd, x), quelle:q.quelle+' (nichtlineares Netz)' };
     var erw=opt.aufgenommen?require('./aufnahme.js').vorhersageErweitert(opt.aufgenommen, x, hk, gk, r.datum):null;
     if(erw){ eintrag.ohneAufgenommen={ heimsieg:r3(q.p[0]), remis:r3(q.p[1]), auswaertssieg:r3(q.p[2]) }; q={ p:erw.p, quelle:erw.quelle }; }
+    var flk=opt.fehlerlogik&&opt.fehlerlogik.korrektur;
+    if(flk && flk.gilt && flk.kAlle){ eintrag.ohneKorrektur={ heimsieg:r3(q.p[0]), remis:r3(q.p[1]), auswaertssieg:r3(q.p[2]) }; q={ p:require('./fehlerlogik.js').anwenden(flk.kAlle, q.p), quelle:q.quelle+' + bestaetigte Korrektur der Fehler-Logik' }; }
     var p=q.p, schwaechen=null;
     if(opt.spielLehren){   /* Lehren aus Spielen aendern die Zahl NIE (kein Pflaster); bei bestaetigter Schwaeche in dieser Lage steht ein Hinweis dabei (spielfehler.js) */
       var hw=require('./spielfehler.js').hinweise(opt.spielLehren, x); if(hw.hinweise.length) schwaechen=hw.hinweise;
@@ -65,6 +67,7 @@ function prognose(opt){
     eintrag.x=Object.keys(x).reduce(function(o,k){ if(typeof x[k]==='number'&&isFinite(x[k])) o[k]=Math.round(x[k]*1000)/1000; return o; },{});   /* die Zahlen der Lage, damit ein Fehler spaeter zugeordnet werden kann */
     eintrag.tipp=tipp; eintrag.erwarteteTore={ heim:r3(v.lh), gast:r3(v.la) }; eintrag.haeufigsteTorfolge=haeufigstes(v.lh, v.la);
     eintrag.modell={ lagenStand:lagenStand, merkmale:zk?'fuer kommende Spiele berechnet':'nur K6', quelle:q.quelle, belastbar:v.belastbar, hinweis:v.belastbar?'':v.grund };
+    eintrag.pruefung=require('./spiel_pruefung.js').pruefen({ datum:r.datum, hk:hk, gk:gk, p:p, belastbar:v.belastbar, schwaechen:schwaechen }, { bsdKommend:opt.bsdKommend, wikiTeams:opt.wikiTeams, baender:require('./spiel_pruefung.js').baenderAus(opt.fehlerlogik) });
     eintrag.position={ empfehlung:'keine Wette', grund:'keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt' };
     spiele.push(eintrag);
   });
@@ -83,8 +86,13 @@ if(require.main===module){
   var slf=path.join(hier,'generated','spiel_lehren.json'), GD=require('./gedaechtnis.js');
   var spielLehren=fs.existsSync(slf)?GD.neu(GD.dateiAdapter(fs, slf)):null;
   var af2=path.join(hier,'generated','aufgenommen.json'), aufgenommen=fs.existsSync(af2)?lies(af2):null;
-  var e=prognose({ aufgenommen:aufgenommen, spielLehren:spielLehren, ofWurzel:of, ab:ab, tage:tage, aliases:lies(path.join(hier,'..','data','aliases.json')), modell:lies(path.join(hier,'generated','modell.json')), lagen:lies(path.join(hier,'generated','lagen.json')), produktion:fs.existsSync(path.join(hier,'generated','lagen_produktion.json'))?lies(path.join(hier,'generated','lagen_produktion.json')):null,
+  var opt2=function(n){ var f=path.join(hier,'generated',n); return fs.existsSync(f)?lies(f):null; };
+  var bsdM=opt2('bsd_merkmale.json'), wz=opt2('wiki_zuordnung.json'), bsdKommend={}, wikiTeams={};
+  ((bsdM&&bsdM.kommendKeys)||[]).forEach(function(k){ bsdKommend[k]=1; }); Object.keys((wz&&wz.zuordnung)||{}).forEach(function(k){ wikiTeams[k]=1; });
+  var e=prognose({ fehlerlogik:opt2('fehlerlogik.json'), bsdKommend:bsdKommend, wikiTeams:wikiTeams, aufgenommen:aufgenommen, spielLehren:spielLehren, ofWurzel:of, ab:ab, tage:tage, aliases:lies(path.join(hier,'..','data','aliases.json')), modell:lies(path.join(hier,'generated','modell.json')), lagen:lies(path.join(hier,'generated','lagen.json')), produktion:fs.existsSync(path.join(hier,'generated','lagen_produktion.json'))?lies(path.join(hier,'generated','lagen_produktion.json')):null,
     bestand:require('./lauf.js').bestandLaden(path.join(hier,'..','data','generated'), lies(path.join(hier,'..','data','aliases.json'))) });
   fs.writeFileSync(path.join(hier,'generated','prognose.json'), JSON.stringify(e,null,1)+'\n');
+  var lu=require('./spiel_pruefung.js').luecken(e.spiele.filter(function(s){ return s.pruefung; }).map(function(s){ return s.pruefung; }));
+  fs.writeFileSync(path.join(hier,'generated','spiel_luecken.json'), JSON.stringify(lu,null,1)+'\n');
   console.log('Prognose '+e.ab+' bis '+e.bis+': '+e.anzahl+' Spiele, ohne Prognose '+e.ohnePrognose);
 }
