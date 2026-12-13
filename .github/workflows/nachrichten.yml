@@ -8,9 +8,9 @@ concurrency:
   group: ondo-control-ergebnisse-schreiber
   cancel-in-progress: false
 
+# Zeitplan am 13.12.2026 abgeschaltet (Ondos Ja): nach Wochen 23 von rund 400 Vereinen, 5 h je Nacht, stoerte den Core-Lauf.
+# Nur noch von Hand startbar.
 on:
-  schedule:
-    - cron: '47 5 * * *'
   workflow_dispatch:
     inputs:
       von:
