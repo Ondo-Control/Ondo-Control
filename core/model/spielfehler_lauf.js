@@ -30,11 +30,13 @@ var pr=SF.pruefen(g, archiv), bef=LH.befoerdern(g, 3);
    Korrektur der Prozentzahlen nur, wenn sie auf der zweiten Haelfte der Pruefspiele nachweislich besser ist. */
 var FL=require('./fehlerlogik.js'), LLx=require('./lagen_lauf.js'), flBericht=null;
 if(extra.length>=600){
-  var flb=FL.bewerten(extra), flk=FL.korrektur(extra, LLx.HUERDE);
+  var flb=FL.bewerten(extra), flk=FL.korrekturRunden(extra, LLx.HUERDE);
   LH.alle(g).forEach(function(l){ var art=/^auto:/.test(l.schluessel)?l.schluessel.slice(5):null, a=art&&flb.arten[art]; if(!a) return;
     var st=a.tests.slice().sort(function(x,y){ return Math.abs(y.z)-Math.abs(x.z); })[0];
     LH.aendernInhalt(g, l.nr, { beleg:Object.assign({}, l.beleg, { geprueft:st.n, z:st.z, differenz:st.echt!==null&&st.behauptet!==null?Math.round((st.echt-st.behauptet)*1000)/1000:null, urteil:a.bestaetigt?'gilt':'nicht bestaetigt', anPruefspielen:flb.spiele, stand:heute }), status:a.bestaetigt?'gilt':(l.status==='gilt'?'gilt':'kandidat') }); });
-  flBericht={ schema:1, stand:heute, bewertung:flb, korrektur:flk, text:FL.text(flb, flk) };
+  var SCx=require('../data/schema.js'), ligaName=function(id){ var l=(SCx.LIGEN||[]).filter(function(x){ return x.id===id; })[0]; return l?l.name:id; };
+  var karte=FL.fehlerkarte(extra, 40, ligaName), auff=karte?karte.gruppen.filter(function(x){ return x.auffaellig; }):[];
+  flBericht={ schema:2, stand:heute, bewertung:flb, korrektur:flk, karte:karte, text:FL.text(flb, flk)+(karte?' Fehlerkarte: '+karte.gruppen.length+' Lage-Gruppen, in '+auff.length+' davon fehlt mir nachweislich etwas'+(auff.length?' ('+auff.map(function(x){ return 'Gruppe '+x.nr+': '+x.n+' Spiele, v. a. '+x.hauptligen.map(ligaName).join('/'); }).join('; ')+')':'')+'.':'') };
   fs.writeFileSync(path.join(gen,'fehlerlogik.json'), JSON.stringify(flBericht,null,1)+'\n'); console.log(flBericht.text);
 }
 var lehren=LH.alle(g), arten={};

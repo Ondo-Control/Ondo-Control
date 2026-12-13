@@ -305,6 +305,14 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node core/model/aufnahme_lauf.js
 
+      - name: Fremde Vorhersager vorwaerts messen (Football Analytics, CC BY 4.0; nur abgeschlossene Spiele)
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          mkdir -p /tmp/fremd
+          curl -sfL https://raw.githubusercontent.com/serayd61/football-predictions-open-data/main/data/all.csv -o /tmp/fremd/all.csv || echo "Datei nicht geholt"
+          node core/model/fremdvorhersage.js --csv /tmp/fremd/all.csv
+
       - name: Wikipedia-Aufmerksamkeit (CC0; Titel-Zuordnung, Seitenaufrufe, Pruefung mit Huerde)
         continue-on-error: true
         timeout-minutes: 70

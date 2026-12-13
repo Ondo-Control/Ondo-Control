@@ -67,7 +67,9 @@ function prognose(opt){
     eintrag.x=Object.keys(x).reduce(function(o,k){ if(typeof x[k]==='number'&&isFinite(x[k])) o[k]=Math.round(x[k]*1000)/1000; return o; },{});   /* die Zahlen der Lage, damit ein Fehler spaeter zugeordnet werden kann */
     eintrag.tipp=tipp; eintrag.erwarteteTore={ heim:r3(v.lh), gast:r3(v.la) }; eintrag.haeufigsteTorfolge=haeufigstes(v.lh, v.la);
     eintrag.modell={ lagenStand:lagenStand, merkmale:zk?'fuer kommende Spiele berechnet':'nur K6', quelle:q.quelle, belastbar:v.belastbar, hinweis:v.belastbar?'':v.grund };
-    eintrag.pruefung=require('./spiel_pruefung.js').pruefen({ datum:r.datum, hk:hk, gk:gk, p:p, belastbar:v.belastbar, schwaechen:schwaechen }, { bsdKommend:opt.bsdKommend, wikiTeams:opt.wikiTeams, baender:require('./spiel_pruefung.js').baenderAus(opt.fehlerlogik) });
+    var SPx=require('./spiel_pruefung.js'), FLx=require('./fehlerlogik.js');
+    eintrag.pruefung=SPx.pruefen({ datum:r.datum, hk:hk, gk:gk, p:p, belastbar:v.belastbar, schwaechen:schwaechen },
+      { quellen:SPx.quellenFuer(r.datum, hk, gk, opt.aufgenommen&&opt.aufgenommen.modelle, opt.sammeln), gruppe:FLx.gruppeFuer(opt.fehlerlogik&&opt.fehlerlogik.karte, x), baender:SPx.baenderAus(opt.fehlerlogik) });
     eintrag.position={ empfehlung:'keine Wette', grund:'keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt' };
     spiele.push(eintrag);
   });
@@ -87,9 +89,11 @@ if(require.main===module){
   var spielLehren=fs.existsSync(slf)?GD.neu(GD.dateiAdapter(fs, slf)):null;
   var af2=path.join(hier,'generated','aufgenommen.json'), aufgenommen=fs.existsSync(af2)?lies(af2):null;
   var opt2=function(n){ var f=path.join(hier,'generated',n); return fs.existsSync(f)?lies(f):null; };
-  var bsdM=opt2('bsd_merkmale.json'), wz=opt2('wiki_zuordnung.json'), bsdKommend={}, wikiTeams={};
-  ((bsdM&&bsdM.kommendKeys)||[]).forEach(function(k){ bsdKommend[k]=1; }); Object.keys((wz&&wz.zuordnung)||{}).forEach(function(k){ wikiTeams[k]=1; });
-  var e=prognose({ fehlerlogik:opt2('fehlerlogik.json'), bsdKommend:bsdKommend, wikiTeams:wikiTeams, aufgenommen:aufgenommen, spielLehren:spielLehren, ofWurzel:of, ab:ab, tage:tage, aliases:lies(path.join(hier,'..','data','aliases.json')), modell:lies(path.join(hier,'generated','modell.json')), lagen:lies(path.join(hier,'generated','lagen.json')), produktion:fs.existsSync(path.join(hier,'generated','lagen_produktion.json'))?lies(path.join(hier,'generated','lagen_produktion.json')):null,
+  /* Quellen, die der Core selbst sammelt (Name aus dem eigenen Bericht), fuer die Pruefung je Spiel */
+  var bsdM=opt2('bsd_merkmale.json'), bsdS=opt2('bsd_stand.json'), wz=opt2('wiki_zuordnung.json'), sammeln=[];
+  if(bsdM && bsdM.kommendKeys){ var kk={}; bsdM.kommendKeys.forEach(function(k){ kk[k]=1; }); sammeln.push({ name:String((bsdS&&bsdS.quelle)||'Bzzoiro Sports Data').split(' (')[0]+' (Aufstellung)', keys:kk }); }
+  if(wz && wz.zuordnung){ var tt={}; Object.keys(wz.zuordnung).forEach(function(k){ tt[k]=1; }); sammeln.push({ name:'Wikipedia-Aufrufe', teams:tt }); }
+  var e=prognose({ fehlerlogik:opt2('fehlerlogik.json'), sammeln:sammeln, aufgenommen:aufgenommen, spielLehren:spielLehren, ofWurzel:of, ab:ab, tage:tage, aliases:lies(path.join(hier,'..','data','aliases.json')), modell:lies(path.join(hier,'generated','modell.json')), lagen:lies(path.join(hier,'generated','lagen.json')), produktion:fs.existsSync(path.join(hier,'generated','lagen_produktion.json'))?lies(path.join(hier,'generated','lagen_produktion.json')):null,
     bestand:require('./lauf.js').bestandLaden(path.join(hier,'..','data','generated'), lies(path.join(hier,'..','data','aliases.json'))) });
   fs.writeFileSync(path.join(hier,'generated','prognose.json'), JSON.stringify(e,null,1)+'\n');
   var lu=require('./spiel_pruefung.js').luecken(e.spiele.filter(function(s){ return s.pruefung; }).map(function(s){ return s.pruefung; }));

@@ -67,11 +67,66 @@ function korrektur(spiele, huerde){
   if(r.gilt) r.kAlle=lernen(s);   /* fuer die Tipps: auf allen Pruefspielen neu gelernt */
   return r;
 }
+/* Trainingsraum fuer die Korrektur (Ondo 13.12.: "Training mit alten Spielen, bis er gut genug ist"): Runden = Kalendermonate.
+   In jeder Runde gilt die Korrektur, die NUR aus allen frueheren Runden gelernt wurde; danach lernt der Core die Runde dazu und geht
+   mit dem neuen Stand in die naechste. Die ersten 12 Runden sind Einlauf. Gemessen wird ueber alle Runden danach gegen die rohe Zahl.
+   Gut genug = ueber alle Runden nachweislich besser (Huerde). Die Lernkurve je Jahr zeigt, ob der Core mit mehr Training besser wird. */
+function korrekturRunden(spiele, huerde, einlauf){
+  einlauf=einlauf||12;
+  var s=spiele.slice().sort(function(a,b){ return a.r.datum<b.r.datum?-1:a.r.datum>b.r.datum?1:0; }), monate=[], jeM={};
+  s.forEach(function(g){ var m=g.r.datum.slice(0,7); if(!jeM[m]){ jeM[m]=[]; monate.push(m); } jeM[m].push(g); });
+  if(monate.length<einlauf+6) return { gilt:false, grund:'zu wenige Runden ('+monate.length+')', runden:monate.length };
+  var bisher=[], gemessen=[], v0=[], v1=[], jahre={}, k=null;
+  monate.forEach(function(m, i){
+    if(i>=einlauf){ k=lernen(bisher); jeM[m].forEach(function(g){ var a=-Math.log(Math.max(1e-12,g.p[g.i])), b=-Math.log(Math.max(1e-12,anwenden(k,g.p)[g.i])); gemessen.push(g); v0.push(a); v1.push(b); var j=jahre[m.slice(0,4)]=jahre[m.slice(0,4)]||{ n:0, d:0 }; j.n++; j.d+=a-b; }); }
+    bisher=bisher.concat(jeM[m]);
+  });
+  var v=LA.vergleich(gemessen, v0, v1), z=v.standardfehler>0?v.differenz/v.standardfehler:0;
+  var r={ art:'Trainingsraum', runden:monate.length, einlauf:einlauf, gemesseneRunden:monate.length-einlauf, gemessenAuf:gemessen.length, vorsprung:Math.round(v.differenz*1e6)/1e6, standardfehler:Math.round(v.standardfehler*1e7)/1e7, z:Math.round(z*100)/100, huerde:Math.round(huerde*100)/100,
+    lernkurve:Object.keys(jahre).sort().map(function(j){ return { jahr:j, spiele:jahre[j].n, vorsprungJeSpiel:Math.round(jahre[j].d/jahre[j].n*1e5)/1e5 }; }), letzteKorrektur:k };
+  r.gilt=z>=huerde; if(r.gilt) r.kAlle=lernen(s);
+  return r;
+}
+/* Fehlerkarte: Der Core teilt seine Pruefspiele selbst in Gruppen aehnlicher Lagen ein (alle Zahlen, die er ueber ein Spiel kennt,
+   standardisiert; k-Mittel mit fester Startwahl, keine Zufallszahl). Je Gruppe: wie viel ueberraschter er war, als er selbst erwartet hat
+   (Verlust minus erwarteter Verlust = Entropie der eigenen Wahrscheinlichkeiten). Ist das in einer Gruppe nachweislich mehr als 0, fehlt
+   dem Core dort eine Information, die er noch nicht kennt - welche, weiss er nicht; er weiss nur WO. Keine vorgegebene Merkmalsliste. */
+function fehlerkarte(spiele, k, ligaName){
+  k=k||40; var namen=null, mittel={}, sd={};
+  spiele=spiele.filter(function(g){ return g.x; }); if(spiele.length<k*30) return null;
+  namen=Object.keys(spiele[0].x).filter(function(n){ return spiele.every(function(g){ return typeof g.x[n]==='number' && isFinite(g.x[n]); }); });
+  namen.forEach(function(n){ var s=0, q=0; spiele.forEach(function(g){ s+=g.x[n]; q+=g.x[n]*g.x[n]; }); mittel[n]=s/spiele.length; sd[n]=Math.sqrt(Math.max(1e-12,q/spiele.length-mittel[n]*mittel[n])); });
+  function vek(x){ return namen.map(function(n){ return (typeof x[n]==='number'&&isFinite(x[n])?(x[n]-mittel[n])/sd[n]:0); }); }
+  var V=spiele.map(function(g){ return vek(g.x); }), C=[], i, j, zu=new Array(V.length);
+  for(i=0;i<k;i++) C.push(V[Math.floor((i+0.5)*V.length/k)].slice());
+  function naechster(v){ var b=0, bd=Infinity; for(var c=0;c<C.length;c++){ var d=0; for(var t=0;t<v.length;t++){ var e=v[t]-C[c][t]; d+=e*e; } if(d<bd){ bd=d; b=c; } } return b; }
+  for(var it=0; it<15; it++){
+    for(i=0;i<V.length;i++) zu[i]=naechster(V[i]);
+    var sum=C.map(function(){ return new Array(namen.length).fill(0); }), n=new Array(k).fill(0);
+    for(i=0;i<V.length;i++){ n[zu[i]]++; for(j=0;j<namen.length;j++) sum[zu[i]][j]+=V[i][j]; }
+    for(i=0;i<k;i++) if(n[i]) for(j=0;j<namen.length;j++) C[i][j]=sum[i][j]/n[i];
+  }
+  var gruppen=C.map(function(){ return { n:0, ueber:0, q:0, ligen:{} }; });
+  spiele.forEach(function(g,ii){ var p=g.p, ent=-(p[0]*Math.log(p[0])+p[1]*Math.log(p[1])+p[2]*Math.log(p[2])), r=-Math.log(Math.max(1e-12,p[g.i]))-ent, G=gruppen[zu[ii]]; G.n++; G.ueber+=r; G.q+=r*r; var lg=(g.r&&g.r.liga)||'?'; G.ligen[lg]=(G.ligen[lg]||0)+1; });
+  var huerde=require('./lagen_lauf.js').zFuer(0.05/k);
+  gruppen.forEach(function(G,gi){ var m=G.n?G.ueber/G.n:0, v=G.n>1?(G.q/G.n-m*m):0; G.z=G.n>1&&v>0?Math.round(m/Math.sqrt(v/G.n)*100)/100:0; G.mehrUeberraschung=Math.round(m*1e4)/1e4; G.auffaellig=G.z>=huerde && G.n>=30;
+    G.hauptligen=Object.keys(G.ligen).sort(function(a,b){ return G.ligen[b]-G.ligen[a]; }).slice(0,3); delete G.ueber; delete G.q;
+    G.ligenNamen=G.hauptligen.map(function(l){ return ligaName?ligaName(l):l; }); G.suchwoerter=['football'].concat(G.hauptligen.slice(0,1).map(function(l){ return ligaName?ligaName(l):l; })).concat(['match','data']); G.nr=gi; });
+  return { namen:namen, mittel:mittel, streuung:sd, zentren:C.map(function(c){ return c.map(function(v){ return Math.round(v*1e4)/1e4; }); }), gruppen:gruppen, huerde:Math.round(huerde*100)/100, spiele:spiele.length };
+}
+/* Welche Gruppe ist einem kommenden Spiel am naechsten? */
+function gruppeFuer(karte, x){
+  if(!karte || !x) return null; var v=karte.namen.map(function(n){ return (typeof x[n]==='number'&&isFinite(x[n])?(x[n]-karte.mittel[n])/karte.streuung[n]:0); }), b=0, bd=Infinity;
+  karte.zentren.forEach(function(c,ci){ var d=0; for(var t=0;t<v.length;t++){ var e=v[t]-c[t]; d+=e*e; } if(d<bd){ bd=d; b=ci; } });
+  return karte.gruppen[b];
+}
 function text(b, k){
   var t='Ich habe meine Fehler-Logik an '+b.spiele+' Pruefspielen bewertet. ';
   Object.keys(b.arten).forEach(function(n){ var a=b.arten[n], beisp=a.tests.filter(function(x){ return x.bestaetigt; })[0];
     t+=n+': '+(a.bestaetigt?'bestaetigt ('+a.bestaetigt+' von '+a.geprueft+(beisp?'; z. B. '+beisp.frage+': behauptet '+Math.round(beisp.behauptet*100)+' %, eingetreten '+Math.round(beisp.echt*100)+' %':'')+')':'nicht bestaetigt ('+a.geprueft+' Pruefung(en))')+'. '; });
-  t+=k.gilt?'Korrektur gilt (an der zweiten Haelfte '+k.vorsprung+' besser, z '+k.z+'); sie wirkt ab jetzt auf meine Tipps und wird an neuen Spielen nachgemessen.':'Keine Korrektur: '+(k.grund||'an der zweiten Haelfte nicht nachweislich besser (z '+k.z+', Huerde '+k.huerde+')')+'.';
+  var wo=k.art==='Trainingsraum'?'im Trainingsraum ueber '+k.gemesseneRunden+' Runden ('+k.gemessenAuf+' Spiele)':'an der zweiten Haelfte';
+  t+=k.gilt?'Korrektur gilt ('+wo+' um '+k.vorsprung+' je Spiel besser, z '+k.z+'); sie wirkt ab jetzt auf meine Tipps und wird an neuen Spielen nachgemessen.':'Keine Korrektur: '+(k.grund||wo+' nicht nachweislich besser (z '+k.z+', Huerde '+k.huerde+')')+'.';
+  if(k.lernkurve) t+=' Lernkurve je Jahr: '+k.lernkurve.map(function(j){ return j.jahr+' '+(j.vorsprungJeSpiel>0?'+':'')+j.vorsprungJeSpiel; }).join(', ')+'.';
   return t;
 }
-module.exports={ bewerten:bewerten, korrektur:korrektur, anwenden:anwenden, lernen:lernen, text:text };
+module.exports={ fehlerkarte:fehlerkarte, gruppeFuer:gruppeFuer, bewerten:bewerten, korrektur:korrektur, korrekturRunden:korrekturRunden, anwenden:anwenden, lernen:lernen, text:text };
