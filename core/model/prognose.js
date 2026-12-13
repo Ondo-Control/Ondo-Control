@@ -57,6 +57,8 @@ function prognose(opt){
     if(erw){ eintrag.ohneAufgenommen={ heimsieg:r3(q.p[0]), remis:r3(q.p[1]), auswaertssieg:r3(q.p[2]) }; q={ p:erw.p, quelle:erw.quelle }; }
     var flk=opt.fehlerlogik&&opt.fehlerlogik.korrektur;
     if(flk && flk.gilt && flk.kAlle){ eintrag.ohneKorrektur={ heimsieg:r3(q.p[0]), remis:r3(q.p[1]), auswaertssieg:r3(q.p[2]) }; q={ p:require('./fehlerlogik.js').anwenden(flk.kAlle, q.p), quelle:q.quelle+' + bestaetigte Korrektur der Fehler-Logik' }; }
+    var dgm=opt.fehlerlogik&&opt.fehlerlogik.durchgaenge;
+    if(dgm && dgm.gilt && dgm.gilt.length && dgm.modell){ eintrag.ohneLehren={ heimsieg:r3(q.p[0]), remis:r3(q.p[1]), auswaertssieg:r3(q.p[2]) }; q={ p:require('./durchgaenge.js').anwenden(dgm.modell, x, q.p), quelle:q.quelle+' + in fremden Jahren bestaetigte Lehren ('+dgm.gilt.join(', ')+')' }; }
     var p=q.p, schwaechen=null;
     if(opt.spielLehren){   /* Lehren aus Spielen aendern die Zahl NIE (kein Pflaster); bei bestaetigter Schwaeche in dieser Lage steht ein Hinweis dabei (spielfehler.js) */
       var hw=require('./spielfehler.js').hinweise(opt.spielLehren, x); if(hw.hinweise.length) schwaechen=hw.hinweise;

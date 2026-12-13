@@ -276,6 +276,7 @@ jobs:
           node tests/t91_wiki_aufmerksamkeit.js
           node tests/t92_bsd.js
           node tests/t93_kreis.js
+          node tests/t94_durchgaenge.js
           node tests/t53_finanzen_angelegt.js
 
       - name: TipsAudit holen (CC BY 4.0, Rohdatei nur im Lauf, nie im Repo; faellt aus = weiter)

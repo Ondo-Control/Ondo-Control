@@ -116,7 +116,8 @@ function fehlerkarte(spiele, k, ligaName){
 }
 /* Welche Gruppe ist einem kommenden Spiel am naechsten? */
 function gruppeFuer(karte, x){
-  if(!karte || !x) return null; var v=karte.namen.map(function(n){ return (typeof x[n]==='number'&&isFinite(x[n])?(x[n]-karte.mittel[n])/karte.streuung[n]:0); }), b=0, bd=Infinity;
+  if(!karte || !x) return null; var da=karte.namen.filter(function(n){ return typeof x[n]==='number' && isFinite(x[n]); }).length; if(da<0.8*karte.namen.length) return null;   /* zu wenig bekannt: keine Gruppe raten */
+  var v=karte.namen.map(function(n){ return (typeof x[n]==='number'&&isFinite(x[n])?(x[n]-karte.mittel[n])/karte.streuung[n]:0); }), b=0, bd=Infinity;
   karte.zentren.forEach(function(c,ci){ var d=0; for(var t=0;t<v.length;t++){ var e=v[t]-c[t]; d+=e*e; } if(d<bd){ bd=d; b=ci; } });
   return karte.gruppen[b];
 }

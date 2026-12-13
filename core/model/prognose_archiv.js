@@ -20,7 +20,7 @@ function aufnehmen(archiv, prog, stand){
     var k=schluessel(s); if(archiv.eintraege[k]) return;  /* nie ueberschreiben */
     archiv.eintraege[k]={ liga:s.liga, datum:s.datum, heim:s.heim, gast:s.gast, erstelltAm:prog.ab, modellStand:stand, lagenStand:(s.modell&&s.modell.lagenStand)||null,
       p:[s.prognose.heimsieg,s.prognose.remis,s.prognose.auswaertssieg], tipp:s.tipp };
-    var ee=archiv.eintraege[k]; if(s.x) ee.x=s.x; if(s.erwarteteTore) ee.erwTore=s.erwarteteTore; if(s.schwaechen) ee.schwaechen=s.schwaechen;   /* Zahlen der Lage, erwartete Tore, Hinweise auf bestaetigte Schwaechen */ neu++;
+    var ee=archiv.eintraege[k]; if(s.x) ee.x=s.x; if(s.erwarteteTore) ee.erwTore=s.erwarteteTore; if(s.schwaechen) ee.schwaechen=s.schwaechen; if(s.ohneLehren) ee.pOhneLehren=[s.ohneLehren.heimsieg,s.ohneLehren.remis,s.ohneLehren.auswaertssieg]; if(s.pruefung) ee.vertrauen=s.pruefung.vertrauen;   /* vorwaerts messen: Tipp mit und ohne bestaetigte Lehren */   /* Zahlen der Lage, erwartete Tore, Hinweise auf bestaetigte Schwaechen */ neu++;
   });
   return neu;
 }
