@@ -1,0 +1,46 @@
+{
+ "schema": 2,
+ "spiele": 69,
+ "vertrauen": {
+  "hoch": 68,
+  "mittel": 1
+ },
+ "fehlend": {
+  "Bzzoiro Sports Data (Aufstellung)": 67,
+  "Ergebnisdaten beider Mannschaften": 1
+ },
+ "auftraege": [
+  {
+   "schnitt": "Spiel-Luecke: Bzzoiro Sports Data (Aufstellung)",
+   "wert": "Bzzoiro Sports Data (Aufstellung)",
+   "klasse": "alle",
+   "abweichung": 0,
+   "richtung": "In 67 kommenden Spielen fehlt mir das",
+   "spiele": 67,
+   "spur": "spiel-luecke",
+   "art": "quelle",
+   "suchwoerter": [
+    "football",
+    "bzzoiro",
+    "sports",
+    "data"
+   ]
+  },
+  {
+   "schnitt": "Spiel-Luecke: Ergebnisdaten beider Mannschaften",
+   "wert": "Ergebnisdaten beider Mannschaften",
+   "klasse": "alle",
+   "abweichung": 0,
+   "richtung": "In 1 kommenden Spielen fehlt mir das",
+   "spiele": 1,
+   "spur": "spiel-luecke",
+   "art": "daten",
+   "suchwoerter": [
+    "football",
+    "results",
+    "data"
+   ]
+  }
+ ],
+ "text": "Pruefung je Spiel (69 kommende Spiele): Vertrauen hoch 68, mittel 1, niedrig 0. Es fehlt: Bzzoiro Sports Data (Aufstellung) (67 Spiele); Ergebnisdaten beider Mannschaften (1 Spiele). Daraus werden Suchauftraege."
+}

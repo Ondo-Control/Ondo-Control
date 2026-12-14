@@ -1,23 +1,23 @@
 {
  "schema": 1,
- "ereignisseImArchiv": 386,
+ "ereignisseImArchiv": 441,
  "mitMindestensZweiAbrufen": 349,
- "abgeschlossen": 237,
- "margeTipicoMittel": 0.0693,
- "margePinnacleMittel": 0.0381,
+ "abgeschlossen": 302,
+ "margeTipicoMittel": 0.0695,
+ "margePinnacleMittel": 0.0382,
  "schwellen": [
   {
    "schwelle": 1,
-   "wetten": 19,
-   "treffer": 3,
-   "gewinnJeEinsatz": 0.8421,
+   "wetten": 27,
+   "treffer": 4,
+   "gewinnJeEinsatz": 0.4593,
    "aussage": "noch keine Aussage"
   },
   {
    "schwelle": 1.03,
-   "wetten": 4,
+   "wetten": 6,
    "treffer": 1,
-   "gewinnJeEinsatz": 2.5,
+   "gewinnJeEinsatz": 1.3333,
    "aussage": "noch keine Aussage"
   },
   {
@@ -34,5 +34,5 @@
   "hinweis": "positiv = die Profis haben sich nachtraeglich in diese Richtung bewegt"
  },
  "hinweis": "Summenzahlen, keine einzelne Quote. Aussage erst ab 300 gewerteten Wetten je Schwelle.",
- "stand": "125 neue Abrufe in diesem Lauf"
+ "stand": "99 neue Abrufe in diesem Lauf"
 }

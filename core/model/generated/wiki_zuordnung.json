@@ -1,0 +1,1877 @@
+{
+ "schema": 1,
+ "quelle": "Wikidata (CC0), Fussballvereine je Land mit Artikel",
+ "zuordnung": {
+  "bayernmunchen": {
+   "qid": "Q15789",
+   "titel": "FC_Bayern_München",
+   "projekt": "de.wikipedia"
+  },
+  "wolfsburg": {
+   "qid": "Q101859",
+   "titel": "VfL_Wolfsburg",
+   "projekt": "de.wikipedia"
+  },
+  "borussiamonchengladbach": {
+   "qid": "Q101959",
+   "titel": "Borussia_Mönchengladbach",
+   "projekt": "de.wikipedia"
+  },
+  "nurnberg": {
+   "qid": "Q15786",
+   "titel": "1._FC_Nürnberg",
+   "projekt": "de.wikipedia"
+  },
+  "freiburg": {
+   "qid": "Q106394",
+   "titel": "SC_Freiburg",
+   "projekt": "de.wikipedia"
+  },
+  "paulist": {
+   "qid": "Q6463",
+   "titel": "FC_St._Pauli",
+   "projekt": "de.wikipedia"
+  },
+  "hamburger": {
+   "qid": "Q51974",
+   "titel": "Hamburger_SV",
+   "projekt": "de.wikipedia"
+  },
+  "schalke": {
+   "qid": "Q32494",
+   "titel": "FC_Schalke_04",
+   "projekt": "de.wikipedia"
+  },
+  "hannover": {
+   "qid": "Q33748",
+   "titel": "Hannover_96",
+   "projekt": "de.wikipedia"
+  },
+  "eintrachtfrankfurt": {
+   "qid": "Q38245",
+   "titel": "Eintracht_Frankfurt",
+   "projekt": "de.wikipedia"
+  },
+  "hoffenheim": {
+   "qid": "Q22707",
+   "titel": "TSG_1899_Hoffenheim",
+   "projekt": "de.wikipedia"
+  },
+  "bremenwerder": {
+   "qid": "Q51976",
+   "titel": "Werder_Bremen",
+   "projekt": "de.wikipedia"
+  },
+  "koln": {
+   "qid": "Q104770",
+   "titel": "1._FC_Köln",
+   "projekt": "de.wikipedia"
+  },
+  "kaiserslautern": {
+   "qid": "Q8466",
+   "titel": "1._FC_Kaiserslautern",
+   "projekt": "de.wikipedia"
+  },
+  "borussiadortmund": {
+   "qid": "Q41420",
+   "titel": "Borussia_Dortmund",
+   "projekt": "de.wikipedia"
+  },
+  "bayerleverkusen": {
+   "qid": "Q104761",
+   "titel": "Bayer_04_Leverkusen",
+   "projekt": "de.wikipedia"
+  },
+  "mainz": {
+   "qid": "Q105254",
+   "titel": "1._FSV_Mainz_05",
+   "projekt": "de.wikipedia"
+  },
+  "stuttgart": {
+   "qid": "Q4512",
+   "titel": "VfB_Stuttgart",
+   "projekt": "de.wikipedia"
+  },
+  "augsburg": {
+   "qid": "Q15755",
+   "titel": "FC_Augsburg",
+   "projekt": "de.wikipedia"
+  },
+  "hertha": {
+   "qid": "Q102720",
+   "titel": "Hertha_BSC",
+   "projekt": "de.wikipedia"
+  },
+  "paderborn": {
+   "qid": "Q160532",
+   "titel": "SC_Paderborn_07",
+   "projekt": "de.wikipedia"
+  },
+  "ingolstadt": {
+   "qid": "Q170117",
+   "titel": "FC_Ingolstadt_04",
+   "projekt": "de.wikipedia"
+  },
+  "cottbusenergie": {
+   "qid": "Q107818",
+   "titel": "Energie_Cottbus",
+   "projekt": "de.wikipedia"
+  },
+  "bochum": {
+   "qid": "Q105861",
+   "titel": "VfL_Bochum",
+   "projekt": "de.wikipedia"
+  },
+  "dresdendynamo": {
+   "qid": "Q141931",
+   "titel": "Dynamo_Dresden",
+   "projekt": "de.wikipedia"
+  },
+  "munchen": {
+   "qid": "Q131603",
+   "titel": "TSV_1860_München",
+   "projekt": "de.wikipedia"
+  },
+  "jahnregensburg": {
+   "qid": "Q265570",
+   "titel": "SSV_Jahn_Regensburg",
+   "projekt": "de.wikipedia"
+  },
+  "braunschweigeintracht": {
+   "qid": "Q154053",
+   "titel": "Eintracht_Braunschweig",
+   "projekt": "de.wikipedia"
+  },
+  "duisburg": {
+   "qid": "Q154293",
+   "titel": "MSV_Duisburg",
+   "projekt": "de.wikipedia"
+  },
+  "aalenvfr": {
+   "qid": "Q692586",
+   "titel": "VfR_Aalen",
+   "projekt": "de.wikipedia"
+  },
+  "sandhausen": {
+   "qid": "Q639525",
+   "titel": "SV_Sandhausen",
+   "projekt": "de.wikipedia"
+  },
+  "frankfurt": {
+   "qid": "Q157352",
+   "titel": "FSV_Frankfurt",
+   "projekt": "de.wikipedia"
+  },
+  "berlinunion": {
+   "qid": "Q141971",
+   "titel": "1._FC_Union_Berlin",
+   "projekt": "de.wikipedia"
+  },
+  "dusseldorffortuna": {
+   "qid": "Q151747",
+   "titel": "Fortuna_Düsseldorf",
+   "projekt": "de.wikipedia"
+  },
+  "furthgreutherspvgg": {
+   "qid": "Q153539",
+   "titel": "SpVgg_Greuther_Fürth",
+   "projekt": "de.wikipedia"
+  },
+  "karlsruher": {
+   "qid": "Q105853",
+   "titel": "Karlsruher_SC",
+   "projekt": "de.wikipedia"
+  },
+  "arminiabielefeld": {
+   "qid": "Q105844",
+   "titel": "Arminia_Bielefeld",
+   "projekt": "de.wikipedia"
+  },
+  "erfurtrotweiss": {
+   "qid": "Q170107",
+   "titel": "FC_Rot-Weiß_Erfurt",
+   "projekt": "de.wikipedia"
+  },
+  "hallescher": {
+   "qid": "Q316855",
+   "titel": "Hallescher_FC",
+   "projekt": "de.wikipedia"
+  },
+  "chemnitzer": {
+   "qid": "Q161554",
+   "titel": "Chemnitzer_FC",
+   "projekt": "de.wikipedia"
+  },
+  "holsteinkiel": {
+   "qid": "Q157828",
+   "titel": "Holstein_Kiel",
+   "projekt": "de.wikipedia"
+  },
+  "spvggunterhaching": {
+   "qid": "Q158121",
+   "titel": "SpVgg_Unterhaching",
+   "projekt": "de.wikipedia"
+  },
+  "osnabruck": {
+   "qid": "Q160530",
+   "titel": "VfL_Osnabrück",
+   "projekt": "de.wikipedia"
+  },
+  "wehenwiesbaden": {
+   "qid": "Q310621",
+   "titel": "SV_Wehen_Wiesbaden",
+   "projekt": "de.wikipedia"
+  },
+  "kickersstuttgarter": {
+   "qid": "Q170105",
+   "titel": "Stuttgarter_Kickers",
+   "projekt": "de.wikipedia"
+  },
+  "grossaspachsonnenhof": {
+   "qid": "Q692755",
+   "titel": "SG_Sonnenhof_Großaspach",
+   "projekt": "de.wikipedia"
+  },
+  "fortunakoln": {
+   "qid": "Q310608",
+   "titel": "SC_Fortuna_Köln",
+   "projekt": "de.wikipedia"
+  },
+  "munsterpreussen": {
+   "qid": "Q316865",
+   "titel": "Preußen_Münster",
+   "projekt": "de.wikipedia"
+  },
+  "hansarostock": {
+   "qid": "Q142005",
+   "titel": "Hansa_Rostock",
+   "projekt": "de.wikipedia"
+  },
+  "leipzigrb": {
+   "qid": "Q702455",
+   "titel": "RB_Leipzig",
+   "projekt": "de.wikipedia"
+  },
+  "darmstadt": {
+   "qid": "Q479351",
+   "titel": "SV_Darmstadt_98",
+   "projekt": "de.wikipedia"
+  },
+  "heidenheim": {
+   "qid": "Q162251",
+   "titel": "1._FC_Heidenheim",
+   "projekt": "de.wikipedia"
+  },
+  "magdeburg": {
+   "qid": "Q155730",
+   "titel": "1._FC_Magdeburg",
+   "projekt": "de.wikipedia"
+  },
+  "kickerswurzburger": {
+   "qid": "Q535785",
+   "titel": "Würzburger_Kickers",
+   "projekt": "de.wikipedia"
+  },
+  "zwickau": {
+   "qid": "Q316896",
+   "titel": "FSV_Zwickau",
+   "projekt": "de.wikipedia"
+  },
+  "lottesportfreunde": {
+   "qid": "Q666067",
+   "titel": "Sportfreunde_Lotte",
+   "projekt": "de.wikipedia"
+  },
+  "meppen": {
+   "qid": "Q819400",
+   "titel": "SV_Meppen",
+   "projekt": "de.wikipedia"
+  },
+  "carljenazeiss": {
+   "qid": "Q155186",
+   "titel": "FC_Carl_Zeiss_Jena",
+   "projekt": "de.wikipedia"
+  },
+  "kfcuerdingen": {
+   "qid": "Q157464",
+   "titel": "KFC_Uerdingen_05",
+   "projekt": "de.wikipedia"
+  },
+  "mannheimwaldhof": {
+   "qid": "Q170134",
+   "titel": "SV_Waldhof_Mannheim",
+   "projekt": "de.wikipedia"
+  },
+  "elversberg": {
+   "qid": "Q692691",
+   "titel": "SV_Elversberg",
+   "projekt": "de.wikipedia"
+  },
+  "citynorwich": {
+   "qid": "Q18721",
+   "titel": "Norwich_City_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "watford": {
+   "qid": "Q2714",
+   "titel": "Watford_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "accringtonstanley": {
+   "qid": "Q48843",
+   "titel": "Accrington_Stanley_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "aldershottown": {
+   "qid": "Q48862",
+   "titel": "Aldershot_Town_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "albionburton": {
+   "qid": "Q48929",
+   "titel": "Burton_Albion_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "oxfordunited": {
+   "qid": "Q48946",
+   "titel": "Oxford_United_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "alexandracrewe": {
+   "qid": "Q19587",
+   "titel": "Crewe_Alexandra_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "athleticcharlton": {
+   "qid": "Q19462",
+   "titel": "Charlton_Athletic_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "bournemouth": {
+   "qid": "Q19568",
+   "titel": "AFC_Bournemouth",
+   "projekt": "en.wikipedia"
+  },
+  "bristolcity": {
+   "qid": "Q19456",
+   "titel": "Bristol_City_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "millwall": {
+   "qid": "Q19487",
+   "titel": "Millwall_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "burnley": {
+   "qid": "Q19458",
+   "titel": "Burnley_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "forestnottingham": {
+   "qid": "Q19490",
+   "titel": "Nottingham_Forest_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "bury": {
+   "qid": "Q19573",
+   "titel": "Bury_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "portvale": {
+   "qid": "Q48948",
+   "titel": "Port_Vale_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "carlisleunited": {
+   "qid": "Q19575",
+   "titel": "Carlisle_United_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "brentford": {
+   "qid": "Q19571",
+   "titel": "Brentford_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "chesterfield": {
+   "qid": "Q48935",
+   "titel": "Chesterfield_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "barnet": {
+   "qid": "Q9408",
+   "titel": "Barnet_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "citycoventry": {
+   "qid": "Q19580",
+   "titel": "Coventry_City_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "portsmouth": {
+   "qid": "Q19604",
+   "titel": "Portsmouth_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "cityexeter": {
+   "qid": "Q48939",
+   "titel": "Exeter_City_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "colchesterunited": {
+   "qid": "Q19578",
+   "titel": "Colchester_United_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "cityhull": {
+   "qid": "Q19477",
+   "titel": "Hull_City_A.F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "cityswansea": {
+   "qid": "Q18659",
+   "titel": "Swansea_City_A.F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "countynotts": {
+   "qid": "Q19598",
+   "titel": "Notts_County_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "huddersfieldtown": {
+   "qid": "Q19473",
+   "titel": "Huddersfield_Town_A.F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "crystalpalace": {
+   "qid": "Q19467",
+   "titel": "Crystal_Palace_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "cityleicester": {
+   "qid": "Q19481",
+   "titel": "Leicester_City_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "endnorthpreston": {
+   "qid": "Q19612",
+   "titel": "Preston_North_End_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "doncasterrovers": {
+   "qid": "Q19589",
+   "titel": "Doncaster_Rovers_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "gillingham": {
+   "qid": "Q48943",
+   "titel": "Gillingham_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "cheltenhamtown": {
+   "qid": "Q48932",
+   "titel": "Cheltenham_Town_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "leedsunited": {
+   "qid": "Q1128631",
+   "titel": "Leeds_United_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "countyderby": {
+   "qid": "Q19470",
+   "titel": "Derby_County_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "middlesbrough": {
+   "qid": "Q18661",
+   "titel": "Middlesbrough_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "ipswichtown": {
+   "qid": "Q9653",
+   "titel": "Ipswich_Town_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "parkqueensrangers": {
+   "qid": "Q18723",
+   "titel": "Queens_Park_Rangers_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "barnsley": {
+   "qid": "Q19442",
+   "titel": "Barnsley_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "peterboroughunited": {
+   "qid": "Q19495",
+   "titel": "Peterborough_United_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "bristolrovers": {
+   "qid": "Q48925",
+   "titel": "Bristol_Rovers_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "reading": {
+   "qid": "Q18729",
+   "titel": "Reading_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "scunthorpeunited": {
+   "qid": "Q19615",
+   "titel": "Scunthorpe_United_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "rochdale": {
+   "qid": "Q48949",
+   "titel": "Rochdale_A.F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "hartlepoolunited": {
+   "qid": "Q19592",
+   "titel": "Hartlepool_United_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "rotherhamunited": {
+   "qid": "Q48950",
+   "titel": "Rotherham_United_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "citylincoln": {
+   "qid": "Q18519",
+   "titel": "Lincoln_City_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "roverstranmere": {
+   "qid": "Q19637",
+   "titel": "Tranmere_Rovers_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "athleticoldham": {
+   "qid": "Q19601",
+   "titel": "Oldham_Athletic_A.F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "sheffieldwednesday": {
+   "qid": "Q19498",
+   "titel": "Sheffield_Wednesday_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "dagenhamredbridge": {
+   "qid": "Q48938",
+   "titel": "Dagenham_&_Redbridge_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "shrewsburytown": {
+   "qid": "Q19626",
+   "titel": "Shrewsbury_Town_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "bradfordcity": {
+   "qid": "Q48879",
+   "titel": "Bradford_City_A.F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "southampton": {
+   "qid": "Q18732",
+   "titel": "Southampton_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "argyleplymouth": {
+   "qid": "Q48947",
+   "titel": "Plymouth_Argyle_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "southendunited": {
+   "qid": "Q48951",
+   "titel": "Southend_United_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "countystockport": {
+   "qid": "Q18526",
+   "titel": "Stockport_County_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "stevenage": {
+   "qid": "Q9426",
+   "titel": "Stevenage_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "swindontown": {
+   "qid": "Q19634",
+   "titel": "Swindon_Town_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "albionbrightonhove": {
+   "qid": "Q19453",
+   "titel": "Brighton_&_Hove_Albion_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "torquayunited": {
+   "qid": "Q47965",
+   "titel": "Torquay_United_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "northamptontown": {
+   "qid": "Q48945",
+   "titel": "Northampton_Town_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "townyeovil": {
+   "qid": "Q19651",
+   "titel": "Yeovil_Town_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "leytonorient": {
+   "qid": "Q19595",
+   "titel": "Leyton_Orient_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "walsall": {
+   "qid": "Q19644",
+   "titel": "Walsall_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "donskeynesmilton": {
+   "qid": "Q248188",
+   "titel": "Milton_Keynes_Dons_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "wandererswycombe": {
+   "qid": "Q48953",
+   "titel": "Wycombe_Wanderers_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "morecambe": {
+   "qid": "Q48944",
+   "titel": "Morecambe_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "cardiffcity": {
+   "qid": "Q18662",
+   "titel": "Cardiff_City_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "sheffieldunited": {
+   "qid": "Q19607",
+   "titel": "Sheffield_United_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "astonvilla": {
+   "qid": "Q18711",
+   "titel": "Aston_Villa_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "hamunitedwest": {
+   "qid": "Q18747",
+   "titel": "West_Ham_United_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "athleticwigan": {
+   "qid": "Q18750",
+   "titel": "Wigan_Athletic_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "blackpool": {
+   "qid": "Q19449",
+   "titel": "Blackpool_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "blackburnrovers": {
+   "qid": "Q19446",
+   "titel": "Blackburn_Rovers_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "everton": {
+   "qid": "Q5794",
+   "titel": "Everton_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "boltonwanderers": {
+   "qid": "Q19451",
+   "titel": "Bolton_Wanderers_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "fulham": {
+   "qid": "Q18708",
+   "titel": "Fulham_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "albionbromwichwest": {
+   "qid": "Q18744",
+   "titel": "West_Bromwich_Albion_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "hotspurtottenham": {
+   "qid": "Q18741",
+   "titel": "Tottenham_Hotspur_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "citymanchester": {
+   "qid": "Q50602",
+   "titel": "Manchester_City_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "sunderland": {
+   "qid": "Q18739",
+   "titel": "Sunderland_A.F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "birminghamcity": {
+   "qid": "Q19444",
+   "titel": "Birmingham_City_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "wandererswolverhampton": {
+   "qid": "Q19500",
+   "titel": "Wolverhampton_Wanderers_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "citystoke": {
+   "qid": "Q18736",
+   "titel": "Stoke_City_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "arsenal": {
+   "qid": "Q9617",
+   "titel": "Arsenal_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "manchesterunited": {
+   "qid": "Q18656",
+   "titel": "Manchester_United_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "newcastleunited": {
+   "qid": "Q18716",
+   "titel": "Newcastle_United_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "crawleytown": {
+   "qid": "Q19584",
+   "titel": "Crawley_Town_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "wimbledon": {
+   "qid": "Q48851",
+   "titel": "AFC_Wimbledon",
+   "projekt": "en.wikipedia"
+  },
+  "cityyork": {
+   "qid": "Q48954",
+   "titel": "York_City_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "fleetwoodtown": {
+   "qid": "Q48941",
+   "titel": "Fleetwood_Town_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "countynewport": {
+   "qid": "Q18523",
+   "titel": "Newport_County_A.F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "mansfieldtown": {
+   "qid": "Q18522",
+   "titel": "Mansfield_Town_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "cambridgeunited": {
+   "qid": "Q18509",
+   "titel": "Cambridge_United_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "lutontown": {
+   "qid": "Q18520",
+   "titel": "Luton_Town_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "grimsbytown": {
+   "qid": "Q18515",
+   "titel": "Grimsby_Town_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "forestgreenrovers": {
+   "qid": "Q18512",
+   "titel": "Forest_Green_Rovers_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "barrow": {
+   "qid": "Q18507",
+   "titel": "Barrow_A.F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "citysalford": {
+   "qid": "Q18460",
+   "titel": "Salford_City_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "harrogatetown": {
+   "qid": "Q2219286",
+   "titel": "Harrogate_Town_A.F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "bbarcelona": {
+   "qid": "Q10467",
+   "titel": "Fútbol_Club_Barcelona_Atlètic",
+   "projekt": "es.wikipedia"
+  },
+  "mirandes": {
+   "qid": "Q11997",
+   "titel": "Club_Deportivo_Mirandés",
+   "projekt": "es.wikipedia"
+  },
+  "huescasd": {
+   "qid": "Q11971",
+   "titel": "Sociedad_Deportiva_Huesca",
+   "projekt": "es.wikipedia"
+  },
+  "villarreal": {
+   "qid": "Q12297",
+   "titel": "Villarreal_Club_de_Fútbol",
+   "projekt": "es.wikipedia"
+  },
+  "celtadevigo": {
+   "qid": "Q8749",
+   "titel": "Real_Club_Celta_de_Vigo",
+   "projekt": "es.wikipedia"
+  },
+  "malaga": {
+   "qid": "Q8857",
+   "titel": "Málaga_Club_de_Fútbol",
+   "projekt": "es.wikipedia"
+  },
+  "girona": {
+   "qid": "Q11945",
+   "titel": "Girona_Fútbol_Club",
+   "projekt": "es.wikipedia"
+  },
+  "lugo": {
+   "qid": "Q11984",
+   "titel": "Club_Deportivo_Lugo",
+   "projekt": "es.wikipedia"
+  },
+  "hercules": {
+   "qid": "Q11963",
+   "titel": "Hércules_de_Alicante_Club_de_Fútbol",
+   "projekt": "es.wikipedia"
+  },
+  "mallorca": {
+   "qid": "Q8835",
+   "titel": "Real_Club_Deportivo_Mallorca",
+   "projekt": "es.wikipedia"
+  },
+  "barcelonadeespanyol": {
+   "qid": "Q8780",
+   "titel": "Real_Club_Deportivo_Espanyol",
+   "projekt": "es.wikipedia"
+  },
+  "sevilla": {
+   "qid": "Q10329",
+   "titel": "Sevilla_Fútbol_Club",
+   "projekt": "es.wikipedia"
+  },
+  "getafe": {
+   "qid": "Q8806",
+   "titel": "Getafe_Club_de_Fútbol",
+   "projekt": "es.wikipedia"
+  },
+  "alcorcon": {
+   "qid": "Q10383",
+   "titel": "Agrupación_Deportiva_Alcorcón",
+   "projekt": "es.wikipedia"
+  },
+  "guadalajara": {
+   "qid": "Q11955",
+   "titel": "Club_Deportivo_Guadalajara_(España)",
+   "projekt": "es.wikipedia"
+  },
+  "athletic": {
+   "qid": "Q8687",
+   "titel": "Athletic_Club",
+   "projekt": "es.wikipedia"
+  },
+  "balompiebetisreal": {
+   "qid": "Q8723",
+   "titel": "Real_Betis_Balompié",
+   "projekt": "es.wikipedia"
+  },
+  "derealsociedad": {
+   "qid": "Q10315",
+   "titel": "Real_Sociedad_de_Fútbol",
+   "projekt": "es.wikipedia"
+  },
+  "deracingrealsantander": {
+   "qid": "Q12236",
+   "titel": "Real_Racing_Club_de_Santander",
+   "projekt": "es.wikipedia"
+  },
+  "laspalmas": {
+   "qid": "Q11979",
+   "titel": "Unión_Deportiva_Las_Palmas",
+   "projekt": "es.wikipedia"
+  },
+  "elche": {
+   "qid": "Q10512",
+   "titel": "Elche_Club_de_Fútbol",
+   "projekt": "es.wikipedia"
+  },
+  "ponferradinasd": {
+   "qid": "Q12168",
+   "titel": "Sociedad_Deportiva_Ponferradina",
+   "projekt": "es.wikipedia"
+  },
+  "levante": {
+   "qid": "Q8823",
+   "titel": "Levante_Unión_Deportiva",
+   "projekt": "es.wikipedia"
+  },
+  "atleticodemadrid": {
+   "qid": "Q8701",
+   "titel": "Club_Atlético_de_Madrid",
+   "projekt": "es.wikipedia"
+  },
+  "madridreal": {
+   "qid": "Q8682",
+   "titel": "Real_Madrid_Club_de_Fútbol",
+   "projekt": "es.wikipedia"
+  },
+  "valencia": {
+   "qid": "Q10333",
+   "titel": "Valencia_Club_de_Fútbol",
+   "projekt": "es.wikipedia"
+  },
+  "numancia": {
+   "qid": "Q12158",
+   "titel": "Club_Deportivo_Numancia_de_Soria",
+   "projekt": "es.wikipedia"
+  },
+  "gijonsporting": {
+   "qid": "Q12278",
+   "titel": "Real_Sporting_de_Gijón",
+   "projekt": "es.wikipedia"
+  },
+  "osasuna": {
+   "qid": "Q10286",
+   "titel": "Club_Atlético_Osasuna",
+   "projekt": "es.wikipedia"
+  },
+  "demadridrayovallecano": {
+   "qid": "Q10300",
+   "titel": "Rayo_Vallecano_de_Madrid",
+   "projekt": "es.wikipedia"
+  },
+  "granada": {
+   "qid": "Q8812",
+   "titel": "Granada_Club_de_Fútbol",
+   "projekt": "es.wikipedia"
+  },
+  "murciareal": {
+   "qid": "Q12230",
+   "titel": "Real_Murcia_Club_de_Fútbol",
+   "projekt": "es.wikipedia"
+  },
+  "cordoba": {
+   "qid": "Q10499",
+   "titel": "Córdoba_Club_de_Fútbol",
+   "projekt": "es.wikipedia"
+  },
+  "realzaragoza": {
+   "qid": "Q10308",
+   "titel": "Real_Zaragoza",
+   "projekt": "es.wikipedia"
+  },
+  "realvalladolid": {
+   "qid": "Q10319",
+   "titel": "Real_Valladolid_Club_de_Fútbol",
+   "projekt": "es.wikipedia"
+  },
+  "alavesdeportivo": {
+   "qid": "Q223620",
+   "titel": "Deportivo_Alavés",
+   "projekt": "es.wikipedia"
+  },
+  "tenerife": {
+   "qid": "Q216661",
+   "titel": "Club_Deportivo_Tenerife",
+   "projekt": "es.wikipedia"
+  },
+  "jaenreal": {
+   "qid": "Q837183",
+   "titel": "Real_Jaén_Club_de_Fútbol",
+   "projekt": "es.wikipedia"
+  },
+  "eibarsd": {
+   "qid": "Q770740",
+   "titel": "Sociedad_Deportiva_Eibar",
+   "projekt": "es.wikipedia"
+  },
+  "leganes": {
+   "qid": "Q856119",
+   "titel": "Club_Deportivo_Leganés",
+   "projekt": "es.wikipedia"
+  },
+  "degimnastictarragona": {
+   "qid": "Q257984",
+   "titel": "Club_Gimnàstic_de_Tarragona",
+   "projekt": "es.wikipedia"
+  },
+  "oviedoreal": {
+   "qid": "Q271574",
+   "titel": "Real_Oviedo",
+   "projekt": "es.wikipedia"
+  },
+  "cadiz": {
+   "qid": "Q460448",
+   "titel": "Cádiz_Club_de_Fútbol",
+   "projekt": "es.wikipedia"
+  },
+  "deportiureus": {
+   "qid": "Q1387573",
+   "titel": "Club_de_Fútbol_Reus_Deportiu",
+   "projekt": "es.wikipedia"
+  },
+  "atleticosevilla": {
+   "qid": "Q950835",
+   "titel": "Sevilla_Atlético_Club",
+   "projekt": "es.wikipedia"
+  },
+  "murciaucam": {
+   "qid": "Q32444",
+   "titel": "Universidad_Católica_de_Murcia_Club_de_Fútbol",
+   "projekt": "es.wikipedia"
+  },
+  "lorca": {
+   "qid": "Q6463150",
+   "titel": "Lorca_Fútbol_Club_(2003)",
+   "projekt": "es.wikipedia"
+  },
+  "culturalleonesa": {
+   "qid": "Q582342",
+   "titel": "Cultural_y_Deportiva_Leonesa",
+   "projekt": "es.wikipedia"
+  },
+  "extremadura": {
+   "qid": "Q994224",
+   "titel": "Extremadura_Unión_Deportiva",
+   "projekt": "es.wikipedia"
+  },
+  "majadahondarayo": {
+   "qid": "Q2511257",
+   "titel": "Club_de_Fútbol_Rayo_Majadahonda",
+   "projekt": "es.wikipedia"
+  },
+  "fuenlabrada": {
+   "qid": "Q108708",
+   "titel": "Club_de_Fútbol_Fuenlabrada",
+   "projekt": "es.wikipedia"
+  },
+  "ajacciogazelec": {
+   "qid": "Q627334",
+   "titel": "Gazélec_Football_Club_Ajaccio",
+   "projekt": "fr.wikipedia"
+  },
+  "valenciennes": {
+   "qid": "Q212269",
+   "titel": "Valenciennes_Football_Club",
+   "projekt": "fr.wikipedia"
+  },
+  "arlesavignon": {
+   "qid": "Q222837",
+   "titel": "Athlétic_Club_arlésien",
+   "projekt": "fr.wikipedia"
+  },
+  "ajaccio": {
+   "qid": "Q270051",
+   "titel": "Athletic_Club_ajaccien",
+   "projekt": "fr.wikipedia"
+  },
+  "auxerre": {
+   "qid": "Q182876",
+   "titel": "Association_de_la_jeunesse_auxerroise",
+   "projekt": "fr.wikipedia"
+  },
+  "havrele": {
+   "qid": "Q328658",
+   "titel": "Le_Havre_Athletic_Club_(football)",
+   "projekt": "fr.wikipedia"
+  },
+  "chateaurouxlb": {
+   "qid": "Q845067",
+   "titel": "La_Berrichonne_de_Châteauroux",
+   "projekt": "fr.wikipedia"
+  },
+  "estroyes": {
+   "qid": "Q501693",
+   "titel": "Espérance_sportive_Troyes_Aube_Champagne",
+   "projekt": "fr.wikipedia"
+  },
+  "lavalloisstade": {
+   "qid": "Q760736",
+   "titel": "Stade_lavallois_Mayenne_Football_Club",
+   "projekt": "fr.wikipedia"
+  },
+  "chamoisniortais": {
+   "qid": "Q626917",
+   "titel": "Chamois_niortais_Football_Club",
+   "projekt": "fr.wikipedia"
+  },
+  "lorrainenancy": {
+   "qid": "Q19523",
+   "titel": "Association_sportive_Nancy-Lorraine",
+   "projekt": "fr.wikipedia"
+  },
+  "dijonfco": {
+   "qid": "Q503317",
+   "titel": "Dijon_Football_Côte-d'Or",
+   "projekt": "fr.wikipedia"
+  },
+  "nimesolympique": {
+   "qid": "Q730809",
+   "titel": "Nîmes_Olympique",
+   "projekt": "fr.wikipedia"
+  },
+  "angerssco": {
+   "qid": "Q845137",
+   "titel": "Angers_Sporting_Club_de_l'Ouest",
+   "projekt": "fr.wikipedia"
+  },
+  "tours": {
+   "qid": "Q822021",
+   "titel": "Tours_Football_Club",
+   "projekt": "fr.wikipedia"
+  },
+  "creteillusitanos": {
+   "qid": "Q492159",
+   "titel": "Union_sportive_Créteil_Football",
+   "projekt": "fr.wikipedia"
+  },
+  "sochaux": {
+   "qid": "Q19512",
+   "titel": "Football_Club_Sochaux-Montbéliard",
+   "projekt": "fr.wikipedia"
+  },
+  "orleans": {
+   "qid": "Q369349",
+   "titel": "Union_sportive_Orléans_Loiret_football",
+   "projekt": "fr.wikipedia"
+  },
+  "brestoisstade": {
+   "qid": "Q218372",
+   "titel": "Stade_brestois_29",
+   "projekt": "fr.wikipedia"
+  },
+  "clermontfoot": {
+   "qid": "Q870182",
+   "titel": "Clermont_Foot_63",
+   "projekt": "fr.wikipedia"
+  },
+  "dereimsstade": {
+   "qid": "Q208228",
+   "titel": "Stade_de_Reims",
+   "projekt": "fr.wikipedia"
+  },
+  "germainparissaint": {
+   "qid": "Q483020",
+   "titel": "Paris_Saint-Germain_Football_Club",
+   "projekt": "fr.wikipedia"
+  },
+  "bastia": {
+   "qid": "Q208399",
+   "titel": "Sporting_Club_de_Bastia",
+   "projekt": "fr.wikipedia"
+  },
+  "eaguingamp": {
+   "qid": "Q459148",
+   "titel": "En_avant_de_Guingamp",
+   "projekt": "fr.wikipedia"
+  },
+  "etiennesaint": {
+   "qid": "Q19521",
+   "titel": "Association_sportive_de_Saint-Étienne",
+   "projekt": "fr.wikipedia"
+  },
+  "eviangaillardthonon": {
+   "qid": "Q333838",
+   "titel": "Thonon_Évian_Grand_Genève_Football_Club",
+   "projekt": "fr.wikipedia"
+  },
+  "caensm": {
+   "qid": "Q193377",
+   "titel": "Stade_Malherbe_Caen",
+   "projekt": "fr.wikipedia"
+  },
+  "hscmontpellier": {
+   "qid": "Q19513",
+   "titel": "Montpellier_Hérault_Sport_Club",
+   "projekt": "fr.wikipedia"
+  },
+  "lilleosc": {
+   "qid": "Q19516",
+   "titel": "LOSC_Lille",
+   "projekt": "fr.wikipedia"
+  },
+  "metz": {
+   "qid": "Q221525",
+   "titel": "Football_Club_de_Metz",
+   "projekt": "fr.wikipedia"
+  },
+  "nantes": {
+   "qid": "Q192071",
+   "titel": "Football_Club_de_Nantes",
+   "projekt": "fr.wikipedia"
+  },
+  "delensracing": {
+   "qid": "Q191843",
+   "titel": "Racing_Club_de_Lens",
+   "projekt": "fr.wikipedia"
+  },
+  "nice": {
+   "qid": "Q185163",
+   "titel": "Olympique_Gymnaste_Club_de_Nice",
+   "projekt": "fr.wikipedia"
+  },
+  "lyonnaisolympique": {
+   "qid": "Q704",
+   "titel": "Olympique_lyonnais",
+   "projekt": "fr.wikipedia"
+  },
+  "rennaisstade": {
+   "qid": "Q19509",
+   "titel": "Stade_rennais_Football_Club",
+   "projekt": "fr.wikipedia"
+  },
+  "lorient": {
+   "qid": "Q48911",
+   "titel": "Football_Club_de_Lorient",
+   "projekt": "fr.wikipedia"
+  },
+  "bourgperonnas": {
+   "qid": "Q74030",
+   "titel": "Football_Bourg-en-Bresse_Péronnas_01",
+   "projekt": "fr.wikipedia"
+  },
+  "paris": {
+   "qid": "Q1051013",
+   "titel": "Paris_Football_Club",
+   "projekt": "fr.wikipedia"
+  },
+  "redstar": {
+   "qid": "Q522283",
+   "titel": "Red_Star_Football_Club",
+   "projekt": "fr.wikipedia"
+  },
+  "alsacestrasbourg": {
+   "qid": "Q126334",
+   "titel": "Racing_Club_de_Strasbourg_Alsace",
+   "projekt": "fr.wikipedia"
+  },
+  "amiens": {
+   "qid": "Q866884",
+   "titel": "Amiens_Sporting_Club",
+   "projekt": "fr.wikipedia"
+  },
+  "quevillyrouen": {
+   "qid": "Q1465560",
+   "titel": "Union_sportive_Quevilly_Rouen_Métropole",
+   "projekt": "fr.wikipedia"
+  },
+  "footgrenoble": {
+   "qid": "Q209509",
+   "titel": "Grenoble_Foot_38",
+   "projekt": "fr.wikipedia"
+  },
+  "afrodez": {
+   "qid": "Q292231",
+   "titel": "Rodez_Aveyron_Football",
+   "projekt": "fr.wikipedia"
+  },
+  "chambly": {
+   "qid": "Q3076567",
+   "titel": "Football_Club_de_Chambly_Oise",
+   "projekt": "fr.wikipedia"
+  },
+  "dunkerqueusl": {
+   "qid": "Q1815297",
+   "titel": "Union_sportive_du_littoral_de_Dunkerque",
+   "projekt": "fr.wikipedia"
+  },
+  "pau": {
+   "qid": "Q288419",
+   "titel": "Pau_Football_Club",
+   "projekt": "fr.wikipedia"
+  },
+  "reggina": {
+   "qid": "Q8476",
+   "titel": "Associazione_Sportiva_Reggina_1914",
+   "projekt": "it.wikipedia"
+  },
+  "bari": {
+   "qid": "Q6641",
+   "titel": "Società_Sportiva_Calcio_Bari",
+   "projekt": "it.wikipedia"
+  },
+  "avellino": {
+   "qid": "Q298217",
+   "titel": "Unione_Sportiva_Avellino_1912",
+   "projekt": "it.wikipedia"
+  },
+  "novara": {
+   "qid": "Q8416",
+   "titel": "Novara_Football_Club",
+   "projekt": "it.wikipedia"
+  },
+  "brescia": {
+   "qid": "Q6651",
+   "titel": "Brescia_Calcio",
+   "projekt": "it.wikipedia"
+  },
+  "delfinopescara": {
+   "qid": "Q2710",
+   "titel": "Delfino_Pescara_1936",
+   "projekt": "it.wikipedia"
+  },
+  "juvestabia": {
+   "qid": "Q6748",
+   "titel": "Società_Sportiva_Juve_Stabia",
+   "projekt": "it.wikipedia"
+  },
+  "empoli": {
+   "qid": "Q6703",
+   "titel": "Empoli_Football_Club",
+   "projekt": "it.wikipedia"
+  },
+  "latina": {
+   "qid": "Q2118510",
+   "titel": "Latina_Calcio_1932",
+   "projekt": "it.wikipedia"
+  },
+  "hellasverona": {
+   "qid": "Q8639",
+   "titel": "Hellas_Verona_Football_Club",
+   "projekt": "it.wikipedia"
+  },
+  "milan": {
+   "qid": "Q1543",
+   "titel": "Associazione_Calcio_Milan",
+   "projekt": "it.wikipedia"
+  },
+  "modena": {
+   "qid": "Q8408",
+   "titel": "Modena_Football_Club_2018",
+   "projekt": "it.wikipedia"
+  },
+  "palermo": {
+   "qid": "Q2674",
+   "titel": "Palermo_Football_Club",
+   "projekt": "it.wikipedia"
+  },
+  "padova": {
+   "qid": "Q8428",
+   "titel": "Calcio_Padova",
+   "projekt": "it.wikipedia"
+  },
+  "trapani": {
+   "qid": "Q2114224",
+   "titel": "Football_Club_Trapani_1905",
+   "projekt": "it.wikipedia"
+  },
+  "sampdoria": {
+   "qid": "Q1457",
+   "titel": "Unione_Calcio_Sampdoria",
+   "projekt": "it.wikipedia"
+  },
+  "juventus": {
+   "qid": "Q1422",
+   "titel": "Juventus_Football_Club",
+   "projekt": "it.wikipedia"
+  },
+  "siena": {
+   "qid": "Q2756",
+   "titel": "Siena_Football_Club",
+   "projekt": "it.wikipedia"
+  },
+  "crotone": {
+   "qid": "Q6690",
+   "titel": "Football_Club_Crotone",
+   "projekt": "it.wikipedia"
+  },
+  "spezia": {
+   "qid": "Q8615",
+   "titel": "Spezia_Calcio",
+   "projekt": "it.wikipedia"
+  },
+  "cittadella": {
+   "qid": "Q6673",
+   "titel": "Associazione_Sportiva_Cittadella",
+   "projekt": "it.wikipedia"
+  },
+  "ternana": {
+   "qid": "Q8623",
+   "titel": "Nuova_Ternana_1925",
+   "projekt": "it.wikipedia"
+  },
+  "carpi": {
+   "qid": "Q610621",
+   "titel": "A.C._Carpi",
+   "projekt": "it.wikipedia"
+  },
+  "cagliari": {
+   "qid": "Q1900",
+   "titel": "Cagliari_Calcio",
+   "projekt": "it.wikipedia"
+  },
+  "atalanta": {
+   "qid": "Q1886",
+   "titel": "Atalanta_Bergamasca_Calcio",
+   "projekt": "it.wikipedia"
+  },
+  "internazionalemilano": {
+   "qid": "Q631",
+   "titel": "Football_Club_Internazionale_Milano",
+   "projekt": "it.wikipedia"
+  },
+  "genoa": {
+   "qid": "Q2074",
+   "titel": "Genoa_Cricket_and_Football_Club",
+   "projekt": "it.wikipedia"
+  },
+  "lazio": {
+   "qid": "Q2609",
+   "titel": "Società_Sportiva_Lazio",
+   "projekt": "it.wikipedia"
+  },
+  "udinese": {
+   "qid": "Q2798",
+   "titel": "Udinese_Calcio",
+   "projekt": "it.wikipedia"
+  },
+  "roma": {
+   "qid": "Q2739",
+   "titel": "Associazione_Sportiva_Roma",
+   "projekt": "it.wikipedia"
+  },
+  "napoli": {
+   "qid": "Q2641",
+   "titel": "Società_Sportiva_Calcio_Napoli",
+   "projekt": "it.wikipedia"
+  },
+  "bologna": {
+   "qid": "Q1893",
+   "titel": "Bologna_Football_Club_1909",
+   "projekt": "it.wikipedia"
+  },
+  "parma": {
+   "qid": "Q2693",
+   "titel": "Parma_Calcio_1913",
+   "projekt": "it.wikipedia"
+  },
+  "chievoverona": {
+   "qid": "Q2037",
+   "titel": "Associazione_Calcio_ChievoVerona",
+   "projekt": "it.wikipedia"
+  },
+  "torino": {
+   "qid": "Q2768",
+   "titel": "Torino_Football_Club",
+   "projekt": "it.wikipedia"
+  },
+  "sassuolo": {
+   "qid": "Q8603",
+   "titel": "Unione_Sportiva_Sassuolo_Calcio",
+   "projekt": "it.wikipedia"
+  },
+  "acffiorentina": {
+   "qid": "Q2052",
+   "titel": "ACF_Fiorentina",
+   "projekt": "it.wikipedia"
+  },
+  "catania": {
+   "qid": "Q2018",
+   "titel": "Catania_Football_Club",
+   "projekt": "it.wikipedia"
+  },
+  "cesena": {
+   "qid": "Q16848949",
+   "titel": "Cesena_Football_Club",
+   "projekt": "it.wikipedia"
+  },
+  "varese": {
+   "qid": "Q8633",
+   "titel": "Varese_Football_Club",
+   "projekt": "it.wikipedia"
+  },
+  "perugia": {
+   "qid": "Q16344",
+   "titel": "Associazione_Calcistica_Perugia_Calcio",
+   "projekt": "it.wikipedia"
+  },
+  "provercelli": {
+   "qid": "Q8455",
+   "titel": "Football_Club_Pro_Vercelli_1892",
+   "projekt": "it.wikipedia"
+  },
+  "entellavirtus": {
+   "qid": "Q2276413",
+   "titel": "Virtus_Entella",
+   "projekt": "it.wikipedia"
+  },
+  "frosinone": {
+   "qid": "Q845043",
+   "titel": "Frosinone_Calcio",
+   "projekt": "it.wikipedia"
+  },
+  "lrvicenzavirtus": {
+   "qid": "Q56542463",
+   "titel": "L.R._Vicenza",
+   "projekt": "it.wikipedia"
+  },
+  "como": {
+   "qid": "Q1120838",
+   "titel": "Como_1907",
+   "projekt": "it.wikipedia"
+  },
+  "salernitana": {
+   "qid": "Q847587",
+   "titel": "Unione_Sportiva_Salernitana_1919",
+   "projekt": "it.wikipedia"
+  },
+  "ascoli": {
+   "qid": "Q6630",
+   "titel": "Ascoli_Calcio_1898_FC",
+   "projekt": "it.wikipedia"
+  },
+  "benevento": {
+   "qid": "Q652516",
+   "titel": "Benevento_Calcio",
+   "projekt": "it.wikipedia"
+  },
+  "ferraraspal": {
+   "qid": "Q13385",
+   "titel": "Ars_et_Labor_Ferrara",
+   "projekt": "it.wikipedia"
+  },
+  "pisa": {
+   "qid": "Q289613",
+   "titel": "Pisa_Sporting_Club",
+   "projekt": "it.wikipedia"
+  },
+  "cremonese": {
+   "qid": "Q759482",
+   "titel": "Unione_Sportiva_Cremonese",
+   "projekt": "it.wikipedia"
+  },
+  "venezia": {
+   "qid": "Q501245",
+   "titel": "Venezia_Football_Club",
+   "projekt": "it.wikipedia"
+  },
+  "foggia": {
+   "qid": "Q139399",
+   "titel": "Calcio_Foggia_1920",
+   "projekt": "it.wikipedia"
+  },
+  "cosenza": {
+   "qid": "Q1136016",
+   "titel": "Cosenza_Calcio",
+   "projekt": "it.wikipedia"
+  },
+  "lecce": {
+   "qid": "Q13391",
+   "titel": "Unione_Sportiva_Lecce",
+   "projekt": "it.wikipedia"
+  },
+  "pordenone": {
+   "qid": "Q257078",
+   "titel": "Pordenone_Calcio",
+   "projekt": "it.wikipedia"
+  },
+  "monza": {
+   "qid": "Q289482",
+   "titel": "Associazione_Calcio_Monza",
+   "projekt": "it.wikipedia"
+  },
+  "peczwolle": {
+   "qid": "Q269151",
+   "titel": "PEC_Zwolle",
+   "projekt": "nl.wikipedia"
+  },
+  "heerenveen": {
+   "qid": "Q200321",
+   "titel": "Sc_Heerenveen",
+   "projekt": "nl.wikipedia"
+  },
+  "ajax": {
+   "qid": "Q81888",
+   "titel": "AFC_Ajax",
+   "projekt": "nl.wikipedia"
+  },
+  "almeloheracles": {
+   "qid": "Q11961",
+   "titel": "Heracles_Almelo",
+   "projekt": "nl.wikipedia"
+  },
+  "excelsiorsbv": {
+   "qid": "Q370712",
+   "titel": "Excelsior_Rotterdam",
+   "projekt": "nl.wikipedia"
+  },
+  "fortunasittard": {
+   "qid": "Q854167",
+   "titel": "Fortuna_Sittard",
+   "projekt": "nl.wikipedia"
+  },
+  "iitilburgwillem": {
+   "qid": "Q332664",
+   "titel": "Willem_II_(voetbalclub)",
+   "projekt": "nl.wikipedia"
+  },
+  "venlovvv": {
+   "qid": "Q24689",
+   "titel": "VVV-Venlo",
+   "projekt": "nl.wikipedia"
+  },
+  "utrecht": {
+   "qid": "Q24680",
+   "titel": "FC_Utrecht",
+   "projekt": "nl.wikipedia"
+  },
+  "adodenhaag": {
+   "qid": "Q24904",
+   "titel": "ADO_Den_Haag",
+   "projekt": "nl.wikipedia"
+  },
+  "emmen": {
+   "qid": "Q1061627",
+   "titel": "FC_Emmen",
+   "projekt": "nl.wikipedia"
+  },
+  "az": {
+   "qid": "Q191264",
+   "titel": "AZ_(voetbalclub)",
+   "projekt": "nl.wikipedia"
+  },
+  "bredanac": {
+   "qid": "Q332642",
+   "titel": "NAC_Breda",
+   "projekt": "nl.wikipedia"
+  },
+  "degraafschap": {
+   "qid": "Q221927",
+   "titel": "De_Graafschap_(voetbalclub)",
+   "projekt": "nl.wikipedia"
+  },
+  "feyenoordrotterdam": {
+   "qid": "Q134241",
+   "titel": "Feyenoord",
+   "projekt": "nl.wikipedia"
+  },
+  "sbvvitesse": {
+   "qid": "Q219233",
+   "titel": "SBV_Vitesse",
+   "projekt": "nl.wikipedia"
+  },
+  "groningen": {
+   "qid": "Q24711",
+   "titel": "FC_Groningen",
+   "projekt": "nl.wikipedia"
+  },
+  "twente": {
+   "qid": "Q19603",
+   "titel": "FC_Twente",
+   "projekt": "nl.wikipedia"
+  },
+  "rkcwaalwijk": {
+   "qid": "Q24699",
+   "titel": "RKC_Waalwijk",
+   "projekt": "nl.wikipedia"
+  },
+  "rotterdamsparta": {
+   "qid": "Q209895",
+   "titel": "Sparta_Rotterdam",
+   "projekt": "nl.wikipedia"
+  },
+  "aheadeaglesgo": {
+   "qid": "Q749589",
+   "titel": "Go_Ahead_Eagles",
+   "projekt": "nl.wikipedia"
+  },
+  "nec": {
+   "qid": "Q318348",
+   "titel": "N.E.C.",
+   "projekt": "nl.wikipedia"
+  },
+  "cambuurleeuwarden": {
+   "qid": "Q875120",
+   "titel": "SC_Cambuur",
+   "projekt": "nl.wikipedia"
+  },
+  "volendam": {
+   "qid": "Q738060",
+   "titel": "FC_Volendam",
+   "projekt": "nl.wikipedia"
+  },
+  "almerecity": {
+   "qid": "Q653119",
+   "titel": "Almere_City_FC",
+   "projekt": "nl.wikipedia"
+  },
+  "benficaelisboasport": {
+   "qid": "Q131499",
+   "titel": "Sport_Lisboa_e_Benfica",
+   "projekt": "pt.wikipedia"
+  },
+  "guimaraesvitoria": {
+   "qid": "Q223450",
+   "titel": "Vitória_Sport_Clube",
+   "projekt": "pt.wikipedia"
+  },
+  "porto": {
+   "qid": "Q128446",
+   "titel": "Futebol_Clube_do_Porto",
+   "projekt": "pt.wikipedia"
+  },
+  "chavesgd": {
+   "qid": "Q543467",
+   "titel": "Grupo_Desportivo_de_Chaves",
+   "projekt": "pt.wikipedia"
+  },
+  "setubalvitoria": {
+   "qid": "Q208585",
+   "titel": "Vitória_Futebol_Clube",
+   "projekt": "pt.wikipedia"
+  },
+  "aves": {
+   "qid": "Q1023163",
+   "titel": "Clube_Desportivo_das_Aves",
+   "projekt": "pt.wikipedia"
+  },
+  "tondela": {
+   "qid": "Q1023227",
+   "titel": "Clube_Desportivo_de_Tondela",
+   "projekt": "pt.wikipedia"
+  },
+  "bragaclubedesporting": {
+   "qid": "Q75684",
+   "titel": "Sporting_Clube_de_Braga",
+   "projekt": "pt.wikipedia"
+  },
+  "nacional": {
+   "qid": "Q216459",
+   "titel": "Clube_Desportivo_Nacional",
+   "projekt": "pt.wikipedia"
+  },
+  "csmaritimo": {
+   "qid": "Q216503",
+   "titel": "Club_Sport_Marítimo",
+   "projekt": "pt.wikipedia"
+  },
+  "clarasanta": {
+   "qid": "Q740637",
+   "titel": "Clube_Desportivo_Santa_Clara",
+   "projekt": "pt.wikipedia"
+  },
+  "feirense": {
+   "qid": "Q671042",
+   "titel": "Clube_Desportivo_Feirense",
+   "projekt": "pt.wikipedia"
+  },
+  "averio": {
+   "qid": "Q622432",
+   "titel": "Rio_Ave_Futebol_Clube",
+   "projekt": "pt.wikipedia"
+  },
+  "moreirense": {
+   "qid": "Q1346314",
+   "titel": "Moreirense_Futebol_Clube",
+   "projekt": "pt.wikipedia"
+  },
+  "clubedeportugalsporting": {
+   "qid": "Q75729",
+   "titel": "Sporting_Clube_de_Portugal",
+   "projekt": "pt.wikipedia"
+  },
+  "boavista": {
+   "qid": "Q219703",
+   "titel": "Boavista_Futebol_Clube",
+   "projekt": "pt.wikipedia"
+  },
+  "deferreirapacos": {
+   "qid": "Q371136",
+   "titel": "Futebol_Clube_Paços_de_Ferreira",
+   "projekt": "pt.wikipedia"
+  },
+  "famalicao": {
+   "qid": "Q1387105",
+   "titel": "Futebol_Clube_de_Famalicão",
+   "projekt": "pt.wikipedia"
+  },
+  "gilvicente": {
+   "qid": "Q926438",
+   "titel": "Gil_Vicente_Futebol_Clube",
+   "projekt": "pt.wikipedia"
+  },
+  "farense": {
+   "qid": "Q744353",
+   "titel": "Sporting_Clube_Farense",
+   "projekt": "pt.wikipedia"
+  },
+  "vizela": {
+   "qid": "Q1387855",
+   "titel": "Futebol_Clube_de_Vizela",
+   "projekt": "pt.wikipedia"
+  },
+  "arouca": {
+   "qid": "Q1386869",
+   "titel": "Futebol_Clube_de_Arouca",
+   "projekt": "pt.wikipedia"
+  },
+  "casapia": {
+   "qid": "Q1046440",
+   "titel": "Casa_Pia_Atlético_Clube",
+   "projekt": "pt.wikipedia"
+  },
+  "amadoradaestrela": {
+   "qid": "Q838134",
+   "titel": "Club_Football_Estrela_da_Amadora",
+   "projekt": "pt.wikipedia"
+  }
+ },
+ "keiner": [
+  "de: 1. FSV Mainz 05 II",
+  "de: Bayern München II",
+  "de: Borussia Dortmund II",
+  "de: Erzgebirge Aue",
+  "de: VfB Stuttgart II",
+  "de: Werder Bremen II",
+  "en: Chelsea FC",
+  "en: Hereford United",
+  "en: Macclesfield Town",
+  "es: Athletic Club B",
+  "es: CE Sabadell",
+  "es: FC Barcelona",
+  "es: RC Deportivo La Coruña",
+  "es: Real Madrid Castilla",
+  "es: Recreativo Huelva",
+  "es: UE Llagostera",
+  "fr: AS Monaco FC",
+  "fr: Girondins Bordeaux",
+  "nl: PSV",
+  "pt: Belenenses SAD",
+  "pt: GD Estoril Praia",
+  "pt: Portimonense SC"
+ ],
+ "mehrdeutig": [
+  "de: Viktoria Köln",
+  "en: Liverpool FC",
+  "es: Albacete",
+  "es: UD Almería",
+  "es: Xerez CD",
+  "fr: AS Béziers",
+  "fr: Olympique de Marseille",
+  "fr: Toulouse FC",
+  "it: AS Livorno",
+  "it: Virtus Lanciano"
+ ]
+}
