@@ -1,13 +1,15 @@
 {
  "schema": 1,
- "stand": "2026-12-11",
- "archivSpiele": 338,
- "mitZahlen": 78,
+ "stand": "2026-12-14",
+ "archivSpiele": 405,
+ "mitZahlen": 145,
  "poolPruefspiele": 5928,
  "neu": {
-  "meldungen": [],
-  "fehler": 6,
-  "einzel": 4,
+  "meldungen": [
+   "Kalibrierung: im Band 60-69 Prozent behaupte ich 64,4, es trat in 54 Prozent ein (50 Aussagen)."
+  ],
+  "fehler": 38,
+  "einzel": 36,
   "neueLehren": 0,
   "muster": 0,
   "gegen": 0
@@ -17,24 +19,44 @@
  "befoerdert": [],
  "fehlerarten": {
   "spiel-ueberraschung": {
-   "anzahl": 19,
+   "anzahl": 33,
    "status": "kandidat",
-   "rueckfaelle": 0
+   "rueckfaelle": 0,
+   "geprueft": 2022,
+   "z": 1.95,
+   "urteil": "nicht bestaetigt"
   },
   "spiel-sicher-falsch": {
-   "anzahl": 22,
+   "anzahl": 36,
    "status": "kandidat",
-   "rueckfaelle": 0
+   "rueckfaelle": 0,
+   "geprueft": 916,
+   "z": -1.77,
+   "urteil": "nicht bestaetigt"
   },
   "kalibrierung-band-abweicht": {
-   "anzahl": 1,
+   "anzahl": 2,
    "status": "kandidat",
-   "rueckfaelle": 0
+   "rueckfaelle": 0,
+   "geprueft": 458,
+   "z": -2.69,
+   "urteil": "nicht bestaetigt"
   },
   "ergebnis-nicht-zuordenbar": {
-   "anzahl": 31,
+   "anzahl": 32,
    "status": "gilt",
-   "rueckfaelle": 2
+   "rueckfaelle": 3,
+   "geprueft": 0,
+   "z": null,
+   "urteil": null
+  },
+  "spiel-tore-daneben": {
+   "anzahl": 8,
+   "status": "kandidat",
+   "rueckfaelle": 0,
+   "geprueft": 0,
+   "z": null,
+   "urteil": null
   }
  },
  "lehrenAusSpielen": []

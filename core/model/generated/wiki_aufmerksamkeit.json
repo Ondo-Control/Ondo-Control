@@ -2,17 +2,37 @@
  "schema": 1,
  "sammeln": {
   "mannschaften": 399,
-  "titelNeu": 0,
-  "ohneTitel": 279,
+  "zugeordnet": 367,
+  "ohneTitel": 32,
+  "mehrdeutig": 10,
   "ohneVerlauf": 0,
-  "fehler": 0
+  "fehler": 0,
+  "wikidataFehler": []
  },
  "auswertung": {
-  "zugeordnet": 8579,
-  "abdeckung": 0.24,
-  "versuche": [],
-  "gewaehlt": [],
-  "grund": "nur 8579 Spiele zugeordnet (24 % im Zeitraum); verlangt 1500 und 60 %"
+  "zugeordnet": 30027,
+  "abdeckung": 0.84,
+  "versuche": [
+   {
+    "entscheidung": "abgelehnt",
+    "z": 1.5,
+    "vorsprung": 0.000724,
+    "standardfehler": 0.00048353,
+    "huerde": 3.47,
+    "spiele": 5256,
+    "name": "dq_wiki_stand"
+   },
+   {
+    "entscheidung": "abgelehnt",
+    "z": -0.44,
+    "vorsprung": -0.000091,
+    "standardfehler": 0.00020927,
+    "huerde": 3.47,
+    "spiele": 5256,
+    "name": "dq_wiki_stoss"
+   }
+  ],
+  "gewaehlt": []
  },
- "text": "Wikipedia-Aufmerksamkeit (CC0): 120 von 399 Mannschaften mit Aufrufen (279 ohne sicheren Artikel, 0 Abruffehler). Nicht ausgewertet: nur 8579 Spiele zugeordnet (24 % im Zeitraum); verlangt 1500 und 60 %."
+ "text": "Wikipedia-Aufmerksamkeit (CC0): 367 von 399 Mannschaften mit Aufrufen (32 ohne sicheren Artikel, davon 10 mehrdeutig; 0 Abruffehler). dq_wiki_stand: abgelehnt (z 1.5); dq_wiki_stoss: abgelehnt (z -0.44)."
 }

@@ -175,19 +175,61 @@
   "public domain"
  ],
  "suche": {
-  "hinweise": 22,
-  "brauchbar": 12,
+  "hinweise": 36,
+  "brauchbar": 26,
   "kandidaten": [
    {
-    "name": "serayd61/football-predictions-open-data",
-    "quelle": "https://github.com/serayd61/football-predictions-open-data",
-    "lizenz": "CC-BY-4.0",
+    "name": "O'ZBEKISTON SPORT ILMIDA RAQAMLI TEXNOLOGIYALARNI RIVOJLANTIRISH ISTIQBOLLARI",
+    "quelle": "https://zenodo.org/records/18437829",
+    "lizenz": "cc-by-4.0",
     "lizenzSeite": "auf der Seite bestaetigt"
    },
    {
-    "name": "talben1975-bot/punditrival-ai-vs-bookmakers",
-    "quelle": "https://github.com/talben1975-bot/punditrival-ai-vs-bookmakers",
-    "lizenz": "CC-BY-4.0",
+    "name": "INDIVIDUAL SELECTION OF THE POSITION OF A YOUNG FOOTBALL PLAYER BASED ON A SYSTEMIC ASSESSMENT OF MORPHOMETRY, PSYCHOTYPE AND FUNCTIONAL -METABOLIC INDICATORS",
+    "quelle": "https://zenodo.org/records/19018240",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "COMPARATIVE ANALYSIS OF THE ANTHROPOMETRIC PROFILE OF ADOLESCENT ATHLETES",
+    "quelle": "https://zenodo.org/records/19204978",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "SLD: Sports Leagues Dataset",
+    "quelle": "https://zenodo.org/records/3256432",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "IMPROVING THE METHODOLOGY OF APPLYING MODERN TRAINING METHODS TO ENHANCE FOOTBALL PLAYERS' SPECIFIC PHYSICAL PREPARATION",
+    "quelle": "https://zenodo.org/records/24985346",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "DISTRIBUTION OF TRAINING LOADS IN THE ANNUAL CYCLE OF FOOTBALL PLAYERS",
+    "quelle": "https://zenodo.org/records/18752291",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "SEMANTIC-FUNCTIONAL FIELDS, STYLISTIC-SEMANTIC DEVICES AND DISCURSIVE DYNAMICS IN ENGLISH AND UZBEK FOOTBALL COMMENTARY: A CONTRASTIVE STUDY",
+    "quelle": "https://zenodo.org/records/22943281",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "PEDAGOGICAL DIAGNOSTIC CRITERIA FOR ASSESSING THE TECHNICAL PREPAREDNESS OF FIRST LEAGUE FOOTBALL PLAYERS THROUGH TRAINING EQUIPMENT",
+    "quelle": "https://zenodo.org/records/20103388",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "THE EFFECTIVENESS OF MODERN TRAINING METHODS IN DEVELOPING THE PHYSICAL FITNESS OF YOUNG FOOTBALLERS",
+    "quelle": "https://zenodo.org/records/21382969",
+    "lizenz": "cc-by-4.0",
     "lizenzSeite": "auf der Seite bestaetigt"
    },
    {
@@ -197,9 +239,63 @@
     "lizenzSeite": "auf der Seite bestaetigt"
    },
    {
-    "name": "THE EFFECTIVENESS OF MODERN TRAINING METHODS IN DEVELOPING THE PHYSICAL FITNESS OF YOUNG FOOTBALLERS",
-    "quelle": "https://zenodo.org/records/21382969",
+    "name": "mominullptr/FIFA-World-Cup-2026-Dataset",
+    "quelle": "https://github.com/mominullptr/FIFA-World-Cup-2026-Dataset",
+    "lizenz": "CC0-1.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "Carbon ledgers and the metrics of just transition in South Asia, 1990–2024",
+    "quelle": "https://zenodo.org/records/20287457",
     "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "EFFECTIVE METHODS OF DEVELOPING PHYSICAL FITNESS IN THE PROCESS OF FOOTBALL TRAINING",
+    "quelle": "https://zenodo.org/records/19441890",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "Towards a Comprehensive Ontology and Dataset for Football Players",
+    "quelle": "https://zenodo.org/records/11202585",
+    "lizenz": "cc-zero",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "Estadísticas fútbol",
+    "quelle": "https://zenodo.org/records/7604034",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "Dataset and Statistical Analysis Results Using SPSS",
+    "quelle": "https://zenodo.org/records/14518979",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "Cheltenham Town Association Football Club: 1989–2026",
+    "quelle": "https://zenodo.org/records/19994838",
+    "lizenz": "cc-zero",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "serayd61/football-predictions-open-data",
+    "quelle": "https://github.com/serayd61/football-predictions-open-data",
+    "lizenz": "CC-BY-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "jgib645/MUFC-Historical-Dataset",
+    "quelle": "https://github.com/jgib645/MUFC-Historical-Dataset",
+    "lizenz": "CC-BY-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "talben1975-bot/punditrival-ai-vs-bookmakers",
+    "quelle": "https://github.com/talben1975-bot/punditrival-ai-vs-bookmakers",
+    "lizenz": "CC-BY-4.0",
     "lizenzSeite": "auf der Seite bestaetigt"
    },
    {
@@ -221,37 +317,25 @@
     "lizenzSeite": "auf der Seite bestaetigt"
    },
    {
-    "name": "O'ZBEKISTON SPORT ILMIDA RAQAMLI TEXNOLOGIYALARNI RIVOJLANTIRISH ISTIQBOLLARI",
-    "quelle": "https://zenodo.org/records/18437829",
-    "lizenz": "cc-by-4.0",
-    "lizenzSeite": "auf der Seite bestaetigt"
-   },
-   {
-    "name": "IMPROVING THE METHODOLOGY OF APPLYING MODERN TRAINING METHODS TO ENHANCE FOOTBALL PLAYERS' SPECIFIC PHYSICAL PREPARATION",
-    "quelle": "https://zenodo.org/records/24985346",
-    "lizenz": "cc-by-4.0",
-    "lizenzSeite": "auf der Seite bestaetigt"
-   },
-   {
     "name": "La Liga Stats 2021",
     "quelle": "https://zenodo.org/records/5636156",
     "lizenz": "cc-by-4.0",
     "lizenzSeite": "auf der Seite bestaetigt"
    },
    {
-    "name": "YOSH FUTBOLCHILARNING HARAKAT KOORDINATSIYASINI MAXSUS MASHQLAR YORDAMIDA RIVOJLANTIRISH SAMARADORLIGI",
-    "quelle": "https://zenodo.org/records/24392944",
+    "name": "ENHANCING INDIVIDUAL TACTICAL PERFORMANCE IN YOUNG FOOTBALL PLAYERS THROUGH GAME-BASED TRAINING METHODS",
+    "quelle": "https://zenodo.org/records/25103077",
     "lizenz": "cc-by-4.0",
     "lizenzSeite": "auf der Seite bestaetigt"
    },
    {
-    "name": "TECHNOLOGY FOR DEVELOPING THE ACCURACY AND SPEED OF TECHNICAL ACTIONS IN FIRST LEAGUE FOOTBALL PLAYERS THROUGH SIMULATOR-BASED EXERCISES",
-    "quelle": "https://zenodo.org/records/20108711",
+    "name": "DIGITAL MONITORING AND VIDEO-BASED FEEDBACK IN THE INDIVIDUALIZATION OF FOOTBALL TRAINING",
+    "quelle": "https://zenodo.org/records/25102475",
     "lizenz": "cc-by-4.0",
     "lizenzSeite": "auf der Seite bestaetigt"
    }
   ]
  },
  "aufgenommen": [],
- "text": "Meine 33 Kriterien stuetzen sich auf 22 verschiedene Quellenangaben; 3 haben keine freie erlaubte Quelle, 8 sind noch offen. Die Suche hat 22 Hinweise gefunden (12 mit passender Lizenz); 0 Merkmal(e) aus gefundenen Daten sind aufgenommen. Erlaubt sind nur Lizenzen: cc0, cc by 4 0, odc by, pddl, public domain."
+ "text": "Meine 33 Kriterien stuetzen sich auf 22 verschiedene Quellenangaben; 3 haben keine freie erlaubte Quelle, 8 sind noch offen. Die Suche hat 36 Hinweise gefunden (26 mit passender Lizenz); 0 Merkmal(e) aus gefundenen Daten sind aufgenommen. Erlaubt sind nur Lizenzen: cc0, cc by 4 0, odc by, pddl, public domain."
 }
