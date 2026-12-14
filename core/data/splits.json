@@ -1,21 +1,68 @@
 {
- "hinweis": "Eingefrorene zeitliche Aufteilung des Ondo Core (Backlog-Punkt 94), festgelegt am 14.11.2026, BEVOR irgendein Modell ausgewertet wurde. Je Liga: lernen = alle vollstaendigen Saisons bis einschliesslich lernenBis; pruefen = eine Saison zur Modellwahl; holdout = eine Saison fuer den einmaligen Abschlusstest, sie darf NIE zum Lernen oder zur Modellwahl benutzt werden. Regel bei der Festlegung: die drei juengsten vollstaendigen Saisons der Liga. Alles nach dem Holdout ist 'spaeter' (nur fortlaufende Vorhersage). Diese Datei wird vom Bauen nur geprueft, nie veraendert. Eine Aenderung ist eine bewusste Entscheidung mit Eintrag im Backlog - sonst waere der Abschlusstest wertlos.",
- "festgelegt": "2026-11-14",
+ "hinweis": "Zeitliche Aufteilung des Ondo Core, Fassung 2 (14.12.2026, Ondos Ja). Fassung 1 vom 14.11.2026 hatte je Liga eine Holdout-Saison fuer einen einmaligen Abschlusstest; dieser Test ist am 14.-21.11.2026 gelaufen. Danach blieben die Holdout-Saisons und alles danach (9.324 Spiele von Juli 2024 bis Juli 2026) faelschlich vom Lernen und Pruefen ausgeschlossen - der Core lernte nur bis Mai 2024. Fassung 2: lernen = alle nutzbaren Saisons bis einschliesslich lernenBis; pruefen = die juengste abgeschlossene Saison (Modellwahl, Huerde); alles danach 'spaeter'. Nutzbar = vollstaendig oder mindestens mindestAnteil der Spiele mit Ergebnis. Der echte Endtest sind die versiegelten Spiele ab dem Stichtag in core/model/versiegelt.json; sie werden nie zum Lernen oder zur Wahl benutzt. Fassung 1 der Ligen: {\"de.1\": {\"lernenBis\": \"2022-23\", \"pruefen\": \"2023-24\", \"holdout\": \"2024-25\"}, \"de.2\": {\"lernenBis\": \"2022-23\", \"pruefen\": \"2023-24\", \"holdout\": \"2024-25\"}, \"de.3\": {\"lernenBis\": \"2018-19\", \"pruefen\": \"2019-20\", \"holdout\": \"2020-21\"}, \"en.1\": {\"lernenBis\": \"2022-23\", \"pruefen\": \"2023-24\", \"holdout\": \"2024-25\"}, \"en.2\": {\"lernenBis\": \"2022-23\", \"pruefen\": \"2023-24\", \"holdout\": \"2024-25\"}, \"en.3\": {\"lernenBis\": \"2018-19\", \"pruefen\": \"2020-21\", \"holdout\": \"2024-25\"}, \"en.4\": {\"lernenBis\": \"2018-19\", \"pruefen\": \"2020-21\", \"holdout\": \"2024-25\"}, \"es.1\": {\"lernenBis\": \"2021-22\", \"pruefen\": \"2022-23\", \"holdout\": \"2023-24\"}, \"es.2\": {\"lernenBis\": \"2018-19\", \"pruefen\": \"2019-20\", \"holdout\": \"2020-21\"}, \"fr.1\": {\"lernenBis\": \"2022-23\", \"pruefen\": \"2023-24\", \"holdout\": \"2024-25\"}, \"fr.2\": {\"lernenBis\": \"2018-19\", \"pruefen\": \"2020-21\", \"holdout\": \"2024-25\"}, \"it.1\": {\"lernenBis\": \"2021-22\", \"pruefen\": \"2022-23\", \"holdout\": \"2023-24\"}, \"it.2\": {\"lernenBis\": \"2018-19\", \"pruefen\": \"2019-20\", \"holdout\": \"2020-21\"}, \"nl.1\": {\"lernenBis\": \"2022-23\", \"pruefen\": \"2023-24\", \"holdout\": \"2024-25\"}, \"pt.1\": {\"lernenBis\": \"2022-23\", \"pruefen\": \"2023-24\", \"holdout\": \"2024-25\"}} Ligen, deren Saison 2025-26 in den Quellen zu luckenhaft ist (unter 90 % Ergebnisse), pruefen mit der juengsten nutzbaren Saison.",
+ "festgelegt": "2026-12-14",
+ "version": 2,
+ "mindestAnteil": 0.9,
  "ligen": {
-  "de.1": {"lernenBis": "2022-23", "pruefen": "2023-24", "holdout": "2024-25"},
-  "de.2": {"lernenBis": "2022-23", "pruefen": "2023-24", "holdout": "2024-25"},
-  "de.3": {"lernenBis": "2018-19", "pruefen": "2019-20", "holdout": "2020-21"},
-  "en.1": {"lernenBis": "2022-23", "pruefen": "2023-24", "holdout": "2024-25"},
-  "en.2": {"lernenBis": "2022-23", "pruefen": "2023-24", "holdout": "2024-25"},
-  "en.3": {"lernenBis": "2018-19", "pruefen": "2020-21", "holdout": "2024-25"},
-  "en.4": {"lernenBis": "2018-19", "pruefen": "2020-21", "holdout": "2024-25"},
-  "es.1": {"lernenBis": "2021-22", "pruefen": "2022-23", "holdout": "2023-24"},
-  "es.2": {"lernenBis": "2018-19", "pruefen": "2019-20", "holdout": "2020-21"},
-  "fr.1": {"lernenBis": "2022-23", "pruefen": "2023-24", "holdout": "2024-25"},
-  "fr.2": {"lernenBis": "2018-19", "pruefen": "2020-21", "holdout": "2024-25"},
-  "it.1": {"lernenBis": "2021-22", "pruefen": "2022-23", "holdout": "2023-24"},
-  "it.2": {"lernenBis": "2018-19", "pruefen": "2019-20", "holdout": "2020-21"},
-  "nl.1": {"lernenBis": "2022-23", "pruefen": "2023-24", "holdout": "2024-25"},
-  "pt.1": {"lernenBis": "2022-23", "pruefen": "2023-24", "holdout": "2024-25"}
+  "de.1": {
+   "lernenBis": "2024-25",
+   "pruefen": "2025-26"
+  },
+  "de.2": {
+   "lernenBis": "2023-24",
+   "pruefen": "2024-25"
+  },
+  "de.3": {
+   "lernenBis": "2019-20",
+   "pruefen": "2020-21"
+  },
+  "en.1": {
+   "lernenBis": "2024-25",
+   "pruefen": "2025-26"
+  },
+  "en.2": {
+   "lernenBis": "2024-25",
+   "pruefen": "2025-26"
+  },
+  "en.3": {
+   "lernenBis": "2023-24",
+   "pruefen": "2024-25"
+  },
+  "en.4": {
+   "lernenBis": "2023-24",
+   "pruefen": "2024-25"
+  },
+  "es.1": {
+   "lernenBis": "2024-25",
+   "pruefen": "2025-26"
+  },
+  "es.2": {
+   "lernenBis": "2023-24",
+   "pruefen": "2024-25"
+  },
+  "fr.1": {
+   "lernenBis": "2024-25",
+   "pruefen": "2025-26"
+  },
+  "fr.2": {
+   "lernenBis": "2023-24",
+   "pruefen": "2024-25"
+  },
+  "it.1": {
+   "lernenBis": "2024-25",
+   "pruefen": "2025-26"
+  },
+  "it.2": {
+   "lernenBis": "2023-24",
+   "pruefen": "2024-25"
+  },
+  "nl.1": {
+   "lernenBis": "2024-25",
+   "pruefen": "2025-26"
+  },
+  "pt.1": {
+   "lernenBis": "2024-25",
+   "pruefen": "2025-26"
+  }
  }
 }

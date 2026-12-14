@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "stand": "2026-12-13",
- "kandidat": "K6",
+ "kandidat": "K2",
  "regel": {
   "mindestSpieleRunde": 300,
   "einlaufRunden": 12,
@@ -20,16 +20,16 @@
    "frage": "Tippt der aktuelle Lernstand besser als der eine Runde aeltere?",
    "spiele": 63947,
    "differenz": 0.0031,
-   "unten": 0.0024,
+   "unten": 0.0023,
    "oben": 0.0039,
    "urteil": "belegt"
   },
   "gegenGrundquote": {
    "m1x2": {
     "spiele": 63947,
-    "differenz": 0.0493,
-    "unten": 0.0468,
-    "oben": 0.0517,
+    "differenz": 0.0487,
+    "unten": 0.0462,
+    "oben": 0.0511,
     "urteil": "belegt"
    },
    "tore": {
@@ -41,9 +41,9 @@
    },
    "btts": {
     "spiele": 63947,
-    "differenz": -0.0009,
-    "unten": -0.0021,
-    "oben": 0.0003,
+    "differenz": -0.0015,
+    "unten": -0.0027,
+    "oben": -0.0003,
     "urteil": "nicht_belegt"
    }
   },
@@ -69,9 +69,9 @@
    "bis": "2010-09",
    "spiele": 438,
    "logLoss1x2": {
-    "lernstand": 1.0833,
+    "lernstand": 1.0869,
     "voriger": null,
-    "laufend": 1.0795,
+    "laufend": 1.083,
     "grundquote": 1.0847
    }
   },
@@ -83,9 +83,9 @@
    "bis": "2010-11",
    "spiele": 496,
    "logLoss1x2": {
-    "lernstand": 1.0653,
-    "voriger": 1.0723,
-    "laufend": 1.0728,
+    "lernstand": 1.0645,
+    "voriger": 1.0715,
+    "laufend": 1.0719,
     "grundquote": 1.0785
    }
   },
@@ -97,9 +97,9 @@
    "bis": "2011-01",
    "spiele": 418,
    "logLoss1x2": {
-    "lernstand": 1.0455,
-    "voriger": 1.0452,
-    "laufend": 1.0474,
+    "lernstand": 1.0448,
+    "voriger": 1.0441,
+    "laufend": 1.0466,
     "grundquote": 1.0659
    }
   },
@@ -111,9 +111,9 @@
    "bis": "2011-03",
    "spiele": 562,
    "logLoss1x2": {
-    "lernstand": 1.05,
-    "voriger": 1.0638,
-    "laufend": 1.0443,
+    "lernstand": 1.051,
+    "voriger": 1.0646,
+    "laufend": 1.0451,
     "grundquote": 1.0724
    }
   },
@@ -125,9 +125,9 @@
    "bis": "2011-04",
    "spiele": 336,
    "logLoss1x2": {
-    "lernstand": 1.0246,
-    "voriger": 1.0395,
-    "laufend": 1.0251,
+    "lernstand": 1.0277,
+    "voriger": 1.0428,
+    "laufend": 1.0284,
     "grundquote": 1.0677
    }
   },
@@ -139,9 +139,9 @@
    "bis": "2011-08",
    "spiele": 336,
    "logLoss1x2": {
-    "lernstand": 1.0728,
-    "voriger": 1.0755,
-    "laufend": 1.0723,
+    "lernstand": 1.0716,
+    "voriger": 1.074,
+    "laufend": 1.0711,
     "grundquote": 1.0916
    }
   },
@@ -153,9 +153,9 @@
    "bis": "2011-10",
    "spiele": 502,
    "logLoss1x2": {
-    "lernstand": 1.0521,
-    "voriger": 1.063,
-    "laufend": 1.041,
+    "lernstand": 1.051,
+    "voriger": 1.0617,
+    "laufend": 1.0404,
     "grundquote": 1.0712
    }
   },
@@ -167,9 +167,9 @@
    "bis": "2011-12",
    "spiele": 430,
    "logLoss1x2": {
-    "lernstand": 1.0393,
-    "voriger": 1.0438,
-    "laufend": 1.0345,
+    "lernstand": 1.0412,
+    "voriger": 1.045,
+    "laufend": 1.0364,
     "grundquote": 1.0854
    }
   },
@@ -181,9 +181,9 @@
    "bis": "2012-02",
    "spiele": 448,
    "logLoss1x2": {
-    "lernstand": 1.0155,
-    "voriger": 1.017,
-    "laufend": 1.0162,
+    "lernstand": 1.0152,
+    "voriger": 1.0175,
+    "laufend": 1.0157,
     "grundquote": 1.0684
    }
   },
@@ -195,9 +195,9 @@
    "bis": "2012-03",
    "spiele": 364,
    "logLoss1x2": {
-    "lernstand": 1.0712,
-    "voriger": 1.0748,
-    "laufend": 1.0607,
+    "lernstand": 1.0737,
+    "voriger": 1.0774,
+    "laufend": 1.0632,
     "grundquote": 1.0807
    }
   },
@@ -209,9 +209,9 @@
    "bis": "2012-05",
    "spiele": 354,
    "logLoss1x2": {
-    "lernstand": 0.9935,
-    "voriger": 0.9992,
-    "laufend": 0.9877,
+    "lernstand": 0.9967,
+    "voriger": 1.0027,
+    "laufend": 0.9911,
     "grundquote": 1.0736
    }
   },
@@ -223,9 +223,9 @@
    "bis": "2012-09",
    "spiele": 628,
    "logLoss1x2": {
-    "lernstand": 1.0547,
-    "voriger": 1.0547,
-    "laufend": 1.0423,
+    "lernstand": 1.0548,
+    "voriger": 1.0545,
+    "laufend": 1.0427,
     "grundquote": 1.0665
    }
   },
@@ -237,9 +237,9 @@
    "bis": "2012-10",
    "spiele": 365,
    "logLoss1x2": {
-    "lernstand": 1.0497,
-    "voriger": 1.0567,
-    "laufend": 1.0479,
+    "lernstand": 1.0494,
+    "voriger": 1.056,
+    "laufend": 1.0477,
     "grundquote": 1.0703
    }
   },
@@ -251,9 +251,9 @@
    "bis": "2012-11",
    "spiele": 422,
    "logLoss1x2": {
-    "lernstand": 1.0582,
-    "voriger": 1.0547,
-    "laufend": 1.0605,
+    "lernstand": 1.0597,
+    "voriger": 1.0563,
+    "laufend": 1.0619,
     "grundquote": 1.0824
    }
   },
@@ -266,8 +266,8 @@
    "spiele": 364,
    "logLoss1x2": {
     "lernstand": 1.0554,
-    "voriger": 1.0686,
-    "laufend": 1.0509,
+    "voriger": 1.0683,
+    "laufend": 1.051,
     "grundquote": 1.1004
    }
   },
@@ -279,9 +279,9 @@
    "bis": "2013-02",
    "spiele": 673,
    "logLoss1x2": {
-    "lernstand": 1.051,
-    "voriger": 1.0526,
-    "laufend": 1.0451,
+    "lernstand": 1.0516,
+    "voriger": 1.053,
+    "laufend": 1.0454,
     "grundquote": 1.0624
    }
   },
@@ -293,9 +293,9 @@
    "bis": "2013-03",
    "spiele": 407,
    "logLoss1x2": {
-    "lernstand": 1.0494,
-    "voriger": 1.0587,
-    "laufend": 1.0522,
+    "lernstand": 1.0495,
+    "voriger": 1.0595,
+    "laufend": 1.0523,
     "grundquote": 1.0778
    }
   },
@@ -307,9 +307,9 @@
    "bis": "2013-04",
    "spiele": 416,
    "logLoss1x2": {
-    "lernstand": 1.0349,
-    "voriger": 1.0468,
-    "laufend": 1.0331,
+    "lernstand": 1.0362,
+    "voriger": 1.048,
+    "laufend": 1.0343,
     "grundquote": 1.0671
    }
   },
@@ -321,9 +321,9 @@
    "bis": "2013-08",
    "spiele": 588,
    "logLoss1x2": {
-    "lernstand": 1.0231,
-    "voriger": 1.0274,
-    "laufend": 1.024,
+    "lernstand": 1.0238,
+    "voriger": 1.0281,
+    "laufend": 1.0248,
     "grundquote": 1.0682
    }
   },
@@ -335,9 +335,9 @@
    "bis": "2013-09",
    "spiele": 436,
    "logLoss1x2": {
-    "lernstand": 1.0161,
-    "voriger": 1.0357,
-    "laufend": 1.01,
+    "lernstand": 1.0168,
+    "voriger": 1.036,
+    "laufend": 1.0109,
     "grundquote": 1.0669
    }
   },
@@ -349,9 +349,9 @@
    "bis": "2013-10",
    "spiele": 417,
    "logLoss1x2": {
-    "lernstand": 1.0537,
-    "voriger": 1.0582,
-    "laufend": 1.0566,
+    "lernstand": 1.055,
+    "voriger": 1.0595,
+    "laufend": 1.0578,
     "grundquote": 1.0777
    }
   },
@@ -363,9 +363,9 @@
    "bis": "2013-11",
    "spiele": 439,
    "logLoss1x2": {
-    "lernstand": 1.0548,
-    "voriger": 1.058,
-    "laufend": 1.0532,
+    "lernstand": 1.0542,
+    "voriger": 1.0576,
+    "laufend": 1.0527,
     "grundquote": 1.0743
    }
   },
@@ -377,9 +377,9 @@
    "bis": "2013-12",
    "spiele": 452,
    "logLoss1x2": {
-    "lernstand": 1.0526,
-    "voriger": 1.0602,
-    "laufend": 1.054,
+    "lernstand": 1.0546,
+    "voriger": 1.0623,
+    "laufend": 1.056,
     "grundquote": 1.0971
    }
   },
@@ -391,9 +391,9 @@
    "bis": "2014-01",
    "spiele": 344,
    "logLoss1x2": {
-    "lernstand": 1.0142,
-    "voriger": 1.0145,
-    "laufend": 1.01,
+    "lernstand": 1.0167,
+    "voriger": 1.0169,
+    "laufend": 1.0127,
     "grundquote": 1.0791
    }
   },
@@ -405,9 +405,9 @@
    "bis": "2014-02",
    "spiele": 438,
    "logLoss1x2": {
-    "lernstand": 1.0451,
-    "voriger": 1.0414,
-    "laufend": 1.0486,
+    "lernstand": 1.0471,
+    "voriger": 1.0434,
+    "laufend": 1.0503,
     "grundquote": 1.0808
    }
   },
@@ -419,9 +419,9 @@
    "bis": "2014-03",
    "spiele": 655,
    "logLoss1x2": {
-    "lernstand": 1.0394,
-    "voriger": 1.0345,
-    "laufend": 1.0393,
+    "lernstand": 1.0409,
+    "voriger": 1.0365,
+    "laufend": 1.0407,
     "grundquote": 1.0792
    }
   },
@@ -433,9 +433,9 @@
    "bis": "2014-04",
    "spiele": 490,
    "logLoss1x2": {
-    "lernstand": 1.0072,
-    "voriger": 1.0088,
-    "laufend": 1.0064,
+    "lernstand": 1.0032,
+    "voriger": 1.005,
+    "laufend": 1.0025,
     "grundquote": 1.0623
    }
   },
@@ -447,9 +447,9 @@
    "bis": "2014-07",
    "spiele": 298,
    "logLoss1x2": {
-    "lernstand": 1.0204,
-    "voriger": 1.0268,
-    "laufend": 1.0124,
+    "lernstand": 1.0188,
+    "voriger": 1.0248,
+    "laufend": 1.0112,
     "grundquote": 1.0633
    }
   },
@@ -461,9 +461,9 @@
    "bis": "2014-08",
    "spiele": 473,
    "logLoss1x2": {
-    "lernstand": 1.0818,
-    "voriger": 1.0791,
-    "laufend": 1.0844,
+    "lernstand": 1.0855,
+    "voriger": 1.0827,
+    "laufend": 1.0879,
     "grundquote": 1.1043
    }
   },
@@ -475,9 +475,9 @@
    "bis": "2014-09",
    "spiele": 588,
    "logLoss1x2": {
-    "lernstand": 1.0437,
-    "voriger": 1.0435,
-    "laufend": 1.041,
+    "lernstand": 1.0454,
+    "voriger": 1.0454,
+    "laufend": 1.0428,
     "grundquote": 1.0753
    }
   },
@@ -489,9 +489,9 @@
    "bis": "2014-10",
    "spiele": 530,
    "logLoss1x2": {
-    "lernstand": 1.0336,
-    "voriger": 1.0378,
-    "laufend": 1.0284,
+    "lernstand": 1.0351,
+    "voriger": 1.0393,
+    "laufend": 1.03,
     "grundquote": 1.0586
    }
   },
@@ -503,9 +503,9 @@
    "bis": "2014-11",
    "spiele": 555,
    "logLoss1x2": {
-    "lernstand": 1.0377,
-    "voriger": 1.0401,
-    "laufend": 1.0372,
+    "lernstand": 1.0389,
+    "voriger": 1.0411,
+    "laufend": 1.0384,
     "grundquote": 1.0655
    }
   },
@@ -517,9 +517,9 @@
    "bis": "2014-12",
    "spiele": 530,
    "logLoss1x2": {
-    "lernstand": 1.0319,
-    "voriger": 1.0401,
-    "laufend": 1.0319,
+    "lernstand": 1.0338,
+    "voriger": 1.0421,
+    "laufend": 1.0337,
     "grundquote": 1.0897
    }
   },
@@ -531,9 +531,9 @@
    "bis": "2015-01",
    "spiele": 451,
    "logLoss1x2": {
-    "lernstand": 1.0291,
-    "voriger": 1.0335,
-    "laufend": 1.0309,
+    "lernstand": 1.0312,
+    "voriger": 1.0355,
+    "laufend": 1.0328,
     "grundquote": 1.0769
    }
   },
@@ -545,9 +545,9 @@
    "bis": "2015-02",
    "spiele": 603,
    "logLoss1x2": {
-    "lernstand": 1.0447,
-    "voriger": 1.042,
-    "laufend": 1.0441,
+    "lernstand": 1.0436,
+    "voriger": 1.0411,
+    "laufend": 1.0431,
     "grundquote": 1.0643
    }
   },
@@ -559,9 +559,9 @@
    "bis": "2015-03",
    "spiele": 573,
    "logLoss1x2": {
-    "lernstand": 1.0321,
-    "voriger": 1.0351,
-    "laufend": 1.0305,
+    "lernstand": 1.033,
+    "voriger": 1.0361,
+    "laufend": 1.0314,
     "grundquote": 1.0763
    }
   },
@@ -573,9 +573,9 @@
    "bis": "2015-04",
    "spiele": 679,
    "logLoss1x2": {
-    "lernstand": 0.9997,
-    "voriger": 1.0031,
-    "laufend": 0.9968,
+    "lernstand": 1.0027,
+    "voriger": 1.0063,
+    "laufend": 0.9998,
     "grundquote": 1.071
    }
   },
@@ -587,9 +587,9 @@
    "bis": "2015-05",
    "spiele": 469,
    "logLoss1x2": {
-    "lernstand": 1.0424,
-    "voriger": 1.0363,
-    "laufend": 1.0371,
+    "lernstand": 1.0394,
+    "voriger": 1.0336,
+    "laufend": 1.0344,
     "grundquote": 1.0626
    }
   },
@@ -601,9 +601,9 @@
    "bis": "2015-08",
    "spiele": 514,
    "logLoss1x2": {
-    "lernstand": 1.0816,
-    "voriger": 1.0846,
-    "laufend": 1.0753,
+    "lernstand": 1.0853,
+    "voriger": 1.0878,
+    "laufend": 1.0789,
     "grundquote": 1.1037
    }
   },
@@ -615,9 +615,9 @@
    "bis": "2015-09",
    "spiele": 579,
    "logLoss1x2": {
-    "lernstand": 1.0776,
-    "voriger": 1.0792,
-    "laufend": 1.0739,
+    "lernstand": 1.0789,
+    "voriger": 1.0805,
+    "laufend": 1.0753,
     "grundquote": 1.0836
    }
   },
@@ -629,9 +629,9 @@
    "bis": "2015-10",
    "spiele": 608,
    "logLoss1x2": {
-    "lernstand": 1.0417,
-    "voriger": 1.0409,
-    "laufend": 1.0398,
+    "lernstand": 1.0423,
+    "voriger": 1.0414,
+    "laufend": 1.0405,
     "grundquote": 1.0692
    }
   },
@@ -643,9 +643,9 @@
    "bis": "2015-11",
    "spiele": 501,
    "logLoss1x2": {
-    "lernstand": 1.0407,
-    "voriger": 1.0505,
-    "laufend": 1.0443,
+    "lernstand": 1.0418,
+    "voriger": 1.0513,
+    "laufend": 1.0452,
     "grundquote": 1.0657
    }
   },
@@ -657,9 +657,9 @@
    "bis": "2015-12",
    "spiele": 526,
    "logLoss1x2": {
-    "lernstand": 1.0358,
-    "voriger": 1.0431,
-    "laufend": 1.0346,
+    "lernstand": 1.0374,
+    "voriger": 1.0445,
+    "laufend": 1.0362,
     "grundquote": 1.0795
    }
   },
@@ -671,7 +671,7 @@
    "bis": "2016-01",
    "spiele": 503,
    "logLoss1x2": {
-    "lernstand": 1.0432,
+    "lernstand": 1.0431,
     "voriger": 1.0481,
     "laufend": 1.0435,
     "grundquote": 1.0758
@@ -685,9 +685,9 @@
    "bis": "2016-02",
    "spiele": 608,
    "logLoss1x2": {
-    "lernstand": 1.0208,
-    "voriger": 1.0271,
-    "laufend": 1.021,
+    "lernstand": 1.0239,
+    "voriger": 1.03,
+    "laufend": 1.0239,
     "grundquote": 1.0813
    }
   },
@@ -699,9 +699,9 @@
    "bis": "2016-03",
    "spiele": 576,
    "logLoss1x2": {
-    "lernstand": 1.0674,
-    "voriger": 1.0681,
-    "laufend": 1.0642,
+    "lernstand": 1.069,
+    "voriger": 1.07,
+    "laufend": 1.0658,
     "grundquote": 1.0894
    }
   },
@@ -713,9 +713,9 @@
    "bis": "2016-04",
    "spiele": 738,
    "logLoss1x2": {
-    "lernstand": 1.0114,
-    "voriger": 1.0129,
-    "laufend": 1.0092,
+    "lernstand": 1.0116,
+    "voriger": 1.0131,
+    "laufend": 1.0096,
     "grundquote": 1.0728
    }
   },
@@ -727,9 +727,9 @@
    "bis": "2016-05",
    "spiele": 319,
    "logLoss1x2": {
-    "lernstand": 0.9975,
-    "voriger": 0.9939,
-    "laufend": 0.9953,
+    "lernstand": 0.9933,
+    "voriger": 0.9895,
+    "laufend": 0.9912,
     "grundquote": 1.0421
    }
   },
@@ -741,9 +741,9 @@
    "bis": "2016-09",
    "spiele": 709,
    "logLoss1x2": {
-    "lernstand": 1.0411,
-    "voriger": 1.0362,
-    "laufend": 1.0356,
+    "lernstand": 1.0439,
+    "voriger": 1.0388,
+    "laufend": 1.0383,
     "grundquote": 1.061
    }
   },
@@ -755,9 +755,9 @@
    "bis": "2016-10",
    "spiele": 425,
    "logLoss1x2": {
-    "lernstand": 1.0352,
-    "voriger": 1.0354,
-    "laufend": 1.0296,
+    "lernstand": 1.0372,
+    "voriger": 1.0377,
+    "laufend": 1.0318,
     "grundquote": 1.0659
    }
   },
@@ -769,9 +769,9 @@
    "bis": "2016-11",
    "spiele": 340,
    "logLoss1x2": {
-    "lernstand": 1.0119,
-    "voriger": 1.0326,
-    "laufend": 1.0137,
+    "lernstand": 1.015,
+    "voriger": 1.0353,
+    "laufend": 1.0167,
     "grundquote": 1.0587
    }
   },
@@ -783,9 +783,9 @@
    "bis": "2016-12",
    "spiele": 366,
    "logLoss1x2": {
-    "lernstand": 0.9881,
-    "voriger": 0.9941,
-    "laufend": 0.9896,
+    "lernstand": 0.9879,
+    "voriger": 0.9938,
+    "laufend": 0.9893,
     "grundquote": 1.028
    }
   },
@@ -797,9 +797,9 @@
    "bis": "2017-02",
    "spiele": 707,
    "logLoss1x2": {
-    "lernstand": 1.0036,
-    "voriger": 1.0008,
-    "laufend": 1.0041,
+    "lernstand": 1.0043,
+    "voriger": 1.0015,
+    "laufend": 1.0045,
     "grundquote": 1.0613
    }
   },
@@ -811,9 +811,9 @@
    "bis": "2017-03",
    "spiele": 365,
    "logLoss1x2": {
-    "lernstand": 1.0105,
-    "voriger": 1.0112,
-    "laufend": 1.0086,
+    "lernstand": 1.0119,
+    "voriger": 1.0128,
+    "laufend": 1.01,
     "grundquote": 1.0725
    }
   },
@@ -825,9 +825,9 @@
    "bis": "2017-04",
    "spiele": 556,
    "logLoss1x2": {
-    "lernstand": 1.0027,
-    "voriger": 1.0065,
-    "laufend": 0.9992,
+    "lernstand": 1.0024,
+    "voriger": 1.0062,
+    "laufend": 0.9989,
     "grundquote": 1.0654
    }
   },
@@ -839,9 +839,9 @@
    "bis": "2017-05",
    "spiele": 337,
    "logLoss1x2": {
-    "lernstand": 0.9877,
-    "voriger": 0.9853,
-    "laufend": 0.9844,
+    "lernstand": 0.9876,
+    "voriger": 0.9852,
+    "laufend": 0.9845,
     "grundquote": 1.0627
    }
   },
@@ -853,9 +853,9 @@
    "bis": "2017-08",
    "spiele": 329,
    "logLoss1x2": {
-    "lernstand": 1.0367,
-    "voriger": 1.0401,
-    "laufend": 1.0298,
+    "lernstand": 1.0359,
+    "voriger": 1.0388,
+    "laufend": 1.029,
     "grundquote": 1.0754
    }
   },
@@ -867,9 +867,9 @@
    "bis": "2017-09",
    "spiele": 449,
    "logLoss1x2": {
-    "lernstand": 1.0145,
-    "voriger": 1.0194,
-    "laufend": 1.014,
+    "lernstand": 1.0127,
+    "voriger": 1.0177,
+    "laufend": 1.0123,
     "grundquote": 1.0678
    }
   },
@@ -881,9 +881,9 @@
    "bis": "2017-10",
    "spiele": 393,
    "logLoss1x2": {
-    "lernstand": 1.0022,
-    "voriger": 1.0158,
-    "laufend": 0.9977,
+    "lernstand": 1.0032,
+    "voriger": 1.0166,
+    "laufend": 0.999,
     "grundquote": 1.0567
    }
   },
@@ -895,9 +895,9 @@
    "bis": "2017-11",
    "spiele": 353,
    "logLoss1x2": {
-    "lernstand": 1.0313,
-    "voriger": 1.0372,
-    "laufend": 1.0312,
+    "lernstand": 1.0346,
+    "voriger": 1.0404,
+    "laufend": 1.0346,
     "grundquote": 1.076
    }
   },
@@ -909,9 +909,9 @@
    "bis": "2017-12",
    "spiele": 406,
    "logLoss1x2": {
-    "lernstand": 1.0087,
-    "voriger": 1.0073,
-    "laufend": 1.0052,
+    "lernstand": 1.0121,
+    "voriger": 1.0106,
+    "laufend": 1.0085,
     "grundquote": 1.0674
    }
   },
@@ -923,9 +923,9 @@
    "bis": "2018-01",
    "spiele": 325,
    "logLoss1x2": {
-    "lernstand": 0.9927,
-    "voriger": 1.0001,
-    "laufend": 0.9961,
+    "lernstand": 0.9935,
+    "voriger": 1.0009,
+    "laufend": 0.9968,
     "grundquote": 1.0647
    }
   },
@@ -937,9 +937,9 @@
    "bis": "2018-02",
    "spiele": 404,
    "logLoss1x2": {
-    "lernstand": 1.0119,
-    "voriger": 1.0106,
-    "laufend": 1.0071,
+    "lernstand": 1.012,
+    "voriger": 1.0108,
+    "laufend": 1.0073,
     "grundquote": 1.0626
    }
   },
@@ -951,9 +951,9 @@
    "bis": "2018-03",
    "spiele": 396,
    "logLoss1x2": {
-    "lernstand": 0.974,
-    "voriger": 0.9723,
-    "laufend": 0.9687,
+    "lernstand": 0.9752,
+    "voriger": 0.9738,
+    "laufend": 0.9701,
     "grundquote": 1.0721
    }
   },
@@ -965,9 +965,9 @@
    "bis": "2018-04",
    "spiele": 491,
    "logLoss1x2": {
-    "lernstand": 1.0323,
-    "voriger": 1.0323,
-    "laufend": 1.0252,
+    "lernstand": 1.035,
+    "voriger": 1.0351,
+    "laufend": 1.0279,
     "grundquote": 1.084
    }
   },
@@ -979,9 +979,9 @@
    "bis": "2018-06",
    "spiele": 292,
    "logLoss1x2": {
-    "lernstand": 1.0196,
-    "voriger": 1.0144,
-    "laufend": 1.0174,
+    "lernstand": 1.0161,
+    "voriger": 1.0109,
+    "laufend": 1.014,
     "grundquote": 1.0328
    }
   },
@@ -993,9 +993,9 @@
    "bis": "2018-08",
    "spiele": 521,
    "logLoss1x2": {
-    "lernstand": 1.0721,
-    "voriger": 1.069,
-    "laufend": 1.0659,
+    "lernstand": 1.0734,
+    "voriger": 1.0701,
+    "laufend": 1.0673,
     "grundquote": 1.0821
    }
   },
@@ -1007,9 +1007,9 @@
    "bis": "2018-09",
    "spiele": 678,
    "logLoss1x2": {
-    "lernstand": 1.0567,
-    "voriger": 1.0667,
-    "laufend": 1.0526,
+    "lernstand": 1.0576,
+    "voriger": 1.0674,
+    "laufend": 1.0537,
     "grundquote": 1.084
    }
   },
@@ -1021,9 +1021,9 @@
    "bis": "2018-10",
    "spiele": 570,
    "logLoss1x2": {
-    "lernstand": 1.0343,
-    "voriger": 1.0464,
-    "laufend": 1.0327,
+    "lernstand": 1.0358,
+    "voriger": 1.0476,
+    "laufend": 1.0342,
     "grundquote": 1.0747
    }
   },
@@ -1035,9 +1035,9 @@
    "bis": "2018-11",
    "spiele": 515,
    "logLoss1x2": {
-    "lernstand": 1.0271,
-    "voriger": 1.0384,
-    "laufend": 1.0255,
+    "lernstand": 1.0281,
+    "voriger": 1.0392,
+    "laufend": 1.0266,
     "grundquote": 1.0652
    }
   },
@@ -1049,9 +1049,9 @@
    "bis": "2018-12",
    "spiele": 708,
    "logLoss1x2": {
-    "lernstand": 1.0197,
-    "voriger": 1.0251,
-    "laufend": 1.015,
+    "lernstand": 1.0218,
+    "voriger": 1.0269,
+    "laufend": 1.0172,
     "grundquote": 1.0757
    }
   },
@@ -1063,9 +1063,9 @@
    "bis": "2019-01",
    "spiele": 488,
    "logLoss1x2": {
-    "lernstand": 1.0174,
-    "voriger": 1.0155,
-    "laufend": 1.0205,
+    "lernstand": 1.0175,
+    "voriger": 1.0157,
+    "laufend": 1.0204,
     "grundquote": 1.0716
    }
   },
@@ -1077,9 +1077,9 @@
    "bis": "2019-02",
    "spiele": 641,
    "logLoss1x2": {
-    "lernstand": 1.0259,
-    "voriger": 1.0234,
-    "laufend": 1.0224,
+    "lernstand": 1.0284,
+    "voriger": 1.0259,
+    "laufend": 1.0247,
     "grundquote": 1.0793
    }
   },
@@ -1091,8 +1091,8 @@
    "bis": "2019-03",
    "spiele": 676,
    "logLoss1x2": {
-    "lernstand": 0.9974,
-    "voriger": 1.0039,
+    "lernstand": 0.9973,
+    "voriger": 1.0041,
     "laufend": 0.996,
     "grundquote": 1.0668
    }
@@ -1105,9 +1105,9 @@
    "bis": "2019-04",
    "spiele": 747,
    "logLoss1x2": {
-    "lernstand": 1.0186,
-    "voriger": 1.0231,
-    "laufend": 1.0162,
+    "lernstand": 1.0189,
+    "voriger": 1.0232,
+    "laufend": 1.0166,
     "grundquote": 1.0658
    }
   },
@@ -1119,9 +1119,9 @@
    "bis": "2019-05",
    "spiele": 399,
    "logLoss1x2": {
-    "lernstand": 1.0305,
-    "voriger": 1.0353,
-    "laufend": 1.0301,
+    "lernstand": 1.0295,
+    "voriger": 1.0339,
+    "laufend": 1.0292,
     "grundquote": 1.0505
    }
   },
@@ -1133,9 +1133,9 @@
    "bis": "2019-08",
    "spiele": 788,
    "logLoss1x2": {
-    "lernstand": 1.0525,
-    "voriger": 1.0503,
-    "laufend": 1.0462,
+    "lernstand": 1.0533,
+    "voriger": 1.0508,
+    "laufend": 1.0471,
     "grundquote": 1.0889
    }
   },
@@ -1147,9 +1147,9 @@
    "bis": "2019-09",
    "spiele": 608,
    "logLoss1x2": {
-    "lernstand": 1.0306,
-    "voriger": 1.0365,
-    "laufend": 1.0318,
+    "lernstand": 1.0331,
+    "voriger": 1.039,
+    "laufend": 1.0343,
     "grundquote": 1.0845
    }
   },
@@ -1161,9 +1161,9 @@
    "bis": "2019-10",
    "spiele": 559,
    "logLoss1x2": {
-    "lernstand": 1.0536,
-    "voriger": 1.0534,
-    "laufend": 1.0558,
+    "lernstand": 1.0558,
+    "voriger": 1.0555,
+    "laufend": 1.0579,
     "grundquote": 1.0622
    }
   },
@@ -1175,9 +1175,9 @@
    "bis": "2019-11",
    "spiele": 550,
    "logLoss1x2": {
-    "lernstand": 1.0087,
-    "voriger": 1.0122,
-    "laufend": 1.008,
+    "lernstand": 1.0093,
+    "voriger": 1.0128,
+    "laufend": 1.0086,
     "grundquote": 1.0595
    }
   },
@@ -1189,9 +1189,9 @@
    "bis": "2019-12",
    "spiele": 641,
    "logLoss1x2": {
-    "lernstand": 1.0396,
-    "voriger": 1.0495,
-    "laufend": 1.0407,
+    "lernstand": 1.0408,
+    "voriger": 1.0505,
+    "laufend": 1.0419,
     "grundquote": 1.0727
    }
   },
@@ -1203,9 +1203,9 @@
    "bis": "2020-01",
    "spiele": 506,
    "logLoss1x2": {
-    "lernstand": 1.0451,
-    "voriger": 1.0461,
-    "laufend": 1.0459,
+    "lernstand": 1.0471,
+    "voriger": 1.0481,
+    "laufend": 1.0478,
     "grundquote": 1.0843
    }
   },
@@ -1217,9 +1217,9 @@
    "bis": "2020-02",
    "spiele": 747,
    "logLoss1x2": {
-    "lernstand": 1.0332,
-    "voriger": 1.0377,
-    "laufend": 1.0306,
+    "lernstand": 1.0335,
+    "voriger": 1.0381,
+    "laufend": 1.0309,
     "grundquote": 1.0767
    }
   },
@@ -1231,9 +1231,9 @@
    "bis": "2020-06",
    "spiele": 729,
    "logLoss1x2": {
-    "lernstand": 1.0361,
-    "voriger": 1.0438,
-    "laufend": 1.0335,
+    "lernstand": 1.0378,
+    "voriger": 1.0456,
+    "laufend": 1.0352,
     "grundquote": 1.0911
    }
   },
@@ -1245,9 +1245,9 @@
    "bis": "2020-07",
    "spiele": 345,
    "logLoss1x2": {
-    "lernstand": 1.0151,
-    "voriger": 1.0143,
-    "laufend": 1.0069,
+    "lernstand": 1.013,
+    "voriger": 1.0123,
+    "laufend": 1.0051,
     "grundquote": 1.0613
    }
   },
@@ -1259,9 +1259,9 @@
    "bis": "2020-09",
    "spiele": 433,
    "logLoss1x2": {
-    "lernstand": 1.0431,
-    "voriger": 1.0448,
-    "laufend": 1.0442,
+    "lernstand": 1.0423,
+    "voriger": 1.044,
+    "laufend": 1.0434,
     "grundquote": 1.079
    }
   },
@@ -1273,9 +1273,9 @@
    "bis": "2020-10",
    "spiele": 692,
    "logLoss1x2": {
-    "lernstand": 1.0547,
-    "voriger": 1.0511,
-    "laufend": 1.0509,
+    "lernstand": 1.0551,
+    "voriger": 1.0517,
+    "laufend": 1.0512,
     "grundquote": 1.0867
    }
   },
@@ -1287,9 +1287,9 @@
    "bis": "2020-11",
    "spiele": 595,
    "logLoss1x2": {
-    "lernstand": 1.061,
-    "voriger": 1.0587,
-    "laufend": 1.0587,
+    "lernstand": 1.0615,
+    "voriger": 1.0593,
+    "laufend": 1.0593,
     "grundquote": 1.1016
    }
   },
@@ -1301,9 +1301,9 @@
    "bis": "2020-12",
    "spiele": 791,
    "logLoss1x2": {
-    "lernstand": 1.0535,
-    "voriger": 1.0489,
-    "laufend": 1.0554,
+    "lernstand": 1.0551,
+    "voriger": 1.0503,
+    "laufend": 1.0569,
     "grundquote": 1.0978
    }
   },
@@ -1315,9 +1315,9 @@
    "bis": "2021-01",
    "spiele": 756,
    "logLoss1x2": {
-    "lernstand": 1.025,
-    "voriger": 1.0225,
-    "laufend": 1.0215,
+    "lernstand": 1.0254,
+    "voriger": 1.023,
+    "laufend": 1.0218,
     "grundquote": 1.084
    }
   },
@@ -1329,9 +1329,9 @@
    "bis": "2021-02",
    "spiele": 739,
    "logLoss1x2": {
-    "lernstand": 1.0429,
-    "voriger": 1.0471,
-    "laufend": 1.0378,
+    "lernstand": 1.0432,
+    "voriger": 1.0475,
+    "laufend": 1.0381,
     "grundquote": 1.0871
    }
   },
@@ -1343,9 +1343,9 @@
    "bis": "2021-03",
    "spiele": 642,
    "logLoss1x2": {
-    "lernstand": 1.0304,
-    "voriger": 1.0394,
-    "laufend": 1.0329,
+    "lernstand": 1.031,
+    "voriger": 1.04,
+    "laufend": 1.0333,
     "grundquote": 1.0848
    }
   },
@@ -1357,9 +1357,9 @@
    "bis": "2021-04",
    "spiele": 785,
    "logLoss1x2": {
-    "lernstand": 1.0408,
+    "lernstand": 1.0407,
     "voriger": 1.0477,
-    "laufend": 1.0366,
+    "laufend": 1.0367,
     "grundquote": 1.0779
    }
   },
@@ -1371,9 +1371,9 @@
    "bis": "2021-05",
    "spiele": 580,
    "logLoss1x2": {
-    "lernstand": 1.0099,
-    "voriger": 1.0133,
-    "laufend": 1.009,
+    "lernstand": 1.0089,
+    "voriger": 1.012,
+    "laufend": 1.0082,
     "grundquote": 1.0789
    }
   },
@@ -1385,9 +1385,9 @@
    "bis": "2021-08",
    "spiele": 313,
    "logLoss1x2": {
-    "lernstand": 1.0188,
-    "voriger": 1.0148,
-    "laufend": 1.0157,
+    "lernstand": 1.0223,
+    "voriger": 1.0178,
+    "laufend": 1.0193,
     "grundquote": 1.0863
    }
   },
@@ -1399,9 +1399,9 @@
    "bis": "2021-09",
    "spiele": 324,
    "logLoss1x2": {
-    "lernstand": 1.0189,
-    "voriger": 1.0231,
-    "laufend": 1.0143,
+    "lernstand": 1.0211,
+    "voriger": 1.0252,
+    "laufend": 1.0166,
     "grundquote": 1.096
    }
   },
@@ -1413,9 +1413,9 @@
    "bis": "2021-10",
    "spiele": 368,
    "logLoss1x2": {
-    "lernstand": 1.0033,
-    "voriger": 1.0122,
-    "laufend": 1.0069,
+    "lernstand": 1.0037,
+    "voriger": 1.0123,
+    "laufend": 1.0072,
     "grundquote": 1.0632
    }
   },
@@ -1427,9 +1427,9 @@
    "bis": "2021-12",
    "spiele": 636,
    "logLoss1x2": {
-    "lernstand": 1.0017,
-    "voriger": 0.9971,
-    "laufend": 0.9991,
+    "lernstand": 1.0026,
+    "voriger": 0.9981,
+    "laufend": 1,
     "grundquote": 1.0783
    }
   },
@@ -1441,9 +1441,9 @@
    "bis": "2022-02",
    "spiele": 664,
    "logLoss1x2": {
-    "lernstand": 1.0193,
-    "voriger": 1.0172,
-    "laufend": 1.0145,
+    "lernstand": 1.0203,
+    "voriger": 1.0182,
+    "laufend": 1.0155,
     "grundquote": 1.0833
    }
   },
@@ -1455,9 +1455,9 @@
    "bis": "2022-04",
    "spiele": 724,
    "logLoss1x2": {
-    "lernstand": 1.003,
-    "voriger": 1.0041,
-    "laufend": 1.0031,
+    "lernstand": 1.0023,
+    "voriger": 1.0037,
+    "laufend": 1.0022,
     "grundquote": 1.0704
    }
   },
@@ -1469,9 +1469,9 @@
    "bis": "2022-07",
    "spiele": 296,
    "logLoss1x2": {
-    "lernstand": 0.9884,
-    "voriger": 1.0046,
-    "laufend": 0.9887,
+    "lernstand": 0.9882,
+    "voriger": 1.0042,
+    "laufend": 0.9885,
     "grundquote": 1.0708
    }
   },
@@ -1483,9 +1483,9 @@
    "bis": "2022-08",
    "spiele": 379,
    "logLoss1x2": {
-    "lernstand": 1.0042,
-    "voriger": 1.0036,
-    "laufend": 0.9988,
+    "lernstand": 1.0062,
+    "voriger": 1.0054,
+    "laufend": 1.001,
     "grundquote": 1.0883
    }
   },
@@ -1497,9 +1497,9 @@
    "bis": "2022-10",
    "spiele": 732,
    "logLoss1x2": {
-    "lernstand": 0.9988,
-    "voriger": 1.0048,
-    "laufend": 1.0014,
+    "lernstand": 0.9985,
+    "voriger": 1.0041,
+    "laufend": 1.0009,
     "grundquote": 1.0617
    }
   },
@@ -1511,9 +1511,9 @@
    "bis": "2022-12",
    "spiele": 321,
    "logLoss1x2": {
-    "lernstand": 1.0093,
-    "voriger": 1.0034,
-    "laufend": 0.9958,
+    "lernstand": 1.0066,
+    "voriger": 1.0008,
+    "laufend": 0.9932,
     "grundquote": 1.0749
    }
   },
@@ -1525,9 +1525,9 @@
    "bis": "2023-01",
    "spiele": 317,
    "logLoss1x2": {
-    "lernstand": 1.0097,
-    "voriger": 1.0218,
-    "laufend": 1.0008,
+    "lernstand": 1.0117,
+    "voriger": 1.0238,
+    "laufend": 1.0028,
     "grundquote": 1.0879
    }
   },
@@ -1539,9 +1539,9 @@
    "bis": "2023-02",
    "spiele": 387,
    "logLoss1x2": {
-    "lernstand": 0.9603,
-    "voriger": 0.9618,
-    "laufend": 0.9589,
+    "lernstand": 0.9583,
+    "voriger": 0.9599,
+    "laufend": 0.9568,
     "grundquote": 1.0476
    }
   },
@@ -1553,9 +1553,9 @@
    "bis": "2023-04",
    "spiele": 750,
    "logLoss1x2": {
-    "lernstand": 0.9943,
-    "voriger": 0.9937,
-    "laufend": 0.9945,
+    "lernstand": 0.9939,
+    "voriger": 0.9934,
+    "laufend": 0.994,
     "grundquote": 1.0639
    }
   },
@@ -1567,9 +1567,9 @@
    "bis": "2023-05",
    "spiele": 351,
    "logLoss1x2": {
-    "lernstand": 0.9758,
-    "voriger": 0.9749,
-    "laufend": 0.9713,
+    "lernstand": 0.9747,
+    "voriger": 0.9734,
+    "laufend": 0.9704,
     "grundquote": 1.0354
    }
   },
@@ -1581,9 +1581,9 @@
    "bis": "2023-09",
    "spiele": 635,
    "logLoss1x2": {
-    "lernstand": 1.0002,
-    "voriger": 1.0014,
-    "laufend": 0.9927,
+    "lernstand": 0.9995,
+    "voriger": 1.0005,
+    "laufend": 0.9926,
     "grundquote": 1.0679
    }
   },
@@ -1595,9 +1595,9 @@
    "bis": "2023-10",
    "spiele": 307,
    "logLoss1x2": {
-    "lernstand": 0.9473,
-    "voriger": 0.967,
-    "laufend": 0.9432,
+    "lernstand": 0.9483,
+    "voriger": 0.9672,
+    "laufend": 0.9442,
     "grundquote": 1.0599
    }
   },
@@ -1609,9 +1609,9 @@
    "bis": "2023-12",
    "spiele": 672,
    "logLoss1x2": {
-    "lernstand": 1.0003,
-    "voriger": 1.0058,
-    "laufend": 0.9955,
+    "lernstand": 1.0014,
+    "voriger": 1.007,
+    "laufend": 0.9968,
     "grundquote": 1.0637
    }
   },
@@ -1623,9 +1623,9 @@
    "bis": "2024-02",
    "spiele": 634,
    "logLoss1x2": {
-    "lernstand": 0.9942,
-    "voriger": 1.0078,
-    "laufend": 0.994,
+    "lernstand": 0.9961,
+    "voriger": 1.0097,
+    "laufend": 0.9959,
     "grundquote": 1.0879
    }
   },
@@ -1637,9 +1637,9 @@
    "bis": "2024-03",
    "spiele": 345,
    "logLoss1x2": {
-    "lernstand": 0.9681,
-    "voriger": 0.9719,
-    "laufend": 0.9673,
+    "lernstand": 0.9695,
+    "voriger": 0.9732,
+    "laufend": 0.9687,
     "grundquote": 1.0815
    }
   },
@@ -1651,9 +1651,9 @@
    "bis": "2024-04",
    "spiele": 387,
    "logLoss1x2": {
-    "lernstand": 1.0106,
-    "voriger": 1.0073,
-    "laufend": 1.0118,
+    "lernstand": 1.0133,
+    "voriger": 1.0103,
+    "laufend": 1.0145,
     "grundquote": 1.085
    }
   },
@@ -1665,9 +1665,9 @@
    "bis": "2024-08",
    "spiele": 723,
    "logLoss1x2": {
-    "lernstand": 0.9978,
-    "voriger": 0.9989,
-    "laufend": 0.9926,
+    "lernstand": 0.9977,
+    "voriger": 0.9986,
+    "laufend": 0.9927,
     "grundquote": 1.0753
    }
   },
@@ -1679,9 +1679,9 @@
    "bis": "2024-09",
    "spiele": 512,
    "logLoss1x2": {
-    "lernstand": 1.003,
-    "voriger": 1.0041,
-    "laufend": 1.005,
+    "lernstand": 1.0037,
+    "voriger": 1.0048,
+    "laufend": 1.0057,
     "grundquote": 1.0732
    }
   },
@@ -1693,9 +1693,9 @@
    "bis": "2024-10",
    "spiele": 550,
    "logLoss1x2": {
-    "lernstand": 1.0365,
-    "voriger": 1.0356,
-    "laufend": 1.0289,
+    "lernstand": 1.0381,
+    "voriger": 1.0369,
+    "laufend": 1.0305,
     "grundquote": 1.0706
    }
   },
@@ -1707,9 +1707,9 @@
    "bis": "2024-11",
    "spiele": 511,
    "logLoss1x2": {
-    "lernstand": 1.0445,
-    "voriger": 1.0544,
-    "laufend": 1.0427,
+    "lernstand": 1.0477,
+    "voriger": 1.0575,
+    "laufend": 1.0458,
     "grundquote": 1.0784
    }
   },
@@ -1721,9 +1721,9 @@
    "bis": "2024-12",
    "spiele": 630,
    "logLoss1x2": {
-    "lernstand": 1.0195,
-    "voriger": 1.0211,
-    "laufend": 1.019,
+    "lernstand": 1.0199,
+    "voriger": 1.0218,
+    "laufend": 1.0195,
     "grundquote": 1.0641
    }
   },
@@ -1735,9 +1735,9 @@
    "bis": "2025-01",
    "spiele": 554,
    "logLoss1x2": {
-    "lernstand": 1.0544,
-    "voriger": 1.0619,
-    "laufend": 1.0505,
+    "lernstand": 1.0553,
+    "voriger": 1.0626,
+    "laufend": 1.0514,
     "grundquote": 1.0928
    }
   },
@@ -1749,9 +1749,9 @@
    "bis": "2025-02",
    "spiele": 600,
    "logLoss1x2": {
-    "lernstand": 1.0125,
-    "voriger": 1.0173,
-    "laufend": 1.0135,
+    "lernstand": 1.0126,
+    "voriger": 1.0174,
+    "laufend": 1.0137,
     "grundquote": 1.0765
    }
   },
@@ -1763,9 +1763,9 @@
    "bis": "2025-03",
    "spiele": 599,
    "logLoss1x2": {
-    "lernstand": 1.0133,
-    "voriger": 1.0161,
-    "laufend": 1.0148,
+    "lernstand": 1.0139,
+    "voriger": 1.0169,
+    "laufend": 1.0153,
     "grundquote": 1.0685
    }
   },
@@ -1777,9 +1777,9 @@
    "bis": "2025-04",
    "spiele": 645,
    "logLoss1x2": {
-    "lernstand": 1.0247,
-    "voriger": 1.0316,
-    "laufend": 1.0228,
+    "lernstand": 1.0257,
+    "voriger": 1.0326,
+    "laufend": 1.0239,
     "grundquote": 1.0787
    }
   },
@@ -1791,9 +1791,9 @@
    "bis": "2025-05",
    "spiele": 410,
    "logLoss1x2": {
-    "lernstand": 1.0039,
-    "voriger": 1.0008,
-    "laufend": 1.0034,
+    "lernstand": 1.0027,
+    "voriger": 0.9997,
+    "laufend": 1.0022,
     "grundquote": 1.0701
    }
   },
@@ -1805,9 +1805,9 @@
    "bis": "2025-08",
    "spiele": 476,
    "logLoss1x2": {
-    "lernstand": 1.024,
-    "voriger": 1.0269,
-    "laufend": 1.0179,
+    "lernstand": 1.0204,
+    "voriger": 1.023,
+    "laufend": 1.0145,
     "grundquote": 1.0546
    }
   },
@@ -1819,9 +1819,9 @@
    "bis": "2025-09",
    "spiele": 468,
    "logLoss1x2": {
-    "lernstand": 1.0266,
-    "voriger": 1.0266,
-    "laufend": 1.0275,
+    "lernstand": 1.023,
+    "voriger": 1.0229,
+    "laufend": 1.024,
     "grundquote": 1.0678
    }
   },
@@ -1833,9 +1833,9 @@
    "bis": "2025-10",
    "spiele": 480,
    "logLoss1x2": {
-    "lernstand": 1.0161,
-    "voriger": 1.0139,
-    "laufend": 1.0155,
+    "lernstand": 1.0133,
+    "voriger": 1.011,
+    "laufend": 1.0129,
     "grundquote": 1.0527
    }
   },
@@ -1847,9 +1847,9 @@
    "bis": "2025-11",
    "spiele": 445,
    "logLoss1x2": {
-    "lernstand": 0.9886,
-    "voriger": 0.9858,
-    "laufend": 0.9781,
+    "lernstand": 0.9851,
+    "voriger": 0.9823,
+    "laufend": 0.975,
     "grundquote": 1.0448
    }
   },
@@ -1861,9 +1861,9 @@
    "bis": "2025-12",
    "spiele": 437,
    "logLoss1x2": {
-    "lernstand": 0.9597,
-    "voriger": 0.9813,
-    "laufend": 0.9507,
+    "lernstand": 0.9576,
+    "voriger": 0.9786,
+    "laufend": 0.9488,
     "grundquote": 1.0493
    }
   },
@@ -1875,9 +1875,9 @@
    "bis": "2026-01",
    "spiele": 370,
    "logLoss1x2": {
-    "lernstand": 0.9874,
-    "voriger": 0.9905,
-    "laufend": 0.9837,
+    "lernstand": 0.9861,
+    "voriger": 0.9893,
+    "laufend": 0.9826,
     "grundquote": 1.0713
    }
   },
@@ -1889,9 +1889,9 @@
    "bis": "2026-02",
    "spiele": 355,
    "logLoss1x2": {
-    "lernstand": 0.9503,
-    "voriger": 0.9549,
-    "laufend": 0.9576,
+    "lernstand": 0.9477,
+    "voriger": 0.9521,
+    "laufend": 0.955,
     "grundquote": 1.0582
    }
   },
@@ -1903,9 +1903,9 @@
    "bis": "2026-04",
    "spiele": 587,
    "logLoss1x2": {
-    "lernstand": 0.9804,
-    "voriger": 0.9894,
-    "laufend": 0.9771,
+    "lernstand": 0.9796,
+    "voriger": 0.9884,
+    "laufend": 0.9763,
     "grundquote": 1.0541
    }
   },
@@ -1917,9 +1917,9 @@
    "bis": "2026-08",
    "spiele": 434,
    "logLoss1x2": {
-    "lernstand": 1.0015,
-    "voriger": 1.002,
-    "laufend": 1.0028,
+    "lernstand": 0.9994,
+    "voriger": 0.9999,
+    "laufend": 1.0008,
     "grundquote": 1.0609
    }
   },
@@ -1931,9 +1931,9 @@
    "bis": "2026-09",
    "spiele": 302,
    "logLoss1x2": {
-    "lernstand": 1.0215,
-    "voriger": 1.0227,
-    "laufend": 1.02,
+    "lernstand": 1.0223,
+    "voriger": 1.0233,
+    "laufend": 1.021,
     "grundquote": 1.0865
    }
   },
@@ -1945,9 +1945,9 @@
    "bis": "2026-10",
    "spiele": 447,
    "logLoss1x2": {
-    "lernstand": 1.0124,
-    "voriger": 1.023,
-    "laufend": 1.0098,
+    "lernstand": 1.0118,
+    "voriger": 1.022,
+    "laufend": 1.0093,
     "grundquote": 1.0616
    }
   },
@@ -1959,9 +1959,9 @@
    "bis": "2026-11",
    "spiele": 413,
    "logLoss1x2": {
-    "lernstand": 0.9968,
-    "voriger": 1.0077,
-    "laufend": 0.9878,
+    "lernstand": 0.9954,
+    "voriger": 1.006,
+    "laufend": 0.9865,
     "grundquote": 1.0644
    }
   },
@@ -1973,9 +1973,9 @@
    "bis": "2026-12",
    "spiele": 258,
    "logLoss1x2": {
-    "lernstand": 1.0584,
-    "voriger": 1.051,
-    "laufend": 1.0575,
+    "lernstand": 1.0643,
+    "voriger": 1.0573,
+    "laufend": 1.0633,
     "grundquote": 1.0737
    },
    "laeuftNoch": true

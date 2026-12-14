@@ -6,12 +6,11 @@
   "ligen": 15,
   "saisons": 186,
   "spiele": 69355,
-  "lernbestand": 48852,
+  "lernbestand": 59316,
   "nachRolle": {
-   "lernen": 48852,
-   "pruefen": 5943,
-   "holdout": 5867,
-   "spaeter": 7062,
+   "lernen": 59316,
+   "pruefen": 5677,
+   "spaeter": 2731,
    "aus": 1631
   },
   "nachStatus": {
@@ -334,7 +333,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "pruefen"
+     "rolle": "lernen"
     },
     "2024-25": {
      "status": "vollstaendig",
@@ -353,7 +352,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "holdout"
+     "rolle": "lernen"
     },
     "2025-26": {
      "status": "unvollstaendig",
@@ -372,7 +371,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "spaeter"
+     "rolle": "pruefen"
     },
     "2026-27": {
      "status": "laufend",
@@ -627,7 +626,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "pruefen"
+     "rolle": "lernen"
     },
     "2024-25": {
      "status": "vollstaendig",
@@ -646,7 +645,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "holdout"
+     "rolle": "pruefen"
     },
     "2025-26": {
      "status": "unvollstaendig",
@@ -806,7 +805,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "pruefen"
+     "rolle": "lernen"
     },
     "2020-21": {
      "status": "vollstaendig",
@@ -825,7 +824,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "holdout"
+     "rolle": "pruefen"
     }
    },
    "espnUnaufgeloest": {}
@@ -1099,7 +1098,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "pruefen"
+     "rolle": "lernen"
     },
     "2024-25": {
      "status": "vollstaendig",
@@ -1118,7 +1117,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "holdout"
+     "rolle": "lernen"
     },
     "2025-26": {
      "status": "unvollstaendig",
@@ -1137,7 +1136,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "spaeter"
+     "rolle": "pruefen"
     },
     "2026-27": {
      "status": "laufend",
@@ -1392,7 +1391,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "pruefen"
+     "rolle": "lernen"
     },
     "2024-25": {
      "status": "vollstaendig",
@@ -1411,7 +1410,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "holdout"
+     "rolle": "lernen"
     },
     "2025-26": {
      "status": "unvollstaendig",
@@ -1430,7 +1429,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "spaeter"
+     "rolle": "pruefen"
     },
     "2026-27": {
      "status": "laufend",
@@ -1628,7 +1627,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "pruefen"
+     "rolle": "lernen"
     },
     "2024-25": {
      "status": "vollstaendig",
@@ -1647,7 +1646,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "holdout"
+     "rolle": "pruefen"
     },
     "2025-26": {
      "status": "unvollstaendig",
@@ -1845,7 +1844,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "pruefen"
+     "rolle": "lernen"
     },
     "2024-25": {
      "status": "vollstaendig",
@@ -1864,7 +1863,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "holdout"
+     "rolle": "pruefen"
     },
     "2025-26": {
      "status": "unvollstaendig",
@@ -2100,7 +2099,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "pruefen"
+     "rolle": "lernen"
     },
     "2023-24": {
      "status": "vollstaendig",
@@ -2119,7 +2118,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "holdout"
+     "rolle": "lernen"
     },
     "2024-25": {
      "status": "vollstaendig",
@@ -2138,7 +2137,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "spaeter"
+     "rolle": "lernen"
     },
     "2025-26": {
      "status": "unvollstaendig",
@@ -2157,7 +2156,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "spaeter"
+     "rolle": "pruefen"
     },
     "2026-27": {
      "status": "laufend",
@@ -2336,7 +2335,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "pruefen"
+     "rolle": "lernen"
     },
     "2020-21": {
      "status": "vollstaendig",
@@ -2355,7 +2354,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "holdout"
+     "rolle": "lernen"
     },
     "2024-25": {
      "status": "unvollstaendig",
@@ -2374,7 +2373,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "spaeter"
+     "rolle": "pruefen"
     },
     "2025-26": {
      "status": "unvollstaendig",
@@ -2612,7 +2611,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "pruefen"
+     "rolle": "lernen"
     },
     "2024-25": {
      "status": "vollstaendig",
@@ -2631,7 +2630,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "holdout"
+     "rolle": "lernen"
     },
     "2025-26": {
      "status": "unvollstaendig",
@@ -2650,7 +2649,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "spaeter"
+     "rolle": "pruefen"
     },
     "2026-27": {
      "status": "laufend",
@@ -2810,7 +2809,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "pruefen"
+     "rolle": "lernen"
     },
     "2024-25": {
      "status": "vollstaendig",
@@ -2829,7 +2828,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "holdout"
+     "rolle": "pruefen"
     },
     "2025-26": {
      "status": "unvollstaendig",
@@ -3065,7 +3064,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "pruefen"
+     "rolle": "lernen"
     },
     "2023-24": {
      "status": "vollstaendig",
@@ -3084,7 +3083,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "holdout"
+     "rolle": "lernen"
     },
     "2024-25": {
      "status": "unvollstaendig",
@@ -3103,7 +3102,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "spaeter"
+     "rolle": "lernen"
     },
     "2025-26": {
      "status": "unvollstaendig",
@@ -3122,7 +3121,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "spaeter"
+     "rolle": "pruefen"
     },
     "2026-27": {
      "status": "laufend",
@@ -3282,7 +3281,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "pruefen"
+     "rolle": "lernen"
     },
     "2020-21": {
      "status": "vollstaendig",
@@ -3301,7 +3300,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "holdout"
+     "rolle": "lernen"
     },
     "2024-25": {
      "status": "unvollstaendig",
@@ -3320,7 +3319,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "spaeter"
+     "rolle": "pruefen"
     },
     "2025-26": {
      "status": "unvollstaendig",
@@ -3482,7 +3481,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "pruefen"
+     "rolle": "lernen"
     },
     "2024-25": {
      "status": "vollstaendig",
@@ -3501,7 +3500,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "holdout"
+     "rolle": "lernen"
     },
     "2025-26": {
      "status": "unvollstaendig",
@@ -3520,7 +3519,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "spaeter"
+     "rolle": "pruefen"
     },
     "2026-27": {
      "status": "laufend",
@@ -3661,7 +3660,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "pruefen"
+     "rolle": "lernen"
     },
     "2024-25": {
      "status": "vollstaendig",
@@ -3680,7 +3679,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "holdout"
+     "rolle": "lernen"
     },
     "2025-26": {
      "status": "unvollstaendig",
@@ -3699,7 +3698,7 @@
      "ofDatei": true,
      "dubletten": 0,
      "konflikte": [],
-     "rolle": "spaeter"
+     "rolle": "pruefen"
     },
     "2026-27": {
      "status": "laufend",

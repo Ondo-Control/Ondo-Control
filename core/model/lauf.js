@@ -207,6 +207,10 @@ function lauf(bestand, kand, ondoRegeln){
   /* 2. Abschluss - einmal ueber alles */
   var ende=durchlauf(bestand, par(siegerK), {});
   var holdout=gewertet(ende.zeilen,'holdout'), spaeter=gewertet(ende.zeilen,'spaeter');
+  /* Aufteilung Fassung 2 (14.12.2026): kein Holdout mehr. Abschlusstest = versiegelte Spiele ab dem Stichtag (versiegelt.json); sie
+     werden fuer keine Wahl benutzt, hier nur gegen die Grundquote gemessen (fest vorgegebener Test, kein Lernen daraus). */
+  var abschlussArt='holdout';
+  if(!holdout.length){ var vs=JSON.parse(require('fs').readFileSync(require('path').join(__dirname,'versiegelt.json'),'utf8')); holdout=spaeter.filter(function(z){ return z.datum>=vs.stichtag; }); abschlussArt='versiegelt ab '+vs.stichtag; }
   var aktuelleSaison=ident.saisonAusDatum(bestand.heute);
   var laufend=spaeter.filter(function(z){ return z.saison===aktuelleSaison; });
   var ergH=auswerten(holdout, regeln);
@@ -249,7 +253,7 @@ function lauf(bestand, kand, ondoRegeln){
                mindestSpiele:regeln.mindestSpieleBelastbar, laender:laender };
   var bericht={ schema:1, stand:bestand.heute, festgelegt:kand.festgelegt,
     wahl:{ regel:'kleinster Log-Loss 1X2 auf den Pruefsaisons, Holdout weggelassen', kandidaten:wahl, gewaehlt:sieger.name },
-    abschluss:{ regel:regeln.haupttest, holdout:ergH, jeLiga:jeLiga },
+    abschluss:{ regel:regeln.haupttest, art:abschlussArt, holdout:ergH, jeLiga:jeLiga },
     seitdem:{ hinweis:'Spiele nach dem Holdout (nur Beobachtung, kein Beschluss)', alle:auswerten(spaeter, regeln),
               laufendeSaison:{ saison:aktuelleSaison, werte:auswerten(laufend, regeln) } },
     regeln:REGELN.uebersicht(R),

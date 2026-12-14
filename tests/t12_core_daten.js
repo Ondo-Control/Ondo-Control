@@ -124,6 +124,9 @@ u.pruef('Reihenfolge verletzt (Holdout vor Pruefen) → Fehler',
   validate.aufteilungPruefen({lernenBis:'2022-23',pruefen:'2024-25',holdout:'2023-24'}, zs).fehler.length>0);
 u.pruef('Lernen reicht in die Pruefsaison → Fehler',
   validate.aufteilungPruefen({lernenBis:'2023-24',pruefen:'2023-24',holdout:'2024-25'}, zs).fehler.length>0);
+var v2=validate.aufteilungPruefen({ version:2, mindestAnteil:0.9, lernenBis:'2023-24', pruefen:'2024-25' }, { '2022-23':'vollstaendig','2023-24':'unvollstaendig','2024-25':'unvollstaendig','2025-26':'laufend' }, { '2023-24':0.95, '2024-25':0.91, '2025-26':0.3 });
+u.pruef('Fassung 2: fast vollstaendige Saison (95 %) lernt, juengste prueft, danach spaeter', v2.fehler.length===0 && v2.rollen['2023-24']==='lernen' && v2.rollen['2024-25']==='pruefen' && v2.rollen['2025-26']==='spaeter');
+u.pruef('Fassung 2: Pruefsaison unter 90 % Ergebnissen -> Fehler', validate.aufteilungPruefen({ version:2, mindestAnteil:0.9, lernenBis:'2023-24', pruefen:'2024-25' }, { '2023-24':'vollstaendig','2024-25':'unvollstaendig' }, { '2024-25':0.5 }).fehler.length>0);
 u.pruef('fehlende Aufteilung → Fehler', validate.aufteilungPruefen(null, zs).fehler.length>0);
 
 /* ═══ E. Alias-Tabelle ═══ */
@@ -236,8 +239,11 @@ katalog.dateien.forEach(function(k){
   if(d.status!==k.status || d.status!==cov.ligen[d.liga].saisons[d.saison].status) statusFalsch++;
   summe+=recs.length;
   var sp2=splitsEcht.ligen[d.liga];
-  var soll = d.saison===sp2.holdout?'holdout' : d.saison===sp2.pruefen?'pruefen' : d.saison>sp2.holdout?'spaeter' :
-             (d.status==='vollstaendig' && d.saison<=sp2.lernenBis)?'lernen':'aus';
+  var anteilOk=function(saison){ var c=cov.ligen[d.liga].saisons[saison]; return c && (c.status==='vollstaendig' || (c.soll && c.mitErgebnis/c.soll>=(splitsEcht.mindestAnteil||1))); };
+  var soll = splitsEcht.version===2 ?
+             (d.saison===sp2.pruefen?'pruefen' : d.saison>sp2.pruefen?'spaeter' : (d.saison<=sp2.lernenBis && anteilOk(d.saison))?'lernen':'aus') :
+             (d.saison===sp2.holdout?'holdout' : d.saison===sp2.pruefen?'pruefen' : d.saison>sp2.holdout?'spaeter' :
+             (d.status==='vollstaendig' && d.saison<=sp2.lernenBis)?'lernen':'aus');
   if(soll!==k.rolle) rolleFalsch++;
   recs.forEach(function(r){
     if(schema.pruefeRecord(r).length) ungueltig++;
@@ -260,10 +266,10 @@ u.pruef('Rollen folgen der eingefrorenen Aufteilung', rolleFalsch===0);
 u.pruef('Lernen, Pruefen und Holdout teilen kein Spiel', ueberlappung===0,
   Object.keys(lernIds).length+' / '+Object.keys(pruefIds).length+' / '+Object.keys(holdoutIds).length);
 u.pruef('kein Lernspiel liegt zeitlich nach Beginn der Pruefsaison', zeitFehler===0);
-u.pruef('Holdout und Pruefsaison jeder Liga sind vollstaendig', schema.LIGEN.every(function(l){
-  var sp3=splitsEcht.ligen[l.id], ss=cov.ligen[l.id].saisons;
-  return sp3 && ss[sp3.holdout].status==='vollstaendig' && ss[sp3.pruefen].status==='vollstaendig' &&
-         sp3.lernenBis<sp3.pruefen && sp3.pruefen<sp3.holdout; }));
+u.pruef('Pruefsaison jeder Liga ist nutzbar, Reihenfolge stimmt (Fassung 2: kein Holdout, Endtest = versiegelte Spiele)', schema.LIGEN.every(function(l){
+  var sp3=splitsEcht.ligen[l.id], ss=cov.ligen[l.id].saisons, c=ss[sp3.pruefen];
+  return sp3 && c && (c.status==='vollstaendig' || c.mitErgebnis/c.soll>=splitsEcht.mindestAnteil) && sp3.lernenBis<sp3.pruefen && !sp3.holdout; }));
+u.pruef('Fassung 2: Lernbestand reicht bis in die Saison 2024-25 (vorher endete er im Mai 2024)', Object.keys(lernIds).length>0 && katalog.dateien.some(function(k){ return k.rolle==='lernen' && k.saison==='2024-25'; }));
 u.pruef('keine Saisondatei ueber 500 KB', zuGross===0);
 u.pruef('Katalog und Coverage je unter 250 KB',
   fs.statSync(path.join(GEN,'katalog.json')).size<250*1024 && fs.statSync(path.join(GEN,'coverage.json')).size<250*1024);

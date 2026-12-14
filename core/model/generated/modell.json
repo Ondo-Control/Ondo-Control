@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "stand": "2026-12-13",
- "kandidat": "K6",
+ "kandidat": "K2",
  "parameter": {
   "startNiveau": 0.18,
   "startHeim": 0.25,
@@ -10,7 +10,7 @@
   "neuStart": -0.15,
   "lernrate": 0.03,
   "saisonBehalt": 0.85,
-  "dc": -0.06
+  "dc": 0
  },
  "mindestSpiele": 20,
  "laender": {

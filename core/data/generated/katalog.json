@@ -5,12 +5,11 @@
   "ligen": 15,
   "saisons": 186,
   "spiele": 69355,
-  "lernbestand": 48852,
+  "lernbestand": 59316,
   "nachRolle": {
-   "lernen": 48852,
-   "pruefen": 5943,
-   "holdout": 5867,
-   "spaeter": 7062,
+   "lernen": 59316,
+   "pruefen": 5677,
+   "spaeter": 2731,
    "aus": 1631
   },
   "nachStatus": {
@@ -130,7 +129,7 @@
    "datei": "spiele/de.1/2023-24.json",
    "spiele": 306,
    "status": "vollstaendig",
-   "rolle": "pruefen"
+   "rolle": "lernen"
   },
   {
    "liga": "de.1",
@@ -138,7 +137,7 @@
    "datei": "spiele/de.1/2024-25.json",
    "spiele": 306,
    "status": "vollstaendig",
-   "rolle": "holdout"
+   "rolle": "lernen"
   },
   {
    "liga": "de.1",
@@ -146,7 +145,7 @@
    "datei": "spiele/de.1/2025-26.json",
    "spiele": 294,
    "status": "unvollstaendig",
-   "rolle": "spaeter"
+   "rolle": "pruefen"
   },
   {
    "liga": "de.1",
@@ -250,7 +249,7 @@
    "datei": "spiele/de.2/2023-24.json",
    "spiele": 306,
    "status": "vollstaendig",
-   "rolle": "pruefen"
+   "rolle": "lernen"
   },
   {
    "liga": "de.2",
@@ -258,7 +257,7 @@
    "datei": "spiele/de.2/2024-25.json",
    "spiele": 306,
    "status": "vollstaendig",
-   "rolle": "holdout"
+   "rolle": "pruefen"
   },
   {
    "liga": "de.2",
@@ -322,7 +321,7 @@
    "datei": "spiele/de.3/2019-20.json",
    "spiele": 380,
    "status": "vollstaendig",
-   "rolle": "pruefen"
+   "rolle": "lernen"
   },
   {
    "liga": "de.3",
@@ -330,7 +329,7 @@
    "datei": "spiele/de.3/2020-21.json",
    "spiele": 380,
    "status": "vollstaendig",
-   "rolle": "holdout"
+   "rolle": "pruefen"
   },
   {
    "liga": "en.1",
@@ -442,7 +441,7 @@
    "datei": "spiele/en.1/2023-24.json",
    "spiele": 380,
    "status": "vollstaendig",
-   "rolle": "pruefen"
+   "rolle": "lernen"
   },
   {
    "liga": "en.1",
@@ -450,7 +449,7 @@
    "datei": "spiele/en.1/2024-25.json",
    "spiele": 380,
    "status": "vollstaendig",
-   "rolle": "holdout"
+   "rolle": "lernen"
   },
   {
    "liga": "en.1",
@@ -458,7 +457,7 @@
    "datei": "spiele/en.1/2025-26.json",
    "spiele": 353,
    "status": "unvollstaendig",
-   "rolle": "spaeter"
+   "rolle": "pruefen"
   },
   {
    "liga": "en.1",
@@ -562,7 +561,7 @@
    "datei": "spiele/en.2/2023-24.json",
    "spiele": 557,
    "status": "vollstaendig",
-   "rolle": "pruefen"
+   "rolle": "lernen"
   },
   {
    "liga": "en.2",
@@ -570,7 +569,7 @@
    "datei": "spiele/en.2/2024-25.json",
    "spiele": 557,
    "status": "vollstaendig",
-   "rolle": "holdout"
+   "rolle": "lernen"
   },
   {
    "liga": "en.2",
@@ -578,7 +577,7 @@
    "datei": "spiele/en.2/2025-26.json",
    "spiele": 521,
    "status": "unvollstaendig",
-   "rolle": "spaeter"
+   "rolle": "pruefen"
   },
   {
    "liga": "en.2",
@@ -658,7 +657,7 @@
    "datei": "spiele/en.3/2020-21.json",
    "spiele": 552,
    "status": "vollstaendig",
-   "rolle": "pruefen"
+   "rolle": "lernen"
   },
   {
    "liga": "en.3",
@@ -666,7 +665,7 @@
    "datei": "spiele/en.3/2024-25.json",
    "spiele": 552,
    "status": "vollstaendig",
-   "rolle": "holdout"
+   "rolle": "pruefen"
   },
   {
    "liga": "en.3",
@@ -746,7 +745,7 @@
    "datei": "spiele/en.4/2020-21.json",
    "spiele": 552,
    "status": "vollstaendig",
-   "rolle": "pruefen"
+   "rolle": "lernen"
   },
   {
    "liga": "en.4",
@@ -754,7 +753,7 @@
    "datei": "spiele/en.4/2024-25.json",
    "spiele": 552,
    "status": "vollstaendig",
-   "rolle": "holdout"
+   "rolle": "pruefen"
   },
   {
    "liga": "en.4",
@@ -850,7 +849,7 @@
    "datei": "spiele/es.1/2022-23.json",
    "spiele": 380,
    "status": "vollstaendig",
-   "rolle": "pruefen"
+   "rolle": "lernen"
   },
   {
    "liga": "es.1",
@@ -858,7 +857,7 @@
    "datei": "spiele/es.1/2023-24.json",
    "spiele": 380,
    "status": "vollstaendig",
-   "rolle": "holdout"
+   "rolle": "lernen"
   },
   {
    "liga": "es.1",
@@ -866,7 +865,7 @@
    "datei": "spiele/es.1/2024-25.json",
    "spiele": 380,
    "status": "vollstaendig",
-   "rolle": "spaeter"
+   "rolle": "lernen"
   },
   {
    "liga": "es.1",
@@ -874,7 +873,7 @@
    "datei": "spiele/es.1/2025-26.json",
    "spiele": 365,
    "status": "unvollstaendig",
-   "rolle": "spaeter"
+   "rolle": "pruefen"
   },
   {
    "liga": "es.1",
@@ -946,7 +945,7 @@
    "datei": "spiele/es.2/2019-20.json",
    "spiele": 462,
    "status": "vollstaendig",
-   "rolle": "pruefen"
+   "rolle": "lernen"
   },
   {
    "liga": "es.2",
@@ -954,7 +953,7 @@
    "datei": "spiele/es.2/2020-21.json",
    "spiele": 462,
    "status": "vollstaendig",
-   "rolle": "holdout"
+   "rolle": "lernen"
   },
   {
    "liga": "es.2",
@@ -962,7 +961,7 @@
    "datei": "spiele/es.2/2024-25.json",
    "spiele": 453,
    "status": "unvollstaendig",
-   "rolle": "spaeter"
+   "rolle": "pruefen"
   },
   {
    "liga": "es.2",
@@ -1058,7 +1057,7 @@
    "datei": "spiele/fr.1/2023-24.json",
    "spiele": 306,
    "status": "vollstaendig",
-   "rolle": "pruefen"
+   "rolle": "lernen"
   },
   {
    "liga": "fr.1",
@@ -1066,7 +1065,7 @@
    "datei": "spiele/fr.1/2024-25.json",
    "spiele": 306,
    "status": "vollstaendig",
-   "rolle": "holdout"
+   "rolle": "lernen"
   },
   {
    "liga": "fr.1",
@@ -1074,7 +1073,7 @@
    "datei": "spiele/fr.1/2025-26.json",
    "spiele": 282,
    "status": "unvollstaendig",
-   "rolle": "spaeter"
+   "rolle": "pruefen"
   },
   {
    "liga": "fr.1",
@@ -1138,7 +1137,7 @@
    "datei": "spiele/fr.2/2020-21.json",
    "spiele": 380,
    "status": "vollstaendig",
-   "rolle": "pruefen"
+   "rolle": "lernen"
   },
   {
    "liga": "fr.2",
@@ -1146,7 +1145,7 @@
    "datei": "spiele/fr.2/2024-25.json",
    "spiele": 306,
    "status": "vollstaendig",
-   "rolle": "holdout"
+   "rolle": "pruefen"
   },
   {
    "liga": "fr.2",
@@ -1242,7 +1241,7 @@
    "datei": "spiele/it.1/2022-23.json",
    "spiele": 380,
    "status": "vollstaendig",
-   "rolle": "pruefen"
+   "rolle": "lernen"
   },
   {
    "liga": "it.1",
@@ -1250,7 +1249,7 @@
    "datei": "spiele/it.1/2023-24.json",
    "spiele": 380,
    "status": "vollstaendig",
-   "rolle": "holdout"
+   "rolle": "lernen"
   },
   {
    "liga": "it.1",
@@ -1258,7 +1257,7 @@
    "datei": "spiele/it.1/2024-25.json",
    "spiele": 370,
    "status": "unvollstaendig",
-   "rolle": "spaeter"
+   "rolle": "lernen"
   },
   {
    "liga": "it.1",
@@ -1266,7 +1265,7 @@
    "datei": "spiele/it.1/2025-26.json",
    "spiele": 344,
    "status": "unvollstaendig",
-   "rolle": "spaeter"
+   "rolle": "pruefen"
   },
   {
    "liga": "it.1",
@@ -1330,7 +1329,7 @@
    "datei": "spiele/it.2/2019-20.json",
    "spiele": 390,
    "status": "vollstaendig",
-   "rolle": "pruefen"
+   "rolle": "lernen"
   },
   {
    "liga": "it.2",
@@ -1338,7 +1337,7 @@
    "datei": "spiele/it.2/2020-21.json",
    "spiele": 388,
    "status": "vollstaendig",
-   "rolle": "holdout"
+   "rolle": "lernen"
   },
   {
    "liga": "it.2",
@@ -1346,7 +1345,7 @@
    "datei": "spiele/it.2/2024-25.json",
    "spiele": 387,
    "status": "unvollstaendig",
-   "rolle": "spaeter"
+   "rolle": "pruefen"
   },
   {
    "liga": "it.2",
@@ -1410,7 +1409,7 @@
    "datei": "spiele/nl.1/2023-24.json",
    "spiele": 306,
    "status": "vollstaendig",
-   "rolle": "pruefen"
+   "rolle": "lernen"
   },
   {
    "liga": "nl.1",
@@ -1418,7 +1417,7 @@
    "datei": "spiele/nl.1/2024-25.json",
    "spiele": 306,
    "status": "vollstaendig",
-   "rolle": "holdout"
+   "rolle": "lernen"
   },
   {
    "liga": "nl.1",
@@ -1426,7 +1425,7 @@
    "datei": "spiele/nl.1/2025-26.json",
    "spiele": 295,
    "status": "unvollstaendig",
-   "rolle": "spaeter"
+   "rolle": "pruefen"
   },
   {
    "liga": "nl.1",
@@ -1482,7 +1481,7 @@
    "datei": "spiele/pt.1/2023-24.json",
    "spiele": 306,
    "status": "vollstaendig",
-   "rolle": "pruefen"
+   "rolle": "lernen"
   },
   {
    "liga": "pt.1",
@@ -1490,7 +1489,7 @@
    "datei": "spiele/pt.1/2024-25.json",
    "spiele": 306,
    "status": "vollstaendig",
-   "rolle": "holdout"
+   "rolle": "lernen"
   },
   {
    "liga": "pt.1",
@@ -1498,7 +1497,7 @@
    "datei": "spiele/pt.1/2025-26.json",
    "spiele": 287,
    "status": "unvollstaendig",
-   "rolle": "spaeter"
+   "rolle": "pruefen"
   },
   {
    "liga": "pt.1",

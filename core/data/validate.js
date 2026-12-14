@@ -69,8 +69,23 @@
      EINER Liga. zustand: { "2023-24": "vollstaendig", ... }. Rueckgabe: { rollen, fehler }.
      Rollen: lernen · pruefen · holdout · spaeter (nach dem Holdout, nur Walk-forward) ·
      aus (nicht vollstaendig und deshalb in keiner Menge). */
-  function aufteilungPruefen(split, zustand){
+  function aufteilungPruefen(split, zustand, anteile){
     var fehler=[], rollen={};
+    /* Fassung 2 (14.12.2026, Ondos Ja): kein eigener Holdout mehr - der Abschlusstest dieser Saisons ist am 14.-21.11. gelaufen; der
+       echte Endtest sind die versiegelten Spiele ab dem Stichtag (versiegelt.json). lernen = bis lernenBis, pruefen = juengste Saison,
+       alles danach 'spaeter'. Eine Saison zaehlt, wenn sie vollstaendig ist oder mindestens 'mindestAnteil' ihrer Spiele ein Ergebnis hat
+       (2025-26 fehlen in den Quellen einzelne Ergebnisse; ohne diese Regel waere die juengste Saison ganz verloren). */
+    if(split && split.version===2){
+      var mind=split.mindestAnteil||1;
+      function nutzbar(s){ return zustand[s]==='vollstaendig' || (anteile && anteile[s]>=mind); }
+      if(!split.lernenBis || !split.pruefen) return { rollen:rollen, fehler:['Aufteilung (Fassung 2) unvollstaendig'] };
+      if(!(split.lernenBis < split.pruefen)) fehler.push('Reihenfolge verletzt: lernenBis < pruefen muss gelten');
+      if(!nutzbar(split.pruefen)) fehler.push('pruefen-Saison '+split.pruefen+' ist nicht nutzbar ('+(zustand[split.pruefen]||'fehlt')+')');
+      Object.keys(zustand).sort().forEach(function(s){
+        rollen[s]= s===split.pruefen ? 'pruefen' : s>split.pruefen ? 'spaeter' : (s<=split.lernenBis && nutzbar(s)) ? 'lernen' : 'aus';
+      });
+      return { rollen:rollen, fehler:fehler };
+    }
     if(!split || !split.lernenBis || !split.pruefen || !split.holdout){
       return { rollen:rollen, fehler:['Aufteilung fehlt oder ist unvollstaendig'] };
     }

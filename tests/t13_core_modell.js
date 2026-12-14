@@ -173,7 +173,7 @@ var neu=L.lauf(L.bestandLaden(path.join(REPO,'core','data','generated'), aliases
 u.pruef('bericht.json = Neuberechnung aus dem Bestand', gleich(neu.bericht, bericht));
 u.pruef('modell.json = Neuberechnung aus dem Bestand', gleich(neu.modell, modell));
 u.pruef('gewaehlter Kandidat steht in der vorab festgelegten Liste', kand.kandidaten.some(function(k){ return k.name===bericht.wahl.gewaehlt; }) && bericht.wahl.kandidaten.length===kand.kandidaten.length);
-u.pruef('Holdout mit mindestens 5000 Spielen gemessen', bericht.abschluss.holdout.spiele>=5000, String(bericht.abschluss.holdout.spiele));
+u.pruef('Abschlusstest gemessen: Holdout (Fassung 1) mit mindestens 5000 Spielen oder versiegelte Spiele (Fassung 2) mit mindestens 1000', bericht.abschluss.art==='holdout' ? bericht.abschluss.holdout.spiele>=5000 : (/^versiegelt/.test(bericht.abschluss.art||'') && bericht.abschluss.holdout.spiele>=1000), String(bericht.abschluss.holdout.spiele));
 u.pruef('Beschluss: gegen den Markt nicht pruefbar, kein echtes Geld', bericht.beschluss.gegenMarkt.urteil==='nicht_pruefbar' && bericht.beschluss.echtesGeld===false);
 u.pruef('jedes Urteil gegen die Grundquote folgt der Regel (untere Grenze > 0 bei genug Spielen)', Object.keys(bericht.beschluss.gegenGrundquote).every(function(m){
   var g=bericht.beschluss.gegenGrundquote[m]; return g.urteil===L.urteil({ n:g.spiele, unten:g.unten }, ondoRegeln.mindestSpieleUrteil); }));

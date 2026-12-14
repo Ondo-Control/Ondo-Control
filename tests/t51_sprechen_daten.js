@@ -15,7 +15,8 @@ t('Markt: echte Zahlen aus markt_bericht.json', ll.coreAllein && a.indexOf(k(ll.
 a=frag('wo liegst du daneben');
 t('Luecken: keine Funde, aber ehrlich "nicht bestaetigt"', a.indexOf('NICHT bestaetigt')>=0 && a.indexOf('keine Stelle')>=0);
 a=frag('bist du besser geworden');
-t('Besser: Vorsprung aus Bericht', a.indexOf('0,0107')>=0);
+var lb=JSON.parse(require('fs').readFileSync(require('path').join(__dirname,'..','core','model','generated','lagen_bericht.json'),'utf8')).A_entwicklung, vz=String(Math.round(lb.vorsprung*1e4)/1e4).replace('.',',');
+t('Besser: Vorsprung aus Bericht, Ja/Nein passend zum Vorzeichen', a.indexOf(vz)>=0 && (lb.vorsprung>0 ? /^.*Ja,/.test(a) : /Nein\./.test(a)));
 t('Pruefungen/Unsicherheit ohne Daten: keine Zahlen', /keine Zahlen/.test(frag('sind alle pruefungen bestanden')) && /keine Zahlen/.test(frag('ist die warnlampe an')));
 t('Ohne Dateien: nirgends erfundene Zahl', /keine Zahlen/.test(S.frageStellen('wie stehst du gegen den markt',D.bauen({}),null).text));
 z=null; frag('tipp fuer ein spiel'); a=frag('1');

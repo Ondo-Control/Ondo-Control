@@ -138,7 +138,8 @@ function bauen(opt){
         ofDatei:box.ofDatei, dubletten:dubletten, konflikte:box.konflikte };
     });
     if(!Object.keys(boxen).length){ fehler.push(l.id+': keine Daten gefunden'); return; }
-    var auf=validate.aufteilungPruefen(opt.splits && opt.splits.ligen && opt.splits.ligen[l.id], zustand);
+    var anteile={}; Object.keys(proSaison).forEach(function(s){ var p=proSaison[s]; anteile[s]=p.soll?p.mitErgebnis/p.soll:0; });
+    var auf=validate.aufteilungPruefen(opt.splits && opt.splits.ligen && opt.splits.ligen[l.id] && Object.assign({ version:opt.splits.version, mindestAnteil:opt.splits.mindestAnteil }, opt.splits.ligen[l.id]), zustand, anteile);
     auf.fehler.forEach(function(x){ fehler.push(l.id+': '+x); });
     Object.keys(proSaison).forEach(function(s){
       var p=proSaison[s]; p.rolle=auf.rollen[s]||'aus';

@@ -113,6 +113,7 @@ function antwort(art, daten, slot){
     return 'Mir fehlt Information bei '+o.length+' Stelle(n). Wichtigste: '+o[0].schnitt+' = '+o[0].wert+' (Ergebnis '+k[o[0].klasse]+', '+o[0].spiele+' Spiele). Ich weiss nur, wo es fehlt und wie es aussehen muss (eine Zahl je Spiel, vor dem Spiel bekannt), nicht, wie es heisst. Den Namen muessen Quellen oder du liefern.'; }
   case 'besser': {
     var bs=daten.besser;
+    if(bs && typeof bs.vorsprung==='number' && bs.vorsprung<=0) return 'Nein. Auf '+bs.spiele+' Pruefspielen ist das Modell mit den gelernten Merkmalen nicht besser als ohne: Vorsprung '+zahl(bs.vorsprung,4)+' im Fehlerwert (kleiner als 0 heisst schlechter). Gegen den Markt reicht es allein nicht (Frage "Markt").';
     if(bs && typeof bs.vorsprung==='number') return 'Ja, auf Pruefspielen ist das Modell mit den gelernten Merkmalen besser als ohne: Vorsprung '+zahl(bs.vorsprung,4)+' im Fehlerwert bei '+bs.spiele+' Spielen'+(bs.vorsprungB?' (zweite Pruefung: '+zahl(bs.vorsprungB,4)+')':'')+'. Gegen den Markt reicht es allein nicht (Frage "Markt").';
     var l2=daten.luecken; if(!l2 || typeof l2.verlustVorher!=='number') return keine('Verlust vorher/nachher');
     var d=l2.verlustVorher-l2.verlustNachher;
