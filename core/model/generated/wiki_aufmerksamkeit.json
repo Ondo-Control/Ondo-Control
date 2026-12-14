@@ -1,38 +1,38 @@
 {
  "schema": 1,
  "sammeln": {
-  "mannschaften": 399,
-  "zugeordnet": 367,
-  "ohneTitel": 32,
-  "mehrdeutig": 10,
+  "mannschaften": 422,
+  "zugeordnet": 386,
+  "ohneTitel": 36,
+  "mehrdeutig": 11,
   "ohneVerlauf": 0,
   "fehler": 0,
   "wikidataFehler": []
  },
  "auswertung": {
-  "zugeordnet": 30027,
-  "abdeckung": 0.84,
+  "zugeordnet": 38996,
+  "abdeckung": 0.85,
   "versuche": [
    {
     "entscheidung": "abgelehnt",
-    "z": 1.5,
-    "vorsprung": 0.000724,
-    "standardfehler": 0.00048353,
+    "z": -0.71,
+    "vorsprung": -0.000353,
+    "standardfehler": 0.00049683,
     "huerde": 3.47,
-    "spiele": 5256,
+    "spiele": 5084,
     "name": "dq_wiki_stand"
    },
    {
     "entscheidung": "abgelehnt",
-    "z": -0.44,
-    "vorsprung": -0.000091,
-    "standardfehler": 0.00020927,
-    "huerde": 3.47,
-    "spiele": 5256,
+    "z": 0.13,
+    "vorsprung": 0.000027,
+    "standardfehler": 0.00021001,
+    "huerde": 3.48,
+    "spiele": 5084,
     "name": "dq_wiki_stoss"
    }
   ],
   "gewaehlt": []
  },
- "text": "Wikipedia-Aufmerksamkeit (CC0): 367 von 399 Mannschaften mit Aufrufen (32 ohne sicheren Artikel, davon 10 mehrdeutig; 0 Abruffehler). dq_wiki_stand: abgelehnt (z 1.5); dq_wiki_stoss: abgelehnt (z -0.44)."
+ "text": "Wikipedia-Aufmerksamkeit (CC0): 386 von 422 Mannschaften mit Aufrufen (36 ohne sicheren Artikel, davon 11 mehrdeutig; 0 Abruffehler). dq_wiki_stand: abgelehnt (z -0.71); dq_wiki_stoss: abgelehnt (z 0.13)."
 }

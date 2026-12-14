@@ -3,13 +3,11 @@
  "stand": "2026-12-14",
  "archivSpiele": 405,
  "mitZahlen": 145,
- "poolPruefspiele": 5928,
+ "poolPruefspiele": 5677,
  "neu": {
-  "meldungen": [
-   "Kalibrierung: im Band 60-69 Prozent behaupte ich 64,4, es trat in 54 Prozent ein (50 Aussagen)."
-  ],
-  "fehler": 38,
-  "einzel": 36,
+  "meldungen": [],
+  "fehler": 0,
+  "einzel": 0,
   "neueLehren": 0,
   "muster": 0,
   "gegen": 0
@@ -22,25 +20,25 @@
    "anzahl": 33,
    "status": "kandidat",
    "rueckfaelle": 0,
-   "geprueft": 2022,
-   "z": 1.95,
+   "geprueft": 1652,
+   "z": -0.55,
    "urteil": "nicht bestaetigt"
   },
   "spiel-sicher-falsch": {
    "anzahl": 36,
    "status": "kandidat",
    "rueckfaelle": 0,
-   "geprueft": 916,
-   "z": -1.77,
+   "geprueft": 751,
+   "z": 1.22,
    "urteil": "nicht bestaetigt"
   },
   "kalibrierung-band-abweicht": {
    "anzahl": 2,
-   "status": "kandidat",
+   "status": "gilt",
    "rueckfaelle": 0,
-   "geprueft": 458,
-   "z": -2.69,
-   "urteil": "nicht bestaetigt"
+   "geprueft": 1511,
+   "z": 2.84,
+   "urteil": "gilt"
   },
   "ergebnis-nicht-zuordenbar": {
    "anzahl": 32,

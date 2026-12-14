@@ -17,14 +17,14 @@
     "gast": "sheffieldunited"
    },
    "prognose": {
-    "heimsieg": 0.447,
-    "remis": 0.272,
-    "auswaertssieg": 0.281
+    "heimsieg": 0.454,
+    "remis": 0.257,
+    "auswaertssieg": 0.288
    },
    "x": {
-    "lnH": -0.805,
-    "lnD": -1.302,
-    "lnA": -1.269,
+    "lnH": -0.789,
+    "lnD": -1.358,
+    "lnA": -1.243,
     "piErw": 0.184,
     "dPiAlle": -0.004,
     "dPpg3": -0.167,
@@ -90,12 +90,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:58Z",
-    "anstossUtc": "2026-12-18T20:00:00Z",
-    "anbieterSpielId": "96cbc54c1ea6c6e96fbd93cfab86b736"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -109,14 +104,14 @@
     "gast": "iitilburgwillem"
    },
    "prognose": {
-    "heimsieg": 0.568,
-    "remis": 0.235,
-    "auswaertssieg": 0.197
+    "heimsieg": 0.574,
+    "remis": 0.222,
+    "auswaertssieg": 0.204
    },
    "x": {
-    "lnH": -0.565,
-    "lnD": -1.45,
-    "lnA": -1.623,
+    "lnH": -0.554,
+    "lnD": -1.505,
+    "lnA": -1.592,
     "piErw": 0.349,
     "dPiAlle": 0.186,
     "dPpg3": -0.667,
@@ -177,17 +172,25 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [],
-    "gruende": []
+    "fehlt": [
+     {
+      "art": "quelle",
+      "name": "Wikipedia-Aufrufe",
+      "suchwoerter": [
+       "football",
+       "wikipedia",
+       "aufrufe",
+       "data"
+      ]
+     }
+    ],
+    "gruende": [
+     "fehlt: Wikipedia-Aufrufe"
+    ]
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:58Z",
-    "anstossUtc": "2026-12-18T19:00:00Z",
-    "anbieterSpielId": "986482be02b11ae3818dd624e2463771"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -201,14 +204,14 @@
     "gast": "hoffenheim"
    },
    "prognose": {
-    "heimsieg": 0.308,
-    "remis": 0.249,
-    "auswaertssieg": 0.443
+    "heimsieg": 0.315,
+    "remis": 0.236,
+    "auswaertssieg": 0.45
    },
    "x": {
-    "lnH": -1.177,
-    "lnD": -1.392,
-    "lnA": -0.814,
+    "lnH": -1.156,
+    "lnD": -1.445,
+    "lnA": -0.799,
     "piErw": -0.162,
     "dPiAlle": -0.168,
     "dPpg3": -0.667,
@@ -269,25 +272,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -301,14 +291,14 @@
     "gast": "koln"
    },
    "prognose": {
-    "heimsieg": 0.447,
-    "remis": 0.246,
-    "auswaertssieg": 0.307
+    "heimsieg": 0.454,
+    "remis": 0.233,
+    "auswaertssieg": 0.313
    },
    "x": {
-    "lnH": -0.804,
-    "lnD": -1.403,
-    "lnA": -1.181,
+    "lnH": -0.79,
+    "lnD": -1.456,
+    "lnA": -1.161,
     "piErw": 0.179,
     "dPiAlle": 0.044,
     "dPpg3": 0,
@@ -369,30 +359,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:58Z",
-    "anstossUtc": "2026-12-19T14:30:00Z",
-    "anbieterSpielId": "592b678b0f51776333175cc4990ca4fd"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -406,14 +378,14 @@
     "gast": "eintrachtfrankfurt"
    },
    "prognose": {
-    "heimsieg": 0.677,
-    "remis": 0.17,
-    "auswaertssieg": 0.153
+    "heimsieg": 0.681,
+    "remis": 0.162,
+    "auswaertssieg": 0.157
    },
    "x": {
-    "lnH": -0.39,
-    "lnD": -1.773,
-    "lnA": -1.875,
+    "lnH": -0.385,
+    "lnD": -1.818,
+    "lnA": -1.851,
     "piErw": 0.599,
     "dPiAlle": 0.144,
     "dPpg3": 0.667,
@@ -473,31 +445,27 @@
     "hinweis": ""
    },
    "pruefung": {
-    "vertrauen": "hoch",
+    "vertrauen": "mittel",
     "fehlt": [
      {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "art": "unbekannt",
+      "name": "unbekannte Information (Lage-Gruppe 1)",
       "suchwoerter": [
        "football",
-       "bzzoiro",
-       "sports",
+       "3. Liga",
+       "match",
        "data"
-      ]
+      ],
+      "gruppe": 1
      }
     ],
     "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+     "In Spielen wie diesem (202 fruehere, v. a. 3. Liga, Championship, Bundesliga) lag ich nachweislich oefter daneben, als ich selbst erwartet habe (z 3.1) - mir fehlt dort eine Information, die ich noch nicht kenne"
     ]
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:58Z",
-    "anstossUtc": "2026-12-19T14:30:00Z",
-    "anbieterSpielId": "93366399c3dcfe51628430ae56bb543d"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -511,14 +479,14 @@
     "gast": "paderborn"
    },
    "prognose": {
-    "heimsieg": 0.62,
-    "remis": 0.2,
-    "auswaertssieg": 0.18
+    "heimsieg": 0.625,
+    "remis": 0.19,
+    "auswaertssieg": 0.185
    },
    "x": {
-    "lnH": -0.477,
-    "lnD": -1.611,
-    "lnA": -1.716,
+    "lnH": -0.469,
+    "lnD": -1.661,
+    "lnA": -1.689,
     "piErw": 0.481,
     "dPiAlle": 0.139,
     "dPpg3": 0.5,
@@ -578,31 +546,27 @@
     "hinweis": ""
    },
    "pruefung": {
-    "vertrauen": "hoch",
+    "vertrauen": "mittel",
     "fehlt": [
      {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "art": "unbekannt",
+      "name": "unbekannte Information (Lage-Gruppe 1)",
       "suchwoerter": [
        "football",
-       "bzzoiro",
-       "sports",
+       "3. Liga",
+       "match",
        "data"
-      ]
+      ],
+      "gruppe": 1
      }
     ],
     "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+     "In Spielen wie diesem (202 fruehere, v. a. 3. Liga, Championship, Bundesliga) lag ich nachweislich oefter daneben, als ich selbst erwartet habe (z 3.1) - mir fehlt dort eine Information, die ich noch nicht kenne"
     ]
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:58Z",
-    "anstossUtc": "2026-12-19T14:30:00Z",
-    "anbieterSpielId": "89ba6600a4435ce9f3105249d817181f"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -616,14 +580,14 @@
     "gast": "bremenwerder"
    },
    "prognose": {
-    "heimsieg": 0.74,
-    "remis": 0.155,
-    "auswaertssieg": 0.105
+    "heimsieg": 0.744,
+    "remis": 0.147,
+    "auswaertssieg": 0.109
    },
    "x": {
-    "lnH": -0.301,
-    "lnD": -1.867,
-    "lnA": -2.254,
+    "lnH": -0.295,
+    "lnD": -1.917,
+    "lnA": -2.218,
     "piErw": 0.805,
     "dPiAlle": 0.236,
     "dPpg3": 0.5,
@@ -684,25 +648,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -716,14 +667,14 @@
     "gast": "borussiamonchengladbach"
    },
    "prognose": {
-    "heimsieg": 0.36,
-    "remis": 0.265,
-    "auswaertssieg": 0.375
+    "heimsieg": 0.367,
+    "remis": 0.251,
+    "auswaertssieg": 0.382
    },
    "x": {
-    "lnH": -1.021,
-    "lnD": -1.328,
-    "lnA": -0.981,
+    "lnH": -1.002,
+    "lnD": -1.383,
+    "lnA": -0.962,
     "piErw": 0.026,
     "dPiAlle": -0.104,
     "dPpg3": 0.167,
@@ -784,25 +735,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -816,14 +754,14 @@
     "gast": "borussiadortmund"
    },
    "prognose": {
-    "heimsieg": 0.39,
-    "remis": 0.24,
-    "auswaertssieg": 0.37
+    "heimsieg": 0.396,
+    "remis": 0.228,
+    "auswaertssieg": 0.376
    },
    "x": {
-    "lnH": -0.941,
-    "lnD": -1.429,
-    "lnA": -0.994,
+    "lnH": -0.926,
+    "lnD": -1.479,
+    "lnA": -0.978,
     "piErw": 0.276,
     "dPiAlle": -0.039,
     "dPpg3": -0.833,
@@ -884,30 +822,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:58Z",
-    "anstossUtc": "2026-12-19T17:30:00Z",
-    "anbieterSpielId": "97932228df42d4a81f22f3863058756c"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -921,14 +841,14 @@
     "gast": "stuttgart"
    },
    "prognose": {
-    "heimsieg": 0.529,
-    "remis": 0.226,
-    "auswaertssieg": 0.246
+    "heimsieg": 0.534,
+    "remis": 0.214,
+    "auswaertssieg": 0.251
    },
    "x": {
-    "lnH": -0.638,
-    "lnD": -1.489,
-    "lnA": -1.403,
+    "lnH": -0.627,
+    "lnD": -1.54,
+    "lnA": -1.38,
     "piErw": 0.404,
     "dPiAlle": 0.042,
     "dPpg3": 0.167,
@@ -988,26 +908,27 @@
     "hinweis": ""
    },
    "pruefung": {
-    "vertrauen": "hoch",
+    "vertrauen": "mittel",
     "fehlt": [
      {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "art": "unbekannt",
+      "name": "unbekannte Information (Lage-Gruppe 1)",
       "suchwoerter": [
        "football",
-       "bzzoiro",
-       "sports",
+       "3. Liga",
+       "match",
        "data"
-      ]
+      ],
+      "gruppe": 1
      }
     ],
     "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+     "In Spielen wie diesem (202 fruehere, v. a. 3. Liga, Championship, Bundesliga) lag ich nachweislich oefter daneben, als ich selbst erwartet habe (z 3.1) - mir fehlt dort eine Information, die ich noch nicht kenne"
     ]
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -1021,14 +942,14 @@
     "gast": "hamburger"
    },
    "prognose": {
-    "heimsieg": 0.594,
-    "remis": 0.204,
-    "auswaertssieg": 0.202
+    "heimsieg": 0.599,
+    "remis": 0.194,
+    "auswaertssieg": 0.207
    },
    "x": {
-    "lnH": -0.521,
-    "lnD": -1.59,
-    "lnA": -1.599,
+    "lnH": -0.513,
+    "lnD": -1.639,
+    "lnA": -1.576,
     "piErw": 0.398,
     "dPiAlle": 0.096,
     "dPpg3": 0.333,
@@ -1089,30 +1010,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:58Z",
-    "anstossUtc": "2026-12-19T14:30:00Z",
-    "anbieterSpielId": "49b6a52e56428849ae93399bf72cae75"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -1126,14 +1029,14 @@
     "gast": "citycoventry"
    },
    "prognose": {
-    "heimsieg": 0.67,
-    "remis": 0.183,
-    "auswaertssieg": 0.147
+    "heimsieg": 0.674,
+    "remis": 0.174,
+    "auswaertssieg": 0.152
    },
    "x": {
-    "lnH": -0.401,
-    "lnD": -1.697,
-    "lnA": -1.917,
+    "lnH": -0.394,
+    "lnD": -1.747,
+    "lnA": -1.887,
     "piErw": 0.652,
     "dPiAlle": 0.184,
     "dPpg3": -0.333,
@@ -1193,31 +1096,27 @@
     "hinweis": ""
    },
    "pruefung": {
-    "vertrauen": "hoch",
+    "vertrauen": "mittel",
     "fehlt": [
      {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "art": "unbekannt",
+      "name": "unbekannte Information (Lage-Gruppe 1)",
       "suchwoerter": [
        "football",
-       "bzzoiro",
-       "sports",
+       "3. Liga",
+       "match",
        "data"
-      ]
+      ],
+      "gruppe": 1
      }
     ],
     "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+     "In Spielen wie diesem (202 fruehere, v. a. 3. Liga, Championship, Bundesliga) lag ich nachweislich oefter daneben, als ich selbst erwartet habe (z 3.1) - mir fehlt dort eine Information, die ich noch nicht kenne"
     ]
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:59Z",
-    "anstossUtc": "2026-12-19T15:00:00Z",
-    "anbieterSpielId": "f5e520d67f4c776f3b24ba967e835d4c"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -1231,14 +1130,14 @@
     "gast": "manchesterunited"
    },
    "prognose": {
-    "heimsieg": 0.704,
-    "remis": 0.186,
-    "auswaertssieg": 0.11
+    "heimsieg": 0.709,
+    "remis": 0.176,
+    "auswaertssieg": 0.115
    },
    "x": {
-    "lnH": -0.352,
-    "lnD": -1.681,
-    "lnA": -2.205,
+    "lnH": -0.344,
+    "lnD": -1.737,
+    "lnA": -2.16,
     "piErw": 0.848,
     "dPiAlle": 0.202,
     "dPpg3": 0.333,
@@ -1299,25 +1198,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -1331,14 +1217,14 @@
     "gast": "newcastleunited"
    },
    "prognose": {
-    "heimsieg": 0.559,
-    "remis": 0.235,
-    "auswaertssieg": 0.206
+    "heimsieg": 0.565,
+    "remis": 0.223,
+    "auswaertssieg": 0.212
    },
    "x": {
-    "lnH": -0.581,
-    "lnD": -1.446,
-    "lnA": -1.582,
+    "lnH": -0.57,
+    "lnD": -1.501,
+    "lnA": -1.552,
     "piErw": 0.615,
     "dPiAlle": 0.112,
     "dPpg3": -0.167,
@@ -1399,30 +1285,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:59Z",
-    "anstossUtc": "2026-12-19T12:30:00Z",
-    "anbieterSpielId": "fc73f0c76cc7c7d2a4c371486578dddd"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -1436,14 +1304,14 @@
     "gast": "ipswichtown"
    },
    "prognose": {
-    "heimsieg": 0.707,
-    "remis": 0.185,
-    "auswaertssieg": 0.108
+    "heimsieg": 0.712,
+    "remis": 0.175,
+    "auswaertssieg": 0.113
    },
    "x": {
-    "lnH": -0.346,
-    "lnD": -1.686,
-    "lnA": -2.229,
+    "lnH": -0.339,
+    "lnD": -1.742,
+    "lnA": -2.184,
     "piErw": 0.855,
     "dPiAlle": 0.245,
     "dPpg3": 0.833,
@@ -1504,25 +1372,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -1536,14 +1391,14 @@
     "gast": "astonvilla"
    },
    "prognose": {
-    "heimsieg": 0.414,
-    "remis": 0.222,
-    "auswaertssieg": 0.365
+    "heimsieg": 0.418,
+    "remis": 0.212,
+    "auswaertssieg": 0.369
    },
    "x": {
-    "lnH": -0.883,
-    "lnD": -1.506,
-    "lnA": -1.009,
+    "lnH": -0.871,
+    "lnD": -1.55,
+    "lnA": -0.996,
     "piErw": 0.086,
     "dPiAlle": -0.013,
     "dPpg3": 0,
@@ -1603,7 +1458,7 @@
     "hinweis": ""
    },
    "pruefung": {
-    "vertrauen": "hoch",
+    "vertrauen": "mittel",
     "fehlt": [
      {
       "art": "quelle",
@@ -1614,15 +1469,26 @@
        "sports",
        "data"
       ]
+     },
+     {
+      "art": "quelle",
+      "name": "Wikipedia-Aufrufe",
+      "suchwoerter": [
+       "football",
+       "wikipedia",
+       "aufrufe",
+       "data"
+      ]
      }
     ],
     "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+     "fehlt: Bzzoiro Sports Data (Aufstellung)",
+     "fehlt: Wikipedia-Aufrufe"
     ]
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -1636,14 +1502,14 @@
     "gast": "fulham"
    },
    "prognose": {
-    "heimsieg": 0.498,
-    "remis": 0.286,
-    "auswaertssieg": 0.216
+    "heimsieg": 0.506,
+    "remis": 0.271,
+    "auswaertssieg": 0.223
    },
    "x": {
-    "lnH": -0.696,
-    "lnD": -1.252,
-    "lnA": -1.533,
+    "lnH": -0.682,
+    "lnD": -1.306,
+    "lnA": -1.499,
     "piErw": 0.571,
     "dPiAlle": 0.102,
     "dPpg3": 0.333,
@@ -1703,31 +1569,27 @@
     "hinweis": ""
    },
    "pruefung": {
-    "vertrauen": "hoch",
+    "vertrauen": "mittel",
     "fehlt": [
      {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "art": "unbekannt",
+      "name": "unbekannte Information (Lage-Gruppe 25)",
       "suchwoerter": [
        "football",
-       "bzzoiro",
-       "sports",
+       "Ligue 2",
+       "match",
        "data"
-      ]
+      ],
+      "gruppe": 25
      }
     ],
     "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+     "In Spielen wie diesem (160 fruehere, v. a. Ligue 2, League Two, La Liga 2) lag ich nachweislich oefter daneben, als ich selbst erwartet habe (z 3.49) - mir fehlt dort eine Information, die ich noch nicht kenne"
     ]
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:59Z",
-    "anstossUtc": "2026-12-19T15:00:00Z",
-    "anbieterSpielId": "66284619d2539becc21eabc92bcfdc67"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -1741,14 +1603,14 @@
     "gast": "hotspurtottenham"
    },
    "prognose": {
-    "heimsieg": 0.506,
-    "remis": 0.263,
-    "auswaertssieg": 0.232
+    "heimsieg": 0.513,
+    "remis": 0.248,
+    "auswaertssieg": 0.239
    },
    "x": {
-    "lnH": -0.682,
-    "lnD": -1.337,
-    "lnA": -1.462,
+    "lnH": -0.668,
+    "lnD": -1.393,
+    "lnA": -1.432,
     "piErw": 0.24,
     "dPiAlle": 0.057,
     "dPpg3": -0.167,
@@ -1812,27 +1674,22 @@
     "fehlt": [
      {
       "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "name": "Wikipedia-Aufrufe",
       "suchwoerter": [
        "football",
-       "bzzoiro",
-       "sports",
+       "wikipedia",
+       "aufrufe",
        "data"
       ]
      }
     ],
     "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+     "fehlt: Wikipedia-Aufrufe"
     ]
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:59Z",
-    "anstossUtc": "2026-12-19T17:30:00Z",
-    "anbieterSpielId": "6a21bda9a4928a268d1cf1c325cc4c2e"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -1846,14 +1703,14 @@
     "gast": "cityhull"
    },
    "prognose": {
-    "heimsieg": 0.661,
-    "remis": 0.203,
-    "auswaertssieg": 0.136
+    "heimsieg": 0.666,
+    "remis": 0.192,
+    "auswaertssieg": 0.142
    },
    "x": {
-    "lnH": -0.415,
-    "lnD": -1.595,
-    "lnA": -1.992,
+    "lnH": -0.406,
+    "lnD": -1.65,
+    "lnA": -1.953,
     "piErw": 0.607,
     "dPiAlle": 0.183,
     "dPpg3": -0.333,
@@ -1914,30 +1771,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:59Z",
-    "anstossUtc": "2026-12-19T15:00:00Z",
-    "anbieterSpielId": "071f9e0e91b0a046d4ea64ceb0634310"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -1951,14 +1790,14 @@
     "gast": "everton"
    },
    "prognose": {
-    "heimsieg": 0.445,
-    "remis": 0.279,
-    "auswaertssieg": 0.276
+    "heimsieg": 0.453,
+    "remis": 0.264,
+    "auswaertssieg": 0.284
    },
    "x": {
-    "lnH": -0.809,
-    "lnD": -1.277,
-    "lnA": -1.287,
+    "lnH": -0.793,
+    "lnD": -1.333,
+    "lnA": -1.26,
     "piErw": 0.095,
     "dPiAlle": 0.01,
     "dPpg3": 0.333,
@@ -2019,25 +1858,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -2051,14 +1877,14 @@
     "gast": "crystalpalace"
    },
    "prognose": {
-    "heimsieg": 0.441,
-    "remis": 0.265,
-    "auswaertssieg": 0.294
+    "heimsieg": 0.448,
+    "remis": 0.251,
+    "auswaertssieg": 0.301
    },
    "x": {
-    "lnH": -0.819,
-    "lnD": -1.326,
-    "lnA": -1.225,
+    "lnH": -0.803,
+    "lnD": -1.382,
+    "lnA": -1.201,
     "piErw": 0.169,
     "dPiAlle": 0.065,
     "dPpg3": 0,
@@ -2119,25 +1945,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -2151,14 +1964,14 @@
     "gast": "hamunitedwest"
    },
    "prognose": {
-    "heimsieg": 0.391,
-    "remis": 0.263,
-    "auswaertssieg": 0.346
+    "heimsieg": 0.398,
+    "remis": 0.249,
+    "auswaertssieg": 0.353
    },
    "x": {
-    "lnH": -0.94,
-    "lnD": -1.335,
-    "lnA": -1.06,
+    "lnH": -0.923,
+    "lnD": -1.39,
+    "lnA": -1.04,
     "piErw": 0.1,
     "dPiAlle": -0.071,
     "dPpg3": 0,
@@ -2219,30 +2032,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:58Z",
-    "anstossUtc": "2026-12-19T12:30:00Z",
-    "anbieterSpielId": "b2f32707c4c710e7e6990083eb43f6c4"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -2256,14 +2051,14 @@
     "gast": "cardiffcity"
    },
    "prognose": {
-    "heimsieg": 0.306,
-    "remis": 0.245,
-    "auswaertssieg": 0.449
+    "heimsieg": 0.312,
+    "remis": 0.232,
+    "auswaertssieg": 0.456
    },
    "x": {
-    "lnH": -1.184,
-    "lnD": -1.408,
-    "lnA": -0.8,
+    "lnH": -1.164,
+    "lnD": -1.46,
+    "lnA": -0.786,
     "piErw": -0.116,
     "dPiAlle": -0.179,
     "dPpg3": -1.167,
@@ -2324,30 +2119,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:58Z",
-    "anstossUtc": "2026-12-19T12:30:00Z",
-    "anbieterSpielId": "9789a7f8225a374b763c6b2b9c925168"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -2361,14 +2138,14 @@
     "gast": "citystoke"
    },
    "prognose": {
-    "heimsieg": 0.384,
-    "remis": 0.281,
-    "auswaertssieg": 0.335
+    "heimsieg": 0.392,
+    "remis": 0.266,
+    "auswaertssieg": 0.342
    },
    "x": {
-    "lnH": -0.957,
-    "lnD": -1.268,
-    "lnA": -1.095,
+    "lnH": -0.937,
+    "lnD": -1.324,
+    "lnA": -1.072,
     "piErw": 0.067,
     "dPiAlle": -0.023,
     "dPpg3": -0.667,
@@ -2429,30 +2206,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:58Z",
-    "anstossUtc": "2026-12-19T15:00:00Z",
-    "anbieterSpielId": "716a71781cfd2a2fe8c573ce066ec64a"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -2466,14 +2225,14 @@
     "gast": "citylincoln"
    },
    "prognose": {
-    "heimsieg": 0.488,
-    "remis": 0.277,
-    "auswaertssieg": 0.235
+    "heimsieg": 0.496,
+    "remis": 0.262,
+    "auswaertssieg": 0.242
    },
    "x": {
-    "lnH": -0.717,
-    "lnD": -1.283,
-    "lnA": -1.449,
+    "lnH": -0.702,
+    "lnD": -1.338,
+    "lnA": -1.418,
     "piErw": 0.212,
     "dPiAlle": 0.075,
     "dPpg3": 0.5,
@@ -2534,30 +2293,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:58Z",
-    "anstossUtc": "2026-12-19T15:00:00Z",
-    "anbieterSpielId": "cfcbdc102bed265806a56fe1ccb83684"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -2571,14 +2312,14 @@
     "gast": "portsmouth"
    },
    "prognose": {
-    "heimsieg": 0.57,
-    "remis": 0.255,
-    "auswaertssieg": 0.175
+    "heimsieg": 0.577,
+    "remis": 0.241,
+    "auswaertssieg": 0.182
    },
    "x": {
-    "lnH": -0.562,
-    "lnD": -1.366,
-    "lnA": -1.744,
+    "lnH": -0.55,
+    "lnD": -1.421,
+    "lnA": -1.705,
     "piErw": 0.502,
     "dPiAlle": 0.214,
     "dPpg3": 0.667,
@@ -2638,31 +2379,27 @@
     "hinweis": ""
    },
    "pruefung": {
-    "vertrauen": "hoch",
+    "vertrauen": "mittel",
     "fehlt": [
      {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "art": "unbekannt",
+      "name": "unbekannte Information (Lage-Gruppe 25)",
       "suchwoerter": [
        "football",
-       "bzzoiro",
-       "sports",
+       "Ligue 2",
+       "match",
        "data"
-      ]
+      ],
+      "gruppe": 25
      }
     ],
     "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+     "In Spielen wie diesem (160 fruehere, v. a. Ligue 2, League Two, La Liga 2) lag ich nachweislich oefter daneben, als ich selbst erwartet habe (z 3.49) - mir fehlt dort eine Information, die ich noch nicht kenne"
     ]
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:58Z",
-    "anstossUtc": "2026-12-19T15:00:00Z",
-    "anbieterSpielId": "db105e76eb13ff904ca46ec5c40a3edf"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -2676,14 +2413,14 @@
     "gast": "athleticcharlton"
    },
    "prognose": {
-    "heimsieg": 0.508,
-    "remis": 0.265,
-    "auswaertssieg": 0.227
+    "heimsieg": 0.515,
+    "remis": 0.251,
+    "auswaertssieg": 0.234
    },
    "x": {
-    "lnH": -0.678,
-    "lnD": -1.327,
-    "lnA": -1.484,
+    "lnH": -0.664,
+    "lnD": -1.382,
+    "lnA": -1.453,
     "piErw": 0.336,
     "dPiAlle": 0.149,
     "dPpg3": 0.167,
@@ -2744,30 +2481,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:58Z",
-    "anstossUtc": "2026-12-19T12:30:00Z",
-    "anbieterSpielId": "bab6fbb8177710d49f5fc7187ebc1dea"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -2781,14 +2500,14 @@
     "gast": "wandererswolverhampton"
    },
    "prognose": {
-    "heimsieg": 0.388,
-    "remis": 0.266,
-    "auswaertssieg": 0.346
+    "heimsieg": 0.396,
+    "remis": 0.252,
+    "auswaertssieg": 0.353
    },
    "x": {
-    "lnH": -0.946,
-    "lnD": -1.325,
-    "lnA": -1.062,
+    "lnH": -0.927,
+    "lnD": -1.38,
+    "lnA": -1.042,
     "piErw": -0.154,
     "dPiAlle": -0.128,
     "dPpg3": -0.667,
@@ -2849,30 +2568,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:58Z",
-    "anstossUtc": "2026-12-19T15:00:00Z",
-    "anbieterSpielId": "ebc41bd1b9bad71c2a6bae1d6acea5f7"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -2886,14 +2587,14 @@
     "gast": "blackburnrovers"
    },
    "prognose": {
-    "heimsieg": 0.587,
-    "remis": 0.235,
-    "auswaertssieg": 0.178
+    "heimsieg": 0.593,
+    "remis": 0.223,
+    "auswaertssieg": 0.184
    },
    "x": {
-    "lnH": -0.533,
-    "lnD": -1.447,
-    "lnA": -1.727,
+    "lnH": -0.522,
+    "lnD": -1.502,
+    "lnA": -1.692,
     "piErw": 0.573,
     "dPiAlle": 0.225,
     "dPpg3": 0,
@@ -2954,30 +2655,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:58Z",
-    "anstossUtc": "2026-12-19T15:00:00Z",
-    "anbieterSpielId": "02ace7616ffddd2ba9e6334067f28600"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -2991,14 +2674,14 @@
     "gast": "endnorthpreston"
    },
    "prognose": {
-    "heimsieg": 0.603,
-    "remis": 0.223,
-    "auswaertssieg": 0.173
+    "heimsieg": 0.609,
+    "remis": 0.211,
+    "auswaertssieg": 0.179
    },
    "x": {
-    "lnH": -0.505,
-    "lnD": -1.499,
-    "lnA": -1.754,
+    "lnH": -0.495,
+    "lnD": -1.554,
+    "lnA": -1.72,
     "piErw": 0.514,
     "dPiAlle": 0.265,
     "dPpg3": 0.5,
@@ -3058,31 +2741,27 @@
     "hinweis": ""
    },
    "pruefung": {
-    "vertrauen": "hoch",
+    "vertrauen": "mittel",
     "fehlt": [
      {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "art": "unbekannt",
+      "name": "unbekannte Information (Lage-Gruppe 1)",
       "suchwoerter": [
        "football",
-       "bzzoiro",
-       "sports",
+       "3. Liga",
+       "match",
        "data"
-      ]
+      ],
+      "gruppe": 1
      }
     ],
     "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+     "In Spielen wie diesem (202 fruehere, v. a. 3. Liga, Championship, Bundesliga) lag ich nachweislich oefter daneben, als ich selbst erwartet habe (z 3.1) - mir fehlt dort eine Information, die ich noch nicht kenne"
     ]
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:58Z",
-    "anstossUtc": "2026-12-19T12:30:00Z",
-    "anbieterSpielId": "605eac3313b1367fa84ee7bddc2e4fce"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -3096,14 +2775,14 @@
     "gast": "boltonwanderers"
    },
    "prognose": {
-    "heimsieg": 0.317,
-    "remis": 0.26,
-    "auswaertssieg": 0.423
+    "heimsieg": 0.324,
+    "remis": 0.246,
+    "auswaertssieg": 0.43
    },
    "x": {
-    "lnH": -1.149,
-    "lnD": -1.349,
-    "lnA": -0.859,
+    "lnH": -1.127,
+    "lnD": -1.404,
+    "lnA": -0.843,
     "piErw": -0.034,
     "dPiAlle": -0.158,
     "dPpg3": -1.333,
@@ -3164,30 +2843,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:58Z",
-    "anstossUtc": "2026-12-19T12:30:00Z",
-    "anbieterSpielId": "35a3e963cb6e430287abe6e6e2f8cb37"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -3201,14 +2862,14 @@
     "gast": "parkqueensrangers"
    },
    "prognose": {
-    "heimsieg": 0.441,
-    "remis": 0.272,
-    "auswaertssieg": 0.287
+    "heimsieg": 0.448,
+    "remis": 0.258,
+    "auswaertssieg": 0.294
    },
    "x": {
-    "lnH": -0.819,
-    "lnD": -1.3,
-    "lnA": -1.25,
+    "lnH": -0.802,
+    "lnD": -1.356,
+    "lnA": -1.224,
     "piErw": 0.229,
     "dPiAlle": 0.073,
     "dPpg3": 0.167,
@@ -3272,27 +2933,22 @@
     "fehlt": [
      {
       "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "name": "Wikipedia-Aufrufe",
       "suchwoerter": [
        "football",
-       "bzzoiro",
-       "sports",
+       "wikipedia",
+       "aufrufe",
        "data"
       ]
      }
     ],
     "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+     "fehlt: Wikipedia-Aufrufe"
     ]
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:58Z",
-    "anstossUtc": "2026-12-19T15:00:00Z",
-    "anbieterSpielId": "44106665948f3a384bbf2a244d2eef7a"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -3306,14 +2962,14 @@
     "gast": "heerenveen"
    },
    "prognose": {
-    "heimsieg": 0.237,
-    "remis": 0.205,
-    "auswaertssieg": 0.558
+    "heimsieg": 0.242,
+    "remis": 0.196,
+    "auswaertssieg": 0.562
    },
    "x": {
-    "lnH": -1.438,
-    "lnD": -1.586,
-    "lnA": -0.584,
+    "lnH": -1.419,
+    "lnD": -1.631,
+    "lnA": -0.576,
     "piErw": -0.151,
     "dPiAlle": -0.182,
     "dPpg3": -0.5,
@@ -3374,30 +3030,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:58Z",
-    "anstossUtc": "2026-12-19T20:00:00Z",
-    "anbieterSpielId": "17eac1300540c6ee370a04dc0f45d6e0"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -3411,14 +3049,14 @@
     "gast": "rotterdamsparta"
    },
    "prognose": {
-    "heimsieg": 0.55,
-    "remis": 0.233,
-    "auswaertssieg": 0.218
+    "heimsieg": 0.556,
+    "remis": 0.22,
+    "auswaertssieg": 0.224
    },
    "x": {
-    "lnH": -0.598,
-    "lnD": -1.458,
-    "lnA": -1.525,
+    "lnH": -0.587,
+    "lnD": -1.512,
+    "lnA": -1.497,
     "piErw": 0.169,
     "dPiAlle": 0.107,
     "dPpg3": 0,
@@ -3479,30 +3117,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:58Z",
-    "anstossUtc": "2026-12-19T17:45:00Z",
-    "anbieterSpielId": "f0f30a5f5ac0b01b1d2fdea1c2ab38b7"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -3516,14 +3136,14 @@
     "gast": "az"
    },
    "prognose": {
-    "heimsieg": 0.292,
-    "remis": 0.256,
-    "auswaertssieg": 0.453
+    "heimsieg": 0.298,
+    "remis": 0.242,
+    "auswaertssieg": 0.459
    },
    "x": {
-    "lnH": -1.232,
-    "lnD": -1.363,
-    "lnA": -0.793,
+    "lnH": -1.209,
+    "lnD": -1.418,
+    "lnA": -0.778,
     "piErw": -0.241,
     "dPiAlle": -0.22,
     "dPpg3": 1.333,
@@ -3584,30 +3204,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:58Z",
-    "anstossUtc": "2026-12-19T15:30:00Z",
-    "anbieterSpielId": "4803af2228ffc2b4511612e2caea5f11"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -3621,14 +3223,14 @@
     "gast": "balompiebetisreal"
    },
    "prognose": {
-    "heimsieg": 0.442,
-    "remis": 0.255,
-    "auswaertssieg": 0.303
+    "heimsieg": 0.449,
+    "remis": 0.242,
+    "auswaertssieg": 0.31
    },
    "x": {
-    "lnH": -0.816,
-    "lnD": -1.366,
-    "lnA": -1.195,
+    "lnH": -0.801,
+    "lnD": -1.42,
+    "lnA": -1.173,
     "piErw": 0.051,
     "dPiAlle": -0.053,
     "dPpg3": 0.167,
@@ -3689,25 +3291,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -3721,14 +3310,14 @@
     "gast": "villarreal"
    },
    "prognose": {
-    "heimsieg": 0.239,
-    "remis": 0.248,
-    "auswaertssieg": 0.513
+    "heimsieg": 0.246,
+    "remis": 0.234,
+    "auswaertssieg": 0.52
    },
    "x": {
-    "lnH": -1.43,
-    "lnD": -1.396,
-    "lnA": -0.667,
+    "lnH": -1.403,
+    "lnD": -1.451,
+    "lnA": -0.654,
     "piErw": -0.289,
     "dPiAlle": -0.27,
     "dPpg3": -0.833,
@@ -3789,25 +3378,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -3821,14 +3397,14 @@
     "gast": "elche"
    },
    "prognose": {
-    "heimsieg": 0.505,
-    "remis": 0.257,
-    "auswaertssieg": 0.238
+    "heimsieg": 0.512,
+    "remis": 0.243,
+    "auswaertssieg": 0.245
    },
    "x": {
-    "lnH": -0.683,
-    "lnD": -1.357,
-    "lnA": -1.437,
+    "lnH": -0.67,
+    "lnD": -1.413,
+    "lnA": -1.408,
     "piErw": 0.378,
     "dPiAlle": 0.084,
     "dPpg3": 0.667,
@@ -3888,31 +3464,27 @@
     "hinweis": ""
    },
    "pruefung": {
-    "vertrauen": "hoch",
+    "vertrauen": "mittel",
     "fehlt": [
      {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "art": "unbekannt",
+      "name": "unbekannte Information (Lage-Gruppe 25)",
       "suchwoerter": [
        "football",
-       "bzzoiro",
-       "sports",
+       "Ligue 2",
+       "match",
        "data"
-      ]
+      ],
+      "gruppe": 25
      }
     ],
     "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+     "In Spielen wie diesem (160 fruehere, v. a. Ligue 2, League Two, La Liga 2) lag ich nachweislich oefter daneben, als ich selbst erwartet habe (z 3.49) - mir fehlt dort eine Information, die ich noch nicht kenne"
     ]
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:59Z",
-    "anstossUtc": "2026-12-20T17:30:00Z",
-    "anbieterSpielId": "b6df888a4e89e3e431437e7d5bc8c56b"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -3926,14 +3498,14 @@
     "gast": "derealsociedad"
    },
    "prognose": {
-    "heimsieg": 0.928,
-    "remis": 0.046,
+    "heimsieg": 0.929,
+    "remis": 0.045,
     "auswaertssieg": 0.026
    },
    "x": {
-    "lnH": -0.075,
-    "lnD": -3.069,
-    "lnA": -3.669,
+    "lnH": -0.074,
+    "lnD": -3.101,
+    "lnA": -3.64,
     "piErw": 1.418,
     "dPiAlle": 0.44,
     "dPpg3": 1,
@@ -3997,22 +3569,22 @@
     "fehlt": [
      {
       "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "name": "Wikipedia-Aufrufe",
       "suchwoerter": [
        "football",
-       "bzzoiro",
-       "sports",
+       "wikipedia",
+       "aufrufe",
        "data"
       ]
      }
     ],
     "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+     "fehlt: Wikipedia-Aufrufe"
     ]
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -4026,14 +3598,14 @@
     "gast": "levante"
    },
    "prognose": {
-    "heimsieg": 0.352,
-    "remis": 0.294,
-    "auswaertssieg": 0.354
+    "heimsieg": 0.36,
+    "remis": 0.278,
+    "auswaertssieg": 0.362
    },
    "x": {
-    "lnH": -1.043,
-    "lnD": -1.226,
-    "lnA": -1.038,
+    "lnH": -1.021,
+    "lnD": -1.281,
+    "lnA": -1.016,
     "piErw": 0.099,
     "dPiAlle": -0.039,
     "dPpg3": 0,
@@ -4094,30 +3666,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:59Z",
-    "anstossUtc": "2026-12-20T17:30:00Z",
-    "anbieterSpielId": "e37452b3e3fadd50727efd890672c99b"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -4131,14 +3685,14 @@
     "gast": "atleticodemadrid"
    },
    "prognose": {
-    "heimsieg": 0.274,
-    "remis": 0.254,
-    "auswaertssieg": 0.471
+    "heimsieg": 0.281,
+    "remis": 0.241,
+    "auswaertssieg": 0.478
    },
    "x": {
-    "lnH": -1.293,
-    "lnD": -1.369,
-    "lnA": -0.753,
+    "lnH": -1.269,
+    "lnD": -1.424,
+    "lnA": -0.738,
     "piErw": -0.32,
     "dPiAlle": -0.176,
     "dPpg3": -0.167,
@@ -4199,30 +3753,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:59Z",
-    "anstossUtc": "2026-12-20T15:15:00Z",
-    "anbieterSpielId": "26db0f34cd9185b4ee432fa46b96cbcb"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -4236,14 +3772,14 @@
     "gast": "madridreal"
    },
    "prognose": {
-    "heimsieg": 0.128,
-    "remis": 0.195,
-    "auswaertssieg": 0.678
+    "heimsieg": 0.133,
+    "remis": 0.184,
+    "auswaertssieg": 0.683
    },
    "x": {
-    "lnH": -2.058,
-    "lnD": -1.637,
-    "lnA": -0.389,
+    "lnH": -2.018,
+    "lnD": -1.692,
+    "lnA": -0.381,
     "piErw": -0.914,
     "dPiAlle": -0.43,
     "dPpg3": -0.5,
@@ -4307,27 +3843,22 @@
     "fehlt": [
      {
       "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "name": "Wikipedia-Aufrufe",
       "suchwoerter": [
        "football",
-       "bzzoiro",
-       "sports",
+       "wikipedia",
+       "aufrufe",
        "data"
       ]
      }
     ],
     "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+     "fehlt: Wikipedia-Aufrufe"
     ]
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:59Z",
-    "anstossUtc": "2026-12-20T20:00:00Z",
-    "anbieterSpielId": "f39ad3b2d7ee539f8c661ce41b931a29"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -4341,14 +3872,14 @@
     "gast": "malaga"
    },
    "prognose": {
-    "heimsieg": 0.657,
-    "remis": 0.209,
-    "auswaertssieg": 0.134
+    "heimsieg": 0.663,
+    "remis": 0.198,
+    "auswaertssieg": 0.139
    },
    "x": {
-    "lnH": -0.419,
-    "lnD": -1.566,
-    "lnA": -2.012,
+    "lnH": -0.411,
+    "lnD": -1.621,
+    "lnA": -1.971,
     "piErw": 0.636,
     "dPiAlle": 0.327,
     "dPpg3": 0.5,
@@ -4408,31 +3939,27 @@
     "hinweis": ""
    },
    "pruefung": {
-    "vertrauen": "hoch",
+    "vertrauen": "mittel",
     "fehlt": [
      {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "art": "unbekannt",
+      "name": "unbekannte Information (Lage-Gruppe 1)",
       "suchwoerter": [
        "football",
-       "bzzoiro",
-       "sports",
+       "3. Liga",
+       "match",
        "data"
-      ]
+      ],
+      "gruppe": 1
      }
     ],
     "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+     "In Spielen wie diesem (202 fruehere, v. a. 3. Liga, Championship, Bundesliga) lag ich nachweislich oefter daneben, als ich selbst erwartet habe (z 3.1) - mir fehlt dort eine Information, die ich noch nicht kenne"
     ]
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:59Z",
-    "anstossUtc": "2026-12-20T13:00:00Z",
-    "anbieterSpielId": "28bfbdee12aebdbb2d7447d3b355f1ef"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -4446,14 +3973,14 @@
     "gast": "deracingrealsantander"
    },
    "prognose": {
-    "heimsieg": 0.604,
-    "remis": 0.204,
-    "auswaertssieg": 0.192
+    "heimsieg": 0.609,
+    "remis": 0.194,
+    "auswaertssieg": 0.197
    },
    "x": {
-    "lnH": -0.504,
-    "lnD": -1.591,
-    "lnA": -1.648,
+    "lnH": -0.496,
+    "lnD": -1.641,
+    "lnA": -1.623,
     "piErw": 0.35,
     "dPiAlle": 0.161,
     "dPpg3": 0.5,
@@ -4513,26 +4040,27 @@
     "hinweis": ""
    },
    "pruefung": {
-    "vertrauen": "hoch",
+    "vertrauen": "mittel",
     "fehlt": [
      {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "art": "unbekannt",
+      "name": "unbekannte Information (Lage-Gruppe 1)",
       "suchwoerter": [
        "football",
-       "bzzoiro",
-       "sports",
+       "3. Liga",
+       "match",
        "data"
-      ]
+      ],
+      "gruppe": 1
      }
     ],
     "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+     "In Spielen wie diesem (202 fruehere, v. a. 3. Liga, Championship, Bundesliga) lag ich nachweislich oefter daneben, als ich selbst erwartet habe (z 3.1) - mir fehlt dort eine Information, die ich noch nicht kenne"
     ]
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -4546,14 +4074,14 @@
     "gast": "barcelonadeespanyol"
    },
    "prognose": {
-    "heimsieg": 0.433,
-    "remis": 0.298,
-    "auswaertssieg": 0.269
+    "heimsieg": 0.441,
+    "remis": 0.282,
+    "auswaertssieg": 0.276
    },
    "x": {
-    "lnH": -0.836,
-    "lnD": -1.211,
-    "lnA": -1.315,
+    "lnH": -0.818,
+    "lnD": -1.265,
+    "lnA": -1.286,
     "piErw": 0.199,
     "dPiAlle": 0.055,
     "dPpg3": 0,
@@ -4614,25 +4142,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -4646,14 +4161,14 @@
     "gast": "como"
    },
    "prognose": {
-    "heimsieg": 0.383,
-    "remis": 0.273,
-    "auswaertssieg": 0.345
+    "heimsieg": 0.39,
+    "remis": 0.258,
+    "auswaertssieg": 0.352
    },
    "x": {
-    "lnH": -0.961,
-    "lnD": -1.299,
-    "lnA": -1.066,
+    "lnH": -0.942,
+    "lnD": -1.354,
+    "lnA": -1.044,
     "piErw": -0.018,
     "dPiAlle": -0.029,
     "dPpg3": 0.167,
@@ -4714,25 +4229,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -4746,14 +4248,14 @@
     "gast": "bologna"
    },
    "prognose": {
-    "heimsieg": 0.311,
-    "remis": 0.268,
-    "auswaertssieg": 0.422
+    "heimsieg": 0.318,
+    "remis": 0.253,
+    "auswaertssieg": 0.429
    },
    "x": {
-    "lnH": -1.169,
-    "lnD": -1.318,
-    "lnA": -0.863,
+    "lnH": -1.146,
+    "lnD": -1.373,
+    "lnA": -0.847,
     "piErw": -0.099,
     "dPiAlle": -0.105,
     "dPpg3": -0.167,
@@ -4814,30 +4316,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:59Z",
-    "anstossUtc": "2026-12-20T11:30:00Z",
-    "anbieterSpielId": "14c4687a6704cdfd2e1fbec6e1830d9d"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -4851,14 +4335,14 @@
     "gast": "juventus"
    },
    "prognose": {
-    "heimsieg": 0.566,
-    "remis": 0.229,
-    "auswaertssieg": 0.205
+    "heimsieg": 0.572,
+    "remis": 0.217,
+    "auswaertssieg": 0.211
    },
    "x": {
-    "lnH": -0.569,
-    "lnD": -1.472,
-    "lnA": -1.587,
+    "lnH": -0.559,
+    "lnD": -1.527,
+    "lnA": -1.557,
     "piErw": 0.826,
     "dPiAlle": 0.115,
     "dPpg3": -0.5,
@@ -4919,25 +4403,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -4951,14 +4422,14 @@
     "gast": "napoli"
    },
    "prognose": {
-    "heimsieg": 0.376,
-    "remis": 0.269,
-    "auswaertssieg": 0.355
+    "heimsieg": 0.383,
+    "remis": 0.255,
+    "auswaertssieg": 0.362
    },
    "x": {
-    "lnH": -0.978,
-    "lnD": -1.312,
-    "lnA": -1.037,
+    "lnH": -0.959,
+    "lnD": -1.367,
+    "lnA": -1.016,
     "piErw": -0.085,
     "dPiAlle": -0.033,
     "dPpg3": 0.5,
@@ -5019,30 +4490,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:59Z",
-    "anstossUtc": "2026-12-20T19:45:00Z",
-    "anbieterSpielId": "552b63b2a82982737926242c050629ef"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -5056,14 +4509,14 @@
     "gast": "lazio"
    },
    "prognose": {
-    "heimsieg": 0.293,
-    "remis": 0.218,
-    "auswaertssieg": 0.489
+    "heimsieg": 0.298,
+    "remis": 0.208,
+    "auswaertssieg": 0.494
    },
    "x": {
-    "lnH": -1.227,
-    "lnD": -1.524,
-    "lnA": -0.715,
+    "lnH": -1.211,
+    "lnD": -1.57,
+    "lnA": -0.705,
     "piErw": -0.347,
     "dPiAlle": -0.17,
     "dPpg3": 0,
@@ -5142,7 +4595,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -5156,14 +4609,14 @@
     "gast": "udinese"
    },
    "prognose": {
-    "heimsieg": 0.472,
-    "remis": 0.263,
-    "auswaertssieg": 0.265
+    "heimsieg": 0.479,
+    "remis": 0.249,
+    "auswaertssieg": 0.272
    },
    "x": {
-    "lnH": -0.75,
-    "lnD": -1.336,
-    "lnA": -1.328,
+    "lnH": -0.735,
+    "lnD": -1.392,
+    "lnA": -1.302,
     "piErw": 0.155,
     "dPiAlle": 0.079,
     "dPpg3": 0.167,
@@ -5224,30 +4677,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:59Z",
-    "anstossUtc": "2026-12-20T17:00:00Z",
-    "anbieterSpielId": "2876473402d898662157c4c2fbf7a033"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -5261,14 +4696,14 @@
     "gast": "cagliari"
    },
    "prognose": {
-    "heimsieg": 0.464,
-    "remis": 0.27,
-    "auswaertssieg": 0.265
+    "heimsieg": 0.472,
+    "remis": 0.256,
+    "auswaertssieg": 0.273
    },
    "x": {
-    "lnH": -0.767,
-    "lnD": -1.308,
-    "lnA": -1.327,
+    "lnH": -0.751,
+    "lnD": -1.364,
+    "lnA": -1.3,
     "piErw": 0.238,
     "dPiAlle": 0.059,
     "dPpg3": 0.167,
@@ -5329,30 +4764,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:59Z",
-    "anstossUtc": "2026-12-20T14:00:00Z",
-    "anbieterSpielId": "e00b62b544ba4129ded230c9b0070d16"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -5366,14 +4783,14 @@
     "gast": "internazionalemilano"
    },
    "prognose": {
-    "heimsieg": 0.094,
-    "remis": 0.145,
-    "auswaertssieg": 0.761
+    "heimsieg": 0.097,
+    "remis": 0.138,
+    "auswaertssieg": 0.765
    },
    "x": {
-    "lnH": -2.365,
-    "lnD": -1.931,
-    "lnA": -0.273,
+    "lnH": -2.328,
+    "lnD": -1.982,
+    "lnA": -0.268,
     "piErw": -0.858,
     "dPiAlle": -0.426,
     "dPpg3": -0.333,
@@ -5452,7 +4869,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -5466,14 +4883,14 @@
     "gast": "parma"
    },
    "prognose": {
-    "heimsieg": 0.432,
-    "remis": 0.279,
-    "auswaertssieg": 0.289
+    "heimsieg": 0.44,
+    "remis": 0.264,
+    "auswaertssieg": 0.297
    },
    "x": {
-    "lnH": -0.839,
-    "lnD": -1.277,
-    "lnA": -1.241,
+    "lnH": -0.822,
+    "lnD": -1.332,
+    "lnA": -1.215,
     "piErw": 0.102,
     "dPiAlle": 0.033,
     "dPpg3": 0.167,
@@ -5534,25 +4951,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -5566,14 +4970,14 @@
     "gast": "monza"
    },
    "prognose": {
-    "heimsieg": 0.375,
-    "remis": 0.264,
-    "auswaertssieg": 0.361
+    "heimsieg": 0.382,
+    "remis": 0.25,
+    "auswaertssieg": 0.368
    },
    "x": {
-    "lnH": -0.982,
-    "lnD": -1.33,
-    "lnA": -1.019,
+    "lnH": -0.963,
+    "lnD": -1.385,
+    "lnA": -1,
     "piErw": 0.202,
     "dPiAlle": 0.025,
     "dPpg3": -0.167,
@@ -5634,30 +5038,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:59Z",
-    "anstossUtc": "2026-12-20T14:00:00Z",
-    "anbieterSpielId": "3696f180e157affafd42bcf81e2e1f5f"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -5671,14 +5057,14 @@
     "gast": "twente"
    },
    "prognose": {
-    "heimsieg": 0.407,
-    "remis": 0.234,
-    "auswaertssieg": 0.36
+    "heimsieg": 0.412,
+    "remis": 0.223,
+    "auswaertssieg": 0.365
    },
    "x": {
-    "lnH": -0.9,
-    "lnD": -1.453,
-    "lnA": -1.023,
+    "lnH": -0.886,
+    "lnD": -1.502,
+    "lnA": -1.007,
     "piErw": 0.026,
     "dPiAlle": -0.031,
     "dPpg3": -0.833,
@@ -5739,25 +5125,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -5771,14 +5144,14 @@
     "gast": "ajax"
    },
    "prognose": {
-    "heimsieg": 0.172,
-    "remis": 0.194,
-    "auswaertssieg": 0.634
+    "heimsieg": 0.176,
+    "remis": 0.185,
+    "auswaertssieg": 0.639
    },
    "x": {
-    "lnH": -1.762,
-    "lnD": -1.638,
-    "lnA": -0.456,
+    "lnH": -1.735,
+    "lnD": -1.688,
+    "lnA": -0.448,
     "piErw": -0.462,
     "dPiAlle": -0.36,
     "dPpg3": -0.667,
@@ -5839,30 +5212,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:58Z",
-    "anstossUtc": "2026-12-20T15:45:00Z",
-    "anbieterSpielId": "bfcd460f28a448ec83a6fc205ec7164d"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -5876,14 +5231,14 @@
     "gast": "adodenhaag"
    },
    "prognose": {
-    "heimsieg": 0.678,
-    "remis": 0.194,
-    "auswaertssieg": 0.128
+    "heimsieg": 0.684,
+    "remis": 0.184,
+    "auswaertssieg": 0.133
    },
    "x": {
-    "lnH": -0.388,
-    "lnD": -1.64,
-    "lnA": -2.059,
+    "lnH": -0.38,
+    "lnD": -1.695,
+    "lnA": -2.019,
     "piErw": 0.621,
     "dPiAlle": 0.432,
     "dPpg3": 0.833,
@@ -5944,30 +5299,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:58Z",
-    "anstossUtc": "2026-12-20T11:15:00Z",
-    "anbieterSpielId": "cfd920b2d2ab74a4aca0d260556fd330"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -5981,14 +5318,14 @@
     "gast": "peczwolle"
    },
    "prognose": {
-    "heimsieg": 0.87,
-    "remis": 0.088,
-    "auswaertssieg": 0.043
+    "heimsieg": 0.872,
+    "remis": 0.083,
+    "auswaertssieg": 0.045
    },
    "x": {
-    "lnH": -0.14,
-    "lnD": -2.434,
-    "lnA": -3.151,
+    "lnH": -0.137,
+    "lnD": -2.484,
+    "lnA": -3.103,
     "piErw": 1.438,
     "dPiAlle": 0.609,
     "dPpg3": 1.167,
@@ -6052,22 +5389,22 @@
     "fehlt": [
      {
       "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "name": "Wikipedia-Aufrufe",
       "suchwoerter": [
        "football",
-       "bzzoiro",
-       "sports",
+       "wikipedia",
+       "aufrufe",
        "data"
       ]
      }
     ],
     "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+     "fehlt: Wikipedia-Aufrufe"
     ]
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -6081,14 +5418,14 @@
     "gast": "groningen"
    },
    "prognose": {
-    "heimsieg": 0.371,
-    "remis": 0.207,
-    "auswaertssieg": 0.423
+    "heimsieg": 0.375,
+    "remis": 0.199,
+    "auswaertssieg": 0.426
    },
    "x": {
-    "lnH": -0.992,
-    "lnD": -1.577,
-    "lnA": -0.861,
+    "lnH": -0.982,
+    "lnD": -1.615,
+    "lnA": -0.852,
     "piErw": -0.238,
     "dPiAlle": -0.221,
     "dPpg3": -0.667,
@@ -6149,30 +5486,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:58Z",
-    "anstossUtc": "2026-12-20T13:30:00Z",
-    "anbieterSpielId": "f899fb2ee707e3a74b06585d50c49aab"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -6186,14 +5505,14 @@
     "gast": "moreirense"
    },
    "prognose": {
-    "heimsieg": 0.411,
-    "remis": 0.284,
-    "auswaertssieg": 0.305
+    "heimsieg": 0.418,
+    "remis": 0.269,
+    "auswaertssieg": 0.313
    },
    "x": {
-    "lnH": -0.89,
-    "lnD": -1.258,
-    "lnA": -1.187,
+    "lnH": -0.872,
+    "lnD": -1.314,
+    "lnA": -1.162,
     "piErw": 0.066,
     "dPiAlle": -0.021,
     "dPpg3": 0.833,
@@ -6254,30 +5573,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:59Z",
-    "anstossUtc": "2026-12-20T15:30:00Z",
-    "anbieterSpielId": "ce674cd40905622e485f4f077a734c84"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -6291,14 +5592,14 @@
     "gast": "guimaraesvitoria"
    },
    "prognose": {
-    "heimsieg": 0.435,
-    "remis": 0.31,
-    "auswaertssieg": 0.256
+    "heimsieg": 0.443,
+    "remis": 0.294,
+    "auswaertssieg": 0.263
    },
    "x": {
-    "lnH": -0.833,
-    "lnD": -1.172,
-    "lnA": -1.364,
+    "lnH": -0.815,
+    "lnD": -1.224,
+    "lnA": -1.334,
     "piErw": 0.408,
     "dPiAlle": 0.106,
     "dPpg3": -0.167,
@@ -6359,25 +5660,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -6391,14 +5679,14 @@
     "gast": "csmaritimo"
    },
    "prognose": {
-    "heimsieg": 0.568,
-    "remis": 0.22,
-    "auswaertssieg": 0.212
+    "heimsieg": 0.574,
+    "remis": 0.209,
+    "auswaertssieg": 0.217
    },
    "x": {
-    "lnH": -0.565,
-    "lnD": -1.513,
-    "lnA": -1.553,
+    "lnH": -0.556,
+    "lnD": -1.565,
+    "lnA": -1.527,
     "piErw": 0.37,
     "dPiAlle": 0.142,
     "dPpg3": 0.667,
@@ -6459,30 +5747,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-14T01:24:59Z",
-    "anstossUtc": "2026-12-20T18:00:00Z",
-    "anbieterSpielId": "c19707b1c9aa31f54b1c19e3f646a8fe"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -6496,14 +5766,14 @@
     "gast": "gilvicente"
    },
    "prognose": {
-    "heimsieg": 0.406,
-    "remis": 0.29,
-    "auswaertssieg": 0.304
+    "heimsieg": 0.414,
+    "remis": 0.275,
+    "auswaertssieg": 0.312
    },
    "x": {
-    "lnH": -0.901,
-    "lnD": -1.237,
-    "lnA": -1.191,
+    "lnH": -0.882,
+    "lnD": -1.292,
+    "lnA": -1.166,
     "piErw": 0.069,
     "dPiAlle": -0.003,
     "dPpg3": 0.5,
@@ -6567,22 +5837,22 @@
     "fehlt": [
      {
       "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "name": "Wikipedia-Aufrufe",
       "suchwoerter": [
        "football",
-       "bzzoiro",
-       "sports",
+       "wikipedia",
+       "aufrufe",
        "data"
       ]
      }
     ],
     "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+     "fehlt: Wikipedia-Aufrufe"
     ]
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -6596,14 +5866,14 @@
     "gast": "casapia"
    },
    "prognose": {
-    "heimsieg": 0.575,
-    "remis": 0.25,
-    "auswaertssieg": 0.175
+    "heimsieg": 0.581,
+    "remis": 0.237,
+    "auswaertssieg": 0.182
    },
    "x": {
-    "lnH": -0.554,
-    "lnD": -1.385,
-    "lnA": -1.743,
+    "lnH": -0.543,
+    "lnD": -1.44,
+    "lnA": -1.705,
     "piErw": 0.312,
     "dPiAlle": 0.217,
     "dPpg3": 0,
@@ -6664,25 +5934,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -6696,14 +5953,14 @@
     "gast": "porto"
    },
    "prognose": {
-    "heimsieg": 0.193,
-    "remis": 0.249,
-    "auswaertssieg": 0.558
+    "heimsieg": 0.199,
+    "remis": 0.236,
+    "auswaertssieg": 0.565
    },
    "x": {
-    "lnH": -1.646,
-    "lnD": -1.389,
-    "lnA": -0.583,
+    "lnH": -1.612,
+    "lnD": -1.445,
+    "lnA": -0.571,
     "piErw": -0.345,
     "dPiAlle": -0.219,
     "dPpg3": -0.5,
@@ -6764,25 +6021,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -6796,14 +6040,14 @@
     "gast": "benficaelisboasport"
    },
    "prognose": {
-    "heimsieg": 0.059,
-    "remis": 0.116,
-    "auswaertssieg": 0.825
+    "heimsieg": 0.062,
+    "remis": 0.11,
+    "auswaertssieg": 0.828
    },
    "x": {
-    "lnH": -2.836,
-    "lnD": -2.151,
-    "lnA": -0.192,
+    "lnH": -2.786,
+    "lnD": -2.204,
+    "lnA": -0.189,
     "piErw": -1.084,
     "dPiAlle": -0.6,
     "dPpg3": -0.667,
@@ -6864,25 +6108,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -6896,14 +6127,14 @@
     "gast": "academicodeviseu"
    },
    "prognose": {
-    "heimsieg": 0.557,
-    "remis": 0.253,
-    "auswaertssieg": 0.19
+    "heimsieg": 0.564,
+    "remis": 0.239,
+    "auswaertssieg": 0.197
    },
    "x": {
-    "lnH": -0.585,
-    "lnD": -1.375,
-    "lnA": -1.661,
+    "lnH": -0.573,
+    "lnD": -1.43,
+    "lnA": -1.626,
     "piErw": 0.311,
     "dPiAlle": 0.181,
     "dPpg3": 1,
@@ -6963,7 +6194,7 @@
     "hinweis": "zu wenige Spiele einer Mannschaft im Bestand"
    },
    "pruefung": {
-    "vertrauen": "mittel",
+    "vertrauen": "niedrig",
     "fehlt": [
      {
       "art": "quelle",
@@ -6972,6 +6203,16 @@
        "football",
        "bzzoiro",
        "sports",
+       "data"
+      ]
+     },
+     {
+      "art": "quelle",
+      "name": "Wikipedia-Aufrufe",
+      "suchwoerter": [
+       "football",
+       "wikipedia",
+       "aufrufe",
        "data"
       ]
      },
@@ -6987,12 +6228,13 @@
     ],
     "gruende": [
      "fehlt: Bzzoiro Sports Data (Aufstellung)",
+     "fehlt: Wikipedia-Aufrufe",
      "fehlt: genug Ergebnisdaten beider Mannschaften"
     ]
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   },
   {
@@ -7006,14 +6248,14 @@
     "gast": "estorilgdpraia"
    },
    "prognose": {
-    "heimsieg": 0.807,
-    "remis": 0.127,
-    "auswaertssieg": 0.066
+    "heimsieg": 0.81,
+    "remis": 0.12,
+    "auswaertssieg": 0.07
    },
    "x": {
-    "lnH": -0.215,
-    "lnD": -2.065,
-    "lnA": -2.712,
+    "lnH": -0.211,
+    "lnD": -2.118,
+    "lnA": -2.664,
     "piErw": 0.872,
     "dPiAlle": 0.438,
     "dPpg3": 0.333,
@@ -7073,7 +6315,7 @@
     "hinweis": ""
    },
    "pruefung": {
-    "vertrauen": "hoch",
+    "vertrauen": "mittel",
     "fehlt": [
      {
       "art": "quelle",
@@ -7084,22 +6326,27 @@
        "sports",
        "data"
       ]
+     },
+     {
+      "art": "quelle",
+      "name": "Wikipedia-Aufrufe",
+      "suchwoerter": [
+       "football",
+       "wikipedia",
+       "aufrufe",
+       "data"
+      ]
      }
     ],
     "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+     "fehlt: Bzzoiro Sports Data (Aufstellung)",
+     "fehlt: Wikipedia-Aufrufe"
     ]
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    }
   }
- ],
- "quoten": {
-  "spieleMitGeprueftQuote": 41,
-  "spieleGesamt": 69,
-  "fehler": [],
-  "hinweis": "Rohquoten liegen nur im privaten Actions-Artefakt (90 Tage), nicht im Repo (AGB der Odds API). Vorteil gegen die Quote ist nicht belegt."
- }
+ ]
 }

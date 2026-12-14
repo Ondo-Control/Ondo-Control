@@ -302,9 +302,34 @@
    "titel": "SV_Waldhof_Mannheim",
    "projekt": "de.wikipedia"
   },
+  "munchenturkgucu": {
+   "qid": "Q53410120",
+   "titel": "Türkgücü_München",
+   "projekt": "de.wikipedia"
+  },
+  "lubeck": {
+   "qid": "Q665920",
+   "titel": "VfB_Lübeck",
+   "projekt": "de.wikipedia"
+  },
+  "saarbrucken": {
+   "qid": "Q157463",
+   "titel": "1._FC_Saarbrücken",
+   "projekt": "de.wikipedia"
+  },
+  "verl": {
+   "qid": "Q666010",
+   "titel": "SC_Verl",
+   "projekt": "de.wikipedia"
+  },
   "elversberg": {
    "qid": "Q692691",
    "titel": "SV_Elversberg",
+   "projekt": "de.wikipedia"
+  },
+  "ssvulm": {
+   "qid": "Q14551982",
+   "titel": "SSV_Ulm_1846",
    "projekt": "de.wikipedia"
   },
   "citynorwich": {
@@ -812,6 +837,16 @@
    "titel": "Harrogate_Town_A.F.C.",
    "projekt": "en.wikipedia"
   },
+  "bromley": {
+   "qid": "Q1584552",
+   "titel": "Bromley_F.C.",
+   "projekt": "en.wikipedia"
+  },
+  "wrexham": {
+   "qid": "Q18529",
+   "titel": "Wrexham_A.F.C.",
+   "projekt": "en.wikipedia"
+  },
   "bbarcelona": {
    "qid": "Q10467",
    "titel": "Fútbol_Club_Barcelona_Atlètic",
@@ -1067,6 +1102,26 @@
    "titel": "Club_de_Fútbol_Fuenlabrada",
    "projekt": "es.wikipedia"
   },
+  "logrones": {
+   "qid": "Q1067737",
+   "titel": "Unión_Deportiva_Logroñés",
+   "projekt": "es.wikipedia"
+  },
+  "castellon": {
+   "qid": "Q743557",
+   "titel": "Club_Deportivo_Castellón",
+   "projekt": "es.wikipedia"
+  },
+  "cartagena": {
+   "qid": "Q611653",
+   "titel": "Fútbol_Club_Cartagena",
+   "projekt": "es.wikipedia"
+  },
+  "eldense": {
+   "qid": "Q600232",
+   "titel": "Club_Deportivo_Eldense",
+   "projekt": "es.wikipedia"
+  },
   "ajacciogazelec": {
    "qid": "Q627334",
    "titel": "Gazélec_Football_Club_Ajaccio",
@@ -1300,6 +1355,16 @@
   "pau": {
    "qid": "Q288419",
    "titel": "Pau_Football_Club",
+   "projekt": "fr.wikipedia"
+  },
+  "annecy": {
+   "qid": "Q1140695",
+   "titel": "Football_Club_d'Annecy",
+   "projekt": "fr.wikipedia"
+  },
+  "martigues": {
+   "qid": "Q1132418",
+   "titel": "Football_Club_de_Martigues",
    "projekt": "fr.wikipedia"
   },
   "reggina": {
@@ -1592,6 +1657,26 @@
    "titel": "Associazione_Calcio_Monza",
    "projekt": "it.wikipedia"
   },
+  "reggiana": {
+   "qid": "Q289707",
+   "titel": "Associazione_Calcio_Reggiana_1919",
+   "projekt": "it.wikipedia"
+  },
+  "sudtirol": {
+   "qid": "Q1387710",
+   "titel": "Fussball_Club_Südtirol",
+   "projekt": "it.wikipedia"
+  },
+  "catanzaro": {
+   "qid": "Q501372",
+   "titel": "Unione_Sportiva_Catanzaro_1929",
+   "projekt": "it.wikipedia"
+  },
+  "carrarese": {
+   "qid": "Q650365",
+   "titel": "Carrarese_Calcio_1908",
+   "projekt": "it.wikipedia"
+  },
   "peczwolle": {
    "qid": "Q269151",
    "titel": "PEC_Zwolle",
@@ -1717,6 +1802,11 @@
    "titel": "Almere_City_FC",
    "projekt": "nl.wikipedia"
   },
+  "telstar": {
+   "qid": "Q1071713",
+   "titel": "Telstar_(voetbalclub)",
+   "projekt": "nl.wikipedia"
+  },
   "benficaelisboasport": {
    "qid": "Q131499",
    "titel": "Sport_Lisboa_e_Benfica",
@@ -1836,6 +1926,11 @@
    "qid": "Q838134",
    "titel": "Club_Football_Estrela_da_Amadora",
    "projekt": "pt.wikipedia"
+  },
+  "alverca": {
+   "qid": "Q1386850",
+   "titel": "Futebol_Clube_de_Alverca",
+   "projekt": "pt.wikipedia"
   }
  },
  "keiner": [
@@ -1852,12 +1947,15 @@
   "es: CE Sabadell",
   "es: FC Barcelona",
   "es: RC Deportivo La Coruña",
+  "es: Racing Ferrol",
   "es: Real Madrid Castilla",
   "es: Recreativo Huelva",
   "es: UE Llagostera",
   "fr: AS Monaco FC",
   "fr: Girondins Bordeaux",
+  "it: Mantova 1911 SSD",
   "nl: PSV",
+  "pt: AVS",
   "pt: Belenenses SAD",
   "pt: GD Estoril Praia",
   "pt: Portimonense SC"
@@ -1866,6 +1964,7 @@
   "de: Viktoria Köln",
   "en: Liverpool FC",
   "es: Albacete",
+  "es: Burgos CF",
   "es: UD Almería",
   "es: Xerez CD",
   "fr: AS Béziers",
