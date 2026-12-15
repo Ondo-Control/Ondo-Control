@@ -36,13 +36,15 @@ function csvLesen(text){
 }
 
 /* zeilen: Vorhersagezeilen des Core { liga, datum, heimKey, gastKey, p:[3], y } ; ta: TipsAudit-Zeilen ; aufl: aliasIndex */
-function zuordnen(zeilen, ta, aufl, stichtag){
+function zuordnen(zeilen, ta, aufl, stichtag, modus){
+  /* modus 'ab' (Standard): nur Spiele AB dem Stichtag (versiegelt, nur zum Messen einer festen Regel). modus 'vor': nur Spiele VOR dem Stichtag (frei, hier darf gelernt werden). */
+  var vor=(modus==='vor');
   var idx={}; zeilen.forEach(function(z){ idx[z.liga+'|'+z.datum+'|'+z.heimKey+'|'+z.gastKey]=z; });
   var paare=[], stat={ ta:0, unsereLigen:0, zugeordnet:0, ergebnisAbweichung:0 };
   function tag(d,n){ var x=new Date(d+'T00:00:00Z'); x.setUTCDate(x.getUTCDate()+n); return x.toISOString().slice(0,10); }
   ta.forEach(function(r){
     stat.ta++; var liga=LIGA[r.country+'|'+r.league]; if(!liga || r.void_reason || r.teams_reversed_after_logging==='1') return;
-    if(!(r.kickoff_utc.slice(0,10)>=stichtag)) return;
+    if(vor ? !(r.kickoff_utc.slice(0,10)<stichtag) : !(r.kickoff_utc.slice(0,10)>=stichtag)) return;
     stat.unsereLigen++;
     var land=liga.split('.')[0], hk=aufl(land,r.home).schluessel, gk=aufl(land,r.away).schluessel, d=r.kickoff_utc.slice(0,10);
     var z=idx[liga+'|'+d+'|'+hk+'|'+gk]||idx[liga+'|'+tag(d,-1)+'|'+hk+'|'+gk]||idx[liga+'|'+tag(d,1)+'|'+hk+'|'+gk]; if(!z) return;
@@ -132,18 +134,24 @@ else if(require.main===module){
     var L=require('./lauf.js'), aliases=lies(path.join(hier,'..','data','aliases.json')), kand=lies(path.join(hier,'kandidaten.json'));
     var k6=kand.kandidaten.filter(function(k){ return k.name==='K6'; })[0], par=Object.assign({}, kand.fest, { lernrate:k6.lernrate, saisonBehalt:k6.saisonBehalt, dc:k6.dc });
     var d=L.durchlauf(L.bestandLaden(path.join(hier,'..','data','generated'), aliases), par, {});
-    var zeilen=d.zeilen.filter(function(z){ return z.datum>=vs.stichtag && !z.zusatz; }).map(function(z){ return { liga:z.liga, datum:z.datum, heimKey:z.heimKey, gastKey:z.gastKey, p:[z.p.sieg_heim,z.p.remis,z.p.sieg_gast], y:{ sieg_heim:0, remis:1, sieg_gast:2 }[z.e.m1x2] }; });
-    var zo=zuordnen(zeilen, csvLesen(fs.readFileSync(taPfad,'utf8')), ident.aliasIndex(aliases), vs.stichtag);
+    function zl(z){ return { liga:z.liga, datum:z.datum, heimKey:z.heimKey, gastKey:z.gastKey, p:[z.p.sieg_heim,z.p.remis,z.p.sieg_gast], y:{ sieg_heim:0, remis:1, sieg_gast:2 }[z.e.m1x2] }; }
+    var taZeilen=csvLesen(fs.readFileSync(taPfad,'utf8')), aufl=ident.aliasIndex(aliases);
+    /* VERSIEGELT (ab Stichtag): nur MESSEN der festen bzw. frueher gelernten Regel; hier wird nichts gewaehlt oder gelernt */
+    var zeilen=d.zeilen.filter(function(z){ return z.datum>=vs.stichtag && !z.zusatz; }).map(zl);
+    var zo=zuordnen(zeilen, taZeilen, aufl, vs.stichtag);
     bericht.versiegelt=Object.assign({ quelle:'TipsAudit (CC BY 4.0), nur Spiele ab dem Stichtag '+vs.stichtag, core:'K6, vor jedem Spiel vorhergesagt', zuordnung:zo.stat }, messen(zo.paare, regel));
     console.log(JSON.stringify(bericht.versiegelt,null,1));
-    /* Ondo 7.12.2026: der Core sucht selbst, wo der Markt und wo er selbst systematisch danebenliegt (Schnitte nur Bereich/Zeit/Stufen, da die Paare keine Merkmale tragen) */
-    var GL=require('./gewicht_lernen.js'), UN=require('./uneinigkeit.js'), ue=UN.analysieren(zo.paare.map(function(x){ return { r:x.r, y:x.y, core:x.core, markt:x.schluss }; }));
-    ue.markt='Pinnacle-Schlussquote, entmargt (Potenz-Methode)'; ue.text=UN.text(ue);
+    /* FREI (vor dem Stichtag): hier lernt der Core das Mischgewicht und sucht die Uneinigkeit (Punkt 1 der Gesamtpruefung 15.12.2026: nichts davon darf an versiegelten Spielen geschehen) */
+    var GL=require('./gewicht_lernen.js'), UN=require('./uneinigkeit.js');
+    var zeilenFrei=d.zeilen.filter(function(z){ return z.datum<vs.stichtag && !z.zusatz; }).map(zl);
+    var zf=zuordnen(zeilenFrei, taZeilen, aufl, vs.stichtag, 'vor');
+    var paareFrei=zf.paare.map(function(x){ return { r:x.r, y:x.y, core:x.core, markt:x.schluss }; });
+    var ue=UN.analysieren(paareFrei);
+    ue.markt='Pinnacle-Schlussquote, entmargt (Potenz-Methode)'; ue.grundlage='nur Spiele vor dem Stichtag '+vs.stichtag; ue.text=UN.text(ue);
     fs.writeFileSync(path.join(hier,'generated','uneinigkeit.json'), JSON.stringify(ue,null,1)+'\n');
     console.log('Uneinigkeit: '+ue.text);
-    /* Ondo 7.12.2026: das Gewicht des Core in der Mischung lernt der Core selbst (vorwaerts gemessen), statt fest 0,05 */
-    var gw=GL.lernen(zo.paare.map(function(x){ return { r:x.r, y:x.y, core:x.core, markt:x.schluss }; }));
-    gw.text=GL.text(gw); gw.markt='Pinnacle-Schlussquote, entmargt (Potenz-Methode)';
+    var gw=GL.lernen(paareFrei);
+    gw.text=GL.text(gw); gw.markt='Pinnacle-Schlussquote, entmargt (Potenz-Methode)'; gw.grundlage='nur Spiele vor dem Stichtag '+vs.stichtag+' (versiegelte Spiele werden nie zum Lernen benutzt)'; gw.zuordnung=zf.stat;
     fs.writeFileSync(path.join(hier,'generated','markt_gewicht.json'), JSON.stringify(gw,null,1)+'\n');
     console.log('Gewicht: '+gw.text);
   }

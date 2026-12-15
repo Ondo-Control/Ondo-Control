@@ -127,8 +127,71 @@ jobs:
         timeout-minutes: 30
         run: node core/model/bsd_merkmale.js --cache bsd_cache
 
+      - name: TipsAudit holen (CC BY 4.0, Rohdatei nur im Lauf, nie im Repo; faellt aus = weiter)
+        continue-on-error: true
+        run: |
+          set -e
+          datei=$(curl -sf "https://huggingface.co/api/datasets/tipsaudit/football-predictions-closing-odds-margins" | python3 -c "import sys,json; s=[x['rfilename'] for x in json.load(sys.stdin).get('siblings',[]) if x['rfilename'].endswith('.csv')]; print(s[0] if s else '')")
+          [ -n "$datei" ] || { echo "Keine CSV im TipsAudit-Datensatz gefunden."; exit 1; }
+          curl -sfL "https://huggingface.co/datasets/tipsaudit/football-predictions-closing-odds-margins/resolve/main/$datei" -o "$RUNNER_TEMP/tipsaudit.csv"
+          echo "TipsAudit: $datei geladen"
+
+      - name: Uneinigkeit Core gegen Markt (nur wenn TipsAudit da ist; schreibt Summenzahlen, keine Rohdaten)
+        continue-on-error: true
+        run: |
+          if [ -f "$RUNNER_TEMP/tipsaudit.csv" ]; then node core/model/markt_kombi.js --ta "$RUNNER_TEMP/tipsaudit.csv"; else echo "Keine TipsAudit-Datei - uebersprungen."; fi
+
+      - name: Fehleranalyse (wo liegt der Core systematisch daneben?)
+        run: node core/model/fehleranalyse.js
+
+      - name: Kriterienkatalog (aktiv / geprueft / offen) aus lagen.json rechnen
+        run: node core/model/kriterien.js
+
+      - name: Grundwissen des Core (Grundsaetze gegen den Kriterienkatalog bewerten)
+        run: node core/model/grundwissen.js
+
+      - name: Test der Quelle Bzzoiro (nur Zaehlwerte, nur mit Secret BSD_API_KEY)
+        env:
+          BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
+        run: node core/model/bsd_probe.js
+
+      - name: Fremde Vorhersager vorwaerts messen (Football Analytics, CC BY 4.0; nur abgeschlossene Spiele)
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          mkdir -p /tmp/fremd
+          curl -sfL https://raw.githubusercontent.com/serayd61/football-predictions-open-data/main/data/all.csv -o /tmp/fremd/all.csv || echo "Datei nicht geholt"
+          node core/model/fremdvorhersage.js --csv /tmp/fremd/all.csv
+
+      - name: Wikipedia-Aufmerksamkeit (CC0; Titel-Zuordnung, Seitenaufrufe, Pruefung mit Huerde)
+        continue-on-error: true
+        timeout-minutes: 70
+        run: node core/model/wiki_aufmerksamkeit.js
+
+      - name: Prognose-Archiv (erster Aufruf, Ergebnisse bewerten bevor der Core lernt)
+        run: node core/model/prognose_archiv.js
+
+      - name: Spielfehler lernen (Fehler selbst eintragen, Lehren anlegen und an neuen Spielen pruefen)
+        run: node core/model/spielfehler_lauf.js
+
+      - name: Quellensuche (Auftraege aus Uneinigkeit und Fehleranalyse; freie Quellen, Hinweise, keine Belege)
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node core/model/suche_lauf.js
+
+      - name: Aufnahme gefundener Daten (nur Lizenz auf der Seite bestaetigt; CSV nur im Lauf; Zeitpruefung und Huerde wie jedes Merkmal)
+        continue-on-error: true
+        timeout-minutes: 40
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node core/model/aufnahme_lauf.js
+
       - name: Prognose je Spiel (naechste 7 Tage, Position ohne Quote = keine Wette)
         run: node core/model/prognose.js --of "$RUNNER_TEMP/football.json" --ab "$(date -u +%F)"
+
+      - name: Prognose-Archiv (zweiter Aufruf, die heutigen Tipps ablegen nachdem Bzzoiro, Fehlerlogik, Aufnahme und Wikipedia gelernt haben)
+        run: node core/model/prognose_archiv.js
 
       - name: Quoten abholen (nur mit Secret ODDS_API_KEY; Rohquoten nie ins Repo)
         if: github.event_name == 'schedule' || inputs.mit_quoten == true
@@ -178,26 +241,6 @@ jobs:
           path: ${{ runner.temp }}/wert_neu/wert_archiv.json
           retention-days: 90
           if-no-files-found: ignore
-
-      - name: Fehleranalyse (wo liegt der Core systematisch daneben?)
-        run: node core/model/fehleranalyse.js
-
-      - name: Kriterienkatalog (aktiv / geprueft / offen) aus lagen.json rechnen
-        run: node core/model/kriterien.js
-
-      - name: Grundwissen des Core (Grundsaetze gegen den Kriterienkatalog bewerten)
-        run: node core/model/grundwissen.js
-
-      - name: Test der Quelle Bzzoiro (nur Zaehlwerte, nur mit Secret BSD_API_KEY)
-        env:
-          BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
-        run: node core/model/bsd_probe.js
-
-      - name: Prognose-Archiv (Vorab-Tipps ablegen, Ergebnisse bewerten)
-        run: node core/model/prognose_archiv.js
-
-      - name: Spielfehler lernen (Fehler selbst eintragen, Lehren anlegen und an neuen Spielen pruefen)
-        run: node core/model/spielfehler_lauf.js
 
       - name: Test Prognose, Quote-Gatter, Archiv
         run: |
@@ -273,51 +316,13 @@ jobs:
           node tests/t88_pi_ratings.js
           node tests/t89_aufnahme_prognose.js
           node tests/t90_vorbereitung.js
+          node tests/t95_versiegelung_gewicht.js
+          node tests/t96_lauf_reihenfolge.js
           node tests/t91_wiki_aufmerksamkeit.js
           node tests/t92_bsd.js
           node tests/t93_kreis.js
           node tests/t94_durchgaenge.js
           node tests/t53_finanzen_angelegt.js
-
-      - name: TipsAudit holen (CC BY 4.0, Rohdatei nur im Lauf, nie im Repo; faellt aus = weiter)
-        continue-on-error: true
-        run: |
-          set -e
-          datei=$(curl -sf "https://huggingface.co/api/datasets/tipsaudit/football-predictions-closing-odds-margins" | python3 -c "import sys,json; s=[x['rfilename'] for x in json.load(sys.stdin).get('siblings',[]) if x['rfilename'].endswith('.csv')]; print(s[0] if s else '')")
-          [ -n "$datei" ] || { echo "Keine CSV im TipsAudit-Datensatz gefunden."; exit 1; }
-          curl -sfL "https://huggingface.co/datasets/tipsaudit/football-predictions-closing-odds-margins/resolve/main/$datei" -o "$RUNNER_TEMP/tipsaudit.csv"
-          echo "TipsAudit: $datei geladen"
-
-      - name: Uneinigkeit Core gegen Markt (nur wenn TipsAudit da ist; schreibt Summenzahlen, keine Rohdaten)
-        continue-on-error: true
-        run: |
-          if [ -f "$RUNNER_TEMP/tipsaudit.csv" ]; then node core/model/markt_kombi.js --ta "$RUNNER_TEMP/tipsaudit.csv"; else echo "Keine TipsAudit-Datei - uebersprungen."; fi
-
-      - name: Quellensuche (Auftraege aus Uneinigkeit und Fehleranalyse; freie Quellen, Hinweise, keine Belege)
-        continue-on-error: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node core/model/suche_lauf.js
-
-      - name: Aufnahme gefundener Daten (nur Lizenz auf der Seite bestaetigt; CSV nur im Lauf; Zeitpruefung und Huerde wie jedes Merkmal)
-        continue-on-error: true
-        timeout-minutes: 40
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node core/model/aufnahme_lauf.js
-
-      - name: Fremde Vorhersager vorwaerts messen (Football Analytics, CC BY 4.0; nur abgeschlossene Spiele)
-        continue-on-error: true
-        timeout-minutes: 10
-        run: |
-          mkdir -p /tmp/fremd
-          curl -sfL https://raw.githubusercontent.com/serayd61/football-predictions-open-data/main/data/all.csv -o /tmp/fremd/all.csv || echo "Datei nicht geholt"
-          node core/model/fremdvorhersage.js --csv /tmp/fremd/all.csv
-
-      - name: Wikipedia-Aufmerksamkeit (CC0; Titel-Zuordnung, Seitenaufrufe, Pruefung mit Huerde)
-        continue-on-error: true
-        timeout-minutes: 70
-        run: node core/model/wiki_aufmerksamkeit.js
 
       - name: Berichtsdateien (Pruefungen, Unsicherheit, Quellen)
         continue-on-error: true
