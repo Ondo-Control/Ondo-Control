@@ -2,41 +2,37 @@
  "schema": 1,
  "quellen": [
   {
-   "name": "Is Home Advantage in Football Real? 96 Clubs, 5 Seasons (Data Settles It, Episode 14)",
-   "quelle": "https://zenodo.org/records/24588453",
-   "lizenz": "cc-by-4.0",
-   "dateien": [
-    {
-     "datei": "matches_2014_2026.csv",
-     "grund": "Spalten fuer Datum, Heim und Gast nicht erkannt"
-    },
-    {
-     "datei": "matches_2021_2026.csv",
-     "grund": "Spalten fuer Datum, Heim und Gast nicht erkannt"
-    }
-   ]
-  },
-  {
-   "name": "La Liga Stats 2021",
-   "quelle": "https://zenodo.org/records/5636156",
-   "lizenz": "cc-by-4.0",
-   "dateien": [
-    {
-     "datei": "laligaStats.csv",
-     "grund": "Spalten fuer Datum, Heim und Gast nicht erkannt"
-    }
-   ]
-  },
-  {
-   "name": "ANALYSIS OF THE TECHNICAL, TACTICAL AND PHYSICAL PERFORMANCE CHARACTERISTICS OF THE FRANCE NATIONAL FOOTBALL TEAM",
-   "quelle": "https://zenodo.org/records/21337969",
+   "name": "THE STORY OF THE BALLON D'OR: THE HISTORY, EVOLUTION, AND PRESTIGE OF FOOTBALL'S ULTIMATE INDIVIDUAL PRIZE",
+   "quelle": "https://zenodo.org/records/21351131",
    "lizenz": "cc-by-4.0",
    "dateien": [],
    "grund": "keine passende CSV-Datei (bis 25 MB) gefunden"
   },
   {
-   "name": "Dataset for a PLS-SEM Analytics Approach to Sponsor Density, Product Attractiveness, and Willingness to Pay",
-   "quelle": "https://zenodo.org/records/20749617",
+   "name": "Data from: Robust clustering of languages across Wikipedia growth",
+   "quelle": "https://zenodo.org/records/4939212",
+   "lizenz": "cc-zero",
+   "dateien": [],
+   "grund": "keine passende CSV-Datei (bis 25 MB) gefunden"
+  },
+  {
+   "name": "Where Football Clubs Come From: Founding Years of Association Football Clubs in Wikidata, from Sheffield FC in 1857 to Today",
+   "quelle": "https://zenodo.org/records/24136733",
+   "lizenz": "cc-by-4.0",
+   "dateien": [
+    {
+     "datei": "clubs.csv",
+     "grund": "Spalten fuer Datum, Heim und Gast nicht erkannt"
+    },
+    {
+     "datei": "first_clubs.csv",
+     "grund": "Download fehlgeschlagen: HTTP 504"
+    }
+   ]
+  },
+  {
+   "name": "Wikipedia Academic Disciplines Network",
+   "quelle": "https://zenodo.org/records/7703245",
    "lizenz": "cc-by-4.0",
    "dateien": [],
    "grund": "keine passende CSV-Datei (bis 25 MB) gefunden"
@@ -44,8 +40,8 @@
  ],
  "angenommen": 0,
  "abgelehnt": 0,
- "verworfeneQuellen": 5,
- "fehlerSumme": 0,
- "versucheGesamt": 2,
- "text": "Ich habe 4 Datenquelle(n) angesehen: 0 Merkmal(e) uebernommen, 0 geprueft und verworfen, 5 Quelle(n) ohne passende Daten."
+ "verworfeneQuellen": 4,
+ "fehlerSumme": 1,
+ "versucheGesamt": 4,
+ "text": "Ich habe 4 Datenquelle(n) angesehen: 0 Merkmal(e) uebernommen, 0 geprueft und verworfen, 4 Quelle(n) ohne passende Daten. 1 Abruf(e) ausgefallen."
 }

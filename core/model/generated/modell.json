@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "stand": "2026-12-13",
+ "stand": "2026-12-14",
  "kandidat": "K2",
  "parameter": {
   "startNiveau": 0.18,
@@ -622,9 +622,9 @@
   "en": {
    "ligen": {
     "en.1": {
-     "niveau": 0.1959,
-     "heim": 0.1741,
-     "spiele": 6198
+     "niveau": 0.1954,
+     "heim": 0.1761,
+     "spiele": 6199
     },
     "en.2": {
      "niveau": 0.1568,
@@ -925,11 +925,11 @@
     },
     "cityhull": {
      "name": "Hull City AFC",
-     "a": -0.0223,
-     "d": 0.0277,
+     "a": 0.0005,
+     "d": 0.0643,
      "liga": "en.1",
-     "spiele": 678,
-     "zuletzt": "2026-12-05"
+     "spiele": 679,
+     "zuletzt": "2026-12-14"
     },
     "cityleicester": {
      "name": "Leicester City FC",
@@ -1173,11 +1173,11 @@
     },
     "hotspurtottenham": {
      "name": "Tottenham Hotspur FC",
-     "a": 0.0293,
-     "d": 0.1338,
+     "a": -0.0073,
+     "d": 0.1109,
      "liga": "en.1",
-     "spiele": 619,
-     "zuletzt": "2026-12-06"
+     "spiele": 620,
+     "zuletzt": "2026-12-14"
     },
     "huddersfieldtown": {
      "name": "Huddersfield Town",
@@ -1504,14 +1504,14 @@
   "es": {
    "ligen": {
     "es.1": {
-     "niveau": 0.167,
-     "heim": 0.2466,
-     "spiele": 5462
+     "niveau": 0.1668,
+     "heim": 0.2464,
+     "spiele": 5463
     },
     "es.2": {
-     "niveau": 0.0826,
-     "heim": 0.3021,
-     "spiele": 4855
+     "niveau": 0.0827,
+     "heim": 0.3007,
+     "spiele": 4856
     }
    },
    "teams": {
@@ -1549,11 +1549,11 @@
     },
     "andorra": {
      "name": "FC Andorra",
-     "a": -0.0942,
-     "d": -0.238,
+     "a": -0.0706,
+     "d": -0.2187,
      "liga": "es.2",
-     "spiele": 22,
-     "zuletzt": "2026-12-09"
+     "spiele": 23,
+     "zuletzt": "2026-12-14"
     },
     "athletic": {
      "name": "Athletic Club",
@@ -1605,11 +1605,11 @@
     },
     "barcelonadeespanyol": {
      "name": "RCD Espanyol de Barcelona",
-     "a": -0.1681,
-     "d": 0.0782,
+     "a": -0.1741,
+     "d": 0.0785,
      "liga": "es.1",
-     "spiele": 510,
-     "zuletzt": "2026-12-04"
+     "spiele": 511,
+     "zuletzt": "2026-12-14"
     },
     "bbarcelona": {
      "name": "FC Barcelona B",
@@ -1669,11 +1669,11 @@
     },
     "celtadevigo": {
      "name": "RC Celta de Vigo",
-     "a": -0.0785,
-     "d": 0.064,
+     "a": -0.0788,
+     "d": 0.07,
      "liga": "es.1",
-     "spiele": 543,
-     "zuletzt": "2026-12-05"
+     "spiele": 544,
+     "zuletzt": "2026-12-14"
     },
     "cesabadell": {
      "name": "CE Sabadell",
@@ -1773,11 +1773,11 @@
     },
     "eldense": {
      "name": "CD Eldense",
-     "a": -0.1246,
-     "d": -0.205,
+     "a": -0.144,
+     "d": -0.2286,
      "liga": "es.2",
-     "spiele": 53,
-     "zuletzt": "2026-12-05"
+     "spiele": 54,
+     "zuletzt": "2026-12-14"
     },
     "extremadura": {
      "name": "Extremadura UD",
@@ -2085,9 +2085,9 @@
      "spiele": 4335
     },
     "fr.2": {
-     "niveau": 0.1883,
-     "heim": 0.2081,
-     "spiele": 3053
+     "niveau": 0.186,
+     "heim": 0.2083,
+     "spiele": 3054
     }
    },
    "teams": {
@@ -2357,11 +2357,11 @@
     },
     "hscmontpellier": {
      "name": "Montpellier HSC",
-     "a": -0.0384,
-     "d": 0.0978,
+     "a": -0.0749,
+     "d": 0.1295,
      "liga": "fr.2",
-     "spiele": 421,
-     "zuletzt": "2026-12-04"
+     "spiele": 422,
+     "zuletzt": "2026-12-14"
     },
     "lavalloisstade": {
      "name": "Stade Lavallois",
@@ -2509,11 +2509,11 @@
     },
     "sochaux": {
      "name": "FC Sochaux",
-     "a": -0.2425,
-     "d": -0.0463,
+     "a": -0.2742,
+     "d": -0.0098,
      "liga": "fr.2",
-     "spiele": 264,
-     "zuletzt": "2026-12-04"
+     "spiele": 265,
+     "zuletzt": "2026-12-14"
     },
     "toulouse": {
      "name": "Toulouse FC",
@@ -2544,9 +2544,9 @@
   "it": {
    "ligen": {
     "it.1": {
-     "niveau": 0.2124,
+     "niveau": 0.212,
      "heim": 0.1514,
-     "spiele": 5042
+     "spiele": 5044
     },
     "it.2": {
      "niveau": 0.1306,
@@ -2573,11 +2573,11 @@
     },
     "atalanta": {
      "name": "Atalanta BC",
-     "a": 0.2513,
-     "d": -0.0386,
+     "a": 0.2832,
+     "d": -0.0036,
      "liga": "it.1",
-     "spiele": 504,
-     "zuletzt": "2026-12-06"
+     "spiele": 505,
+     "zuletzt": "2026-12-14"
     },
     "avellino": {
      "name": "US Avellino",
@@ -2765,11 +2765,11 @@
     },
     "genoa": {
      "name": "Genoa CFC",
-     "a": -0.0955,
-     "d": -0.0466,
+     "a": -0.1306,
+     "d": -0.0785,
      "liga": "it.1",
-     "spiele": 463,
-     "zuletzt": "2026-12-06"
+     "spiele": 464,
+     "zuletzt": "2026-12-14"
     },
     "hellasverona": {
      "name": "Hellas Verona FC",
@@ -2789,11 +2789,11 @@
     },
     "juventus": {
      "name": "Juventus FC",
-     "a": 0.2408,
-     "d": 0.2453,
+     "a": 0.2043,
+     "d": 0.2159,
      "liga": "it.1",
-     "spiele": 504,
-     "zuletzt": "2026-12-06"
+     "spiele": 505,
+     "zuletzt": "2026-12-14"
     },
     "juvestabia": {
      "name": "Juve Stabia",
@@ -2877,11 +2877,11 @@
     },
     "monza": {
      "name": "AC Monza",
-     "a": 0.0543,
-     "d": -0.1893,
+     "a": 0.0837,
+     "d": -0.1528,
      "liga": "it.1",
-     "spiele": 196,
-     "zuletzt": "2026-12-05"
+     "spiele": 197,
+     "zuletzt": "2026-12-14"
     },
     "napoli": {
      "name": "SSC Napoli",
@@ -3307,9 +3307,9 @@
   "pt": {
    "ligen": {
     "pt.1": {
-     "niveau": 0.1575,
-     "heim": 0.1806,
-     "spiele": 2550
+     "niveau": 0.1593,
+     "heim": 0.1802,
+     "spiele": 2551
     }
    },
    "teams": {
@@ -3379,11 +3379,11 @@
     },
     "benficaelisboasport": {
      "name": "Sport Lisboa e Benfica",
-     "a": 0.66,
-     "d": 0.3773,
+     "a": 0.6808,
+     "d": 0.3442,
      "liga": "pt.1",
-     "spiele": 283,
-     "zuletzt": "2026-12-05"
+     "spiele": 284,
+     "zuletzt": "2026-12-14"
     },
     "boavista": {
      "name": "Boavista FC",
@@ -3395,11 +3395,11 @@
     },
     "bragaclubedesporting": {
      "name": "Sporting Clube de Braga",
-     "a": 0.1113,
-     "d": 0.1625,
+     "a": 0.1444,
+     "d": 0.1417,
      "liga": "pt.1",
-     "spiele": 285,
-     "zuletzt": "2026-12-05"
+     "spiele": 286,
+     "zuletzt": "2026-12-14"
     },
     "casapia": {
      "name": "Casa Pia AC",

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "stand": "2026-12-13",
+ "stand": "2026-12-14",
  "kandidat": "K2",
  "regel": {
   "mindestSpieleRunde": 300,
@@ -15,10 +15,10 @@
  },
  "zusammenfassung": {
   "hinweis": "Markt 1X2, alle Runden nach der Einlaufzeit. Differenz positiv = der erstgenannte ist besser.",
-  "spiele": 63947,
+  "spiele": 63954,
   "lernenHilft": {
    "frage": "Tippt der aktuelle Lernstand besser als der eine Runde aeltere?",
-   "spiele": 63947,
+   "spiele": 63954,
    "differenz": 0.0031,
    "unten": 0.0023,
    "oben": 0.0039,
@@ -26,21 +26,21 @@
   },
   "gegenGrundquote": {
    "m1x2": {
-    "spiele": 63947,
+    "spiele": 63954,
     "differenz": 0.0487,
-    "unten": 0.0462,
-    "oben": 0.0511,
+    "unten": 0.0463,
+    "oben": 0.0512,
     "urteil": "belegt"
    },
    "tore": {
-    "spiele": 63947,
+    "spiele": 63954,
     "differenz": 0.0017,
     "unten": 0.0001,
-    "oben": 0.0033,
+    "oben": 0.0035,
     "urteil": "belegt"
    },
    "btts": {
-    "spiele": 63947,
+    "spiele": 63954,
     "differenz": -0.0015,
     "unten": -0.0027,
     "oben": -0.0003,
@@ -49,9 +49,9 @@
   },
   "laufendGegenEingefroren": {
    "frage": "Was bringt Lernen nach jedem einzelnen Spiel gegenueber Lernen je Runde?",
-   "spiele": 63947,
+   "spiele": 63954,
    "differenz": 0.0021,
-   "unten": 0.0016,
+   "unten": 0.0015,
    "oben": 0.0026,
    "urteil": "belegt"
   },
@@ -1971,12 +1971,12 @@
    "pruefsumme": "27d4e558",
    "von": "2026-12",
    "bis": "2026-12",
-   "spiele": 258,
+   "spiele": 265,
    "logLoss1x2": {
-    "lernstand": 1.0643,
-    "voriger": 1.0573,
-    "laufend": 1.0633,
-    "grundquote": 1.0737
+    "lernstand": 1.0654,
+    "voriger": 1.0583,
+    "laufend": 1.0637,
+    "grundquote": 1.0741
    },
    "laeuftNoch": true
   }

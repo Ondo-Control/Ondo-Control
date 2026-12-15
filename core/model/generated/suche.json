@@ -3,27 +3,27 @@
  "auftraege": [
   {
    "spur": "spiel-luecke",
-   "schnitt": "Spiel-Luecke: unbekannte Information (Lage-Gruppe 1)",
-   "wert": "unbekannte Information (Lage-Gruppe 1)",
+   "schnitt": "Spiel-Luecke: Wikipedia-Aufrufe",
+   "wert": "Wikipedia-Aufrufe",
    "klasse": "alle",
    "spiele": 7,
    "suchwoerter": [
     "football",
-    "3. Liga",
-    "match",
+    "wikipedia",
+    "aufrufe",
     "data"
    ]
   },
   {
    "spur": "spiel-luecke",
-   "schnitt": "Spiel-Luecke: unbekannte Information (Lage-Gruppe 25)",
-   "wert": "unbekannte Information (Lage-Gruppe 25)",
+   "schnitt": "Spiel-Luecke: Bzzoiro Sports Data (Aufstellung)",
+   "wert": "Bzzoiro Sports Data (Aufstellung)",
    "klasse": "alle",
-   "spiele": 3,
+   "spiele": 5,
    "suchwoerter": [
     "football",
-    "Ligue 2",
-    "match",
+    "bzzoiro",
+    "sports",
     "data"
    ]
   },
@@ -44,14 +44,14 @@
    "suchwoerter": null
   }
  ],
- "hinweise": 50,
- "brauchbar": 20,
- "abgelehnt": 4,
+ "hinweise": 40,
+ "brauchbar": 28,
+ "abgelehnt": 1,
  "fehler": [],
  "kandidaten": [
   {
-   "name": "Is Home Advantage in Football Real? 96 Clubs, 5 Seasons (Data Settles It, Episode 14)",
-   "quelle": "https://zenodo.org/records/24588453",
+   "name": "THE STORY OF THE BALLON D'OR: THE HISTORY, EVOLUTION, AND PRESTIGE OF FOOTBALL'S ULTIMATE INDIVIDUAL PRIZE",
+   "quelle": "https://zenodo.org/records/21351131",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -61,8 +61,19 @@
    "felder": []
   },
   {
-   "name": "La Liga Stats 2021",
-   "quelle": "https://zenodo.org/records/5636156",
+   "name": "Data from: Robust clustering of languages across Wikipedia growth",
+   "quelle": "https://zenodo.org/records/4939212",
+   "lizenz": "cc-zero",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "name": "Where Football Clubs Come From: Founding Years of Association Football Clubs in Wikidata, from Sheffield FC in 1857 to Today",
+   "quelle": "https://zenodo.org/records/24136733",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -72,8 +83,8 @@
    "felder": []
   },
   {
-   "name": "ANALYSIS OF THE TECHNICAL, TACTICAL AND PHYSICAL PERFORMANCE CHARACTERISTICS OF THE FRANCE NATIONAL FOOTBALL TEAM",
-   "quelle": "https://zenodo.org/records/21337969",
+   "name": "Wikipedia Academic Disciplines Network",
+   "quelle": "https://zenodo.org/records/7703245",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -83,10 +94,98 @@
    "felder": []
   },
   {
-   "name": "Dataset for a PLS-SEM Analytics Approach to Sponsor Density, Product Attractiveness, and Willingness to Pay",
-   "quelle": "https://zenodo.org/records/20749617",
+   "name": "Could Your Town Fit in Its Stadium? Sports Venues Bigger than the Towns They Stand In",
+   "quelle": "https://zenodo.org/records/24136293",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "name": "O'ZBEKISTON SPORT ILMIDA RAQAMLI TEXNOLOGIYALARNI RIVOJLANTIRISH ISTIQBOLLARI",
+   "quelle": "https://zenodo.org/records/18437829",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "name": "Carbon ledgers and the metrics of just transition in South Asia, 1990–2024",
+   "quelle": "https://zenodo.org/records/20287457",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "name": "Number of scholarly articles by country",
+   "quelle": "https://zenodo.org/records/4051056",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "name": "Google Trends and Wikipedia Page Views",
+   "quelle": "https://zenodo.org/records/14539",
+   "lizenz": "cc-zero",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "name": "INDIVIDUAL SELECTION OF THE POSITION OF A YOUNG FOOTBALL PLAYER BASED ON A SYSTEMIC ASSESSMENT OF MORPHOMETRY, PSYCHOTYPE AND FUNCTIONAL -METABOLIC INDICATORS",
+   "quelle": "https://zenodo.org/records/19018240",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "name": "COMPARATIVE ANALYSIS OF THE ANTHROPOMETRIC PROFILE OF ADOLESCENT ATHLETES",
+   "quelle": "https://zenodo.org/records/19204978",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "name": "SLD: Sports Leagues Dataset",
+   "quelle": "https://zenodo.org/records/3256432",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "name": "IMPROVING THE METHODOLOGY OF APPLYING MODERN TRAINING METHODS TO ENHANCE FOOTBALL PLAYERS' SPECIFIC PHYSICAL PREPARATION",
+   "quelle": "https://zenodo.org/records/24985346",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "Seite nicht lesbar: HTTP 504",
    "genanntVon": [
     "zenodo"
    ],
@@ -96,6 +195,28 @@
   {
    "name": "SEMANTIC-FUNCTIONAL FIELDS, STYLISTIC-SEMANTIC DEVICES AND DISCURSIVE DYNAMICS IN ENGLISH AND UZBEK FOOTBALL COMMENTARY: A CONTRASTIVE STUDY",
    "quelle": "https://zenodo.org/records/22943281",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "name": "DISTRIBUTION OF TRAINING LOADS IN THE ANNUAL CYCLE OF FOOTBALL PLAYERS",
+   "quelle": "https://zenodo.org/records/18752291",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "name": "PEDAGOGICAL DIAGNOSTIC CRITERIA FOR ASSESSING THE TECHNICAL PREPAREDNESS OF FIRST LEAGUE FOOTBALL PLAYERS THROUGH TRAINING EQUIPMENT",
+   "quelle": "https://zenodo.org/records/20103388",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -116,53 +237,9 @@
    "felder": []
   },
   {
-   "name": "What is the impact of stadium attendance on the match outcomes in professional football?",
-   "quelle": "https://zenodo.org/records/18861500",
-   "lizenz": "cc-by-4.0",
-   "lizenzSeite": "auf der Seite bestaetigt",
-   "genanntVon": [
-    "zenodo"
-   ],
-   "mehrfach": false,
-   "felder": []
-  },
-  {
-   "name": "SCIENTIFIC AND METHODOLOGICAL FOUNDATIONS FOR DEVELOPING SPEED AND AGILITY IN FOOTBALLERS",
-   "quelle": "https://zenodo.org/records/21385495",
-   "lizenz": "cc-by-4.0",
-   "lizenzSeite": "auf der Seite bestaetigt",
-   "genanntVon": [
-    "zenodo"
-   ],
-   "mehrfach": false,
-   "felder": []
-  },
-  {
-   "name": "Estadísticas fútbol",
-   "quelle": "https://zenodo.org/records/7604034",
-   "lizenz": "cc-by-4.0",
-   "lizenzSeite": "auf der Seite bestaetigt",
-   "genanntVon": [
-    "zenodo"
-   ],
-   "mehrfach": false,
-   "felder": []
-  },
-  {
-   "name": "Can three matches identify a team trajectory? Temporal-order information across six international football tournaments",
-   "quelle": "https://zenodo.org/records/22258522",
-   "lizenz": "cc-by-4.0",
-   "lizenzSeite": "auf der Seite bestaetigt",
-   "genanntVon": [
-    "zenodo"
-   ],
-   "mehrfach": false,
-   "felder": []
-  },
-  {
-   "name": "Robotic Evaluation Framework for 6D Object Pose Estimation Accuracy",
-   "quelle": "https://zenodo.org/records/14132641",
-   "lizenz": "cc-by-4.0",
+   "name": "Appendix for: Light chain neurofilament revealing brain tissue damage in physical contact sport athletes, a systematic review",
+   "quelle": "https://zenodo.org/records/5661086",
+   "lizenz": "cc-zero",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
     "zenodo"
@@ -204,6 +281,28 @@
    "felder": []
   },
   {
+   "name": "ANALYSIS OF THE TECHNICAL, TACTICAL AND PHYSICAL PERFORMANCE CHARACTERISTICS OF THE FRANCE NATIONAL FOOTBALL TEAM",
+   "quelle": "https://zenodo.org/records/21337969",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "name": "SCIENTIFIC AND METHODOLOGICAL FOUNDATIONS FOR DEVELOPING SPEED AND AGILITY IN FOOTBALLERS",
+   "quelle": "https://zenodo.org/records/21385495",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "Seite nicht lesbar: HTTP 504",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
    "name": "Statistics for different european teams",
    "quelle": "https://zenodo.org/records/7838607",
    "lizenz": "cc-by-4.0",
@@ -218,7 +317,7 @@
    "name": "Soccer match events",
    "quelle": "https://zenodo.org/records/14041931",
    "lizenz": "cc-by-4.0",
-   "lizenzSeite": "auf der Seite bestaetigt",
+   "lizenzSeite": "Seite nicht lesbar: HTTP 504",
    "genanntVon": [
     "zenodo"
    ],
@@ -226,30 +325,8 @@
    "felder": []
   },
   {
-   "name": "O'ZBEKISTON SPORT ILMIDA RAQAMLI TEXNOLOGIYALARNI RIVOJLANTIRISH ISTIQBOLLARI",
-   "quelle": "https://zenodo.org/records/18437829",
-   "lizenz": "cc-by-4.0",
-   "lizenzSeite": "auf der Seite bestaetigt",
-   "genanntVon": [
-    "zenodo"
-   ],
-   "mehrfach": false,
-   "felder": []
-  },
-  {
-   "name": "IMPROVING THE METHODOLOGY OF APPLYING MODERN TRAINING METHODS TO ENHANCE FOOTBALL PLAYERS' SPECIFIC PHYSICAL PREPARATION",
-   "quelle": "https://zenodo.org/records/24985346",
-   "lizenz": "cc-by-4.0",
-   "lizenzSeite": "auf der Seite bestaetigt",
-   "genanntVon": [
-    "zenodo"
-   ],
-   "mehrfach": false,
-   "felder": []
-  },
-  {
-   "name": "ENHANCING INDIVIDUAL TACTICAL PERFORMANCE IN YOUNG FOOTBALL PLAYERS THROUGH GAME-BASED TRAINING METHODS",
-   "quelle": "https://zenodo.org/records/25103077",
+   "name": "La Liga Stats 2021",
+   "quelle": "https://zenodo.org/records/5636156",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -268,50 +345,61 @@
    ],
    "mehrfach": false,
    "felder": []
+  },
+  {
+   "name": "ENHANCING INDIVIDUAL TACTICAL PERFORMANCE IN YOUNG FOOTBALL PLAYERS THROUGH GAME-BASED TRAINING METHODS",
+   "quelle": "https://zenodo.org/records/25103077",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
   }
  ],
  "nurLiteratur": [
   {
-   "name": "A Longitudinal Exploration of Match Running Performance during a Football Match in the Spanish La Liga: A Four-Season Study",
-   "quelle": "https://openalex.org/W3126878672"
+   "name": "Anatomie eines trending topics: Methoden zur visualisierung von retweet-ketten [Anatomy of a trending topic: Methods for the visualisation of retweet chains]",
+   "quelle": "https://openalex.org/W1620263757"
   },
   {
-   "name": "The Determinants of Football Match Attendance Revisited: Empirical Evidence From the Spanish Football League",
-   "quelle": "https://openalex.org/W2039842269"
+   "name": "Sechster Teil: Gesamtergebnis und Ausblick",
+   "quelle": "https://openalex.org/W3202833724"
   },
   {
-   "name": "Monitoring Accumulated Training and Match Load in Football: A Systematic Review",
-   "quelle": "https://openalex.org/W3152550516"
+   "name": "Associations between Hamstring Fatigue and Sprint Kinematics during a Simulated Football (Soccer) Match",
+   "quelle": "https://openalex.org/W3179195868"
   },
   {
-   "name": "A Psycholinguistic Analysis of Emotional Patterns in Football Fan Discourse: Social Media Reactions to Spanish La Liga Matches (April 2025)",
-   "quelle": "https://openalex.org/W7161279846"
+   "name": "Neophyte experiences of football (soccer) match analysis: a multiple case study approach",
+   "quelle": "https://openalex.org/W2789714181"
   },
   {
-   "name": "Quantification of a Professional Football Team's External Load Using a Microcycle Structure",
-   "quelle": "https://openalex.org/W2892117048"
+   "name": "Hamstrings on focus: Are 72 hours sufficient for recovery after a football (soccer) match? A multidisciplinary approach based on hamstring injury risk factors and histology",
+   "quelle": "https://openalex.org/W4401220272"
   },
   {
-   "name": "Positional demands for various-sided games with goalkeepers according to the most demanding passages of match play in football",
-   "quelle": "https://openalex.org/W2933109096"
+   "name": "Psychological stress in referees during a football (soccer) match: a potential cause of burnout and cardiac risk",
+   "quelle": "https://openalex.org/W7172533791"
   },
   {
-   "name": "VAR Technology in Indonesian Football: Analysis of Referee Objectivity and Effectiveness in Liga 1 2024",
-   "quelle": "https://openalex.org/W7172297798"
+   "name": "Football (soccer) match-derived hamstring muscles residual fatigue can be monitored using early rate of torque development",
+   "quelle": "https://openalex.org/W4405852580"
   },
   {
-   "name": "The most demanding passages of play in football competition: a comparison between halves",
-   "quelle": "https://openalex.org/W2950163737"
+   "name": "Total Distance Covered During Football (Soccer) Matches Predict Performance in the FIFA World Cup Brazil 2014",
+   "quelle": "https://openalex.org/W2468403816"
   },
   {
-   "name": "Modelling relationships between match events and match outcome in elite football",
-   "quelle": "https://openalex.org/W1844274257"
+   "name": "Development and Validation of W-SAFT90: A Simulation Designed to Elicit the Physical and Physiological Responses of Women’s Football (Soccer) Matches",
+   "quelle": "https://openalex.org/W4414317211"
   },
   {
-   "name": "Football Match Results and Goal Timing, 92 Leagues (2023–2026)",
-   "quelle": "https://openalex.org/W7208707245"
+   "name": "Activity profiles of professional soccer, rugby league and Australian football match play",
+   "quelle": "https://openalex.org/W2027760398"
   }
  ],
  "hinweis": "Alles hier ist ein Hinweis, kein Beleg. Ein Datensatz wird erst Merkmal, wenn seine Lizenz auf der Seite steht, er ins Repo aufgenommen ist und das Merkmal die Zeit- und Huerdenpruefung besteht.",
- "text": "Ich habe 4 Suchauftraege gestellt (Spuren: spiel-luecke, markt-recht, verdacht-core) und 50 Hinweise gefunden, davon 20 mit passender Lizenz. Kandidaten: Is Home Advantage in Football Real? 96 Clubs, 5 Seasons (Data Settles It, Episode 14); La Liga Stats 2021; ANALYSIS OF THE TECHNICAL, TACTICAL AND PHYSICAL PERFORMANCE CHARACTERISTICS OF THE FRANCE NATIONAL FOOTBALL TEAM. Aufnahme und Pruefung als Merkmal sind der naechste Schritt."
+ "text": "Ich habe 4 Suchauftraege gestellt (Spuren: spiel-luecke, markt-recht, verdacht-core) und 40 Hinweise gefunden, davon 28 mit passender Lizenz. Kandidaten: THE STORY OF THE BALLON D'OR: THE HISTORY, EVOLUTION, AND PRESTIGE OF FOOTBALL'S ULTIMATE INDIVIDUAL PRIZE; Data from: Robust clustering of languages across Wikipedia growth; Where Football Clubs Come From: Founding Years of Association Football Clubs in Wikidata, from Sheffield FC in 1857 to Today. Aufnahme und Pruefung als Merkmal sind der naechste Schritt."
 }

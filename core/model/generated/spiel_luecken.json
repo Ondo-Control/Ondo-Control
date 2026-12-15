@@ -2,57 +2,23 @@
  "schema": 2,
  "spiele": 69,
  "vertrauen": {
-  "hoch": 56,
-  "mittel": 12,
+  "hoch": 53,
+  "mittel": 15,
   "niedrig": 1
  },
  "fehlend": {
-  "Wikipedia-Aufrufe": 10,
-  "unbekannte Information (Lage-Gruppe 1)": 7,
   "Bzzoiro Sports Data (Aufstellung)": 5,
-  "unbekannte Information (Lage-Gruppe 25)": 3,
+  "Wikipedia-Aufrufe": 7,
   "Ergebnisdaten beider Mannschaften": 1
  },
  "auftraege": [
-  {
-   "schnitt": "Spiel-Luecke: unbekannte Information (Lage-Gruppe 1)",
-   "wert": "unbekannte Information (Lage-Gruppe 1)",
-   "klasse": "alle",
-   "abweichung": 0,
-   "richtung": "In 7 kommenden Spielen fehlt mir das",
-   "spiele": 7,
-   "spur": "spiel-luecke",
-   "art": "unbekannt",
-   "suchwoerter": [
-    "football",
-    "3. Liga",
-    "match",
-    "data"
-   ]
-  },
-  {
-   "schnitt": "Spiel-Luecke: unbekannte Information (Lage-Gruppe 25)",
-   "wert": "unbekannte Information (Lage-Gruppe 25)",
-   "klasse": "alle",
-   "abweichung": 0,
-   "richtung": "In 3 kommenden Spielen fehlt mir das",
-   "spiele": 3,
-   "spur": "spiel-luecke",
-   "art": "unbekannt",
-   "suchwoerter": [
-    "football",
-    "Ligue 2",
-    "match",
-    "data"
-   ]
-  },
   {
    "schnitt": "Spiel-Luecke: Wikipedia-Aufrufe",
    "wert": "Wikipedia-Aufrufe",
    "klasse": "alle",
    "abweichung": 0,
-   "richtung": "In 10 kommenden Spielen fehlt mir das",
-   "spiele": 10,
+   "richtung": "In 7 kommenden Spielen fehlt mir das",
+   "spiele": 7,
    "spur": "spiel-luecke",
    "art": "quelle",
    "suchwoerter": [
@@ -94,5 +60,5 @@
    ]
   }
  ],
- "text": "Pruefung je Spiel (69 kommende Spiele): Vertrauen hoch 56, mittel 12, niedrig 1. Es fehlt: unbekannte Information (Lage-Gruppe 1) (7 Spiele); unbekannte Information (Lage-Gruppe 25) (3 Spiele); Wikipedia-Aufrufe (10 Spiele); Bzzoiro Sports Data (Aufstellung) (5 Spiele); Ergebnisdaten beider Mannschaften (1 Spiele). Daraus werden Suchauftraege."
+ "text": "Pruefung je Spiel (69 kommende Spiele): Vertrauen hoch 53, mittel 15, niedrig 1. Es fehlt: Wikipedia-Aufrufe (7 Spiele); Bzzoiro Sports Data (Aufstellung) (5 Spiele); Ergebnisdaten beider Mannschaften (1 Spiele). Daraus werden Suchauftraege."
 }

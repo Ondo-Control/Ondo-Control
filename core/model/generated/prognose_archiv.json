@@ -6524,6 +6524,13 @@
    "erwTore": {
     "heim": 1.24,
     "gast": 1.211
+   },
+   "ergebnisDatum": "2026-12-14",
+   "ergebnis": {
+    "tore": "2:0",
+    "ausgang": "Heimsieg",
+    "verlust": 1.0134,
+    "treffer": true
    }
   },
   "en.1|2026-12-12|ipswichtown|newcastleunited": {
@@ -8830,6 +8837,13 @@
    "erwTore": {
     "heim": 1.203,
     "gast": 1.008
+   },
+   "ergebnisDatum": "2026-12-14",
+   "ergebnis": {
+    "tore": "1:1",
+    "ausgang": "Remis",
+    "verlust": 1.1874,
+    "treffer": false
    }
   },
   "es.1|2026-12-13|balompiebetisreal|deracingrealsantander": {
@@ -9258,6 +9272,13 @@
    "erwTore": {
     "heim": 1.946,
     "gast": 1.172
+   },
+   "ergebnisDatum": "2026-12-14",
+   "ergebnis": {
+    "tore": "3:0",
+    "ausgang": "Heimsieg",
+    "verlust": 0.6015,
+    "treffer": true
    }
   },
   "it.1|2026-12-13|cagliari|venezia": {
@@ -9542,6 +9563,13 @@
    "erwTore": {
     "heim": 2.221,
     "gast": 1.025
+   },
+   "ergebnisDatum": "2026-12-14",
+   "ergebnis": {
+    "tore": "1:2",
+    "ausgang": "Auswaertssieg",
+    "verlust": 1.8515,
+    "treffer": false
    }
   },
   "it.1|2026-12-13|parma|acffiorentina": {
@@ -10838,6 +10866,13 @@
    "erwTore": {
     "heim": 2.307,
     "gast": 0.895
+   },
+   "ergebnisDatum": "2026-12-14",
+   "ergebnis": {
+    "tore": "3:2",
+    "ausgang": "Heimsieg",
+    "verlust": 0.3783,
+    "treffer": true
    }
   },
   "pt.1|2026-12-13|guimaraesvitoria|alverca": {
@@ -15607,10 +15642,10 @@
  },
  "zusammenfassung": {
   "abgelegt": 405,
-  "bewertet": 330,
-  "offen": 75,
-  "logLoss": 1.0479,
-  "trefferquote": 0.482,
+  "bewertet": 335,
+  "offen": 70,
+  "logLoss": 1.0473,
+  "trefferquote": 0.484,
   "vergleichZufall": 1.0986,
   "hinweis": "Nur vorab abgelegte Tipps. Ohne Quote kein Vergleich mit dem Markt; die Zahl ist erst mit vielen Spielen aussagekraeftig."
  }
