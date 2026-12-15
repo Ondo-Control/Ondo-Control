@@ -1,8 +1,10 @@
-# Ondo Core — Orientierung (16.11.2026, ergänzt 3.12.2026)
+# Ondo Core — Orientierung (16.11.2026, ergänzt 3.12. und 15.12.2026)
 
 Diese Datei ist eine Orientierung, keine Regel. Sie sagt, in welcher Reihenfolge am Core
 weitergearbeitet wird und was dafür schon klar ist. Gebaut wird erst nach Ondos Ja (Artikel 8).
 Zahlen stehen nicht hier, sondern in `core/model/generated/bericht.json`. Status: Backlog-Punkt 94.
+
+**Stand 15.12.2026:** Der Lernkreis (Fehler → Logik → Suche → Aufnahme → Prüfung → Tipp) ist gebaut und läuft täglich, bringt aber noch keinen nachweisbaren Gewinn: keine Merkmalsgruppe besteht die Hürde, keine Lehre aus Durchgängen hält, Bzzoiro liefert erst 40 nutzbare Spiele, die Suche nur unbrauchbare Treffer. Die Gesamtprüfung durch Claude Code ist beauftragt. Messstand: `STAND.md`, „Versionen"; offen: Backlog-Punkt 94.
 
 > **Ergänzt 3.12.2026:** Der Abschnitt „Was heute steht“, die Reihenfolge und „Nicht vor dem jeweiligen Schritt“ sind unten nachgeführt. Die Tabelle K1–K5 und die Forderungen vom 14.11. bleiben als Geschichte stehen; Forderung 3 (Beförderung) ist seit 16.11. erledigt. Maßgeblich für den Stand: `STAND.md` (Abschnitt „Versionen“), Backlog-Punkt 94, `core/model/generated/bericht.json`.
 

@@ -1,5 +1,5 @@
 # ONDO CONTROL — Rückstand-Verzeichnis (Backlog)
-**Nur offene Punkte. Gepflegt von Claude · Stand 3.12.2026, Fassung 195 · jede Idee mit Datum, Urheber und Status**
+**Nur offene Punkte. Gepflegt von Claude · Stand 15.12.2026, Fassung 196 · jede Idee mit Datum, Urheber und Status**
 *Erledigtes, alte Fassungsnotizen und Prueflaeufe stehen in `BACKLOG-ARCHIV.md` — nur auf Zuruf zu lesen.*
 
 **Beschlossen und nicht gebaut: eins** — **92** *(Punkt 92 bleibt wegen des separaten Schritt 2 offen.)*
@@ -612,9 +612,9 @@ Der Foto-Import übernimmt jede Anzahl erkannter Einträge ohne Vorschau und ohn
 
 ---
 
-**94. Ondo Core: Daten, Rechenmodell, Regeln, Trainingsraum, Denk-Bauplan, Sprache** · *Ondos Ja zum Plan 3.11.2026, Aufträge 14.11.–3.12.2026 · von Claude geliefert* · **Status: 🔴 GEBAUT bis Stufe 6, Sprache Stufe 1+2 und Seite `core/sprechen.html`; Stufe 7 (Finanzen) nur angelegt — Anbindung an die App offen, eigener Auftrag**
+**94. Ondo Core: Daten, Rechenmodell, Regeln, Trainingsraum, Denk-Bauplan, Sprache, Lernkreis** · *Ondos Ja zum Plan 3.11.2026, Aufträge 14.11.–15.12.2026 · von Claude geliefert* · **Status: 🔴 GEBAUT, aber NICHT nachweislich besser — Gesamtprüfung durch Claude Code beauftragt (15.12.2026)**
 
-`beta.html` unverändert. Was gebaut ist und mit welchen Zahlen: `STAND.md`, Abschnitt „Versionen" (Punkt 45, hier nicht wiederholt). **Offen:** Anbindung an die App (Ondo: erst nach abgeschlossenem Training) · legale Aufstellungsquelle mit Zeitstempel (API-Football gesperrt, ESPN nicht erlaubt) — Ondo entscheidet: Lizenz oder Verzicht · Quoten-Gatter vor jeder Wettposition · Kalendertag-Korrektur für `lauf.js` (K6, Wirkung unter 0,0002) · Nachrichten-Aufbau (GDELT) braucht einen anderen Weg · echter Test von Groq und OpenRouter (Google seit 3.12. live belegt) und der KIs der App für die Sprache · Finanzen: Datenquelle mit Lizenz, Ausbau erst nach den Fußball-Erkenntnissen · **Stufe 9 (Handeln mit festem Betrag): von Ondo am 3.12. als Option freigegeben, er entscheidet selbst wann (Blueprint 7 geändert), nichts gebaut**, Bauvorschläge in `core/FINANZEN.md` · echtes Geld: Ondo entscheidet selbst. Baugeschichte: `BACKLOG-ARCHIV.md`.
+Was gebaut ist und der Messstand: `STAND.md`, Abschnitt „Versionen". **Offen:** Gesamtprüfung von Kopf bis Fuß (geplant/gewünscht → gebaut → richtig → eingebunden → wirkt im Tipp) · kein Zusatzmerkmal besteht die Hürde, Ursache prüfen · Bzzoiro: nur 40 von 5.528 Spielen mit Werten, Ursache offen · Sprech-Seite „besser geworden" liest eine Kalibrier-Zahl statt Lernfortschritt · Suche findet nur unbrauchbare Treffer, Aufnahme 0 Merkmale · Aufstellungsdaten nach Juli 2026 · Handytests (Menü, Lehren, Vertrauen je Tipp, Freigabe Nein) · App-Anbindung erst nach Training · Finanzen/Handeln/Sync nur vorbereitet · Dokumente nachführen nach Ondos Erklärung „Bau fertig". Alter Wortlaut: `BACKLOG-ARCHIV.md`.
 
 **95. Sonde: Selbsttest der App mit Bericht ans ONDO-Relay** · *Ondos Idee und Ja 16.11.2026 · von Claude geliefert* · **Status: 🔴 GEBAUT 16.11.2026 (`beta.html` v19.24.3, Vollsonde) — Berichte vom iPhone kamen an, Layout-Labor lief; Wirkung der Datumsfeld-Regel (v19.24.2) noch nicht am iPhone gemessen**
 
