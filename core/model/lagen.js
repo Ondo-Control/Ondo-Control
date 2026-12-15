@@ -427,6 +427,7 @@ function vergleich(zeilen, va, vb){
    Fussball ist das erste Fachmodul. Der Kern (lagen_lauf, kriterien, fehleranalyse, Bericht, Holdout) liest nur dieses Paket. */
 var FACHMODUL = {
   name: 'fussball',
+  klassenNamen: ['Heimsieg','Remis','Auswaertssieg'],   /* Namen der Ausgaenge, nur fuer Berichte */
   felder: FELDER,                              /* Bereich, Oberbereich, Zeitgruppe */
   grundvorhersage: GRUNDVORHERSAGE,            /* Basismerkmale je Klasse */
   startLernstand: startLernstand,

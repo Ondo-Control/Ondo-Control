@@ -37,6 +37,25 @@ function bauen(spiele, heute){
   return { jeSpiel:jeSpiel, kommend:kommend, ohneWert:ohne };
 }
 
+/* Zaehlung je Monat (nur Zahlen, keine Rohdaten): wie viele gesammelte Spiele, wie viele mit voller Elf auf beiden Seiten, wie viele mit Wert,
+   wie viele Core-Spiele es im Monat gibt und wie viele davon einen Bzzoiro-Wert bekommen. Spiele ab dem Stichtag stehen getrennt ("versiegelt"),
+   weil sie nicht zum Lernen dienen duerfen. So sieht man, WO die Luecke zwischen gesammelt und zugeordnet entsteht. */
+function monatsZaehlung(spiele, bau, coreZeilen, stichtag){
+  var m={};
+  function z(mon){ return m[mon]||(m[mon]={ monat:mon, gesammelt:0, elfVoll:0, mitWert:0, coreSpiele:0, zugeordnet:0, davonVersiegelt:0 }); }
+  spiele.forEach(function(s){
+    if(!s || !s.aufst || !s.datum || !s.hk || !s.gk) return;
+    var e=z(s.datum.slice(0,7)); e.gesammelt++;
+    if((s.aufst.elf_h||[]).length===11 && (s.aufst.elf_a||[]).length===11) e.elfVoll++;
+    var k=s.datum+'|'+s.hk+'|'+s.gk; if(bau.jeSpiel[k] || bau.kommend[k]) e.mitWert++;
+  });
+  (coreZeilen||[]).forEach(function(r){
+    var e=z(r.r.datum.slice(0,7)); e.coreSpiele++;
+    if(bau.jeSpiel[r.r.datum+'|'+r.r.heimKey+'|'+r.r.gastKey]){ e.zugeordnet++; if(stichtag && r.r.datum>=stichtag) e.davonVersiegelt++; }
+  });
+  return Object.keys(m).sort().map(function(k){ return m[k]; });
+}
+
 /* Pruefung wie bei allen aufgenommenen Daten. ctx = { zeilen, basis, stichtag }. */
 function auswerten(ctx, bau, vorher, heute, opt){
   opt=opt||LL.TRAINING; vorher=vorher||{}; var anz=LL.anzahlIdeen(__dirname), zaehl=vorher.versucheGesamt||0;
@@ -65,7 +84,7 @@ function text(b){
   b.versuche.forEach(function(v){ t+=v.name+': '+v.entscheidung+(v.z!==undefined?' (z '+v.z+', Huerde '+v.huerde+')':'')+'. '; });
   return t+(b.gewaehlt.length?'Fliesst in Tipps fuer '+b.kommend+' kommende Spiele mit vorausgesagter Elf ein.':'Fliesst nicht in die Tipps ein.');
 }
-module.exports={ bauen:bauen, auswerten:auswerten, text:text, NAMEN:NAMEN, DATEI:DATEI };
+module.exports={ monatsZaehlung:monatsZaehlung, bauen:bauen, auswerten:auswerten, text:text, NAMEN:NAMEN, DATEI:DATEI };
 
 if(require.main===module){
   var args=process.argv.slice(2), i=args.indexOf('--cache'), cache=i>=0?args[i+1]:null, g=path.join(__dirname,'generated');
@@ -76,6 +95,6 @@ if(require.main===module){
   var bau=bauen(spiele, heute), ctx=require('./aufnahme_lauf.js').kontextLaden();
   var a=auswerten(ctx, bau, lies(path.join(g,'aufgenommen.json')), heute);
   if(!a.bericht.grund) fs.writeFileSync(path.join(g,'aufgenommen.json'), JSON.stringify(a.aufgenommen,null,1)+'\n');
-  var out={ schema:1, stand:heute, gesammelt:spiele.length, ohneWert:bau.ohneWert, kommendKeys:Object.keys(bau.kommend), bericht:a.bericht, text:text(a.bericht) };
+  var out={ schema:1, stand:heute, gesammelt:spiele.length, ohneWert:bau.ohneWert, monate:monatsZaehlung(spiele, bau, ctx.alleZeilen||ctx.zeilen, ctx.stichtag), kommendKeys:Object.keys(bau.kommend), bericht:a.bericht, text:text(a.bericht) };
   fs.writeFileSync(path.join(g,'bsd_merkmale.json'), JSON.stringify(out,null,1)+'\n'); console.log(out.text);
 }

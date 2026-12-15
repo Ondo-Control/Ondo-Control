@@ -187,6 +187,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node core/model/aufnahme_lauf.js
 
+      - name: Hypothesen aus eigenen Fehlern (hoechstens drei neue je Lauf, Huerde zaehlt jede mit, Ergebnis im Experimentregister)
+        run: node core/model/hypothesen_lauf.js
+
       - name: Prognose je Spiel (naechste 7 Tage, Position ohne Quote = keine Wette)
         run: node core/model/prognose.js --of "$RUNNER_TEMP/football.json" --ab "$(date -u +%F)"
 
@@ -318,6 +321,13 @@ jobs:
           node tests/t90_vorbereitung.js
           node tests/t95_versiegelung_gewicht.js
           node tests/t96_lauf_reihenfolge.js
+          node tests/t97_walkforward.js
+          node tests/t98_besser_ohne_merkmale.js
+          node tests/t99_bsd_monate.js
+          node tests/t100_champion_register.js
+          node tests/t101_ende_zu_ende.js
+          node tests/t102_hypothesen.js
+          node tests/t103_zweites_fachgebiet.js
           node tests/t91_wiki_aufmerksamkeit.js
           node tests/t92_bsd.js
           node tests/t93_kreis.js

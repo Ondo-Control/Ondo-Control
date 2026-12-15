@@ -8,7 +8,7 @@ function einmal(p){ var r=pos(p); return r.length===1?r[0]:-1; }
 function pruefReihenfolge(namen2){ /* gibt Liste der Verstoesse zurueck */
   var P=function(p){ var r=[]; namen2.forEach(function(n,i){ if(n.indexOf(p)===0) r.push(i); }); return r; };
   var tipp=P('Prognose je Spiel')[0], v=[];
-  ['Bzzoiro-Merkmale bauen','Fremde Vorhersager','Wikipedia-Aufmerksamkeit','Spielfehler lernen','Aufnahme gefundener Daten','Quellensuche','Uneinigkeit Core gegen Markt','Fehleranalyse'].forEach(function(p){ var i=P(p)[0]; if(!(i<tipp)) v.push(p+' laeuft nicht vor dem Tipp'); });
+  ['Bzzoiro-Merkmale bauen','Fremde Vorhersager','Wikipedia-Aufmerksamkeit','Spielfehler lernen','Aufnahme gefundener Daten','Hypothesen aus eigenen Fehlern','Quellensuche','Uneinigkeit Core gegen Markt','Fehleranalyse'].forEach(function(p){ var i=P(p)[0]; if(!(i<tipp)) v.push(p+' laeuft nicht vor dem Tipp'); });
   var a=P('Prognose-Archiv'); if(a.length!==2||!(a[0]<tipp)||!(a[1]>tipp)) v.push('Archiv: ein Aufruf vor, einer nach dem Tipp erwartet');
   ['Quoten abholen','Kombi-Tipps Core','Messung Tipico'].forEach(function(p){ var i=P(p)[0]; if(!(i>tipp)) v.push(p+' laeuft nicht nach dem Tipp'); });
   return v;

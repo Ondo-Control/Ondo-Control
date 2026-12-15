@@ -21,12 +21,10 @@ function phi(x){ var t=1/(1+0.2316419*Math.abs(x)), d=0.3989423*Math.exp(-x*x/2)
 function zFuer(alpha){ var lo=0, hi=10; for(var i=0;i<60;i++){ var m=(lo+hi)/2; if(1-phi(m)>alpha) lo=m; else hi=m; } return (lo+hi)/2; }
 function r3(x){ return Math.round(x*1000)/1000; }
 
-/* zeilen: Pruefspiele { r:{ datum, liga }, x, y }; lernstand: Gewichte (aus lagen.json). opt.stufen (5), opt.minN (200) */
-function analysieren(zeilen, lernstand, opt){
-  opt=opt||{}; var stufen=opt.stufen||5, minN=opt.minN||200;
-  var vf=opt.vorhersage||function(z){ return LA.vorhersage(lernstand, z.x); };
-  var sp=zeilen.map(function(z){ return { z:z, p:vf(z) }; });
-  var daten=sp.map(function(s){ return s.z.r.datum; }).sort(), mitte=daten[Math.floor(daten.length/2)];
+/* Die Schnitte (Dimensionen) einer Spielmenge: Kanten der Stufen kommen aus den Spielen in sp. Wiederverwendbar, damit eine Hypothese
+   dieselbe Zelle fuer andere Spiele nachbilden kann (hypothesen.js). */
+function dimsBauen(sp, stufen, fm){
+  var FMx=fm||FM;
   var dims=[];                                          /* { name, art, schluessel(s)->Bucket-Name } */
   var zahlen=Object.keys(sp[0].z.x);
   zahlen.forEach(function(n){
@@ -36,9 +34,19 @@ function analysieren(zeilen, lernstand, opt){
     dims.push({ name:n, art:'zahl', f:function(s){ var v=s.z.x[n], b=0; while(b<eindeutig.length && v>=eindeutig[b]) b++; return n+' Stufe '+(b+1)+'/'+(eindeutig.length+1)+(b===0?' (niedrigste)':b===eindeutig.length?' (hoechste)':''); } });
   });
   /* Bereich, Oberbereich und Zeitgruppe kommen vom Fachmodul (Fussball: Liga, Land, Saison); der Kern kennt nur die Rollen */
-  FM.felder.schnitte.forEach(function(sc){ dims.push({ name:sc.name, art:'kat', f:function(s){ return sc.text+sc.wert(s.z.r); } }); });
+  FMx.felder.schnitte.forEach(function(sc){ dims.push({ name:sc.name, art:'kat', f:function(s){ return sc.text+sc.wert(s.z.r); } }); });
   dims.push({ name:'monat', art:'kat', f:function(s){ return 'Monat '+s.z.r.datum.slice(5,7); } });
   dims.push({ name:'wochentag', art:'kat', f:function(s){ return 'Wochentag '+new Date(s.z.r.datum+'T00:00:00Z').getUTCDay(); } });
+  return dims;
+}
+
+/* zeilen: Pruefspiele { r:{ datum, liga }, x, y }; lernstand: Gewichte (aus lagen.json). opt.stufen (5), opt.minN (200) */
+function analysieren(zeilen, lernstand, opt){
+  opt=opt||{}; var stufen=opt.stufen||5, minN=opt.minN||200, FMx=opt.fachmodul||FM, KL=FMx.klassenNamen||ERG;
+  var vf=opt.vorhersage||function(z){ return LA.vorhersage(lernstand, z.x); };
+  var sp=zeilen.map(function(z){ return { z:z, p:vf(z) }; });
+  var daten=sp.map(function(s){ return s.z.r.datum; }).sort(), mitte=daten[Math.floor(daten.length/2)];
+  var dims=dimsBauen(sp, stufen, FMx);
   var schnitte={};
   sp.forEach(function(s){ dims.forEach(function(d){ var k=d.name+'|'+d.f(s); (schnitte[k]=schnitte[k]||{ dim:d.name, name:d.f(s), s:[] }).s.push(s); }); });
   function stat(liste, k){ var S=0, V=0; liste.forEach(function(s){ var p=s.p[k]; S+=(s.z.y===k?1:0)-p; V+=p*(1-p); }); return { n:liste.length, mittel:S/liste.length, z:V>0?S/Math.sqrt(V):0 }; }
@@ -48,7 +56,7 @@ function analysieren(zeilen, lernstand, opt){
     var A=c.s.filter(function(s){ return s.z.r.datum<mitte; }), B=c.s.filter(function(s){ return s.z.r.datum>=mitte; });
     for(var e=0;e<3;e++){
       m++; var g=stat(c.s,e), a=A.length?stat(A,e):{ z:0 }, b=B.length?stat(B,e):{ z:0 };
-      gepr.push({ dimension:c.dim, schnitt:c.name, ergebnis:ERG[e], n:g.n, abweichungProzentpunkte:r3(g.mittel*100), z:r3(g.z), zHaelfteA:r3(a.z), zHaelfteB:r3(b.z),
+      gepr.push({ dimension:c.dim, schnitt:c.name, ergebnis:KL[e], n:g.n, abweichungProzentpunkte:r3(g.mittel*100), z:r3(g.z), zHaelfteA:r3(a.z), zHaelfteB:r3(b.z),
         bestaetigt:false, kandidaten:KANDIDATEN[c.dim]||'unbekannt' });
     }
   });
@@ -59,7 +67,7 @@ function analysieren(zeilen, lernstand, opt){
     funde:gepr.filter(function(f){ return f.bestaetigt; }), auffaelligsteNichtBestaetigt:gepr.filter(function(f){ return !f.bestaetigt; }).slice(0,10),
     hinweis:'Fund = in dieser Lage weicht die tatsaechliche Haeufigkeit systematisch von der vorhergesagten ab (beide Haelften, Bonferroni ueber alle geprueften Schnitte). Es nennt die Lage, nicht die fehlende Information; die Kandidatenliste ist ein Vorschlag aus dem Katalog.' };
 }
-module.exports={ analysieren:analysieren, KANDIDATEN:KANDIDATEN };
+module.exports={ analysieren:analysieren, dimsBauen:dimsBauen, KANDIDATEN:KANDIDATEN };
 
 if(require.main===module){
   var fs=require('fs'), path=require('path'), hier=__dirname, lies=function(p){ return JSON.parse(fs.readFileSync(p,'utf8')); };

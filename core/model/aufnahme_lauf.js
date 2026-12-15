@@ -63,9 +63,9 @@ function kontextLaden(){
   var hier=__dirname, L=require('./lauf.js'), LA=require('./lagen.js'), FM=require('./fachmodul.js').aktiv(), ident=require('../data/identity.js');
   var aliases=JSON.parse(fs.readFileSync(path.join(hier,'..','data','aliases.json'),'utf8')), modell=JSON.parse(fs.readFileSync(path.join(hier,'generated','modell.json'),'utf8')), vers=JSON.parse(fs.readFileSync(path.join(hier,'versiegelt.json'),'utf8'));
   var af=path.join(hier,'..','data','generated','aufstellung.json'), aufst=fs.existsSync(af)?JSON.parse(fs.readFileSync(af,'utf8')):null;
-  var bestand=L.bestandLaden(path.join(hier,'..','data','generated'), aliases), zeilen=FM.faelleBauen(bestand, modell.parameter, aufst).filter(function(z){ return !z.r.zusatz && z.r.datum<vers.stichtag && (z.r.rolle==='lernen'||z.r.rolle==='pruefen'); });
+  var bestand=L.bestandLaden(path.join(hier,'..','data','generated'), aliases), alle=FM.faelleBauen(bestand, modell.parameter, aufst).filter(function(z){ return !z.r.zusatz; }), zeilen=alle.filter(function(z){ return z.r.datum<vers.stichtag && (z.r.rolle==='lernen'||z.r.rolle==='pruefen'); });   /* alle: auch versiegelte und spaetere Spiele, nur fuer Zaehlungen */
   var lg=lesen(path.join(hier,'generated','lagen.json')), basis=((lg&&lg.mengen&&lg.mengen[0]&&lg.mengen[0].gewaehlt)||[]).slice();
-  return { zeilen:zeilen, basis:basis, stichtag:vers.stichtag, schluessel:schluesselFuer(zeilen, ident.aliasIndex(aliases), ident) };
+  return { zeilen:zeilen, alleZeilen:alle, basis:basis, stichtag:vers.stichtag, schluessel:schluesselFuer(zeilen, ident.aliasIndex(aliases), ident) };
 }
 module.exports={ kontextLaden:kontextLaden, lauf:lauf, dateienFinden:dateienFinden, schluesselFuer:schluesselFuer };
 if(require.main===module){

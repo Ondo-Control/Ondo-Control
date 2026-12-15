@@ -15,7 +15,7 @@
    Kein Netz, kein Schluessel, keine Uhr.
    =================================================================================== */
 var fs=require('fs'), path=require('path');
-var L=require('./lauf.js'), LA=require('./lagen.js'), FM=require('./fachmodul.js').aktiv(), NL=require('./nichtlinear.js');
+var L=require('./lauf.js'), LA=require('./lagen.js'), FM=require('./fachmodul.js').aktiv(), NL=require('./nichtlinear.js'), CH=require('./champion.js'), EX=require('./experimente.js');
 
 /* Huerde: einseitiger Test, Alpha 5 % geteilt durch die Zahl ALLER geprueften Ideen in ideen.json
    (Bonferroni, strenger als Holm; jede Vorprobe zaehlt). Je mehr Ideen, desto hoeher die Huerde. */
@@ -45,9 +45,28 @@ function teile(lernen){
   var d=lernen.map(function(z){ return z.r.datum; }).sort(), grenze=d[Math.floor(d.length*0.85)];
   return { training:lernen.filter(function(z){ return z.r.datum<grenze; }), stopp:lernen.filter(function(z){ return z.r.datum>=grenze; }), grenze:grenze };
 }
-/* Wahl der Gruppen, vorwaerts, auf EINER Spielmenge. Gibt Versuche, Wahl und Lernstand zurueck. */
-function waehle(name, lernen, pruefen, kandidaten, opt){
+/* Pruefen ueber mehrere Zeitfenster (walk-forward, Punkt 3 der Gesamtpruefung 15.12.2026): Je Fenster dienen zwoelf Monate
+   als Pruefzeit, gelernt wird nur auf Spielen DAVOR. Fenster 0 endet am Stichtag, jedes weitere liegt ein Jahr frueher.
+   Ein Merkmal bestaht nur, wenn die Huerde ueber alle Fenster zusammen genommen bestanden ist UND der Vorsprung in jedem Fenster
+   positiv ist. Die Huerde selbst bleibt unveraendert. */
+var FOLGEN_ANZAHL = 3, FOLGEN_MIN_SPIELE = 300;
+function jahrZurueck(datum){ return (Number(datum.slice(0,4))-1)+datum.slice(4); }
+function folgenBauen(zeilen, stichtag, anzahl){
+  var folgen=[], ende=stichtag, n=anzahl===undefined?FOLGEN_ANZAHL:anzahl;
+  for(var i=0;i<n;i++){
+    var start=jahrZurueck(ende);
+    var pr=zeilen.filter(function(z){ return z.r.datum>=start && z.r.datum<ende; });
+    var le=zeilen.filter(function(z){ return z.r.datum<start; });
+    if(pr.length>=FOLGEN_MIN_SPIELE && le.length>=FOLGEN_MIN_SPIELE) folgen.push({ start:start, ende:ende, lernen:le, pruefen:pr });
+    ende=start;
+  }
+  return folgen;
+}
+/* Wahl der Gruppen, vorwaerts, auf EINER Spielmenge. Gibt Versuche, Wahl und Lernstand zurueck.
+   Mit 'folgen' (aus folgenBauen) entscheidet die Pruefung ueber mehrere Zeitfenster; der berichtete Lernstand bleibt der der Einzelaufteilung. */
+function waehle(name, lernen, pruefen, kandidaten, opt, folgen, champion, heute){
   var sp=teile(lernen), tr=sp.training, stopp=sp.stopp;
+  if(folgen && folgen.length>=2) return waehleFolgen(name, lernen, pruefen, kandidaten, opt, folgen, sp, champion, heute);
   function trainiere(gr){ var m=LA.trainieren(tr, stopp, gr, opt), v=LA.verlusteAuf(m, pruefen); m.verlustPruefen=avg(v); return m; }
   var versuche=[], gewaehlt=[], aktuell=trainiere([]), basis=aktuell;
   var verluste=LA.verlusteAuf(aktuell, pruefen), stop=false;
@@ -64,12 +83,79 @@ function waehle(name, lernen, pruefen, kandidaten, opt){
     if(beste){ gewaehlt.push(beste.g); aktuell=beste.m; verluste=LA.verlusteAuf(aktuell, pruefen); }
     else stop=true;
   }
-  var l0=LA.startLernstand();
+  var l0=((opt&&opt.fachmodul)||FM).startLernstand();
   var vL0=LA.verlusteAuf(l0, pruefen), vEnde=LA.verlusteAuf(aktuell, pruefen), vgl=LA.vergleich(pruefen, vL0, vEnde);
   var kompakt=aktuell.versionen.filter(function(v,i){ return i===0 || i%25===0 || i===aktuell.versionen.length-1; });
   return {
     menge:name, spiele:{ lernen:lernen.length, training:tr.length, stopp:stopp.length, stoppAb:sp.grenze, pruefen:pruefen.length },
     versuche:versuche, gewaehlt:gewaehlt,
+    pruefen:{ altesModellK6:round(avg(vL0)), nurBasisKalibriert:round(basis.verlustPruefen), ende:round(aktuell.verlustPruefen),
+              vorsprungGegenK6:round(vgl.differenz,5), standardfehler:round(vgl.standardfehler,5), spiele:vgl.n, spieltage:vgl.spieltage },
+    lernstand:{ name:'L'+aktuell.runde, runde:aktuell.runde, pruefsumme:aktuell.pruefsumme, gruppen:aktuell.gruppen, namen:aktuell.namen,
+                standardisierung:rundeObj(aktuell.standardisierung), gewichte:aktuell.gewichte.map(function(r){ return r.map(function(x){ return round(x,5); }); }) },
+    runden:kompakt.map(function(v){ return { lernstand:v.lernstand, verlustLernen:round(v.verlustLernen), verlustPruefen:round(v.verlustPruefen), pruefsumme:v.pruefsumme }; })
+  };
+}
+
+/* Vergleich zweier Verlustlisten ueber alle Fenster (Listen sind je Fenster hintereinander gelegt). */
+function bewerteFolgen(folgen, vAlt, vNeu){
+  var alle=[]; folgen.forEach(function(f){ f.pruefen.forEach(function(z){ alle.push(z); }); });
+  var gesamt=LA.vergleich(alle, vAlt, vNeu), z=gesamt.standardfehler>0?gesamt.differenz/gesamt.standardfehler:0, off=0, je=[];
+  folgen.forEach(function(f){
+    var a=vAlt.slice(off, off+f.pruefen.length), b=vNeu.slice(off, off+f.pruefen.length); off+=f.pruefen.length;
+    var v=LA.vergleich(f.pruefen, a, b); je.push({ ab:f.start, bis:f.ende, spiele:v.n, vorsprung:round(v.differenz,5), z:round(v.standardfehler>0?v.differenz/v.standardfehler:0,2) });
+  });
+  return { z:z, gesamt:gesamt, je:je, stabil:je.every(function(x){ return x.vorsprung>0; }) };
+}
+/* Ein einzelner Kandidat (auch ein selbst gebildetes Merkmal in x) gegen die bisherige Wahl 'basis', ueber alle Fenster.
+   huerde: z-Wert, vom Aufrufer gesetzt (er zaehlt jeden Versuch mit). opt.merkmale muss den Kandidaten kennen, wenn er nicht zu LA.MERKMALE gehoert. */
+function pruefeKandidat(folgen, basis, name, opt, huerde){
+  var vA=[], vK=[];
+  folgen.forEach(function(f){
+    var s2=teile(f.lernen), mA=LA.trainieren(s2.training, s2.stopp, basis, opt), mK=LA.trainieren(s2.training, s2.stopp, basis.concat([name]), opt);
+    LA.verlusteAuf(mA, f.pruefen).forEach(function(x){ vA.push(x); }); LA.verlusteAuf(mK, f.pruefen).forEach(function(x){ vK.push(x); });
+  });
+  var b=bewerteFolgen(folgen, vA, vK);
+  return { z:round(b.z,2), vorsprung:round(b.gesamt.differenz,5), standardfehler:round(b.gesamt.standardfehler,5), fenster:b.je, stabil:b.stabil, huerde:huerde, besteHuerde:b.z>=huerde && b.stabil };
+}
+function waehleFolgen(name, lernen, pruefen, kandidaten, opt, folgen, sp, champion, heute){
+  var tr=sp.training, stopp=sp.stopp, cache={};
+  var alle=[]; folgen.forEach(function(f){ f.pruefen.forEach(function(z){ alle.push(z); }); });
+  function modellFuer(gr, i){
+    var k=gr.join(',')+'|'+i; if(cache[k]) return cache[k];
+    var f=folgen[i], s2=teile(f.lernen);
+    return (cache[k]=LA.trainieren(s2.training, s2.stopp, gr, opt));
+  }
+  function verlustAlle(gr){ var v=[]; folgen.forEach(function(f,i){ LA.verlusteAuf(modellFuer(gr,i), f.pruefen).forEach(function(x){ v.push(x); }); }); return v; }
+  function bewerte(vAlt, vNeu){ return bewerteFolgen(folgen, vAlt, vNeu); }
+  var versuche=[], gewaehlt=[], vAktuell=verlustAlle([]), stop=false;
+  while(!stop){
+    var rest=kandidaten.filter(function(g){ return gewaehlt.indexOf(g)<0; }), beste=null;
+    if(!rest.length) break;
+    rest.forEach(function(g){
+      var gr=gewaehlt.concat([g]), vNeu=verlustAlle(gr), b=bewerte(vAktuell, vNeu), besteht=b.z>=HUERDE && b.stabil;
+      versuche.push({ menge:name, schritt:gewaehlt.length+1, gruppe:g, zu:gewaehlt.slice(), pruefart:'walk-forward', fenster:b.je,
+                      vorsprung:round(b.gesamt.differenz,5), standardfehler:round(b.gesamt.standardfehler,5), z:round(b.z,2), stabil:b.stabil, besteHuerde:besteht });
+      if(besteht && (!beste || b.z>beste.z)) beste={ g:g, z:b.z, v:vNeu };
+    });
+    if(beste){ gewaehlt.push(beste.g); vAktuell=beste.v; } else stop=true;
+  }
+  /* Champion und Challenger (champion.js): die Wahl von heute ist der Challenger; getippt wird mit dem Champion */
+  var kandidatWahl=gewaehlt.slice();
+  var ent=CH.entscheide(champion||null, kandidatWahl, {
+    kandidatGegenChampion:function(){ var b=bewerte(verlustAlle(champion.gruppen), verlustAlle(kandidatWahl)); return { z:b.z, stabil:b.stabil }; },
+    championGegenBasis:function(){ var b=bewerte(verlustAlle([]), verlustAlle(champion.gruppen)); return { z:b.z, stabil:b.stabil }; }
+  }, HUERDE, heute||null);
+  gewaehlt=ent.champion.gruppen.slice();
+  /* Berichtsteil wie bei der Einzelaufteilung: Lernstand der gewaehlten Gruppen, Pruefsaisons wie bisher */
+  var l0=((opt&&opt.fachmodul)||FM).startLernstand(), aktuell=LA.trainieren(tr, stopp, gewaehlt, opt), basis=LA.trainieren(tr, stopp, [], opt);
+  aktuell.verlustPruefen=avg(LA.verlusteAuf(aktuell, pruefen)); basis.verlustPruefen=avg(LA.verlusteAuf(basis, pruefen));
+  var vL0=LA.verlusteAuf(l0, pruefen), vEnde=LA.verlusteAuf(aktuell, pruefen), vgl=LA.vergleich(pruefen, vL0, vEnde);
+  var kompakt=aktuell.versionen.filter(function(v,i){ return i===0 || i%25===0 || i===aktuell.versionen.length-1; });
+  return {
+    menge:name, pruefart:'walk-forward', fenster:folgen.map(function(f){ return { ab:f.start, bis:f.ende, lernen:f.lernen.length, pruefen:f.pruefen.length }; }),
+    spiele:{ lernen:lernen.length, training:tr.length, stopp:stopp.length, stoppAb:sp.grenze, pruefen:pruefen.length },
+    versuche:versuche, gewaehlt:gewaehlt, challenger:kandidatWahl, champion:ent,
     pruefen:{ altesModellK6:round(avg(vL0)), nurBasisKalibriert:round(basis.verlustPruefen), ende:round(aktuell.verlustPruefen),
               vorsprungGegenK6:round(vgl.differenz,5), standardfehler:round(vgl.standardfehler,5), spiele:vgl.n, spieltage:vgl.spieltage },
     lernstand:{ name:'L'+aktuell.runde, runde:aktuell.runde, pruefsumme:aktuell.pruefsumme, gruppen:aktuell.gruppen, namen:aktuell.namen,
@@ -92,21 +178,23 @@ function nichtlinear(name, lernen, pruefen, kandidaten, gewaehlt, opt){
 /* Zwei Mengen: 'alle' = alle Spiele mit den sechs Ergebnis-Gruppen; 'mitAufstellung' = nur Spiele, zu denen
    Aufstellungsdaten vorliegen, mit den sechs Gruppen plus 'aufst'. Spiele ohne Aufstellungsdaten fallen
    spaeter auf den Lernstand der Menge 'alle' zurueck. */
-function lauf(bestand, par, stichtag, opt, aufst){
+function lauf(bestand, par, stichtag, opt, aufst, champions, heute){
   opt=opt||TRAINING;
   var zeilen=FM.faelleBauen(bestand, par, aufst);
   var lernen=zeilen.filter(function(z){ return z.r.rolle==='lernen' && !z.r.zusatz && z.r.datum<stichtag; });
   var pruefen=zeilen.filter(function(z){ return z.r.rolle==='pruefen' && !z.r.zusatz && z.r.datum<stichtag; });
   sperre([lernen, pruefen], stichtag);
-  var mengen=[ waehle('alle', lernen, pruefen, FM.gruppen, opt) ];
+  var pool=zeilen.filter(function(z){ return (z.r.rolle==='lernen'||z.r.rolle==='pruefen') && !z.r.zusatz && z.r.datum<stichtag; });
+  var folgenAlle=folgenBauen(pool, stichtag), folgenAufst=folgenBauen(pool.filter(function(z){ return z.mitAufst; }), stichtag);
+  var mengen=[ waehle('alle', lernen, pruefen, FM.gruppen, opt, folgenAlle, champions&&champions.alle, heute) ];
   mengen[0].nichtlinear=nichtlinear('alle', lernen, pruefen, FM.gruppen, mengen[0].gewaehlt, opt);
   if(aufst){
     var la=lernen.filter(function(z){ return z.mitAufst; }), pa=pruefen.filter(function(z){ return z.mitAufst; });
-    if(la.length && pa.length){ var ma=waehle('mitAufstellung', la, pa, FM.gruppenMitZusatz, opt); ma.nichtlinear=nichtlinear('mitAufstellung', la, pa, FM.gruppenMitZusatz, ma.gewaehlt, opt); mengen.push(ma); }
+    if(la.length && pa.length){ var ma=waehle('mitAufstellung', la, pa, FM.gruppenMitZusatz, opt, folgenAufst, champions&&champions.mitAufstellung, heute); ma.nichtlinear=nichtlinear('mitAufstellung', la, pa, FM.gruppenMitZusatz, ma.gewaehlt, opt); mengen.push(ma); }
   }
   var versuche=[]; mengen.forEach(function(m){ m.versuche.forEach(function(v){ versuche.push(v); }); });
   return { schema:2, stichtag:stichtag, huerde:HUERDE, zaehlerVersuche:versuche.length, mengen:mengen,
-           regeln:{ lernenAuf:'Rolle lernen, vor Stichtag', waehlenAuf:'Rolle pruefen, vor Stichtag', versiegelt:'alle Spiele ab Stichtag, Holdout-Saisons ebenfalls nicht angesehen' } };
+           regeln:{ lernenAuf:'Rolle lernen, vor Stichtag', waehlenAuf:'walk-forward: '+FOLGEN_ANZAHL+' Zeitfenster zu je zwoelf Monaten vor dem Stichtag, je Fenster nur auf Spielen davor gelernt; Huerde ueber alle Fenster, Vorsprung in jedem Fenster positiv', versiegelt:'alle Spiele ab Stichtag, Holdout-Saisons ebenfalls nicht angesehen' } };
 }
 function avg(a){ var s=0; a.forEach(function(x){ s+=x; }); return s/a.length; }
 function round(x,n){ var f=Math.pow(10,n===undefined?4:n); return Math.round(x*f)/f; }
@@ -121,7 +209,7 @@ function holdoutFreigabe(vers, kennung, pruefsumme){
   if(b.pruefsumme!==pruefsumme) return { ok:false, grund:'Lernstand hat sich seit dem protokollierten Blick geaendert (Pruefsumme '+pruefsumme+' statt '+b.pruefsumme+')' };
   return { ok:true };
 }
-module.exports={ holdoutFreigabe:holdoutFreigabe, teile:teile, zFuer:zFuer, anzahlIdeen:anzahlIdeen, lauf:lauf, waehle:waehle, sperre:sperre, HUERDE:HUERDE, TRAINING:TRAINING, TRAINING_NL:TRAINING_NL };
+module.exports={ pruefeKandidat:pruefeKandidat, bewerteFolgen:bewerteFolgen, folgenBauen:folgenBauen, FOLGEN_ANZAHL:FOLGEN_ANZAHL, holdoutFreigabe:holdoutFreigabe, teile:teile, zFuer:zFuer, anzahlIdeen:anzahlIdeen, lauf:lauf, waehle:waehle, sperre:sperre, HUERDE:HUERDE, TRAINING:TRAINING, TRAINING_NL:TRAINING_NL };
 
 if(require.main===module){
   var hier=__dirname, nurPruefen=process.argv.indexOf('--nur-pruefen')>=0;
@@ -131,15 +219,22 @@ if(require.main===module){
   var af=path.join(hier,'..','data','generated','aufstellung.json');
   var aufst=fs.existsSync(af)?JSON.parse(fs.readFileSync(af,'utf8')):null;
   var bestand=L.bestandLaden(path.join(hier,'..','data','generated'), aliases);
-  var t0=Date.now(), e=lauf(bestand, modell.parameter, vers.stichtag, TRAINING, aufst);
+  var cf=path.join(hier,'generated','champion.json'), xf=path.join(hier,'generated','experimente.json');
+  var alteChamp=fs.existsSync(cf)?JSON.parse(fs.readFileSync(cf,'utf8')).mengen:null;
+  var t0=Date.now(), e=lauf(bestand, modell.parameter, vers.stichtag, TRAINING, aufst, alteChamp, bestand.heute);
   console.log('Stichtag '+e.stichtag+' · '+Math.round((Date.now()-t0)/1000)+' s · Versuche gesamt '+e.zaehlerVersuche);
   e.mengen.forEach(function(m){
     console.log('Menge '+m.menge+': Lernspiele '+m.spiele.lernen+' · Pruefspiele '+m.spiele.pruefen+' · gewaehlt: '+(m.gewaehlt.join(', ')||'keine'));
     console.log('  Log-Loss Pruefsaisons: altes Modell K6 '+m.pruefen.altesModellK6+' · Ende '+m.pruefen.ende+' · Vorsprung gegen K6 '+m.pruefen.vorsprungGegenK6+' (SE '+m.pruefen.standardfehler+')');
     if(m.nichtlinear){ var n=m.nichtlinear; console.log('  Nichtlinear '+n.versuch+': linear '+n.verlustPruefenLinear+' · Netz '+n.verlustPruefenNichtlinear+' · Vorsprung '+n.vorsprung+' (SE '+n.standardfehler+') z='+n.z+(n.besteHuerde?'  <- Huerde bestanden':'  (Huerde nicht bestanden)')); }
-    m.versuche.forEach(function(v){ console.log('  Schritt '+v.schritt+' '+v.gruppe.padEnd(8)+' z='+v.z+(v.besteHuerde?'  <- Huerde bestanden':'')); });
+    m.versuche.forEach(function(v){ console.log('  Schritt '+v.schritt+' '+v.gruppe.padEnd(8)+' z='+v.z+(v.fenster?' ['+v.fenster.map(function(f){ return f.z; }).join('/')+']':'')+(v.besteHuerde?'  <- Huerde bestanden':'')); });
   });
   if(nurPruefen){ console.log('Nur geprueft, nichts geschrieben.'); process.exit(0); }
+  var neueChamp={}; e.mengen.forEach(function(m){ if(m.champion) neueChamp[m.menge]=m.champion.champion; });
+  fs.writeFileSync(cf, JSON.stringify({ schema:1, hinweis:'Champion = Merkmalswahl, mit der der Core tippt (champion.js). Ersetzt wird er nur nach fester Regel.', mengen:neueChamp },null,1)+'\n');
+  var reg=EX.ergaenzen(fs.existsSync(xf)?JSON.parse(fs.readFileSync(xf,'utf8')):null, EX.ausLagen(e), bestand.heute);
+  fs.writeFileSync(xf, JSON.stringify(reg.register,null,1)+'\n');
+  console.log('Experimentregister: '+reg.neu+' neu, '+reg.wiederholt+' wiederholt, gesamt '+reg.register.eintraege.length+'. Champion: '+e.mengen.map(function(m){ return m.menge+' '+(m.champion?m.champion.aktion:'-')+' ['+m.gewaehlt.join(',')+']'; }).join(' · '));
   fs.writeFileSync(path.join(hier,'generated','lagen.json'), JSON.stringify(e,null,1)+'\n');
   console.log('lagen.json geschrieben.');
 }
