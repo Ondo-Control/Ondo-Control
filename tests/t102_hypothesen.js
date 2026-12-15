@@ -37,4 +37,13 @@ u.pruef('zweiter Lauf: die Hypothesen sind bekannt, die Huerde fuer neue steigt 
 u.block('Gegenprobe: Lage wirkt nicht');
 var B=HL.lauf({ zeilen:welt(32,false), basis:[], stichtag:'2023-01-01' }, luecken, null, '2026-12-15');
 u.pruef('die Hypothese besteht NICHT, wenn es in der Lage nichts zu lernen gibt (z '+B.ergebnisse[0].r.z+')', !B.ergebnisse[0].r.besteHuerde && B.eintraege[0].entscheidung==='abgelehnt');
+
+u.block('Uebertragbarkeit: eine Lage ohne Vergleichsfaelle ist nicht pruefbar (Beanstandung ChatGPT 15.12.)');
+var lueckeSaison={ auffaelligsteNichtBestaetigt:[ { dimension:'saison', schnitt:'Saison 2022', ergebnis:'Remis', n:900, abweichungProzentpunkte:-4, z:-5 } ] };
+var C=HL.lauf({ zeilen:welt(33,false), basis:[], stichtag:'2023-01-01' }, lueckeSaison, null, '2026-12-15');
+u.pruef('die Saison, die es im Lernteil nicht gibt, wird nicht geprueft ('+(C.ergebnisse[0]&&C.ergebnisse[0].grund)+')', C.ergebnisse.length===1 && !C.ergebnisse[0].r && /nicht pruefbar/.test(C.ergebnisse[0].grund||''));
+u.pruef('sie steht als "nicht pruefbar" im Register, nicht als abgelehnt', C.eintraege.length===1 && C.eintraege[0].entscheidung==='nicht pruefbar' && C.eintraege[0].z===null);
+var regC=EX.ergaenzen(null, C.eintraege, '2026-12-15').register;
+u.pruef('sie wird nicht noch einmal gebildet, kostet aber keinen Platz in der Huerde', HY.bilden(lueckeSaison, regC).length===0 && HY.bisherGeprueft(regC)===0);
+u.pruef('Gegenprobe: die echte Lage (dElo) bleibt pruefbar', A.ergebnisse[0].r && !/nicht pruefbar/.test(A.ergebnisse[0].grund||''));
 process.exit(u.bilanz()?1:0);
