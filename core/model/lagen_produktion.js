@@ -17,10 +17,10 @@ function produktion(zeilen, lagen, heute, opt){
   lagen.mengen.forEach(function(m){
     var gr=m.gewaehlt, menge=m.menge==='mitAufstellung'?alle.filter(function(z){ return z.mitAufst; }):alle;
     if(!menge.length) return;
-    var sp=LL.teile(menge), mod=LA.trainieren(sp.training, sp.stopp, gr, opt||LL.TRAINING);
+    var sp=LL.teile(menge), mod=LA.trainieren(sp.training, sp.stopp, gr, opt||LL.TRAINING_PRODUKTION);
     var nlm=null;
     if(m.nichtlinear && m.nichtlinear.uebernommen){      /* nur bei bestandener Huerde im Messpfad */
-      var voll=LA.trainieren(sp.training, sp.stopp, m.nichtlinear.gruppen, opt||LL.TRAINING), nl=NL.trainieren(sp.training, sp.stopp, voll.namen, voll.standardisierung, LL.TRAINING_NL);
+      var voll=LA.trainieren(sp.training, sp.stopp, m.nichtlinear.gruppen, opt||LL.TRAINING_PRODUKTION), nl=NL.trainieren(sp.training, sp.stopp, voll.namen, voll.standardisierung, LL.TRAINING_NL);
       nlm={ namen:nl.namen, standardisierung:nl.standardisierung, netz:nl.netz, runde:nl.runde, pruefsumme:NL.pruefsumme(nl.netz) };
     }
     ergebnis.push({ nichtlinear:nlm, menge:m.menge, gruppen:gr, trainingsspiele:menge.length, bis:heute,

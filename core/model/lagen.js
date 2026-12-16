@@ -349,7 +349,7 @@ function trainieren(lernen, pruefen, gruppen, opt){
     var vl=verlust(w,dl), vp=verlust(w,dp);
     versionen.push({ runde:r, lernstand:'L'+r, verlustLernen:vl, verlustPruefen:vp, pruefsumme:pruefsumme(w) });
     if(!beste || vp<beste.vp-1e-7){ beste={ vp:vp, vl:vl, runde:r, w:w.map(function(x){return x.slice();}) }; ohneBesserung=0; }
-    else if(++ohneBesserung>=opt.geduld) break;
+    else if(++ohneBesserung>=opt.geduld && r>=(opt.minRunden||0)) break;   /* minRunden: Geduld zaehlt erst danach (nur Produktion) */
     var rr=runde(w, dl, { schritt:schritt, bremse:opt.bremse, anker:anker }); w=rr.w; schritt=rr.schritt;
   }
   return { gruppen:gruppen, namen:namen, standardisierung:st, gewichte:beste.w, runde:beste.runde,

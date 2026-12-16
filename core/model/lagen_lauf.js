@@ -31,6 +31,8 @@ var HUERDE = Math.round(zFuer(0.05/anzahlIdeen(__dirname))*100)/100;
 /* Huerde der laufenden Betrachtung (budget.js): Betrachtung 1 = HUERDE, jede weitere hoeher. Nie niedriger. */
 var huerdeJetzt = HUERDE;
 var TRAINING = { maxRunden:400, geduld:15, lernrate:1, bremse:0.0001 };
+/* Produktionspfad: die ersten Runden springen (Schritt 1), die Geduld von 15 stoppte dort bei Runde 0 und das gewaehlte Merkmal blieb ohne Wirkung (Befund 16.12.2026, echter Lauf). Messpfad bleibt unveraendert. */
+var TRAINING_PRODUKTION = Object.assign({}, TRAINING, { minRunden:100 });
 var TRAINING_NL = { maxRunden:300, geduld:20, lernrate:0.02, bremse:0.0001, versteckt:16 };
 
 function sperre(zeilenListen, stichtag){
@@ -221,7 +223,7 @@ function holdoutFreigabe(vers, kennung, pruefsumme){
   if(b.pruefsumme!==pruefsumme) return { ok:false, grund:'Lernstand hat sich seit dem protokollierten Blick geaendert (Pruefsumme '+pruefsumme+' statt '+b.pruefsumme+')' };
   return { ok:true };
 }
-module.exports={ pruefeKandidat:pruefeKandidat, bewerteFolgen:bewerteFolgen, folgenBauen:folgenBauen, FOLGEN_ANZAHL:FOLGEN_ANZAHL, holdoutFreigabe:holdoutFreigabe, teile:teile, zFuer:zFuer, anzahlIdeen:anzahlIdeen, lauf:lauf, waehle:waehle, sperre:sperre, HUERDE:HUERDE, TRAINING:TRAINING, TRAINING_NL:TRAINING_NL };
+module.exports={ pruefeKandidat:pruefeKandidat, bewerteFolgen:bewerteFolgen, folgenBauen:folgenBauen, FOLGEN_ANZAHL:FOLGEN_ANZAHL, holdoutFreigabe:holdoutFreigabe, teile:teile, zFuer:zFuer, anzahlIdeen:anzahlIdeen, lauf:lauf, waehle:waehle, sperre:sperre, HUERDE:HUERDE, TRAINING:TRAINING, TRAINING_PRODUKTION:TRAINING_PRODUKTION, TRAINING_NL:TRAINING_NL };
 
 if(require.main===module){
   var hier=__dirname, nurPruefen=process.argv.indexOf('--nur-pruefen')>=0;
