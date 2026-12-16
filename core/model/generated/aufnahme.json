@@ -26,7 +26,7 @@
     },
     {
      "datei": "first_clubs.csv",
-     "grund": "Download fehlgeschlagen: HTTP 504"
+     "grund": "Spalten fuer Datum, Heim und Gast nicht erkannt"
     }
    ]
   },
@@ -40,8 +40,8 @@
  ],
  "angenommen": 0,
  "abgelehnt": 0,
- "verworfeneQuellen": 4,
- "fehlerSumme": 1,
- "versucheGesamt": 4,
- "text": "Ich habe 4 Datenquelle(n) angesehen: 0 Merkmal(e) uebernommen, 0 geprueft und verworfen, 4 Quelle(n) ohne passende Daten. 1 Abruf(e) ausgefallen."
+ "verworfeneQuellen": 5,
+ "fehlerSumme": 0,
+ "versucheGesamt": 6,
+ "text": "Ich habe 4 Datenquelle(n) angesehen: 0 Merkmal(e) uebernommen, 0 geprueft und verworfen, 5 Quelle(n) ohne passende Daten."
 }

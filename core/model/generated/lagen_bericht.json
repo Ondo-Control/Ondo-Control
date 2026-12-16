@@ -3,19 +3,19 @@
  "stichtag": "2026-08-01",
  "gruppen": [],
  "lernstand": "L11",
- "pruefsumme": "05d55cca",
+ "pruefsumme": "621478bb",
  "versuchteIdeen": 192,
  "huerdeAuswahl": 3.47,
  "A_entwicklung": {
   "was": "Pruefsaisons, Spiele mit Aufstellungsdaten; nach Sichtung gewaehlt, Auswahl-Optimismus moeglich",
   "spiele": 2056,
-  "vorsprung": -0.00139,
-  "standardfehlerSpieltag": 0.00071,
+  "vorsprung": -0.00141,
+  "standardfehlerSpieltag": 0.00072,
   "blockbootstrap": {
-   "mittel": -0.00139,
+   "mittel": -0.00141,
    "bereich95": [
-    -0.00264,
-    0.00001
+    -0.00266,
+    0.00002
    ],
    "pEinseitig": 0.9745,
    "wochenBloecke": 39,
@@ -24,7 +24,7 @@
  },
  "B_retrospektiv": {
   "was": "Holdout NICHT neu gerechnet",
-  "stand": "Lernstand hat sich seit dem protokollierten Blick geaendert (Pruefsumme 05d55cca statt af6fa60d). Es gilt der protokollierte Blick in versiegelt.json; ein neuer Blick waere ein weiterer Test auf schon gesehenen Spielen."
+  "stand": "Lernstand hat sich seit dem protokollierten Blick geaendert (Pruefsumme 621478bb statt af6fa60d). Es gilt der protokollierte Blick in versiegelt.json; ein neuer Blick waere ein weiterer Test auf schon gesehenen Spielen."
  },
  "C_prospektiv": {
   "was": "handelbare Vorab-Validierung",

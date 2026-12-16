@@ -16,13 +16,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -0.99,
-     "vorsprung": -0.00032,
+     "z": -0.86,
+     "vorsprung": -0.00026,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -0.03,
-     "vorsprung": -0.00002,
+     "z": 0.01,
+     "vorsprung": 0,
      "besteHuerde": false
     }
    },
@@ -42,13 +42,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -1.54,
-     "vorsprung": -0.00019,
+     "z": -1.15,
+     "vorsprung": -0.00013,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -0.98,
-     "vorsprung": -0.00027,
+     "z": -1.05,
+     "vorsprung": -0.00029,
      "besteHuerde": false
     }
    },
@@ -64,7 +64,7 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -1.53,
+     "z": -1.59,
      "vorsprung": -0.00007,
      "besteHuerde": false
     },
@@ -86,8 +86,8 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": 1.55,
-     "vorsprung": 0.00024,
+     "z": 1.9,
+     "vorsprung": 0.00028,
      "besteHuerde": false
     },
     "mitAufstellung": {
@@ -109,13 +109,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": 3.06,
-     "vorsprung": 0.0012,
+     "z": 3.08,
+     "vorsprung": 0.00124,
      "besteHuerde": false
     },
     "mitAufstellung": {
      "z": 2.37,
-     "vorsprung": 0.00185,
+     "vorsprung": 0.00182,
      "besteHuerde": false
     }
    },
@@ -131,13 +131,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": 1.56,
-     "vorsprung": 0.00027,
+     "z": 1.86,
+     "vorsprung": 0.00031,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -0.51,
-     "vorsprung": -0.00037,
+     "z": -0.53,
+     "vorsprung": -0.00038,
      "besteHuerde": false
     }
    },
@@ -153,12 +153,12 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -0.7,
-     "vorsprung": -0.00017,
+     "z": -0.46,
+     "vorsprung": -0.00011,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -0.74,
+     "z": -0.73,
      "vorsprung": -0.00025,
      "besteHuerde": false
     }
@@ -176,13 +176,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -0.73,
-     "vorsprung": -0.00016,
+     "z": -0.58,
+     "vorsprung": -0.00012,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -2.39,
-     "vorsprung": -0.00146,
+     "z": -2.41,
+     "vorsprung": -0.00147,
      "besteHuerde": false
     }
    },
@@ -200,13 +200,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -0.71,
-     "vorsprung": -0.0002,
+     "z": -0.51,
+     "vorsprung": -0.00015,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": 0.22,
-     "vorsprung": 0.00015,
+     "z": 0.05,
+     "vorsprung": 0.00003,
      "besteHuerde": false
     }
    },
@@ -223,13 +223,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": 0.58,
-     "vorsprung": 0.00016,
+     "z": 0.75,
+     "vorsprung": 0.00021,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": 0.03,
-     "vorsprung": 0.00002,
+     "z": 0.02,
+     "vorsprung": 0.00001,
      "besteHuerde": false
     }
    },
@@ -245,13 +245,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -1.22,
-     "vorsprung": -0.00029,
+     "z": -1.14,
+     "vorsprung": -0.00025,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -0.69,
-     "vorsprung": -0.0003,
+     "z": -0.64,
+     "vorsprung": -0.00028,
      "besteHuerde": false
     }
    },
@@ -267,13 +267,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -0.33,
-     "vorsprung": -0.00012,
+     "z": -0.23,
+     "vorsprung": -0.00008,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -2.03,
-     "vorsprung": -0.0013,
+     "z": -2.04,
+     "vorsprung": -0.00131,
      "besteHuerde": false
     }
    },
@@ -293,13 +293,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": 2.14,
-     "vorsprung": 0.00092,
+     "z": 2.25,
+     "vorsprung": 0.00096,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -0.07,
-     "vorsprung": -0.00005,
+     "z": -0.1,
+     "vorsprung": -0.00007,
      "besteHuerde": false
     }
    },
@@ -317,12 +317,12 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": 0.84,
-     "vorsprung": 0.0002,
+     "z": 1.14,
+     "vorsprung": 0.00025,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -1.01,
+     "z": -0.99,
      "vorsprung": -0.00031,
      "besteHuerde": false
     }
@@ -339,13 +339,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -1.35,
+     "z": -1.42,
      "vorsprung": -0.00011,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -1.4,
-     "vorsprung": -0.00051,
+     "z": -1.41,
+     "vorsprung": -0.00052,
      "besteHuerde": false
     }
    },
@@ -363,13 +363,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -0.37,
-     "vorsprung": -0.00008,
+     "z": -0.16,
+     "vorsprung": -0.00003,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": 0,
-     "vorsprung": 0,
+     "z": 0.02,
+     "vorsprung": 0.00001,
      "besteHuerde": false
     }
    },
@@ -387,13 +387,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -0.2,
-     "vorsprung": -0.00007,
+     "z": -0.05,
+     "vorsprung": -0.00002,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -0.16,
-     "vorsprung": -0.0001,
+     "z": -0.17,
+     "vorsprung": -0.00011,
      "besteHuerde": false
     }
    },
@@ -415,8 +415,8 @@
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -1.02,
-     "vorsprung": -0.00096,
+     "z": -1.01,
+     "vorsprung": -0.00095,
      "besteHuerde": false
     }
    },
@@ -434,13 +434,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -1.19,
-     "vorsprung": -0.00029,
+     "z": -1.06,
+     "vorsprung": -0.00026,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": 0.01,
-     "vorsprung": 0.00001,
+     "z": 0.04,
+     "vorsprung": 0.00002,
      "besteHuerde": false
     }
    },
@@ -457,13 +457,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": 1.38,
-     "vorsprung": 0.0004,
+     "z": 1.5,
+     "vorsprung": 0.00044,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": 0.9,
-     "vorsprung": 0.00029,
+     "z": -0.41,
+     "vorsprung": -0.00008,
      "besteHuerde": false
     }
    },
@@ -481,7 +481,7 @@
    "messung": {
     "mitAufstellung": {
      "z": 2.18,
-     "vorsprung": 0.005,
+     "vorsprung": 0.00497,
      "besteHuerde": false
     }
    },

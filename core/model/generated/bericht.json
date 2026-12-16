@@ -89,7 +89,7 @@
      "n": 1617,
      "logLossModell": 0.6713,
      "logLossGrundquote": 0.687,
-     "brierModell": 0.4791,
+     "brierModell": 0.4792,
      "brierGrundquote": 0.4939
     },
     "btts": {
@@ -105,7 +105,7 @@
      "n": 1617,
      "spieltage": 536,
      "differenz": 0.0597,
-     "unten": 0.0439,
+     "unten": 0.044,
      "oben": 0.076
     },
     "tore": {
@@ -119,14 +119,14 @@
      "n": 1617,
      "spieltage": 536,
      "differenz": 0.0083,
-     "unten": 0.0012,
+     "unten": 0.0011,
      "oben": 0.0155
     }
    },
    "wieInDerApp": {
     "aussagen": 4851,
     "trefferquote": 54.8,
-    "brier": 0.2397,
+    "brier": 0.2398,
     "kalibrierung": [
      {
       "von": 0,
@@ -138,14 +138,14 @@
      {
       "von": 50,
       "bis": 60,
-      "n": 2575,
-      "behauptet": 54.6,
+      "n": 2574,
+      "behauptet": 54.5,
       "eingetroffen": 53.4
      },
      {
       "von": 60,
       "bis": 70,
-      "n": 1097,
+      "n": 1098,
       "behauptet": 64,
       "eingetroffen": 63.2
      },
@@ -318,14 +318,14 @@
      {
       "von": 50,
       "bis": 60,
-      "n": 4619,
+      "n": 4618,
       "behauptet": 54.5,
       "eingetroffen": 52.5
      },
      {
       "von": 60,
       "bis": 70,
-      "n": 1608,
+      "n": 1609,
       "behauptet": 63.8,
       "eingetroffen": 61.5
      },
@@ -362,7 +362,7 @@
       "n": 1617,
       "logLossModell": 0.6713,
       "logLossGrundquote": 0.687,
-      "brierModell": 0.4791,
+      "brierModell": 0.4792,
       "brierGrundquote": 0.4939
      },
      "btts": {
@@ -378,7 +378,7 @@
       "n": 1617,
       "spieltage": 536,
       "differenz": 0.0597,
-      "unten": 0.0439,
+      "unten": 0.044,
       "oben": 0.076
      },
      "tore": {
@@ -392,14 +392,14 @@
       "n": 1617,
       "spieltage": 536,
       "differenz": 0.0083,
-      "unten": 0.0012,
+      "unten": 0.0011,
       "oben": 0.0155
      }
     },
     "wieInDerApp": {
      "aussagen": 4851,
      "trefferquote": 54.8,
-     "brier": 0.2397,
+     "brier": 0.2398,
      "kalibrierung": [
       {
        "von": 0,
@@ -411,14 +411,14 @@
       {
        "von": 50,
        "bis": 60,
-       "n": 2575,
-       "behauptet": 54.6,
+       "n": 2574,
+       "behauptet": 54.5,
        "eingetroffen": 53.4
       },
       {
        "von": 60,
        "bis": 70,
-       "n": 1097,
+       "n": 1098,
        "behauptet": 64,
        "eingetroffen": 63.2
       },
@@ -492,7 +492,7 @@
     "markt": "1X2",
     "spiele": 1617,
     "differenz": 0.0597,
-    "unten": 0.0439,
+    "unten": 0.044,
     "oben": 0.076,
     "urteil": "belegt"
    },
@@ -508,7 +508,7 @@
     "markt": "Beide treffen",
     "spiele": 1617,
     "differenz": 0.0083,
-    "unten": 0.0012,
+    "unten": 0.0011,
     "oben": 0.0155,
     "urteil": "belegt"
    }
