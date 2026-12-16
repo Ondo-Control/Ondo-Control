@@ -1,0 +1,75 @@
+{
+ "schema": 1,
+ "stand": "2026-12-16",
+ "hinweis": "Hypothesen aus den eigenen Fehlern (Fehleranalyse), nicht unter den festen Ideen. Jede zaehlt in der Huerde mit. Bestehen heisst: Kandidat fuer Champion/Challenger, keine Uebernahme.",
+ "feste_ideen": 192,
+ "bisherGeprueft": 2,
+ "neu": [
+  {
+   "hypothese": "saison|Saison 2025-26|Remis",
+   "grund": "nicht pruefbar: Lage in nur 0 von 3 Fenstern vertreten"
+  },
+  {
+   "hypothese": "dSerieS|dSerieS Stufe 3/5|Remis",
+   "text": "In der Lage \"dSerieS Stufe 3/5\" weicht Remis um -4.885 Prozentpunkte von der Vorhersage ab; dem Modell fehlt dort etwas.",
+   "z": -0.48,
+   "huerde": 3.47,
+   "stabil": false,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00017,
+     "z": -1.52
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0,
+     "z": 0.03
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00006,
+     "z": 0.78
+    }
+   ],
+   "ergebnis": "abgelehnt"
+  },
+  {
+   "hypothese": "dGd10|dGd10 Stufe 3/5|Remis",
+   "text": "In der Lage \"dGd10 Stufe 3/5\" weicht Remis um -5.621 Prozentpunkte von der Vorhersage ab; dem Modell fehlt dort etwas.",
+   "z": -1.56,
+   "huerde": 3.47,
+   "stabil": false,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00019,
+     "z": -1.42
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00001,
+     "z": -0.11
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00025,
+     "z": -1.78
+    }
+   ],
+   "ergebnis": "abgelehnt"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "schema": 1,
+ "hinweis": "Champion = Merkmalswahl, mit der der Core tippt (champion.js). Ersetzt wird er nur nach fester Regel.",
+ "mengen": {
+  "alle": {
+   "gruppen": [
+    "staerke"
+   ],
+   "seit": "2026-12-14"
+  },
+  "mitAufstellung": {
+   "gruppen": [
+    "aufst"
+   ],
+   "seit": "2026-12-14"
+  }
+ }
+}

@@ -1,33 +1,33 @@
 {
  "schema": 1,
  "status": "ok",
- "versuche": 41,
+ "versuche": 80,
  "ideen": 192,
  "alpha": 0.05,
- "ebhAnnahmen": 0,
- "bonferroniAnnahmen": 0,
+ "ebhAnnahmen": 1,
+ "bonferroniAnnahmen": 3,
  "staerksteE": [
+  {
+   "menge": "mitAufstellung",
+   "gruppe": "aufst",
+   "schritt": 1,
+   "z": 6.2,
+   "e": 29697.19
+  },
   {
    "menge": "alle",
    "gruppe": "staerke",
    "schritt": 1,
-   "z": 3.08,
-   "e": 15.54
+   "z": 5.27,
+   "e": 1912.49
   },
   {
    "menge": "mitAufstellung",
    "gruppe": "staerke",
    "schritt": 1,
-   "z": 2.37,
-   "e": 5.3
-  },
-  {
-   "menge": "alle",
-   "gruppe": "motiv",
-   "schritt": 1,
-   "z": 2.25,
-   "e": 4.52
+   "z": 4.82,
+   "e": 589.77
   }
  ],
- "text": "Zur Gegenprobe der Huerde: Bei 41 Versuchen und 192 Ideen nimmt das e-Wert-Verfahren (e-BH, FDR 5 %) 0 an, meine Huerde (z 3.47) 0. Das ist nur ein zweiter Bericht; entscheidend bleibt die Huerde."
+ "text": "Zur Gegenprobe der Huerde: Bei 80 Versuchen und 192 Ideen nimmt das e-Wert-Verfahren (e-BH, FDR 5 %) 1 an, meine Huerde (z 3.47) 3. Das ist nur ein zweiter Bericht; entscheidend bleibt die Huerde."
 }

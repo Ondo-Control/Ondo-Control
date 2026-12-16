@@ -28,19 +28,11 @@
    ]
   },
   {
-   "spur": "markt-recht",
-   "schnitt": "Widerspruch Core gegen Markt",
-   "wert": "Quartil 1",
-   "klasse": "Auswaertssieg",
-   "spiele": 141,
-   "suchwoerter": null
-  },
-  {
-   "spur": "verdacht-core",
-   "schnitt": "Heimsieg Widerspruch-Stufe 5/5",
-   "wert": "Auswaertssieg",
-   "klasse": "Auswaertssieg",
-   "spiele": 113,
+   "spur": "gesamt",
+   "schnitt": "Gesamt",
+   "wert": "alle Spiele",
+   "klasse": "alle",
+   "spiele": 0,
    "suchwoerter": null
   }
  ],
@@ -116,8 +108,8 @@
    "felder": []
   },
   {
-   "name": "French indirectly named entities",
-   "quelle": "https://zenodo.org/records/5158253",
+   "name": "Carbon ledgers and the metrics of just transition in South Asia, 1990–2024",
+   "quelle": "https://zenodo.org/records/20287457",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -226,8 +218,8 @@
    "felder": []
   },
   {
-   "name": "ANALYSIS OF THE TECHNICAL, TACTICAL AND PHYSICAL PERFORMANCE CHARACTERISTICS OF THE FRANCE NATIONAL FOOTBALL TEAM",
-   "quelle": "https://zenodo.org/records/21337969",
+   "name": "THE EFFECTIVENESS OF MODERN TRAINING METHODS IN DEVELOPING THE PHYSICAL FITNESS OF YOUNG FOOTBALLERS",
+   "quelle": "https://zenodo.org/records/21382969",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -237,8 +229,8 @@
    "felder": []
   },
   {
-   "name": "THE EFFECTIVENESS OF MODERN TRAINING METHODS IN DEVELOPING THE PHYSICAL FITNESS OF YOUNG FOOTBALLERS",
-   "quelle": "https://zenodo.org/records/21382969",
+   "name": "ANALYSIS OF THE TECHNICAL, TACTICAL AND PHYSICAL PERFORMANCE CHARACTERISTICS OF THE FRANCE NATIONAL FOOTBALL TEAM",
+   "quelle": "https://zenodo.org/records/21337969",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -325,8 +317,8 @@
    "felder": []
   },
   {
-   "name": "YOSH FUTBOLCHILARNING HARAKAT KOORDINATSIYASINI MAXSUS MASHQLAR YORDAMIDA RIVOJLANTIRISH SAMARADORLIGI",
-   "quelle": "https://zenodo.org/records/24392944",
+   "name": "ENHANCING INDIVIDUAL TACTICAL PERFORMANCE IN YOUNG FOOTBALL PLAYERS THROUGH GAME-BASED TRAINING METHODS",
+   "quelle": "https://zenodo.org/records/25103077",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -390,5 +382,5 @@
   }
  ],
  "hinweis": "Alles hier ist ein Hinweis, kein Beleg. Ein Datensatz wird erst Merkmal, wenn seine Lizenz auf der Seite steht, er ins Repo aufgenommen ist und das Merkmal die Zeit- und Huerdenpruefung besteht.",
- "text": "Ich habe 4 Suchauftraege gestellt (Spuren: spiel-luecke, markt-recht, verdacht-core) und 39 Hinweise gefunden, davon 27 mit passender Lizenz. Kandidaten: THE STORY OF THE BALLON D'OR: THE HISTORY, EVOLUTION, AND PRESTIGE OF FOOTBALL'S ULTIMATE INDIVIDUAL PRIZE; Data from: Robust clustering of languages across Wikipedia growth; Where Football Clubs Come From: Founding Years of Association Football Clubs in Wikidata, from Sheffield FC in 1857 to Today. Aufnahme und Pruefung als Merkmal sind der naechste Schritt."
+ "text": "Ich habe 3 Suchauftraege gestellt (Spuren: spiel-luecke, gesamt) und 39 Hinweise gefunden, davon 27 mit passender Lizenz. Kandidaten: THE STORY OF THE BALLON D'OR: THE HISTORY, EVOLUTION, AND PRESTIGE OF FOOTBALL'S ULTIMATE INDIVIDUAL PRIZE; Data from: Robust clustering of languages across Wikipedia growth; Where Football Clubs Come From: Founding Years of Association Football Clubs in Wikidata, from Sheffield FC in 1857 to Today. Aufnahme und Pruefung als Merkmal sind der naechste Schritt."
 }

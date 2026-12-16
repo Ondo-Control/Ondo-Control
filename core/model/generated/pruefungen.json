@@ -2,22 +2,25 @@
  "schema": 1,
  "ideenGesamt": 192,
  "huerde": 3.47,
- "aufnahmeVersuche": 8,
+ "aufnahmeVersuche": 10,
  "aufgenommen": 0,
  "kriterien": {
-  "geprueft": 22,
+  "geprueft": 20,
+  "aktiv": 2,
   "offen": 8,
   "ohne_quelle": 3
  },
- "gewaehlteGruppen": [],
+ "gewaehlteGruppen": [
+  "staerke"
+ ],
  "gewichtGelernt": {
-  "spiele": 565,
-  "gilt": true,
-  "gewichtCore": 0
+  "spiele": 0,
+  "gilt": false,
+  "gewichtCore": 0.05
  },
  "uneinigkeit": {
-  "ausreichend": true,
+  "ausreichend": false,
   "funde": 0
  },
- "text": "Ich habe bisher 192 Ideen geprueft (dazu 8 Versuche mit gefundenen Daten); darum liegt meine Huerde bei z = 3,47. Kriterien: 22 geprueft, 8 offen, 3 ohne_quelle. Gewicht gegen den Markt: selbst gelernt (0 % fuer den Core) nach 565 Spielen. Uneinigkeit mit dem Markt: 0 Funde."
+ "text": "Ich habe bisher 192 Ideen geprueft (dazu 10 Versuche mit gefundenen Daten); darum liegt meine Huerde bei z = 3,47. Kriterien: 20 geprueft, 2 aktiv, 8 offen, 3 ohne_quelle. Gewicht gegen den Markt: bleibt bei den festen 5 % nach 0 Spielen. Uneinigkeit mit dem Markt: noch zu wenige Spiele."
 }

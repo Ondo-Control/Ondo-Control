@@ -1,0 +1,3568 @@
+{
+ "schema": 1,
+ "eintraege": [
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "form",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -0.11,
+   "huerde": 3.47,
+   "vorsprung": -0.00002,
+   "standardfehler": 0.00023,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00003,
+     "z": 0.06
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00051,
+     "z": -1.55
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00075,
+     "z": 1.64
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 1,
+   "schluessel": "alle|merkmalsgruppe|form||-0.11|-0.00002|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "ort",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -2.26,
+   "huerde": 3.47,
+   "vorsprung": -0.00026,
+   "standardfehler": 0.00012,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00026,
+     "z": -0.87
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00039,
+     "z": -2.36
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00005,
+     "z": -0.32
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 2,
+   "schluessel": "alle|merkmalsgruppe|ort||-2.26|-0.00026|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "ruhe",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -2.64,
+   "huerde": 3.47,
+   "vorsprung": -0.00008,
+   "standardfehler": 0.00003,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00004,
+     "z": -0.59
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00016,
+     "z": -3.2
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00001,
+     "z": 0.15
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 3,
+   "schluessel": "alle|merkmalsgruppe|ruhe||-2.64|-0.00008|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "saison",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 0.17,
+   "huerde": 3.47,
+   "vorsprung": 0.00003,
+   "standardfehler": 0.00019,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00012,
+     "z": -0.46
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.00006,
+     "z": 0.22
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00011,
+     "z": 0.29
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 4,
+   "schluessel": "alle|merkmalsgruppe|saison||0.17|0.00003|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "staerke",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 5.27,
+   "huerde": 3.47,
+   "vorsprung": 0.00125,
+   "standardfehler": 0.00024,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00164,
+     "z": 2.5
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.0009,
+     "z": 2.96
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00152,
+     "z": 4.17
+    }
+   ],
+   "entscheidung": "angenommen",
+   "stand": "2026-08-01",
+   "nr": 5,
+   "schluessel": "alle|merkmalsgruppe|staerke||5.27|0.00125|angenommen",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "tempo",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -1.24,
+   "huerde": 3.47,
+   "vorsprung": -0.00021,
+   "standardfehler": 0.00017,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00049,
+     "z": -2.02
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00008,
+     "z": -0.32
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00018,
+     "z": -0.52
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 6,
+   "schluessel": "alle|merkmalsgruppe|tempo||-1.24|-0.00021|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "serie",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -1.41,
+   "huerde": 3.47,
+   "vorsprung": -0.00036,
+   "standardfehler": 0.00026,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00056,
+     "z": -1.66
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.0003,
+     "z": -0.8
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.0003,
+     "z": -0.51
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 7,
+   "schluessel": "alle|merkmalsgruppe|serie||-1.41|-0.00036|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "last",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -1.68,
+   "huerde": 3.47,
+   "vorsprung": -0.00041,
+   "standardfehler": 0.00025,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00034,
+     "z": -1.29
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00047,
+     "z": -1.26
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00038,
+     "z": -0.68
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 8,
+   "schluessel": "alle|merkmalsgruppe|last||-1.68|-0.00041|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "angriff",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -0.19,
+   "huerde": 3.47,
+   "vorsprung": -0.00004,
+   "standardfehler": 0.00021,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00013,
+     "z": -0.3
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00034,
+     "z": -1.17
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00055,
+     "z": 1.31
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 9,
+   "schluessel": "alle|merkmalsgruppe|angriff||-0.19|-0.00004|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "duell",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 2.28,
+   "huerde": 3.47,
+   "vorsprung": 0.00041,
+   "standardfehler": 0.00018,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00073,
+     "z": 1.69
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.00025,
+     "z": 0.99
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00039,
+     "z": 1.4
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 10,
+   "schluessel": "alle|merkmalsgruppe|duell||2.28|0.00041|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "kalender",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -2.09,
+   "huerde": 3.47,
+   "vorsprung": -0.00051,
+   "standardfehler": 0.00024,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00057,
+     "z": -2.58
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00046,
+     "z": -1.22
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00054,
+     "z": -0.99
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 11,
+   "schluessel": "alle|merkmalsgruppe|kalender||-2.09|-0.00051|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "termin",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -0.27,
+   "huerde": 3.47,
+   "vorsprung": -0.0001,
+   "standardfehler": 0.00036,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00054,
+     "z": 0.8
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00049,
+     "z": -0.94
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00003,
+     "z": 0.04
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 12,
+   "schluessel": "alle|merkmalsgruppe|termin||-0.27|-0.0001|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "motiv",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 2.23,
+   "huerde": 3.47,
+   "vorsprung": 0.0007,
+   "standardfehler": 0.00031,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00099,
+     "z": 1.5
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.00039,
+     "z": 0.94
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00098,
+     "z": 1.49
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 13,
+   "schluessel": "alle|merkmalsgruppe|motiv||2.23|0.0007|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "reise",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -0.21,
+   "huerde": 3.47,
+   "vorsprung": -0.00005,
+   "standardfehler": 0.00023,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00065,
+     "z": 1.4
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00043,
+     "z": -1.11
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00001,
+     "z": 0.03
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 14,
+   "schluessel": "alle|merkmalsgruppe|reise||-0.21|-0.00005|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "wetter",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -1.46,
+   "huerde": 3.47,
+   "vorsprung": -0.00043,
+   "standardfehler": 0.0003,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0,
+     "z": -0.01
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00006,
+     "z": -0.79
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00142,
+     "z": -1.37
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 15,
+   "schluessel": "alle|merkmalsgruppe|wetter||-1.46|-0.00043|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "pokal",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -1.63,
+   "huerde": 3.47,
+   "vorsprung": -0.00046,
+   "standardfehler": 0.00028,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00054,
+     "z": 1.28
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00069,
+     "z": -1.71
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00093,
+     "z": -1.45
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 16,
+   "schluessel": "alle|merkmalsgruppe|pokal||-1.63|-0.00046|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "trainer",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -2.11,
+   "huerde": 3.47,
+   "vorsprung": -0.00087,
+   "standardfehler": 0.00041,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00094,
+     "z": 1.61
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00172,
+     "z": -2.45
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00097,
+     "z": -1.4
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 17,
+   "schluessel": "alle|merkmalsgruppe|trainer||-2.11|-0.00087|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "nachrichten",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 0,
+   "huerde": 3.47,
+   "vorsprung": 0,
+   "standardfehler": 0,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0,
+     "z": 0
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0,
+     "z": 0
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 18,
+   "schluessel": "alle|merkmalsgruppe|nachrichten||0|0|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "mitte",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -1.25,
+   "huerde": 3.47,
+   "vorsprung": -0.00022,
+   "standardfehler": 0.00018,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00034,
+     "z": -1.05
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00045,
+     "z": -1.67
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00025,
+     "z": 0.73
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 19,
+   "schluessel": "alle|merkmalsgruppe|mitte||-1.25|-0.00022|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "pi",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 1.95,
+   "huerde": 3.47,
+   "vorsprung": 0.00045,
+   "standardfehler": 0.00023,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00019,
+     "z": 0.37
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.00046,
+     "z": 1.44
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00063,
+     "z": 1.58
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 20,
+   "schluessel": "alle|merkmalsgruppe|pi||1.95|0.00045|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "form",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": 0.39,
+   "huerde": 3.47,
+   "vorsprung": 0.0001,
+   "standardfehler": 0.00026,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00021,
+     "z": 0.39
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00052,
+     "z": -1.4
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00105,
+     "z": 2.16
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 21,
+   "schluessel": "alle|merkmalsgruppe|form|staerke|0.39|0.0001|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "ort",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -1.59,
+   "huerde": 3.47,
+   "vorsprung": -0.00016,
+   "standardfehler": 0.0001,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00005,
+     "z": 0.26
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00038,
+     "z": -2.49
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00002,
+     "z": 0.13
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 22,
+   "schluessel": "alle|merkmalsgruppe|ort|staerke|-1.59|-0.00016|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "ruhe",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -2.59,
+   "huerde": 3.47,
+   "vorsprung": -0.00009,
+   "standardfehler": 0.00003,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00004,
+     "z": -0.56
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00016,
+     "z": -3.21
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00001,
+     "z": 0.21
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 23,
+   "schluessel": "alle|merkmalsgruppe|ruhe|staerke|-2.59|-0.00009|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "saison",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": 2.55,
+   "huerde": 3.47,
+   "vorsprung": 0.0004,
+   "standardfehler": 0.00016,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00034,
+     "z": 1.07
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.00042,
+     "z": 1.9
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00042,
+     "z": 1.35
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 24,
+   "schluessel": "alle|merkmalsgruppe|saison|staerke|2.55|0.0004|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "tempo",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -1.15,
+   "huerde": 3.47,
+   "vorsprung": -0.0001,
+   "standardfehler": 0.00009,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00027,
+     "z": -1.6
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.00007,
+     "z": 0.62
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00025,
+     "z": -1.41
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 25,
+   "schluessel": "alle|merkmalsgruppe|tempo|staerke|-1.15|-0.0001|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "serie",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": 0.59,
+   "huerde": 3.47,
+   "vorsprung": 0.0001,
+   "standardfehler": 0.00018,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00052,
+     "z": -1.41
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.00018,
+     "z": 0.74
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.0005,
+     "z": 1.42
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 26,
+   "schluessel": "alle|merkmalsgruppe|serie|staerke|0.59|0.0001|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "last",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -0.64,
+   "huerde": 3.47,
+   "vorsprung": -0.00007,
+   "standardfehler": 0.00012,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00033,
+     "z": -1.31
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.00001,
+     "z": 0.05
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0,
+     "z": 0.01
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 27,
+   "schluessel": "alle|merkmalsgruppe|last|staerke|-0.64|-0.00007|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "angriff",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -0.76,
+   "huerde": 3.47,
+   "vorsprung": -0.00015,
+   "standardfehler": 0.00019,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00029,
+     "z": -0.75
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00042,
+     "z": -1.5
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00043,
+     "z": 1.13
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 28,
+   "schluessel": "alle|merkmalsgruppe|angriff|staerke|-0.76|-0.00015|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "duell",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": 0.84,
+   "huerde": 3.47,
+   "vorsprung": 0.00011,
+   "standardfehler": 0.00013,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00029,
+     "z": 0.95
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.00003,
+     "z": 0.15
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00009,
+     "z": 0.46
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 29,
+   "schluessel": "alle|merkmalsgruppe|duell|staerke|0.84|0.00011|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "kalender",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -2.06,
+   "huerde": 3.47,
+   "vorsprung": -0.00024,
+   "standardfehler": 0.00011,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.0005,
+     "z": -2.49
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00006,
+     "z": -0.35
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00031,
+     "z": -1.48
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 30,
+   "schluessel": "alle|merkmalsgruppe|kalender|staerke|-2.06|-0.00024|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "termin",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -3.46,
+   "huerde": 3.47,
+   "vorsprung": -0.00129,
+   "standardfehler": 0.00037,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00083,
+     "z": -1.25
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00139,
+     "z": -2.55
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00151,
+     "z": -2
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 31,
+   "schluessel": "alle|merkmalsgruppe|termin|staerke|-3.46|-0.00129|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "motiv",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": 2.46,
+   "huerde": 3.47,
+   "vorsprung": 0.00077,
+   "standardfehler": 0.00031,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00119,
+     "z": 1.75
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.00037,
+     "z": 0.91
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.0011,
+     "z": 1.7
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 32,
+   "schluessel": "alle|merkmalsgruppe|motiv|staerke|2.46|0.00077|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "reise",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": 0.31,
+   "huerde": 3.47,
+   "vorsprung": 0.00005,
+   "standardfehler": 0.00018,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00016,
+     "z": 0.48
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00003,
+     "z": -0.1
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.0001,
+     "z": 0.34
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 33,
+   "schluessel": "alle|merkmalsgruppe|reise|staerke|0.31|0.00005|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "wetter",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -0.64,
+   "huerde": 3.47,
+   "vorsprung": -0.00005,
+   "standardfehler": 0.00007,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00001,
+     "z": 0.06
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00004,
+     "z": -0.48
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.0001,
+     "z": -0.62
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 34,
+   "schluessel": "alle|merkmalsgruppe|wetter|staerke|-0.64|-0.00005|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "pokal",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -4.16,
+   "huerde": 3.47,
+   "vorsprung": -0.0015,
+   "standardfehler": 0.00036,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00088,
+     "z": -1.15
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00157,
+     "z": -3.42
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.0019,
+     "z": -2.46
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 35,
+   "schluessel": "alle|merkmalsgruppe|pokal|staerke|-4.16|-0.0015|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "trainer",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -3.73,
+   "huerde": 3.47,
+   "vorsprung": -0.00129,
+   "standardfehler": 0.00035,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00049,
+     "z": 1.06
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00153,
+     "z": -2.94
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00241,
+     "z": -3.19
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 36,
+   "schluessel": "alle|merkmalsgruppe|trainer|staerke|-3.73|-0.00129|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "nachrichten",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": 0,
+   "huerde": 3.47,
+   "vorsprung": 0,
+   "standardfehler": 0,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0,
+     "z": 0
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0,
+     "z": 0
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 37,
+   "schluessel": "alle|merkmalsgruppe|nachrichten|staerke|0|0|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "mitte",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -0.03,
+   "huerde": 3.47,
+   "vorsprung": -0.00001,
+   "standardfehler": 0.00022,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00017,
+     "z": -0.37
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00035,
+     "z": -1.08
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00071,
+     "z": 1.76
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 38,
+   "schluessel": "alle|merkmalsgruppe|mitte|staerke|-0.03|-0.00001|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "pi",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": 1.67,
+   "huerde": 3.47,
+   "vorsprung": 0.00058,
+   "standardfehler": 0.00034,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0,
+     "z": 0
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.00055,
+     "z": 1.16
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00111,
+     "z": 1.8
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 39,
+   "schluessel": "alle|merkmalsgruppe|pi|staerke|1.67|0.00058|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "netz",
+   "name": "NL-alle",
+   "zu": [],
+   "pruefart": "einzeln",
+   "z": -1.2,
+   "huerde": 3.47,
+   "vorsprung": -0.00092,
+   "standardfehler": 0.00077,
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 40,
+   "schluessel": "alle|netz|NL-alle||-1.2|-0.00092|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "champion",
+   "name": "erstes",
+   "zu": [
+    "staerke"
+   ],
+   "z": 0,
+   "huerde": 3.47,
+   "vorsprung": 0,
+   "entscheidung": "angenommen",
+   "grund": "noch kein Champion vorhanden, erste Wahl uebernommen",
+   "stand": "2026-08-01",
+   "nr": 41,
+   "schluessel": "alle|champion|erstes|staerke|0|0|angenommen",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "form",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -0.07,
+   "huerde": 3.47,
+   "vorsprung": -0.00002,
+   "standardfehler": 0.00032,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0,
+     "z": 0.01
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00007,
+     "z": -0.09
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 42,
+   "schluessel": "mitAufstellung|merkmalsgruppe|form||-0.07|-0.00002|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "ort",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -1.18,
+   "huerde": 3.47,
+   "vorsprung": -0.00019,
+   "standardfehler": 0.00016,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00029,
+     "z": -1.05
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00028,
+     "z": -0.72
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 43,
+   "schluessel": "mitAufstellung|merkmalsgruppe|ort||-1.18|-0.00019|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "ruhe",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -1.16,
+   "huerde": 3.47,
+   "vorsprung": -0.00006,
+   "standardfehler": 0.00005,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00008,
+     "z": -0.57
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.0001,
+     "z": -1.26
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 44,
+   "schluessel": "mitAufstellung|merkmalsgruppe|ruhe||-1.16|-0.00006|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "saison",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 0.42,
+   "huerde": 3.47,
+   "vorsprung": 0.00009,
+   "standardfehler": 0.00022,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00024,
+     "z": -1.44
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.0005,
+     "z": 0.79
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 45,
+   "schluessel": "mitAufstellung|merkmalsgruppe|saison||0.42|0.00009|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "staerke",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 4.82,
+   "huerde": 3.47,
+   "vorsprung": 0.00204,
+   "standardfehler": 0.00042,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00182,
+     "z": 2.37
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.0014,
+     "z": 1.76
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00289,
+     "z": 4.68
+    }
+   ],
+   "entscheidung": "angenommen",
+   "stand": "2026-08-01",
+   "nr": 46,
+   "schluessel": "mitAufstellung|merkmalsgruppe|staerke||4.82|0.00204|angenommen",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "tempo",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 1.9,
+   "huerde": 3.47,
+   "vorsprung": 0.00081,
+   "standardfehler": 0.00043,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00038,
+     "z": -0.53
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00001,
+     "z": -0.02
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00277,
+     "z": 2.86
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 47,
+   "schluessel": "mitAufstellung|merkmalsgruppe|tempo||1.9|0.00081|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "serie",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 0.47,
+   "huerde": 3.47,
+   "vorsprung": 0.00008,
+   "standardfehler": 0.00018,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00025,
+     "z": -0.73
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00047,
+     "z": 1.18
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 48,
+   "schluessel": "mitAufstellung|merkmalsgruppe|serie||0.47|0.00008|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "last",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 0.5,
+   "huerde": 3.47,
+   "vorsprung": 0.00022,
+   "standardfehler": 0.00043,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00147,
+     "z": -2.41
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00058,
+     "z": 0.69
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00145,
+     "z": 1.88
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 49,
+   "schluessel": "mitAufstellung|merkmalsgruppe|last||0.5|0.00022|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "angriff",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 2.27,
+   "huerde": 3.47,
+   "vorsprung": 0.00084,
+   "standardfehler": 0.00037,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00003,
+     "z": 0.05
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00064,
+     "z": -0.95
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00312,
+     "z": 4.99
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 50,
+   "schluessel": "mitAufstellung|merkmalsgruppe|angriff||2.27|0.00084|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "duell",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 3.35,
+   "huerde": 3.47,
+   "vorsprung": 0.0012,
+   "standardfehler": 0.00036,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00001,
+     "z": 0.02
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.0006,
+     "z": 1.19
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00296,
+     "z": 3.82
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 51,
+   "schluessel": "mitAufstellung|merkmalsgruppe|duell||3.35|0.0012|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "kalender",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 1.05,
+   "huerde": 3.47,
+   "vorsprung": 0.00032,
+   "standardfehler": 0.00031,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00028,
+     "z": -0.64
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00013,
+     "z": -0.32
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00135,
+     "z": 1.96
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 52,
+   "schluessel": "mitAufstellung|merkmalsgruppe|kalender||1.05|0.00032|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "termin",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -0.39,
+   "huerde": 3.47,
+   "vorsprung": -0.00014,
+   "standardfehler": 0.00036,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00131,
+     "z": -2.04
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00081,
+     "z": 0.94
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 53,
+   "schluessel": "mitAufstellung|merkmalsgruppe|termin||-0.39|-0.00014|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "motiv",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 1.98,
+   "huerde": 3.47,
+   "vorsprung": 0.00103,
+   "standardfehler": 0.00052,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00007,
+     "z": -0.1
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00143,
+     "z": -1.6
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.0046,
+     "z": 4.47
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 54,
+   "schluessel": "mitAufstellung|merkmalsgruppe|motiv||1.98|0.00103|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "reise",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 2.72,
+   "huerde": 3.47,
+   "vorsprung": 0.0006,
+   "standardfehler": 0.00022,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00031,
+     "z": -0.99
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00024,
+     "z": -1.41
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00231,
+     "z": 4.17
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 55,
+   "schluessel": "mitAufstellung|merkmalsgruppe|reise||2.72|0.0006|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "wetter",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 1.26,
+   "huerde": 3.47,
+   "vorsprung": 0.00032,
+   "standardfehler": 0.00025,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00052,
+     "z": -1.41
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00011,
+     "z": -0.27
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00155,
+     "z": 2.96
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 56,
+   "schluessel": "mitAufstellung|merkmalsgruppe|wetter||1.26|0.00032|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "pokal",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 0.75,
+   "huerde": 3.47,
+   "vorsprung": 0.00031,
+   "standardfehler": 0.00041,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00001,
+     "z": 0.02
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00006,
+     "z": -0.07
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00098,
+     "z": 1.29
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 57,
+   "schluessel": "mitAufstellung|merkmalsgruppe|pokal||0.75|0.00031|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "trainer",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 1.37,
+   "huerde": 3.47,
+   "vorsprung": 0.00059,
+   "standardfehler": 0.00043,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00011,
+     "z": -0.17
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00021,
+     "z": 0.27
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00164,
+     "z": 2.05
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 58,
+   "schluessel": "mitAufstellung|merkmalsgruppe|trainer||1.37|0.00059|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "nachrichten",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -1.01,
+   "huerde": 3.47,
+   "vorsprung": -0.0003,
+   "standardfehler": 0.0003,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00095,
+     "z": -1.01
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0,
+     "z": 0
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 59,
+   "schluessel": "mitAufstellung|merkmalsgruppe|nachrichten||-1.01|-0.0003|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "mitte",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 0.14,
+   "huerde": 3.47,
+   "vorsprung": 0.00004,
+   "standardfehler": 0.00026,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00002,
+     "z": 0.04
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00008,
+     "z": 0.14
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 60,
+   "schluessel": "mitAufstellung|merkmalsgruppe|mitte||0.14|0.00004|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "pi",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 1.11,
+   "huerde": 3.47,
+   "vorsprung": 0.00019,
+   "standardfehler": 0.00017,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00008,
+     "z": -0.41
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00063,
+     "z": 1.36
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 61,
+   "schluessel": "mitAufstellung|merkmalsgruppe|pi||1.11|0.00019|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "aufst",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 6.2,
+   "huerde": 3.47,
+   "vorsprung": 0.00836,
+   "standardfehler": 0.00135,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00497,
+     "z": 2.18
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00845,
+     "z": 3.42
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.0115,
+     "z": 5.16
+    }
+   ],
+   "entscheidung": "angenommen",
+   "stand": "2026-08-01",
+   "nr": 62,
+   "schluessel": "mitAufstellung|merkmalsgruppe|aufst||6.2|0.00836|angenommen",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "form",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -1.5,
+   "huerde": 3.47,
+   "vorsprung": -0.00064,
+   "standardfehler": 0.00042,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00028,
+     "z": -0.42
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00019,
+     "z": -0.39
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": -0.00143,
+     "z": -1.47
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 63,
+   "schluessel": "mitAufstellung|merkmalsgruppe|form|aufst|-1.5|-0.00064|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "ort",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": 1.9,
+   "huerde": 3.47,
+   "vorsprung": 0.00033,
+   "standardfehler": 0.00017,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00093,
+     "z": 2.68
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00011,
+     "z": 0.89
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": -0.00001,
+     "z": -0.02
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 64,
+   "schluessel": "mitAufstellung|merkmalsgruppe|ort|aufst|1.9|0.00033|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "ruhe",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -0.13,
+   "huerde": 3.47,
+   "vorsprung": -0.00001,
+   "standardfehler": 0.00008,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00007,
+     "z": -0.55
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00011,
+     "z": -1.35
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00014,
+     "z": 0.75
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 65,
+   "schluessel": "mitAufstellung|merkmalsgruppe|ruhe|aufst|-0.13|-0.00001|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "saison",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -1.98,
+   "huerde": 3.47,
+   "vorsprung": -0.00057,
+   "standardfehler": 0.00029,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00071,
+     "z": 2.45
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00003,
+     "z": 0.07
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": -0.00239,
+     "z": -3.32
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 66,
+   "schluessel": "mitAufstellung|merkmalsgruppe|saison|aufst|-1.98|-0.00057|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "staerke",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -3.55,
+   "huerde": 3.47,
+   "vorsprung": -0.00078,
+   "standardfehler": 0.00022,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00101,
+     "z": -2.23
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00003,
+     "z": 0.79
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": -0.0014,
+     "z": -2.85
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 67,
+   "schluessel": "mitAufstellung|merkmalsgruppe|staerke|aufst|-3.55|-0.00078|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "tempo",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": 1.03,
+   "huerde": 3.47,
+   "vorsprung": 0.00037,
+   "standardfehler": 0.00036,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00035,
+     "z": 0.59
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00003,
+     "z": -0.06
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00079,
+     "z": 0.99
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 68,
+   "schluessel": "mitAufstellung|merkmalsgruppe|tempo|aufst|1.03|0.00037|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "serie",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": 0.79,
+   "huerde": 3.47,
+   "vorsprung": 0.00016,
+   "standardfehler": 0.0002,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00014,
+     "z": -0.48
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.0006,
+     "z": 1.7
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": -0.00001,
+     "z": -0.03
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 69,
+   "schluessel": "mitAufstellung|merkmalsgruppe|serie|aufst|0.79|0.00016|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "last",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -2.06,
+   "huerde": 3.47,
+   "vorsprung": -0.00084,
+   "standardfehler": 0.00041,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00126,
+     "z": -1.76
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00003,
+     "z": 0.04
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": -0.00133,
+     "z": -1.86
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 70,
+   "schluessel": "mitAufstellung|merkmalsgruppe|last|aufst|-2.06|-0.00084|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "angriff",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -2.65,
+   "huerde": 3.47,
+   "vorsprung": -0.0008,
+   "standardfehler": 0.0003,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00044,
+     "z": -0.86
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.0006,
+     "z": -2.22
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": -0.00134,
+     "z": -1.93
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 71,
+   "schluessel": "mitAufstellung|merkmalsgruppe|angriff|aufst|-2.65|-0.0008|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "duell",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": 1.97,
+   "huerde": 3.47,
+   "vorsprung": 0.00029,
+   "standardfehler": 0.00015,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0,
+     "z": 0.01
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00006,
+     "z": 0.46
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.0008,
+     "z": 1.97
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 72,
+   "schluessel": "mitAufstellung|merkmalsgruppe|duell|aufst|1.97|0.00029|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "kalender",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -1.81,
+   "huerde": 3.47,
+   "vorsprung": -0.00051,
+   "standardfehler": 0.00028,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00108,
+     "z": -2.21
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00002,
+     "z": 0.04
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": -0.0005,
+     "z": -0.92
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 73,
+   "schluessel": "mitAufstellung|merkmalsgruppe|kalender|aufst|-1.81|-0.00051|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "termin",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -2.41,
+   "huerde": 3.47,
+   "vorsprung": -0.00115,
+   "standardfehler": 0.00048,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00231,
+     "z": -2.73
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.0002,
+     "z": 0.25
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": -0.00142,
+     "z": -1.8
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 74,
+   "schluessel": "mitAufstellung|merkmalsgruppe|termin|aufst|-2.41|-0.00115|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "motiv",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": 1.77,
+   "huerde": 3.47,
+   "vorsprung": 0.00102,
+   "standardfehler": 0.00058,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00188,
+     "z": 1.83
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00147,
+     "z": -1.65
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00275,
+     "z": 2.58
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 75,
+   "schluessel": "mitAufstellung|merkmalsgruppe|motiv|aufst|1.77|0.00102|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "reise",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -0.44,
+   "huerde": 3.47,
+   "vorsprung": -0.00004,
+   "standardfehler": 0.00009,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00007,
+     "z": 0.35
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00023,
+     "z": -1.33
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00004,
+     "z": 0.47
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 76,
+   "schluessel": "mitAufstellung|merkmalsgruppe|reise|aufst|-0.44|-0.00004|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "wetter",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -0.78,
+   "huerde": 3.47,
+   "vorsprung": -0.00019,
+   "standardfehler": 0.00024,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00025,
+     "z": 0.65
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00003,
+     "z": -0.08
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": -0.00077,
+     "z": -1.67
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 77,
+   "schluessel": "mitAufstellung|merkmalsgruppe|wetter|aufst|-0.78|-0.00019|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "pokal",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -3.27,
+   "huerde": 3.47,
+   "vorsprung": -0.00163,
+   "standardfehler": 0.0005,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00013,
+     "z": -0.48
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00165,
+     "z": -1.81
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": -0.00305,
+     "z": -2.71
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 78,
+   "schluessel": "mitAufstellung|merkmalsgruppe|pokal|aufst|-3.27|-0.00163|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "trainer",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -0.61,
+   "huerde": 3.47,
+   "vorsprung": -0.00017,
+   "standardfehler": 0.00028,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00001,
+     "z": -0.04
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00047,
+     "z": -1.13
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": -0.00001,
+     "z": -0.02
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 79,
+   "schluessel": "mitAufstellung|merkmalsgruppe|trainer|aufst|-0.61|-0.00017|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "nachrichten",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -2.11,
+   "huerde": 3.47,
+   "vorsprung": -0.00155,
+   "standardfehler": 0.00073,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00485,
+     "z": -2.12
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0,
+     "z": 0
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 80,
+   "schluessel": "mitAufstellung|merkmalsgruppe|nachrichten|aufst|-2.11|-0.00155|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "mitte",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -1.51,
+   "huerde": 3.47,
+   "vorsprung": -0.00051,
+   "standardfehler": 0.00034,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00019,
+     "z": -0.34
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00039,
+     "z": 1.45
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": -0.00173,
+     "z": -2.14
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 81,
+   "schluessel": "mitAufstellung|merkmalsgruppe|mitte|aufst|-1.51|-0.00051|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "pi",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -2.09,
+   "huerde": 3.47,
+   "vorsprung": -0.00072,
+   "standardfehler": 0.00035,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00021,
+     "z": -0.52
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00054,
+     "z": 0.99
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": -0.00249,
+     "z": -3.25
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 82,
+   "schluessel": "mitAufstellung|merkmalsgruppe|pi|aufst|-2.09|-0.00072|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "netz",
+   "name": "NL-mitAufstellung",
+   "zu": [],
+   "pruefart": "einzeln",
+   "z": -1.47,
+   "huerde": 3.47,
+   "vorsprung": -0.00356,
+   "standardfehler": 0.00242,
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "nr": 83,
+   "schluessel": "mitAufstellung|netz|NL-mitAufstellung||-1.47|-0.00356|abgelehnt",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "champion",
+   "name": "erstes",
+   "zu": [
+    "aufst"
+   ],
+   "z": 0,
+   "huerde": 3.47,
+   "vorsprung": 0,
+   "entscheidung": "angenommen",
+   "grund": "noch kein Champion vorhanden, erste Wahl uebernommen",
+   "stand": "2026-08-01",
+   "nr": 84,
+   "schluessel": "mitAufstellung|champion|erstes|aufst|0|0|angenommen",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "hypothese",
+   "name": "hyp_saison_saison_2025_26_remis",
+   "hypothese": "saison|Saison 2025-26|Remis",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": null,
+   "huerde": null,
+   "vorsprung": null,
+   "standardfehler": null,
+   "fenster": [
+    {
+     "lernen": 0,
+     "pruefen": 2741
+    },
+    {
+     "lernen": 0,
+     "pruefen": 0
+    },
+    {
+     "lernen": 0,
+     "pruefen": 0
+    }
+   ],
+   "entscheidung": "nicht pruefbar",
+   "text": "In der Lage \"Saison 2025-26\" weicht Remis um -4.194 Prozentpunkte von der Vorhersage ab; dem Modell fehlt dort etwas. Nicht pruefbar: nur in 0 von 3 Zeitfenstern mit je mindestens 30 Faellen im Lern- und Pruefteil (verlangt 2).",
+   "stand": "2026-12-16",
+   "nr": 85,
+   "schluessel": "alle|hypothese|hyp_saison_saison_2025_26_remis|staerke|||nicht pruefbar",
+   "erstAm": "2026-12-16",
+   "zuletzt": "2026-12-16",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "hypothese",
+   "name": "hyp_dseries_dseries_stufe_3_5_remis",
+   "hypothese": "dSerieS|dSerieS Stufe 3/5|Remis",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -0.48,
+   "huerde": 3.47,
+   "vorsprung": -0.00002,
+   "standardfehler": 0.00005,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00017,
+     "z": -1.52
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0,
+     "z": 0.03
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00006,
+     "z": 0.78
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "text": "In der Lage \"dSerieS Stufe 3/5\" weicht Remis um -4.885 Prozentpunkte von der Vorhersage ab; dem Modell fehlt dort etwas.",
+   "stand": "2026-12-16",
+   "nr": 86,
+   "schluessel": "alle|hypothese|hyp_dseries_dseries_stufe_3_5_remis|staerke|-0.48|-0.00002|abgelehnt",
+   "erstAm": "2026-12-16",
+   "zuletzt": "2026-12-16",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "hypothese",
+   "name": "hyp_dgd10_dgd10_stufe_3_5_remis",
+   "hypothese": "dGd10|dGd10 Stufe 3/5|Remis",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -1.56,
+   "huerde": 3.47,
+   "vorsprung": -0.00012,
+   "standardfehler": 0.00008,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00019,
+     "z": -1.42
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00001,
+     "z": -0.11
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00025,
+     "z": -1.78
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "text": "In der Lage \"dGd10 Stufe 3/5\" weicht Remis um -5.621 Prozentpunkte von der Vorhersage ab; dem Modell fehlt dort etwas.",
+   "stand": "2026-12-16",
+   "nr": 87,
+   "schluessel": "alle|hypothese|hyp_dgd10_dgd10_stufe_3_5_remis|staerke|-1.56|-0.00012|abgelehnt",
+   "erstAm": "2026-12-16",
+   "zuletzt": "2026-12-16",
+   "wiederholt": 0
+  }
+ ],
+ "zusammenfassung": {
+  "eintraege": 87,
+  "angenommen": 5,
+  "abgelehnt": 81
+ }
+}

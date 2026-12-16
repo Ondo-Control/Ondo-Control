@@ -15,18 +15,18 @@
   "versuche": [
    {
     "entscheidung": "abgelehnt",
-    "z": -0.72,
-    "vorsprung": -0.000361,
-    "standardfehler": 0.00049906,
+    "z": 1.62,
+    "vorsprung": 0.00064,
+    "standardfehler": 0.00039576,
     "huerde": 3.48,
     "spiele": 5084,
     "name": "dq_wiki_stand"
    },
    {
     "entscheidung": "abgelehnt",
-    "z": 0.13,
-    "vorsprung": 0.000028,
-    "standardfehler": 0.00021244,
+    "z": 0.19,
+    "vorsprung": 0.000039,
+    "standardfehler": 0.00020841,
     "huerde": 3.48,
     "spiele": 5084,
     "name": "dq_wiki_stoss"
@@ -34,5 +34,5 @@
   ],
   "gewaehlt": []
  },
- "text": "Wikipedia-Aufmerksamkeit (CC0): 386 von 422 Mannschaften mit Aufrufen (36 ohne sicheren Artikel, davon 11 mehrdeutig; 0 Abruffehler). dq_wiki_stand: abgelehnt (z -0.72); dq_wiki_stoss: abgelehnt (z 0.13)."
+ "text": "Wikipedia-Aufmerksamkeit (CC0): 386 von 422 Mannschaften mit Aufrufen (36 ohne sicheren Artikel, davon 11 mehrdeutig; 0 Abruffehler). dq_wiki_stand: abgelehnt (z 1.62); dq_wiki_stoss: abgelehnt (z 0.19)."
 }

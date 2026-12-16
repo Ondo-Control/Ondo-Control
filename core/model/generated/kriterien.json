@@ -1,9 +1,10 @@
 {
  "schema": 1,
  "huerde": 3.47,
- "zaehlerVersuche": 41,
+ "zaehlerVersuche": 80,
  "anzahl": {
-  "geprueft": 22,
+  "geprueft": 20,
+  "aktiv": 2,
   "offen": 8,
   "ohne_quelle": 3
  },
@@ -16,13 +17,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -0.86,
-     "vorsprung": -0.00026,
+     "z": -0.11,
+     "vorsprung": -0.00002,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": 0.01,
-     "vorsprung": 0,
+     "z": -0.07,
+     "vorsprung": -0.00002,
      "besteHuerde": false
     }
    },
@@ -42,13 +43,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -1.15,
-     "vorsprung": -0.00013,
+     "z": -2.26,
+     "vorsprung": -0.00026,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -1.05,
-     "vorsprung": -0.00029,
+     "z": -1.18,
+     "vorsprung": -0.00019,
      "besteHuerde": false
     }
    },
@@ -64,13 +65,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -1.59,
-     "vorsprung": -0.00007,
+     "z": -2.64,
+     "vorsprung": -0.00008,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -0.57,
-     "vorsprung": -0.00008,
+     "z": -1.16,
+     "vorsprung": -0.00006,
      "besteHuerde": false
     }
    },
@@ -86,13 +87,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": 1.9,
-     "vorsprung": 0.00028,
+     "z": 0.17,
+     "vorsprung": 0.00003,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -1.44,
-     "vorsprung": -0.00024,
+     "z": 0.42,
+     "vorsprung": 0.00009,
      "besteHuerde": false
     }
    },
@@ -106,17 +107,17 @@
    "name": "Staerke (Elo)",
    "gruppe": "staerke",
    "quelle": "Ergebnisdaten",
-   "status": "geprueft",
+   "status": "aktiv",
    "messung": {
     "alle": {
-     "z": 3.08,
-     "vorsprung": 0.00124,
-     "besteHuerde": false
+     "z": 5.27,
+     "vorsprung": 0.00125,
+     "besteHuerde": true
     },
     "mitAufstellung": {
-     "z": 2.37,
-     "vorsprung": 0.00182,
-     "besteHuerde": false
+     "z": 4.82,
+     "vorsprung": 0.00204,
+     "besteHuerde": true
     }
    },
    "merkmale": [
@@ -131,13 +132,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": 1.86,
-     "vorsprung": 0.00031,
+     "z": -1.24,
+     "vorsprung": -0.00021,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -0.53,
-     "vorsprung": -0.00038,
+     "z": 1.9,
+     "vorsprung": 0.00081,
      "besteHuerde": false
     }
    },
@@ -153,13 +154,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -0.46,
-     "vorsprung": -0.00011,
+     "z": -1.41,
+     "vorsprung": -0.00036,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -0.73,
-     "vorsprung": -0.00025,
+     "z": 0.47,
+     "vorsprung": 0.00008,
      "besteHuerde": false
     }
    },
@@ -176,13 +177,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -0.58,
-     "vorsprung": -0.00012,
+     "z": -1.68,
+     "vorsprung": -0.00041,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -2.41,
-     "vorsprung": -0.00147,
+     "z": 0.5,
+     "vorsprung": 0.00022,
      "besteHuerde": false
     }
    },
@@ -200,13 +201,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -0.51,
-     "vorsprung": -0.00015,
+     "z": -0.19,
+     "vorsprung": -0.00004,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": 0.05,
-     "vorsprung": 0.00003,
+     "z": 2.27,
+     "vorsprung": 0.00084,
      "besteHuerde": false
     }
    },
@@ -223,13 +224,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": 0.75,
-     "vorsprung": 0.00021,
+     "z": 2.28,
+     "vorsprung": 0.00041,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": 0.02,
-     "vorsprung": 0.00001,
+     "z": 3.35,
+     "vorsprung": 0.0012,
      "besteHuerde": false
     }
    },
@@ -245,13 +246,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -1.14,
-     "vorsprung": -0.00025,
+     "z": -2.09,
+     "vorsprung": -0.00051,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -0.64,
-     "vorsprung": -0.00028,
+     "z": 1.05,
+     "vorsprung": 0.00032,
      "besteHuerde": false
     }
    },
@@ -267,13 +268,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -0.23,
-     "vorsprung": -0.00008,
+     "z": -0.27,
+     "vorsprung": -0.0001,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -2.04,
-     "vorsprung": -0.00131,
+     "z": -0.39,
+     "vorsprung": -0.00014,
      "besteHuerde": false
     }
    },
@@ -293,13 +294,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": 2.25,
-     "vorsprung": 0.00096,
+     "z": 2.23,
+     "vorsprung": 0.0007,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -0.1,
-     "vorsprung": -0.00007,
+     "z": 1.98,
+     "vorsprung": 0.00103,
      "besteHuerde": false
     }
    },
@@ -317,13 +318,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": 1.14,
-     "vorsprung": 0.00025,
+     "z": -0.21,
+     "vorsprung": -0.00005,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -0.99,
-     "vorsprung": -0.00031,
+     "z": 2.72,
+     "vorsprung": 0.0006,
      "besteHuerde": false
     }
    },
@@ -339,13 +340,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -1.42,
-     "vorsprung": -0.00011,
+     "z": -1.46,
+     "vorsprung": -0.00043,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -1.41,
-     "vorsprung": -0.00052,
+     "z": 1.26,
+     "vorsprung": 0.00032,
      "besteHuerde": false
     }
    },
@@ -363,13 +364,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -0.16,
-     "vorsprung": -0.00003,
+     "z": -1.63,
+     "vorsprung": -0.00046,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": 0.02,
-     "vorsprung": 0.00001,
+     "z": 0.75,
+     "vorsprung": 0.00031,
      "besteHuerde": false
     }
    },
@@ -387,13 +388,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -0.05,
-     "vorsprung": -0.00002,
+     "z": -2.11,
+     "vorsprung": -0.00087,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -0.17,
-     "vorsprung": -0.00011,
+     "z": 1.37,
+     "vorsprung": 0.00059,
      "besteHuerde": false
     }
    },
@@ -416,7 +417,7 @@
     },
     "mitAufstellung": {
      "z": -1.01,
-     "vorsprung": -0.00095,
+     "vorsprung": -0.0003,
      "besteHuerde": false
     }
    },
@@ -434,13 +435,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -1.06,
-     "vorsprung": -0.00026,
+     "z": -1.25,
+     "vorsprung": -0.00022,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": 0.04,
-     "vorsprung": 0.00002,
+     "z": 0.14,
+     "vorsprung": 0.00004,
      "besteHuerde": false
     }
    },
@@ -457,13 +458,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": 1.5,
-     "vorsprung": 0.00044,
+     "z": 1.95,
+     "vorsprung": 0.00045,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -0.41,
-     "vorsprung": -0.00008,
+     "z": 1.11,
+     "vorsprung": 0.00019,
      "besteHuerde": false
     }
    },
@@ -477,12 +478,12 @@
    "name": "Aufstellung und Marktwert der Startelf, Ausfaelle",
    "gruppe": "aufst",
    "quelle": "Transfermarkt-Datensatz (CC0), nur 7 Ligen bis 6.7.2026",
-   "status": "geprueft",
+   "status": "aktiv",
    "messung": {
     "mitAufstellung": {
-     "z": 2.18,
-     "vorsprung": 0.00497,
-     "besteHuerde": false
+     "z": 6.2,
+     "vorsprung": 0.00836,
+     "besteHuerde": true
     }
    },
    "merkmale": [

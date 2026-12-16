@@ -2,10 +2,37 @@
  "schema": 2,
  "stichtag": "2026-08-01",
  "huerde": 3.47,
- "zaehlerVersuche": 41,
+ "betrachtung": 1,
+ "fingerabdruck": {
+  "n": 64897,
+  "letzte": "2026-05-24",
+  "summe": "04e8544b"
+ },
+ "zaehlerVersuche": 80,
  "mengen": [
   {
    "menge": "alle",
+   "pruefart": "walk-forward",
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "lernen": 62156,
+     "pruefen": 2741
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "lernen": 56694,
+     "pruefen": 5462
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "lernen": 53481,
+     "pruefen": 3213
+    }
+   ],
    "spiele": {
     "lernen": 59220,
     "training": 50329,
@@ -19,10 +46,34 @@
      "schritt": 1,
      "gruppe": "form",
      "zu": [],
-     "verlustPruefen": 1.0226,
-     "vorsprung": -0.00026,
-     "standardfehler": 0.00031,
-     "z": -0.86,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": 0.00003,
+       "z": 0.06
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": -0.00051,
+       "z": -1.55
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": 0.00075,
+       "z": 1.64
+      }
+     ],
+     "vorsprung": -0.00002,
+     "standardfehler": 0.00023,
+     "z": -0.11,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -30,10 +81,34 @@
      "schritt": 1,
      "gruppe": "ort",
      "zu": [],
-     "verlustPruefen": 1.0225,
-     "vorsprung": -0.00013,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": -0.00026,
+       "z": -0.87
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": -0.00039,
+       "z": -2.36
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": -0.00005,
+       "z": -0.32
+      }
+     ],
+     "vorsprung": -0.00026,
      "standardfehler": 0.00012,
-     "z": -1.15,
+     "z": -2.26,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -41,10 +116,34 @@
      "schritt": 1,
      "gruppe": "ruhe",
      "zu": [],
-     "verlustPruefen": 1.0224,
-     "vorsprung": -0.00007,
-     "standardfehler": 0.00004,
-     "z": -1.59,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": -0.00004,
+       "z": -0.59
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": -0.00016,
+       "z": -3.2
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": 0.00001,
+       "z": 0.15
+      }
+     ],
+     "vorsprung": -0.00008,
+     "standardfehler": 0.00003,
+     "z": -2.64,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -52,10 +151,34 @@
      "schritt": 1,
      "gruppe": "saison",
      "zu": [],
-     "verlustPruefen": 1.0221,
-     "vorsprung": 0.00028,
-     "standardfehler": 0.00015,
-     "z": 1.9,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": -0.00012,
+       "z": -0.46
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": 0.00006,
+       "z": 0.22
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": 0.00011,
+       "z": 0.29
+      }
+     ],
+     "vorsprung": 0.00003,
+     "standardfehler": 0.00019,
+     "z": 0.17,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -63,21 +186,69 @@
      "schritt": 1,
      "gruppe": "staerke",
      "zu": [],
-     "verlustPruefen": 1.0211,
-     "vorsprung": 0.00124,
-     "standardfehler": 0.0004,
-     "z": 3.08,
-     "besteHuerde": false
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": 0.00164,
+       "z": 2.5
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": 0.0009,
+       "z": 2.96
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": 0.00152,
+       "z": 4.17
+      }
+     ],
+     "vorsprung": 0.00125,
+     "standardfehler": 0.00024,
+     "z": 5.27,
+     "stabil": true,
+     "besteHuerde": true
     },
     {
      "menge": "alle",
      "schritt": 1,
      "gruppe": "tempo",
      "zu": [],
-     "verlustPruefen": 1.0221,
-     "vorsprung": 0.00031,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": -0.00049,
+       "z": -2.02
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": -0.00008,
+       "z": -0.32
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": -0.00018,
+       "z": -0.52
+      }
+     ],
+     "vorsprung": -0.00021,
      "standardfehler": 0.00017,
-     "z": 1.86,
+     "z": -1.24,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -85,10 +256,34 @@
      "schritt": 1,
      "gruppe": "serie",
      "zu": [],
-     "verlustPruefen": 1.0225,
-     "vorsprung": -0.00011,
-     "standardfehler": 0.00023,
-     "z": -0.46,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": -0.00056,
+       "z": -1.66
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": -0.0003,
+       "z": -0.8
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": -0.0003,
+       "z": -0.51
+      }
+     ],
+     "vorsprung": -0.00036,
+     "standardfehler": 0.00026,
+     "z": -1.41,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -96,10 +291,34 @@
      "schritt": 1,
      "gruppe": "last",
      "zu": [],
-     "verlustPruefen": 1.0225,
-     "vorsprung": -0.00012,
-     "standardfehler": 0.0002,
-     "z": -0.58,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": -0.00034,
+       "z": -1.29
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": -0.00047,
+       "z": -1.26
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": -0.00038,
+       "z": -0.68
+      }
+     ],
+     "vorsprung": -0.00041,
+     "standardfehler": 0.00025,
+     "z": -1.68,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -107,10 +326,34 @@
      "schritt": 1,
      "gruppe": "angriff",
      "zu": [],
-     "verlustPruefen": 1.0225,
-     "vorsprung": -0.00015,
-     "standardfehler": 0.00029,
-     "z": -0.51,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": -0.00013,
+       "z": -0.3
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": -0.00034,
+       "z": -1.17
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": 0.00055,
+       "z": 1.31
+      }
+     ],
+     "vorsprung": -0.00004,
+     "standardfehler": 0.00021,
+     "z": -0.19,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -118,10 +361,34 @@
      "schritt": 1,
      "gruppe": "duell",
      "zu": [],
-     "verlustPruefen": 1.0222,
-     "vorsprung": 0.00021,
-     "standardfehler": 0.00028,
-     "z": 0.75,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": 0.00073,
+       "z": 1.69
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": 0.00025,
+       "z": 0.99
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": 0.00039,
+       "z": 1.4
+      }
+     ],
+     "vorsprung": 0.00041,
+     "standardfehler": 0.00018,
+     "z": 2.28,
+     "stabil": true,
      "besteHuerde": false
     },
     {
@@ -129,10 +396,34 @@
      "schritt": 1,
      "gruppe": "kalender",
      "zu": [],
-     "verlustPruefen": 1.0226,
-     "vorsprung": -0.00025,
-     "standardfehler": 0.00022,
-     "z": -1.14,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": -0.00057,
+       "z": -2.58
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": -0.00046,
+       "z": -1.22
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": -0.00054,
+       "z": -0.99
+      }
+     ],
+     "vorsprung": -0.00051,
+     "standardfehler": 0.00024,
+     "z": -2.09,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -140,10 +431,34 @@
      "schritt": 1,
      "gruppe": "termin",
      "zu": [],
-     "verlustPruefen": 1.0225,
-     "vorsprung": -0.00008,
-     "standardfehler": 0.00034,
-     "z": -0.23,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": 0.00054,
+       "z": 0.8
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": -0.00049,
+       "z": -0.94
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": 0.00003,
+       "z": 0.04
+      }
+     ],
+     "vorsprung": -0.0001,
+     "standardfehler": 0.00036,
+     "z": -0.27,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -151,10 +466,34 @@
      "schritt": 1,
      "gruppe": "motiv",
      "zu": [],
-     "verlustPruefen": 1.0214,
-     "vorsprung": 0.00096,
-     "standardfehler": 0.00043,
-     "z": 2.25,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": 0.00099,
+       "z": 1.5
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": 0.00039,
+       "z": 0.94
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": 0.00098,
+       "z": 1.49
+      }
+     ],
+     "vorsprung": 0.0007,
+     "standardfehler": 0.00031,
+     "z": 2.23,
+     "stabil": true,
      "besteHuerde": false
     },
     {
@@ -162,10 +501,34 @@
      "schritt": 1,
      "gruppe": "reise",
      "zu": [],
-     "verlustPruefen": 1.0221,
-     "vorsprung": 0.00025,
-     "standardfehler": 0.00022,
-     "z": 1.14,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": 0.00065,
+       "z": 1.4
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": -0.00043,
+       "z": -1.11
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": 0.00001,
+       "z": 0.03
+      }
+     ],
+     "vorsprung": -0.00005,
+     "standardfehler": 0.00023,
+     "z": -0.21,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -173,10 +536,34 @@
      "schritt": 1,
      "gruppe": "wetter",
      "zu": [],
-     "verlustPruefen": 1.0225,
-     "vorsprung": -0.00011,
-     "standardfehler": 0.00008,
-     "z": -1.42,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": 0,
+       "z": -0.01
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": -0.00006,
+       "z": -0.79
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": -0.00142,
+       "z": -1.37
+      }
+     ],
+     "vorsprung": -0.00043,
+     "standardfehler": 0.0003,
+     "z": -1.46,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -184,10 +571,34 @@
      "schritt": 1,
      "gruppe": "pokal",
      "zu": [],
-     "verlustPruefen": 1.0224,
-     "vorsprung": -0.00003,
-     "standardfehler": 0.00018,
-     "z": -0.16,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": 0.00054,
+       "z": 1.28
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": -0.00069,
+       "z": -1.71
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": -0.00093,
+       "z": -1.45
+      }
+     ],
+     "vorsprung": -0.00046,
+     "standardfehler": 0.00028,
+     "z": -1.63,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -195,10 +606,34 @@
      "schritt": 1,
      "gruppe": "trainer",
      "zu": [],
-     "verlustPruefen": 1.0224,
-     "vorsprung": -0.00002,
-     "standardfehler": 0.00033,
-     "z": -0.05,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": 0.00094,
+       "z": 1.61
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": -0.00172,
+       "z": -2.45
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": -0.00097,
+       "z": -1.4
+      }
+     ],
+     "vorsprung": -0.00087,
+     "standardfehler": 0.00041,
+     "z": -2.11,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -206,10 +641,34 @@
      "schritt": 1,
      "gruppe": "nachrichten",
      "zu": [],
-     "verlustPruefen": 1.0224,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": 0,
+       "z": 0
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": 0,
+       "z": 0
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": 0,
+       "z": 0
+      }
+     ],
      "vorsprung": 0,
      "standardfehler": 0,
      "z": 0,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -217,10 +676,34 @@
      "schritt": 1,
      "gruppe": "mitte",
      "zu": [],
-     "verlustPruefen": 1.0226,
-     "vorsprung": -0.00026,
-     "standardfehler": 0.00024,
-     "z": -1.06,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": -0.00034,
+       "z": -1.05
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": -0.00045,
+       "z": -1.67
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": 0.00025,
+       "z": 0.73
+      }
+     ],
+     "vorsprung": -0.00022,
+     "standardfehler": 0.00018,
+     "z": -1.25,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -228,60 +711,810 @@
      "schritt": 1,
      "gruppe": "pi",
      "zu": [],
-     "verlustPruefen": 1.0219,
-     "vorsprung": 0.00044,
-     "standardfehler": 0.0003,
-     "z": 1.5,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": 0.00019,
+       "z": 0.37
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": 0.00046,
+       "z": 1.44
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": 0.00063,
+       "z": 1.58
+      }
+     ],
+     "vorsprung": 0.00045,
+     "standardfehler": 0.00023,
+     "z": 1.95,
+     "stabil": true,
+     "besteHuerde": false
+    },
+    {
+     "menge": "alle",
+     "schritt": 2,
+     "gruppe": "form",
+     "zu": [
+      "staerke"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": 0.00021,
+       "z": 0.39
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": -0.00052,
+       "z": -1.4
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": 0.00105,
+       "z": 2.16
+      }
+     ],
+     "vorsprung": 0.0001,
+     "standardfehler": 0.00026,
+     "z": 0.39,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "alle",
+     "schritt": 2,
+     "gruppe": "ort",
+     "zu": [
+      "staerke"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": 0.00005,
+       "z": 0.26
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": -0.00038,
+       "z": -2.49
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": 0.00002,
+       "z": 0.13
+      }
+     ],
+     "vorsprung": -0.00016,
+     "standardfehler": 0.0001,
+     "z": -1.59,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "alle",
+     "schritt": 2,
+     "gruppe": "ruhe",
+     "zu": [
+      "staerke"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": -0.00004,
+       "z": -0.56
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": -0.00016,
+       "z": -3.21
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": 0.00001,
+       "z": 0.21
+      }
+     ],
+     "vorsprung": -0.00009,
+     "standardfehler": 0.00003,
+     "z": -2.59,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "alle",
+     "schritt": 2,
+     "gruppe": "saison",
+     "zu": [
+      "staerke"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": 0.00034,
+       "z": 1.07
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": 0.00042,
+       "z": 1.9
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": 0.00042,
+       "z": 1.35
+      }
+     ],
+     "vorsprung": 0.0004,
+     "standardfehler": 0.00016,
+     "z": 2.55,
+     "stabil": true,
+     "besteHuerde": false
+    },
+    {
+     "menge": "alle",
+     "schritt": 2,
+     "gruppe": "tempo",
+     "zu": [
+      "staerke"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": -0.00027,
+       "z": -1.6
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": 0.00007,
+       "z": 0.62
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": -0.00025,
+       "z": -1.41
+      }
+     ],
+     "vorsprung": -0.0001,
+     "standardfehler": 0.00009,
+     "z": -1.15,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "alle",
+     "schritt": 2,
+     "gruppe": "serie",
+     "zu": [
+      "staerke"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": -0.00052,
+       "z": -1.41
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": 0.00018,
+       "z": 0.74
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": 0.0005,
+       "z": 1.42
+      }
+     ],
+     "vorsprung": 0.0001,
+     "standardfehler": 0.00018,
+     "z": 0.59,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "alle",
+     "schritt": 2,
+     "gruppe": "last",
+     "zu": [
+      "staerke"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": -0.00033,
+       "z": -1.31
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": 0.00001,
+       "z": 0.05
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": 0,
+       "z": 0.01
+      }
+     ],
+     "vorsprung": -0.00007,
+     "standardfehler": 0.00012,
+     "z": -0.64,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "alle",
+     "schritt": 2,
+     "gruppe": "angriff",
+     "zu": [
+      "staerke"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": -0.00029,
+       "z": -0.75
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": -0.00042,
+       "z": -1.5
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": 0.00043,
+       "z": 1.13
+      }
+     ],
+     "vorsprung": -0.00015,
+     "standardfehler": 0.00019,
+     "z": -0.76,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "alle",
+     "schritt": 2,
+     "gruppe": "duell",
+     "zu": [
+      "staerke"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": 0.00029,
+       "z": 0.95
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": 0.00003,
+       "z": 0.15
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": 0.00009,
+       "z": 0.46
+      }
+     ],
+     "vorsprung": 0.00011,
+     "standardfehler": 0.00013,
+     "z": 0.84,
+     "stabil": true,
+     "besteHuerde": false
+    },
+    {
+     "menge": "alle",
+     "schritt": 2,
+     "gruppe": "kalender",
+     "zu": [
+      "staerke"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": -0.0005,
+       "z": -2.49
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": -0.00006,
+       "z": -0.35
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": -0.00031,
+       "z": -1.48
+      }
+     ],
+     "vorsprung": -0.00024,
+     "standardfehler": 0.00011,
+     "z": -2.06,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "alle",
+     "schritt": 2,
+     "gruppe": "termin",
+     "zu": [
+      "staerke"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": -0.00083,
+       "z": -1.25
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": -0.00139,
+       "z": -2.55
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": -0.00151,
+       "z": -2
+      }
+     ],
+     "vorsprung": -0.00129,
+     "standardfehler": 0.00037,
+     "z": -3.46,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "alle",
+     "schritt": 2,
+     "gruppe": "motiv",
+     "zu": [
+      "staerke"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": 0.00119,
+       "z": 1.75
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": 0.00037,
+       "z": 0.91
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": 0.0011,
+       "z": 1.7
+      }
+     ],
+     "vorsprung": 0.00077,
+     "standardfehler": 0.00031,
+     "z": 2.46,
+     "stabil": true,
+     "besteHuerde": false
+    },
+    {
+     "menge": "alle",
+     "schritt": 2,
+     "gruppe": "reise",
+     "zu": [
+      "staerke"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": 0.00016,
+       "z": 0.48
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": -0.00003,
+       "z": -0.1
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": 0.0001,
+       "z": 0.34
+      }
+     ],
+     "vorsprung": 0.00005,
+     "standardfehler": 0.00018,
+     "z": 0.31,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "alle",
+     "schritt": 2,
+     "gruppe": "wetter",
+     "zu": [
+      "staerke"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": 0.00001,
+       "z": 0.06
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": -0.00004,
+       "z": -0.48
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": -0.0001,
+       "z": -0.62
+      }
+     ],
+     "vorsprung": -0.00005,
+     "standardfehler": 0.00007,
+     "z": -0.64,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "alle",
+     "schritt": 2,
+     "gruppe": "pokal",
+     "zu": [
+      "staerke"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": -0.00088,
+       "z": -1.15
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": -0.00157,
+       "z": -3.42
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": -0.0019,
+       "z": -2.46
+      }
+     ],
+     "vorsprung": -0.0015,
+     "standardfehler": 0.00036,
+     "z": -4.16,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "alle",
+     "schritt": 2,
+     "gruppe": "trainer",
+     "zu": [
+      "staerke"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": 0.00049,
+       "z": 1.06
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": -0.00153,
+       "z": -2.94
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": -0.00241,
+       "z": -3.19
+      }
+     ],
+     "vorsprung": -0.00129,
+     "standardfehler": 0.00035,
+     "z": -3.73,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "alle",
+     "schritt": 2,
+     "gruppe": "nachrichten",
+     "zu": [
+      "staerke"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": 0,
+       "z": 0
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": 0,
+       "z": 0
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": 0,
+       "z": 0
+      }
+     ],
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "alle",
+     "schritt": 2,
+     "gruppe": "mitte",
+     "zu": [
+      "staerke"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": -0.00017,
+       "z": -0.37
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": -0.00035,
+       "z": -1.08
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": 0.00071,
+       "z": 1.76
+      }
+     ],
+     "vorsprung": -0.00001,
+     "standardfehler": 0.00022,
+     "z": -0.03,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "alle",
+     "schritt": 2,
+     "gruppe": "pi",
+     "zu": [
+      "staerke"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2741,
+       "vorsprung": 0,
+       "z": 0
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 5462,
+       "vorsprung": 0.00055,
+       "z": 1.16
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 3213,
+       "vorsprung": 0.00111,
+       "z": 1.8
+      }
+     ],
+     "vorsprung": 0.00058,
+     "standardfehler": 0.00034,
+     "z": 1.67,
+     "stabil": false,
      "besteHuerde": false
     }
    ],
-   "gewaehlt": [],
+   "gewaehlt": [
+    "staerke"
+   ],
+   "challenger": [
+    "staerke"
+   ],
+   "champion": {
+    "champion": {
+     "gruppen": [
+      "staerke"
+     ],
+     "seit": "2026-12-14"
+    },
+    "aktion": "erstes",
+    "grund": "noch kein Champion vorhanden, erste Wahl uebernommen"
+   },
    "pruefen": {
     "altesModellK6": 1.0221,
     "nurBasisKalibriert": 1.0224,
-    "ende": 1.0224,
-    "vorsprungGegenK6": -0.00031,
-    "standardfehler": 0.00059,
+    "ende": 1.0211,
+    "vorsprungGegenK6": 0.00092,
+    "standardfehler": 0.00077,
     "spiele": 5677,
     "spieltage": 1660
    },
    "lernstand": {
-    "name": "L60",
-    "runde": 60,
-    "pruefsumme": "033d5690",
-    "gruppen": [],
+    "name": "L400",
+    "runde": 400,
+    "pruefsumme": "01af6d8f",
+    "gruppen": [
+     "staerke"
+    ],
     "namen": [
      "lnH",
      "lnD",
-     "lnA"
+     "lnA",
+     "dElo"
     ],
     "standardisierung": {
      "mittel": {
       "lnH": 0,
       "lnD": 0,
-      "lnA": 0
+      "lnA": 0,
+      "dElo": 0.149801
      },
      "streuung": {
       "lnH": 1,
       "lnD": 1,
-      "lnA": 1
+      "lnA": 1,
+      "dElo": 0.294796
      }
     },
     "gewichte": [
      [
-      0.95619,
-      0.06755,
-      -0.02821
+      0.74461,
+      0.18597,
+      -0.01128,
+      0.09226
      ],
      [
-      0.034,
-      0.91975,
-      0.01411
+      0.1102,
+      0.78152,
+      0.11142,
+      0.00807
      ],
      [
-      0.00981,
-      0.0127,
-      1.0141
+      0.14519,
+      0.03251,
+      0.89986,
+      -0.10033
      ]
     ]
    },
@@ -290,25 +1523,103 @@
      "lernstand": "L0",
      "verlustLernen": 1.0309,
      "verlustPruefen": 0.9888,
-     "pruefsumme": "6d5e6a08"
+     "pruefsumme": "0e4d8ebc"
     },
     {
      "lernstand": "L25",
-     "verlustLernen": 1.0299,
-     "verlustPruefen": 0.9882,
-     "pruefsumme": "dd65a264"
+     "verlustLernen": 1.0298,
+     "verlustPruefen": 0.9877,
+     "pruefsumme": "13735dca"
     },
     {
      "lernstand": "L50",
-     "verlustLernen": 1.0298,
-     "verlustPruefen": 0.9881,
-     "pruefsumme": "f7807e0d"
+     "verlustLernen": 1.0297,
+     "verlustPruefen": 0.9873,
+     "pruefsumme": "8a7d27a9"
     },
     {
      "lernstand": "L75",
-     "verlustLernen": 1.0298,
-     "verlustPruefen": 0.9881,
-     "pruefsumme": "c95bf19a"
+     "verlustLernen": 1.0296,
+     "verlustPruefen": 0.9871,
+     "pruefsumme": "8f221644"
+    },
+    {
+     "lernstand": "L100",
+     "verlustLernen": 1.0295,
+     "verlustPruefen": 0.9869,
+     "pruefsumme": "93a12138"
+    },
+    {
+     "lernstand": "L125",
+     "verlustLernen": 1.0295,
+     "verlustPruefen": 0.9868,
+     "pruefsumme": "554f4fc5"
+    },
+    {
+     "lernstand": "L150",
+     "verlustLernen": 1.0295,
+     "verlustPruefen": 0.9867,
+     "pruefsumme": "e0b441b1"
+    },
+    {
+     "lernstand": "L175",
+     "verlustLernen": 1.0294,
+     "verlustPruefen": 0.9866,
+     "pruefsumme": "50c50d82"
+    },
+    {
+     "lernstand": "L200",
+     "verlustLernen": 1.0294,
+     "verlustPruefen": 0.9865,
+     "pruefsumme": "f33f8af1"
+    },
+    {
+     "lernstand": "L225",
+     "verlustLernen": 1.0294,
+     "verlustPruefen": 0.9865,
+     "pruefsumme": "223447de"
+    },
+    {
+     "lernstand": "L250",
+     "verlustLernen": 1.0294,
+     "verlustPruefen": 0.9864,
+     "pruefsumme": "fd7af7e3"
+    },
+    {
+     "lernstand": "L275",
+     "verlustLernen": 1.0294,
+     "verlustPruefen": 0.9864,
+     "pruefsumme": "55a5384d"
+    },
+    {
+     "lernstand": "L300",
+     "verlustLernen": 1.0294,
+     "verlustPruefen": 0.9864,
+     "pruefsumme": "1dcd0d81"
+    },
+    {
+     "lernstand": "L325",
+     "verlustLernen": 1.0294,
+     "verlustPruefen": 0.9864,
+     "pruefsumme": "1d196930"
+    },
+    {
+     "lernstand": "L350",
+     "verlustLernen": 1.0294,
+     "verlustPruefen": 0.9863,
+     "pruefsumme": "fe94647c"
+    },
+    {
+     "lernstand": "L375",
+     "verlustLernen": 1.0294,
+     "verlustPruefen": 0.9864,
+     "pruefsumme": "cd2c62d2"
+    },
+    {
+     "lernstand": "L400",
+     "verlustLernen": 1.0294,
+     "verlustPruefen": 0.9863,
+     "pruefsumme": "01af6d8f"
     }
    ],
    "nichtlinear": {
@@ -335,11 +1646,11 @@
      "mitte",
      "pi"
     ],
-    "verlustPruefenLinear": 1.0224,
+    "verlustPruefenLinear": 1.0211,
     "verlustPruefenNichtlinear": 1.0221,
-    "vorsprung": 0.00031,
-    "standardfehler": 0.00059,
-    "z": 0.53,
+    "vorsprung": -0.00092,
+    "standardfehler": 0.00077,
+    "z": -1.2,
     "besteHuerde": false,
     "runde": 0,
     "spiele": 5677,
@@ -348,6 +1659,27 @@
   },
   {
    "menge": "mitAufstellung",
+   "pruefart": "walk-forward",
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "lernen": 23047,
+     "pruefen": 2056
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "lernen": 20837,
+     "pruefen": 2210
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "lernen": 18669,
+     "pruefen": 2168
+    }
+   ],
    "spiele": {
     "lernen": 23047,
     "training": 19576,
@@ -361,10 +1693,34 @@
      "schritt": 1,
      "gruppe": "form",
      "zu": [],
-     "verlustPruefen": 0.9816,
-     "vorsprung": 0,
-     "standardfehler": 0.0006,
-     "z": 0.01,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": 0,
+       "z": 0.01
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": -0.00007,
+       "z": -0.09
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0,
+       "z": 0
+      }
+     ],
+     "vorsprung": -0.00002,
+     "standardfehler": 0.00032,
+     "z": -0.07,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -372,10 +1728,34 @@
      "schritt": 1,
      "gruppe": "ort",
      "zu": [],
-     "verlustPruefen": 0.9819,
-     "vorsprung": -0.00029,
-     "standardfehler": 0.00027,
-     "z": -1.05,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00029,
+       "z": -1.05
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": -0.00028,
+       "z": -0.72
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0,
+       "z": 0
+      }
+     ],
+     "vorsprung": -0.00019,
+     "standardfehler": 0.00016,
+     "z": -1.18,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -383,10 +1763,34 @@
      "schritt": 1,
      "gruppe": "ruhe",
      "zu": [],
-     "verlustPruefen": 0.9816,
-     "vorsprung": -0.00008,
-     "standardfehler": 0.00013,
-     "z": -0.57,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00008,
+       "z": -0.57
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": -0.0001,
+       "z": -1.26
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0,
+       "z": 0
+      }
+     ],
+     "vorsprung": -0.00006,
+     "standardfehler": 0.00005,
+     "z": -1.16,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -394,10 +1798,34 @@
      "schritt": 1,
      "gruppe": "saison",
      "zu": [],
-     "verlustPruefen": 0.9818,
-     "vorsprung": -0.00024,
-     "standardfehler": 0.00017,
-     "z": -1.44,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00024,
+       "z": -1.44
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": 0.0005,
+       "z": 0.79
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0,
+       "z": 0
+      }
+     ],
+     "vorsprung": 0.00009,
+     "standardfehler": 0.00022,
+     "z": 0.42,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -405,21 +1833,69 @@
      "schritt": 1,
      "gruppe": "staerke",
      "zu": [],
-     "verlustPruefen": 0.9797,
-     "vorsprung": 0.00182,
-     "standardfehler": 0.00077,
-     "z": 2.37,
-     "besteHuerde": false
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": 0.00182,
+       "z": 2.37
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": 0.0014,
+       "z": 1.76
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0.00289,
+       "z": 4.68
+      }
+     ],
+     "vorsprung": 0.00204,
+     "standardfehler": 0.00042,
+     "z": 4.82,
+     "stabil": true,
+     "besteHuerde": true
     },
     {
      "menge": "mitAufstellung",
      "schritt": 1,
      "gruppe": "tempo",
      "zu": [],
-     "verlustPruefen": 0.9819,
-     "vorsprung": -0.00038,
-     "standardfehler": 0.00071,
-     "z": -0.53,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00038,
+       "z": -0.53
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": -0.00001,
+       "z": -0.02
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0.00277,
+       "z": 2.86
+      }
+     ],
+     "vorsprung": 0.00081,
+     "standardfehler": 0.00043,
+     "z": 1.9,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -427,10 +1903,34 @@
      "schritt": 1,
      "gruppe": "serie",
      "zu": [],
-     "verlustPruefen": 0.9818,
-     "vorsprung": -0.00025,
-     "standardfehler": 0.00034,
-     "z": -0.73,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00025,
+       "z": -0.73
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": 0.00047,
+       "z": 1.18
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0,
+       "z": 0
+      }
+     ],
+     "vorsprung": 0.00008,
+     "standardfehler": 0.00018,
+     "z": 0.47,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -438,10 +1938,34 @@
      "schritt": 1,
      "gruppe": "last",
      "zu": [],
-     "verlustPruefen": 0.983,
-     "vorsprung": -0.00147,
-     "standardfehler": 0.00061,
-     "z": -2.41,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00147,
+       "z": -2.41
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": 0.00058,
+       "z": 0.69
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0.00145,
+       "z": 1.88
+      }
+     ],
+     "vorsprung": 0.00022,
+     "standardfehler": 0.00043,
+     "z": 0.5,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -449,10 +1973,34 @@
      "schritt": 1,
      "gruppe": "angriff",
      "zu": [],
-     "verlustPruefen": 0.9815,
-     "vorsprung": 0.00003,
-     "standardfehler": 0.00061,
-     "z": 0.05,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": 0.00003,
+       "z": 0.05
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": -0.00064,
+       "z": -0.95
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0.00312,
+       "z": 4.99
+      }
+     ],
+     "vorsprung": 0.00084,
+     "standardfehler": 0.00037,
+     "z": 2.27,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -460,10 +2008,34 @@
      "schritt": 1,
      "gruppe": "duell",
      "zu": [],
-     "verlustPruefen": 0.9816,
-     "vorsprung": 0.00001,
-     "standardfehler": 0.00055,
-     "z": 0.02,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": 0.00001,
+       "z": 0.02
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": 0.0006,
+       "z": 1.19
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0.00296,
+       "z": 3.82
+      }
+     ],
+     "vorsprung": 0.0012,
+     "standardfehler": 0.00036,
+     "z": 3.35,
+     "stabil": true,
      "besteHuerde": false
     },
     {
@@ -471,10 +2043,34 @@
      "schritt": 1,
      "gruppe": "kalender",
      "zu": [],
-     "verlustPruefen": 0.9819,
-     "vorsprung": -0.00028,
-     "standardfehler": 0.00044,
-     "z": -0.64,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00028,
+       "z": -0.64
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": -0.00013,
+       "z": -0.32
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0.00135,
+       "z": 1.96
+      }
+     ],
+     "vorsprung": 0.00032,
+     "standardfehler": 0.00031,
+     "z": 1.05,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -482,10 +2078,34 @@
      "schritt": 1,
      "gruppe": "termin",
      "zu": [],
-     "verlustPruefen": 0.9829,
-     "vorsprung": -0.00131,
-     "standardfehler": 0.00064,
-     "z": -2.04,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00131,
+       "z": -2.04
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": 0.00081,
+       "z": 0.94
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0,
+       "z": 0
+      }
+     ],
+     "vorsprung": -0.00014,
+     "standardfehler": 0.00036,
+     "z": -0.39,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -493,10 +2113,34 @@
      "schritt": 1,
      "gruppe": "motiv",
      "zu": [],
-     "verlustPruefen": 0.9816,
-     "vorsprung": -0.00007,
-     "standardfehler": 0.00073,
-     "z": -0.1,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00007,
+       "z": -0.1
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": -0.00143,
+       "z": -1.6
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0.0046,
+       "z": 4.47
+      }
+     ],
+     "vorsprung": 0.00103,
+     "standardfehler": 0.00052,
+     "z": 1.98,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -504,10 +2148,34 @@
      "schritt": 1,
      "gruppe": "reise",
      "zu": [],
-     "verlustPruefen": 0.9819,
-     "vorsprung": -0.00031,
-     "standardfehler": 0.00031,
-     "z": -0.99,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00031,
+       "z": -0.99
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": -0.00024,
+       "z": -1.41
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0.00231,
+       "z": 4.17
+      }
+     ],
+     "vorsprung": 0.0006,
+     "standardfehler": 0.00022,
+     "z": 2.72,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -515,10 +2183,34 @@
      "schritt": 1,
      "gruppe": "wetter",
      "zu": [],
-     "verlustPruefen": 0.9821,
-     "vorsprung": -0.00052,
-     "standardfehler": 0.00037,
-     "z": -1.41,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00052,
+       "z": -1.41
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": -0.00011,
+       "z": -0.27
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0.00155,
+       "z": 2.96
+      }
+     ],
+     "vorsprung": 0.00032,
+     "standardfehler": 0.00025,
+     "z": 1.26,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -526,10 +2218,34 @@
      "schritt": 1,
      "gruppe": "pokal",
      "zu": [],
-     "verlustPruefen": 0.9816,
-     "vorsprung": 0.00001,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": 0.00001,
+       "z": 0.02
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": -0.00006,
+       "z": -0.07
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0.00098,
+       "z": 1.29
+      }
+     ],
+     "vorsprung": 0.00031,
      "standardfehler": 0.00041,
-     "z": 0.02,
+     "z": 0.75,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -537,10 +2253,34 @@
      "schritt": 1,
      "gruppe": "trainer",
      "zu": [],
-     "verlustPruefen": 0.9817,
-     "vorsprung": -0.00011,
-     "standardfehler": 0.00065,
-     "z": -0.17,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00011,
+       "z": -0.17
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": 0.00021,
+       "z": 0.27
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0.00164,
+       "z": 2.05
+      }
+     ],
+     "vorsprung": 0.00059,
+     "standardfehler": 0.00043,
+     "z": 1.37,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -548,10 +2288,34 @@
      "schritt": 1,
      "gruppe": "nachrichten",
      "zu": [],
-     "verlustPruefen": 0.9825,
-     "vorsprung": -0.00095,
-     "standardfehler": 0.00094,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00095,
+       "z": -1.01
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": 0,
+       "z": 0
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0,
+       "z": 0
+      }
+     ],
+     "vorsprung": -0.0003,
+     "standardfehler": 0.0003,
      "z": -1.01,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -559,10 +2323,34 @@
      "schritt": 1,
      "gruppe": "mitte",
      "zu": [],
-     "verlustPruefen": 0.9815,
-     "vorsprung": 0.00002,
-     "standardfehler": 0.00056,
-     "z": 0.04,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": 0.00002,
+       "z": 0.04
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": 0.00008,
+       "z": 0.14
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0,
+       "z": 0
+      }
+     ],
+     "vorsprung": 0.00004,
+     "standardfehler": 0.00026,
+     "z": 0.14,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -570,10 +2358,34 @@
      "schritt": 1,
      "gruppe": "pi",
      "zu": [],
-     "verlustPruefen": 0.9817,
-     "vorsprung": -0.00008,
-     "standardfehler": 0.0002,
-     "z": -0.41,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00008,
+       "z": -0.41
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": 0.00063,
+       "z": 1.36
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0,
+       "z": 0
+      }
+     ],
+     "vorsprung": 0.00019,
+     "standardfehler": 0.00017,
+     "z": 1.11,
+     "stabil": false,
      "besteHuerde": false
     },
     {
@@ -581,60 +2393,859 @@
      "schritt": 1,
      "gruppe": "aufst",
      "zu": [],
-     "verlustPruefen": 0.9766,
-     "vorsprung": 0.00497,
-     "standardfehler": 0.00228,
-     "z": 2.18,
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": 0.00497,
+       "z": 2.18
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": 0.00845,
+       "z": 3.42
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0.0115,
+       "z": 5.16
+      }
+     ],
+     "vorsprung": 0.00836,
+     "standardfehler": 0.00135,
+     "z": 6.2,
+     "stabil": true,
+     "besteHuerde": true
+    },
+    {
+     "menge": "mitAufstellung",
+     "schritt": 2,
+     "gruppe": "form",
+     "zu": [
+      "aufst"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00028,
+       "z": -0.42
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": -0.00019,
+       "z": -0.39
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": -0.00143,
+       "z": -1.47
+      }
+     ],
+     "vorsprung": -0.00064,
+     "standardfehler": 0.00042,
+     "z": -1.5,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "mitAufstellung",
+     "schritt": 2,
+     "gruppe": "ort",
+     "zu": [
+      "aufst"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": 0.00093,
+       "z": 2.68
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": 0.00011,
+       "z": 0.89
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": -0.00001,
+       "z": -0.02
+      }
+     ],
+     "vorsprung": 0.00033,
+     "standardfehler": 0.00017,
+     "z": 1.9,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "mitAufstellung",
+     "schritt": 2,
+     "gruppe": "ruhe",
+     "zu": [
+      "aufst"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00007,
+       "z": -0.55
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": -0.00011,
+       "z": -1.35
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0.00014,
+       "z": 0.75
+      }
+     ],
+     "vorsprung": -0.00001,
+     "standardfehler": 0.00008,
+     "z": -0.13,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "mitAufstellung",
+     "schritt": 2,
+     "gruppe": "saison",
+     "zu": [
+      "aufst"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": 0.00071,
+       "z": 2.45
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": 0.00003,
+       "z": 0.07
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": -0.00239,
+       "z": -3.32
+      }
+     ],
+     "vorsprung": -0.00057,
+     "standardfehler": 0.00029,
+     "z": -1.98,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "mitAufstellung",
+     "schritt": 2,
+     "gruppe": "staerke",
+     "zu": [
+      "aufst"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00101,
+       "z": -2.23
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": 0.00003,
+       "z": 0.79
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": -0.0014,
+       "z": -2.85
+      }
+     ],
+     "vorsprung": -0.00078,
+     "standardfehler": 0.00022,
+     "z": -3.55,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "mitAufstellung",
+     "schritt": 2,
+     "gruppe": "tempo",
+     "zu": [
+      "aufst"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": 0.00035,
+       "z": 0.59
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": -0.00003,
+       "z": -0.06
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0.00079,
+       "z": 0.99
+      }
+     ],
+     "vorsprung": 0.00037,
+     "standardfehler": 0.00036,
+     "z": 1.03,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "mitAufstellung",
+     "schritt": 2,
+     "gruppe": "serie",
+     "zu": [
+      "aufst"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00014,
+       "z": -0.48
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": 0.0006,
+       "z": 1.7
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": -0.00001,
+       "z": -0.03
+      }
+     ],
+     "vorsprung": 0.00016,
+     "standardfehler": 0.0002,
+     "z": 0.79,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "mitAufstellung",
+     "schritt": 2,
+     "gruppe": "last",
+     "zu": [
+      "aufst"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00126,
+       "z": -1.76
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": 0.00003,
+       "z": 0.04
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": -0.00133,
+       "z": -1.86
+      }
+     ],
+     "vorsprung": -0.00084,
+     "standardfehler": 0.00041,
+     "z": -2.06,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "mitAufstellung",
+     "schritt": 2,
+     "gruppe": "angriff",
+     "zu": [
+      "aufst"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00044,
+       "z": -0.86
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": -0.0006,
+       "z": -2.22
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": -0.00134,
+       "z": -1.93
+      }
+     ],
+     "vorsprung": -0.0008,
+     "standardfehler": 0.0003,
+     "z": -2.65,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "mitAufstellung",
+     "schritt": 2,
+     "gruppe": "duell",
+     "zu": [
+      "aufst"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": 0,
+       "z": 0.01
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": 0.00006,
+       "z": 0.46
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0.0008,
+       "z": 1.97
+      }
+     ],
+     "vorsprung": 0.00029,
+     "standardfehler": 0.00015,
+     "z": 1.97,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "mitAufstellung",
+     "schritt": 2,
+     "gruppe": "kalender",
+     "zu": [
+      "aufst"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00108,
+       "z": -2.21
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": 0.00002,
+       "z": 0.04
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": -0.0005,
+       "z": -0.92
+      }
+     ],
+     "vorsprung": -0.00051,
+     "standardfehler": 0.00028,
+     "z": -1.81,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "mitAufstellung",
+     "schritt": 2,
+     "gruppe": "termin",
+     "zu": [
+      "aufst"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00231,
+       "z": -2.73
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": 0.0002,
+       "z": 0.25
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": -0.00142,
+       "z": -1.8
+      }
+     ],
+     "vorsprung": -0.00115,
+     "standardfehler": 0.00048,
+     "z": -2.41,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "mitAufstellung",
+     "schritt": 2,
+     "gruppe": "motiv",
+     "zu": [
+      "aufst"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": 0.00188,
+       "z": 1.83
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": -0.00147,
+       "z": -1.65
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0.00275,
+       "z": 2.58
+      }
+     ],
+     "vorsprung": 0.00102,
+     "standardfehler": 0.00058,
+     "z": 1.77,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "mitAufstellung",
+     "schritt": 2,
+     "gruppe": "reise",
+     "zu": [
+      "aufst"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": 0.00007,
+       "z": 0.35
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": -0.00023,
+       "z": -1.33
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0.00004,
+       "z": 0.47
+      }
+     ],
+     "vorsprung": -0.00004,
+     "standardfehler": 0.00009,
+     "z": -0.44,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "mitAufstellung",
+     "schritt": 2,
+     "gruppe": "wetter",
+     "zu": [
+      "aufst"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": 0.00025,
+       "z": 0.65
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": -0.00003,
+       "z": -0.08
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": -0.00077,
+       "z": -1.67
+      }
+     ],
+     "vorsprung": -0.00019,
+     "standardfehler": 0.00024,
+     "z": -0.78,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "mitAufstellung",
+     "schritt": 2,
+     "gruppe": "pokal",
+     "zu": [
+      "aufst"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00013,
+       "z": -0.48
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": -0.00165,
+       "z": -1.81
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": -0.00305,
+       "z": -2.71
+      }
+     ],
+     "vorsprung": -0.00163,
+     "standardfehler": 0.0005,
+     "z": -3.27,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "mitAufstellung",
+     "schritt": 2,
+     "gruppe": "trainer",
+     "zu": [
+      "aufst"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00001,
+       "z": -0.04
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": -0.00047,
+       "z": -1.13
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": -0.00001,
+       "z": -0.02
+      }
+     ],
+     "vorsprung": -0.00017,
+     "standardfehler": 0.00028,
+     "z": -0.61,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "mitAufstellung",
+     "schritt": 2,
+     "gruppe": "nachrichten",
+     "zu": [
+      "aufst"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00485,
+       "z": -2.12
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": 0,
+       "z": 0
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": 0,
+       "z": 0
+      }
+     ],
+     "vorsprung": -0.00155,
+     "standardfehler": 0.00073,
+     "z": -2.11,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "mitAufstellung",
+     "schritt": 2,
+     "gruppe": "mitte",
+     "zu": [
+      "aufst"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00019,
+       "z": -0.34
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": 0.00039,
+       "z": 1.45
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": -0.00173,
+       "z": -2.14
+      }
+     ],
+     "vorsprung": -0.00051,
+     "standardfehler": 0.00034,
+     "z": -1.51,
+     "stabil": false,
+     "besteHuerde": false
+    },
+    {
+     "menge": "mitAufstellung",
+     "schritt": 2,
+     "gruppe": "pi",
+     "zu": [
+      "aufst"
+     ],
+     "pruefart": "walk-forward",
+     "fenster": [
+      {
+       "ab": "2025-08-01",
+       "bis": "2026-08-01",
+       "spiele": 2056,
+       "vorsprung": -0.00021,
+       "z": -0.52
+      },
+      {
+       "ab": "2024-08-01",
+       "bis": "2025-08-01",
+       "spiele": 2210,
+       "vorsprung": 0.00054,
+       "z": 0.99
+      },
+      {
+       "ab": "2023-08-01",
+       "bis": "2024-08-01",
+       "spiele": 2168,
+       "vorsprung": -0.00249,
+       "z": -3.25
+      }
+     ],
+     "vorsprung": -0.00072,
+     "standardfehler": 0.00035,
+     "z": -2.09,
+     "stabil": false,
      "besteHuerde": false
     }
    ],
-   "gewaehlt": [],
+   "gewaehlt": [
+    "aufst"
+   ],
+   "challenger": [
+    "aufst"
+   ],
+   "champion": {
+    "champion": {
+     "gruppen": [
+      "aufst"
+     ],
+     "seit": "2026-12-14"
+    },
+    "aktion": "erstes",
+    "grund": "noch kein Champion vorhanden, erste Wahl uebernommen"
+   },
    "pruefen": {
     "altesModellK6": 0.9802,
     "nurBasisKalibriert": 0.9816,
-    "ende": 0.9816,
-    "vorsprungGegenK6": -0.00141,
-    "standardfehler": 0.00072,
+    "ende": 0.9766,
+    "vorsprungGegenK6": 0.00356,
+    "standardfehler": 0.00242,
     "spiele": 2056,
     "spieltage": 766
    },
    "lernstand": {
-    "name": "L11",
-    "runde": 11,
-    "pruefsumme": "621478bb",
-    "gruppen": [],
+    "name": "L29",
+    "runde": 29,
+    "pruefsumme": "3fa2fb4b",
+    "gruppen": [
+     "aufst"
+    ],
     "namen": [
      "lnH",
      "lnD",
-     "lnA"
+     "lnA",
+     "dLnStart",
+     "dLnBest",
+     "dFehlt"
     ],
     "standardisierung": {
      "mittel": {
       "lnH": 0,
       "lnD": 0,
-      "lnA": 0
+      "lnA": 0,
+      "dLnStart": 0.009394,
+      "dLnBest": -0.001263,
+      "dFehlt": -0.007431
      },
      "streuung": {
       "lnH": 1,
       "lnD": 1,
-      "lnA": 1
+      "lnA": 1,
+      "dLnStart": 1.189485,
+      "dLnBest": 1.164921,
+      "dFehlt": 0.158583
      }
     },
     "gewichte": [
      [
-      1.02824,
-      0.02088,
-      -0.03019
+      0.81387,
+      0.0194,
+      0.12231,
+      0.12034,
+      0.10365,
+      -0.05984
      ],
      [
-      0.00216,
-      0.96768,
-      -0.00419
+      0.01665,
+      0.93189,
+      0.01296,
+      0.00444,
+      0.0034,
+      -0.0134
      ],
      [
-      -0.03039,
-      0.01144,
-      1.03438
+      0.16948,
+      0.04871,
+      0.86473,
+      -0.12478,
+      -0.10705,
+      0.07324
      ]
     ]
    },
@@ -643,19 +3254,19 @@
      "lernstand": "L0",
      "verlustLernen": 0.9883,
      "verlustPruefen": 0.9931,
-     "pruefsumme": "6d5e6a08"
+     "pruefsumme": "ae572dbc"
     },
     {
      "lernstand": "L25",
-     "verlustLernen": 0.9876,
-     "verlustPruefen": 0.9911,
-     "pruefsumme": "a8a7ad1e"
+     "verlustLernen": 0.9801,
+     "verlustPruefen": 0.9833,
+     "pruefsumme": "11a9e284"
     },
     {
-     "lernstand": "L26",
-     "verlustLernen": 0.9876,
-     "verlustPruefen": 0.9913,
-     "pruefsumme": "22ed92c5"
+     "lernstand": "L44",
+     "verlustLernen": 0.9798,
+     "verlustPruefen": 0.9836,
+     "pruefsumme": "6a1ca911"
     }
    ],
    "nichtlinear": {
@@ -683,11 +3294,11 @@
      "pi",
      "aufst"
     ],
-    "verlustPruefenLinear": 0.9816,
+    "verlustPruefenLinear": 0.9766,
     "verlustPruefenNichtlinear": 0.9802,
-    "vorsprung": 0.00141,
-    "standardfehler": 0.00072,
-    "z": 1.97,
+    "vorsprung": -0.00356,
+    "standardfehler": 0.00242,
+    "z": -1.47,
     "besteHuerde": false,
     "runde": 0,
     "spiele": 2056,
@@ -697,7 +3308,7 @@
  ],
  "regeln": {
   "lernenAuf": "Rolle lernen, vor Stichtag",
-  "waehlenAuf": "Rolle pruefen, vor Stichtag",
+  "waehlenAuf": "walk-forward: 3 Zeitfenster zu je zwoelf Monaten vor dem Stichtag, je Fenster nur auf Spielen davor gelernt; Huerde ueber alle Fenster, Vorsprung in jedem Fenster positiv",
   "versiegelt": "alle Spiele ab Stichtag, Holdout-Saisons ebenfalls nicht angesehen"
  }
 }

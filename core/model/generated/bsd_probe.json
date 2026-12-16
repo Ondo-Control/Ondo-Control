@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "abgerufenUtc": "2026-12-16T05:11:32Z",
+ "abgerufenUtc": "2026-12-16T09:34:46Z",
  "hinweis": "Nur Zaehlwerte und Feldnamen, keine Rohdaten.",
  "fehler": [],
  "statusEvents": {
@@ -167,15 +167,15 @@
   "keineElf": 0,
   "ausfaelleHeimMin1": 20,
   "ausfaelleGastMin1": 27,
-  "stundenBisAnstossMin": 83.3,
-  "stundenBisAnstossMax": 89.8,
+  "stundenBisAnstossMin": 78.9,
+  "stundenBisAnstossMax": 85.4,
   "ausfallGruende": {
    "injured/Knock Injury": 5,
    "injured/other": 1,
    "injured/Physical Discomfort": 2,
    "injured/Calf Injury": 8,
    "injured/Thigh Injury": 9,
-   "injured/Muscle Injury": 28,
+   "injured/Muscle Injury": 29,
    "injured/Cruciate Ligament Injury": 14,
    "injured/Hamstring Injury": 8,
    "suspended/red_card_suspension": 2,
@@ -216,7 +216,7 @@
  },
  "proben": [
   {
-   "gesehenUtc": "2026-12-16T05:11:32Z",
+   "gesehenUtc": "2026-12-16T09:34:46Z",
    "strukturLineups": {
     "/beta": "boolean",
     "/event_id": "number",
@@ -268,7 +268,7 @@
    }
   },
   {
-   "gesehenUtc": "2026-12-16T05:11:33Z",
+   "gesehenUtc": "2026-12-16T09:34:47Z",
    "strukturLineups": {
     "/beta": "boolean",
     "/event_id": "number",

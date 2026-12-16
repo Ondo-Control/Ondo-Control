@@ -1,0 +1,14 @@
+{
+ "schema": 1,
+ "hinweis": "Fehlerbudget (budget.js): Look 1 = bisherige Huerde, spaetere Betrachtungen hoeher; dieselben Daten nie zweimal.",
+ "looks": [
+  {
+   "nr": 1,
+   "am": "2026-12-14",
+   "n": 64897,
+   "letzte": "2026-05-24",
+   "summe": "04e8544b",
+   "huerde": 3.47
+  }
+ ]
+}
