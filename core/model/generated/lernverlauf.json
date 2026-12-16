@@ -1,0 +1,1022 @@
+{
+ "schema": 1,
+ "zyklen": [
+  {
+   "stichtag": "2017-07-01",
+   "bis": "2018-07-01",
+   "spieleBekannt": 27266,
+   "spieleZukunft": 3816,
+   "verlust": {
+    "roh": 1.0088,
+    "kalibriert": 1.0077,
+    "alt": 1.0077,
+    "neu": 1.0077
+   },
+   "kalibrierung": {
+    "roh": {
+     "brier": 0.6035,
+     "ece": 0.0114
+    },
+    "kalibriert": {
+     "brier": 0.6031,
+     "ece": 0.0061
+    },
+    "alt": {
+     "brier": 0.6031,
+     "ece": 0.0061
+    },
+    "neu": {
+     "brier": 0.6031,
+     "ece": 0.0061
+    }
+   },
+   "gewaehlt": {
+    "alt": [],
+    "neu": [],
+    "champion": "erstes"
+   },
+   "vergleiche": {
+    "neuGegenRoh": {
+     "vorsprung": 0.00104,
+     "standardfehler": 0.00067,
+     "z": 1.56
+    },
+    "neuGegenKalibriert": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "neuGegenAlt": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "altGegenKalibriert": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "kalibriertGegenRoh": {
+     "vorsprung": 0.00104,
+     "standardfehler": 0.00067,
+     "z": 1.56
+    }
+   },
+   "hypothesen": [
+    {
+     "hypothese": "dLnBest|dLnBest Stufe 4/4 (hoechste)|Auswaertssieg",
+     "grund": null,
+     "z": 1.76,
+     "huerde": 3.47,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 3816,
+      "vorsprung": -0.00012,
+      "z": -0.19,
+      "bestaetigt": false
+     }
+    },
+    {
+     "hypothese": "dRuhe|dRuhe Stufe 2/4|Auswaertssieg",
+     "grund": null,
+     "z": 1.26,
+     "huerde": 3.47,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 3816,
+      "vorsprung": 0,
+      "z": -0.05,
+      "bestaetigt": false
+     }
+    },
+    {
+     "hypothese": "dEuRuhe|dEuRuhe Stufe 2/4|Auswaertssieg",
+     "grund": null,
+     "z": 1.44,
+     "huerde": 3.47,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 3816,
+      "vorsprung": -0.00001,
+      "z": -0.14,
+      "bestaetigt": false
+     }
+    }
+   ],
+   "rechenzeitSekunden": 86
+  },
+  {
+   "stichtag": "2018-07-01",
+   "bis": "2019-07-01",
+   "spieleBekannt": 31082,
+   "spieleZukunft": 5964,
+   "verlust": {
+    "roh": 1.0275,
+    "kalibriert": 1.0263,
+    "alt": 1.0263,
+    "neu": 1.0263
+   },
+   "kalibrierung": {
+    "roh": {
+     "brier": 0.6169,
+     "ece": 0.0156
+    },
+    "kalibriert": {
+     "brier": 0.6163,
+     "ece": 0.0084
+    },
+    "alt": {
+     "brier": 0.6163,
+     "ece": 0.0084
+    },
+    "neu": {
+     "brier": 0.6163,
+     "ece": 0.0084
+    }
+   },
+   "gewaehlt": {
+    "alt": [],
+    "neu": [],
+    "champion": "bleibt"
+   },
+   "vergleiche": {
+    "neuGegenRoh": {
+     "vorsprung": 0.00118,
+     "standardfehler": 0.00055,
+     "z": 2.13
+    },
+    "neuGegenKalibriert": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "neuGegenAlt": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "altGegenKalibriert": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "kalibriertGegenRoh": {
+     "vorsprung": 0.00118,
+     "standardfehler": 0.00055,
+     "z": 2.13
+    }
+   },
+   "hypothesen": [
+    {
+     "hypothese": "dSaisonPpg|dSaisonPpg Stufe 3/5|Remis",
+     "grund": null,
+     "z": -1.02,
+     "huerde": 3.48,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 5964,
+      "vorsprung": -0.00005,
+      "z": -0.33,
+      "bestaetigt": false
+     }
+    },
+    {
+     "hypothese": "liga|Liga it.2|Remis",
+     "grund": null,
+     "z": 1.91,
+     "huerde": 3.48,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 5964,
+      "vorsprung": 0.00046,
+      "z": 1.99,
+      "bestaetigt": true
+     }
+    },
+    {
+     "hypothese": "dElo|dElo Stufe 2/5|Remis",
+     "grund": null,
+     "z": -0.06,
+     "huerde": 3.48,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 5964,
+      "vorsprung": 0.0002,
+      "z": 1.38,
+      "bestaetigt": false
+     }
+    }
+   ],
+   "rechenzeitSekunden": 77
+  },
+  {
+   "stichtag": "2019-07-01",
+   "bis": "2020-07-01",
+   "spieleBekannt": 37046,
+   "spieleZukunft": 3410,
+   "verlust": {
+    "roh": 1.0416,
+    "kalibriert": 1.0403,
+    "alt": 1.0403,
+    "neu": 1.0403
+   },
+   "kalibrierung": {
+    "roh": {
+     "brier": 0.6269,
+     "ece": 0.0254
+    },
+    "kalibriert": {
+     "brier": 0.626,
+     "ece": 0.0149
+    },
+    "alt": {
+     "brier": 0.626,
+     "ece": 0.0149
+    },
+    "neu": {
+     "brier": 0.626,
+     "ece": 0.0149
+    }
+   },
+   "gewaehlt": {
+    "alt": [],
+    "neu": [],
+    "champion": "bleibt"
+   },
+   "vergleiche": {
+    "neuGegenRoh": {
+     "vorsprung": 0.00128,
+     "standardfehler": 0.00089,
+     "z": 1.45
+    },
+    "neuGegenKalibriert": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "neuGegenAlt": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "altGegenKalibriert": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "kalibriertGegenRoh": {
+     "vorsprung": 0.00128,
+     "standardfehler": 0.00089,
+     "z": 1.45
+    }
+   },
+   "hypothesen": [
+    {
+     "hypothese": "regen|regen Stufe 5/5 (hoechste)|Auswaertssieg",
+     "grund": null,
+     "z": -0.34,
+     "huerde": 3.48,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 3410,
+      "vorsprung": 0.0002,
+      "z": 0.58,
+      "bestaetigt": false
+     }
+    },
+    {
+     "hypothese": "dSaisonGd|dSaisonGd Stufe 2/5|Remis",
+     "grund": null,
+     "z": -0.39,
+     "huerde": 3.48,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 3410,
+      "vorsprung": 0.00011,
+      "z": 1.76,
+      "bestaetigt": true
+     }
+    },
+    {
+     "hypothese": "regen|regen Stufe 5/5 (hoechste)|Heimsieg",
+     "grund": null,
+     "z": -0.34,
+     "huerde": 3.48,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 3410,
+      "vorsprung": 0.0002,
+      "z": 0.58,
+      "bestaetigt": false
+     }
+    }
+   ],
+   "rechenzeitSekunden": 300
+  },
+  {
+   "stichtag": "2020-07-01",
+   "bis": "2021-07-01",
+   "spieleBekannt": 40456,
+   "spieleZukunft": 6424,
+   "verlust": {
+    "roh": 1.0365,
+    "kalibriert": 1.0369,
+    "alt": 1.0369,
+    "neu": 1.0369
+   },
+   "kalibrierung": {
+    "roh": {
+     "brier": 0.6226,
+     "ece": 0.012
+    },
+    "kalibriert": {
+     "brier": 0.6229,
+     "ece": 0.0086
+    },
+    "alt": {
+     "brier": 0.6229,
+     "ece": 0.0086
+    },
+    "neu": {
+     "brier": 0.6229,
+     "ece": 0.0086
+    }
+   },
+   "gewaehlt": {
+    "alt": [],
+    "neu": [],
+    "champion": "bleibt"
+   },
+   "vergleiche": {
+    "neuGegenRoh": {
+     "vorsprung": -0.00045,
+     "standardfehler": 0.00066,
+     "z": -0.67
+    },
+    "neuGegenKalibriert": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "neuGegenAlt": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "altGegenKalibriert": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "kalibriertGegenRoh": {
+     "vorsprung": -0.00045,
+     "standardfehler": 0.00066,
+     "z": -0.67
+    }
+   },
+   "hypothesen": [
+    {
+     "hypothese": "dOrt|dOrt Stufe 5/5 (hoechste)|Heimsieg",
+     "grund": null,
+     "z": 0.45,
+     "huerde": 3.48,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 6424,
+      "vorsprung": -0.0002,
+      "z": -2.81,
+      "bestaetigt": false
+     }
+    },
+    {
+     "hypothese": "dPiAlle|dPiAlle Stufe 5/5 (hoechste)|Heimsieg",
+     "grund": null,
+     "z": 1.37,
+     "huerde": 3.48,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 6424,
+      "vorsprung": 0.00047,
+      "z": 2.57,
+      "bestaetigt": true
+     }
+    },
+    {
+     "hypothese": "dTrDauer|dTrDauer Stufe 4/4 (hoechste)|Auswaertssieg",
+     "grund": null,
+     "z": 0.95,
+     "huerde": 3.49,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 6424,
+      "vorsprung": -0.00007,
+      "z": -0.56,
+      "bestaetigt": false
+     }
+    }
+   ],
+   "rechenzeitSekunden": 521
+  },
+  {
+   "stichtag": "2021-07-01",
+   "bis": "2022-07-01",
+   "spieleBekannt": 46880,
+   "spieleZukunft": 3296,
+   "verlust": {
+    "roh": 1.0063,
+    "kalibriert": 1.0063,
+    "alt": 1.0053,
+    "neu": 1.0063
+   },
+   "kalibrierung": {
+    "roh": {
+     "brier": 0.6011,
+     "ece": 0.0159
+    },
+    "kalibriert": {
+     "brier": 0.6011,
+     "ece": 0.0159
+    },
+    "alt": {
+     "brier": 0.6005,
+     "ece": 0.0065
+    },
+    "neu": {
+     "brier": 0.6011,
+     "ece": 0.0159
+    }
+   },
+   "gewaehlt": {
+    "alt": [
+     "tempo"
+    ],
+    "neu": [],
+    "champion": "bleibt"
+   },
+   "vergleiche": {
+    "neuGegenRoh": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "neuGegenKalibriert": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "neuGegenAlt": {
+     "vorsprung": -0.00106,
+     "standardfehler": 0.00093,
+     "z": -1.13
+    },
+    "altGegenKalibriert": {
+     "vorsprung": 0.00106,
+     "standardfehler": 0.00093,
+     "z": 1.13
+    },
+    "kalibriertGegenRoh": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    }
+   },
+   "hypothesen": [
+    {
+     "hypothese": "tempo10|tempo10 Stufe 5/5 (hoechste)|Heimsieg",
+     "grund": null,
+     "z": 2.85,
+     "huerde": 3.49,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 3296,
+      "vorsprung": 0.00112,
+      "z": 1.24,
+      "bestaetigt": false
+     }
+    },
+    {
+     "hypothese": "dEu14|dEu14 Stufe 2/2 (hoechste)|Auswaertssieg",
+     "grund": null,
+     "z": 2.83,
+     "huerde": 3.49,
+     "stabil": true,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 3296,
+      "vorsprung": 0.0002,
+      "z": 0.19,
+      "bestaetigt": false
+     }
+    },
+    {
+     "hypothese": "land|Land en|Remis",
+     "grund": null,
+     "z": -0.72,
+     "huerde": 3.49,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 3296,
+      "vorsprung": 0.00107,
+      "z": 1.09,
+      "bestaetigt": false
+     }
+    }
+   ],
+   "rechenzeitSekunden": 402
+  },
+  {
+   "stichtag": "2022-07-01",
+   "bis": "2023-07-01",
+   "spieleBekannt": 50176,
+   "spieleZukunft": 3296,
+   "verlust": {
+    "roh": 0.9915,
+    "kalibriert": 0.9916,
+    "alt": 0.9916,
+    "neu": 0.9916
+   },
+   "kalibrierung": {
+    "roh": {
+     "brier": 0.5909,
+     "ece": 0.0044
+    },
+    "kalibriert": {
+     "brier": 0.5912,
+     "ece": 0.0131
+    },
+    "alt": {
+     "brier": 0.5912,
+     "ece": 0.0131
+    },
+    "neu": {
+     "brier": 0.5912,
+     "ece": 0.0131
+    }
+   },
+   "gewaehlt": {
+    "alt": [],
+    "neu": [],
+    "champion": "bleibt"
+   },
+   "vergleiche": {
+    "neuGegenRoh": {
+     "vorsprung": -0.00015,
+     "standardfehler": 0.00092,
+     "z": -0.16
+    },
+    "neuGegenKalibriert": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "neuGegenAlt": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "altGegenKalibriert": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "kalibriertGegenRoh": {
+     "vorsprung": -0.00015,
+     "standardfehler": 0.00092,
+     "z": -0.16
+    }
+   },
+   "hypothesen": [
+    {
+     "hypothese": "reiseKm|reiseKm Stufe 4/5|Remis",
+     "grund": null,
+     "z": -0.58,
+     "huerde": 3.49,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 3296,
+      "vorsprung": -0.00071,
+      "z": -1.92,
+      "bestaetigt": false
+     }
+    },
+    {
+     "hypothese": "dFehlt|dFehlt Stufe 4/4 (hoechste)|Heimsieg",
+     "grund": null,
+     "z": 3,
+     "huerde": 3.49,
+     "stabil": true,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 3296,
+      "vorsprung": 0.00075,
+      "z": 1.79,
+      "bestaetigt": true
+     }
+    },
+    {
+     "hypothese": "dGd10|dGd10 Stufe 4/5|Remis",
+     "grund": null,
+     "z": 0.25,
+     "huerde": 3.49,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 3296,
+      "vorsprung": -0.00107,
+      "z": -2.64,
+      "bestaetigt": false
+     }
+    }
+   ],
+   "rechenzeitSekunden": 465
+  },
+  {
+   "stichtag": "2023-07-01",
+   "bis": "2024-07-01",
+   "spieleBekannt": 53472,
+   "spieleZukunft": 3222,
+   "verlust": {
+    "roh": 0.9848,
+    "kalibriert": 0.9834,
+    "alt": 0.9818,
+    "neu": 0.9834
+   },
+   "kalibrierung": {
+    "roh": {
+     "brier": 0.5868,
+     "ece": 0.013
+    },
+    "kalibriert": {
+     "brier": 0.5863,
+     "ece": 0.0096
+    },
+    "alt": {
+     "brier": 0.5854,
+     "ece": 0.0085
+    },
+    "neu": {
+     "brier": 0.5863,
+     "ece": 0.0096
+    }
+   },
+   "gewaehlt": {
+    "alt": [
+     "staerke"
+    ],
+    "neu": [],
+    "champion": "bleibt"
+   },
+   "vergleiche": {
+    "neuGegenRoh": {
+     "vorsprung": 0.00141,
+     "standardfehler": 0.00104,
+     "z": 1.36
+    },
+    "neuGegenKalibriert": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "neuGegenAlt": {
+     "vorsprung": -0.00153,
+     "standardfehler": 0.00036,
+     "z": -4.19
+    },
+    "altGegenKalibriert": {
+     "vorsprung": 0.00153,
+     "standardfehler": 0.00036,
+     "z": 4.19
+    },
+    "kalibriertGegenRoh": {
+     "vorsprung": 0.00141,
+     "standardfehler": 0.00104,
+     "z": 1.36
+    }
+   },
+   "hypothesen": [
+    {
+     "hypothese": "dGd5|dGd5 Stufe 3/5|Remis",
+     "grund": null,
+     "z": -3.43,
+     "huerde": 3.5,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 3222,
+      "vorsprung": -0.00034,
+      "z": -0.61,
+      "bestaetigt": false
+     }
+    },
+    {
+     "hypothese": "saisonFortschritt|saisonFortschritt Stufe 5/5 (hoechste)|Heimsieg",
+     "grund": null,
+     "z": 0.5,
+     "huerde": 3.5,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 3222,
+      "vorsprung": -0.00034,
+      "z": -0.62,
+      "bestaetigt": false
+     }
+    },
+    {
+     "hypothese": "monat|Monat 05|Heimsieg",
+     "grund": null,
+     "z": -1.48,
+     "huerde": 3.5,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 3222,
+      "vorsprung": -0.00031,
+      "z": -0.51,
+      "bestaetigt": false
+     }
+    }
+   ],
+   "rechenzeitSekunden": 919
+  },
+  {
+   "stichtag": "2024-07-01",
+   "bis": "2025-07-01",
+   "spieleBekannt": 56694,
+   "spieleZukunft": 5462,
+   "verlust": {
+    "roh": 1.0231,
+    "kalibriert": 1.0214,
+    "alt": 1.0205,
+    "neu": 1.0214
+   },
+   "kalibrierung": {
+    "roh": {
+     "brier": 0.6139,
+     "ece": 0.0113
+    },
+    "kalibriert": {
+     "brier": 0.6129,
+     "ece": 0.0025
+    },
+    "alt": {
+     "brier": 0.6123,
+     "ece": 0.0049
+    },
+    "neu": {
+     "brier": 0.6129,
+     "ece": 0.0025
+    }
+   },
+   "gewaehlt": {
+    "alt": [
+     "staerke"
+    ],
+    "neu": [],
+    "champion": "bleibt"
+   },
+   "vergleiche": {
+    "neuGegenRoh": {
+     "vorsprung": 0.00172,
+     "standardfehler": 0.0007,
+     "z": 2.45
+    },
+    "neuGegenKalibriert": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "neuGegenAlt": {
+     "vorsprung": -0.0009,
+     "standardfehler": 0.0003,
+     "z": -2.96
+    },
+    "altGegenKalibriert": {
+     "vorsprung": 0.0009,
+     "standardfehler": 0.0003,
+     "z": 2.96
+    },
+    "kalibriertGegenRoh": {
+     "vorsprung": 0.00172,
+     "standardfehler": 0.0007,
+     "z": 2.45
+    }
+   },
+   "hypothesen": [
+    {
+     "hypothese": "dLnStart|dLnStart Stufe 1/4 (niedrigste)|Auswaertssieg",
+     "grund": null,
+     "z": 2.86,
+     "huerde": 3.5,
+     "stabil": true,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 5462,
+      "vorsprung": 0.00073,
+      "z": 1.2,
+      "bestaetigt": false
+     }
+    },
+    {
+     "hypothese": "dLnStart|dLnStart Stufe 1/4 (niedrigste)|Heimsieg",
+     "grund": null,
+     "z": 2.86,
+     "huerde": 3.5,
+     "stabil": true,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 5462,
+      "vorsprung": 0.00073,
+      "z": 1.2,
+      "bestaetigt": false
+     }
+    },
+    {
+     "hypothese": "dLnStart|dLnStart Stufe 4/4 (hoechste)|Auswaertssieg",
+     "grund": null,
+     "z": 1.31,
+     "huerde": 3.5,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 5462,
+      "vorsprung": -0.00033,
+      "z": -0.64,
+      "bestaetigt": false
+     }
+    }
+   ],
+   "rechenzeitSekunden": 1371
+  },
+  {
+   "stichtag": "2025-07-01",
+   "bis": "2026-07-01",
+   "spieleBekannt": 62156,
+   "spieleZukunft": 2741,
+   "verlust": {
+    "roh": 0.9772,
+    "kalibriert": 0.9797,
+    "alt": 0.9797,
+    "neu": 0.978
+   },
+   "kalibrierung": {
+    "roh": {
+     "brier": 0.5806,
+     "ece": 0.0136
+    },
+    "kalibriert": {
+     "brier": 0.5823,
+     "ece": 0.0222
+    },
+    "alt": {
+     "brier": 0.5823,
+     "ece": 0.0222
+    },
+    "neu": {
+     "brier": 0.581,
+     "ece": 0.0227
+    }
+   },
+   "gewaehlt": {
+    "alt": [],
+    "neu": [
+     "staerke"
+    ],
+    "champion": "ersetzt"
+   },
+   "vergleiche": {
+    "neuGegenRoh": {
+     "vorsprung": -0.00084,
+     "standardfehler": 0.00117,
+     "z": -0.72
+    },
+    "neuGegenKalibriert": {
+     "vorsprung": 0.00164,
+     "standardfehler": 0.00066,
+     "z": 2.5
+    },
+    "neuGegenAlt": {
+     "vorsprung": 0.00164,
+     "standardfehler": 0.00066,
+     "z": 2.5
+    },
+    "altGegenKalibriert": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "kalibriertGegenRoh": {
+     "vorsprung": -0.00248,
+     "standardfehler": 0.00093,
+     "z": -2.66
+    }
+   },
+   "hypothesen": [
+    {
+     "hypothese": "dAbstieg|dAbstieg Stufe 4/5|Heimsieg",
+     "grund": null,
+     "z": -0.78,
+     "huerde": 3.5,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 2741,
+      "vorsprung": -0.00006,
+      "z": -0.48,
+      "bestaetigt": false
+     }
+    },
+    {
+     "hypothese": "dRuhe|dRuhe Stufe 1/4 (niedrigste)|Heimsieg",
+     "grund": null,
+     "z": 1.71,
+     "huerde": 3.5,
+     "stabil": true,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 2741,
+      "vorsprung": -0.00015,
+      "z": -1.52,
+      "bestaetigt": false
+     }
+    },
+    {
+     "hypothese": "dAbstieg|dAbstieg Stufe 4/5|Auswaertssieg",
+     "grund": null,
+     "z": -0.78,
+     "huerde": 3.51,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "bestaetigung": {
+      "spiele": 2741,
+      "vorsprung": -0.00006,
+      "z": -0.48,
+      "bestaetigt": false
+     }
+    }
+   ],
+   "rechenzeitSekunden": 2461
+  }
+ ],
+ "gesamt": {
+  "zyklen": 9,
+  "spiele": 37631,
+  "neuGegenRoh": {
+   "vorsprung": 0.00063,
+   "standardfehler": 0.00025,
+   "z": 2.49,
+   "spiele": 37631
+  },
+  "neuGegenKalibriert": {
+   "vorsprung": 0.00012,
+   "standardfehler": 0.00005,
+   "z": 2.5,
+   "spiele": 37631
+  },
+  "neuGegenAlt": {
+   "vorsprung": -0.00023,
+   "standardfehler": 0.00011,
+   "z": -2.14,
+   "spiele": 37631
+  },
+  "altGegenKalibriert": {
+   "vorsprung": 0.00035,
+   "standardfehler": 0.0001,
+   "z": 3.6,
+   "spiele": 37631
+  },
+  "kalibriertGegenRoh": {
+   "vorsprung": 0.00051,
+   "standardfehler": 0.00025,
+   "z": 2.06,
+   "spiele": 37631
+  },
+  "steigungVorsprungJeZyklus": 0.00011,
+  "rechenzeitSekunden": 6602
+ },
+ "hypothesen": {
+  "gebildet": 27,
+  "geprueft": 27,
+  "besteht": 0,
+  "bestaetigtAnFolgemonaten": 4,
+  "registerEintraege": 27
+ },
+ "stichtagEndtest": "2026-08-01",
+ "hinweis": "Gerechnet nur auf freien Spielen vor dem Endtest-Stichtag; die versiegelten Spiele sind nicht beteiligt. Keine Buchmacherquoten (fuer die Vergangenheit keine erlaubte Quelle).",
+ "text": "9 Zyklen, 37631 Spiele, jeweils zwoelf Monate nach dem Stichtag des Zyklus getippt, ohne sie zu kennen. Zahlen sind Verlust je Spiel (kleiner ist besser); Vorsprung positiv = der zweite Stand ist besser. Neuer Core gegen das rohe alte Modell: +0.00063 (Standardfehler 0.00025, z 2.49). Neuer Core gegen dasselbe Modell nur kalibriert: +0.00012 (Standardfehler 0.00005, z 2.5). Neue Regel gegen alte Regel: -0.00023 (Standardfehler 0.00011, z -2.14). Hypothesen aus eigenen Fehlern: 27 gebildet, 0 bestanden die Pruefung, 4 an den Folgemonaten bestaetigt."
+}
