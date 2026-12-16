@@ -7003,6 +7003,46 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401878520",
+   "providerCompetitionSlug": "sco.2",
+   "providerCompetitionName": "Scottish Championship",
+   "datum": "2026-12-15",
+   "kickoffUtc": "2026-12-15T19:45Z",
+   "heim": "Dunfermline Athletic",
+   "gast": "Greenock Morton",
+   "torHeim": 1,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "265",
+      "teamDisplayName": "Dunfermline Athletic",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "411",
+      "teamDisplayName": "Greenock Morton",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-16T03:47:46.674Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401878525",
    "providerCompetitionSlug": "sco.2",
    "providerCompetitionName": "Scottish Championship",
@@ -17083,6 +17123,53 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401912258",
+   "providerCompetitionSlug": "ita.coppa_italia",
+   "providerCompetitionName": "Coppa Italia",
+   "datum": "2026-12-15",
+   "kickoffUtc": "2026-12-15T20:00Z",
+   "heim": "Bologna",
+   "gast": "Palermo",
+   "torHeim": 1,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": true,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FINAL_PEN",
+    "competitors": [
+     {
+      "teamId": "107",
+      "teamDisplayName": "Bologna",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "0",
+       "0",
+       "0",
+       "2"
+      ]
+     },
+     {
+      "teamId": "2923",
+      "teamDisplayName": "Palermo",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "1",
+       "0",
+       "0",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:0",
+   "verlaengerung": "1:1",
+   "fetchedAt": "2026-12-16T03:47:42.596Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401912261",
    "providerCompetitionSlug": "ita.coppa_italia",
    "providerCompetitionName": "Coppa Italia",
@@ -22854,6 +22941,220 @@
    },
    "halbzeit": "0:0",
    "fetchedAt": "2026-12-04T17:07:58.408Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401938071",
+   "providerCompetitionSlug": "esp.copa_del_rey",
+   "providerCompetitionName": "Spanish Copa del Rey",
+   "datum": "2026-12-15",
+   "kickoffUtc": "2026-12-15T18:00Z",
+   "heim": "Zamora CF",
+   "gast": "Real Betis",
+   "torHeim": 0,
+   "torGast": 3,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "17565",
+      "teamDisplayName": "Zamora CF",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     },
+     {
+      "teamId": "244",
+      "teamDisplayName": "Real Betis",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "2"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:1",
+   "fetchedAt": "2026-12-16T03:47:40.635Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401938072",
+   "providerCompetitionSlug": "esp.copa_del_rey",
+   "providerCompetitionName": "Spanish Copa del Rey",
+   "datum": "2026-12-15",
+   "kickoffUtc": "2026-12-15T20:00Z",
+   "heim": "FC Cartagena",
+   "gast": "Sevilla",
+   "torHeim": 1,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": true,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FINAL_PEN",
+    "competitors": [
+     {
+      "teamId": "5419",
+      "teamDisplayName": "FC Cartagena",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1",
+       "0",
+       "0",
+       "0"
+      ]
+     },
+     {
+      "teamId": "243",
+      "teamDisplayName": "Sevilla",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "0",
+       "0",
+       "0",
+       "2"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:1",
+   "verlaengerung": "1:1",
+   "fetchedAt": "2026-12-16T03:47:41.032Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401938080",
+   "providerCompetitionSlug": "esp.copa_del_rey",
+   "providerCompetitionName": "Spanish Copa del Rey",
+   "datum": "2026-12-15",
+   "kickoffUtc": "2026-12-15T20:00Z",
+   "heim": "Real Zaragoza",
+   "gast": "Barcelona",
+   "torHeim": 0,
+   "torGast": 3,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "91",
+      "teamDisplayName": "Real Zaragoza",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     },
+     {
+      "teamId": "83",
+      "teamDisplayName": "Barcelona",
+      "homeAway": "away",
+      "linescores": [
+       "3",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:3",
+   "fetchedAt": "2026-12-16T03:47:41.233Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401938086",
+   "providerCompetitionSlug": "esp.copa_del_rey",
+   "providerCompetitionName": "Spanish Copa del Rey",
+   "datum": "2026-12-15",
+   "kickoffUtc": "2026-12-15T18:00Z",
+   "heim": "CE Europa",
+   "gast": "Málaga",
+   "torHeim": 1,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "21290",
+      "teamDisplayName": "CE Europa",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "99",
+      "teamDisplayName": "Málaga",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-16T03:47:40.436Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401938087",
+   "providerCompetitionSlug": "esp.copa_del_rey",
+   "providerCompetitionName": "Spanish Copa del Rey",
+   "datum": "2026-12-15",
+   "kickoffUtc": "2026-12-15T20:00Z",
+   "heim": "Antequera CF",
+   "gast": "Villarreal",
+   "torHeim": 1,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": true,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FINAL_PEN",
+    "competitors": [
+     {
+      "teamId": "9449",
+      "teamDisplayName": "Antequera CF",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1",
+       "0",
+       "0",
+       "4"
+      ]
+     },
+     {
+      "teamId": "102",
+      "teamDisplayName": "Villarreal",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "0",
+       "0",
+       "0",
+       "2"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:1",
+   "verlaengerung": "1:1",
+   "fetchedAt": "2026-12-16T03:47:40.833Z"
   },
   {
    "provider": "espn",
