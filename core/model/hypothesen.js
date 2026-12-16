@@ -11,12 +11,27 @@
 var MAX_JE_LAUF=3, MIN_ZELLE=30, MIN_FENSTER=2;
 function id(f){ return [f.dimension, f.schnitt, f.ergebnis].join('|'); }
 function merkmalsName(f){ return 'hyp_'+id(f).toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,''); }
+/* Lernstrategie (Ondo 16.12.2026: "aus erfolgreichen und gescheiterten Lernversuchen lernen, die eigene Lernstrategie und Effizienz verbessern"):
+   Die Reihenfolge, in der der Core seine Hypothesen prueft, richtet sich nach seinen bisherigen Erfahrungen je Dimension (Art der Lage).
+   Gewicht = 2 * (1 + bestandene Versuche) / (2 + gepruefte Versuche), ohne Erfahrung also 1, und eine Dimension mit mindestens FLAUTE gepruefen Versuchen und KEINEM bestandenen
+   wird auf ein Fuenftel gesetzt. Das aendert nur die Reihenfolge und spart Rechenzeit; Huerde und Pruefung bleiben unveraendert, nichts wird ausgeschlossen. */
+var FLAUTE=5;
+function lernstrategie(register){
+  var t={}, a={};
+  ((register&&register.eintraege)||[]).forEach(function(e){
+    if(e.art!=='hypothese' || e.entscheidung==='nicht pruefbar' || !e.hypothese) return;
+    var d=String(e.hypothese).split('|')[0]; t[d]=(t[d]||0)+1; if(e.entscheidung==='angenommen') a[d]=(a[d]||0)+1;
+  });
+  var w={}; Object.keys(t).forEach(function(d){ w[d]=2*(1+(a[d]||0))/(2+t[d]); if(t[d]>=FLAUTE && !(a[d]>0)) w[d]=Math.min(w[d],0.2); });
+  return w;
+}
 /* luecken: Datei luecken.json; register: Experimentregister (oder null). Gibt hoechstens 'maxJeLauf' NEUE Hypothesen zurueck,
    die auffaelligsten zuerst. Eine Hypothese gilt als bekannt, sobald sie im Register steht (auch abgelehnt). */
 function bilden(luecken, register, maxJeLauf){
   var bekannt={}; ((register&&register.eintraege)||[]).forEach(function(e){ if(e.art==='hypothese') bekannt[e.hypothese]=true; });
   var liste=(luecken&&luecken.auffaelligsteNichtBestaetigt||[]).filter(function(f){ return !bekannt[id(f)]; });
-  liste.sort(function(a,b){ return Math.abs(b.z)-Math.abs(a.z); });
+  var w=lernstrategie(register);
+  liste.sort(function(a,b){ return Math.abs(b.z)*(w[b.dimension]||1)-Math.abs(a.z)*(w[a.dimension]||1); });
   return liste.slice(0, maxJeLauf===undefined?MAX_JE_LAUF:maxJeLauf).map(function(f){
     return { id:id(f), name:merkmalsName(f), dimension:f.dimension, schnitt:f.schnitt, ergebnis:f.ergebnis, n:f.n, abweichungProzentpunkte:f.abweichungProzentpunkte, zBeobachtet:f.z,
              text:'In der Lage "'+f.schnitt+'" weicht '+f.ergebnis+' um '+f.abweichungProzentpunkte+' Prozentpunkte von der Vorhersage ab; dem Modell fehlt dort etwas.' };
@@ -48,4 +63,4 @@ function eintrag(h, ergebnis, huerde, stand, basis){
   return { menge:'alle', art:'hypothese', name:h.name, hypothese:h.id, zu:basis||[], pruefart:'walk-forward', z:ergebnis.z, huerde:huerde, vorsprung:ergebnis.vorsprung, standardfehler:ergebnis.standardfehler,
            fenster:ergebnis.fenster, entscheidung:ergebnis.besteHuerde?'angenommen':'abgelehnt', text:h.text, stand:stand };
 }
-module.exports={ uebertragbar:uebertragbar, eintragNichtPruefbar:eintragNichtPruefbar, MIN_ZELLE:MIN_ZELLE, MIN_FENSTER:MIN_FENSTER, bilden:bilden, bisherGeprueft:bisherGeprueft, markieren:markieren, eintrag:eintrag, id:id, merkmalsName:merkmalsName, MAX_JE_LAUF:MAX_JE_LAUF };
+module.exports={ lernstrategie:lernstrategie, FLAUTE:FLAUTE, uebertragbar:uebertragbar, eintragNichtPruefbar:eintragNichtPruefbar, MIN_ZELLE:MIN_ZELLE, MIN_FENSTER:MIN_FENSTER, bilden:bilden, bisherGeprueft:bisherGeprueft, markieren:markieren, eintrag:eintrag, id:id, merkmalsName:merkmalsName, MAX_JE_LAUF:MAX_JE_LAUF };

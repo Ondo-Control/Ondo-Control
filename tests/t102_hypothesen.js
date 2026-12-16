@@ -46,4 +46,13 @@ u.pruef('sie steht als "nicht pruefbar" im Register, nicht als abgelehnt', C.ein
 var regC=EX.ergaenzen(null, C.eintraege, '2026-12-15').register;
 u.pruef('sie wird nicht noch einmal gebildet, kostet aber keinen Platz in der Huerde', HY.bilden(lueckeSaison, regC).length===0 && HY.bisherGeprueft(regC)===0);
 u.pruef('Gegenprobe: die echte Lage (dElo) bleibt pruefbar', A.ergebnisse[0].r && !/nicht pruefbar/.test(A.ergebnisse[0].grund||''));
+
+u.block('Lernstrategie: aus gescheiterten Versuchen lernen');
+var luk={ auffaelligsteNichtBestaetigt:[ { dimension:'dElo', schnitt:'dElo Stufe 5/5', ergebnis:'Remis', n:900, abweichungProzentpunkte:-9, z:-6 }, { dimension:'dGd5', schnitt:'dGd5 Stufe 2/5', ergebnis:'Remis', n:900, abweichungProzentpunkte:-4, z:-3 } ] };
+u.pruef('ohne Erfahrung zaehlt nur die Auffaelligkeit: dElo (z 6) vor dGd5 (z 3)', HY.bilden(luk, null, 2)[0].dimension==='dElo');
+var viele=[]; for(var q=0;q<HY.FLAUTE;q++) viele.push({ art:'hypothese', hypothese:'dElo|dElo Stufe '+q+'|Remis', entscheidung:'abgelehnt' });
+var regL={ eintraege:viele };
+u.pruef('nach fuenf gescheiterten dElo-Versuchen ohne Treffer wird dGd5 zuerst geprueft, die Hypothese bleibt aber im Rennen', (function(){ var b=HY.bilden(luk, regL, 2); return b[0].dimension==='dGd5' && b.length===2; })());
+u.pruef('Gegenprobe: mit Treffer in dElo bleibt dElo vorn', (function(){ var r2={ eintraege:viele.concat([{ art:'hypothese', hypothese:'dElo|x|Remis', entscheidung:'angenommen' }, { art:'hypothese', hypothese:'dElo|y|Remis', entscheidung:'angenommen' }, { art:'hypothese', hypothese:'dElo|z|Remis', entscheidung:'angenommen' }]) }; return HY.bilden(luk, r2, 2)[0].dimension==='dElo'; })());
+u.pruef('die Huerde wird dadurch nicht beruehrt (Gewichte beeinflussen nur die Reihenfolge)', HY.lernstrategie(regL).dElo<=0.2 && HY.lernstrategie(null).dElo===undefined);
 process.exit(u.bilanz()?1:0);

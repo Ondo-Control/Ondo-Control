@@ -14,6 +14,7 @@
    Aufruf: node core/model/lagen_lauf.js [--nur-pruefen]
    Kein Netz, kein Schluessel, keine Uhr.
    =================================================================================== */
+var B=require('./budget.js');
 var fs=require('fs'), path=require('path');
 var L=require('./lauf.js'), LA=require('./lagen.js'), FM=require('./fachmodul.js').aktiv(), NL=require('./nichtlinear.js'), CH=require('./champion.js'), EX=require('./experimente.js');
 
@@ -27,6 +28,8 @@ function anzahlIdeen(ordner){
   return d.ideen.reduce(function(s,i){ return s+(i.namen||[]).length; },0);
 }
 var HUERDE = Math.round(zFuer(0.05/anzahlIdeen(__dirname))*100)/100;
+/* Huerde der laufenden Betrachtung (budget.js): Betrachtung 1 = HUERDE, jede weitere hoeher. Nie niedriger. */
+var huerdeJetzt = HUERDE;
 var TRAINING = { maxRunden:400, geduld:15, lernrate:1, bremse:0.0001 };
 var TRAINING_NL = { maxRunden:300, geduld:20, lernrate:0.02, bremse:0.0001, versteckt:16 };
 
@@ -78,7 +81,7 @@ function waehle(name, lernen, pruefen, kandidaten, opt, folgen, champion, heute)
       var v=LA.vergleich(pruefen, verluste, LA.verlusteAuf(m, pruefen));     /* aktuell minus neu: positiv = besser */
       var z=v.standardfehler>0 ? v.differenz/v.standardfehler : 0;
       versuche.push({ menge:name, schritt:gewaehlt.length+1, gruppe:g, zu:gewaehlt.slice(), verlustPruefen:round(m.verlustPruefen), vorsprung:round(v.differenz,5), standardfehler:round(v.standardfehler,5), z:round(z,2), besteHuerde:z>=HUERDE });
-      if(z>=HUERDE && (!beste || z>beste.z)) beste={ g:g, m:m, z:z };
+      if(z>=huerdeJetzt && (!beste || z>beste.z)) beste={ g:g, m:m, z:z };
     });
     if(beste){ gewaehlt.push(beste.g); aktuell=beste.m; verluste=LA.verlusteAuf(aktuell, pruefen); }
     else stop=true;
@@ -133,7 +136,7 @@ function waehleFolgen(name, lernen, pruefen, kandidaten, opt, folgen, sp, champi
     var rest=kandidaten.filter(function(g){ return gewaehlt.indexOf(g)<0; }), beste=null;
     if(!rest.length) break;
     rest.forEach(function(g){
-      var gr=gewaehlt.concat([g]), vNeu=verlustAlle(gr), b=bewerte(vAktuell, vNeu), besteht=b.z>=HUERDE && b.stabil;
+      var gr=gewaehlt.concat([g]), vNeu=verlustAlle(gr), b=bewerte(vAktuell, vNeu), besteht=b.z>=huerdeJetzt && b.stabil;
       versuche.push({ menge:name, schritt:gewaehlt.length+1, gruppe:g, zu:gewaehlt.slice(), pruefart:'walk-forward', fenster:b.je,
                       vorsprung:round(b.gesamt.differenz,5), standardfehler:round(b.gesamt.standardfehler,5), z:round(b.z,2), stabil:b.stabil, besteHuerde:besteht });
       if(besteht && (!beste || b.z>beste.z)) beste={ g:g, z:b.z, v:vNeu };
@@ -145,7 +148,7 @@ function waehleFolgen(name, lernen, pruefen, kandidaten, opt, folgen, sp, champi
   var ent=CH.entscheide(champion||null, kandidatWahl, {
     kandidatGegenChampion:function(){ var b=bewerte(verlustAlle(champion.gruppen), verlustAlle(kandidatWahl)); return { z:b.z, stabil:b.stabil }; },
     championGegenBasis:function(){ var b=bewerte(verlustAlle([]), verlustAlle(champion.gruppen)); return { z:b.z, stabil:b.stabil }; }
-  }, HUERDE, heute||null);
+  }, huerdeJetzt, heute||null);
   gewaehlt=ent.champion.gruppen.slice();
   /* Berichtsteil wie bei der Einzelaufteilung: Lernstand der gewaehlten Gruppen, Pruefsaisons wie bisher */
   var l0=((opt&&opt.fachmodul)||FM).startLernstand(), aktuell=LA.trainieren(tr, stopp, gewaehlt, opt), basis=LA.trainieren(tr, stopp, [], opt);
@@ -172,19 +175,26 @@ function nichtlinear(name, lernen, pruefen, kandidaten, gewaehlt, opt){
   var nl=NL.trainieren(sp.training, sp.stopp, voll.namen, voll.standardisierung, TRAINING_NL), vNl=nl.verlusteAuf(pruefen);
   var v=LA.vergleich(pruefen, vLin, vNl), z=v.standardfehler>0?v.differenz/v.standardfehler:0;
   return { versuch:'NL-'+name, gruppen:kandidaten, verlustPruefenLinear:round(avg(vLin)), verlustPruefenNichtlinear:round(avg(vNl)), vorsprung:round(v.differenz,5), standardfehler:round(v.standardfehler,5),
-           z:round(z,2), besteHuerde:z>=HUERDE, runde:nl.runde, spiele:v.n, uebernommen:z>=HUERDE };
+           z:round(z,2), besteHuerde:z>=huerdeJetzt, runde:nl.runde, spiele:v.n, uebernommen:z>=huerdeJetzt };
 }
 
 /* Zwei Mengen: 'alle' = alle Spiele mit den sechs Ergebnis-Gruppen; 'mitAufstellung' = nur Spiele, zu denen
    Aufstellungsdaten vorliegen, mit den sechs Gruppen plus 'aufst'. Spiele ohne Aufstellungsdaten fallen
    spaeter auf den Lernstand der Menge 'alle' zurueck. */
-function lauf(bestand, par, stichtag, opt, aufst, champions, heute){
+function lauf(bestand, par, stichtag, opt, aufst, champions, heute, budget){
   opt=opt||TRAINING;
   var zeilen=FM.faelleBauen(bestand, par, aufst);
   var lernen=zeilen.filter(function(z){ return z.r.rolle==='lernen' && !z.r.zusatz && z.r.datum<stichtag; });
   var pruefen=zeilen.filter(function(z){ return z.r.rolle==='pruefen' && !z.r.zusatz && z.r.datum<stichtag; });
   sperre([lernen, pruefen], stichtag);
   var pool=zeilen.filter(function(z){ return (z.r.rolle==='lernen'||z.r.rolle==='pruefen') && !z.r.zusatz && z.r.datum<stichtag; });
+  /* Fehlerbudget (budget.js): dieselben Daten nie zweimal, neue Betrachtung nur nach genug neuen Spielen und Tagen, Huerde nie niedriger */
+  var fp=B.fingerabdruck(pool), look=1; huerdeJetzt=HUERDE;
+  if(budget){
+    var dec=B.entscheide(budget.stand, fp, heute);
+    if(dec.aktion==='ueberspringen') return { uebersprungen:true, grund:dec.grund, look:dec.look, fingerabdruck:fp };
+    look=dec.look; huerdeJetzt=B.huerdeFuer(look, anzahlIdeen(__dirname), zFuer);
+  }
   var folgenAlle=folgenBauen(pool, stichtag), folgenAufst=folgenBauen(pool.filter(function(z){ return z.mitAufst; }), stichtag);
   var mengen=[ waehle('alle', lernen, pruefen, FM.gruppen, opt, folgenAlle, champions&&champions.alle, heute) ];
   mengen[0].nichtlinear=nichtlinear('alle', lernen, pruefen, FM.gruppen, mengen[0].gewaehlt, opt);
@@ -193,8 +203,10 @@ function lauf(bestand, par, stichtag, opt, aufst, champions, heute){
     if(la.length && pa.length){ var ma=waehle('mitAufstellung', la, pa, FM.gruppenMitZusatz, opt, folgenAufst, champions&&champions.mitAufstellung, heute); ma.nichtlinear=nichtlinear('mitAufstellung', la, pa, FM.gruppenMitZusatz, ma.gewaehlt, opt); mengen.push(ma); }
   }
   var versuche=[]; mengen.forEach(function(m){ m.versuche.forEach(function(v){ versuche.push(v); }); });
-  return { schema:2, stichtag:stichtag, huerde:HUERDE, zaehlerVersuche:versuche.length, mengen:mengen,
+  var ergebnis={ schema:2, stichtag:stichtag, huerde:huerdeJetzt, betrachtung:look, fingerabdruck:fp, zaehlerVersuche:versuche.length, mengen:mengen,
            regeln:{ lernenAuf:'Rolle lernen, vor Stichtag', waehlenAuf:'walk-forward: '+FOLGEN_ANZAHL+' Zeitfenster zu je zwoelf Monaten vor dem Stichtag, je Fenster nur auf Spielen davor gelernt; Huerde ueber alle Fenster, Vorsprung in jedem Fenster positiv', versiegelt:'alle Spiele ab Stichtag, Holdout-Saisons ebenfalls nicht angesehen' } };
+  huerdeJetzt=HUERDE;
+  return ergebnis;
 }
 function avg(a){ var s=0; a.forEach(function(x){ s+=x; }); return s/a.length; }
 function round(x,n){ var f=Math.pow(10,n===undefined?4:n); return Math.round(x*f)/f; }
@@ -221,7 +233,14 @@ if(require.main===module){
   var bestand=L.bestandLaden(path.join(hier,'..','data','generated'), aliases);
   var cf=path.join(hier,'generated','champion.json'), xf=path.join(hier,'generated','experimente.json');
   var alteChamp=fs.existsSync(cf)?JSON.parse(fs.readFileSync(cf,'utf8')).mengen:null;
-  var t0=Date.now(), e=lauf(bestand, modell.parameter, vers.stichtag, TRAINING, aufst, alteChamp, bestand.heute);
+  var bf=path.join(hier,'generated','budget.json'), lf=path.join(hier,'generated','lagen.json'), bstand=fs.existsSync(bf)?JSON.parse(fs.readFileSync(bf,'utf8')):null;
+  if(!bstand && alteChamp && alteChamp.alle && fs.existsSync(lf)){
+    /* Vorlauf vor dem Fehlerbudget: die bisherige Wahl gilt als Betrachtung 1 (Spielzahl aus lagen.json), damit sie nicht gleich noch einmal gerechnet wird */
+    var vl=JSON.parse(fs.readFileSync(lf,'utf8')), m0=(vl.mengen||[])[0];
+    if(m0&&m0.spiele) bstand={ looks:[{ nr:1, am:alteChamp.alle.seit||bestand.heute, n:m0.spiele.lernen+m0.spiele.pruefen, letzte:'', summe:'vorlauf', huerde:vl.huerde }] };
+  }
+  var t0=Date.now(), e=lauf(bestand, modell.parameter, vers.stichtag, TRAINING, aufst, alteChamp, bestand.heute, { stand:bstand });
+  if(e.uebersprungen){ console.log('Wahl der Merkmale uebersprungen (Fehlerbudget, Betrachtung '+e.look+'): '+e.grund+'. Es gilt die letzte Entscheidung (champion.json, lagen.json).'); if(!nurPruefen) fs.writeFileSync(bf, JSON.stringify(Object.assign({ schema:1, hinweis:'Fehlerbudget (budget.js): Look 1 = bisherige Huerde, spaetere Betrachtungen hoeher; dieselben Daten nie zweimal.' }, bstand),null,1)+'\n'); process.exit(0); }
   console.log('Stichtag '+e.stichtag+' · '+Math.round((Date.now()-t0)/1000)+' s · Versuche gesamt '+e.zaehlerVersuche);
   e.mengen.forEach(function(m){
     console.log('Menge '+m.menge+': Lernspiele '+m.spiele.lernen+' · Pruefspiele '+m.spiele.pruefen+' · gewaehlt: '+(m.gewaehlt.join(', ')||'keine'));
@@ -236,5 +255,6 @@ if(require.main===module){
   fs.writeFileSync(xf, JSON.stringify(reg.register,null,1)+'\n');
   console.log('Experimentregister: '+reg.neu+' neu, '+reg.wiederholt+' wiederholt, gesamt '+reg.register.eintraege.length+'. Champion: '+e.mengen.map(function(m){ return m.menge+' '+(m.champion?m.champion.aktion:'-')+' ['+m.gewaehlt.join(',')+']'; }).join(' · '));
   fs.writeFileSync(path.join(hier,'generated','lagen.json'), JSON.stringify(e,null,1)+'\n');
-  console.log('lagen.json geschrieben.');
+  fs.writeFileSync(bf, JSON.stringify(Object.assign({ schema:1, hinweis:'Fehlerbudget (budget.js): Look 1 = bisherige Huerde, spaetere Betrachtungen hoeher; dieselben Daten nie zweimal.' }, B.eintragen(bstand, e.betrachtung, e.fingerabdruck, bestand.heute, e.huerde)),null,1)+'\n');
+  console.log('lagen.json geschrieben. Betrachtung '+e.betrachtung+', Huerde '+e.huerde+'.');
 }

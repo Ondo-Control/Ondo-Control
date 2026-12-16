@@ -328,6 +328,7 @@ jobs:
           node tests/t101_ende_zu_ende.js
           node tests/t102_hypothesen.js
           node tests/t103_zweites_fachgebiet.js
+          node tests/t104_budget_lernverlauf.js
           node tests/t91_wiki_aufmerksamkeit.js
           node tests/t92_bsd.js
           node tests/t93_kreis.js

@@ -1,0 +1,61 @@
+name: Core Lernverlauf ueber die Historie
+
+# Ondo 16.12.2026: Der Core versetzt sich in vergangene Zeitpunkte (jeweils ein 1. Juli), kennt nur das bis dahin Bekannte, tippt die folgenden
+# zwoelf Monate, lernt aus den Fehlern (Hypothesen), und es wird gemessen, ob und wie stark er sich ueber die Zyklen verbessert.
+# Vier Staende werden verglichen: rohes altes Modell, kalibriertes Modell, bisherige Regel (eine Pruefsaison), neue Regel (drei Zeitfenster,
+# Champion/Challenger). Es werden nur freie Spiele vor dem Endtest-Stichtag benutzt, die versiegelten Spiele sind nicht beteiligt.
+# Kein Schluessel, keine Quoten, kein Netz ausser dem Checkout. Schreibt nur core/model/generated/lernverlauf.json.
+#
+# Gleiche concurrency-Gruppe wie der Tageslauf: nie zwei Schreiber gleichzeitig. Vor dem Commit dieselbe fetch/HEAD-Pruefung - kein Merge,
+# kein Rebase, kein Force. Rechnet mehrere Stunden.
+concurrency:
+  group: ondo-control-ergebnisse-schreiber
+  cancel-in-progress: false
+
+on:
+  workflow_dispatch:
+    inputs:
+      ab:
+        description: 'Erstes Zyklusjahr (1. Juli)'
+        default: '2017'
+      bis:
+        description: 'Letztes Zyklusjahr (1. Juli); die zwoelf Folgemonate muessen vor dem Endtest-Stichtag enden'
+        default: '2025'
+  schedule:
+    - cron: '40 2 * * 0'
+
+permissions:
+  contents: write
+
+jobs:
+  verlauf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test Lernverlauf und Fehlerbudget
+        run: node tests/t104_budget_lernverlauf.js
+      - name: Lernverlauf rechnen
+        run: node core/model/lernverlauf.js --ab "${{ inputs.ab || '2017' }}" --bis "${{ inputs.bis || '2025' }}"
+      - name: Ergebnis committen
+        run: |
+          git config user.name "Ondo-Control-Automatik"
+          git config user.email "actions@users.noreply.github.com"
+          if git diff --quiet -- core/model/generated/lernverlauf.json && [ -z "$(git ls-files --others --exclude-standard core/model/generated/lernverlauf.json)" ]; then
+            echo "Keine Aenderung - nichts zu committen."
+            exit 0
+          fi
+          # Der Lauf dauert Stunden. Hat sich main inzwischen bewegt, wird NUR diese eine Datei auf den neuesten Stand gelegt
+          # (kein Merge, kein Rebase, kein Force): Datei sichern, auf origin/main wechseln, Datei zurueckkopieren, committen.
+          cp core/model/generated/lernverlauf.json "$RUNNER_TEMP/lernverlauf.json"
+          git fetch origin main
+          git checkout -q -f -B main origin/main
+          cp "$RUNNER_TEMP/lernverlauf.json" core/model/generated/lernverlauf.json
+          git add core/model/generated/lernverlauf.json
+          git commit -m "Core: Lernverlauf ueber die Historie (automatisch)"
+          git push
