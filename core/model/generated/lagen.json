@@ -20,9 +20,9 @@
      "gruppe": "form",
      "zu": [],
      "verlustPruefen": 1.0226,
-     "vorsprung": -0.00032,
-     "standardfehler": 0.00032,
-     "z": -0.99,
+     "vorsprung": -0.00026,
+     "standardfehler": 0.00031,
+     "z": -0.86,
      "besteHuerde": false
     },
     {
@@ -31,9 +31,9 @@
      "gruppe": "ort",
      "zu": [],
      "verlustPruefen": 1.0225,
-     "vorsprung": -0.00019,
+     "vorsprung": -0.00013,
      "standardfehler": 0.00012,
-     "z": -1.54,
+     "z": -1.15,
      "besteHuerde": false
     },
     {
@@ -44,7 +44,7 @@
      "verlustPruefen": 1.0224,
      "vorsprung": -0.00007,
      "standardfehler": 0.00004,
-     "z": -1.53,
+     "z": -1.59,
      "besteHuerde": false
     },
     {
@@ -53,9 +53,9 @@
      "gruppe": "saison",
      "zu": [],
      "verlustPruefen": 1.0221,
-     "vorsprung": 0.00024,
-     "standardfehler": 0.00016,
-     "z": 1.55,
+     "vorsprung": 0.00028,
+     "standardfehler": 0.00015,
+     "z": 1.9,
      "besteHuerde": false
     },
     {
@@ -64,9 +64,9 @@
      "gruppe": "staerke",
      "zu": [],
      "verlustPruefen": 1.0211,
-     "vorsprung": 0.0012,
-     "standardfehler": 0.00039,
-     "z": 3.06,
+     "vorsprung": 0.00124,
+     "standardfehler": 0.0004,
+     "z": 3.08,
      "besteHuerde": false
     },
     {
@@ -75,9 +75,9 @@
      "gruppe": "tempo",
      "zu": [],
      "verlustPruefen": 1.0221,
-     "vorsprung": 0.00027,
+     "vorsprung": 0.00031,
      "standardfehler": 0.00017,
-     "z": 1.56,
+     "z": 1.86,
      "besteHuerde": false
     },
     {
@@ -86,9 +86,9 @@
      "gruppe": "serie",
      "zu": [],
      "verlustPruefen": 1.0225,
-     "vorsprung": -0.00017,
-     "standardfehler": 0.00024,
-     "z": -0.7,
+     "vorsprung": -0.00011,
+     "standardfehler": 0.00023,
+     "z": -0.46,
      "besteHuerde": false
     },
     {
@@ -97,9 +97,9 @@
      "gruppe": "last",
      "zu": [],
      "verlustPruefen": 1.0225,
-     "vorsprung": -0.00016,
-     "standardfehler": 0.00023,
-     "z": -0.73,
+     "vorsprung": -0.00012,
+     "standardfehler": 0.0002,
+     "z": -0.58,
      "besteHuerde": false
     },
     {
@@ -108,9 +108,9 @@
      "gruppe": "angriff",
      "zu": [],
      "verlustPruefen": 1.0225,
-     "vorsprung": -0.0002,
+     "vorsprung": -0.00015,
      "standardfehler": 0.00029,
-     "z": -0.71,
+     "z": -0.51,
      "besteHuerde": false
     },
     {
@@ -119,9 +119,9 @@
      "gruppe": "duell",
      "zu": [],
      "verlustPruefen": 1.0222,
-     "vorsprung": 0.00016,
+     "vorsprung": 0.00021,
      "standardfehler": 0.00028,
-     "z": 0.58,
+     "z": 0.75,
      "besteHuerde": false
     },
     {
@@ -130,9 +130,9 @@
      "gruppe": "kalender",
      "zu": [],
      "verlustPruefen": 1.0226,
-     "vorsprung": -0.00029,
-     "standardfehler": 0.00024,
-     "z": -1.22,
+     "vorsprung": -0.00025,
+     "standardfehler": 0.00022,
+     "z": -1.14,
      "besteHuerde": false
     },
     {
@@ -140,10 +140,10 @@
      "schritt": 1,
      "gruppe": "termin",
      "zu": [],
-     "verlustPruefen": 1.0224,
-     "vorsprung": -0.00012,
-     "standardfehler": 0.00035,
-     "z": -0.33,
+     "verlustPruefen": 1.0225,
+     "vorsprung": -0.00008,
+     "standardfehler": 0.00034,
+     "z": -0.23,
      "besteHuerde": false
     },
     {
@@ -152,9 +152,9 @@
      "gruppe": "motiv",
      "zu": [],
      "verlustPruefen": 1.0214,
-     "vorsprung": 0.00092,
+     "vorsprung": 0.00096,
      "standardfehler": 0.00043,
-     "z": 2.14,
+     "z": 2.25,
      "besteHuerde": false
     },
     {
@@ -163,9 +163,9 @@
      "gruppe": "reise",
      "zu": [],
      "verlustPruefen": 1.0221,
-     "vorsprung": 0.0002,
-     "standardfehler": 0.00024,
-     "z": 0.84,
+     "vorsprung": 0.00025,
+     "standardfehler": 0.00022,
+     "z": 1.14,
      "besteHuerde": false
     },
     {
@@ -173,10 +173,10 @@
      "schritt": 1,
      "gruppe": "wetter",
      "zu": [],
-     "verlustPruefen": 1.0224,
+     "verlustPruefen": 1.0225,
      "vorsprung": -0.00011,
      "standardfehler": 0.00008,
-     "z": -1.35,
+     "z": -1.42,
      "besteHuerde": false
     },
     {
@@ -185,9 +185,9 @@
      "gruppe": "pokal",
      "zu": [],
      "verlustPruefen": 1.0224,
-     "vorsprung": -0.00008,
-     "standardfehler": 0.0002,
-     "z": -0.37,
+     "vorsprung": -0.00003,
+     "standardfehler": 0.00018,
+     "z": -0.16,
      "besteHuerde": false
     },
     {
@@ -196,9 +196,9 @@
      "gruppe": "trainer",
      "zu": [],
      "verlustPruefen": 1.0224,
-     "vorsprung": -0.00007,
-     "standardfehler": 0.00035,
-     "z": -0.2,
+     "vorsprung": -0.00002,
+     "standardfehler": 0.00033,
+     "z": -0.05,
      "besteHuerde": false
     },
     {
@@ -206,7 +206,7 @@
      "schritt": 1,
      "gruppe": "nachrichten",
      "zu": [],
-     "verlustPruefen": 1.0223,
+     "verlustPruefen": 1.0224,
      "vorsprung": 0,
      "standardfehler": 0,
      "z": 0,
@@ -218,9 +218,9 @@
      "gruppe": "mitte",
      "zu": [],
      "verlustPruefen": 1.0226,
-     "vorsprung": -0.00029,
+     "vorsprung": -0.00026,
      "standardfehler": 0.00024,
-     "z": -1.19,
+     "z": -1.06,
      "besteHuerde": false
     },
     {
@@ -229,26 +229,26 @@
      "gruppe": "pi",
      "zu": [],
      "verlustPruefen": 1.0219,
-     "vorsprung": 0.0004,
-     "standardfehler": 0.00029,
-     "z": 1.38,
+     "vorsprung": 0.00044,
+     "standardfehler": 0.0003,
+     "z": 1.5,
      "besteHuerde": false
     }
    ],
    "gewaehlt": [],
    "pruefen": {
     "altesModellK6": 1.0221,
-    "nurBasisKalibriert": 1.0223,
-    "ende": 1.0223,
-    "vorsprungGegenK6": -0.00027,
-    "standardfehler": 0.0006,
+    "nurBasisKalibriert": 1.0224,
+    "ende": 1.0224,
+    "vorsprungGegenK6": -0.00031,
+    "standardfehler": 0.00059,
     "spiele": 5677,
     "spieltage": 1660
    },
    "lernstand": {
-    "name": "L82",
-    "runde": 82,
-    "pruefsumme": "b3abd3d9",
+    "name": "L60",
+    "runde": 60,
+    "pruefsumme": "033d5690",
     "gruppen": [],
     "namen": [
      "lnH",
@@ -269,18 +269,18 @@
     },
     "gewichte": [
      [
-      0.94485,
-      0.08566,
-      -0.03955
+      0.95619,
+      0.06755,
+      -0.02821
      ],
      [
-      0.04453,
-      0.90243,
-      0.02544
+      0.034,
+      0.91975,
+      0.01411
      ],
      [
-      0.01062,
-      0.0119,
+      0.00981,
+      0.0127,
       1.0141
      ]
     ]
@@ -288,7 +288,7 @@
    "runden": [
     {
      "lernstand": "L0",
-     "verlustLernen": 1.031,
+     "verlustLernen": 1.0309,
      "verlustPruefen": 0.9888,
      "pruefsumme": "6d5e6a08"
     },
@@ -296,25 +296,19 @@
      "lernstand": "L25",
      "verlustLernen": 1.0299,
      "verlustPruefen": 0.9882,
-     "pruefsumme": "98dc1d8c"
+     "pruefsumme": "dd65a264"
     },
     {
      "lernstand": "L50",
-     "verlustLernen": 1.0299,
+     "verlustLernen": 1.0298,
      "verlustPruefen": 0.9881,
-     "pruefsumme": "85ececab"
+     "pruefsumme": "f7807e0d"
     },
     {
      "lernstand": "L75",
      "verlustLernen": 1.0298,
-     "verlustPruefen": 0.9882,
-     "pruefsumme": "89e314f5"
-    },
-    {
-     "lernstand": "L97",
-     "verlustLernen": 1.0298,
      "verlustPruefen": 0.9881,
-     "pruefsumme": "6901b220"
+     "pruefsumme": "c95bf19a"
     }
    ],
    "nichtlinear": {
@@ -341,11 +335,11 @@
      "mitte",
      "pi"
     ],
-    "verlustPruefenLinear": 1.0223,
+    "verlustPruefenLinear": 1.0224,
     "verlustPruefenNichtlinear": 1.0221,
-    "vorsprung": 0.00027,
-    "standardfehler": 0.0006,
-    "z": 0.44,
+    "vorsprung": 0.00031,
+    "standardfehler": 0.00059,
+    "z": 0.53,
     "besteHuerde": false,
     "runde": 0,
     "spiele": 5677,
@@ -368,9 +362,9 @@
      "gruppe": "form",
      "zu": [],
      "verlustPruefen": 0.9816,
-     "vorsprung": -0.00002,
-     "standardfehler": 0.00059,
-     "z": -0.03,
+     "vorsprung": 0,
+     "standardfehler": 0.0006,
+     "z": 0.01,
      "besteHuerde": false
     },
     {
@@ -378,10 +372,10 @@
      "schritt": 1,
      "gruppe": "ort",
      "zu": [],
-     "verlustPruefen": 0.9818,
-     "vorsprung": -0.00027,
-     "standardfehler": 0.00028,
-     "z": -0.98,
+     "verlustPruefen": 0.9819,
+     "vorsprung": -0.00029,
+     "standardfehler": 0.00027,
+     "z": -1.05,
      "besteHuerde": false
     },
     {
@@ -391,7 +385,7 @@
      "zu": [],
      "verlustPruefen": 0.9816,
      "vorsprung": -0.00008,
-     "standardfehler": 0.00014,
+     "standardfehler": 0.00013,
      "z": -0.57,
      "besteHuerde": false
     },
@@ -412,8 +406,8 @@
      "gruppe": "staerke",
      "zu": [],
      "verlustPruefen": 0.9797,
-     "vorsprung": 0.00185,
-     "standardfehler": 0.00078,
+     "vorsprung": 0.00182,
+     "standardfehler": 0.00077,
      "z": 2.37,
      "besteHuerde": false
     },
@@ -423,9 +417,9 @@
      "gruppe": "tempo",
      "zu": [],
      "verlustPruefen": 0.9819,
-     "vorsprung": -0.00037,
-     "standardfehler": 0.00072,
-     "z": -0.51,
+     "vorsprung": -0.00038,
+     "standardfehler": 0.00071,
+     "z": -0.53,
      "besteHuerde": false
     },
     {
@@ -435,8 +429,8 @@
      "zu": [],
      "verlustPruefen": 0.9818,
      "vorsprung": -0.00025,
-     "standardfehler": 0.00033,
-     "z": -0.74,
+     "standardfehler": 0.00034,
+     "z": -0.73,
      "besteHuerde": false
     },
     {
@@ -445,9 +439,9 @@
      "gruppe": "last",
      "zu": [],
      "verlustPruefen": 0.983,
-     "vorsprung": -0.00146,
+     "vorsprung": -0.00147,
      "standardfehler": 0.00061,
-     "z": -2.39,
+     "z": -2.41,
      "besteHuerde": false
     },
     {
@@ -455,10 +449,10 @@
      "schritt": 1,
      "gruppe": "angriff",
      "zu": [],
-     "verlustPruefen": 0.9814,
-     "vorsprung": 0.00015,
-     "standardfehler": 0.00069,
-     "z": 0.22,
+     "verlustPruefen": 0.9815,
+     "vorsprung": 0.00003,
+     "standardfehler": 0.00061,
+     "z": 0.05,
      "besteHuerde": false
     },
     {
@@ -466,10 +460,10 @@
      "schritt": 1,
      "gruppe": "duell",
      "zu": [],
-     "verlustPruefen": 0.9815,
-     "vorsprung": 0.00002,
+     "verlustPruefen": 0.9816,
+     "vorsprung": 0.00001,
      "standardfehler": 0.00055,
-     "z": 0.03,
+     "z": 0.02,
      "besteHuerde": false
     },
     {
@@ -478,9 +472,9 @@
      "gruppe": "kalender",
      "zu": [],
      "verlustPruefen": 0.9819,
-     "vorsprung": -0.0003,
-     "standardfehler": 0.00043,
-     "z": -0.69,
+     "vorsprung": -0.00028,
+     "standardfehler": 0.00044,
+     "z": -0.64,
      "besteHuerde": false
     },
     {
@@ -489,9 +483,9 @@
      "gruppe": "termin",
      "zu": [],
      "verlustPruefen": 0.9829,
-     "vorsprung": -0.0013,
+     "vorsprung": -0.00131,
      "standardfehler": 0.00064,
-     "z": -2.03,
+     "z": -2.04,
      "besteHuerde": false
     },
     {
@@ -500,9 +494,9 @@
      "gruppe": "motiv",
      "zu": [],
      "verlustPruefen": 0.9816,
-     "vorsprung": -0.00005,
-     "standardfehler": 0.00074,
-     "z": -0.07,
+     "vorsprung": -0.00007,
+     "standardfehler": 0.00073,
+     "z": -0.1,
      "besteHuerde": false
     },
     {
@@ -512,8 +506,8 @@
      "zu": [],
      "verlustPruefen": 0.9819,
      "vorsprung": -0.00031,
-     "standardfehler": 0.0003,
-     "z": -1.01,
+     "standardfehler": 0.00031,
+     "z": -0.99,
      "besteHuerde": false
     },
     {
@@ -522,9 +516,9 @@
      "gruppe": "wetter",
      "zu": [],
      "verlustPruefen": 0.9821,
-     "vorsprung": -0.00051,
+     "vorsprung": -0.00052,
      "standardfehler": 0.00037,
-     "z": -1.4,
+     "z": -1.41,
      "besteHuerde": false
     },
     {
@@ -533,9 +527,9 @@
      "gruppe": "pokal",
      "zu": [],
      "verlustPruefen": 0.9816,
-     "vorsprung": 0,
+     "vorsprung": 0.00001,
      "standardfehler": 0.00041,
-     "z": 0,
+     "z": 0.02,
      "besteHuerde": false
     },
     {
@@ -544,9 +538,9 @@
      "gruppe": "trainer",
      "zu": [],
      "verlustPruefen": 0.9817,
-     "vorsprung": -0.0001,
+     "vorsprung": -0.00011,
      "standardfehler": 0.00065,
-     "z": -0.16,
+     "z": -0.17,
      "besteHuerde": false
     },
     {
@@ -555,9 +549,9 @@
      "gruppe": "nachrichten",
      "zu": [],
      "verlustPruefen": 0.9825,
-     "vorsprung": -0.00096,
+     "vorsprung": -0.00095,
      "standardfehler": 0.00094,
-     "z": -1.02,
+     "z": -1.01,
      "besteHuerde": false
     },
     {
@@ -565,10 +559,10 @@
      "schritt": 1,
      "gruppe": "mitte",
      "zu": [],
-     "verlustPruefen": 0.9816,
-     "vorsprung": 0.00001,
-     "standardfehler": 0.00055,
-     "z": 0.01,
+     "verlustPruefen": 0.9815,
+     "vorsprung": 0.00002,
+     "standardfehler": 0.00056,
+     "z": 0.04,
      "besteHuerde": false
     },
     {
@@ -576,10 +570,10 @@
      "schritt": 1,
      "gruppe": "pi",
      "zu": [],
-     "verlustPruefen": 0.9813,
-     "vorsprung": 0.00029,
-     "standardfehler": 0.00032,
-     "z": 0.9,
+     "verlustPruefen": 0.9817,
+     "vorsprung": -0.00008,
+     "standardfehler": 0.0002,
+     "z": -0.41,
      "besteHuerde": false
     },
     {
@@ -588,8 +582,8 @@
      "gruppe": "aufst",
      "zu": [],
      "verlustPruefen": 0.9766,
-     "vorsprung": 0.005,
-     "standardfehler": 0.00229,
+     "vorsprung": 0.00497,
+     "standardfehler": 0.00228,
      "z": 2.18,
      "besteHuerde": false
     }
@@ -599,15 +593,15 @@
     "altesModellK6": 0.9802,
     "nurBasisKalibriert": 0.9816,
     "ende": 0.9816,
-    "vorsprungGegenK6": -0.00139,
-    "standardfehler": 0.00071,
+    "vorsprungGegenK6": -0.00141,
+    "standardfehler": 0.00072,
     "spiele": 2056,
     "spieltage": 766
    },
    "lernstand": {
     "name": "L11",
     "runde": 11,
-    "pruefsumme": "05d55cca",
+    "pruefsumme": "621478bb",
     "gruppen": [],
     "namen": [
      "lnH",
@@ -628,40 +622,40 @@
     },
     "gewichte": [
      [
-      1.02753,
-      0.02068,
-      -0.0297
+      1.02824,
+      0.02088,
+      -0.03019
      ],
      [
-      0.0021,
-      0.96776,
-      -0.00407
+      0.00216,
+      0.96768,
+      -0.00419
      ],
      [
-      -0.02962,
-      0.01157,
-      1.03376
+      -0.03039,
+      0.01144,
+      1.03438
      ]
     ]
    },
    "runden": [
     {
      "lernstand": "L0",
-     "verlustLernen": 0.9884,
+     "verlustLernen": 0.9883,
      "verlustPruefen": 0.9931,
      "pruefsumme": "6d5e6a08"
     },
     {
      "lernstand": "L25",
-     "verlustLernen": 0.9877,
+     "verlustLernen": 0.9876,
      "verlustPruefen": 0.9911,
-     "pruefsumme": "a87c8003"
+     "pruefsumme": "a8a7ad1e"
     },
     {
      "lernstand": "L26",
-     "verlustLernen": 0.9877,
+     "verlustLernen": 0.9876,
      "verlustPruefen": 0.9913,
-     "pruefsumme": "5e82416b"
+     "pruefsumme": "22ed92c5"
     }
    ],
    "nichtlinear": {
@@ -691,9 +685,9 @@
     ],
     "verlustPruefenLinear": 0.9816,
     "verlustPruefenNichtlinear": 0.9802,
-    "vorsprung": 0.00139,
-    "standardfehler": 0.00071,
-    "z": 1.96,
+    "vorsprung": 0.00141,
+    "standardfehler": 0.00072,
+    "z": 1.97,
     "besteHuerde": false,
     "runde": 0,
     "spiele": 2056,

@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "ab": "2026-12-15",
- "bis": "2026-12-22",
+ "ab": "2026-12-16",
+ "bis": "2026-12-23",
  "anzahl": 69,
  "ohnePrognose": 0,
  "hinweis": "Prozentzahlen sind die Rechnung des Modells, keine Garantie. Das Modell ist auf Pruefspielen schlechter als die Pinnacle-Quote (STAND). Position: keine Wette, solange keine Quote mit Quelle und Zeitstempel und kein belegter Vorteil vorliegen.",
@@ -25,7 +25,7 @@
     "lnH": -0.789,
     "lnD": -1.358,
     "lnA": -1.243,
-    "piErw": 0.184,
+    "piErw": 0.185,
     "dPiAlle": -0.004,
     "dPpg3": -0.167,
     "dPpg5": 0.375,
@@ -72,7 +72,7 @@
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.494,
+    "heim": 1.495,
     "gast": 1.136
    },
    "haeufigsteTorfolge": "1:1",
@@ -93,7 +93,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:02Z",
+    "abgerufenUtc": "2026-12-16T05:11:11Z",
     "anstossUtc": "2026-12-18T20:00:00Z",
     "anbieterSpielId": "96cbc54c1ea6c6e96fbd93cfab86b736"
    }
@@ -185,7 +185,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:03Z",
+    "abgerufenUtc": "2026-12-16T05:11:11Z",
     "anstossUtc": "2026-12-18T19:00:00Z",
     "anbieterSpielId": "986482be02b11ae3818dd624e2463771"
    }
@@ -366,7 +366,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:03Z",
+    "abgerufenUtc": "2026-12-16T05:11:12Z",
     "anstossUtc": "2026-12-19T14:30:00Z",
     "anbieterSpielId": "592b678b0f51776333175cc4990ca4fd"
    }
@@ -458,7 +458,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:03Z",
+    "abgerufenUtc": "2026-12-16T05:11:12Z",
     "anstossUtc": "2026-12-19T14:30:00Z",
     "anbieterSpielId": "93366399c3dcfe51628430ae56bb543d"
    }
@@ -550,7 +550,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:03Z",
+    "abgerufenUtc": "2026-12-16T05:11:12Z",
     "anstossUtc": "2026-12-19T14:30:00Z",
     "anbieterSpielId": "89ba6600a4435ce9f3105249d817181f"
    }
@@ -820,7 +820,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:03Z",
+    "abgerufenUtc": "2026-12-16T05:11:12Z",
     "anstossUtc": "2026-12-19T17:30:00Z",
     "anbieterSpielId": "97932228df42d4a81f22f3863058756c"
    }
@@ -999,7 +999,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:03Z",
+    "abgerufenUtc": "2026-12-16T05:11:12Z",
     "anstossUtc": "2026-12-19T14:30:00Z",
     "anbieterSpielId": "49b6a52e56428849ae93399bf72cae75"
    }
@@ -1021,10 +1021,10 @@
    },
    "x": {
     "lnH": -0.393,
-    "lnD": -1.749,
+    "lnD": -1.75,
     "lnA": -1.89,
-    "piErw": 0.652,
-    "dPiAlle": 0.184,
+    "piErw": 0.653,
+    "dPiAlle": 0.185,
     "dPpg3": -0.333,
     "dPpg5": 0.125,
     "dPpg10": 0.538,
@@ -1034,7 +1034,7 @@
     "dRuhe": 0,
     "dSaisonPpg": 0.389,
     "dSaisonGd": 0.944,
-    "dElo": 0.61,
+    "dElo": 0.611,
     "tempo10": 0.6,
     "dSerieU": 0,
     "dSerieS": 0.1,
@@ -1070,8 +1070,8 @@
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 2.497,
-    "gast": 1.112
+    "heim": 2.5,
+    "gast": 1.113
    },
    "haeufigsteTorfolge": "2:1",
    "modell": {
@@ -1091,7 +1091,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:03Z",
+    "abgerufenUtc": "2026-12-16T05:11:12Z",
     "anstossUtc": "2026-12-19T15:00:00Z",
     "anbieterSpielId": "f5e520d67f4c776f3b24ba967e835d4c"
    }
@@ -1113,7 +1113,7 @@
    },
    "x": {
     "lnH": -0.344,
-    "lnD": -1.739,
+    "lnD": -1.738,
     "lnA": -2.163,
     "piErw": 0.848,
     "dPiAlle": 0.202,
@@ -1163,7 +1163,7 @@
    "tipp": "Heimsieg",
    "erwarteteTore": {
     "heim": 2.291,
-    "gast": 0.802
+    "gast": 0.801
    },
    "haeufigsteTorfolge": "2:0",
    "modell": {
@@ -1202,7 +1202,7 @@
     "lnH": -0.569,
     "lnD": -1.502,
     "lnA": -1.554,
-    "piErw": 0.615,
+    "piErw": 0.613,
     "dPiAlle": 0.112,
     "dPpg3": -0.167,
     "dPpg5": 0.125,
@@ -1249,7 +1249,7 @@
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.897,
+    "heim": 1.896,
     "gast": 1.072
    },
    "haeufigsteTorfolge": "1:1",
@@ -1270,7 +1270,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:03Z",
+    "abgerufenUtc": "2026-12-16T05:11:12Z",
     "anstossUtc": "2026-12-19T12:30:00Z",
     "anbieterSpielId": "fc73f0c76cc7c7d2a4c371486578dddd"
    }
@@ -1341,7 +1341,7 @@
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 2.293,
+    "heim": 2.294,
     "gast": 0.786
    },
    "haeufigsteTorfolge": "2:0",
@@ -1381,7 +1381,7 @@
     "lnH": -0.869,
     "lnD": -1.551,
     "lnA": -0.998,
-    "piErw": 0.086,
+    "piErw": 0.087,
     "dPiAlle": -0.013,
     "dPpg3": 0,
     "dPpg5": -0.25,
@@ -1492,8 +1492,8 @@
     "lnH": -0.68,
     "lnD": -1.307,
     "lnA": -1.501,
-    "piErw": 0.571,
-    "dPiAlle": 0.102,
+    "piErw": 0.572,
+    "dPiAlle": 0.101,
     "dPpg3": 0.333,
     "dPpg5": 0.875,
     "dPpg10": 0.308,
@@ -1560,7 +1560,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:03Z",
+    "abgerufenUtc": "2026-12-16T05:11:12Z",
     "anstossUtc": "2026-12-19T15:00:00Z",
     "anbieterSpielId": "66284619d2539becc21eabc92bcfdc67"
    }
@@ -1631,7 +1631,7 @@
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.656,
+    "heim": 1.655,
     "gast": 0.981
    },
    "haeufigsteTorfolge": "1:0",
@@ -1665,7 +1665,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:03Z",
+    "abgerufenUtc": "2026-12-16T05:11:12Z",
     "anstossUtc": "2026-12-19T17:30:00Z",
     "anbieterSpielId": "6a21bda9a4928a268d1cf1c325cc4c2e"
    }
@@ -1689,7 +1689,7 @@
     "lnH": -0.436,
     "lnD": -1.61,
     "lnA": -1.875,
-    "piErw": 0.556,
+    "piErw": 0.557,
     "dPiAlle": 0.157,
     "dPpg3": -0.333,
     "dPpg5": -0.75,
@@ -1700,7 +1700,7 @@
     "dRuhe": 0.286,
     "dSaisonPpg": 0.189,
     "dSaisonGd": 0.144,
-    "dElo": 0.928,
+    "dElo": 0.929,
     "tempo10": 0.15,
     "dSerieU": 0,
     "dSerieS": 0.2,
@@ -1736,8 +1736,8 @@
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 2.094,
-    "gast": 0.907
+    "heim": 2.096,
+    "gast": 0.908
    },
    "haeufigsteTorfolge": "2:0",
    "modell": {
@@ -1757,7 +1757,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:03Z",
+    "abgerufenUtc": "2026-12-16T05:11:12Z",
     "anstossUtc": "2026-12-19T15:00:00Z",
     "anbieterSpielId": "071f9e0e91b0a046d4ea64ceb0634310"
    }
@@ -1947,16 +1947,16 @@
     "gast": "hamunitedwest"
    },
    "prognose": {
-    "heimsieg": 0.398,
+    "heimsieg": 0.397,
     "remis": 0.249,
-    "auswaertssieg": 0.353
+    "auswaertssieg": 0.354
    },
    "x": {
     "lnH": -0.923,
     "lnD": -1.39,
     "lnA": -1.04,
-    "piErw": 0.1,
-    "dPiAlle": -0.071,
+    "piErw": 0.098,
+    "dPiAlle": -0.072,
     "dPpg3": 0,
     "dPpg5": 0,
     "dPpg10": 0.538,
@@ -2002,8 +2002,8 @@
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.48,
-    "gast": 1.385
+    "heim": 1.479,
+    "gast": 1.384
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
@@ -2025,7 +2025,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:02Z",
+    "abgerufenUtc": "2026-12-16T05:11:11Z",
     "anstossUtc": "2026-12-19T12:30:00Z",
     "anbieterSpielId": "b2f32707c4c710e7e6990083eb43f6c4"
    }
@@ -2119,7 +2119,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:02Z",
+    "abgerufenUtc": "2026-12-16T05:11:11Z",
     "anstossUtc": "2026-12-19T12:30:00Z",
     "anbieterSpielId": "9789a7f8225a374b763c6b2b9c925168"
    }
@@ -2142,9 +2142,9 @@
    "x": {
     "lnH": -0.937,
     "lnD": -1.324,
-    "lnA": -1.072,
-    "piErw": 0.067,
-    "dPiAlle": -0.023,
+    "lnA": -1.073,
+    "piErw": 0.068,
+    "dPiAlle": -0.022,
     "dPpg3": -0.667,
     "dPpg5": -0.5,
     "dPpg10": -1.077,
@@ -2190,8 +2190,8 @@
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.332,
-    "gast": 1.225
+    "heim": 1.331,
+    "gast": 1.224
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
@@ -2213,7 +2213,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:02Z",
+    "abgerufenUtc": "2026-12-16T05:11:11Z",
     "anstossUtc": "2026-12-19T15:00:00Z",
     "anbieterSpielId": "716a71781cfd2a2fe8c573ce066ec64a"
    }
@@ -2305,7 +2305,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:02Z",
+    "abgerufenUtc": "2026-12-16T05:11:11Z",
     "anstossUtc": "2026-12-19T15:00:00Z",
     "anbieterSpielId": "cfcbdc102bed265806a56fe1ccb83684"
    }
@@ -2397,7 +2397,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:02Z",
+    "abgerufenUtc": "2026-12-16T05:11:11Z",
     "anstossUtc": "2026-12-19T15:00:00Z",
     "anbieterSpielId": "db105e76eb13ff904ca46ec5c40a3edf"
    }
@@ -2418,7 +2418,7 @@
     "auswaertssieg": 0.234
    },
    "x": {
-    "lnH": -0.664,
+    "lnH": -0.663,
     "lnD": -1.382,
     "lnA": -1.453,
     "piErw": 0.336,
@@ -2489,7 +2489,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:02Z",
+    "abgerufenUtc": "2026-12-16T05:11:11Z",
     "anstossUtc": "2026-12-19T12:30:00Z",
     "anbieterSpielId": "bab6fbb8177710d49f5fc7187ebc1dea"
    }
@@ -2505,16 +2505,16 @@
     "gast": "wandererswolverhampton"
    },
    "prognose": {
-    "heimsieg": 0.396,
+    "heimsieg": 0.395,
     "remis": 0.252,
     "auswaertssieg": 0.353
    },
    "x": {
-    "lnH": -0.927,
+    "lnH": -0.928,
     "lnD": -1.38,
-    "lnA": -1.042,
+    "lnA": -1.041,
     "piErw": -0.154,
-    "dPiAlle": -0.128,
+    "dPiAlle": -0.129,
     "dPpg3": -0.667,
     "dPpg5": -0.75,
     "dPpg10": -0.308,
@@ -2524,7 +2524,7 @@
     "dRuhe": -0.143,
     "dSaisonPpg": -0.542,
     "dSaisonGd": -0.292,
-    "dElo": -0.077,
+    "dElo": -0.078,
     "tempo10": 0.2,
     "dSerieU": 0,
     "dSerieS": 0.4,
@@ -2560,8 +2560,8 @@
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
-    "heim": 1.455,
-    "gast": 1.363
+    "heim": 1.453,
+    "gast": 1.362
    },
    "haeufigsteTorfolge": "1:1",
    "modell": {
@@ -2583,7 +2583,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:02Z",
+    "abgerufenUtc": "2026-12-16T05:11:11Z",
     "anstossUtc": "2026-12-19T15:00:00Z",
     "anbieterSpielId": "ebc41bd1b9bad71c2a6bae1d6acea5f7"
    }
@@ -2606,8 +2606,8 @@
    "x": {
     "lnH": -0.522,
     "lnD": -1.502,
-    "lnA": -1.692,
-    "piErw": 0.573,
+    "lnA": -1.693,
+    "piErw": 0.574,
     "dPiAlle": 0.225,
     "dPpg3": 0,
     "dPpg5": -0.25,
@@ -2675,7 +2675,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:02Z",
+    "abgerufenUtc": "2026-12-16T05:11:11Z",
     "anstossUtc": "2026-12-19T15:00:00Z",
     "anbieterSpielId": "02ace7616ffddd2ba9e6334067f28600"
    }
@@ -2691,7 +2691,7 @@
     "gast": "endnorthpreston"
    },
    "prognose": {
-    "heimsieg": 0.609,
+    "heimsieg": 0.61,
     "remis": 0.211,
     "auswaertssieg": 0.179
    },
@@ -2767,7 +2767,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:02Z",
+    "abgerufenUtc": "2026-12-16T05:11:11Z",
     "anstossUtc": "2026-12-19T12:30:00Z",
     "anbieterSpielId": "605eac3313b1367fa84ee7bddc2e4fce"
    }
@@ -2802,7 +2802,7 @@
     "dRuhe": -0.143,
     "dSaisonPpg": -0.56,
     "dSaisonGd": -0.491,
-    "dElo": -0.103,
+    "dElo": -0.104,
     "tempo10": 0.4,
     "dSerieU": -0.4,
     "dSerieS": 0.7,
@@ -2861,7 +2861,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:02Z",
+    "abgerufenUtc": "2026-12-16T05:11:11Z",
     "anstossUtc": "2026-12-19T12:30:00Z",
     "anbieterSpielId": "35a3e963cb6e430287abe6e6e2f8cb37"
    }
@@ -2896,7 +2896,7 @@
     "dRuhe": 0.143,
     "dSaisonPpg": -0.155,
     "dSaisonGd": -0.229,
-    "dElo": 0.258,
+    "dElo": 0.259,
     "tempo10": -0.55,
     "dSerieU": -0.1,
     "dSerieS": 0.1,
@@ -2953,7 +2953,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:02Z",
+    "abgerufenUtc": "2026-12-16T05:11:11Z",
     "anstossUtc": "2026-12-19T15:00:00Z",
     "anbieterSpielId": "44106665948f3a384bbf2a244d2eef7a"
    }
@@ -3045,7 +3045,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:03Z",
+    "abgerufenUtc": "2026-12-16T05:11:11Z",
     "anstossUtc": "2026-12-19T20:00:00Z",
     "anbieterSpielId": "17eac1300540c6ee370a04dc0f45d6e0"
    }
@@ -3137,7 +3137,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:03Z",
+    "abgerufenUtc": "2026-12-16T05:11:11Z",
     "anstossUtc": "2026-12-19T17:45:00Z",
     "anbieterSpielId": "f0f30a5f5ac0b01b1d2fdea1c2ab38b7"
    }
@@ -3229,7 +3229,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:03Z",
+    "abgerufenUtc": "2026-12-16T05:11:11Z",
     "anstossUtc": "2026-12-19T15:30:00Z",
     "anbieterSpielId": "4803af2228ffc2b4511612e2caea5f11"
    }
@@ -3495,7 +3495,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:03Z",
+    "abgerufenUtc": "2026-12-16T05:11:12Z",
     "anstossUtc": "2026-12-20T17:30:00Z",
     "anbieterSpielId": "b6df888a4e89e3e431437e7d5bc8c56b"
    }
@@ -3689,7 +3689,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:03Z",
+    "abgerufenUtc": "2026-12-16T05:11:12Z",
     "anstossUtc": "2026-12-20T17:30:00Z",
     "anbieterSpielId": "e37452b3e3fadd50727efd890672c99b"
    }
@@ -3781,7 +3781,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:03Z",
+    "abgerufenUtc": "2026-12-16T05:11:12Z",
     "anstossUtc": "2026-12-20T15:15:00Z",
     "anbieterSpielId": "26db0f34cd9185b4ee432fa46b96cbcb"
    }
@@ -3886,7 +3886,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:03Z",
+    "abgerufenUtc": "2026-12-16T05:11:12Z",
     "anstossUtc": "2026-12-20T20:00:00Z",
     "anbieterSpielId": "f39ad3b2d7ee539f8c661ce41b931a29"
    }
@@ -3978,7 +3978,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:03Z",
+    "abgerufenUtc": "2026-12-16T05:11:12Z",
     "anstossUtc": "2026-12-20T13:00:00Z",
     "anbieterSpielId": "28bfbdee12aebdbb2d7447d3b355f1ef"
    }
@@ -4335,7 +4335,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:04Z",
+    "abgerufenUtc": "2026-12-16T05:11:13Z",
     "anstossUtc": "2026-12-20T11:30:00Z",
     "anbieterSpielId": "14c4687a6704cdfd2e1fbec6e1830d9d"
    }
@@ -4514,7 +4514,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:04Z",
+    "abgerufenUtc": "2026-12-16T05:11:13Z",
     "anstossUtc": "2026-12-20T19:45:00Z",
     "anbieterSpielId": "552b63b2a82982737926242c050629ef"
    }
@@ -4706,7 +4706,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:04Z",
+    "abgerufenUtc": "2026-12-16T05:11:13Z",
     "anstossUtc": "2026-12-20T17:00:00Z",
     "anbieterSpielId": "2876473402d898662157c4c2fbf7a033"
    }
@@ -4798,7 +4798,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:04Z",
+    "abgerufenUtc": "2026-12-16T05:11:13Z",
     "anstossUtc": "2026-12-20T14:00:00Z",
     "anbieterSpielId": "e00b62b544ba4129ded230c9b0070d16"
    }
@@ -5079,7 +5079,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:04Z",
+    "abgerufenUtc": "2026-12-16T05:11:13Z",
     "anstossUtc": "2026-12-20T14:00:00Z",
     "anbieterSpielId": "3696f180e157affafd42bcf81e2e1f5f"
    }
@@ -5136,7 +5136,7 @@
     "dFormExtrem": -0.633,
     "dFormSchrumpf": -0.4,
     "dTrNeu": 0,
-    "dTrDauer": -0.129,
+    "dTrDauer": 0,
     "dNaTon": 0,
     "dNaSpitze": 0,
     "dNaUnruhe": 0,
@@ -5258,7 +5258,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:03Z",
+    "abgerufenUtc": "2026-12-16T05:11:11Z",
     "anstossUtc": "2026-12-20T15:45:00Z",
     "anbieterSpielId": "bfcd460f28a448ec83a6fc205ec7164d"
    }
@@ -5350,7 +5350,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:03Z",
+    "abgerufenUtc": "2026-12-16T05:11:11Z",
     "anstossUtc": "2026-12-20T11:15:00Z",
     "anbieterSpielId": "cfd920b2d2ab74a4aca0d260556fd330"
    }
@@ -5544,7 +5544,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:03Z",
+    "abgerufenUtc": "2026-12-16T05:11:11Z",
     "anstossUtc": "2026-12-20T13:30:00Z",
     "anbieterSpielId": "f899fb2ee707e3a74b06585d50c49aab"
    }
@@ -5636,7 +5636,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:04Z",
+    "abgerufenUtc": "2026-12-16T05:11:13Z",
     "anstossUtc": "2026-12-20T15:30:00Z",
     "anbieterSpielId": "ce674cd40905622e485f4f077a734c84"
    }
@@ -5815,7 +5815,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-15T07:26:04Z",
+    "abgerufenUtc": "2026-12-16T05:11:13Z",
     "anstossUtc": "2026-12-20T18:00:00Z",
     "anbieterSpielId": "c19707b1c9aa31f54b1c19e3f646a8fe"
    }
