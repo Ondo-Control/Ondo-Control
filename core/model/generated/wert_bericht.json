@@ -3,7 +3,7 @@
  "ereignisseImArchiv": 455,
  "mitMindestensZweiAbrufen": 418,
  "abgeschlossen": 307,
- "margeTipicoMittel": 0.0692,
+ "margeTipicoMittel": 0.0691,
  "margePinnacleMittel": 0.0384,
  "schwellen": [
   {
@@ -30,7 +30,7 @@
  ],
  "clv": {
   "wetten": 11,
-  "mittel": -0.0309,
+  "mittel": -0.0373,
   "hinweis": "positiv = die Profis haben sich nachtraeglich in diese Richtung bewegt"
  },
  "hinweis": "Summenzahlen, keine einzelne Quote. Aussage erst ab 300 gewerteten Wetten je Schwelle.",

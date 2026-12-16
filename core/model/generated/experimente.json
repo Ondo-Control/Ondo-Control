@@ -3558,11 +3558,146 @@
    "erstAm": "2026-12-16",
    "zuletzt": "2026-12-16",
    "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "hypothese",
+   "name": "hyp_wochentag_wochentag_6_remis",
+   "hypothese": "wochentag|Wochentag 6|Remis",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": 0.76,
+   "huerde": 3.47,
+   "vorsprung": 0.00005,
+   "standardfehler": 0.00006,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00011,
+     "z": 0.97
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00004,
+     "z": -0.47
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00015,
+     "z": 1.16
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "text": "In der Lage \"Wochentag 6\" weicht Remis um -3.183 Prozentpunkte von der Vorhersage ab; dem Modell fehlt dort etwas.",
+   "stand": "2026-12-16",
+   "nr": 88,
+   "schluessel": "alle|hypothese|hyp_wochentag_wochentag_6_remis|staerke|0.76|0.00005|abgelehnt",
+   "erstAm": "2026-12-16",
+   "zuletzt": "2026-12-16",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "hypothese",
+   "name": "hyp_dnaton_dnaton_stufe_2_2_hoechste_remis",
+   "hypothese": "dNaTon|dNaTon Stufe 2/2 (hoechste)|Remis",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": 0,
+   "huerde": 3.48,
+   "vorsprung": 0,
+   "standardfehler": 0,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0,
+     "z": 0
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0,
+     "z": 0
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "text": "In der Lage \"dNaTon Stufe 2/2 (hoechste)\" weicht Remis um -1.965 Prozentpunkte von der Vorhersage ab; dem Modell fehlt dort etwas.",
+   "stand": "2026-12-16",
+   "nr": 89,
+   "schluessel": "alle|hypothese|hyp_dnaton_dnaton_stufe_2_2_hoechste_remis|staerke|0|0|abgelehnt",
+   "erstAm": "2026-12-16",
+   "zuletzt": "2026-12-16",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "hypothese",
+   "name": "hyp_dlnstart_dlnstart_stufe_2_2_hoechste_remis",
+   "hypothese": "dLnStart|dLnStart Stufe 2/2 (hoechste)|Remis",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -1.49,
+   "huerde": 3.48,
+   "vorsprung": -0.00057,
+   "standardfehler": 0.00038,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.001,
+     "z": -1.18
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00047,
+     "z": -0.96
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00035,
+     "z": -0.46
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "text": "In der Lage \"dLnStart Stufe 2/2 (hoechste)\" weicht Remis um -1.962 Prozentpunkte von der Vorhersage ab; dem Modell fehlt dort etwas.",
+   "stand": "2026-12-16",
+   "nr": 90,
+   "schluessel": "alle|hypothese|hyp_dlnstart_dlnstart_stufe_2_2_hoechste_remis|staerke|-1.49|-0.00057|abgelehnt",
+   "erstAm": "2026-12-16",
+   "zuletzt": "2026-12-16",
+   "wiederholt": 0
   }
  ],
  "zusammenfassung": {
-  "eintraege": 87,
+  "eintraege": 90,
   "angenommen": 5,
-  "abgelehnt": 81
+  "abgelehnt": 84
  }
 }
