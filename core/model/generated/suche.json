@@ -36,8 +36,8 @@
    "suchwoerter": null
   }
  ],
- "hinweise": 40,
- "brauchbar": 28,
+ "hinweise": 39,
+ "brauchbar": 27,
  "abgelehnt": 1,
  "fehler": [],
  "kandidaten": [
@@ -86,8 +86,8 @@
    "felder": []
   },
   {
-   "name": "O'ZBEKISTON SPORT ILMIDA RAQAMLI TEXNOLOGIYALARNI RIVOJLANTIRISH ISTIQBOLLARI",
-   "quelle": "https://zenodo.org/records/18437829",
+   "name": "Could Your Town Fit in Its Stadium? Sports Venues Bigger than the Towns They Stand In",
+   "quelle": "https://zenodo.org/records/24136293",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -97,8 +97,8 @@
    "felder": []
   },
   {
-   "name": "Could Your Town Fit in Its Stadium? Sports Venues Bigger than the Towns They Stand In",
-   "quelle": "https://zenodo.org/records/24136293",
+   "name": "O'ZBEKISTON SPORT ILMIDA RAQAMLI TEXNOLOGIYALARNI RIVOJLANTIRISH ISTIQBOLLARI",
+   "quelle": "https://zenodo.org/records/18437829",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -119,9 +119,9 @@
    "felder": []
   },
   {
-   "name": "TopiOCQA raw Wikipedia data",
-   "quelle": "https://zenodo.org/records/6173228",
-   "lizenz": "cc-zero",
+   "name": "Number of scholarly articles by country",
+   "quelle": "https://zenodo.org/records/4051056",
+   "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
     "zenodo"
@@ -130,9 +130,9 @@
    "felder": []
   },
   {
-   "name": "TopiOCQA processed Wikipedia data",
-   "quelle": "https://zenodo.org/records/6149599",
-   "lizenz": "cc-zero",
+   "name": "French indirectly named entities",
+   "quelle": "https://zenodo.org/records/5158253",
+   "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
     "zenodo"
@@ -185,8 +185,8 @@
    "felder": []
   },
   {
-   "name": "SEMANTIC-FUNCTIONAL FIELDS, STYLISTIC-SEMANTIC DEVICES AND DISCURSIVE DYNAMICS IN ENGLISH AND UZBEK FOOTBALL COMMENTARY: A CONTRASTIVE STUDY",
-   "quelle": "https://zenodo.org/records/22943281",
+   "name": "DISTRIBUTION OF TRAINING LOADS IN THE ANNUAL CYCLE OF FOOTBALL PLAYERS",
+   "quelle": "https://zenodo.org/records/18752291",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -196,8 +196,8 @@
    "felder": []
   },
   {
-   "name": "DISTRIBUTION OF TRAINING LOADS IN THE ANNUAL CYCLE OF FOOTBALL PLAYERS",
-   "quelle": "https://zenodo.org/records/18752291",
+   "name": "SEMANTIC-FUNCTIONAL FIELDS, STYLISTIC-SEMANTIC DEVICES AND DISCURSIVE DYNAMICS IN ENGLISH AND UZBEK FOOTBALL COMMENTARY: A CONTRASTIVE STUDY",
+   "quelle": "https://zenodo.org/records/22943281",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -229,9 +229,9 @@
    "felder": []
   },
   {
-   "name": "Appendix for: Light chain neurofilament revealing brain tissue damage in physical contact sport athletes, a systematic review",
-   "quelle": "https://zenodo.org/records/5661086",
-   "lizenz": "cc-zero",
+   "name": "ANALYSIS OF THE TECHNICAL, TACTICAL AND PHYSICAL PERFORMANCE CHARACTERISTICS OF THE FRANCE NATIONAL FOOTBALL TEAM",
+   "quelle": "https://zenodo.org/records/21337969",
+   "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
     "zenodo"
@@ -268,17 +268,6 @@
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
     "github"
-   ],
-   "mehrfach": false,
-   "felder": []
-  },
-  {
-   "name": "ANALYSIS OF THE TECHNICAL, TACTICAL AND PHYSICAL PERFORMANCE CHARACTERISTICS OF THE FRANCE NATIONAL FOOTBALL TEAM",
-   "quelle": "https://zenodo.org/records/21337969",
-   "lizenz": "cc-by-4.0",
-   "lizenzSeite": "auf der Seite bestaetigt",
-   "genanntVon": [
-    "zenodo"
    ],
    "mehrfach": false,
    "felder": []
@@ -328,8 +317,8 @@
    "felder": []
   },
   {
-   "name": "YOSH FUTBOLCHILARNING HARAKAT KOORDINATSIYASINI MAXSUS MASHQLAR YORDAMIDA RIVOJLANTIRISH SAMARADORLIGI",
-   "quelle": "https://zenodo.org/records/24392944",
+   "name": "ENHANCING INDIVIDUAL TACTICAL PERFORMANCE IN YOUNG FOOTBALL PLAYERS THROUGH GAME-BASED TRAINING METHODS",
+   "quelle": "https://zenodo.org/records/25103077",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -339,8 +328,8 @@
    "felder": []
   },
   {
-   "name": "ENHANCING INDIVIDUAL TACTICAL PERFORMANCE IN YOUNG FOOTBALL PLAYERS THROUGH GAME-BASED TRAINING METHODS",
-   "quelle": "https://zenodo.org/records/25103077",
+   "name": "DIGITAL MONITORING AND VIDEO-BASED FEEDBACK IN THE INDIVIDUALIZATION OF FOOTBALL TRAINING",
+   "quelle": "https://zenodo.org/records/25102475",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -393,5 +382,5 @@
   }
  ],
  "hinweis": "Alles hier ist ein Hinweis, kein Beleg. Ein Datensatz wird erst Merkmal, wenn seine Lizenz auf der Seite steht, er ins Repo aufgenommen ist und das Merkmal die Zeit- und Huerdenpruefung besteht.",
- "text": "Ich habe 3 Suchauftraege gestellt (Spuren: spiel-luecke, gesamt) und 40 Hinweise gefunden, davon 28 mit passender Lizenz. Kandidaten: THE STORY OF THE BALLON D'OR: THE HISTORY, EVOLUTION, AND PRESTIGE OF FOOTBALL'S ULTIMATE INDIVIDUAL PRIZE; Data from: Robust clustering of languages across Wikipedia growth; Where Football Clubs Come From: Founding Years of Association Football Clubs in Wikidata, from Sheffield FC in 1857 to Today. Aufnahme und Pruefung als Merkmal sind der naechste Schritt."
+ "text": "Ich habe 3 Suchauftraege gestellt (Spuren: spiel-luecke, gesamt) und 39 Hinweise gefunden, davon 27 mit passender Lizenz. Kandidaten: THE STORY OF THE BALLON D'OR: THE HISTORY, EVOLUTION, AND PRESTIGE OF FOOTBALL'S ULTIMATE INDIVIDUAL PRIZE; Data from: Robust clustering of languages across Wikipedia growth; Where Football Clubs Come From: Founding Years of Association Football Clubs in Wikidata, from Sheffield FC in 1857 to Today. Aufnahme und Pruefung als Merkmal sind der naechste Schritt."
 }
