@@ -36,23 +36,10 @@
    "suchwoerter": null
   }
  ],
- "hinweise": 27,
+ "hinweise": 39,
  "brauchbar": 27,
  "abgelehnt": 1,
- "fehler": [
-  {
-   "beschaffer": "openalex",
-   "fehler": "HTTP 429 von https://api.openalex.org/works"
-  },
-  {
-   "beschaffer": "openalex",
-   "fehler": "HTTP 429 von https://api.openalex.org/works"
-  },
-  {
-   "beschaffer": "openalex",
-   "fehler": "HTTP 429 von https://api.openalex.org/works"
-  }
- ],
+ "fehler": [],
  "kandidaten": [
   {
    "name": "THE STORY OF THE BALLON D'OR: THE HISTORY, EVOLUTION, AND PRESTIGE OF FOOTBALL'S ULTIMATE INDIVIDUAL PRIZE",
@@ -132,9 +119,9 @@
    "felder": []
   },
   {
-   "name": "Google Trends and Wikipedia Page Views",
-   "quelle": "https://zenodo.org/records/14539",
-   "lizenz": "cc-zero",
+   "name": "French indirectly named entities",
+   "quelle": "https://zenodo.org/records/5158253",
+   "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
     "zenodo"
@@ -143,9 +130,9 @@
    "felder": []
   },
   {
-   "name": "TopiOCQA processed Wikipedia data",
-   "quelle": "https://zenodo.org/records/6149599",
-   "lizenz": "cc-zero",
+   "name": "Number of scholarly articles by country",
+   "quelle": "https://zenodo.org/records/4051056",
+   "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
     "zenodo"
@@ -198,8 +185,8 @@
    "felder": []
   },
   {
-   "name": "DISTRIBUTION OF TRAINING LOADS IN THE ANNUAL CYCLE OF FOOTBALL PLAYERS",
-   "quelle": "https://zenodo.org/records/18752291",
+   "name": "SEMANTIC-FUNCTIONAL FIELDS, STYLISTIC-SEMANTIC DEVICES AND DISCURSIVE DYNAMICS IN ENGLISH AND UZBEK FOOTBALL COMMENTARY: A CONTRASTIVE STUDY",
+   "quelle": "https://zenodo.org/records/22943281",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -209,8 +196,8 @@
    "felder": []
   },
   {
-   "name": "SEMANTIC-FUNCTIONAL FIELDS, STYLISTIC-SEMANTIC DEVICES AND DISCURSIVE DYNAMICS IN ENGLISH AND UZBEK FOOTBALL COMMENTARY: A CONTRASTIVE STUDY",
-   "quelle": "https://zenodo.org/records/22943281",
+   "name": "DISTRIBUTION OF TRAINING LOADS IN THE ANNUAL CYCLE OF FOOTBALL PLAYERS",
+   "quelle": "https://zenodo.org/records/18752291",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -231,8 +218,8 @@
    "felder": []
   },
   {
-   "name": "ANALYSIS OF THE TECHNICAL, TACTICAL AND PHYSICAL PERFORMANCE CHARACTERISTICS OF THE FRANCE NATIONAL FOOTBALL TEAM",
-   "quelle": "https://zenodo.org/records/21337969",
+   "name": "THE EFFECTIVENESS OF MODERN TRAINING METHODS IN DEVELOPING THE PHYSICAL FITNESS OF YOUNG FOOTBALLERS",
+   "quelle": "https://zenodo.org/records/21382969",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -242,8 +229,8 @@
    "felder": []
   },
   {
-   "name": "THE EFFECTIVENESS OF MODERN TRAINING METHODS IN DEVELOPING THE PHYSICAL FITNESS OF YOUNG FOOTBALLERS",
-   "quelle": "https://zenodo.org/records/21382969",
+   "name": "ANALYSIS OF THE TECHNICAL, TACTICAL AND PHYSICAL PERFORMANCE CHARACTERISTICS OF THE FRANCE NATIONAL FOOTBALL TEAM",
+   "quelle": "https://zenodo.org/records/21337969",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -330,8 +317,8 @@
    "felder": []
   },
   {
-   "name": "YOSH FUTBOLCHILARNING HARAKAT KOORDINATSIYASINI MAXSUS MASHQLAR YORDAMIDA RIVOJLANTIRISH SAMARADORLIGI",
-   "quelle": "https://zenodo.org/records/24392944",
+   "name": "DIGITAL MONITORING AND VIDEO-BASED FEEDBACK IN THE INDIVIDUALIZATION OF FOOTBALL TRAINING",
+   "quelle": "https://zenodo.org/records/25102475",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -341,8 +328,8 @@
    "felder": []
   },
   {
-   "name": "TECHNOLOGY FOR DEVELOPING THE ACCURACY AND SPEED OF TECHNICAL ACTIONS IN FIRST LEAGUE FOOTBALL PLAYERS THROUGH SIMULATOR-BASED EXERCISES",
-   "quelle": "https://zenodo.org/records/20108711",
+   "name": "ENHANCING INDIVIDUAL TACTICAL PERFORMANCE IN YOUNG FOOTBALL PLAYERS THROUGH GAME-BASED TRAINING METHODS",
+   "quelle": "https://zenodo.org/records/25103077",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -352,7 +339,48 @@
    "felder": []
   }
  ],
- "nurLiteratur": [],
+ "nurLiteratur": [
+  {
+   "name": "Anatomie eines trending topics: Methoden zur visualisierung von retweet-ketten [Anatomy of a trending topic: Methods for the visualisation of retweet chains]",
+   "quelle": "https://openalex.org/W1620263757"
+  },
+  {
+   "name": "Sechster Teil: Gesamtergebnis und Ausblick",
+   "quelle": "https://openalex.org/W3202833724"
+  },
+  {
+   "name": "Associations between Hamstring Fatigue and Sprint Kinematics during a Simulated Football (Soccer) Match",
+   "quelle": "https://openalex.org/W3179195868"
+  },
+  {
+   "name": "Neophyte experiences of football (soccer) match analysis: a multiple case study approach",
+   "quelle": "https://openalex.org/W2789714181"
+  },
+  {
+   "name": "Hamstrings on focus: Are 72 hours sufficient for recovery after a football (soccer) match? A multidisciplinary approach based on hamstring injury risk factors and histology",
+   "quelle": "https://openalex.org/W4401220272"
+  },
+  {
+   "name": "Psychological stress in referees during a football (soccer) match: a potential cause of burnout and cardiac risk",
+   "quelle": "https://openalex.org/W7172533791"
+  },
+  {
+   "name": "Football (soccer) match-derived hamstring muscles residual fatigue can be monitored using early rate of torque development",
+   "quelle": "https://openalex.org/W4405852580"
+  },
+  {
+   "name": "Total Distance Covered During Football (Soccer) Matches Predict Performance in the FIFA World Cup Brazil 2014",
+   "quelle": "https://openalex.org/W2468403816"
+  },
+  {
+   "name": "Development and Validation of W-SAFT90: A Simulation Designed to Elicit the Physical and Physiological Responses of Women’s Football (Soccer) Matches",
+   "quelle": "https://openalex.org/W4414317211"
+  },
+  {
+   "name": "Activity profiles of professional soccer, rugby league and Australian football match play",
+   "quelle": "https://openalex.org/W2027760398"
+  }
+ ],
  "hinweis": "Alles hier ist ein Hinweis, kein Beleg. Ein Datensatz wird erst Merkmal, wenn seine Lizenz auf der Seite steht, er ins Repo aufgenommen ist und das Merkmal die Zeit- und Huerdenpruefung besteht.",
- "text": "Ich habe 3 Suchauftraege gestellt (Spuren: spiel-luecke, gesamt) und 27 Hinweise gefunden, davon 27 mit passender Lizenz. 3 Abruf(e) sind ausgefallen. Kandidaten: THE STORY OF THE BALLON D'OR: THE HISTORY, EVOLUTION, AND PRESTIGE OF FOOTBALL'S ULTIMATE INDIVIDUAL PRIZE; Data from: Robust clustering of languages across Wikipedia growth; Where Football Clubs Come From: Founding Years of Association Football Clubs in Wikidata, from Sheffield FC in 1857 to Today. Aufnahme und Pruefung als Merkmal sind der naechste Schritt."
+ "text": "Ich habe 3 Suchauftraege gestellt (Spuren: spiel-luecke, gesamt) und 39 Hinweise gefunden, davon 27 mit passender Lizenz. Kandidaten: THE STORY OF THE BALLON D'OR: THE HISTORY, EVOLUTION, AND PRESTIGE OF FOOTBALL'S ULTIMATE INDIVIDUAL PRIZE; Data from: Robust clustering of languages across Wikipedia growth; Where Football Clubs Come From: Founding Years of Association Football Clubs in Wikidata, from Sheffield FC in 1857 to Today. Aufnahme und Pruefung als Merkmal sind der naechste Schritt."
 }

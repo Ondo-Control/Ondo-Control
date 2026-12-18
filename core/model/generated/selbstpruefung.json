@@ -1,0 +1,79 @@
+{
+ "schema": 1,
+ "stand": "2026-12-18",
+ "ok": true,
+ "pruefungen": [
+  {
+   "gruppe": "eingebunden",
+   "frage": "Produktion alle nutzt die Gruppen des Champions (staerke)",
+   "ok": true,
+   "beleg": "staerke"
+  },
+  {
+   "gruppe": "eingebunden",
+   "frage": "Produktion alle: jede gewaehlte Gruppe steht mit ihren Spalten im Modell",
+   "ok": true,
+   "beleg": "lnH,lnD,lnA,dElo"
+  },
+  {
+   "gruppe": "eingebunden",
+   "frage": "Produktion mitAufstellung nutzt die Gruppen des Champions (aufst)",
+   "ok": true,
+   "beleg": "aufst"
+  },
+  {
+   "gruppe": "eingebunden",
+   "frage": "Produktion mitAufstellung: jede gewaehlte Gruppe steht mit ihren Spalten im Modell",
+   "ok": true,
+   "beleg": "lnH,lnD,lnA,dLnStart,dLnBest,dFehlt"
+  },
+  {
+   "gruppe": "versiegelung",
+   "frage": "Produktion alle trainiert nur vor dem Stichtag 2026-08-01",
+   "ok": true,
+   "beleg": "letztes Spiel 2026-05-24, 64897 Spiele"
+  },
+  {
+   "gruppe": "versiegelung",
+   "frage": "Produktion mitAufstellung trainiert nur vor dem Stichtag 2026-08-01",
+   "ok": true,
+   "beleg": "letztes Spiel 2026-05-24, 25103 Spiele"
+  },
+  {
+   "gruppe": "wirkung",
+   "frage": "Tipps stammen aus dem Produktionsmodell (nachgerechnet an 69 Spielen, groesste Abweichung 0.0006)",
+   "ok": true,
+   "beleg": "Toleranz 0,012 wegen gerundeter Merkmale in prognose.json"
+  },
+  {
+   "gruppe": "wirkung",
+   "frage": "Merkmalsgewinn und Tippwirkung passen zusammen (mittlere Aenderung gegen das alte Modell 0.0171)",
+   "ok": true,
+   "beleg": "Gewinn gemeldet"
+  },
+  {
+   "gruppe": "statistik",
+   "frage": "Pruefbuch: verbraucht 4.286 % von 5 %",
+   "ok": true,
+   "beleg": "6 Versuche"
+  },
+  {
+   "gruppe": "statistik",
+   "frage": "Pruefbuch: Versuche lueckenlos nummeriert, Huerde passt zum Anteil",
+   "ok": true,
+   "beleg": ""
+  },
+  {
+   "gruppe": "berichte",
+   "frage": "Sprech-Seite \"besser geworden\" passt zum Produktionsmodell",
+   "ok": true,
+   "beleg": "Ich habe verstanden: Ist das Modell besser geworden? Ja, auf Pruefspielen ist das Modell mit den gelernten Merkmalen besser als ohne: Vorspr"
+  },
+  {
+   "gruppe": "berichte",
+   "frage": "Lernverlauf-Text nennt die Zahlen aus gesamt",
+   "ok": true,
+   "beleg": "neu gegen kalibriert 0.00012"
+  }
+ ]
+}

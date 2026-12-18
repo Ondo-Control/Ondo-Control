@@ -14,7 +14,7 @@
    "modellversion": null,
    "tests": 825,
    "alpha": 0.025,
-   "alphaJeTest": 3.0303030303030306e-05,
+   "alphaJeTest": 0.000030303030303030306,
    "huerde": 4.01,
    "huerdeDamalsBenutzt": "3.47-3.49",
    "ergebnis": {
@@ -376,7 +376,7 @@
    "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
    "tests": 192,
    "alpha": 0.008333333333333333,
-   "alphaJeTest": 4.340277777777778e-05,
+   "alphaJeTest": 0.00004340277777777778,
    "huerde": 3.92,
    "huerdeDamalsBenutzt": "3.92",
    "ergebnis": {
@@ -386,7 +386,7 @@
      "mitAufstellung:aufst z 6.1"
     ]
    },
-   "wiederholt": 0,
+   "wiederholt": 1,
    "nachgetragen": true,
    "aufschluesselung": [
     {
@@ -414,7 +414,8 @@
      ]
     }
    ],
-   "gueltigkeit": "vorab geplant: Die Huerde 3,92 (Anteil 0,05/6 je 192 Ideen) stand vor dem Rechnen fest (Fehlerbudget vom 16.12., Betrachtung 2). Der heutige Champion (staerke z 5,37; mit Aufstellung aufst z 6,1) stuetzt sich auf diesen Versuch."
+   "gueltigkeit": "vorab geplant: Die Huerde 3,92 (Anteil 0,05/6 je 192 Ideen) stand vor dem Rechnen fest (Fehlerbudget vom 16.12., Betrachtung 2). Der heutige Champion (staerke z 5,37; mit Aufstellung aufst z 6,1) stuetzt sich auf diesen Versuch.",
+   "zuletzt": "2026-12-14"
   },
   {
    "nr": 3,
@@ -474,10 +475,65 @@
     }
    ],
    "gueltigkeit": "nachgetragen: wie Versuch 1 nicht vorab geplant. Alle Tests waren Ablehnungen; die zwei bestaetigten Prozentbaender der Fehler-Logik gelten nicht und werden beim naechsten Lauf mit eigener Pruefbuch-Huerde neu bewertet."
+  },
+  {
+   "nr": 4,
+   "kennung": "aufnahme:bzzoiro|7170-dc01fc93|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "art": "aufnahme:bzzoiro",
+   "am": "2026-12-18",
+   "n": 7170,
+   "letzte": "2026-05-24",
+   "summe": "dc01fc93",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "tests": 2,
+   "alpha": 0.0025,
+   "alphaJeTest": 0.00125,
+   "huerde": 3.02,
+   "ergebnis": {
+    "bestanden": []
+   },
+   "wiederholt": 0
+  },
+  {
+   "nr": 5,
+   "kennung": "aufnahme:wikipedia|38996-8ed7db55|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "art": "aufnahme:wikipedia",
+   "am": "2026-12-18",
+   "n": 38996,
+   "letzte": "2026-05-24",
+   "summe": "8ed7db55",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "tests": 2,
+   "alpha": 0.0016666666666666668,
+   "alphaJeTest": 0.0008333333333333334,
+   "huerde": 3.14,
+   "ergebnis": {
+    "bestanden": []
+   },
+   "wiederholt": 0
+  },
+  {
+   "nr": 6,
+   "kennung": "fehlerlogik|5677-64cca118|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "art": "fehlerlogik",
+   "am": "2026-12-18",
+   "n": 5677,
+   "letzte": "2026-05-24",
+   "summe": "64cca118",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "tests": 26,
+   "alpha": 0.0011904761904761906,
+   "alphaJeTest": 0.000045787545787545794,
+   "huerde": 3.91,
+   "ergebnis": {
+    "korrekturGilt": false,
+    "lehrenGilt": []
+   },
+   "wiederholt": 0
   }
  ],
  "hinweis": "Anfangsstand 18.12.2026, nachgetragen aus der Git-Geschichte (jede gespeicherte Fassung der Ergebnisdateien = ein Stand mit seinen Tests; ein Lauf mit gleichem Ergebnis ist eine Wiederholung). Versuch 1 fasst alle 825 Einzeltests vom 14.11. bis 17.12. zusammen, Versuch 2 ist die Merkmalswahl vom 18.12. (192 Ideen), Versuch 3 die 28 uebrigen Tests des Tageslaufs vom 18.12. Je Versuch steht in \"aufschluesselung\", welcher Lauf wie viele Tests hatte und welche damals angenommene Entscheidung unter dem Pruefbuch gilt. Drei Positionen, weil das Budget je Versuch vergeben wird, nicht je Einzeltest: die Einzeltests teilen sich den Anteil ihres Versuchs. Gueltigkeit: siehe Feld \"gueltigkeit\" je Versuch. Nachgetragene Versuche verbrauchen Budget, werden aber nicht als gueltige Tests gezaehlt.",
- "verbraucht": 0.0375,
+ "verbraucht": 0.0428571,
  "nichtGezaehlt": {
   "fehleranalyseDiagnose": 5193,
   "grund": "Die Fehleranalyse (luecken.json) prueft Lage-Zellen nur als Suche nach Auffaelligkeiten; aus ihr folgt keine Entscheidung ueber Tipps. Was daraus entsteht (Hypothesen), wird als eigener Test gezaehlt. Wuerde man die 5193 Diagnose-Tests in Versuch 1 mitzaehlen, laege dessen Huerde bei 4.46; alle heute geltenden Entscheidungen (kleinstes z 4,79) laegen weiter darueber.",

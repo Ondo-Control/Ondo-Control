@@ -1,9 +1,10 @@
 {
  "schema": 3,
- "stand": "2026-12-17",
+ "stand": "2026-12-18",
  "bewertung": {
   "spiele": 5677,
-  "huerde": 2.84,
+  "tests": 22,
+  "huerde": 3.91,
   "arten": {
    "spiel-sicher-falsch": {
     "geprueft": 1,
@@ -17,7 +18,7 @@
       "behauptet": 0.682,
       "echt": 0.711,
       "z": 1.75,
-      "huerde": 2.84,
+      "huerde": 3.91,
       "bestaetigt": false
      }
     ]
@@ -34,14 +35,14 @@
       "behauptet": 0.149,
       "echt": 0.15,
       "z": 0.13,
-      "huerde": 2.84,
+      "huerde": 3.91,
       "bestaetigt": false
      }
     ]
    },
    "kalibrierung-band-abweicht": {
     "geprueft": 20,
-    "bestaetigt": 2,
+    "bestaetigt": 0,
     "tests": [
      {
       "art": "kalibrierung-band-abweicht",
@@ -51,7 +52,7 @@
       "behauptet": 0.075,
       "echt": 0.091,
       "z": 0.34,
-      "huerde": 2.84,
+      "huerde": 3.91,
       "bestaetigt": false
      },
      {
@@ -62,7 +63,7 @@
       "behauptet": 0.162,
       "echt": 0.176,
       "z": 0.59,
-      "huerde": 2.84,
+      "huerde": 3.91,
       "bestaetigt": false
      },
      {
@@ -73,7 +74,7 @@
       "behauptet": 0.258,
       "echt": 0.275,
       "z": 1.05,
-      "huerde": 2.84,
+      "huerde": 3.91,
       "bestaetigt": false
      },
      {
@@ -84,8 +85,8 @@
       "behauptet": 0.353,
       "echt": 0.397,
       "z": 3.52,
-      "huerde": 2.84,
-      "bestaetigt": true
+      "huerde": 3.91,
+      "bestaetigt": false
      },
      {
       "art": "kalibrierung-band-abweicht",
@@ -95,7 +96,7 @@
       "behauptet": 0.448,
       "echt": 0.445,
       "z": -0.18,
-      "huerde": 2.84,
+      "huerde": 3.91,
       "bestaetigt": false
      },
      {
@@ -106,7 +107,7 @@
       "behauptet": 0.546,
       "echt": 0.537,
       "z": -0.6,
-      "huerde": 2.84,
+      "huerde": 3.91,
       "bestaetigt": false
      },
      {
@@ -117,7 +118,7 @@
       "behauptet": 0.643,
       "echt": 0.649,
       "z": 0.27,
-      "huerde": 2.84,
+      "huerde": 3.91,
       "bestaetigt": false
      },
      {
@@ -128,8 +129,8 @@
       "behauptet": 0.742,
       "echt": 0.854,
       "z": 3,
-      "huerde": 2.84,
-      "bestaetigt": true
+      "huerde": 3.91,
+      "bestaetigt": false
      },
      {
       "art": "kalibrierung-band-abweicht",
@@ -139,7 +140,7 @@
       "behauptet": 0.849,
       "echt": 0.804,
       "z": -0.95,
-      "huerde": 2.84,
+      "huerde": 3.91,
       "bestaetigt": false
      },
      {
@@ -150,7 +151,7 @@
       "behauptet": 0.169,
       "echt": 0.122,
       "z": -2.12,
-      "huerde": 2.84,
+      "huerde": 3.91,
       "bestaetigt": false
      },
      {
@@ -161,7 +162,7 @@
       "behauptet": 0.266,
       "echt": 0.249,
       "z": -2.61,
-      "huerde": 2.84,
+      "huerde": 3.91,
       "bestaetigt": false
      },
      {
@@ -172,7 +173,7 @@
       "behauptet": 0.31,
       "echt": 0.276,
       "z": -1.73,
-      "huerde": 2.84,
+      "huerde": 3.91,
       "bestaetigt": false
      },
      {
@@ -183,7 +184,7 @@
       "behauptet": 0.068,
       "echt": 0.066,
       "z": -0.1,
-      "huerde": 2.84,
+      "huerde": 3.91,
       "bestaetigt": false
      },
      {
@@ -194,7 +195,7 @@
       "behauptet": 0.159,
       "echt": 0.171,
       "z": 0.97,
-      "huerde": 2.84,
+      "huerde": 3.91,
       "bestaetigt": false
      },
      {
@@ -205,7 +206,7 @@
       "behauptet": 0.252,
       "echt": 0.258,
       "z": 0.6,
-      "huerde": 2.84,
+      "huerde": 3.91,
       "bestaetigt": false
      },
      {
@@ -216,7 +217,7 @@
       "behauptet": 0.346,
       "echt": 0.342,
       "z": -0.35,
-      "huerde": 2.84,
+      "huerde": 3.91,
       "bestaetigt": false
      },
      {
@@ -227,7 +228,7 @@
       "behauptet": 0.442,
       "echt": 0.458,
       "z": 0.85,
-      "huerde": 2.84,
+      "huerde": 3.91,
       "bestaetigt": false
      },
      {
@@ -238,7 +239,7 @@
       "behauptet": 0.542,
       "echt": 0.523,
       "z": -0.66,
-      "huerde": 2.84,
+      "huerde": 3.91,
       "bestaetigt": false
      },
      {
@@ -249,7 +250,7 @@
       "behauptet": 0.64,
       "echt": 0.706,
       "z": 1.44,
-      "huerde": 2.84,
+      "huerde": 3.91,
       "bestaetigt": false
      },
      {
@@ -260,7 +261,7 @@
       "behauptet": 0.739,
       "echt": 0.737,
       "z": -0.04,
-      "huerde": 2.84,
+      "huerde": 3.91,
       "bestaetigt": false
      }
     ]
@@ -276,7 +277,7 @@
   "vorsprung": -0.00051,
   "standardfehler": 0.0010009,
   "z": -0.51,
-  "huerde": 3.47,
+  "huerde": 3.91,
   "lernkurve": [
    {
     "jahr": "2024",
@@ -4098,7 +4099,7 @@
     "durchgang": 1,
     "probiert": "gruppe",
     "z": 0,
-    "huerde": 1.96,
+    "huerde": 3.91,
     "haelt": false,
     "verlust": 1.02114,
     "lehren": []
@@ -4110,5 +4111,5 @@
    "z": 0
   }
  },
- "text": "Ich bin in Durchgaengen durch 5677 alte Spiele (2020-2026) gegangen; jedes Jahr habe ich nur mit Lehren aus den anderen Jahren getippt, ohne seine Ergebnisse. Start: 1.02114. Durchgang 1: Lehre \"gruppe\" haelt nicht (z 0, Huerde 1.96). Keine Lehre hat in fremden Jahren gehalten; ich tippe weiter ohne Anpassung. Ich habe meine Fehler-Logik an 5677 Pruefspielen bewertet. spiel-sicher-falsch: nicht bestaetigt (1 Pruefung(en)). spiel-ueberraschung: nicht bestaetigt (1 Pruefung(en)). kalibrierung-band-abweicht: bestaetigt (2 von 20; z. B. Heimsieg 30-39 %: behauptet 35 %, eingetreten 40 %). Keine Korrektur: im Trainingsraum ueber 17 Runden (4549 Spiele) nicht nachweislich besser (z -0.51, Huerde 3.47). Lernkurve je Jahr: 2024 -0.00142, 2025 -0.00153, 2026 +0.00165. Fehlerkarte: 40 Lage-Gruppen, in 0 davon fehlt mir nachweislich etwas."
+ "text": "Ich bin in Durchgaengen durch 5677 alte Spiele (2020-2026) gegangen; jedes Jahr habe ich nur mit Lehren aus den anderen Jahren getippt, ohne seine Ergebnisse. Start: 1.02114. Durchgang 1: Lehre \"gruppe\" haelt nicht (z 0, Huerde 3.91). Keine Lehre hat in fremden Jahren gehalten; ich tippe weiter ohne Anpassung. Ich habe meine Fehler-Logik an 5677 Pruefspielen bewertet. spiel-sicher-falsch: nicht bestaetigt (1 Pruefung(en)). spiel-ueberraschung: nicht bestaetigt (1 Pruefung(en)). kalibrierung-band-abweicht: nicht bestaetigt (20 Pruefung(en)). Keine Korrektur: im Trainingsraum ueber 17 Runden (4549 Spiele) nicht nachweislich besser (z -0.51, Huerde 3.91). Lernkurve je Jahr: 2024 -0.00142, 2025 -0.00153, 2026 +0.00165. Fehlerkarte: 40 Lage-Gruppen, in 0 davon fehlt mir nachweislich etwas."
 }

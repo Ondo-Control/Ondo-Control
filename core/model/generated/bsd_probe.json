@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "abgerufenUtc": "2026-12-18T08:36:02Z",
+ "abgerufenUtc": "2026-12-18T16:30:20Z",
  "hinweis": "Nur Zaehlwerte und Feldnamen, keine Rohdaten.",
  "fehler": [],
  "statusEvents": {
@@ -165,10 +165,10 @@
   "elfBeiderSeiten": 47,
   "elfNurEine": 3,
   "keineElf": 0,
-  "ausfaelleHeimMin1": 22,
+  "ausfaelleHeimMin1": 23,
   "ausfaelleGastMin1": 27,
-  "stundenBisAnstossMin": 55.9,
-  "stundenBisAnstossMax": 84.1,
+  "stundenBisAnstossMin": 48,
+  "stundenBisAnstossMax": 76.2,
   "ausfallGruende": {
    "injured/Ankle Injury": 5,
    "injured/Cruciate Ligament Injury": 21,
@@ -188,6 +188,7 @@
    "injured/Broken Hand": 1,
    "injured/Thigh Injury": 12,
    "injured/Knee Surgery": 1,
+   "suspended/red_card_suspension": 8,
    "injured/Groin Injury": 5,
    "suspended/yellow_card_accumulation_suspension": 11,
    "injured/Achilles Tendon Injury": 1,
@@ -195,7 +196,6 @@
    "injured/ACL Knee Injury": 1,
    "injured/Broken Collarbone": 2,
    "injured/Broken Leg": 2,
-   "suspended/red_card_suspension": 7,
    "injured/Sprained Knee Injury": 1,
    "suspended/yellow_or_red_card_suspension": 1,
    "injured/Broken Ankle": 1
@@ -209,7 +209,7 @@
  },
  "proben": [
   {
-   "gesehenUtc": "2026-12-18T08:36:06Z",
+   "gesehenUtc": "2026-12-18T16:30:24Z",
    "strukturLineups": {
     "/beta": "boolean",
     "/event_id": "number",
@@ -261,7 +261,7 @@
    }
   },
   {
-   "gesehenUtc": "2026-12-18T08:36:06Z",
+   "gesehenUtc": "2026-12-18T16:30:25Z",
    "strukturLineups": {
     "/beta": "boolean",
     "/event_id": "number",

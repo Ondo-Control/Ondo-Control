@@ -2,9 +2,9 @@
  "schema": 2,
  "spiele": 69,
  "vertrauen": {
-  "hoch": 51,
-  "mittel": 16,
-  "niedrig": 2
+  "hoch": 66,
+  "mittel": 2,
+  "niedrig": 1
  },
  "fehlend": {
   "Bzzoiro Sports Data (Aufstellung)": 5,
@@ -60,5 +60,5 @@
    ]
   }
  ],
- "text": "Pruefung je Spiel (69 kommende Spiele): Vertrauen hoch 51, mittel 16, niedrig 2. Es fehlt: Wikipedia-Aufrufe (7 Spiele); Bzzoiro Sports Data (Aufstellung) (5 Spiele); Ergebnisdaten beider Mannschaften (1 Spiele). Daraus werden Suchauftraege."
+ "text": "Pruefung je Spiel (69 kommende Spiele): Vertrauen hoch 66, mittel 2, niedrig 1. Es fehlt: Wikipedia-Aufrufe (7 Spiele); Bzzoiro Sports Data (Aufstellung) (5 Spiele); Ergebnisdaten beider Mannschaften (1 Spiele). Daraus werden Suchauftraege."
 }

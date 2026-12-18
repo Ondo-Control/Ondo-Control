@@ -1,40 +1,8 @@
 {
  "schema": 1,
  "stand": "2026-12-18",
- "hinweis": "Hypothesen aus den eigenen Fehlern (Fehleranalyse), nicht unter den festen Ideen. Jede zaehlt in der Huerde mit. Bestehen heisst: Kandidat fuer Champion/Challenger, keine Uebernahme.",
+ "hinweis": "Hypothesen aus den eigenen Fehlern (Fehleranalyse), nicht unter den festen Ideen. Jeder Lauf mit neuem Stand ist ein Versuch im Pruefbuch. Bestehen heisst: Kandidat fuer Champion/Challenger, keine Uebernahme.",
  "feste_ideen": 192,
  "bisherGeprueft": 9,
- "neu": [
-  {
-   "hypothese": "dPo14|dPo14 Stufe 2/2 (hoechste)|Remis",
-   "text": "In der Lage \"dPo14 Stufe 2/2 (hoechste)\" weicht Remis um -1.956 Prozentpunkte von der Vorhersage ab; dem Modell fehlt dort etwas.",
-   "z": -3.73,
-   "huerde": 3.48,
-   "stabil": false,
-   "fenster": [
-    {
-     "ab": "2025-08-01",
-     "bis": "2026-08-01",
-     "spiele": 2741,
-     "vorsprung": -0.00009,
-     "z": -0.73
-    },
-    {
-     "ab": "2024-08-01",
-     "bis": "2025-08-01",
-     "spiele": 5462,
-     "vorsprung": -0.0014,
-     "z": -2.73
-    },
-    {
-     "ab": "2023-08-01",
-     "bis": "2024-08-01",
-     "spiele": 3213,
-     "vorsprung": -0.00214,
-     "z": -2.47
-    }
-   ],
-   "ergebnis": "abgelehnt"
-  }
- ]
+ "neu": []
 }

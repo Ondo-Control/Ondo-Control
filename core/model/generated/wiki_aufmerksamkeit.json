@@ -18,7 +18,7 @@
     "z": 1.62,
     "vorsprung": 0.00064,
     "standardfehler": 0.00039576,
-    "huerde": 3.49,
+    "huerde": 3.14,
     "spiele": 5084,
     "name": "dq_wiki_stand"
    },
@@ -27,12 +27,13 @@
     "z": 0.19,
     "vorsprung": 0.000039,
     "standardfehler": 0.00020841,
-    "huerde": 3.49,
+    "huerde": 3.14,
     "spiele": 5084,
     "name": "dq_wiki_stoss"
    }
   ],
-  "gewaehlt": []
+  "gewaehlt": [],
+  "pruefbuchVersuch": 5
  },
  "text": "Wikipedia-Aufmerksamkeit (CC0): 386 von 422 Mannschaften mit Aufrufen (36 ohne sicheren Artikel, davon 11 mehrdeutig; 0 Abruffehler). dq_wiki_stand: abgelehnt (z 1.62); dq_wiki_stoss: abgelehnt (z 0.19)."
 }

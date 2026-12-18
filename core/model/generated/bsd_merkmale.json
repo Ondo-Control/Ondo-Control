@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "stand": "2026-12-18",
- "gesammelt": 8795,
- "ohneWert": 3212,
+ "gesammelt": 13124,
+ "ohneWert": 3296,
  "monate": [
   {
    "monat": "2010-08",
@@ -1526,8 +1526,8 @@
   },
   {
    "monat": "2023-11",
-   "gesammelt": 0,
-   "elfVoll": 0,
+   "gesammelt": 212,
+   "elfVoll": 212,
    "mitWert": 0,
    "coreSpiele": 266,
    "zugeordnet": 0,
@@ -1536,143 +1536,143 @@
   },
   {
    "monat": "2023-12",
-   "gesammelt": 0,
-   "elfVoll": 0,
-   "mitWert": 0,
+   "gesammelt": 402,
+   "elfVoll": 402,
+   "mitWert": 161,
    "coreSpiele": 406,
-   "zugeordnet": 0,
+   "zugeordnet": 161,
    "davonVersiegelt": 0,
-   "davonFrei": 0
+   "davonFrei": 161
   },
   {
    "monat": "2024-01",
-   "gesammelt": 0,
-   "elfVoll": 0,
-   "mitWert": 0,
+   "gesammelt": 260,
+   "elfVoll": 260,
+   "mitWert": 256,
    "coreSpiele": 264,
-   "zugeordnet": 0,
+   "zugeordnet": 256,
    "davonVersiegelt": 0,
-   "davonFrei": 0
+   "davonFrei": 256
   },
   {
    "monat": "2024-02",
-   "gesammelt": 0,
-   "elfVoll": 0,
-   "mitWert": 0,
+   "gesammelt": 367,
+   "elfVoll": 367,
+   "mitWert": 367,
    "coreSpiele": 370,
-   "zugeordnet": 0,
+   "zugeordnet": 367,
    "davonVersiegelt": 0,
-   "davonFrei": 0
+   "davonFrei": 367
   },
   {
    "monat": "2024-03",
-   "gesammelt": 0,
-   "elfVoll": 0,
-   "mitWert": 0,
+   "gesammelt": 341,
+   "elfVoll": 341,
+   "mitWert": 341,
    "coreSpiele": 345,
-   "zugeordnet": 0,
+   "zugeordnet": 341,
    "davonVersiegelt": 0,
-   "davonFrei": 0
+   "davonFrei": 341
   },
   {
    "monat": "2024-04",
-   "gesammelt": 0,
-   "elfVoll": 0,
-   "mitWert": 0,
+   "gesammelt": 382,
+   "elfVoll": 382,
+   "mitWert": 382,
    "coreSpiele": 387,
-   "zugeordnet": 0,
+   "zugeordnet": 382,
    "davonVersiegelt": 0,
-   "davonFrei": 0
+   "davonFrei": 382
   },
   {
    "monat": "2024-05",
-   "gesammelt": 0,
-   "elfVoll": 0,
-   "mitWert": 0,
+   "gesammelt": 268,
+   "elfVoll": 268,
+   "mitWert": 268,
    "coreSpiele": 271,
-   "zugeordnet": 0,
+   "zugeordnet": 268,
    "davonVersiegelt": 0,
-   "davonFrei": 0
+   "davonFrei": 268
   },
   {
    "monat": "2024-06",
-   "gesammelt": 0,
-   "elfVoll": 0,
-   "mitWert": 0,
+   "gesammelt": 1,
+   "elfVoll": 1,
+   "mitWert": 1,
    "coreSpiele": 1,
-   "zugeordnet": 0,
+   "zugeordnet": 1,
    "davonVersiegelt": 0,
-   "davonFrei": 0
+   "davonFrei": 1
   },
   {
    "monat": "2024-08",
-   "gesammelt": 0,
-   "elfVoll": 0,
-   "mitWert": 0,
+   "gesammelt": 444,
+   "elfVoll": 443,
+   "mitWert": 198,
    "coreSpiele": 451,
-   "zugeordnet": 0,
+   "zugeordnet": 198,
    "davonVersiegelt": 0,
-   "davonFrei": 0
+   "davonFrei": 198
   },
   {
    "monat": "2024-09",
-   "gesammelt": 0,
-   "elfVoll": 0,
-   "mitWert": 0,
+   "gesammelt": 505,
+   "elfVoll": 505,
+   "mitWert": 380,
    "coreSpiele": 512,
-   "zugeordnet": 0,
+   "zugeordnet": 380,
    "davonVersiegelt": 0,
-   "davonFrei": 0
+   "davonFrei": 380
   },
   {
    "monat": "2024-10",
-   "gesammelt": 0,
-   "elfVoll": 0,
-   "mitWert": 0,
+   "gesammelt": 544,
+   "elfVoll": 544,
+   "mitWert": 544,
    "coreSpiele": 550,
-   "zugeordnet": 0,
+   "zugeordnet": 544,
    "davonVersiegelt": 0,
-   "davonFrei": 0
+   "davonFrei": 544
   },
   {
    "monat": "2024-11",
-   "gesammelt": 0,
-   "elfVoll": 0,
-   "mitWert": 0,
+   "gesammelt": 505,
+   "elfVoll": 504,
+   "mitWert": 504,
    "coreSpiele": 511,
-   "zugeordnet": 0,
+   "zugeordnet": 504,
    "davonVersiegelt": 0,
-   "davonFrei": 0
+   "davonFrei": 504
   },
   {
    "monat": "2024-12",
-   "gesammelt": 526,
-   "elfVoll": 525,
-   "mitWert": 9,
+   "gesammelt": 624,
+   "elfVoll": 623,
+   "mitWert": 623,
    "coreSpiele": 630,
-   "zugeordnet": 9,
+   "zugeordnet": 623,
    "davonVersiegelt": 0,
-   "davonFrei": 9
+   "davonFrei": 623
   },
   {
    "monat": "2025-01",
    "gesammelt": 547,
    "elfVoll": 547,
-   "mitWert": 334,
+   "mitWert": 547,
    "coreSpiele": 554,
-   "zugeordnet": 334,
+   "zugeordnet": 547,
    "davonVersiegelt": 0,
-   "davonFrei": 334
+   "davonFrei": 547
   },
   {
    "monat": "2025-02",
    "gesammelt": 591,
    "elfVoll": 591,
-   "mitWert": 586,
+   "mitWert": 591,
    "coreSpiele": 600,
-   "zugeordnet": 586,
+   "zugeordnet": 591,
    "davonVersiegelt": 0,
-   "davonFrei": 586
+   "davonFrei": 591
   },
   {
    "monat": "2025-03",
@@ -1788,21 +1788,21 @@
    "monat": "2026-04",
    "gesammelt": 289,
    "elfVoll": 146,
-   "mitWert": 139,
+   "mitWert": 141,
    "coreSpiele": 294,
-   "zugeordnet": 139,
+   "zugeordnet": 141,
    "davonVersiegelt": 0,
-   "davonFrei": 139
+   "davonFrei": 141
   },
   {
    "monat": "2026-05",
    "gesammelt": 241,
    "elfVoll": 239,
-   "mitWert": 226,
+   "mitWert": 230,
    "coreSpiele": 244,
-   "zugeordnet": 226,
+   "zugeordnet": 230,
    "davonVersiegelt": 0,
-   "davonFrei": 226
+   "davonFrei": 230
   },
   {
    "monat": "2026-08",
@@ -1818,20 +1818,20 @@
    "monat": "2026-09",
    "gesammelt": 299,
    "elfVoll": 299,
-   "mitWert": 287,
+   "mitWert": 288,
    "coreSpiele": 302,
-   "zugeordnet": 287,
-   "davonVersiegelt": 287,
+   "zugeordnet": 288,
+   "davonVersiegelt": 288,
    "davonFrei": 0
   },
   {
    "monat": "2026-10",
    "gesammelt": 444,
    "elfVoll": 444,
-   "mitWert": 414,
+   "mitWert": 418,
    "coreSpiele": 447,
-   "zugeordnet": 414,
-   "davonVersiegelt": 414,
+   "zugeordnet": 418,
+   "davonVersiegelt": 418,
    "davonFrei": 0
   },
   {
@@ -1922,12 +1922,31 @@
   "2026-12-20|sevilla|deracingrealsantander"
  ],
  "bericht": {
-  "zugeordnet": 2930,
-  "abdeckung": 0.52,
+  "zugeordnet": 7170,
+  "abdeckung": 0.71,
   "kommend": 64,
-  "versuche": [],
+  "versuche": [
+   {
+    "entscheidung": "abgelehnt",
+    "z": 0.15,
+    "vorsprung": 0.000313,
+    "standardfehler": 0.00202438,
+    "huerde": 3.02,
+    "spiele": 2609,
+    "name": "dq_bsd_stamm"
+   },
+   {
+    "entscheidung": "abgelehnt",
+    "z": 0,
+    "vorsprung": 0,
+    "standardfehler": 0,
+    "huerde": 3.02,
+    "spiele": 2609,
+    "name": "dq_bsd_fehlt"
+   }
+  ],
   "gewaehlt": [],
-  "grund": "sammle noch: 2930 Spiele mit Werten (52 % im gesammelten Zeitraum); verlangt 1500 und 60 %"
+  "pruefbuchVersuch": 4
  },
- "text": "Bzzoiro-Aufstellungen: sammle noch: 2930 Spiele mit Werten (52 % im gesammelten Zeitraum); verlangt 1500 und 60 %."
+ "text": "Bzzoiro-Aufstellungen: 7170 Spiele mit Werten geprueft. dq_bsd_stamm: abgelehnt (z 0.15, Huerde 3.02). dq_bsd_fehlt: abgelehnt (z 0, Huerde 3.02). Fliesst nicht in die Tipps ein."
 }
