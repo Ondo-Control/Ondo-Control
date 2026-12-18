@@ -28,6 +28,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   verlauf:
@@ -47,23 +48,40 @@ jobs:
           node tests/t106_versiegelung_lernkreis.js
           node tests/t108_pruefbuch.js
           node tests/t109_quellensuche.js
+          node tests/t110_uebernahme_budget.js
       - name: Zwischenspeicher der Lernstaende laden
         uses: actions/cache/restore@v4
         with:
           path: modell_cache
           key: modellcache-${{ github.run_id }}
           restore-keys: modellcache-
+      # Zwischenstand je Zyklus (modell_cache/lernverlauf_stand.json): Reicht die Zeit nicht, endet der Schritt mit Code 3 nach einem fertigen Zyklus,
+      # der Zwischenspeicher wird gesichert und der Workflow startet sich selbst neu; der neue Lauf setzt nach dem letzten fertigen Zyklus fort
+      # (nur bei gleichem Code, gleichen Daten und gleichen Einstellungen). Nichts wird committet oder uebernommen, solange der Verlauf unvollstaendig ist.
       - name: Lernverlauf rechnen
-        run: node core/model/lernverlauf.js --ab "${{ inputs.ab || '2017' }}" --bis "${{ inputs.bis || '2025' }}" --cache modell_cache
+        id: lv
+        run: |
+          set +e
+          node core/model/lernverlauf.js --ab "${{ inputs.ab || '2017' }}" --bis "${{ inputs.bis || '2025' }}" --cache modell_cache --minuten 270
+          rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          if [ $rc -ne 0 ] && [ $rc -ne 3 ]; then exit $rc; fi
       - name: Zwischenspeicher der Lernstaende sichern
         if: always()
         uses: actions/cache/save@v4
         with:
           path: modell_cache
           key: modellcache-${{ github.run_id }}
+      - name: Unterbrochen - Workflow fortsetzen (gleiche Einstellungen)
+        if: steps.lv.outputs.rc == '3'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run core-lernverlauf.yml --ref main -f ab="${{ inputs.ab || '2017' }}" -f bis="${{ inputs.bis || '2025' }}"
       - name: Nachweis aus den gemessenen Zahlen
+        if: steps.lv.outputs.rc == '0'
         run: node core/model/nachweis.js
       - name: Ergebnis committen
+        if: steps.lv.outputs.rc == '0'
         run: |
           git config user.name "Ondo-Control-Automatik"
           git config user.email "actions@users.noreply.github.com"

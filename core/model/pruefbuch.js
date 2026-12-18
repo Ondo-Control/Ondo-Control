@@ -19,6 +19,27 @@
    =================================================================================== */
 var fs=require('fs'), path=require('path');
 var ALPHA=0.05;
+/* GESAMTKONZEPT (18.12.2026). Was ist eine Entscheidung, die das Budget braucht, und was nicht?
+   Entscheidung = alles, was einen Tipp veraendern kann. Jede davon ist ein Versuch in DIESEM Buch, mit vorab feststehender Testzahl,
+   und der Code fuehrt nie mehr Tests aus als angemeldet (sonst gaelte Bonferroni nicht). Nur Versuche, die vor dem Rechnen geplant waren,
+   gelten; nachgetragene Versuche (1 und 3) verbrauchen Budget, stuetzen aber keine geltende Entscheidung. */
+var KONZEPT={
+  entscheidungen:[
+    { art:'merkmalswahl', wo:'lagen_lauf.js', tests:'angemeldet = Zahl der Ideen (ideen.json); gezaehlt werden alle Schritte der Wahl beider Mengen, die Champion-Vergleiche und das nichtlineare Netz; ist die Zahl erreicht, laeuft kein weiterer Test (testFrei)' },
+    { art:'hypothesen', wo:'hypothesen_lauf.js', tests:'Zahl der pruefbaren Hypothesen, je eine Pruefung; bestandene gehen als Erkenntnis in die Tipps (erkenntnisse.json, ausTageslauf)' },
+    { art:'aufnahme:*', wo:'aufnahme.js (Datenaufnahme, Bzzoiro, Wikipedia)', tests:'Zahl der neuen Merkmale der Quelle, je eine Pruefung' },
+    { art:'fehlerlogik', wo:'spielfehler_lauf.js', tests:'Bewertungen der Fehler-Logik + Korrektur + Hoechstzahl der Durchgaenge (testsHoechstens)' },
+    { art:'uebernahme-erkenntnisse', wo:'erkenntnisse_uebergabe.js', tests:'Zahl der aktiven Erkenntnisse aus dem Lernverlauf (Lagen und Quellen), je ein letzter Beleg an nie gesehenen Monaten' }
+  ],
+  keineEntscheidungen:[
+    'Fehleranalyse, Uneinigkeit, Fehlerkarte: Suche nach Auffaelligkeiten (Bonferroni nur zur Sortierung); sie aendern keinen Tipp, sie liefern Hypothesen, die erst als Versuch geprueft werden',
+    'Messungen an versiegelten Spielen (Vorab-Archiv, fremde Vorhersager, Markt-Lehrer, Wert-Archiv): nur Bericht',
+    'Lernverlauf: Simulation mit eigenem Pruefbuch; in die Tipps geht davon nur, was der Versuch uebernahme-erkenntnisse in DIESEM Buch besteht',
+    'Hinweise der Spielfehler-Lehren: aendern die Zahl nie',
+    'e-Werte: zweiter Bericht, nicht freigegeben'
+  ],
+  gueltig:'Nur Versuche ohne Vermerk "nachgetragen" stuetzen geltende Entscheidungen; selbstpruefung.js prueft das fuer Champion, Erkenntnisse, Aufnahme und Fehler-Logik.'
+};
 function fnv(h, s){ for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return h; }
 function hex(h){ return ('0000000'+(h>>>0).toString(16)).slice(-8); }
 /* Fingerabdruck einer Spielmenge mit den Werten der genannten Merkmale (namen). Ohne namen: alle Zahlen in x. */
@@ -53,8 +74,10 @@ function eintragen(buch, anm, art, fp, mv, am, ergebnis){
                        tests:anm.tests, alpha:anm.alpha, alphaJeTest:anm.alphaJeTest, huerde:anm.huerde, ergebnis:ergebnis||null, wiederholt:0 });
   return buch;
 }
+function artErlaubt(art){ return KONZEPT.entscheidungen.some(function(e){ return e.art===art || (/\*$/.test(e.art) && art.indexOf(e.art.slice(0,-1))===0); }); }
+function gueltig(buch, nr){ var v=(buch&&buch.versuche||[]).filter(function(x){ return x.nr===nr; })[0]; return !!(v && !/^nachgetragen/.test(v.gueltigkeit||'')); }
 function verbraucht(buch){ return (buch&&buch.versuche||[]).reduce(function(s,v){ return s+v.alpha; },0); }
 function datei(){ return path.join(__dirname,'generated','pruefbuch.json'); }
 function laden(f){ f=f||datei(); return fs.existsSync(f)?JSON.parse(fs.readFileSync(f,'utf8')):null; }
-function speichern(buch, f){ buch.verbraucht=Math.round(verbraucht(buch)*1e7)/1e7; fs.writeFileSync(f||datei(), JSON.stringify(buch,null,1)+'\n'); }
-module.exports={ ALPHA:ALPHA, fingerabdruck:fingerabdruck, alphaVersuch:alphaVersuch, leer:leer, anmelden:anmelden, eintragen:eintragen, verbraucht:verbraucht, laden:laden, speichern:speichern, datei:datei };
+function speichern(buch, f){ buch.verbraucht=Math.round(verbraucht(buch)*1e7)/1e7; buch.konzept=KONZEPT; fs.writeFileSync(f||datei(), JSON.stringify(buch,null,1)+'\n'); }
+module.exports={ KONZEPT:KONZEPT, artErlaubt:artErlaubt, gueltig:gueltig, ALPHA:ALPHA, fingerabdruck:fingerabdruck, alphaVersuch:alphaVersuch, leer:leer, anmelden:anmelden, eintragen:eintragen, verbraucht:verbraucht, laden:laden, speichern:speichern, datei:datei };

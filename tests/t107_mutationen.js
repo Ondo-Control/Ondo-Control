@@ -19,7 +19,17 @@ var MUT=[
   { name:'Training bricht wieder nach 15 Runden ab', datei:'core/model/lagen_lauf.js', von:"var TRAINING = { maxRunden:400, geduld:100,", zu:"var TRAINING = { maxRunden:400, geduld:15,", test:'t105_produktion_training.js' },
   { name:'Uebergabe in die Tipps ohne Huerde', datei:'core/model/erkenntnisse_uebergabe.js', von:"e.letzterBeleg.z>=huerde", zu:"true", test:'t106_versiegelung_lernkreis.js' },
   { name:'Selbstpruefung uebersieht Training nach dem Stichtag', datei:'core/model/selbstpruefung.js', von:"m.bis && m.bis<vers.stichtag && m.stichtag===vers.stichtag", zu:"true", test:'t106_versiegelung_lernkreis.js' },
-  { name:'Hypothesen: Wiederholung wird neu geprueft', datei:'core/model/hypothesen_lauf.js', von:"if(anm.wiederholung){", zu:"if(false){", test:'t102_hypothesen.js' }
+  { name:'Hypothesen: Wiederholung wird neu geprueft', datei:'core/model/hypothesen_lauf.js', von:"if(anm.wiederholung){", zu:"if(false){", test:'t102_hypothesen.js' },
+  { name:'Zeitpunkt-Treue: Filter laesst Wetter wieder durch', datei:'core/model/quellenarchiv.js', von:"function ohneNichtVorab(zeilen, M){ return beschneiden(zeilen, ausgeschlosseneSpalten(M), true); }", zu:"function ohneNichtVorab(zeilen, M){ return zeilen; }", test:'t110_uebernahme_budget.js' },
+  { name:'Zeitpunkt-Treue: Produktion nimmt Erkenntnis ueber Wetter-Spalte', datei:'core/model/lagen_produktion.js', von:"akt=akt.filter(function(e){ return !(e.def && verbotenD.indexOf(e.def.dimension)>=0); });", zu:"", test:'t110_uebernahme_budget.js' },
+  { name:'Zeitpunkt-Treue: Wetter wieder in der Merkmalswahl', datei:'core/model/lagen_lauf.js', von:"return { alle:QA.erlaubteGruppen(FMx.gruppen),", zu:"return { alle:FMx.gruppen,", test:'t110_uebernahme_budget.js' },
+  { name:'Zeitpunkt-Treue: Trainerwechsel am Spieltag wieder sichtbar', datei:'core/model/lagen.js', von:"var vortagR=trainer?vortag(r.datum):r.datum,", zu:"var vortagR=r.datum,", test:'t110_uebernahme_budget.js' },
+  { name:'Uebernahme: selbst entdeckte Quelle geht nicht in die Produktion', datei:'core/model/lagen_produktion.js', von:"gr=m.gewaehlt.concat(qNeu)", zu:"gr=m.gewaehlt.concat([])", test:'t110_uebernahme_budget.js' },
+  { name:'Uebernahme: Quellen werden bei der Uebergabe wieder ausgeschlossen', datei:'core/model/erkenntnisse_uebergabe.js', von:"return !e.verworfen && !((e.art==='quelle') && QA.NICHT_VORAB[e.gruppe]);", zu:"return !e.verworfen && e.art!=='quelle';", test:'t110_uebernahme_budget.js' },
+  { name:'Uebernahme: bestandene Tages-Hypothese bleibt draussen', datei:'core/model/erkenntnisse_uebergabe.js', von:"if(!x.r || !x.r.besteHuerde) return;", zu:"return;", test:'t110_uebernahme_budget.js' },
+  { name:'Selbstpruefung uebersieht fehlende Erkenntnis im Modell', datei:'core/model/selbstpruefung.js', von:"!!(nw && nw.imModell && nw.wirksam && drin)", zu:"true", test:'t110_uebernahme_budget.js' },
+  { name:'Fehlerbudget: Testzahl wird nicht begrenzt', datei:'core/model/lagen_lauf.js', von:"function testFrei(){ if(testsGezaehlt>=testsGrenze){", zu:"function testFrei(){ if(false){", test:'t110_uebernahme_budget.js' },
+  { name:'Selbstpruefung uebersieht mehr Tests als angemeldet', datei:'core/model/selbstpruefung.js', value:null, von:"x.ergebnis.testsTatsaechlich>x.tests; });", zu:"false; });", test:'t110_uebernahme_budget.js' }
 ];
 var gesichert={};
 function zurueck(){ Object.keys(gesichert).forEach(function(f){ fs.writeFileSync(f, gesichert[f]); }); gesichert={}; }

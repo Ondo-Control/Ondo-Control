@@ -6,9 +6,8 @@
    gestanden (nur bestaetigte Aufstellungen zaehlen als Geschichte; mindestens 5 Vorspiele, sonst kein Wert).
      dq_bsd_stamm = Stammspieler in der Startelf (Heim) minus (Gast)
      dq_bsd_fehlt = als nicht verfuegbar gemeldete Stammspieler (Heim) minus (Gast); fehlt die Meldung: 0
-   Ehrliche Grenze: Die Geschichte benutzt die BESTAETIGTEN Aufstellungen (rund 1 Stunde vor Anstoss bekannt), kommende
-   Spiele die VORAUSGESAGTE Elf (laut Test 64-90 Stunden vor Anstoss). Ob die Wirkung mit der vorausgesagten Elf gleich
-   gross ist, misst erst das Prognose-Archiv an neuen Spielen.
+   Zeitpunkt-Treue: Fuer das Spiel selbst gilt nur eine vorab vorausgesagte Elf (laut Test 64-90 Stunden vor Anstoss), fuer vergangene Spiele
+   die letzte vorausgesagte aus dem Verlauf. Bestaetigte Aufstellungen gehen nur in die Stammspieler-Geschichte spaeterer Spiele ein.
    Aufruf: node core/model/bsd_merkmale.js --cache <ordner>
    =================================================================================== */
 var fs=require('fs'), path=require('path');
@@ -20,8 +19,13 @@ function bauen(spiele, heute){
   var liste=spiele.filter(function(s){ return s && s.aufst && s.datum && s.hk && s.gk; }).sort(function(a,b){ return a.datum<b.datum?-1:a.datum>b.datum?1:0; });
   var geschichte={}, jeSpiel={}, kommend={}, ohne=0;
   function stamm(team){ var g=(geschichte[team]||[]).slice(-LETZTE); if(g.length<MIN_VORSPIELE) return null; var n={}; g.forEach(function(elf){ elf.forEach(function(id){ n[id]=(n[id]||0)+1; }); }); var s={}; Object.keys(n).forEach(function(id){ if(n[id]>=MIN_STARTS) s[id]=1; }); return s; }
+  /* Zeitpunkt-Treue (18.12.2026): Fuer das Spiel selbst zaehlt nur eine VORAB vorausgesagte Elf (so wie sie bei einer Prognose vor dem Spiel bekannt war):
+     die aktuelle, wenn sie noch nicht bestaetigt ist, sonst die letzte vorausgesagte aus dem Verlauf. Eine bestaetigte Elf (etwa 1 h vor Anstoss) wird fuer
+     das Spiel selbst NICHT benutzt; fuer die Stammspieler-Geschichte der spaeteren Spiele schon (sie lag dann vor). */
+  function vorab(s){ if(s.aufst && s.aufst.status!=='confirmed') return s.aufst; var v=(s.verlauf||[]).filter(function(a){ return a && a.status!=='confirmed'; }); return v.length?v[v.length-1]:null; }
   function werte(s){
     var sh=stamm(s.hk), sa=stamm(s.gk); if(!sh || !sa) return null;
+    var vo=vorab(s); if(!vo) return null; s={ hk:s.hk, gk:s.gk, aufst:vo };
     function imElf(st, elf){ return (elf||[]).filter(function(id){ return st[id]; }).length; }
     function fehlt(st, f){ return Array.isArray(f) ? f.filter(function(u){ return u && st[u.id]; }).length : null; }
     var fh=fehlt(sh, s.aufst.fehlt_h), fa=fehlt(sa, s.aufst.fehlt_a);

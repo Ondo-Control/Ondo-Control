@@ -30,7 +30,8 @@ function pruefungen(d){
   var kr=d.kriterien||{}, an=kr.anzahl||{}, auf=d.aufgenommen||{}, gw=d.gewicht, un=d.uneinigkeit, lg=d.lagen||{};
   var b={ schema:1, ideenGesamt:d.ideen, huerde:d.huerde, aufnahmeVersuche:auf.versucheGesamt||0, aufgenommen:(auf.merkmale||[]).length, kriterien:an, gewaehlteGruppen:((lg.mengen&&lg.mengen[0]&&lg.mengen[0].gewaehlt)||[]),
     gewichtGelernt:gw?{ spiele:gw.spiele, gilt:!!gw.gilt, gewichtCore:gw.gewichtCore }:null, uneinigkeit:un?{ ausreichend:!!un.ausreichend, funde:(un.funde||[]).length }:null };
-  b.text='Ich habe bisher '+b.ideenGesamt+' Ideen geprueft (dazu '+b.aufnahmeVersuche+' Versuche mit gefundenen Daten); darum liegt meine Huerde bei z = '+String(b.huerde).replace('.',',')+'. Kriterien: '+Object.keys(an).map(function(k){ return an[k]+' '+k; }).join(', ')+'.'
+  var pbT=d.pruefbuch?(' Pruefbuch: '+d.pruefbuch.versuche.length+' Versuche, verbraucht '+String(Math.round(require('./pruefbuch.js').verbraucht(d.pruefbuch)*1e5)/1e3).replace('.',',')+' % von 5 %.'):'';
+  b.text='Ich habe bisher '+b.ideenGesamt+' Ideen geprueft (dazu '+b.aufnahmeVersuche+' Versuche mit gefundenen Daten). Alle Entscheidungen teilen sich ein Fehlerbudget von 5 % (Pruefbuch); jeder Versuch hat seine eigene Huerde, die der letzten Merkmalswahl liegt bei z = '+String(b.huerde).replace('.',',')+'.'+pbT+' Kriterien: '+Object.keys(an).map(function(k){ return an[k]+' '+k; }).join(', ')+'.'
     +(b.gewichtGelernt?(' Gewicht gegen den Markt: '+(b.gewichtGelernt.gilt?'selbst gelernt ('+pct(b.gewichtGelernt.gewichtCore)+' fuer den Core)':'bleibt bei den festen 5 %')+' nach '+b.gewichtGelernt.spiele+' Spielen.'):' Das Gewicht gegen den Markt wird erst mit der ersten TipsAudit-Messung gelernt.')
     +(b.uneinigkeit?(b.uneinigkeit.ausreichend?' Uneinigkeit mit dem Markt: '+b.uneinigkeit.funde+' Funde.':' Uneinigkeit mit dem Markt: noch zu wenige Spiele.'):'');
   return b;
@@ -61,13 +62,13 @@ function eWerte(lagen, ideen, huerde, alpha){
   var bonf=ver.filter(function(v){ return huerde!=null && v.z>=huerde; }).length;
   var top=srt.slice(0,3).map(function(v){ return { menge:v.menge, gruppe:v.gruppe, schritt:v.schritt, z:v.z, e:Math.round(v.e*100)/100 }; });
   return { schema:1, status:'ok', versuche:ver.length, ideen:M, alpha:alpha, ebhAnnahmen:k, bonferroniAnnahmen:bonf, staerksteE:top,
-    text:'Zur Gegenprobe der Huerde: Bei '+ver.length+' Versuchen und '+M+' Ideen nimmt das e-Wert-Verfahren (e-BH, FDR '+Math.round(alpha*100)+' %) '+k+' an, meine Huerde (z '+huerde+') '+bonf+'. Das ist nur ein zweiter Bericht; entscheidend bleibt die Huerde.' };
+    text:'Nur Bericht, keine Entscheidung: Bei '+ver.length+' Versuchen der letzten Merkmalswahl nimmt das e-Wert-Verfahren (e-BH, FDR '+Math.round(alpha*100)+' %) '+k+' an, die Huerde dieses Pruefbuch-Versuchs (z '+huerde+') '+bonf+'. Entschieden wird nur mit der Pruefbuch-Huerde.' };
 }
 function lauf(hier){
   hier=hier||path.join(__dirname,'generated');
   var LL=require('./lagen_lauf.js'), ideen=LL.anzahlIdeen(__dirname);
-  var d={ ideen:ideen, huerde:LL.HUERDE, kriterien:lesen(path.join(hier,'kriterien.json')), aufgenommen:lesen(path.join(hier,'aufgenommen.json')), gewicht:lesen(path.join(hier,'markt_gewicht.json')), uneinigkeit:lesen(path.join(hier,'uneinigkeit.json')), lagen:lesen(path.join(hier,'lagen.json')), suche:lesen(path.join(hier,'suche.json')) };
-  return { pruefungen:pruefungen(d), unsicherheit:unsicherheit(lesen(path.join(hier,'prognose_archiv.json'))), quellen:quellen(d), e_werte:eWerte(d.lagen, ideen, LL.HUERDE) };
+  var lgH=lesen(path.join(hier,'lagen.json')), d={ ideen:ideen, huerde:(lgH&&lgH.huerde)||LL.HUERDE, pruefbuch:lesen(path.join(hier,'pruefbuch.json')), kriterien:lesen(path.join(hier,'kriterien.json')), aufgenommen:lesen(path.join(hier,'aufgenommen.json')), gewicht:lesen(path.join(hier,'markt_gewicht.json')), uneinigkeit:lesen(path.join(hier,'uneinigkeit.json')), lagen:lesen(path.join(hier,'lagen.json')), suche:lesen(path.join(hier,'suche.json')) };
+  return { pruefungen:pruefungen(d), unsicherheit:unsicherheit(lesen(path.join(hier,'prognose_archiv.json'))), quellen:quellen(d), e_werte:eWerte(d.lagen, ideen, d.huerde) };
 }
 module.exports={ eWerte:eWerte, unsicherheit:unsicherheit, pruefungen:pruefungen, quellen:quellen, lauf:lauf };
 if(require.main===module){

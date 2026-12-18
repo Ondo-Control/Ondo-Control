@@ -3,6 +3,13 @@
    Luecken -> Pruefung mit Pruefbuch -> Bestaetigung an Folgemonaten), aufnehmen, im naechsten Durchgang anwenden und ihre Wirkung kontrollieren.
    Gegenprobe: eine Quelle ohne Wirkung wird nicht aufgenommen; eine Quelle, die es damals noch nicht gab, wird nicht benutzt. */
 var u=require('./umgebung.js'), VL=require('../core/model/lernverlauf.js'), QA=require('../core/model/quellenarchiv.js'), LA=require('../core/model/lagen.js');
+/* Spion (Ondo 18.12.2026: kein indirekter Weg): alles, was Fehleranalyse, Lage-Schnitte und Hypothesenbildung im Lernverlauf zu sehen bekommen, wird mitgeschrieben */
+var FA=require('../core/model/fehleranalyse.js'), HLs=require('../core/model/hypothesen_lauf.js'), gesehen={ zeilen:0, verboten:0 }, VERBOTEN=QA.ausgeschlosseneSpalten(LA.MERKMALE);
+function sieh(zeilen){ (zeilen||[]).forEach(function(z){ var x=(z&&z.z&&z.z.x)||(z&&z.x)||{}; gesehen.zeilen++; if(VERBOTEN.some(function(k){ return k in x; })) gesehen.verboten++; }); }
+var faA=FA.analysieren, faD=FA.dimsBauen, hlL=HLs.lauf;
+FA.analysieren=function(z){ sieh(z); return faA.apply(this, arguments); };
+FA.dimsBauen=function(z){ sieh(z); return faD.apply(this, arguments); };
+HLs.lauf=function(ctx){ ['lernen','pruefen','zeilen','alle'].forEach(function(k){ if(ctx && Array.isArray(ctx[k])) sieh(ctx[k]); }); return hlL.apply(this, arguments); };
 function rng(seed){ var s=seed>>>0; return function(){ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; }
 function normal(r){ var a=0; for(var i=0;i<12;i++) a+=r(); return a-6; }
 var B=[0.45,0.27,0.28];
@@ -32,6 +39,9 @@ var w=(z2.wirkungErkenntnisse||[]).filter(function(x){ return x.erkenntnis==='qu
 u.pruef('Wirkung an nie gesehenen Monaten kontrolliert (Beitrag '+(w&&w.vorsprung)+', z '+(w&&w.z)+') und Beitrag der Erkenntnisse positiv ('+z2.vergleiche.erkenntnisseBeitrag.vorsprung+')', w && w.vorsprung>0 && w.entscheidung==='bleibt' && z2.vergleiche.erkenntnisseBeitrag.vorsprung>0);
 u.pruef('Erkenntnis steht dauerhaft im Ergebnis (Art quelle, angenommen, letzter Beleg)', V.erkenntnisse.some(function(e){ return e.art==='quelle' && e.gruppe==='reise' && e.angenommen==='2022-01-01' && e.letzterBeleg && e.letzterBeleg.stichtag==='2023-01-01'; }));
 u.pruef('Zeitpunkt-Treue: Wetter (erst am Spieltag gemessen) nutzt weder die Suche noch die alte Regel, obwohl es wirken wuerde', V.zyklen.every(function(z){ return z.gewaehlt.alt.indexOf('wetter')<0 && z.gewaehlt.neu.indexOf('wetter')<0 && !(z.quellensuche&&z.quellensuche.verfuegbar.some(function(x){ return x.gruppe==='wetter'; })); }));
+u.pruef('Zeitpunkt-Treue indirekt: Fehleranalyse, Lage-Schnitte und Hypothesenbildung sahen '+gesehen.zeilen+' Zeilen, davon '+gesehen.verboten+' mit Wetter-Spalten', gesehen.zeilen>0 && gesehen.verboten===0);
+var txtE=JSON.stringify(V.erkenntnisse)+JSON.stringify(V.zyklen.map(function(z){ return [z.hypothesen, z.wirkungErkenntnisse, z.gewaehlt]; }));
+u.pruef('Zeitpunkt-Treue im Gedaechtnis: keine gespeicherte Erkenntnis, Hypothese oder Wahl nennt eine Wetter-Spalte', !VERBOTEN.concat(['wetter']).some(function(k){ return txtE.indexOf('"'+k+'"')>=0 || txtE.indexOf(k+'>')>=0 || txtE.indexOf(k+'<')>=0; }));
 u.block('Gegenproben');
 var N=VL.verlauf(baue(52,false), ['2022-01-01','2023-01-01'], O, uhr);
 u.pruef('Quelle ohne Wirkung: nicht aufgenommen', N.erkenntnisse.filter(function(e){ return e.art==='quelle'; }).length===0);

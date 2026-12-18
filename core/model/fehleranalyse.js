@@ -73,7 +73,7 @@ if(require.main===module){
   var fs=require('fs'), path=require('path'), hier=__dirname, lies=function(p){ return JSON.parse(fs.readFileSync(p,'utf8')); };
   var L=require('./lauf.js'), aliases=lies(path.join(hier,'..','data','aliases.json')), vers=lies(path.join(hier,'versiegelt.json'));
   var par=lies(path.join(hier,'generated','modell.json')).parameter, lg=lies(path.join(hier,'generated','lagen.json'));
-  var bestand=L.bestandLaden(path.join(hier,'..','data','generated'), aliases), zeilen=FM.faelleBauen(bestand, par, null);
+  var bestand=L.bestandLaden(path.join(hier,'..','data','generated'), aliases), zeilen=require('./quellenarchiv.js').ohneNichtVorab(FM.faelleBauen(bestand, par, null), require('./lagen.js').MERKMALE);   /* keine Lage-Schnitte ueber Spalten, die vor dem Spiel unbekannt sind */
   var pruefen=zeilen.filter(function(z){ return z.r.rolle==='pruefen' && !z.r.zusatz && z.r.datum<vers.stichtag; });
   var alle=lg.mengen.filter(function(m){ return m.menge==='alle'; })[0];
   var e=analysieren(pruefen, alle.lernstand);
