@@ -3828,11 +3828,3743 @@
    "erstAm": "2026-12-17",
    "zuletzt": "2026-12-17",
    "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "form",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 0.05,
+   "huerde": 3.92,
+   "vorsprung": 0.00001,
+   "standardfehler": 0.00023,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00009,
+     "z": 0.19
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.0005,
+     "z": -1.52
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00081,
+     "z": 1.79
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 94,
+   "schluessel": "alle|merkmalsgruppe|form||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "ort",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -1.77,
+   "huerde": 3.92,
+   "vorsprung": -0.00016,
+   "standardfehler": 0.00009,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00005,
+     "z": 0.31
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00034,
+     "z": -2.55
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00003,
+     "z": -0.17
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 95,
+   "schluessel": "alle|merkmalsgruppe|ort||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "ruhe",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -2.51,
+   "huerde": 3.92,
+   "vorsprung": -0.00008,
+   "standardfehler": 0.00003,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00003,
+     "z": -0.36
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00016,
+     "z": -3.2
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00001,
+     "z": 0.15
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 96,
+   "schluessel": "alle|merkmalsgruppe|ruhe||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "saison",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 1.78,
+   "huerde": 3.92,
+   "vorsprung": 0.00026,
+   "standardfehler": 0.00014,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00005,
+     "z": -0.21
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.00039,
+     "z": 1.9
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.0003,
+     "z": 0.98
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 97,
+   "schluessel": "alle|merkmalsgruppe|saison||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "staerke",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 5.37,
+   "huerde": 3.92,
+   "vorsprung": 0.00128,
+   "standardfehler": 0.00024,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00174,
+     "z": 2.66
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.0009,
+     "z": 2.96
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00152,
+     "z": 4.16
+    }
+   ],
+   "entscheidung": "angenommen",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 98,
+   "schluessel": "alle|merkmalsgruppe|staerke||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "tempo",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -1.03,
+   "huerde": 3.92,
+   "vorsprung": -0.00017,
+   "standardfehler": 0.00016,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00032,
+     "z": -1.8
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00008,
+     "z": -0.32
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00018,
+     "z": -0.52
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 99,
+   "schluessel": "alle|merkmalsgruppe|tempo||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "serie",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 0.62,
+   "huerde": 3.92,
+   "vorsprung": 0.0001,
+   "standardfehler": 0.00017,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00051,
+     "z": -1.53
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.00022,
+     "z": 0.93
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00044,
+     "z": 1.31
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 100,
+   "schluessel": "alle|merkmalsgruppe|serie||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "last",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -0.66,
+   "huerde": 3.92,
+   "vorsprung": -0.00008,
+   "standardfehler": 0.00012,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00033,
+     "z": -1.34
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.00001,
+     "z": 0.06
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 101,
+   "schluessel": "alle|merkmalsgruppe|last||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "angriff",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -0.05,
+   "huerde": 3.92,
+   "vorsprung": -0.00001,
+   "standardfehler": 0.00021,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00008,
+     "z": -0.2
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00034,
+     "z": -1.17
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00061,
+     "z": 1.53
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 102,
+   "schluessel": "alle|merkmalsgruppe|angriff||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "duell",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 2.46,
+   "huerde": 3.92,
+   "vorsprung": 0.00043,
+   "standardfehler": 0.00018,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.0008,
+     "z": 1.89
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.00025,
+     "z": 1
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00042,
+     "z": 1.56
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 103,
+   "schluessel": "alle|merkmalsgruppe|duell||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "kalender",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -1.92,
+   "huerde": 3.92,
+   "vorsprung": -0.00023,
+   "standardfehler": 0.00012,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00049,
+     "z": -2.4
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00006,
+     "z": -0.33
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00028,
+     "z": -1.31
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 104,
+   "schluessel": "alle|merkmalsgruppe|kalender||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "termin",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -0.99,
+   "huerde": 3.92,
+   "vorsprung": -0.00037,
+   "standardfehler": 0.00038,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.0006,
+     "z": -0.78
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00049,
+     "z": -0.94
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00003,
+     "z": 0.03
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 105,
+   "schluessel": "alle|merkmalsgruppe|termin||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "motiv",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 2.28,
+   "huerde": 3.92,
+   "vorsprung": 0.00072,
+   "standardfehler": 0.00031,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00101,
+     "z": 1.52
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.00039,
+     "z": 0.94
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00102,
+     "z": 1.56
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 106,
+   "schluessel": "alle|merkmalsgruppe|motiv||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "reise",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -0.03,
+   "huerde": 3.92,
+   "vorsprung": 0,
+   "standardfehler": 0.00016,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00013,
+     "z": 0.43
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00008,
+     "z": -0.3
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00001,
+     "z": 0.02
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 107,
+   "schluessel": "alle|merkmalsgruppe|reise||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "wetter",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -1.01,
+   "huerde": 3.92,
+   "vorsprung": -0.00006,
+   "standardfehler": 0.00006,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00001,
+     "z": -0.05
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00006,
+     "z": -0.79
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00011,
+     "z": -0.81
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 108,
+   "schluessel": "alle|merkmalsgruppe|wetter||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "pokal",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -1.47,
+   "huerde": 3.92,
+   "vorsprung": -0.00044,
+   "standardfehler": 0.0003,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00064,
+     "z": 1.12
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00069,
+     "z": -1.71
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00094,
+     "z": -1.44
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 109,
+   "schluessel": "alle|merkmalsgruppe|pokal||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "trainer",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -2.44,
+   "huerde": 3.92,
+   "vorsprung": -0.00093,
+   "standardfehler": 0.00038,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00055,
+     "z": 1.23
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00172,
+     "z": -2.45
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00087,
+     "z": -1.65
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 110,
+   "schluessel": "alle|merkmalsgruppe|trainer||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "nachrichten",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 0,
+   "huerde": 3.92,
+   "vorsprung": 0,
+   "standardfehler": 0,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0,
+     "z": 0
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0,
+     "z": 0
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 111,
+   "schluessel": "alle|merkmalsgruppe|nachrichten||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "mitte",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -0.98,
+   "huerde": 3.92,
+   "vorsprung": -0.00016,
+   "standardfehler": 0.00017,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.0003,
+     "z": -0.94
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00039,
+     "z": -1.56
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00033,
+     "z": 1.08
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 112,
+   "schluessel": "alle|merkmalsgruppe|mitte||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "pi",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 2.05,
+   "huerde": 3.92,
+   "vorsprung": 0.00047,
+   "standardfehler": 0.00023,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00025,
+     "z": 0.47
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.00047,
+     "z": 1.46
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00067,
+     "z": 1.69
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 113,
+   "schluessel": "alle|merkmalsgruppe|pi||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "form",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": 0.39,
+   "huerde": 3.92,
+   "vorsprung": 0.0001,
+   "standardfehler": 0.00026,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00021,
+     "z": 0.39
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00052,
+     "z": -1.4
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00105,
+     "z": 2.16
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 114,
+   "schluessel": "alle|merkmalsgruppe|form|staerke|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "ort",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -1.59,
+   "huerde": 3.92,
+   "vorsprung": -0.00016,
+   "standardfehler": 0.0001,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00005,
+     "z": 0.26
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00038,
+     "z": -2.49
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00002,
+     "z": 0.13
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 115,
+   "schluessel": "alle|merkmalsgruppe|ort|staerke|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "ruhe",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -2.59,
+   "huerde": 3.92,
+   "vorsprung": -0.00009,
+   "standardfehler": 0.00003,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00004,
+     "z": -0.56
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00016,
+     "z": -3.21
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00001,
+     "z": 0.21
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 116,
+   "schluessel": "alle|merkmalsgruppe|ruhe|staerke|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "saison",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": 2.55,
+   "huerde": 3.92,
+   "vorsprung": 0.0004,
+   "standardfehler": 0.00016,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00034,
+     "z": 1.07
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.00042,
+     "z": 1.9
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00042,
+     "z": 1.35
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 117,
+   "schluessel": "alle|merkmalsgruppe|saison|staerke|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "tempo",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -1.15,
+   "huerde": 3.92,
+   "vorsprung": -0.0001,
+   "standardfehler": 0.00009,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00027,
+     "z": -1.6
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.00007,
+     "z": 0.62
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00025,
+     "z": -1.41
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 118,
+   "schluessel": "alle|merkmalsgruppe|tempo|staerke|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "serie",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": 0.59,
+   "huerde": 3.92,
+   "vorsprung": 0.0001,
+   "standardfehler": 0.00018,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00052,
+     "z": -1.41
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.00018,
+     "z": 0.74
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.0005,
+     "z": 1.42
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 119,
+   "schluessel": "alle|merkmalsgruppe|serie|staerke|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "last",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -0.64,
+   "huerde": 3.92,
+   "vorsprung": -0.00007,
+   "standardfehler": 0.00012,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00033,
+     "z": -1.31
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.00001,
+     "z": 0.05
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0,
+     "z": 0.01
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 120,
+   "schluessel": "alle|merkmalsgruppe|last|staerke|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "angriff",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -0.76,
+   "huerde": 3.92,
+   "vorsprung": -0.00015,
+   "standardfehler": 0.00019,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00029,
+     "z": -0.75
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00042,
+     "z": -1.5
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00043,
+     "z": 1.13
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 121,
+   "schluessel": "alle|merkmalsgruppe|angriff|staerke|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "duell",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": 0.84,
+   "huerde": 3.92,
+   "vorsprung": 0.00011,
+   "standardfehler": 0.00013,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00029,
+     "z": 0.95
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.00003,
+     "z": 0.15
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00009,
+     "z": 0.46
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 122,
+   "schluessel": "alle|merkmalsgruppe|duell|staerke|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "kalender",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -2.06,
+   "huerde": 3.92,
+   "vorsprung": -0.00024,
+   "standardfehler": 0.00011,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.0005,
+     "z": -2.49
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00006,
+     "z": -0.35
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00031,
+     "z": -1.48
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 123,
+   "schluessel": "alle|merkmalsgruppe|kalender|staerke|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "termin",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -1.07,
+   "huerde": 3.92,
+   "vorsprung": -0.00039,
+   "standardfehler": 0.00036,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00083,
+     "z": -1.25
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00024,
+     "z": -0.44
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00026,
+     "z": -0.39
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 124,
+   "schluessel": "alle|merkmalsgruppe|termin|staerke|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "motiv",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": 2.46,
+   "huerde": 3.92,
+   "vorsprung": 0.00077,
+   "standardfehler": 0.00031,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00119,
+     "z": 1.75
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.00037,
+     "z": 0.91
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.0011,
+     "z": 1.7
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 125,
+   "schluessel": "alle|merkmalsgruppe|motiv|staerke|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "reise",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": 0.31,
+   "huerde": 3.92,
+   "vorsprung": 0.00005,
+   "standardfehler": 0.00018,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00016,
+     "z": 0.48
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00003,
+     "z": -0.1
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.0001,
+     "z": 0.34
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 126,
+   "schluessel": "alle|merkmalsgruppe|reise|staerke|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "wetter",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -0.64,
+   "huerde": 3.92,
+   "vorsprung": -0.00005,
+   "standardfehler": 0.00007,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00001,
+     "z": 0.06
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00004,
+     "z": -0.48
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.0001,
+     "z": -0.62
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 127,
+   "schluessel": "alle|merkmalsgruppe|wetter|staerke|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "pokal",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -2.06,
+   "huerde": 3.92,
+   "vorsprung": -0.00061,
+   "standardfehler": 0.0003,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00006,
+     "z": 0.26
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.0002,
+     "z": -0.49
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.0019,
+     "z": -2.46
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 128,
+   "schluessel": "alle|merkmalsgruppe|pokal|staerke|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "trainer",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -0.97,
+   "huerde": 3.92,
+   "vorsprung": -0.00026,
+   "standardfehler": 0.00026,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00049,
+     "z": 1.06
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00028,
+     "z": -0.74
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00085,
+     "z": -1.59
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 129,
+   "schluessel": "alle|merkmalsgruppe|trainer|staerke|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "nachrichten",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": 0,
+   "huerde": 3.92,
+   "vorsprung": 0,
+   "standardfehler": 0,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0,
+     "z": 0
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0,
+     "z": 0
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 130,
+   "schluessel": "alle|merkmalsgruppe|nachrichten|staerke|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "mitte",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -0.03,
+   "huerde": 3.92,
+   "vorsprung": -0.00001,
+   "standardfehler": 0.00022,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00017,
+     "z": -0.37
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00035,
+     "z": -1.08
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00071,
+     "z": 1.76
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 131,
+   "schluessel": "alle|merkmalsgruppe|mitte|staerke|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "merkmalsgruppe",
+   "name": "pi",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": 1.67,
+   "huerde": 3.92,
+   "vorsprung": 0.00058,
+   "standardfehler": 0.00034,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0,
+     "z": 0
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": 0.00055,
+     "z": 1.16
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": 0.00111,
+     "z": 1.8
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 132,
+   "schluessel": "alle|merkmalsgruppe|pi|staerke|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "netz",
+   "name": "NL-alle",
+   "zu": [],
+   "pruefart": "einzeln",
+   "z": -1.2,
+   "huerde": 3.92,
+   "vorsprung": -0.00092,
+   "standardfehler": 0.00077,
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 133,
+   "schluessel": "alle|netz|NL-alle||einzeln|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "champion",
+   "name": "bleibt",
+   "zu": [
+    "staerke"
+   ],
+   "z": 0,
+   "huerde": 3.92,
+   "vorsprung": 0,
+   "entscheidung": "abgelehnt",
+   "grund": "Wahl unveraendert",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 134,
+   "schluessel": "alle|champion|bleibt|staerke||64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "form",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 0,
+   "huerde": 3.92,
+   "vorsprung": 0,
+   "standardfehler": 0.00036,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00008,
+     "z": 0.11
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00007,
+     "z": -0.09
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 135,
+   "schluessel": "mitAufstellung|merkmalsgruppe|form||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "ort",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -1.68,
+   "huerde": 3.92,
+   "vorsprung": -0.00031,
+   "standardfehler": 0.00018,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00067,
+     "z": -1.66
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00028,
+     "z": -0.72
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 136,
+   "schluessel": "mitAufstellung|merkmalsgruppe|ort||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "ruhe",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 0.1,
+   "huerde": 3.92,
+   "vorsprung": 0.00001,
+   "standardfehler": 0.00006,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00013,
+     "z": 0.8
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.0001,
+     "z": -1.26
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 137,
+   "schluessel": "mitAufstellung|merkmalsgruppe|ruhe||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "saison",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 0.39,
+   "huerde": 3.92,
+   "vorsprung": 0.00004,
+   "standardfehler": 0.00011,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00006,
+     "z": -0.3
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00017,
+     "z": 0.66
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 138,
+   "schluessel": "mitAufstellung|merkmalsgruppe|saison||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "staerke",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 5.11,
+   "huerde": 3.92,
+   "vorsprung": 0.00299,
+   "standardfehler": 0.00059,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00212,
+     "z": 2.26
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.0014,
+     "z": 1.76
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00545,
+     "z": 4.35
+    }
+   ],
+   "entscheidung": "angenommen",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 139,
+   "schluessel": "mitAufstellung|merkmalsgruppe|staerke||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "tempo",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 1.66,
+   "huerde": 3.92,
+   "vorsprung": 0.00068,
+   "standardfehler": 0.00041,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00076,
+     "z": -1.21
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00004,
+     "z": -0.1
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00277,
+     "z": 2.86
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 140,
+   "schluessel": "mitAufstellung|merkmalsgruppe|tempo||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "serie",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 0.24,
+   "huerde": 3.92,
+   "vorsprung": 0.00004,
+   "standardfehler": 0.00017,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00038,
+     "z": -1.21
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00047,
+     "z": 1.18
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 141,
+   "schluessel": "mitAufstellung|merkmalsgruppe|serie||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "last",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -0.1,
+   "huerde": 3.92,
+   "vorsprung": -0.00004,
+   "standardfehler": 0.00041,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00185,
+     "z": -2.78
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00019,
+     "z": 0.29
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00145,
+     "z": 1.88
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 142,
+   "schluessel": "mitAufstellung|merkmalsgruppe|last||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "angriff",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 2.12,
+   "huerde": 3.92,
+   "vorsprung": 0.00082,
+   "standardfehler": 0.00039,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00003,
+     "z": -0.04
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00064,
+     "z": -0.95
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00312,
+     "z": 4.99
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 143,
+   "schluessel": "mitAufstellung|merkmalsgruppe|angriff||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "duell",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 3,
+   "huerde": 3.92,
+   "vorsprung": 0.00108,
+   "standardfehler": 0.00036,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00037,
+     "z": -0.65
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.0006,
+     "z": 1.19
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00296,
+     "z": 3.82
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 144,
+   "schluessel": "mitAufstellung|merkmalsgruppe|duell||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "kalender",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 0.36,
+   "huerde": 3.92,
+   "vorsprung": 0.00011,
+   "standardfehler": 0.00031,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00093,
+     "z": -1.94
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00013,
+     "z": -0.32
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00135,
+     "z": 1.96
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 145,
+   "schluessel": "mitAufstellung|merkmalsgruppe|kalender||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "termin",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -0.71,
+   "huerde": 3.92,
+   "vorsprung": -0.00026,
+   "standardfehler": 0.00037,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00169,
+     "z": -2.47
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00081,
+     "z": 0.94
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 146,
+   "schluessel": "mitAufstellung|merkmalsgruppe|termin||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "motiv",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 2.08,
+   "huerde": 3.92,
+   "vorsprung": 0.00126,
+   "standardfehler": 0.00061,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00045,
+     "z": -0.59
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00143,
+     "z": -1.6
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00562,
+     "z": 4.16
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 147,
+   "schluessel": "mitAufstellung|merkmalsgruppe|motiv||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "reise",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 3.42,
+   "huerde": 3.92,
+   "vorsprung": 0.00071,
+   "standardfehler": 0.00021,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00005,
+     "z": 0.25
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00024,
+     "z": -1.41
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00231,
+     "z": 4.17
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 148,
+   "schluessel": "mitAufstellung|merkmalsgruppe|reise||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "wetter",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 0.74,
+   "huerde": 3.92,
+   "vorsprung": 0.0002,
+   "standardfehler": 0.00026,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.0009,
+     "z": -2.03
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00011,
+     "z": -0.27
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00155,
+     "z": 2.96
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 149,
+   "schluessel": "mitAufstellung|merkmalsgruppe|wetter||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "pokal",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 0.44,
+   "huerde": 3.92,
+   "vorsprung": 0.00019,
+   "standardfehler": 0.00043,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00037,
+     "z": -0.68
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00006,
+     "z": -0.07
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00098,
+     "z": 1.29
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 150,
+   "schluessel": "mitAufstellung|merkmalsgruppe|pokal||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "trainer",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 1.77,
+   "huerde": 3.92,
+   "vorsprung": 0.00077,
+   "standardfehler": 0.00044,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00045,
+     "z": 0.68
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00021,
+     "z": 0.27
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00164,
+     "z": 2.05
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 151,
+   "schluessel": "mitAufstellung|merkmalsgruppe|trainer||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "nachrichten",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -1.32,
+   "huerde": 3.92,
+   "vorsprung": -0.00043,
+   "standardfehler": 0.00032,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00133,
+     "z": -1.32
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0,
+     "z": 0
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 152,
+   "schluessel": "mitAufstellung|merkmalsgruppe|nachrichten||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "mitte",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": -0.05,
+   "huerde": 3.92,
+   "vorsprung": -0.00001,
+   "standardfehler": 0.00028,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00013,
+     "z": -0.21
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00008,
+     "z": 0.14
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 153,
+   "schluessel": "mitAufstellung|merkmalsgruppe|mitte||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "pi",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 1.51,
+   "huerde": 3.92,
+   "vorsprung": 0.00033,
+   "standardfehler": 0.00022,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00035,
+     "z": 0.76
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00063,
+     "z": 1.36
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 154,
+   "schluessel": "mitAufstellung|merkmalsgruppe|pi||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "aufst",
+   "zu": [],
+   "pruefart": "walk-forward",
+   "z": 6.1,
+   "huerde": 3.92,
+   "vorsprung": 0.00824,
+   "standardfehler": 0.00135,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00459,
+     "z": 2.01
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00845,
+     "z": 3.42
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.0115,
+     "z": 5.16
+    }
+   ],
+   "entscheidung": "angenommen",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 155,
+   "schluessel": "mitAufstellung|merkmalsgruppe|aufst||walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "form",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": 1.46,
+   "huerde": 3.92,
+   "vorsprung": 0.00061,
+   "standardfehler": 0.00042,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00055,
+     "z": 0.88
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00019,
+     "z": -0.39
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00148,
+     "z": 1.51
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 156,
+   "schluessel": "mitAufstellung|merkmalsgruppe|form|aufst|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "ort",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": 2.5,
+   "huerde": 3.92,
+   "vorsprung": 0.00078,
+   "standardfehler": 0.00031,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00112,
+     "z": 2.72
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00011,
+     "z": 0.89
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00114,
+     "z": 1.38
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 157,
+   "schluessel": "mitAufstellung|merkmalsgruppe|ort|aufst|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "ruhe",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -0.13,
+   "huerde": 3.92,
+   "vorsprung": -0.00001,
+   "standardfehler": 0.00008,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00007,
+     "z": -0.55
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00011,
+     "z": -1.35
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00014,
+     "z": 0.75
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 158,
+   "schluessel": "mitAufstellung|merkmalsgruppe|ruhe|aufst|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "saison",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": 1.99,
+   "huerde": 3.92,
+   "vorsprung": 0.00074,
+   "standardfehler": 0.00037,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00109,
+     "z": 2.4
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00003,
+     "z": 0.07
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00114,
+     "z": 1.2
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 159,
+   "schluessel": "mitAufstellung|merkmalsgruppe|saison|aufst|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "staerke",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -0.45,
+   "huerde": 3.92,
+   "vorsprung": -0.0001,
+   "standardfehler": 0.00022,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00113,
+     "z": 2.6
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00003,
+     "z": 0.79
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": -0.0014,
+     "z": -2.85
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 160,
+   "schluessel": "mitAufstellung|merkmalsgruppe|staerke|aufst|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "tempo",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": 1.02,
+   "huerde": 3.92,
+   "vorsprung": 0.00036,
+   "standardfehler": 0.00036,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00035,
+     "z": 0.59
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00004,
+     "z": -0.11
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00079,
+     "z": 0.99
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 161,
+   "schluessel": "mitAufstellung|merkmalsgruppe|tempo|aufst|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "serie",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": 1.35,
+   "huerde": 3.92,
+   "vorsprung": 0.00044,
+   "standardfehler": 0.00033,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00014,
+     "z": -0.48
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.0006,
+     "z": 1.7
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00083,
+     "z": 0.96
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 162,
+   "schluessel": "mitAufstellung|merkmalsgruppe|serie|aufst|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "last",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -2.06,
+   "huerde": 3.92,
+   "vorsprung": -0.00084,
+   "standardfehler": 0.00041,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00126,
+     "z": -1.76
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00003,
+     "z": 0.04
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": -0.00133,
+     "z": -1.86
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 163,
+   "schluessel": "mitAufstellung|merkmalsgruppe|last|aufst|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "angriff",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": 1.46,
+   "huerde": 3.92,
+   "vorsprung": 0.00049,
+   "standardfehler": 0.00034,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00076,
+     "z": 1.63
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.0006,
+     "z": -2.22
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00135,
+     "z": 1.59
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 164,
+   "schluessel": "mitAufstellung|merkmalsgruppe|angriff|aufst|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "duell",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": 1.55,
+   "huerde": 3.92,
+   "vorsprung": 0.00044,
+   "standardfehler": 0.00028,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0,
+     "z": 0.01
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00006,
+     "z": 0.46
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00124,
+     "z": 1.5
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 165,
+   "schluessel": "mitAufstellung|merkmalsgruppe|duell|aufst|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "kalender",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -1.81,
+   "huerde": 3.92,
+   "vorsprung": -0.00051,
+   "standardfehler": 0.00028,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00108,
+     "z": -2.21
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00002,
+     "z": 0.04
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": -0.0005,
+     "z": -0.92
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 166,
+   "schluessel": "mitAufstellung|merkmalsgruppe|kalender|aufst|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "termin",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -1.83,
+   "huerde": 3.92,
+   "vorsprung": -0.00087,
+   "standardfehler": 0.00047,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00144,
+     "z": -1.71
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.0002,
+     "z": 0.25
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": -0.00142,
+     "z": -1.8
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 167,
+   "schluessel": "mitAufstellung|merkmalsgruppe|termin|aufst|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "motiv",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": 1.8,
+   "huerde": 3.92,
+   "vorsprung": 0.00108,
+   "standardfehler": 0.0006,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00188,
+     "z": 1.83
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00147,
+     "z": -1.65
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00293,
+     "z": 2.5
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 168,
+   "schluessel": "mitAufstellung|merkmalsgruppe|motiv|aufst|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "reise",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -0.44,
+   "huerde": 3.92,
+   "vorsprung": -0.00004,
+   "standardfehler": 0.00009,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00007,
+     "z": 0.35
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00023,
+     "z": -1.33
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00004,
+     "z": 0.47
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 169,
+   "schluessel": "mitAufstellung|merkmalsgruppe|reise|aufst|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "wetter",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -0.78,
+   "huerde": 3.92,
+   "vorsprung": -0.00019,
+   "standardfehler": 0.00024,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00025,
+     "z": 0.65
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00003,
+     "z": -0.08
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": -0.00077,
+     "z": -1.67
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 170,
+   "schluessel": "mitAufstellung|merkmalsgruppe|wetter|aufst|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "pokal",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -3.27,
+   "huerde": 3.92,
+   "vorsprung": -0.00163,
+   "standardfehler": 0.0005,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00013,
+     "z": -0.48
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00165,
+     "z": -1.81
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": -0.00305,
+     "z": -2.71
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 171,
+   "schluessel": "mitAufstellung|merkmalsgruppe|pokal|aufst|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "trainer",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": 0.23,
+   "huerde": 3.92,
+   "vorsprung": 0.00009,
+   "standardfehler": 0.00038,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00001,
+     "z": -0.04
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": -0.00047,
+     "z": -1.13
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0.00075,
+     "z": 0.77
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 172,
+   "schluessel": "mitAufstellung|merkmalsgruppe|trainer|aufst|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "nachrichten",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -2.11,
+   "huerde": 3.92,
+   "vorsprung": -0.00155,
+   "standardfehler": 0.00073,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": -0.00485,
+     "z": -2.12
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0,
+     "z": 0
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": 0,
+     "z": 0
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 173,
+   "schluessel": "mitAufstellung|merkmalsgruppe|nachrichten|aufst|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "mitte",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -0.75,
+   "huerde": 3.92,
+   "vorsprung": -0.00026,
+   "standardfehler": 0.00034,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00061,
+     "z": 1.1
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00039,
+     "z": 1.45
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": -0.00173,
+     "z": -2.14
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 174,
+   "schluessel": "mitAufstellung|merkmalsgruppe|mitte|aufst|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "merkmalsgruppe",
+   "name": "pi",
+   "zu": [
+    "aufst"
+   ],
+   "pruefart": "walk-forward",
+   "z": -1.06,
+   "huerde": 3.92,
+   "vorsprung": -0.00039,
+   "standardfehler": 0.00037,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2056,
+     "vorsprung": 0.00083,
+     "z": 1.5
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 2210,
+     "vorsprung": 0.00054,
+     "z": 0.99
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 2168,
+     "vorsprung": -0.00249,
+     "z": -3.25
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 175,
+   "schluessel": "mitAufstellung|merkmalsgruppe|pi|aufst|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "netz",
+   "name": "NL-mitAufstellung",
+   "zu": [],
+   "pruefart": "einzeln",
+   "z": -1.47,
+   "huerde": 3.92,
+   "vorsprung": -0.00356,
+   "standardfehler": 0.00242,
+   "entscheidung": "abgelehnt",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 176,
+   "schluessel": "mitAufstellung|netz|NL-mitAufstellung||einzeln|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "mitAufstellung",
+   "art": "champion",
+   "name": "bleibt",
+   "zu": [
+    "aufst"
+   ],
+   "z": 0,
+   "huerde": 3.92,
+   "vorsprung": 0,
+   "entscheidung": "abgelehnt",
+   "grund": "Wahl unveraendert",
+   "stand": "2026-08-01",
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "betrachtung": 2,
+   "nr": 177,
+   "schluessel": "mitAufstellung|champion|bleibt|aufst||64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-14",
+   "zuletzt": "2026-12-14",
+   "wiederholt": 0
+  },
+  {
+   "menge": "alle",
+   "art": "hypothese",
+   "name": "hyp_dpo14_dpo14_stufe_2_2_hoechste_remis",
+   "hypothese": "dPo14|dPo14 Stufe 2/2 (hoechste)|Remis",
+   "zu": [
+    "staerke"
+   ],
+   "pruefart": "walk-forward",
+   "z": -3.73,
+   "huerde": 3.48,
+   "vorsprung": -0.0013,
+   "standardfehler": 0.00035,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": -0.00009,
+     "z": -0.73
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.0014,
+     "z": -2.73
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00214,
+     "z": -2.47
+    }
+   ],
+   "entscheidung": "abgelehnt",
+   "text": "In der Lage \"dPo14 Stufe 2/2 (hoechste)\" weicht Remis um -1.956 Prozentpunkte von der Vorhersage ab; dem Modell fehlt dort etwas.",
+   "stand": "2026-12-18",
+   "zBeobachtet": -3.349,
+   "daten": "64897-04e8544b",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "nr": 178,
+   "schluessel": "alle|hypothese|hyp_dpo14_dpo14_stufe_2_2_hoechste_remis|staerke|walk-forward|64897-04e8544b|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "erstAm": "2026-12-18",
+   "zuletzt": "2026-12-18",
+   "wiederholt": 0
   }
  ],
  "zusammenfassung": {
-  "eintraege": 93,
-  "angenommen": 5,
-  "abgelehnt": 87
+  "eintraege": 178,
+  "angenommen": 8,
+  "abgelehnt": 169
  }
 }

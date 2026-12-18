@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "stand": "2026-12-17",
- "gesammelt": 6698,
- "ohneWert": 3188,
+ "stand": "2026-12-18",
+ "gesammelt": 8795,
+ "ohneWert": 3212,
  "monate": [
   {
    "monat": "2010-08",
@@ -11,7 +11,8 @@
    "mitWert": 0,
    "coreSpiele": 190,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2010-09",
@@ -20,7 +21,8 @@
    "mitWert": 0,
    "coreSpiele": 248,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2010-10",
@@ -29,7 +31,8 @@
    "mitWert": 0,
    "coreSpiele": 255,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2010-11",
@@ -38,7 +41,8 @@
    "mitWert": 0,
    "coreSpiele": 241,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2010-12",
@@ -47,7 +51,8 @@
    "mitWert": 0,
    "coreSpiele": 149,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2011-01",
@@ -56,7 +61,8 @@
    "mitWert": 0,
    "coreSpiele": 269,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2011-02",
@@ -65,7 +71,8 @@
    "mitWert": 0,
    "coreSpiele": 299,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2011-03",
@@ -74,7 +81,8 @@
    "mitWert": 0,
    "coreSpiele": 263,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2011-04",
@@ -83,7 +91,8 @@
    "mitWert": 0,
    "coreSpiele": 336,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2011-05",
@@ -92,7 +101,8 @@
    "mitWert": 0,
    "coreSpiele": 92,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2011-08",
@@ -101,7 +111,8 @@
    "mitWert": 0,
    "coreSpiele": 244,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2011-09",
@@ -110,7 +121,8 @@
    "mitWert": 0,
    "coreSpiele": 226,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2011-10",
@@ -119,7 +131,8 @@
    "mitWert": 0,
    "coreSpiele": 276,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2011-11",
@@ -128,7 +141,8 @@
    "mitWert": 0,
    "coreSpiele": 188,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2011-12",
@@ -137,7 +151,8 @@
    "mitWert": 0,
    "coreSpiele": 242,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2012-01",
@@ -146,7 +161,8 @@
    "mitWert": 0,
    "coreSpiele": 216,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2012-02",
@@ -155,7 +171,8 @@
    "mitWert": 0,
    "coreSpiele": 232,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2012-03",
@@ -164,7 +181,8 @@
    "mitWert": 0,
    "coreSpiele": 364,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2012-04",
@@ -173,7 +191,8 @@
    "mitWert": 0,
    "coreSpiele": 297,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2012-05",
@@ -182,7 +201,8 @@
    "mitWert": 0,
    "coreSpiele": 57,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2012-08",
@@ -191,7 +211,8 @@
    "mitWert": 0,
    "coreSpiele": 208,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2012-09",
@@ -200,7 +221,8 @@
    "mitWert": 0,
    "coreSpiele": 420,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2012-10",
@@ -209,7 +231,8 @@
    "mitWert": 0,
    "coreSpiele": 365,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2012-11",
@@ -218,7 +241,8 @@
    "mitWert": 0,
    "coreSpiele": 422,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2012-12",
@@ -227,7 +251,8 @@
    "mitWert": 0,
    "coreSpiele": 364,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2013-01",
@@ -236,7 +261,8 @@
    "mitWert": 0,
    "coreSpiele": 289,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2013-02",
@@ -245,7 +271,8 @@
    "mitWert": 0,
    "coreSpiele": 384,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2013-03",
@@ -254,7 +281,8 @@
    "mitWert": 0,
    "coreSpiele": 407,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2013-04",
@@ -263,7 +291,8 @@
    "mitWert": 0,
    "coreSpiele": 416,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2013-05",
@@ -272,7 +301,8 @@
    "mitWert": 0,
    "coreSpiele": 183,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2013-06",
@@ -281,7 +311,8 @@
    "mitWert": 0,
    "coreSpiele": 32,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2013-07",
@@ -290,7 +321,8 @@
    "mitWert": 0,
    "coreSpiele": 18,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2013-08",
@@ -299,7 +331,8 @@
    "mitWert": 0,
    "coreSpiele": 355,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2013-09",
@@ -308,7 +341,8 @@
    "mitWert": 0,
    "coreSpiele": 436,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2013-10",
@@ -317,7 +351,8 @@
    "mitWert": 0,
    "coreSpiele": 417,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2013-11",
@@ -326,7 +361,8 @@
    "mitWert": 0,
    "coreSpiele": 439,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2013-12",
@@ -335,7 +371,8 @@
    "mitWert": 0,
    "coreSpiele": 452,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2014-01",
@@ -344,7 +381,8 @@
    "mitWert": 0,
    "coreSpiele": 344,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2014-02",
@@ -353,7 +391,8 @@
    "mitWert": 0,
    "coreSpiele": 438,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2014-03",
@@ -362,7 +401,8 @@
    "mitWert": 0,
    "coreSpiele": 655,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2014-04",
@@ -371,7 +411,8 @@
    "mitWert": 0,
    "coreSpiele": 490,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2014-05",
@@ -380,7 +421,8 @@
    "mitWert": 0,
    "coreSpiele": 277,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2014-06",
@@ -389,7 +431,8 @@
    "mitWert": 0,
    "coreSpiele": 11,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2014-07",
@@ -398,7 +441,8 @@
    "mitWert": 0,
    "coreSpiele": 10,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2014-08",
@@ -407,7 +451,8 @@
    "mitWert": 0,
    "coreSpiele": 473,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2014-09",
@@ -416,7 +461,8 @@
    "mitWert": 0,
    "coreSpiele": 588,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2014-10",
@@ -425,7 +471,8 @@
    "mitWert": 0,
    "coreSpiele": 530,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2014-11",
@@ -434,7 +481,8 @@
    "mitWert": 0,
    "coreSpiele": 555,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2014-12",
@@ -443,7 +491,8 @@
    "mitWert": 0,
    "coreSpiele": 530,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2015-01",
@@ -452,7 +501,8 @@
    "mitWert": 0,
    "coreSpiele": 451,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2015-02",
@@ -461,7 +511,8 @@
    "mitWert": 0,
    "coreSpiele": 603,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2015-03",
@@ -470,7 +521,8 @@
    "mitWert": 0,
    "coreSpiele": 573,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2015-04",
@@ -479,7 +531,8 @@
    "mitWert": 0,
    "coreSpiele": 679,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2015-05",
@@ -488,7 +541,8 @@
    "mitWert": 0,
    "coreSpiele": 469,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2015-06",
@@ -497,7 +551,8 @@
    "mitWert": 0,
    "coreSpiele": 11,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2015-07",
@@ -506,7 +561,8 @@
    "mitWert": 0,
    "coreSpiele": 32,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2015-08",
@@ -515,7 +571,8 @@
    "mitWert": 0,
    "coreSpiele": 471,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2015-09",
@@ -524,7 +581,8 @@
    "mitWert": 0,
    "coreSpiele": 579,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2015-10",
@@ -533,7 +591,8 @@
    "mitWert": 0,
    "coreSpiele": 608,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2015-11",
@@ -542,7 +601,8 @@
    "mitWert": 0,
    "coreSpiele": 501,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2015-12",
@@ -551,7 +611,8 @@
    "mitWert": 0,
    "coreSpiele": 526,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2016-01",
@@ -560,7 +621,8 @@
    "mitWert": 0,
    "coreSpiele": 503,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2016-02",
@@ -569,7 +631,8 @@
    "mitWert": 0,
    "coreSpiele": 608,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2016-03",
@@ -578,7 +641,8 @@
    "mitWert": 0,
    "coreSpiele": 576,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2016-04",
@@ -587,7 +651,8 @@
    "mitWert": 0,
    "coreSpiele": 738,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2016-05",
@@ -596,7 +661,8 @@
    "mitWert": 0,
    "coreSpiele": 319,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2016-06",
@@ -605,7 +671,8 @@
    "mitWert": 0,
    "coreSpiele": 11,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2016-07",
@@ -614,7 +681,8 @@
    "mitWert": 0,
    "coreSpiele": 19,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2016-08",
@@ -623,7 +691,8 @@
    "mitWert": 0,
    "coreSpiele": 248,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2016-09",
@@ -632,7 +701,8 @@
    "mitWert": 0,
    "coreSpiele": 431,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2016-10",
@@ -641,7 +711,8 @@
    "mitWert": 0,
    "coreSpiele": 425,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2016-11",
@@ -650,7 +721,8 @@
    "mitWert": 0,
    "coreSpiele": 340,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2016-12",
@@ -659,7 +731,8 @@
    "mitWert": 0,
    "coreSpiele": 366,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2017-01",
@@ -668,7 +741,8 @@
    "mitWert": 0,
    "coreSpiele": 280,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2017-02",
@@ -677,7 +751,8 @@
    "mitWert": 0,
    "coreSpiele": 427,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2017-03",
@@ -686,7 +761,8 @@
    "mitWert": 0,
    "coreSpiele": 365,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2017-04",
@@ -695,7 +771,8 @@
    "mitWert": 0,
    "coreSpiele": 556,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2017-05",
@@ -704,7 +781,8 @@
    "mitWert": 0,
    "coreSpiele": 337,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2017-06",
@@ -713,7 +791,8 @@
    "mitWert": 0,
    "coreSpiele": 22,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2017-07",
@@ -722,7 +801,8 @@
    "mitWert": 0,
    "coreSpiele": 38,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2017-08",
@@ -731,7 +811,8 @@
    "mitWert": 0,
    "coreSpiele": 269,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2017-09",
@@ -740,7 +821,8 @@
    "mitWert": 0,
    "coreSpiele": 449,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2017-10",
@@ -749,7 +831,8 @@
    "mitWert": 0,
    "coreSpiele": 393,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2017-11",
@@ -758,7 +841,8 @@
    "mitWert": 0,
    "coreSpiele": 353,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2017-12",
@@ -767,7 +851,8 @@
    "mitWert": 0,
    "coreSpiele": 406,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2018-01",
@@ -776,7 +861,8 @@
    "mitWert": 0,
    "coreSpiele": 325,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2018-02",
@@ -785,7 +871,8 @@
    "mitWert": 0,
    "coreSpiele": 404,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2018-03",
@@ -794,7 +881,8 @@
    "mitWert": 0,
    "coreSpiele": 396,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2018-04",
@@ -803,7 +891,8 @@
    "mitWert": 0,
    "coreSpiele": 491,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2018-05",
@@ -812,7 +901,8 @@
    "mitWert": 0,
    "coreSpiele": 281,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2018-06",
@@ -821,7 +911,8 @@
    "mitWert": 0,
    "coreSpiele": 11,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2018-07",
@@ -830,7 +921,8 @@
    "mitWert": 0,
    "coreSpiele": 20,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2018-08",
@@ -839,7 +931,8 @@
    "mitWert": 0,
    "coreSpiele": 501,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2018-09",
@@ -848,7 +941,8 @@
    "mitWert": 0,
    "coreSpiele": 678,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2018-10",
@@ -857,7 +951,8 @@
    "mitWert": 0,
    "coreSpiele": 570,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2018-11",
@@ -866,7 +961,8 @@
    "mitWert": 0,
    "coreSpiele": 515,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2018-12",
@@ -875,7 +971,8 @@
    "mitWert": 0,
    "coreSpiele": 708,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2019-01",
@@ -884,7 +981,8 @@
    "mitWert": 0,
    "coreSpiele": 488,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2019-02",
@@ -893,7 +991,8 @@
    "mitWert": 0,
    "coreSpiele": 641,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2019-03",
@@ -902,7 +1001,8 @@
    "mitWert": 0,
    "coreSpiele": 676,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2019-04",
@@ -911,7 +1011,8 @@
    "mitWert": 0,
    "coreSpiele": 747,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2019-05",
@@ -920,7 +1021,8 @@
    "mitWert": 0,
    "coreSpiele": 399,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2019-06",
@@ -929,7 +1031,8 @@
    "mitWert": 0,
    "coreSpiele": 21,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2019-07",
@@ -938,7 +1041,8 @@
    "mitWert": 0,
    "coreSpiele": 126,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2019-08",
@@ -947,7 +1051,8 @@
    "mitWert": 0,
    "coreSpiele": 575,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2019-09",
@@ -956,7 +1061,8 @@
    "mitWert": 0,
    "coreSpiele": 608,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2019-10",
@@ -965,7 +1071,8 @@
    "mitWert": 0,
    "coreSpiele": 559,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2019-11",
@@ -974,7 +1081,8 @@
    "mitWert": 0,
    "coreSpiele": 550,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2019-12",
@@ -983,7 +1091,8 @@
    "mitWert": 0,
    "coreSpiele": 641,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2020-01",
@@ -992,7 +1101,8 @@
    "mitWert": 0,
    "coreSpiele": 506,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2020-02",
@@ -1001,7 +1111,8 @@
    "mitWert": 0,
    "coreSpiele": 747,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2020-03",
@@ -1010,7 +1121,8 @@
    "mitWert": 0,
    "coreSpiele": 208,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2020-05",
@@ -1019,7 +1131,8 @@
    "mitWert": 0,
    "coreSpiele": 78,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2020-06",
@@ -1028,7 +1141,8 @@
    "mitWert": 0,
    "coreSpiele": 443,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2020-07",
@@ -1037,7 +1151,8 @@
    "mitWert": 0,
    "coreSpiele": 411,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2020-08",
@@ -1046,7 +1161,8 @@
    "mitWert": 0,
    "coreSpiele": 47,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2020-09",
@@ -1055,7 +1171,8 @@
    "mitWert": 0,
    "coreSpiele": 386,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2020-10",
@@ -1064,7 +1181,8 @@
    "mitWert": 0,
    "coreSpiele": 692,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2020-11",
@@ -1073,7 +1191,8 @@
    "mitWert": 0,
    "coreSpiele": 595,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2020-12",
@@ -1082,7 +1201,8 @@
    "mitWert": 0,
    "coreSpiele": 791,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2021-01",
@@ -1091,7 +1211,8 @@
    "mitWert": 0,
    "coreSpiele": 756,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2021-02",
@@ -1100,7 +1221,8 @@
    "mitWert": 0,
    "coreSpiele": 739,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2021-03",
@@ -1109,7 +1231,8 @@
    "mitWert": 0,
    "coreSpiele": 642,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2021-04",
@@ -1118,7 +1241,8 @@
    "mitWert": 0,
    "coreSpiele": 785,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2021-05",
@@ -1127,7 +1251,8 @@
    "mitWert": 0,
    "coreSpiele": 580,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2021-07",
@@ -1136,7 +1261,8 @@
    "mitWert": 0,
    "coreSpiele": 15,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2021-08",
@@ -1145,7 +1271,8 @@
    "mitWert": 0,
    "coreSpiele": 298,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2021-09",
@@ -1154,7 +1281,8 @@
    "mitWert": 0,
    "coreSpiele": 324,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2021-10",
@@ -1163,7 +1291,8 @@
    "mitWert": 0,
    "coreSpiele": 368,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2021-11",
@@ -1172,7 +1301,8 @@
    "mitWert": 0,
    "coreSpiele": 289,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2021-12",
@@ -1181,7 +1311,8 @@
    "mitWert": 0,
    "coreSpiele": 347,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2022-01",
@@ -1190,7 +1321,8 @@
    "mitWert": 0,
    "coreSpiele": 284,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2022-02",
@@ -1199,7 +1331,8 @@
    "mitWert": 0,
    "coreSpiele": 380,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2022-03",
@@ -1208,7 +1341,8 @@
    "mitWert": 0,
    "coreSpiele": 280,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2022-04",
@@ -1217,7 +1351,8 @@
    "mitWert": 0,
    "coreSpiele": 444,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2022-05",
@@ -1226,7 +1361,8 @@
    "mitWert": 0,
    "coreSpiele": 267,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2022-07",
@@ -1235,7 +1371,8 @@
    "mitWert": 0,
    "coreSpiele": 29,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2022-08",
@@ -1244,7 +1381,8 @@
    "mitWert": 0,
    "coreSpiele": 379,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2022-09",
@@ -1253,7 +1391,8 @@
    "mitWert": 0,
    "coreSpiele": 264,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2022-10",
@@ -1262,7 +1401,8 @@
    "mitWert": 0,
    "coreSpiele": 468,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2022-11",
@@ -1271,7 +1411,8 @@
    "mitWert": 0,
    "coreSpiele": 226,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2022-12",
@@ -1280,7 +1421,8 @@
    "mitWert": 0,
    "coreSpiele": 95,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2023-01",
@@ -1289,7 +1431,8 @@
    "mitWert": 0,
    "coreSpiele": 317,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2023-02",
@@ -1298,7 +1441,8 @@
    "mitWert": 0,
    "coreSpiele": 387,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2023-03",
@@ -1307,7 +1451,8 @@
    "mitWert": 0,
    "coreSpiele": 282,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2023-04",
@@ -1316,7 +1461,8 @@
    "mitWert": 0,
    "coreSpiele": 468,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2023-05",
@@ -1325,7 +1471,8 @@
    "mitWert": 0,
    "coreSpiele": 351,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2023-06",
@@ -1334,7 +1481,8 @@
    "mitWert": 0,
    "coreSpiele": 30,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2023-07",
@@ -1343,7 +1491,8 @@
    "mitWert": 0,
    "coreSpiele": 9,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2023-08",
@@ -1352,7 +1501,8 @@
    "mitWert": 0,
    "coreSpiele": 248,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2023-09",
@@ -1361,7 +1511,8 @@
    "mitWert": 0,
    "coreSpiele": 348,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2023-10",
@@ -1370,7 +1521,8 @@
    "mitWert": 0,
    "coreSpiele": 307,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2023-11",
@@ -1379,7 +1531,8 @@
    "mitWert": 0,
    "coreSpiele": 266,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2023-12",
@@ -1388,7 +1541,8 @@
    "mitWert": 0,
    "coreSpiele": 406,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2024-01",
@@ -1397,7 +1551,8 @@
    "mitWert": 0,
    "coreSpiele": 264,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2024-02",
@@ -1406,7 +1561,8 @@
    "mitWert": 0,
    "coreSpiele": 370,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2024-03",
@@ -1415,7 +1571,8 @@
    "mitWert": 0,
    "coreSpiele": 345,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2024-04",
@@ -1424,7 +1581,8 @@
    "mitWert": 0,
    "coreSpiele": 387,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2024-05",
@@ -1433,7 +1591,8 @@
    "mitWert": 0,
    "coreSpiele": 271,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2024-06",
@@ -1442,7 +1601,8 @@
    "mitWert": 0,
    "coreSpiele": 1,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2024-08",
@@ -1451,7 +1611,8 @@
    "mitWert": 0,
    "coreSpiele": 451,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2024-09",
@@ -1460,7 +1621,8 @@
    "mitWert": 0,
    "coreSpiele": 512,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2024-10",
@@ -1469,7 +1631,8 @@
    "mitWert": 0,
    "coreSpiele": 550,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2024-11",
@@ -1478,61 +1641,68 @@
    "mitWert": 0,
    "coreSpiele": 511,
    "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2024-12",
-   "gesammelt": 0,
-   "elfVoll": 0,
-   "mitWert": 0,
+   "gesammelt": 526,
+   "elfVoll": 525,
+   "mitWert": 9,
    "coreSpiele": 630,
-   "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "zugeordnet": 9,
+   "davonVersiegelt": 0,
+   "davonFrei": 9
   },
   {
    "monat": "2025-01",
-   "gesammelt": 0,
-   "elfVoll": 0,
-   "mitWert": 0,
+   "gesammelt": 547,
+   "elfVoll": 547,
+   "mitWert": 334,
    "coreSpiele": 554,
-   "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "zugeordnet": 334,
+   "davonVersiegelt": 0,
+   "davonFrei": 334
   },
   {
    "monat": "2025-02",
-   "gesammelt": 0,
-   "elfVoll": 0,
-   "mitWert": 0,
+   "gesammelt": 591,
+   "elfVoll": 591,
+   "mitWert": 586,
    "coreSpiele": 600,
-   "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "zugeordnet": 586,
+   "davonVersiegelt": 0,
+   "davonFrei": 586
   },
   {
    "monat": "2025-03",
-   "gesammelt": 159,
-   "elfVoll": 159,
-   "mitWert": 0,
+   "gesammelt": 592,
+   "elfVoll": 592,
+   "mitWert": 592,
    "coreSpiele": 599,
-   "zugeordnet": 0,
-   "davonVersiegelt": 0
+   "zugeordnet": 592,
+   "davonVersiegelt": 0,
+   "davonFrei": 592
   },
   {
    "monat": "2025-04",
    "gesammelt": 637,
    "elfVoll": 637,
-   "mitWert": 109,
+   "mitWert": 637,
    "coreSpiele": 645,
-   "zugeordnet": 109,
-   "davonVersiegelt": 0
+   "zugeordnet": 637,
+   "davonVersiegelt": 0,
+   "davonFrei": 637
   },
   {
    "monat": "2025-05",
    "gesammelt": 405,
    "elfVoll": 405,
-   "mitWert": 381,
+   "mitWert": 405,
    "coreSpiele": 410,
-   "zugeordnet": 381,
-   "davonVersiegelt": 0
+   "zugeordnet": 405,
+   "davonVersiegelt": 0,
+   "davonFrei": 405
   },
   {
    "monat": "2025-08",
@@ -1541,7 +1711,8 @@
    "mitWert": 200,
    "coreSpiele": 476,
    "zugeordnet": 200,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2025-09",
@@ -1550,7 +1721,8 @@
    "mitWert": 203,
    "coreSpiele": 468,
    "zugeordnet": 203,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2025-10",
@@ -1559,7 +1731,8 @@
    "mitWert": 231,
    "coreSpiele": 480,
    "zugeordnet": 231,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 1
   },
   {
    "monat": "2025-11",
@@ -1568,7 +1741,8 @@
    "mitWert": 141,
    "coreSpiele": 445,
    "zugeordnet": 141,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 1
   },
   {
    "monat": "2025-12",
@@ -1577,7 +1751,8 @@
    "mitWert": 151,
    "coreSpiele": 437,
    "zugeordnet": 151,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2026-01",
@@ -1586,7 +1761,8 @@
    "mitWert": 37,
    "coreSpiele": 370,
    "zugeordnet": 37,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2026-02",
@@ -1595,7 +1771,8 @@
    "mitWert": 46,
    "coreSpiele": 355,
    "zugeordnet": 46,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2026-03",
@@ -1604,7 +1781,8 @@
    "mitWert": 35,
    "coreSpiele": 293,
    "zugeordnet": 35,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 0
   },
   {
    "monat": "2026-04",
@@ -1613,7 +1791,8 @@
    "mitWert": 139,
    "coreSpiele": 294,
    "zugeordnet": 139,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 139
   },
   {
    "monat": "2026-05",
@@ -1622,7 +1801,8 @@
    "mitWert": 226,
    "coreSpiele": 244,
    "zugeordnet": 226,
-   "davonVersiegelt": 0
+   "davonVersiegelt": 0,
+   "davonFrei": 226
   },
   {
    "monat": "2026-08",
@@ -1631,7 +1811,8 @@
    "mitWert": 169,
    "coreSpiele": 190,
    "zugeordnet": 169,
-   "davonVersiegelt": 169
+   "davonVersiegelt": 169,
+   "davonFrei": 0
   },
   {
    "monat": "2026-09",
@@ -1640,7 +1821,8 @@
    "mitWert": 287,
    "coreSpiele": 302,
    "zugeordnet": 287,
-   "davonVersiegelt": 287
+   "davonVersiegelt": 287,
+   "davonFrei": 0
   },
   {
    "monat": "2026-10",
@@ -1649,7 +1831,8 @@
    "mitWert": 414,
    "coreSpiele": 447,
    "zugeordnet": 414,
-   "davonVersiegelt": 414
+   "davonVersiegelt": 414,
+   "davonFrei": 0
   },
   {
    "monat": "2026-11",
@@ -1658,7 +1841,8 @@
    "mitWert": 410,
    "coreSpiele": 413,
    "zugeordnet": 410,
-   "davonVersiegelt": 410
+   "davonVersiegelt": 410,
+   "davonFrei": 0
   },
   {
    "monat": "2026-12",
@@ -1667,7 +1851,8 @@
    "mitWert": 331,
    "coreSpiele": 265,
    "zugeordnet": 262,
-   "davonVersiegelt": 262
+   "davonVersiegelt": 262,
+   "davonFrei": 0
   }
  ],
  "kommendKeys": [
@@ -1737,12 +1922,12 @@
   "2026-12-20|sevilla|deracingrealsantander"
  ],
  "bericht": {
-  "zugeordnet": 857,
-  "abdeckung": 0.24,
+  "zugeordnet": 2930,
+  "abdeckung": 0.52,
   "kommend": 64,
   "versuche": [],
   "gewaehlt": [],
-  "grund": "sammle noch: 857 Spiele mit Werten (24 % im gesammelten Zeitraum); verlangt 1500 und 60 %"
+  "grund": "sammle noch: 2930 Spiele mit Werten (52 % im gesammelten Zeitraum); verlangt 1500 und 60 %"
  },
- "text": "Bzzoiro-Aufstellungen: sammle noch: 857 Spiele mit Werten (24 % im gesammelten Zeitraum); verlangt 1500 und 60 %."
+ "text": "Bzzoiro-Aufstellungen: sammle noch: 2930 Spiele mit Werten (52 % im gesammelten Zeitraum); verlangt 1500 und 60 %."
 }

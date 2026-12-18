@@ -9,6 +9,15 @@
    "letzte": "2026-05-24",
    "summe": "04e8544b",
    "huerde": 3.47
+  },
+  {
+   "nr": 2,
+   "am": "2026-12-14",
+   "n": 64897,
+   "letzte": "2026-05-24",
+   "summe": "04e8544b",
+   "huerde": 3.92,
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300"
   }
  ]
 }
