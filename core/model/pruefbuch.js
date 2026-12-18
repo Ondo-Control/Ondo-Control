@@ -26,7 +26,7 @@ var ALPHA=0.05;
 var KONZEPT={
   entscheidungen:[
     { art:'merkmalswahl', wo:'lagen_lauf.js', tests:'angemeldet = Zahl der Ideen (ideen.json); gezaehlt werden alle Schritte der Wahl beider Mengen, die Champion-Vergleiche und das nichtlineare Netz; ist die Zahl erreicht, laeuft kein weiterer Test (testFrei)' },
-    { art:'hypothesen', wo:'hypothesen_lauf.js', tests:'Zahl der pruefbaren Hypothesen, je eine Pruefung; bestandene gehen als Erkenntnis in die Tipps (erkenntnisse.json, ausTageslauf)' },
+    { art:'hypothesen', wo:'hypothesen_lauf.js', tests:'Zahl der pruefbaren Hypothesen, je eine Pruefung; bestandene werden Kandidaten (erkenntnisse.json, kandidatenTageslauf), gehen ohne unabhaengige Bestaetigung nicht in die Tipps' },
     { art:'aufnahme:*', wo:'aufnahme.js (Datenaufnahme, Bzzoiro, Wikipedia)', tests:'Zahl der neuen Merkmale der Quelle, je eine Pruefung' },
     { art:'fehlerlogik', wo:'spielfehler_lauf.js', tests:'Bewertungen der Fehler-Logik + Korrektur + Hoechstzahl der Durchgaenge (testsHoechstens)' },
     { art:'uebernahme-erkenntnisse', wo:'erkenntnisse_uebergabe.js', tests:'Zahl der aktiven Erkenntnisse aus dem Lernverlauf (Lagen und Quellen), je ein letzter Beleg an nie gesehenen Monaten' }

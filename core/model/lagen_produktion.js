@@ -18,7 +18,7 @@ function produktion(zeilen, lagen, heute, opt, stichtag, erkenntnisse){
   /* Uebernommene Erkenntnisse (erkenntnisse.json, echtes Pruefbuch) gehen in BEIDE Modelle (alle, mitAufstellung), unabhaengig von der normalen Merkmalswahl:
      Lagen als Merkmal 1/0, selbst entdeckte Quellen als ganze Gruppe. Je Erkenntnis wird festgehalten, ob sie im Modell steht, welches Gewicht sie hat und
      wie der Stoppblock ohne sie aussaehe (uebernahmeNachweis). */
-  var akt=((erkenntnisse&&erkenntnisse.aktiv)||[]), QA=require('./quellenarchiv.js');
+  var akt=((erkenntnisse&&erkenntnisse.aktiv)||[]).filter(function(e){ return e.herkunft!=='tageslauf' && !(e.uebernahme && e.uebernahme.uebernommen===false); }), QA=require('./quellenarchiv.js');   /* W1: nur unabhaengig bestaetigte und uebernommene, nie Kandidaten des Tageslaufs */
   var verbotenD=QA.ausgeschlosseneSpalten(LA.MERKMALE);   /* Zeitpunkt-Treue: eine Lage ueber eine Spalte, die vor dem Spiel unbekannt ist, geht nie in die Tipps */
   akt=akt.filter(function(e){ return !(e.def && verbotenD.indexOf(e.def.dimension)>=0); });
   var defs=akt.filter(function(e){ return (e.art||'lage')!=='quelle'; }).map(function(e){ return e.def; }), ERK=require('./erkenntnisse.js');

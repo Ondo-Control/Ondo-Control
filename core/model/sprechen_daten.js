@@ -31,7 +31,7 @@
       d.besser=d.besser||{};
       d.besser.produktion=q.produktion.mengen.map(function(m){ return { menge:m.menge, gruppen:(m.gruppen||[]).slice(), gewinn:!!m.merkmalsgewinn, grund:m.wirkung&&m.wirkung.grund||null, stoppOhne:m.wirkung&&m.wirkung.stoppOhne, stoppMit:m.wirkung&&m.wirkung.stoppMit }; });
     }
-    /* Unabhaengige Aussage ueber das Lernen: Lernverlauf ueber die Historie (nie gesehene zwoelf Monate je Zyklus) */
+    /* Aussage ueber das Lernen aus der historischen Simulation (je Zyklus zwoelf beim Lernen unbekannte Monate; kein unberuehrter Endtest) */
     if(q.lernverlauf && q.lernverlauf.gesamt && q.lernverlauf.gesamt.neuGegenKalibriert){
       var g=q.lernverlauf.gesamt; d.besser=d.besser||{};
       d.besser.historie={ zyklen:g.zyklen, spiele:g.spiele, gegenKalibriert:g.neuGegenKalibriert, gegenAlt:g.neuGegenAlt, gegenRoh:g.neuGegenRoh, erkenntnisse:(q.lernverlauf.erkenntnisse||[]).filter(function(e){ return !e.verworfen; }).length };

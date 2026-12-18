@@ -22,7 +22,11 @@ function bauen(spiele, heute){
   /* Zeitpunkt-Treue (18.12.2026): Fuer das Spiel selbst zaehlt nur eine VORAB vorausgesagte Elf (so wie sie bei einer Prognose vor dem Spiel bekannt war):
      die aktuelle, wenn sie noch nicht bestaetigt ist, sonst die letzte vorausgesagte aus dem Verlauf. Eine bestaetigte Elf (etwa 1 h vor Anstoss) wird fuer
      das Spiel selbst NICHT benutzt; fuer die Stammspieler-Geschichte der spaeteren Spiele schon (sie lag dann vor). */
-  function vorab(s){ if(s.aufst && s.aufst.status!=='confirmed') return s.aufst; var v=(s.verlauf||[]).filter(function(a){ return a && a.status!=='confirmed'; }); return v.length?v[v.length-1]:null; }
+  /* Zusaetzlich (Zeitpunkt-Treue, Abrufzeit): eine vorausgesagte Elf zaehlt nur, wenn sie STRENG VOR dem Anstoss abgerufen wurde
+     (geholt < anstoss; ohne Anstosszeit: vor Mitternacht UTC des Spieltags). Ein nach dem Anstoss abgerufener Stand kann schon
+     die tatsaechliche Elf enthalten. Unlesbare Zeiten = nicht verwendbar. Staende ohne Abrufzeit (nur alte Testdaten) bleiben zulaessig. */
+  function vorAnstoss(a, s){ if(!a.geholt) return true; var g=Date.parse(a.geholt), z=Date.parse(s.anstoss||(s.datum+'T00:00:00Z')); return isFinite(g) && isFinite(z) && g<z; }
+  function vorab(s){ if(s.aufst && s.aufst.status!=='confirmed' && vorAnstoss(s.aufst, s)) return s.aufst; var v=(s.verlauf||[]).filter(function(a){ return a && a.status!=='confirmed' && vorAnstoss(a, s); }); return v.length?v[v.length-1]:null; }
   function werte(s){
     var sh=stamm(s.hk), sa=stamm(s.gk); if(!sh || !sa) return null;
     var vo=vorab(s); if(!vo) return null; s={ hk:s.hk, gk:s.gk, aufst:vo };

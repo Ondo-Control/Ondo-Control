@@ -56,4 +56,10 @@ u.pruef('Lernen veraendert das alte Lexikon nicht und nimmt keine Fuellwoerter o
 u.pruef('Gegenprobe: ein gelerntes Wort verschiebt nur die gelernte Art, andere Fragen bleiben gleich', S.verstehen('wie sicher ist der tipp', lex).art==='sicherheit');
 var lern=S.lerne(S.neuesLexikon(), 'wie steht es um dich', 'gibtesnicht');
 u.pruef('Gegenprobe: unbekannte Frageart wird nicht gelernt', Object.keys(lern.zusatz).length===0);
+u.block('Ich-Form und ehrliche Bezeichnung der historischen Simulation');
+var dM={ markt:{ spiele:565, coreAllein:1.0, pinnacle:0.969, kombi:0.969 } }, aM=S.antwort('markt', dM);
+u.pruef('Markt-Antwort in Ich-Form, ohne "der Core"', /bin ich schlechter/.test(aM) && /ich allein/.test(aM) && !/der Core|Core allein|liegt er/.test(aM), aM.slice(0,80));
+var dB={ besser:{ produktion:[{ menge:'alle', gruppen:[] }], historie:{ zyklen:9, spiele:37000, gegenKalibriert:{ vorsprung:0.0001, z:0.5 }, gegenAlt:{ vorsprung:0, z:0 }, erkenntnisse:0 } } }, aB=S.antwort('besser', dB);
+u.pruef('Lernverlauf heisst nicht "unabhaengig gemessen" und nennt sich kein unberuehrter Endtest', !/Unabhaengig gemessen/.test(aB) && /kein unberuehrter Endtest/.test(aB) && /^Nein/.test(aB));
+u.pruef('Hilfe-Text in Ich-Form (Markt)', /wie ich gegen den Markt stehe/.test(S.antwort('hilfe', {})));
 process.exit(u.bilanz()?1:0);

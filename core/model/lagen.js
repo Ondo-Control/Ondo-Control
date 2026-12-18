@@ -290,11 +290,12 @@ function anfangsGewichte(namen, M){
   return w;
 }
 function wahrsch(w, v){
-  var K=w.length, l=new Array(K), m=-Infinity, i, k;
-  for(k=0;k<K;k++){ var s=0; for(i=0;i<v.length;i++) s+=w[k][i]*v[i]; l[k]=s; if(s>m) m=s; }
-  var e=l.map(function(s){ return Math.exp(s-m); }), t=0;
+  var K=w.length, e=new Array(K), m=-Infinity, i, k, t=0;
+  for(k=0;k<K;k++){ var s=0, wk=w[k]; for(i=0;i<v.length;i++) s+=wk[i]*v[i]; e[k]=s; if(s>m) m=s; }
+  for(k=0;k<K;k++) e[k]=Math.exp(e[k]-m);
   for(k=0;k<K;k++) t+=e[k];
-  return e.map(function(x){ return x/t; });
+  for(k=0;k<K;k++) e[k]=e[k]/t;
+  return e;
 }
 function verlust(w, daten){
   var s=0; daten.forEach(function(d){ s+=-Math.log(Math.max(1e-12, wahrsch(w,d.v)[d.y])); });
@@ -304,29 +305,52 @@ function verlusteJeSpiel(w, daten){
   return daten.map(function(d){ return -Math.log(Math.max(1e-12, wahrsch(w,d.v)[d.y])); });
 }
 
-/* Eine Trainingsrunde: alle Spiele der Runde tippen (Gewichte eingefroren), daraus lernen
+/* Eine Trainingsrunde (in rechner().runde): alle Lernspiele tippen (Gewichte eingefroren), daraus lernen
    (ein Schritt gegen den Fehler, mit kleiner Gewichtsbremse zum Ausgangsmodell), neuer Lernstand.
-   Die Schrittweite wird je Runde so gewaehlt, dass der Fehler auf den Rundenspielen nicht steigt
-   (halbieren, bis es passt). Rein deterministisch. Rueckgabe: { w, schritt }. */
-function runde(w, daten, opt){
-  var K=w.length, F=daten[0].v.length, g=[], n=daten.length;
-  for(var k0=0;k0<K;k0++) g.push(new Array(F).fill(0));
-  daten.forEach(function(d){
-    var p=wahrsch(w,d.v);
-    for(var k=0;k<K;k++){ var f=p[k]-(d.y===k?1:0); for(var i=0;i<F;i++) g[k][i]+=f*d.v[i]; }
-  });
-  var anker=opt.anker, alt=verlust(w,daten)+bremseKosten(w,anker,opt.bremse), schritt=opt.schritt;
-  for(var versuch=0; versuch<12; versuch++){
-    var neu=[];
-    for(var k1=0;k1<K;k1++) neu.push([]);
-    for(var k=0;k<K;k++) for(var i=0;i<F;i++){
-      var br=opt.bremse*(w[k][i]-anker[k][i]);
-      neu[k][i]=w[k][i]-schritt*(g[k][i]/n+br);
+   Die Schrittweite wird je Runde so gewaehlt, dass der Fehler auf den Lernspielen nicht steigt
+   (halbieren, bis es passt; hoechstens 12 Versuche). Rein deterministisch. */
+/* Rechner fuer eine feste Lernliste: haelt die Wahrscheinlichkeiten P (n x K) des zuletzt angenommenen Lernstands.
+   verlust(w, Ziel) rechnet wie verlust(w, daten) und legt die Wahrscheinlichkeiten in Ziel ab.
+   runde(w, vlAlt, opt) rechnet wie runde(w, daten, opt), mit vlAlt = verlust(w, daten). */
+function rechner(daten, K){
+  var n=daten.length, F=daten[0].v.length;
+  var P=new Float64Array(n*K), Q=new Float64Array(n*K), l=new Float64Array(K);
+  function verl(w, Z){
+    var s=0, k, i, K2=w.length;
+    for(var j=0;j<n;j++){
+      var v=daten[j].v, m=-Infinity, o=j*K2;
+      for(k=0;k<K2;k++){ var wk=w[k], t0=0; for(i=0;i<v.length;i++) t0+=wk[i]*v[i]; l[k]=t0; if(t0>m) m=t0; }
+      var t=0; for(k=0;k<K2;k++){ l[k]=Math.exp(l[k]-m); }
+      for(k=0;k<K2;k++) t+=l[k];
+      for(k=0;k<K2;k++) Z[o+k]=l[k]/t;
+      s+=-Math.log(Math.max(1e-12, Z[o+daten[j].y]));
     }
-    if(verlust(neu,daten)+bremseKosten(neu,anker,opt.bremse) <= alt) return { w:neu, schritt:schritt*1.5 };
-    schritt/=2;
+    return s/n;
   }
-  return { w:w, schritt:opt.schritt };
+  var api={ P:P, verlust:verl };
+  api.runde=function(w, vlAlt, opt){
+    var K2=w.length, g=[], k, i;
+    if(K2!==K) throw new Error('rechner: Klassenzahl passt nicht');
+    for(k=0;k<K2;k++) g.push(new Array(F).fill(0));
+    for(var j=0;j<n;j++){
+      var d=daten[j], o=j*K2;
+      for(k=0;k<K2;k++){ var f=P[o+k]-(d.y===k?1:0), gk=g[k]; for(i=0;i<F;i++) gk[i]+=f*d.v[i]; }
+    }
+    var anker=opt.anker, alt=vlAlt+bremseKosten(w,anker,opt.bremse), schritt=opt.schritt;
+    for(var versuch=0; versuch<12; versuch++){
+      var neu=[];
+      for(var k1=0;k1<K2;k1++) neu.push([]);
+      for(k=0;k<K2;k++) for(i=0;i<F;i++){
+        var br=opt.bremse*(w[k][i]-anker[k][i]);
+        neu[k][i]=w[k][i]-schritt*(g[k][i]/n+br);
+      }
+      var vn=verl(neu, Q);
+      if(vn+bremseKosten(neu,anker,opt.bremse) <= alt){ var tmp=P; P=Q; Q=tmp; api.P=P; return { w:neu, schritt:schritt*1.5, vl:vn }; }
+      schritt/=2;
+    }
+    return { w:w, schritt:opt.schritt, vl:vlAlt };
+  };
+  return api;
 }
 function bremseKosten(w, anker, b){
   var s=0; for(var k=0;k<w.length;k++) for(var i=0;i<w[k].length;i++) s+=Math.pow(w[k][i]-anker[k][i],2);
@@ -353,12 +377,18 @@ function trainieren(lernen, pruefen, gruppen, opt){
   var dl=lernen.map(function(z){ return { v:vektor(z.x,namen,st), y:z.y }; });
   var dp=pruefen.map(function(z){ return { v:vektor(z.x,namen,st), y:z.y }; });
   var w=anfangsGewichte(namen, M), anker=anfangsGewichte(namen, M), versionen=[], beste=null, ohneBesserung=0, schritt=opt.lernrate;
+  /* Rechengleich schneller (gleiche Rechenschritte in gleicher Reihenfolge wie verlust()/runde(), nur ohne
+     doppelte Durchlaeufe): Die Wahrscheinlichkeiten der Lernspiele unter dem aktuellen Lernstand werden einmal
+     berechnet und fuer Verlust und Lernschritt benutzt; der Verlust des angenommenen Schritts ist der Lernverlust
+     der naechsten Runde. Gegenprobe: tests/t111_training_rechengleich.js vergleicht mit dem langsamen Weg. */
+  var R=rechner(dl, w.length), vl=R.verlust(w, R.P), RP=dp.length?rechner(dp, w.length):null, PP=RP?new Float64Array(dp.length*w.length):null;
   for(var r=0;r<=opt.maxRunden;r++){
-    var vl=verlust(w,dl), vp=verlust(w,dp);
+    var vp=RP?RP.verlust(w,PP):verlust(w,dp);
     versionen.push({ runde:r, lernstand:'L'+r, verlustLernen:vl, verlustPruefen:vp, pruefsumme:pruefsumme(w) });
     if(!beste || vp<beste.vp-1e-7){ beste={ vp:vp, vl:vl, runde:r, w:w.map(function(x){return x.slice();}) }; ohneBesserung=0; }
     else if(++ohneBesserung>=opt.geduld && r>=(opt.minRunden||0)) break;   /* minRunden: Geduld zaehlt erst danach (wahlweise) */
-    var rr=runde(w, dl, { schritt:schritt, bremse:opt.bremse, anker:anker }); w=rr.w; schritt=rr.schritt;
+    if(r===opt.maxRunden) break;            /* der Schritt nach der letzten Runde wird nie benutzt */
+    var rr=R.runde(w, vl, { schritt:schritt, bremse:opt.bremse, anker:anker }); w=rr.w; schritt=rr.schritt; vl=rr.vl;
   }
   return { gruppen:gruppen, namen:namen, standardisierung:st, gewichte:beste.w, runde:beste.runde,
            verlustLernen:beste.vl, verlustPruefen:beste.vp, versionen:versionen, pruefsumme:pruefsumme(beste.w) };

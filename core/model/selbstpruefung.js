@@ -22,8 +22,14 @@ function pruefen(d){
   }
   /* Uebernahme (Korrektur 18.12.2026): jede uebernommene Erkenntnis - Lage UND Quelle - steht in JEDEM Produktionsmodell mit eigenem, von null verschiedenem Gewicht
      (uebernahmeNachweis, unabhaengig von der normalen Merkmalswahl) und veraendert die gespeicherten Tipps nachweislich (erkenntnisseImTipp). */
+  /* W1: Kandidaten des Tageslaufs (Bildung und Auswahl auf denselben Spielen, keine unabhaengige Bestaetigung) stehen weder in aktiv noch in einem Produktionsmodell */
+  if(erk){
+    var kand=(erk.kandidatenTageslauf||[]).concat((erk.aktiv||[]).filter(function(e){ return e.herkunft==='tageslauf'; })), kandNamen=kand.map(function(e){ return e.def&&e.def.name; });
+    var imModell=pr?(pr.mengen||[]).filter(function(m){ return (m.namen||[]).some(function(n){ return kandNamen.indexOf(n)>=0; }); }).map(function(m){ return m.menge; }):[];
+    p('uebernahme', 'Kein unbestaetigter Kandidat des Tageslaufs in aktiv oder in einem Produktionsmodell', !(erk.aktiv||[]).some(function(e){ return e.herkunft==='tageslauf'; }) && !imModell.length, kand.length+' Kandidat(en)'+(imModell.length?', im Modell: '+imModell.join(','):''));
+  }
   if(erk && pr){
-    var akt=(erk.aktiv||[]).filter(function(e){ return !(e.art==='quelle' && require('./quellenarchiv.js').NICHT_VORAB[e.gruppe]); });
+    var akt=(erk.aktiv||[]).filter(function(e){ return e.herkunft!=='tageslauf' && !(e.art==='quelle' && require('./quellenarchiv.js').NICHT_VORAB[e.gruppe]); });
     (pr.mengen||[]).forEach(function(m){
       akt.forEach(function(e){
         var nw=(m.uebernahmeNachweis||[]).filter(function(n){ return n.erkenntnis===e.def.id; })[0];

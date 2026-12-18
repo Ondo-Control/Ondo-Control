@@ -52,6 +52,13 @@ u.pruef('Erste 5 Spiele ohne Wert (zu wenige Vorspiele), danach Werte', !bau.jeS
 u.pruef('Drei Stammspieler fehlen bei a: stamm -3, gemeldete Ausfaelle -> fehlt 2', bau.jeSpiel['2020-01-20|a|b'].dq_bsd_stamm===-3 && bau.jeSpiel['2020-01-20|a|b'].dq_bsd_fehlt===2);
 u.pruef('Kommendes Spiel mit vorausgesagter Elf: Wert je Spiel, ohne Meldung fehlt = 0', bau.kommend['2030-01-01|a|b'] && bau.kommend['2030-01-01|a|b'].dq_bsd_stamm===1 && bau.kommend['2030-01-01|a|b'].dq_bsd_fehlt===0);
 u.pruef('Zeitpunkt-Treue: nur bestaetigte Elf ohne vorab vorausgesagte -> kein Wert fuer das Spiel selbst (Gegenprobe)', !bau.jeSpiel['2020-01-25|a|b']);
+var spZ=sp2.slice(0,6), aZ={ status:'predicted', elf_h:elf(tA,3), elf_a:elf(tB,0), fehlt_h:[], fehlt_a:[] };
+var spSpaet=spZ.concat([{ datum:'2020-01-20', hk:'a', gk:'b', anstoss:'2020-01-20T15:00:00Z', aufst:Object.assign({ geholt:'2020-01-20T15:30:00Z' }, aZ) }]);
+var spFrueh=spZ.concat([{ datum:'2020-01-20', hk:'a', gk:'b', anstoss:'2020-01-20T15:00:00Z', aufst:Object.assign({ geholt:'2020-01-20T09:10:00Z' }, aZ) }]);
+var spOhneAnst=spZ.concat([{ datum:'2020-01-20', hk:'a', gk:'b', aufst:Object.assign({ geholt:'2020-01-20T09:10:00Z' }, aZ) }]);
+u.pruef('Zeitpunkt-Treue (Abrufzeit): vorausgesagte Elf, NACH dem Anstoss abgerufen -> kein Wert', !BM.bauen(spSpaet,'2026-12-13').jeSpiel['2020-01-20|a|b']);
+u.pruef('Gegenprobe: dieselbe Elf VOR dem Anstoss abgerufen -> Wert (stamm -3)', (BM.bauen(spFrueh,'2026-12-13').jeSpiel['2020-01-20|a|b']||{}).dq_bsd_stamm===-3);
+u.pruef('Ohne Anstosszeit zaehlt nur ein Abruf vor Mitternacht UTC des Spieltags', !BM.bauen(spOhneAnst,'2026-12-13').jeSpiel['2020-01-20|a|b']);
 var a7={ status:'confirmed', elf_h:elf(tA,0).slice(0,10), elf_a:elf(tB,0), fehlt_h:[], fehlt_a:[] }, sp3=sp2.slice(0,6).concat([{ datum:'2020-01-07', hk:'a', gk:'b', aufst:a7, verlauf:vor(a7) }]);
 u.pruef('Gegenprobe: unvollstaendige Elf -> kein Wert', !BM.bauen(sp3,'2026-12-13').jeSpiel['2020-01-07|a|b']);
 

@@ -54,7 +54,15 @@ var lv={ modellversion:'mv', gesamt:{ spiele:1 }, zyklen:[{ bis:'2025-01-01' }],
 var bu=PB.leer(), ue=EU.uebergeben(lv, bu, '2026-12-18');
 u.pruef('Uebergabe nimmt Quellen mit (reise), nie Wetter; ein Versuch im Pruefbuch mit 2 Tests', ue.aktiv.some(function(e){ return e.def.id==='quelle:reise'; }) && !ue.aktiv.concat(ue.nichtUebernommen).some(function(e){ return e.gruppe==='wetter'; }) && bu.versuche.length===1 && bu.versuche[0].tests===2);
 var e2=EU.ausTageslauf(null, { pruefbuchVersuch:7, dims:[{ name:'dElo', art:'zahl', kanten:[1] }], ergebnisse:[ { h:{ id:'h1', name:'hyp_h1', dimension:'dElo', schnitt:'dElo Stufe 2/2 (hoechste)' }, r:{ besteHuerde:true, z:5, huerde:4 } }, { h:{ id:'h2', name:'hyp_h2', dimension:'dElo', schnitt:'x' }, r:{ besteHuerde:false, z:1, huerde:4 } } ] }, '2026-12-18');
-u.pruef('Bestandene Hypothese des Tageslaufs wird Erkenntnis in den Tipps (abgelehnte nicht)', e2.neu.join()==='h1' && e2.datei.aktiv.length===1 && e2.datei.aktiv[0].uebernahme.pruefbuchVersuch===7);
+u.pruef('W1: bestandene Hypothese des Tageslaufs wird nur KANDIDAT (abgelehnte gar nicht), nicht aktiv, nicht uebernommen', e2.neu.join()==='h1' && e2.datei.aktiv.length===0 && e2.datei.kandidatenTageslauf.length===1 && e2.datei.kandidatenTageslauf[0].uebernahme.uebernommen===false && e2.datei.kandidatenTageslauf[0].uebernahme.pruefbuchVersuch===7);
+var altDatei={ schema:1, aktiv:[ { herkunft:'tageslauf', def:{ id:'alt1', name:'hyp_alt1' }, uebernahme:{ uebernommen:true, z:5, huerde:4 } }, { def:defL, uebernahme:{ uebernommen:true } } ], ausTageslauf:[ { herkunft:'tageslauf', def:{ id:'alt2', name:'hyp_alt2' }, uebernahme:{ uebernommen:true } } ] };
+var e3=EU.ausTageslauf(altDatei, { ergebnisse:[] }, '2026-12-19');
+u.pruef('W1: alte, sofort uebernommene Tages-Hypothesen werden zu Kandidaten zurueckgestuft; die bestaetigte Erkenntnis aus dem Lernverlauf bleibt aktiv', e3.geaendert && e3.datei.aktiv.length===1 && e3.datei.aktiv[0].def===defL && e3.datei.kandidatenTageslauf.map(function(a){ return a.def.id; }).sort().join()==='alt1,alt2' && !e3.datei.ausTageslauf && e3.datei.kandidatenTageslauf.every(function(a){ return a.uebernahme.uebernommen===false; }));
+var defK={ id:'kand-elo', name:'hyp_kand', dimension:'dElo', art:'zahl', kanten:[1], schnitt:'dElo Stufe 2/2 (hoechste)' };
+var PK=LP.produktion(Z, { stichtag:ST, mengen:[{ menge:'alle', gewaehlt:['staerke'] }] }, '2026-12-31', T, ST, { aktiv:[ { art:'lage', herkunft:'tageslauf', def:defK, uebernahme:{ uebernommen:true } }, { art:'lage', def:Object.assign({}, defK, { id:'kand2', name:'hyp_kand2' }), uebernahme:{ uebernommen:false } } ] })[0];
+u.pruef('W1: Kandidat des Tageslaufs (auch falsch als aktiv eingetragen) kommt NICHT ins Produktionsmodell', PK.namen.indexOf('hyp_kand')<0 && PK.namen.indexOf('hyp_kand2')<0 && PK.erkenntnisse.length===0);
+u.pruef('Gegenprobe: dieselbe Lage als bestaetigte Erkenntnis aus dem Lernverlauf steht im Modell', P[0].namen.indexOf('hyp_elo')>=0);
+
 var mA=P[0], x=Object.assign({}, Zm[0].x), lsO={ namen:mA.namen, standardisierung:mA.standardisierung, gewichte:mA.gewichte };
 u.pruef('prognose.js exportiert den Tipp-Nachweis', typeof PG.erkenntnisImTipp==='function');
 if(typeof PG.erkenntnisImTipp==='function'){
@@ -72,6 +80,9 @@ var Pbad=JSON.parse(JSON.stringify(P)); Pbad[1].uebernahmeNachweis=Pbad[1].ueber
 u.pruef('Gegenprobe: fehlt die Quelle im Modell mitAufstellung -> FEHL', SP.pruefen({ produktion:{ mengen:Pbad }, erkenntnisse:erkS }).some(function(x){ return x.gruppe==='uebernahme' && !x.ok; }));
 var buchBad=JSON.parse(JSON.stringify(buch)); buchBad.versuche[1].ergebnis.testsTatsaechlich=300;
 u.pruef('Gegenprobe: mehr Tests ausgefuehrt als angemeldet -> FEHL', SP.pruefen({ pruefbuch:buchBad }).some(function(x){ return /mehr Tests/.test(x.frage) && !x.ok; }));
+var Pk=JSON.parse(JSON.stringify(P)); Pk[0].namen=Pk[0].namen.concat(['hyp_kandX']);
+u.pruef('Selbstpruefung W1: Kandidat des Tageslaufs nicht im Modell -> ok', SP.pruefen({ produktion:{ mengen:P }, erkenntnisse:{ aktiv:[], kandidatenTageslauf:[{ def:{ id:'kX', name:'hyp_kandX' } }] } }).filter(function(x){ return /Kandidat des Tageslaufs/.test(x.frage); }).every(function(x){ return x.ok; }));
+u.pruef('Gegenprobe: Kandidat steht doch im Produktionsmodell -> FEHL', SP.pruefen({ produktion:{ mengen:Pk }, erkenntnisse:{ aktiv:[], kandidatenTageslauf:[{ def:{ id:'kX', name:'hyp_kandX' } }] } }).some(function(x){ return /Kandidat des Tageslaufs/.test(x.frage) && !x.ok; }));
 var erkBad={ aktiv:[{ def:{ id:'x', name:'hyp_x' }, uebernahme:{ pruefbuchVersuch:1 } }] };
 u.pruef('Gegenprobe: Erkenntnis aus einem nachgetragenen Versuch -> FEHL', SP.pruefen({ pruefbuch:buch, erkenntnisse:erkBad }).some(function(x){ return /gueltigen Versuch/.test(x.frage) && !x.ok; }));
 u.block('Testgrenze der Merkmalswahl');

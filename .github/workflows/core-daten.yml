@@ -210,18 +210,8 @@ jobs:
           MODELL_CACHE: modell_cache
         run: node core/model/hypothesen_lauf.js
 
-      # Uebernahme (18.12.2026): Hat eine Hypothese heute ihre Pruefbuch-Huerde bestanden, ist sie eine Erkenntnis (erkenntnisse.json, ausTageslauf).
-      # Damit sie schon in die heutigen Tipps geht, wird das Produktionsmodell dann noch einmal trainiert (unveraenderte Teile aus dem Zwischenspeicher).
-      - name: Produktionspfad neu, falls heute eine Erkenntnis dazukam
-        env:
-          MODELL_CACHE: modell_cache
-        run: |
-          if git diff --quiet -- core/model/generated/erkenntnisse.json && [ -z "$(git ls-files --others --exclude-standard core/model/generated/erkenntnisse.json)" ]; then
-            echo "Keine neue Erkenntnis - Produktionsmodell bleibt."
-          else
-            node core/model/lagen_produktion.js
-          fi
-
+      # Korrektur W1: Eine heute bestandene Hypothese ist nur ein Kandidat (erkenntnisse.json, kandidatenTageslauf) und aendert die Tipps nicht.
+      # Deshalb wird das Produktionsmodell hier nicht neu trainiert; in die Tipps gehen nur unabhaengig bestaetigte Erkenntnisse (Lernverlauf + Uebergabe).
       - name: Zwischenspeicher der Lernstaende nach den Hypothesen sichern
         if: always()
         uses: actions/cache/save@v4

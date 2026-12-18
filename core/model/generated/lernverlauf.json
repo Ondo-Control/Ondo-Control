@@ -6,40 +6,54 @@
    "bis": "2018-07-01",
    "spieleBekannt": 27266,
    "spieleZukunft": 3816,
+   "grundmodell": {
+    "kandidat": "K6",
+    "logLossVorjahr": 1.01105,
+    "spiele": 3816,
+    "regel": "kleinster Log-Loss 1X2 im Jahr vor dem Stichtag, nur Spiele davor"
+   },
+   "huerdeWahl": 3.65,
+   "pruefbuchVersuche": 1,
    "verlust": {
-    "roh": 1.0088,
-    "kalibriert": 1.0077,
-    "alt": 1.0077,
-    "neu": 1.0077
+    "roh": 1.0079,
+    "kalibriert": 1.0078,
+    "alt": 1.0078,
+    "neu": 1.0078,
+    "neuOhneErkenntnisse": 1.0078
    },
    "kalibrierung": {
     "roh": {
-     "brier": 0.6035,
-     "ece": 0.0114
+     "brier": 0.6031,
+     "ece": 0.006
     },
     "kalibriert": {
      "brier": 0.6031,
-     "ece": 0.0061
+     "ece": 0.0063
     },
     "alt": {
      "brier": 0.6031,
-     "ece": 0.0061
+     "ece": 0.0063
     },
     "neu": {
      "brier": 0.6031,
-     "ece": 0.0061
+     "ece": 0.0063
+    },
+    "neuOhneErkenntnisse": {
+     "brier": 0.6031,
+     "ece": 0.0063
     }
    },
    "gewaehlt": {
     "alt": [],
     "neu": [],
-    "champion": "erstes"
+    "champion": "erstes",
+    "erkenntnisseAngewandt": []
    },
    "vergleiche": {
     "neuGegenRoh": {
-     "vorsprung": 0.00104,
-     "standardfehler": 0.00067,
-     "z": 1.56
+     "vorsprung": 0.0001,
+     "standardfehler": 0.00029,
+     "z": 0.35
     },
     "neuGegenKalibriert": {
      "vorsprung": 0,
@@ -57,96 +71,297 @@
      "z": 0
     },
     "kalibriertGegenRoh": {
-     "vorsprung": 0.00104,
-     "standardfehler": 0.00067,
-     "z": 1.56
+     "vorsprung": 0.0001,
+     "standardfehler": 0.00029,
+     "z": 0.35
+    },
+    "erkenntnisseBeitrag": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
     }
    },
+   "wirkungErkenntnisse": [],
+   "lernstrategie": {},
    "hypothesen": [
-    {
-     "hypothese": "dLnBest|dLnBest Stufe 4/4 (hoechste)|Auswaertssieg",
-     "grund": null,
-     "z": 1.76,
-     "huerde": 3.47,
-     "stabil": false,
-     "entscheidung": "abgelehnt",
-     "bestaetigung": {
-      "spiele": 3816,
-      "vorsprung": -0.00012,
-      "z": -0.19,
-      "bestaetigt": false
-     }
-    },
     {
      "hypothese": "dRuhe|dRuhe Stufe 2/4|Auswaertssieg",
      "grund": null,
-     "z": 1.26,
-     "huerde": 3.47,
+     "zBeobachtet": -3.709,
+     "z": 0.63,
+     "huerde": 3.14,
      "stabil": false,
      "entscheidung": "abgelehnt",
-     "bestaetigung": {
+     "beobachtungFolgemonate": {
       "spiele": 3816,
-      "vorsprung": 0,
-      "z": -0.05,
-      "bestaetigt": false
+      "vorsprung": -0.00002,
+      "z": -0.16,
+      "nominalUeber1645": false
      }
     },
     {
-     "hypothese": "dEuRuhe|dEuRuhe Stufe 2/4|Auswaertssieg",
+     "hypothese": "dPpg10|dPpg10 Stufe 4/5|Auswaertssieg",
      "grund": null,
-     "z": 1.44,
-     "huerde": 3.47,
+     "zBeobachtet": -3.6,
+     "z": -0.85,
+     "huerde": 3.14,
      "stabil": false,
      "entscheidung": "abgelehnt",
-     "bestaetigung": {
+     "beobachtungFolgemonate": {
       "spiele": 3816,
-      "vorsprung": -0.00001,
-      "z": -0.14,
-      "bestaetigt": false
+      "vorsprung": -0.00002,
+      "z": -0.12,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dTitel|dTitel Stufe 2/5|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": -3.447,
+     "z": 1.49,
+     "huerde": 3.14,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3816,
+      "vorsprung": -0.00005,
+      "z": -0.26,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dFormSchrumpf|dFormSchrumpf Stufe 4/5|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": -3.268,
+     "z": -0.82,
+     "huerde": 3.14,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3816,
+      "vorsprung": -0.00003,
+      "z": -0.22,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dSaisonPpg|dSaisonPpg Stufe 2/5|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": -3.055,
+     "z": 0.23,
+     "huerde": 3.14,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3816,
+      "vorsprung": -0.00009,
+      "z": -0.86,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dGd10|dGd10 Stufe 3/5|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": -3.026,
+     "z": -0.38,
+     "huerde": 3.14,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3816,
+      "vorsprung": 0,
+      "z": 0.03,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "liga|Liga it.2|Remis",
+     "grund": null,
+     "zBeobachtet": 2.954,
+     "z": 1.77,
+     "huerde": 3.14,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3816,
+      "vorsprung": 0.00051,
+      "z": 1.2,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dDuell|dDuell Stufe 5/5 (hoechste)|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": -2.952,
+     "z": -0.14,
+     "huerde": 3.14,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3816,
+      "vorsprung": 0.00001,
+      "z": 0.05,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "monat|Monat 12|Heimsieg",
+     "grund": null,
+     "zBeobachtet": 2.889,
+     "z": -0.15,
+     "huerde": 3.14,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3816,
+      "vorsprung": 0.00003,
+      "z": 0.16,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dElo|dElo Stufe 3/5|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": -2.821,
+     "z": 2.47,
+     "huerde": 3.14,
+     "stabil": true,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3816,
+      "vorsprung": -0.00019,
+      "z": -0.56,
+      "nominalUeber1645": false
      }
     }
    ],
-   "rechenzeitSekunden": 86
+   "quellensuche": {
+    "verfuegbar": [
+     {
+      "gruppe": "termin",
+      "quelle": "Europapokal-Spielplaene (OpenFootball, CC0)",
+      "spieleMitWert": 2490,
+      "verfuegbar": true,
+      "lueckeVorher": 1.02281,
+      "lueckeNachher": 1.0235,
+      "schliesst": -0.00069
+     },
+     {
+      "gruppe": "pokal",
+      "quelle": "Nationale Pokale (OpenFootball/Wikipedia, CC0)",
+      "spieleMitWert": 49,
+      "verfuegbar": false
+     },
+     {
+      "gruppe": "trainer",
+      "quelle": "Trainerwechsel (Wikidata, CC0)",
+      "spieleMitWert": 392,
+      "verfuegbar": true,
+      "lueckeVorher": 1.02281,
+      "lueckeNachher": 1.02225,
+      "schliesst": 0.00056
+     },
+     {
+      "gruppe": "reise",
+      "quelle": "Stadionkoordinaten (Wikidata, CC0)",
+      "spieleMitWert": 3476,
+      "verfuegbar": true,
+      "lueckeVorher": 1.02281,
+      "lueckeNachher": 1.02181,
+      "schliesst": 0.00101
+     },
+     {
+      "gruppe": "nachrichten",
+      "quelle": "Nachrichtenlage (GDELT)",
+      "spieleMitWert": 0,
+      "verfuegbar": false
+     }
+    ],
+    "luecken": 10,
+    "lueckenSpiele": 3068,
+    "kandidaten": [
+     {
+      "gruppe": "reise",
+      "schliesst": 0.00101
+     },
+     {
+      "gruppe": "trainer",
+      "schliesst": 0.00056
+     }
+    ],
+    "geprueft": [
+     {
+      "gruppe": "reise",
+      "z": 1.9,
+      "huerde": 2.87,
+      "stabil": false,
+      "besteht": false
+     },
+     {
+      "gruppe": "trainer",
+      "z": 0.2,
+      "huerde": 2.87,
+      "stabil": false,
+      "besteht": false
+     }
+    ],
+    "aufgenommen": []
+   },
+   "rechenzeitSekunden": 65
   },
   {
    "stichtag": "2018-07-01",
    "bis": "2019-07-01",
    "spieleBekannt": 31082,
    "spieleZukunft": 5964,
+   "grundmodell": {
+    "kandidat": "K6",
+    "logLossVorjahr": 1.00821,
+    "spiele": 3816,
+    "regel": "kleinster Log-Loss 1X2 im Jahr vor dem Stichtag, nur Spiele davor"
+   },
+   "huerdeWahl": 4.21,
+   "pruefbuchVersuche": 4,
    "verlust": {
-    "roh": 1.0275,
-    "kalibriert": 1.0263,
-    "alt": 1.0263,
-    "neu": 1.0263
+    "roh": 1.0265,
+    "kalibriert": 1.026,
+    "alt": 1.026,
+    "neu": 1.026,
+    "neuOhneErkenntnisse": 1.026
    },
    "kalibrierung": {
     "roh": {
-     "brier": 0.6169,
-     "ece": 0.0156
+     "brier": 0.6164,
+     "ece": 0.0086
     },
     "kalibriert": {
-     "brier": 0.6163,
-     "ece": 0.0084
+     "brier": 0.616,
+     "ece": 0.006
     },
     "alt": {
-     "brier": 0.6163,
-     "ece": 0.0084
+     "brier": 0.616,
+     "ece": 0.006
     },
     "neu": {
-     "brier": 0.6163,
-     "ece": 0.0084
+     "brier": 0.616,
+     "ece": 0.006
+    },
+    "neuOhneErkenntnisse": {
+     "brier": 0.616,
+     "ece": 0.006
     }
    },
    "gewaehlt": {
     "alt": [],
     "neu": [],
-    "champion": "bleibt"
+    "champion": "bleibt",
+    "erkenntnisseAngewandt": []
    },
    "vergleiche": {
     "neuGegenRoh": {
-     "vorsprung": 0.00118,
-     "standardfehler": 0.00055,
-     "z": 2.13
+     "vorsprung": 0.00052,
+     "standardfehler": 0.0004,
+     "z": 1.29
     },
     "neuGegenKalibriert": {
      "vorsprung": 0,
@@ -164,72 +379,279 @@
      "z": 0
     },
     "kalibriertGegenRoh": {
-     "vorsprung": 0.00118,
-     "standardfehler": 0.00055,
-     "z": 2.13
+     "vorsprung": 0.00052,
+     "standardfehler": 0.0004,
+     "z": 1.29
+    },
+    "erkenntnisseBeitrag": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
     }
+   },
+   "wirkungErkenntnisse": [],
+   "lernstrategie": {
+    "dRuhe": 0.6666666666666666,
+    "dPpg10": 0.6666666666666666,
+    "dTitel": 0.6666666666666666,
+    "dFormSchrumpf": 0.6666666666666666,
+    "dSaisonPpg": 0.6666666666666666,
+    "dGd10": 0.6666666666666666,
+    "liga": 0.6666666666666666,
+    "dDuell": 0.6666666666666666,
+    "monat": 0.6666666666666666,
+    "dElo": 0.6666666666666666
    },
    "hypothesen": [
     {
-     "hypothese": "dSaisonPpg|dSaisonPpg Stufe 3/5|Remis",
+     "hypothese": "lnH|lnH Stufe 1/5 (niedrigste)|Remis",
      "grund": null,
-     "z": -1.02,
-     "huerde": 3.48,
+     "zBeobachtet": -2.392,
+     "z": 0.95,
+     "huerde": 3.59,
      "stabil": false,
      "entscheidung": "abgelehnt",
-     "bestaetigung": {
+     "beobachtungFolgemonate": {
       "spiele": 5964,
-      "vorsprung": -0.00005,
-      "z": -0.33,
-      "bestaetigt": false
+      "vorsprung": 0.00009,
+      "z": 0.5,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dSaisonPpg|dSaisonPpg Stufe 3/5|Remis",
+     "grund": null,
+     "zBeobachtet": 3.129,
+     "z": -0.13,
+     "huerde": 3.59,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 5964,
+      "vorsprung": -0.00011,
+      "z": -0.84,
+      "nominalUeber1645": false
      }
     },
     {
      "hypothese": "liga|Liga it.2|Remis",
      "grund": null,
-     "z": 1.91,
-     "huerde": 3.48,
+     "zBeobachtet": 3.114,
+     "z": 2.13,
+     "huerde": 3.59,
      "stabil": false,
      "entscheidung": "abgelehnt",
-     "bestaetigung": {
+     "beobachtungFolgemonate": {
       "spiele": 5964,
-      "vorsprung": 0.00046,
-      "z": 1.99,
-      "bestaetigt": true
+      "vorsprung": 0.00051,
+      "z": 1.75,
+      "nominalUeber1645": true
+     }
+    },
+    {
+     "hypothese": "dElo|dElo Stufe 1/5 (niedrigste)|Remis",
+     "grund": null,
+     "zBeobachtet": -2.743,
+     "z": 2.48,
+     "huerde": 3.59,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 5964,
+      "vorsprung": 0.00011,
+      "z": 0.54,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dSaisonPpg|dSaisonPpg Stufe 1/5 (niedrigste)|Remis",
+     "grund": null,
+     "zBeobachtet": -2.503,
+     "z": -0.49,
+     "huerde": 3.59,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 5964,
+      "vorsprung": 0.00008,
+      "z": 0.93,
+      "nominalUeber1645": false
      }
     },
     {
      "hypothese": "dElo|dElo Stufe 2/5|Remis",
      "grund": null,
-     "z": -0.06,
-     "huerde": 3.48,
+     "zBeobachtet": 2.383,
+     "z": 0,
+     "huerde": 3.59,
      "stabil": false,
      "entscheidung": "abgelehnt",
-     "bestaetigung": {
+     "beobachtungFolgemonate": {
       "spiele": 5964,
-      "vorsprung": 0.0002,
-      "z": 1.38,
-      "bestaetigt": false
+      "vorsprung": 0.00018,
+      "z": 0.93,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dSaisonPpg|dSaisonPpg Stufe 3/5|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": -2.338,
+     "z": -0.13,
+     "huerde": 3.59,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 5964,
+      "vorsprung": -0.00011,
+      "z": -0.84,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dDuell|dDuell Stufe 1/5 (niedrigste)|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": 2.261,
+     "z": 0.57,
+     "huerde": 3.59,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 5964,
+      "vorsprung": -0.00007,
+      "z": -0.3,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dFormSchrumpf|dFormSchrumpf Stufe 1/5 (niedrigste)|Remis",
+     "grund": null,
+     "zBeobachtet": -2.124,
+     "z": -0.03,
+     "huerde": 3.59,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 5964,
+      "vorsprung": -0.00052,
+      "z": -1.29,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dPpg10|dPpg10 Stufe 1/5 (niedrigste)|Remis",
+     "grund": null,
+     "zBeobachtet": -2.122,
+     "z": 0.16,
+     "huerde": 3.59,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 5964,
+      "vorsprung": -0.00052,
+      "z": -1.29,
+      "nominalUeber1645": false
      }
     }
    ],
-   "rechenzeitSekunden": 77
+   "quellensuche": {
+    "verfuegbar": [
+     {
+      "gruppe": "termin",
+      "quelle": "Europapokal-Spielplaene (OpenFootball, CC0)",
+      "spieleMitWert": 2567,
+      "verfuegbar": true,
+      "lueckeVorher": 1.05087,
+      "lueckeNachher": 1.05064,
+      "schliesst": 0.00023
+     },
+     {
+      "gruppe": "pokal",
+      "quelle": "Nationale Pokale (OpenFootball/Wikipedia, CC0)",
+      "spieleMitWert": 43,
+      "verfuegbar": false
+     },
+     {
+      "gruppe": "trainer",
+      "quelle": "Trainerwechsel (Wikidata, CC0)",
+      "spieleMitWert": 799,
+      "verfuegbar": true,
+      "lueckeVorher": 1.05087,
+      "lueckeNachher": 1.05004,
+      "schliesst": 0.00083
+     },
+     {
+      "gruppe": "reise",
+      "quelle": "Stadionkoordinaten (Wikidata, CC0)",
+      "spieleMitWert": 3510,
+      "verfuegbar": true,
+      "lueckeVorher": 1.05087,
+      "lueckeNachher": 1.05118,
+      "schliesst": -0.00031
+     },
+     {
+      "gruppe": "nachrichten",
+      "quelle": "Nachrichtenlage (GDELT)",
+      "spieleMitWert": 0,
+      "verfuegbar": false
+     }
+    ],
+    "luecken": 10,
+    "lueckenSpiele": 2526,
+    "kandidaten": [
+     {
+      "gruppe": "trainer",
+      "schliesst": 0.00083
+     },
+     {
+      "gruppe": "termin",
+      "schliesst": 0.00023
+     }
+    ],
+    "geprueft": [
+     {
+      "gruppe": "trainer",
+      "z": 1.69,
+      "huerde": 3.24,
+      "stabil": false,
+      "besteht": false
+     },
+     {
+      "gruppe": "termin",
+      "z": -0.45,
+      "huerde": 3.24,
+      "stabil": false,
+      "besteht": false
+     }
+    ],
+    "aufgenommen": []
+   },
+   "rechenzeitSekunden": 53
   },
   {
    "stichtag": "2019-07-01",
    "bis": "2020-07-01",
    "spieleBekannt": 37046,
    "spieleZukunft": 3410,
+   "grundmodell": {
+    "kandidat": "K6",
+    "logLossVorjahr": 1.02666,
+    "spiele": 5964,
+    "regel": "kleinster Log-Loss 1X2 im Jahr vor dem Stichtag, nur Spiele davor"
+   },
+   "huerdeWahl": 4.43,
+   "pruefbuchVersuche": 7,
    "verlust": {
-    "roh": 1.0416,
-    "kalibriert": 1.0403,
-    "alt": 1.0403,
-    "neu": 1.0403
+    "roh": 1.04,
+    "kalibriert": 1.0402,
+    "alt": 1.0402,
+    "neu": 1.0402,
+    "neuOhneErkenntnisse": 1.0402
    },
    "kalibrierung": {
     "roh": {
-     "brier": 0.6269,
-     "ece": 0.0254
+     "brier": 0.6259,
+     "ece": 0.0174
     },
     "kalibriert": {
      "brier": 0.626,
@@ -242,18 +664,23 @@
     "neu": {
      "brier": 0.626,
      "ece": 0.0149
+    },
+    "neuOhneErkenntnisse": {
+     "brier": 0.626,
+     "ece": 0.0149
     }
    },
    "gewaehlt": {
     "alt": [],
     "neu": [],
-    "champion": "bleibt"
+    "champion": "bleibt",
+    "erkenntnisseAngewandt": []
    },
    "vergleiche": {
     "neuGegenRoh": {
-     "vorsprung": 0.00128,
-     "standardfehler": 0.00089,
-     "z": 1.45
+     "vorsprung": -0.00025,
+     "standardfehler": 0.0005,
+     "z": -0.49
     },
     "neuGegenKalibriert": {
      "vorsprung": 0,
@@ -271,96 +698,289 @@
      "z": 0
     },
     "kalibriertGegenRoh": {
-     "vorsprung": 0.00128,
-     "standardfehler": 0.00089,
-     "z": 1.45
+     "vorsprung": -0.00025,
+     "standardfehler": 0.0005,
+     "z": -0.49
+    },
+    "erkenntnisseBeitrag": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
     }
+   },
+   "wirkungErkenntnisse": [],
+   "lernstrategie": {
+    "dRuhe": 0.6666666666666666,
+    "dPpg10": 0.5,
+    "dTitel": 0.6666666666666666,
+    "dFormSchrumpf": 0.5,
+    "dSaisonPpg": 0.3333333333333333,
+    "dGd10": 0.6666666666666666,
+    "liga": 0.5,
+    "dDuell": 0.5,
+    "monat": 0.6666666666666666,
+    "dElo": 0.4,
+    "lnH": 0.6666666666666666
    },
    "hypothesen": [
     {
-     "hypothese": "regen|regen Stufe 5/5 (hoechste)|Auswaertssieg",
-     "grund": null,
-     "z": -0.34,
-     "huerde": 3.48,
-     "stabil": false,
-     "entscheidung": "abgelehnt",
-     "bestaetigung": {
-      "spiele": 3410,
-      "vorsprung": 0.0002,
-      "z": 0.58,
-      "bestaetigt": false
-     }
+     "hypothese": "land|Land pt|Remis",
+     "grund": "nicht pruefbar: Lage in nur 0 von 3 Fenstern vertreten",
+     "zBeobachtet": -2.638
+    },
+    {
+     "hypothese": "liga|Liga pt.1|Remis",
+     "grund": "nicht pruefbar: Lage in nur 0 von 3 Fenstern vertreten",
+     "zBeobachtet": -2.638
     },
     {
      "hypothese": "dSaisonGd|dSaisonGd Stufe 2/5|Remis",
      "grund": null,
-     "z": -0.39,
-     "huerde": 3.48,
+     "zBeobachtet": 2.529,
+     "z": -0.93,
+     "huerde": 3.75,
      "stabil": false,
      "entscheidung": "abgelehnt",
-     "bestaetigung": {
+     "beobachtungFolgemonate": {
       "spiele": 3410,
-      "vorsprung": 0.00011,
-      "z": 1.76,
-      "bestaetigt": true
+      "vorsprung": 0.0001,
+      "z": 1.68,
+      "nominalUeber1645": true
      }
     },
     {
-     "hypothese": "regen|regen Stufe 5/5 (hoechste)|Heimsieg",
+     "hypothese": "dEuropa|dEuropa Stufe 1/5 (niedrigste)|Heimsieg",
      "grund": null,
-     "z": -0.34,
-     "huerde": 3.48,
+     "zBeobachtet": 2.424,
+     "z": 0.95,
+     "huerde": 3.75,
      "stabil": false,
      "entscheidung": "abgelehnt",
-     "bestaetigung": {
+     "beobachtungFolgemonate": {
       "spiele": 3410,
-      "vorsprung": 0.0002,
-      "z": 0.58,
-      "bestaetigt": false
+      "vorsprung": -0.00041,
+      "z": -1.59,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "land|Land it|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": -2.301,
+     "z": 0.87,
+     "huerde": 3.75,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3410,
+      "vorsprung": -0.00078,
+      "z": -2.48,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dRuhe|dRuhe Stufe 2/4|Remis",
+     "grund": null,
+     "zBeobachtet": 2.641,
+     "z": 1.22,
+     "huerde": 3.75,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3410,
+      "vorsprung": 0.00035,
+      "z": 1.25,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "lnH|lnH Stufe 4/5|Remis",
+     "grund": null,
+     "zBeobachtet": 2.47,
+     "z": -0.74,
+     "huerde": 3.75,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3410,
+      "vorsprung": 0.00005,
+      "z": 0.4,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "liga|Liga en.1|Remis",
+     "grund": null,
+     "zBeobachtet": -2.643,
+     "z": 2.44,
+     "huerde": 3.75,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3410,
+      "vorsprung": 0.00008,
+      "z": 1.13,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dElo|dElo Stufe 3/5|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": 2.653,
+     "z": 0.59,
+     "huerde": 3.75,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3410,
+      "vorsprung": -0.00033,
+      "z": -1.14,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dElo|dElo Stufe 2/5|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": -2.475,
+     "z": 0.51,
+     "huerde": 3.75,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3410,
+      "vorsprung": 0.00021,
+      "z": 0.87,
+      "nominalUeber1645": false
      }
     }
    ],
-   "rechenzeitSekunden": 300
+   "quellensuche": {
+    "verfuegbar": [
+     {
+      "gruppe": "termin",
+      "quelle": "Europapokal-Spielplaene (OpenFootball, CC0)",
+      "spieleMitWert": 3818,
+      "verfuegbar": true,
+      "lueckeVorher": 1.03606,
+      "lueckeNachher": 1.03548,
+      "schliesst": 0.00058
+     },
+     {
+      "gruppe": "pokal",
+      "quelle": "Nationale Pokale (OpenFootball/Wikipedia, CC0)",
+      "spieleMitWert": 174,
+      "verfuegbar": false
+     },
+     {
+      "gruppe": "trainer",
+      "quelle": "Trainerwechsel (Wikidata, CC0)",
+      "spieleMitWert": 2554,
+      "verfuegbar": true,
+      "lueckeVorher": 1.03606,
+      "lueckeNachher": 1.03787,
+      "schliesst": -0.00181
+     },
+     {
+      "gruppe": "reise",
+      "quelle": "Stadionkoordinaten (Wikidata, CC0)",
+      "spieleMitWert": 5622,
+      "verfuegbar": true,
+      "lueckeVorher": 1.03606,
+      "lueckeNachher": 1.036,
+      "schliesst": 0.00006
+     },
+     {
+      "gruppe": "nachrichten",
+      "quelle": "Nachrichtenlage (GDELT)",
+      "spieleMitWert": 0,
+      "verfuegbar": false
+     }
+    ],
+    "luecken": 10,
+    "lueckenSpiele": 4849,
+    "kandidaten": [
+     {
+      "gruppe": "termin",
+      "schliesst": 0.00058
+     },
+     {
+      "gruppe": "reise",
+      "schliesst": 0.00006
+     }
+    ],
+    "geprueft": [
+     {
+      "gruppe": "termin",
+      "z": 1.78,
+      "huerde": 3.45,
+      "stabil": true,
+      "besteht": false
+     },
+     {
+      "gruppe": "reise",
+      "z": -0.16,
+      "huerde": 3.45,
+      "stabil": false,
+      "besteht": false
+     }
+    ],
+    "aufgenommen": []
+   },
+   "rechenzeitSekunden": 81
   },
   {
    "stichtag": "2020-07-01",
    "bis": "2021-07-01",
    "spieleBekannt": 40456,
    "spieleZukunft": 6424,
+   "grundmodell": {
+    "kandidat": "K5",
+    "logLossVorjahr": 1.03883,
+    "spiele": 3410,
+    "regel": "kleinster Log-Loss 1X2 im Jahr vor dem Stichtag, nur Spiele davor"
+   },
+   "huerdeWahl": 4.58,
+   "pruefbuchVersuche": 10,
    "verlust": {
-    "roh": 1.0365,
-    "kalibriert": 1.0369,
-    "alt": 1.0369,
-    "neu": 1.0369
+    "roh": 1.0361,
+    "kalibriert": 1.0359,
+    "alt": 1.0359,
+    "neu": 1.0359,
+    "neuOhneErkenntnisse": 1.0359
    },
    "kalibrierung": {
     "roh": {
-     "brier": 0.6226,
-     "ece": 0.012
+     "brier": 0.6222,
+     "ece": 0.0119
     },
     "kalibriert": {
-     "brier": 0.6229,
-     "ece": 0.0086
+     "brier": 0.6222,
+     "ece": 0.0073
     },
     "alt": {
-     "brier": 0.6229,
-     "ece": 0.0086
+     "brier": 0.6222,
+     "ece": 0.0073
     },
     "neu": {
-     "brier": 0.6229,
-     "ece": 0.0086
+     "brier": 0.6222,
+     "ece": 0.0073
+    },
+    "neuOhneErkenntnisse": {
+     "brier": 0.6222,
+     "ece": 0.0073
     }
    },
    "gewaehlt": {
     "alt": [],
     "neu": [],
-    "champion": "bleibt"
+    "champion": "bleibt",
+    "erkenntnisseAngewandt": []
    },
    "vergleiche": {
     "neuGegenRoh": {
-     "vorsprung": -0.00045,
-     "standardfehler": 0.00066,
-     "z": -0.67
+     "vorsprung": 0.00016,
+     "standardfehler": 0.00048,
+     "z": 0.33
     },
     "neuGegenKalibriert": {
      "vorsprung": 0,
@@ -378,98 +998,291 @@
      "z": 0
     },
     "kalibriertGegenRoh": {
-     "vorsprung": -0.00045,
-     "standardfehler": 0.00066,
-     "z": -0.67
+     "vorsprung": 0.00016,
+     "standardfehler": 0.00048,
+     "z": 0.33
+    },
+    "erkenntnisseBeitrag": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
     }
+   },
+   "wirkungErkenntnisse": [],
+   "lernstrategie": {
+    "dRuhe": 0.5,
+    "dPpg10": 0.5,
+    "dTitel": 0.6666666666666666,
+    "dFormSchrumpf": 0.5,
+    "dSaisonPpg": 0.3333333333333333,
+    "dGd10": 0.6666666666666666,
+    "liga": 0.4,
+    "dDuell": 0.5,
+    "monat": 0.6666666666666666,
+    "dElo": 0.2,
+    "lnH": 0.5,
+    "dSaisonGd": 0.6666666666666666,
+    "dEuropa": 0.6666666666666666,
+    "land": 0.6666666666666666
    },
    "hypothesen": [
     {
-     "hypothese": "dOrt|dOrt Stufe 5/5 (hoechste)|Heimsieg",
-     "grund": null,
-     "z": 0.45,
-     "huerde": 3.48,
-     "stabil": false,
-     "entscheidung": "abgelehnt",
-     "bestaetigung": {
-      "spiele": 6424,
-      "vorsprung": -0.0002,
-      "z": -2.81,
-      "bestaetigt": false
-     }
+     "hypothese": "saison|Saison 2019-20|Heimsieg",
+     "grund": "nicht pruefbar: Lage in nur 0 von 3 Fenstern vertreten",
+     "zBeobachtet": -3.293
     },
     {
      "hypothese": "dPiAlle|dPiAlle Stufe 5/5 (hoechste)|Heimsieg",
      "grund": null,
-     "z": 1.37,
-     "huerde": 3.48,
-     "stabil": false,
+     "zBeobachtet": -3.722,
+     "z": 1.8,
+     "huerde": 3.93,
+     "stabil": true,
      "entscheidung": "abgelehnt",
-     "bestaetigung": {
+     "beobachtungFolgemonate": {
       "spiele": 6424,
-      "vorsprung": 0.00047,
-      "z": 2.57,
-      "bestaetigt": true
+      "vorsprung": -0.00016,
+      "z": -0.67,
+      "nominalUeber1645": false
      }
     },
     {
-     "hypothese": "dTrDauer|dTrDauer Stufe 4/4 (hoechste)|Auswaertssieg",
+     "hypothese": "dOrt|dOrt Stufe 5/5 (hoechste)|Heimsieg",
      "grund": null,
-     "z": 0.95,
-     "huerde": 3.49,
+     "zBeobachtet": -3.658,
+     "z": 0.77,
+     "huerde": 3.93,
      "stabil": false,
      "entscheidung": "abgelehnt",
-     "bestaetigung": {
+     "beobachtungFolgemonate": {
+      "spiele": 6424,
+      "vorsprung": -0.00048,
+      "z": -2.23,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dPiAlle|dPiAlle Stufe 5/5 (hoechste)|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": 3.652,
+     "z": 1.8,
+     "huerde": 3.93,
+     "stabil": true,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 6424,
+      "vorsprung": -0.00016,
+      "z": -0.67,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dLast14|dLast14 Stufe 2/2 (hoechste)|Heimsieg",
+     "grund": null,
+     "zBeobachtet": -3.419,
+     "z": -0.91,
+     "huerde": 3.93,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 6424,
+      "vorsprung": -0.00003,
+      "z": -1.06,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dLast7|dLast7 Stufe 2/2 (hoechste)|Heimsieg",
+     "grund": null,
+     "zBeobachtet": -3.275,
+     "z": 0.83,
+     "huerde": 3.93,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 6424,
+      "vorsprung": 0.00005,
+      "z": 0.31,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dGd10|dGd10 Stufe 4/5|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": 3.293,
+     "z": 0.56,
+     "huerde": 3.93,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
       "spiele": 6424,
       "vorsprung": -0.00007,
-      "z": -0.56,
-      "bestaetigt": false
+      "z": -1.12,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dDuell|dDuell Stufe 3/5|Heimsieg",
+     "grund": null,
+     "zBeobachtet": -3.271,
+     "z": 0.34,
+     "huerde": 3.93,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 6424,
+      "vorsprung": -0.00002,
+      "z": -0.46,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dElo|dElo Stufe 5/5 (hoechste)|Heimsieg",
+     "grund": null,
+     "zBeobachtet": -3.506,
+     "z": -1.92,
+     "huerde": 3.93,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 6424,
+      "vorsprung": 0,
+      "z": 0.02,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dElo|dElo Stufe 2/5|Remis",
+     "grund": null,
+     "zBeobachtet": 3.502,
+     "z": 1.06,
+     "huerde": 3.93,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 6424,
+      "vorsprung": 0.00014,
+      "z": 0.75,
+      "nominalUeber1645": false
      }
     }
    ],
-   "rechenzeitSekunden": 521
+   "quellensuche": {
+    "verfuegbar": [
+     {
+      "gruppe": "termin",
+      "quelle": "Europapokal-Spielplaene (OpenFootball, CC0)",
+      "spieleMitWert": 2263,
+      "verfuegbar": true,
+      "lueckeVorher": 1.03899,
+      "lueckeNachher": 1.03889,
+      "schliesst": 0.0001
+     },
+     {
+      "gruppe": "pokal",
+      "quelle": "Nationale Pokale (OpenFootball/Wikipedia, CC0)",
+      "spieleMitWert": 144,
+      "verfuegbar": false
+     },
+     {
+      "gruppe": "trainer",
+      "quelle": "Trainerwechsel (Wikidata, CC0)",
+      "spieleMitWert": 1776,
+      "verfuegbar": true,
+      "lueckeVorher": 1.03899,
+      "lueckeNachher": 1.03924,
+      "schliesst": -0.00025
+     },
+     {
+      "gruppe": "reise",
+      "quelle": "Stadionkoordinaten (Wikidata, CC0)",
+      "spieleMitWert": 3212,
+      "verfuegbar": true,
+      "lueckeVorher": 1.03899,
+      "lueckeNachher": 1.03936,
+      "schliesst": -0.00037
+     },
+     {
+      "gruppe": "nachrichten",
+      "quelle": "Nachrichtenlage (GDELT)",
+      "spieleMitWert": 0,
+      "verfuegbar": false
+     }
+    ],
+    "luecken": 10,
+    "lueckenSpiele": 3410,
+    "kandidaten": [
+     {
+      "gruppe": "termin",
+      "schliesst": 0.0001
+     }
+    ],
+    "geprueft": [
+     {
+      "gruppe": "termin",
+      "z": 0.93,
+      "huerde": 3.41,
+      "stabil": true,
+      "besteht": false
+     }
+    ],
+    "aufgenommen": []
+   },
+   "rechenzeitSekunden": 151
   },
   {
    "stichtag": "2021-07-01",
    "bis": "2022-07-01",
    "spieleBekannt": 46880,
    "spieleZukunft": 3296,
+   "grundmodell": {
+    "kandidat": "K5",
+    "logLossVorjahr": 1.03632,
+    "spiele": 6424,
+    "regel": "kleinster Log-Loss 1X2 im Jahr vor dem Stichtag, nur Spiele davor"
+   },
+   "huerdeWahl": 4.68,
+   "pruefbuchVersuche": 13,
    "verlust": {
-    "roh": 1.0063,
-    "kalibriert": 1.0063,
-    "alt": 1.0053,
-    "neu": 1.0063
+    "roh": 1.0043,
+    "kalibriert": 1.0033,
+    "alt": 1.0033,
+    "neu": 1.0033,
+    "neuOhneErkenntnisse": 1.0033
    },
    "kalibrierung": {
     "roh": {
-     "brier": 0.6011,
-     "ece": 0.0159
+     "brier": 0.5998,
+     "ece": 0.0143
     },
     "kalibriert": {
-     "brier": 0.6011,
-     "ece": 0.0159
+     "brier": 0.5992,
+     "ece": 0.004
     },
     "alt": {
-     "brier": 0.6005,
-     "ece": 0.0065
+     "brier": 0.5992,
+     "ece": 0.004
     },
     "neu": {
-     "brier": 0.6011,
-     "ece": 0.0159
+     "brier": 0.5992,
+     "ece": 0.004
+    },
+    "neuOhneErkenntnisse": {
+     "brier": 0.5992,
+     "ece": 0.004
     }
    },
    "gewaehlt": {
-    "alt": [
-     "tempo"
-    ],
+    "alt": [],
     "neu": [],
-    "champion": "bleibt"
+    "champion": "bleibt",
+    "erkenntnisseAngewandt": []
    },
    "vergleiche": {
     "neuGegenRoh": {
-     "vorsprung": 0,
-     "standardfehler": 0,
-     "z": 0
+     "vorsprung": 0.00092,
+     "standardfehler": 0.00084,
+     "z": 1.1
     },
     "neuGegenKalibriert": {
      "vorsprung": 0,
@@ -477,106 +1290,305 @@
      "z": 0
     },
     "neuGegenAlt": {
-     "vorsprung": -0.00106,
-     "standardfehler": 0.00093,
-     "z": -1.13
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
     },
     "altGegenKalibriert": {
-     "vorsprung": 0.00106,
-     "standardfehler": 0.00093,
-     "z": 1.13
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
     },
     "kalibriertGegenRoh": {
+     "vorsprung": 0.00092,
+     "standardfehler": 0.00084,
+     "z": 1.1
+    },
+    "erkenntnisseBeitrag": {
      "vorsprung": 0,
      "standardfehler": 0,
      "z": 0
     }
    },
+   "wirkungErkenntnisse": [],
+   "lernstrategie": {
+    "dRuhe": 0.5,
+    "dPpg10": 0.5,
+    "dTitel": 0.6666666666666666,
+    "dFormSchrumpf": 0.5,
+    "dSaisonPpg": 0.3333333333333333,
+    "dGd10": 0.5,
+    "liga": 0.4,
+    "dDuell": 0.4,
+    "monat": 0.6666666666666666,
+    "dElo": 0.2,
+    "lnH": 0.5,
+    "dSaisonGd": 0.6666666666666666,
+    "dEuropa": 0.6666666666666666,
+    "land": 0.6666666666666666,
+    "dPiAlle": 0.5,
+    "dOrt": 0.6666666666666666,
+    "dLast14": 0.6666666666666666,
+    "dLast7": 0.6666666666666666
+   },
    "hypothesen": [
+    {
+     "hypothese": "saison|Saison 2020-21|Heimsieg",
+     "grund": "nicht pruefbar: Lage in nur 0 von 3 Fenstern vertreten",
+     "zBeobachtet": -3.522
+    },
     {
      "hypothese": "tempo10|tempo10 Stufe 5/5 (hoechste)|Heimsieg",
      "grund": null,
-     "z": 2.85,
-     "huerde": 3.49,
+     "zBeobachtet": -4.494,
+     "z": 1.18,
+     "huerde": 4.04,
      "stabil": false,
      "entscheidung": "abgelehnt",
-     "bestaetigung": {
+     "beobachtungFolgemonate": {
       "spiele": 3296,
-      "vorsprung": 0.00112,
-      "z": 1.24,
-      "bestaetigt": false
+      "vorsprung": 0.00002,
+      "z": 0.33,
+      "nominalUeber1645": false
      }
     },
     {
-     "hypothese": "dEu14|dEu14 Stufe 2/2 (hoechste)|Auswaertssieg",
+     "hypothese": "dGa10|dGa10 Stufe 5/5 (hoechste)|Auswaertssieg",
      "grund": null,
-     "z": 2.83,
-     "huerde": 3.49,
-     "stabil": true,
+     "zBeobachtet": 3.486,
+     "z": -0.9,
+     "huerde": 4.04,
+     "stabil": false,
      "entscheidung": "abgelehnt",
-     "bestaetigung": {
+     "beobachtungFolgemonate": {
       "spiele": 3296,
-      "vorsprung": 0.0002,
-      "z": 0.19,
-      "bestaetigt": false
+      "vorsprung": 0.00011,
+      "z": 0.48,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dAbstieg|dAbstieg Stufe 1/5 (niedrigste)|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": 3.43,
+     "z": 1.9,
+     "huerde": 4.04,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3296,
+      "vorsprung": 0.00009,
+      "z": 0.77,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dOrt|dOrt Stufe 4/5|Remis",
+     "grund": null,
+     "zBeobachtet": -3.583,
+     "z": -2.83,
+     "huerde": 4.04,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3296,
+      "vorsprung": -0.00017,
+      "z": -1.62,
+      "nominalUeber1645": false
      }
     },
     {
      "hypothese": "land|Land en|Remis",
      "grund": null,
-     "z": -0.72,
-     "huerde": 3.49,
+     "zBeobachtet": -3.459,
+     "z": -0.19,
+     "huerde": 4.04,
      "stabil": false,
      "entscheidung": "abgelehnt",
-     "bestaetigung": {
+     "beobachtungFolgemonate": {
       "spiele": 3296,
-      "vorsprung": 0.00107,
-      "z": 1.09,
-      "bestaetigt": false
+      "vorsprung": 0.00003,
+      "z": 0.12,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dFormSchrumpf|dFormSchrumpf Stufe 5/5 (hoechste)|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": 3.57,
+     "z": 2.04,
+     "huerde": 4.04,
+     "stabil": true,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3296,
+      "vorsprung": 0.00034,
+      "z": 1.29,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "lnH|lnH Stufe 1/5 (niedrigste)|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": 3.512,
+     "z": 1.97,
+     "huerde": 4.04,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3296,
+      "vorsprung": 0.00028,
+      "z": 0.75,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "liga|Liga fr.1|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": 3.838,
+     "z": -1.02,
+     "huerde": 4.04,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3296,
+      "vorsprung": -0.00006,
+      "z": -0.47,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "liga|Liga en.1|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": 3.773,
+     "z": 2.35,
+     "huerde": 4.04,
+     "stabil": true,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3296,
+      "vorsprung": 0.00011,
+      "z": 0.73,
+      "nominalUeber1645": false
      }
     }
    ],
-   "rechenzeitSekunden": 402
+   "quellensuche": {
+    "verfuegbar": [
+     {
+      "gruppe": "termin",
+      "quelle": "Europapokal-Spielplaene (OpenFootball, CC0)",
+      "spieleMitWert": 4571,
+      "verfuegbar": true,
+      "lueckeVorher": 1.03595,
+      "lueckeNachher": 1.03591,
+      "schliesst": 0.00004
+     },
+     {
+      "gruppe": "pokal",
+      "quelle": "Nationale Pokale (OpenFootball/Wikipedia, CC0)",
+      "spieleMitWert": 261,
+      "verfuegbar": false
+     },
+     {
+      "gruppe": "trainer",
+      "quelle": "Trainerwechsel (Wikidata, CC0)",
+      "spieleMitWert": 3766,
+      "verfuegbar": true,
+      "lueckeVorher": 1.03595,
+      "lueckeNachher": 1.03632,
+      "schliesst": -0.00037
+     },
+     {
+      "gruppe": "reise",
+      "quelle": "Stadionkoordinaten (Wikidata, CC0)",
+      "spieleMitWert": 6102,
+      "verfuegbar": true,
+      "lueckeVorher": 1.03595,
+      "lueckeNachher": 1.03598,
+      "schliesst": -0.00004
+     },
+     {
+      "gruppe": "nachrichten",
+      "quelle": "Nachrichtenlage (GDELT)",
+      "spieleMitWert": 0,
+      "verfuegbar": false
+     }
+    ],
+    "luecken": 10,
+    "lueckenSpiele": 6347,
+    "kandidaten": [
+     {
+      "gruppe": "termin",
+      "schliesst": 0.00004
+     }
+    ],
+    "geprueft": [
+     {
+      "gruppe": "termin",
+      "z": 0.61,
+      "huerde": 3.53,
+      "stabil": true,
+      "besteht": false
+     }
+    ],
+    "aufgenommen": []
+   },
+   "rechenzeitSekunden": 109
   },
   {
    "stichtag": "2022-07-01",
    "bis": "2023-07-01",
    "spieleBekannt": 50176,
    "spieleZukunft": 3296,
+   "grundmodell": {
+    "kandidat": "K5",
+    "logLossVorjahr": 1.00407,
+    "spiele": 3296,
+    "regel": "kleinster Log-Loss 1X2 im Jahr vor dem Stichtag, nur Spiele davor"
+   },
+   "huerdeWahl": 4.76,
+   "pruefbuchVersuche": 16,
    "verlust": {
-    "roh": 0.9915,
-    "kalibriert": 0.9916,
-    "alt": 0.9916,
-    "neu": 0.9916
+    "roh": 0.9918,
+    "kalibriert": 0.9907,
+    "alt": 0.9907,
+    "neu": 0.9907,
+    "neuOhneErkenntnisse": 0.9907
    },
    "kalibrierung": {
     "roh": {
-     "brier": 0.5909,
-     "ece": 0.0044
+     "brier": 0.591,
+     "ece": 0.0054
     },
     "kalibriert": {
-     "brier": 0.5912,
-     "ece": 0.0131
+     "brier": 0.5905,
+     "ece": 0.0091
     },
     "alt": {
-     "brier": 0.5912,
-     "ece": 0.0131
+     "brier": 0.5905,
+     "ece": 0.0091
     },
     "neu": {
-     "brier": 0.5912,
-     "ece": 0.0131
+     "brier": 0.5905,
+     "ece": 0.0091
+    },
+    "neuOhneErkenntnisse": {
+     "brier": 0.5905,
+     "ece": 0.0091
     }
    },
    "gewaehlt": {
     "alt": [],
     "neu": [],
-    "champion": "bleibt"
+    "champion": "bleibt",
+    "erkenntnisseAngewandt": []
    },
    "vergleiche": {
     "neuGegenRoh": {
-     "vorsprung": -0.00015,
-     "standardfehler": 0.00092,
-     "z": -0.16
+     "vorsprung": 0.00114,
+     "standardfehler": 0.00087,
+     "z": 1.31
     },
     "neuGegenKalibriert": {
      "vorsprung": 0,
@@ -594,84 +1606,295 @@
      "z": 0
     },
     "kalibriertGegenRoh": {
-     "vorsprung": -0.00015,
-     "standardfehler": 0.00092,
-     "z": -0.16
+     "vorsprung": 0.00114,
+     "standardfehler": 0.00087,
+     "z": 1.31
+    },
+    "erkenntnisseBeitrag": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
     }
+   },
+   "wirkungErkenntnisse": [],
+   "lernstrategie": {
+    "dRuhe": 0.5,
+    "dPpg10": 0.5,
+    "dTitel": 0.6666666666666666,
+    "dFormSchrumpf": 0.4,
+    "dSaisonPpg": 0.3333333333333333,
+    "dGd10": 0.5,
+    "liga": 0.2,
+    "dDuell": 0.4,
+    "monat": 0.6666666666666666,
+    "dElo": 0.2,
+    "lnH": 0.4,
+    "dSaisonGd": 0.6666666666666666,
+    "dEuropa": 0.6666666666666666,
+    "land": 0.5,
+    "dPiAlle": 0.5,
+    "dOrt": 0.5,
+    "dLast14": 0.6666666666666666,
+    "dLast7": 0.6666666666666666,
+    "tempo10": 0.6666666666666666,
+    "dGa10": 0.6666666666666666,
+    "dAbstieg": 0.6666666666666666
    },
    "hypothesen": [
     {
-     "hypothese": "reiseKm|reiseKm Stufe 4/5|Remis",
+     "hypothese": "piErw|piErw Stufe 3/5|Remis",
      "grund": null,
-     "z": -0.58,
-     "huerde": 3.49,
+     "zBeobachtet": 2.896,
+     "z": 1.62,
+     "huerde": 4.15,
      "stabil": false,
      "entscheidung": "abgelehnt",
-     "bestaetigung": {
+     "beobachtungFolgemonate": {
       "spiele": 3296,
-      "vorsprung": -0.00071,
-      "z": -1.92,
-      "bestaetigt": false
+      "vorsprung": -0.00002,
+      "z": -0.11,
+      "nominalUeber1645": false
      }
     },
     {
-     "hypothese": "dFehlt|dFehlt Stufe 4/4 (hoechste)|Heimsieg",
+     "hypothese": "saisonFortschritt|saisonFortschritt Stufe 3/5|Auswaertssieg",
      "grund": null,
-     "z": 3,
-     "huerde": 3.49,
+     "zBeobachtet": 2.482,
+     "z": 0.95,
+     "huerde": 4.15,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3296,
+      "vorsprung": 0.00006,
+      "z": 0.4,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "tempo10|tempo10 Stufe 4/5|Heimsieg",
+     "grund": null,
+     "zBeobachtet": -2.686,
+     "z": 0.39,
+     "huerde": 4.15,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3296,
+      "vorsprung": -0.00017,
+      "z": -2.19,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dLast14|dLast14 Stufe 1/2 (niedrigste)|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": 2.268,
+     "z": -1.32,
+     "huerde": 4.15,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3296,
+      "vorsprung": 0.00011,
+      "z": 1.43,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dGd10|dGd10 Stufe 4/5|Heimsieg",
+     "grund": null,
+     "zBeobachtet": -2.514,
+     "z": 1.06,
+     "huerde": 4.15,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3296,
+      "vorsprung": -0.0004,
+      "z": -1.93,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dDuell|dDuell Stufe 1/5 (niedrigste)|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": 3.043,
+     "z": 1.27,
+     "huerde": 4.15,
      "stabil": true,
      "entscheidung": "abgelehnt",
-     "bestaetigung": {
+     "beobachtungFolgemonate": {
       "spiele": 3296,
-      "vorsprung": 0.00075,
-      "z": 1.79,
-      "bestaetigt": true
+      "vorsprung": 0.00059,
+      "z": 1.98,
+      "nominalUeber1645": true
      }
     },
     {
-     "hypothese": "dGd10|dGd10 Stufe 4/5|Remis",
+     "hypothese": "land|Land nl|Auswaertssieg",
      "grund": null,
-     "z": 0.25,
-     "huerde": 3.49,
+     "zBeobachtet": 2.299,
+     "z": -1.02,
+     "huerde": 4.15,
      "stabil": false,
      "entscheidung": "abgelehnt",
-     "bestaetigung": {
+     "beobachtungFolgemonate": {
       "spiele": 3296,
-      "vorsprung": -0.00107,
-      "z": -2.64,
-      "bestaetigt": false
+      "vorsprung": -0.00018,
+      "z": -0.56,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dDuell|dDuell Stufe 1/5 (niedrigste)|Heimsieg",
+     "grund": null,
+     "zBeobachtet": -2.627,
+     "z": 1.27,
+     "huerde": 4.15,
+     "stabil": true,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3296,
+      "vorsprung": 0.00059,
+      "z": 1.98,
+      "nominalUeber1645": true
+     }
+    },
+    {
+     "hypothese": "dSaisonPpg|dSaisonPpg Stufe 4/5|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": 2.3,
+     "z": 0.97,
+     "huerde": 4.15,
+     "stabil": true,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3296,
+      "vorsprung": -0.00016,
+      "z": -1.47,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "liga|Liga nl.1|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": 2.299,
+     "z": -1.02,
+     "huerde": 4.15,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3296,
+      "vorsprung": -0.00018,
+      "z": -0.56,
+      "nominalUeber1645": false
      }
     }
    ],
-   "rechenzeitSekunden": 465
+   "quellensuche": {
+    "verfuegbar": [
+     {
+      "gruppe": "termin",
+      "quelle": "Europapokal-Spielplaene (OpenFootball, CC0)",
+      "spieleMitWert": 2469,
+      "verfuegbar": true,
+      "lueckeVorher": 1.00983,
+      "lueckeNachher": 1.01024,
+      "schliesst": -0.00041
+     },
+     {
+      "gruppe": "pokal",
+      "quelle": "Nationale Pokale (OpenFootball/Wikipedia, CC0)",
+      "spieleMitWert": 217,
+      "verfuegbar": false
+     },
+     {
+      "gruppe": "trainer",
+      "quelle": "Trainerwechsel (Wikidata, CC0)",
+      "spieleMitWert": 2438,
+      "verfuegbar": true,
+      "lueckeVorher": 1.00983,
+      "lueckeNachher": 1.0112,
+      "schliesst": -0.00138
+     },
+     {
+      "gruppe": "reise",
+      "quelle": "Stadionkoordinaten (Wikidata, CC0)",
+      "spieleMitWert": 3038,
+      "verfuegbar": true,
+      "lueckeVorher": 1.00983,
+      "lueckeNachher": 1.00948,
+      "schliesst": 0.00035
+     },
+     {
+      "gruppe": "nachrichten",
+      "quelle": "Nachrichtenlage (GDELT)",
+      "spieleMitWert": 0,
+      "verfuegbar": false
+     }
+    ],
+    "luecken": 10,
+    "lueckenSpiele": 2618,
+    "kandidaten": [
+     {
+      "gruppe": "reise",
+      "schliesst": 0.00035
+     }
+    ],
+    "geprueft": [
+     {
+      "gruppe": "reise",
+      "z": 0.14,
+      "huerde": 3.62,
+      "stabil": false,
+      "besteht": false
+     }
+    ],
+    "aufgenommen": []
+   },
+   "rechenzeitSekunden": 157
   },
   {
    "stichtag": "2023-07-01",
    "bis": "2024-07-01",
    "spieleBekannt": 53472,
    "spieleZukunft": 3222,
+   "grundmodell": {
+    "kandidat": "K1",
+    "logLossVorjahr": 0.99145,
+    "spiele": 3296,
+    "regel": "kleinster Log-Loss 1X2 im Jahr vor dem Stichtag, nur Spiele davor"
+   },
+   "huerdeWahl": 4.83,
+   "pruefbuchVersuche": 19,
    "verlust": {
-    "roh": 0.9848,
-    "kalibriert": 0.9834,
-    "alt": 0.9818,
-    "neu": 0.9834
+    "roh": 0.9837,
+    "kalibriert": 0.9821,
+    "alt": 0.9815,
+    "neu": 0.9821,
+    "neuOhneErkenntnisse": 0.9821
    },
    "kalibrierung": {
     "roh": {
-     "brier": 0.5868,
-     "ece": 0.013
+     "brier": 0.5863,
+     "ece": 0.0142
     },
     "kalibriert": {
-     "brier": 0.5863,
-     "ece": 0.0096
+     "brier": 0.5856,
+     "ece": 0.0091
     },
     "alt": {
-     "brier": 0.5854,
-     "ece": 0.0085
+     "brier": 0.5852,
+     "ece": 0.0072
     },
     "neu": {
-     "brier": 0.5863,
-     "ece": 0.0096
+     "brier": 0.5856,
+     "ece": 0.0091
+    },
+    "neuOhneErkenntnisse": {
+     "brier": 0.5856,
+     "ece": 0.0091
     }
    },
    "gewaehlt": {
@@ -679,13 +1902,14 @@
      "staerke"
     ],
     "neu": [],
-    "champion": "bleibt"
+    "champion": "bleibt",
+    "erkenntnisseAngewandt": []
    },
    "vergleiche": {
     "neuGegenRoh": {
-     "vorsprung": 0.00141,
-     "standardfehler": 0.00104,
-     "z": 1.36
+     "vorsprung": 0.00158,
+     "standardfehler": 0.00125,
+     "z": 1.26
     },
     "neuGegenKalibriert": {
      "vorsprung": 0,
@@ -693,203 +1917,639 @@
      "z": 0
     },
     "neuGegenAlt": {
-     "vorsprung": -0.00153,
-     "standardfehler": 0.00036,
-     "z": -4.19
+     "vorsprung": -0.00066,
+     "standardfehler": 0.00019,
+     "z": -3.56
     },
     "altGegenKalibriert": {
-     "vorsprung": 0.00153,
-     "standardfehler": 0.00036,
-     "z": 4.19
+     "vorsprung": 0.00066,
+     "standardfehler": 0.00019,
+     "z": 3.56
     },
     "kalibriertGegenRoh": {
-     "vorsprung": 0.00141,
-     "standardfehler": 0.00104,
-     "z": 1.36
+     "vorsprung": 0.00158,
+     "standardfehler": 0.00125,
+     "z": 1.26
+    },
+    "erkenntnisseBeitrag": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
     }
+   },
+   "wirkungErkenntnisse": [],
+   "lernstrategie": {
+    "dRuhe": 0.5,
+    "dPpg10": 0.5,
+    "dTitel": 0.6666666666666666,
+    "dFormSchrumpf": 0.4,
+    "dSaisonPpg": 0.2,
+    "dGd10": 0.4,
+    "liga": 0.2,
+    "dDuell": 0.2,
+    "monat": 0.6666666666666666,
+    "dElo": 0.2,
+    "lnH": 0.4,
+    "dSaisonGd": 0.6666666666666666,
+    "dEuropa": 0.6666666666666666,
+    "land": 0.4,
+    "dPiAlle": 0.5,
+    "dOrt": 0.5,
+    "dLast14": 0.5,
+    "dLast7": 0.6666666666666666,
+    "tempo10": 0.5,
+    "dGa10": 0.6666666666666666,
+    "dAbstieg": 0.6666666666666666,
+    "piErw": 0.6666666666666666,
+    "saisonFortschritt": 0.6666666666666666
    },
    "hypothesen": [
     {
      "hypothese": "dGd5|dGd5 Stufe 3/5|Remis",
      "grund": null,
-     "z": -3.43,
-     "huerde": 3.5,
+     "zBeobachtet": -3.487,
+     "z": -3.19,
+     "huerde": 4.23,
      "stabil": false,
      "entscheidung": "abgelehnt",
-     "bestaetigung": {
+     "beobachtungFolgemonate": {
       "spiele": 3222,
-      "vorsprung": -0.00034,
-      "z": -0.61,
-      "bestaetigt": false
+      "vorsprung": 0.00003,
+      "z": 0.18,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dPpg5|dPpg5 Stufe 4/5|Heimsieg",
+     "grund": null,
+     "zBeobachtet": 3.056,
+     "z": -2.31,
+     "huerde": 4.23,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3222,
+      "vorsprung": -0.00008,
+      "z": -0.36,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dFormExtrem|dFormExtrem Stufe 4/5|Heimsieg",
+     "grund": null,
+     "zBeobachtet": 3.056,
+     "z": -2.31,
+     "huerde": 4.23,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3222,
+      "vorsprung": -0.00008,
+      "z": -0.36,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dSerieS|dSerieS Stufe 1/5 (niedrigste)|Remis",
+     "grund": null,
+     "zBeobachtet": -2.964,
+     "z": 1.02,
+     "huerde": 4.23,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3222,
+      "vorsprung": 0.00019,
+      "z": 1.03,
+      "nominalUeber1645": false
      }
     },
     {
      "hypothese": "saisonFortschritt|saisonFortschritt Stufe 5/5 (hoechste)|Heimsieg",
      "grund": null,
-     "z": 0.5,
-     "huerde": 3.5,
-     "stabil": false,
+     "zBeobachtet": 3.156,
+     "z": 0.75,
+     "huerde": 4.23,
+     "stabil": true,
      "entscheidung": "abgelehnt",
-     "bestaetigung": {
+     "beobachtungFolgemonate": {
       "spiele": 3222,
-      "vorsprung": -0.00034,
-      "z": -0.62,
-      "bestaetigt": false
+      "vorsprung": 0,
+      "z": 0.01,
+      "nominalUeber1645": false
      }
     },
     {
      "hypothese": "monat|Monat 05|Heimsieg",
      "grund": null,
-     "z": -1.48,
-     "huerde": 3.5,
+     "zBeobachtet": 3.127,
+     "z": 0.39,
+     "huerde": 4.23,
      "stabil": false,
      "entscheidung": "abgelehnt",
-     "bestaetigung": {
+     "beobachtungFolgemonate": {
       "spiele": 3222,
-      "vorsprung": -0.00031,
-      "z": -0.51,
-      "bestaetigt": false
+      "vorsprung": 0.00008,
+      "z": 0.21,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dRuhe|dRuhe Stufe 2/4|Heimsieg",
+     "grund": null,
+     "zBeobachtet": 3.665,
+     "z": -0.6,
+     "huerde": 4.23,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3222,
+      "vorsprung": -0.00021,
+      "z": -0.84,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dRuhe|dRuhe Stufe 2/4|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": -3.059,
+     "z": -0.6,
+     "huerde": 4.23,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3222,
+      "vorsprung": -0.00021,
+      "z": -0.84,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "land|Land pt|Remis",
+     "grund": null,
+     "zBeobachtet": -3.177,
+     "z": -1.25,
+     "huerde": 4.23,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3222,
+      "vorsprung": -0.00027,
+      "z": -0.62,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "liga|Liga pt.1|Remis",
+     "grund": null,
+     "zBeobachtet": -3.177,
+     "z": -1.25,
+     "huerde": 4.23,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 3222,
+      "vorsprung": -0.00027,
+      "z": -0.62,
+      "nominalUeber1645": false
      }
     }
    ],
-   "rechenzeitSekunden": 919
+   "quellensuche": {
+    "verfuegbar": [
+     {
+      "gruppe": "termin",
+      "quelle": "Europapokal-Spielplaene (OpenFootball, CC0)",
+      "spieleMitWert": 2400,
+      "verfuegbar": true,
+      "lueckeVorher": 0.98248,
+      "lueckeNachher": 0.98307,
+      "schliesst": -0.00059
+     },
+     {
+      "gruppe": "pokal",
+      "quelle": "Nationale Pokale (OpenFootball/Wikipedia, CC0)",
+      "spieleMitWert": 229,
+      "verfuegbar": false
+     },
+     {
+      "gruppe": "trainer",
+      "quelle": "Trainerwechsel (Wikidata, CC0)",
+      "spieleMitWert": 2556,
+      "verfuegbar": true,
+      "lueckeVorher": 0.98248,
+      "lueckeNachher": 0.98338,
+      "schliesst": -0.0009
+     },
+     {
+      "gruppe": "reise",
+      "quelle": "Stadionkoordinaten (Wikidata, CC0)",
+      "spieleMitWert": 3040,
+      "verfuegbar": true,
+      "lueckeVorher": 0.98248,
+      "lueckeNachher": 0.98245,
+      "schliesst": 0.00004
+     },
+     {
+      "gruppe": "nachrichten",
+      "quelle": "Nachrichtenlage (GDELT)",
+      "spieleMitWert": 0,
+      "verfuegbar": false
+     }
+    ],
+    "luecken": 10,
+    "lueckenSpiele": 2268,
+    "kandidaten": [
+     {
+      "gruppe": "reise",
+      "schliesst": 0.00004
+     }
+    ],
+    "geprueft": [
+     {
+      "gruppe": "reise",
+      "z": 1.07,
+      "huerde": 3.7,
+      "stabil": true,
+      "besteht": false
+     }
+    ],
+    "aufgenommen": []
+   },
+   "rechenzeitSekunden": 302
   },
   {
    "stichtag": "2024-07-01",
    "bis": "2025-07-01",
    "spieleBekannt": 56694,
    "spieleZukunft": 5462,
+   "grundmodell": {
+    "kandidat": "K5",
+    "logLossVorjahr": 0.98259,
+    "spiele": 3222,
+    "regel": "kleinster Log-Loss 1X2 im Jahr vor dem Stichtag, nur Spiele davor"
+   },
+   "huerdeWahl": 4.89,
+   "pruefbuchVersuche": 22,
    "verlust": {
-    "roh": 1.0231,
-    "kalibriert": 1.0214,
-    "alt": 1.0205,
-    "neu": 1.0214
+    "roh": 1.0226,
+    "kalibriert": 1.0207,
+    "alt": 1.0203,
+    "neu": 1.0203,
+    "neuOhneErkenntnisse": 1.0203
    },
    "kalibrierung": {
     "roh": {
-     "brier": 0.6139,
-     "ece": 0.0113
+     "brier": 0.6137,
+     "ece": 0.0121
     },
     "kalibriert": {
-     "brier": 0.6129,
-     "ece": 0.0025
+     "brier": 0.6124,
+     "ece": 0.0035
     },
     "alt": {
-     "brier": 0.6123,
-     "ece": 0.0049
+     "brier": 0.6122,
+     "ece": 0.0041
     },
     "neu": {
-     "brier": 0.6129,
-     "ece": 0.0025
+     "brier": 0.6122,
+     "ece": 0.0041
+    },
+    "neuOhneErkenntnisse": {
+     "brier": 0.6122,
+     "ece": 0.0041
     }
    },
    "gewaehlt": {
     "alt": [
      "staerke"
     ],
-    "neu": [],
-    "champion": "bleibt"
+    "neu": [
+     "staerke"
+    ],
+    "champion": "ersetzt",
+    "erkenntnisseAngewandt": []
    },
    "vergleiche": {
     "neuGegenRoh": {
-     "vorsprung": 0.00172,
-     "standardfehler": 0.0007,
-     "z": 2.45
+     "vorsprung": 0.00238,
+     "standardfehler": 0.00063,
+     "z": 3.75
     },
     "neuGegenKalibriert": {
+     "vorsprung": 0.00039,
+     "standardfehler": 0.00016,
+     "z": 2.5
+    },
+    "neuGegenAlt": {
      "vorsprung": 0,
      "standardfehler": 0,
      "z": 0
     },
-    "neuGegenAlt": {
-     "vorsprung": -0.0009,
-     "standardfehler": 0.0003,
-     "z": -2.96
-    },
     "altGegenKalibriert": {
-     "vorsprung": 0.0009,
-     "standardfehler": 0.0003,
-     "z": 2.96
+     "vorsprung": 0.00039,
+     "standardfehler": 0.00016,
+     "z": 2.5
     },
     "kalibriertGegenRoh": {
-     "vorsprung": 0.00172,
-     "standardfehler": 0.0007,
-     "z": 2.45
+     "vorsprung": 0.00198,
+     "standardfehler": 0.00064,
+     "z": 3.11
+    },
+    "erkenntnisseBeitrag": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
     }
+   },
+   "wirkungErkenntnisse": [],
+   "lernstrategie": {
+    "dRuhe": 0.3333333333333333,
+    "dPpg10": 0.5,
+    "dTitel": 0.6666666666666666,
+    "dFormSchrumpf": 0.4,
+    "dSaisonPpg": 0.2,
+    "dGd10": 0.4,
+    "liga": 0.2,
+    "dDuell": 0.2,
+    "monat": 0.5,
+    "dElo": 0.2,
+    "lnH": 0.4,
+    "dSaisonGd": 0.6666666666666666,
+    "dEuropa": 0.6666666666666666,
+    "land": 0.3333333333333333,
+    "dPiAlle": 0.5,
+    "dOrt": 0.5,
+    "dLast14": 0.5,
+    "dLast7": 0.6666666666666666,
+    "tempo10": 0.5,
+    "dGa10": 0.6666666666666666,
+    "dAbstieg": 0.6666666666666666,
+    "piErw": 0.6666666666666666,
+    "saisonFortschritt": 0.5,
+    "dGd5": 0.6666666666666666,
+    "dPpg5": 0.6666666666666666,
+    "dFormExtrem": 0.6666666666666666,
+    "dSerieS": 0.6666666666666666
    },
    "hypothesen": [
     {
-     "hypothese": "dLnStart|dLnStart Stufe 1/4 (niedrigste)|Auswaertssieg",
+     "hypothese": "lnD|lnD Stufe 2/5|Heimsieg",
      "grund": null,
-     "z": 2.86,
-     "huerde": 3.5,
-     "stabil": true,
-     "entscheidung": "abgelehnt",
-     "bestaetigung": {
-      "spiele": 5462,
-      "vorsprung": 0.00073,
-      "z": 1.2,
-      "bestaetigt": false
-     }
-    },
-    {
-     "hypothese": "dLnStart|dLnStart Stufe 1/4 (niedrigste)|Heimsieg",
-     "grund": null,
-     "z": 2.86,
-     "huerde": 3.5,
-     "stabil": true,
-     "entscheidung": "abgelehnt",
-     "bestaetigung": {
-      "spiele": 5462,
-      "vorsprung": 0.00073,
-      "z": 1.2,
-      "bestaetigt": false
-     }
-    },
-    {
-     "hypothese": "dLnStart|dLnStart Stufe 4/4 (hoechste)|Auswaertssieg",
-     "grund": null,
-     "z": 1.31,
-     "huerde": 3.5,
+     "zBeobachtet": 2.275,
+     "z": -0.17,
+     "huerde": 4.29,
      "stabil": false,
      "entscheidung": "abgelehnt",
-     "bestaetigung": {
+     "beobachtungFolgemonate": {
       "spiele": 5462,
-      "vorsprung": -0.00033,
-      "z": -0.64,
-      "bestaetigt": false
+      "vorsprung": 0.00006,
+      "z": 0.62,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dGf10|dGf10 Stufe 5/5 (hoechste)|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": -2.117,
+     "z": -0.33,
+     "huerde": 4.29,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 5462,
+      "vorsprung": -0.00009,
+      "z": -0.41,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dTitel|dTitel Stufe 4/4 (hoechste)|Heimsieg",
+     "grund": null,
+     "zBeobachtet": 2.923,
+     "z": 1.27,
+     "huerde": 4.29,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 5462,
+      "vorsprung": -0.00012,
+      "z": -1.1,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dSaisonGd|dSaisonGd Stufe 1/5 (niedrigste)|Heimsieg",
+     "grund": null,
+     "zBeobachtet": -2.116,
+     "z": 0.69,
+     "huerde": 4.29,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 5462,
+      "vorsprung": -0.00006,
+      "z": -0.23,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dGd5|dGd5 Stufe 1/5 (niedrigste)|Remis",
+     "grund": null,
+     "zBeobachtet": 1.979,
+     "z": -1.43,
+     "huerde": 4.29,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 5462,
+      "vorsprung": 0.00003,
+      "z": 0.65,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dTitel|dTitel Stufe 4/4 (hoechste)|Remis",
+     "grund": null,
+     "zBeobachtet": -1.957,
+     "z": 1.27,
+     "huerde": 4.29,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 5462,
+      "vorsprung": -0.00012,
+      "z": -1.1,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "tempo10|tempo10 Stufe 3/5|Remis",
+     "grund": null,
+     "zBeobachtet": -2.148,
+     "z": -1.71,
+     "huerde": 4.29,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 5462,
+      "vorsprung": -0.00007,
+      "z": -0.52,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "land|Land en|Remis",
+     "grund": null,
+     "zBeobachtet": -2.042,
+     "z": 1.11,
+     "huerde": 4.29,
+     "stabil": true,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 5462,
+      "vorsprung": 0.00006,
+      "z": 0.27,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dElo|dElo Stufe 5/5 (hoechste)|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": -2.12,
+     "z": 0.65,
+     "huerde": 4.29,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 5462,
+      "vorsprung": -0.00015,
+      "z": -0.53,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dSaisonPpg|dSaisonPpg Stufe 5/5 (hoechste)|Heimsieg",
+     "grund": null,
+     "zBeobachtet": 1.969,
+     "z": -0.08,
+     "huerde": 4.29,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 5462,
+      "vorsprung": 0.00026,
+      "z": 1.36,
+      "nominalUeber1645": false
      }
     }
    ],
-   "rechenzeitSekunden": 1371
+   "quellensuche": {
+    "verfuegbar": [
+     {
+      "gruppe": "termin",
+      "quelle": "Europapokal-Spielplaene (OpenFootball, CC0)",
+      "spieleMitWert": 2426,
+      "verfuegbar": true,
+      "lueckeVorher": 0.96066,
+      "lueckeNachher": 0.96072,
+      "schliesst": -0.00006
+     },
+     {
+      "gruppe": "pokal",
+      "quelle": "Nationale Pokale (OpenFootball/Wikipedia, CC0)",
+      "spieleMitWert": 310,
+      "verfuegbar": true,
+      "lueckeVorher": 0.96066,
+      "lueckeNachher": 0.96213,
+      "schliesst": -0.00147
+     },
+     {
+      "gruppe": "trainer",
+      "quelle": "Trainerwechsel (Wikidata, CC0)",
+      "spieleMitWert": 2547,
+      "verfuegbar": true,
+      "lueckeVorher": 0.96066,
+      "lueckeNachher": 0.96151,
+      "schliesst": -0.00085
+     },
+     {
+      "gruppe": "reise",
+      "quelle": "Stadionkoordinaten (Wikidata, CC0)",
+      "spieleMitWert": 2970,
+      "verfuegbar": true,
+      "lueckeVorher": 0.96066,
+      "lueckeNachher": 0.96059,
+      "schliesst": 0.00007
+     },
+     {
+      "gruppe": "nachrichten",
+      "quelle": "Nachrichtenlage (GDELT)",
+      "spieleMitWert": 4,
+      "verfuegbar": false
+     }
+    ],
+    "luecken": 10,
+    "lueckenSpiele": 2635,
+    "kandidaten": [
+     {
+      "gruppe": "reise",
+      "schliesst": 0.00007
+     }
+    ],
+    "geprueft": [
+     {
+      "gruppe": "reise",
+      "z": 1.62,
+      "huerde": 3.76,
+      "stabil": true,
+      "besteht": false
+     }
+    ],
+    "aufgenommen": []
+   },
+   "rechenzeitSekunden": 427
   },
   {
    "stichtag": "2025-07-01",
    "bis": "2026-07-01",
    "spieleBekannt": 62156,
    "spieleZukunft": 2741,
+   "grundmodell": {
+    "kandidat": "K6",
+    "logLossVorjahr": 1.0225,
+    "spiele": 5462,
+    "regel": "kleinster Log-Loss 1X2 im Jahr vor dem Stichtag, nur Spiele davor"
+   },
+   "huerdeWahl": 4.94,
+   "pruefbuchVersuche": 25,
    "verlust": {
-    "roh": 0.9772,
-    "kalibriert": 0.9797,
-    "alt": 0.9797,
-    "neu": 0.978
+    "roh": 0.9791,
+    "kalibriert": 0.9798,
+    "alt": 0.9798,
+    "neu": 0.9781,
+    "neuOhneErkenntnisse": 0.9781
    },
    "kalibrierung": {
     "roh": {
-     "brier": 0.5806,
-     "ece": 0.0136
+     "brier": 0.5819,
+     "ece": 0.0167
     },
     "kalibriert": {
-     "brier": 0.5823,
-     "ece": 0.0222
+     "brier": 0.5824,
+     "ece": 0.0251
     },
     "alt": {
-     "brier": 0.5823,
-     "ece": 0.0222
+     "brier": 0.5824,
+     "ece": 0.0251
     },
     "neu": {
      "brier": 0.581,
-     "ece": 0.0227
+     "ece": 0.0226
+    },
+    "neuOhneErkenntnisse": {
+     "brier": 0.581,
+     "ece": 0.0226
     }
    },
    "gewaehlt": {
@@ -897,23 +2557,24 @@
     "neu": [
      "staerke"
     ],
-    "champion": "ersetzt"
+    "champion": "bleibt",
+    "erkenntnisseAngewandt": []
    },
    "vergleiche": {
     "neuGegenRoh": {
-     "vorsprung": -0.00084,
-     "standardfehler": 0.00117,
-     "z": -0.72
+     "vorsprung": 0.00108,
+     "standardfehler": 0.0008,
+     "z": 1.35
     },
     "neuGegenKalibriert": {
-     "vorsprung": 0.00164,
-     "standardfehler": 0.00066,
-     "z": 2.5
+     "vorsprung": 0.00173,
+     "standardfehler": 0.00065,
+     "z": 2.64
     },
     "neuGegenAlt": {
-     "vorsprung": 0.00164,
-     "standardfehler": 0.00066,
-     "z": 2.5
+     "vorsprung": 0.00173,
+     "standardfehler": 0.00065,
+     "z": 2.64
     },
     "altGegenKalibriert": {
      "vorsprung": 0,
@@ -921,102 +2582,489 @@
      "z": 0
     },
     "kalibriertGegenRoh": {
-     "vorsprung": -0.00248,
-     "standardfehler": 0.00093,
-     "z": -2.66
+     "vorsprung": -0.00064,
+     "standardfehler": 0.00061,
+     "z": -1.05
+    },
+    "erkenntnisseBeitrag": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
     }
+   },
+   "wirkungErkenntnisse": [],
+   "lernstrategie": {
+    "dRuhe": 0.3333333333333333,
+    "dPpg10": 0.5,
+    "dTitel": 0.4,
+    "dFormSchrumpf": 0.4,
+    "dSaisonPpg": 0.2,
+    "dGd10": 0.4,
+    "liga": 0.2,
+    "dDuell": 0.2,
+    "monat": 0.5,
+    "dElo": 0.2,
+    "lnH": 0.4,
+    "dSaisonGd": 0.5,
+    "dEuropa": 0.6666666666666666,
+    "land": 0.2,
+    "dPiAlle": 0.5,
+    "dOrt": 0.5,
+    "dLast14": 0.5,
+    "dLast7": 0.6666666666666666,
+    "tempo10": 0.4,
+    "dGa10": 0.6666666666666666,
+    "dAbstieg": 0.6666666666666666,
+    "piErw": 0.6666666666666666,
+    "saisonFortschritt": 0.5,
+    "dGd5": 0.5,
+    "dPpg5": 0.6666666666666666,
+    "dFormExtrem": 0.6666666666666666,
+    "dSerieS": 0.6666666666666666,
+    "lnD": 0.6666666666666666,
+    "dGf10": 0.6666666666666666
    },
    "hypothesen": [
     {
-     "hypothese": "dAbstieg|dAbstieg Stufe 4/5|Heimsieg",
-     "grund": null,
-     "z": -0.78,
-     "huerde": 3.5,
-     "stabil": false,
-     "entscheidung": "abgelehnt",
-     "bestaetigung": {
-      "spiele": 2741,
-      "vorsprung": -0.00006,
-      "z": -0.48,
-      "bestaetigt": false
-     }
+     "hypothese": "liga|Liga it.2|Remis",
+     "grund": "nicht pruefbar: Lage in nur 1 von 3 Fenstern vertreten",
+     "zBeobachtet": 2.339
     },
     {
-     "hypothese": "dRuhe|dRuhe Stufe 1/4 (niedrigste)|Heimsieg",
+     "hypothese": "dAbstieg|dAbstieg Stufe 4/5|Heimsieg",
      "grund": null,
-     "z": 1.71,
-     "huerde": 3.5,
-     "stabil": true,
+     "zBeobachtet": 2.742,
+     "z": -0.79,
+     "huerde": 4.32,
+     "stabil": false,
      "entscheidung": "abgelehnt",
-     "bestaetigung": {
+     "beobachtungFolgemonate": {
       "spiele": 2741,
-      "vorsprung": -0.00015,
-      "z": -1.52,
-      "bestaetigt": false
+      "vorsprung": -0.00006,
+      "z": -0.51,
+      "nominalUeber1645": false
      }
     },
     {
      "hypothese": "dAbstieg|dAbstieg Stufe 4/5|Auswaertssieg",
      "grund": null,
-     "z": -0.78,
-     "huerde": 3.51,
+     "zBeobachtet": -2.447,
+     "z": -0.79,
+     "huerde": 4.32,
      "stabil": false,
      "entscheidung": "abgelehnt",
-     "bestaetigung": {
+     "beobachtungFolgemonate": {
       "spiele": 2741,
       "vorsprung": -0.00006,
-      "z": -0.48,
-      "bestaetigt": false
+      "z": -0.51,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dRuhe|dRuhe Stufe 1/4 (niedrigste)|Heimsieg",
+     "grund": null,
+     "zBeobachtet": 3.724,
+     "z": 1.7,
+     "huerde": 4.32,
+     "stabil": true,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 2741,
+      "vorsprung": -0.00015,
+      "z": -1.51,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dPiAlle|dPiAlle Stufe 1/5 (niedrigste)|Heimsieg",
+     "grund": null,
+     "zBeobachtet": 2.266,
+     "z": -0.51,
+     "huerde": 4.32,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 2741,
+      "vorsprung": -0.0003,
+      "z": -0.87,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "dTitel|dTitel Stufe 2/5|Auswaertssieg",
+     "grund": null,
+     "zBeobachtet": -2.347,
+     "z": 1.38,
+     "huerde": 4.32,
+     "stabil": true,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 2741,
+      "vorsprung": -0.00002,
+      "z": -0.09,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "land|Land it|Remis",
+     "grund": null,
+     "zBeobachtet": 2.654,
+     "z": 2.37,
+     "huerde": 4.32,
+     "stabil": true,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 2741,
+      "vorsprung": -0.00065,
+      "z": -2.18,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "land|Land fr|Heimsieg",
+     "grund": null,
+     "zBeobachtet": 2.609,
+     "z": -2.55,
+     "huerde": 4.32,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 2741,
+      "vorsprung": -0.00009,
+      "z": -1.31,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "land|Land fr|Remis",
+     "grund": null,
+     "zBeobachtet": -2.478,
+     "z": -2.55,
+     "huerde": 4.32,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 2741,
+      "vorsprung": -0.00009,
+      "z": -1.31,
+      "nominalUeber1645": false
+     }
+    },
+    {
+     "hypothese": "liga|Liga de.1|Heimsieg",
+     "grund": null,
+     "zBeobachtet": -2.268,
+     "z": -1.99,
+     "huerde": 4.32,
+     "stabil": false,
+     "entscheidung": "abgelehnt",
+     "beobachtungFolgemonate": {
+      "spiele": 2741,
+      "vorsprung": -0.00004,
+      "z": -0.31,
+      "nominalUeber1645": false
      }
     }
    ],
-   "rechenzeitSekunden": 2461
+   "quellensuche": {
+    "verfuegbar": [
+     {
+      "gruppe": "termin",
+      "quelle": "Europapokal-Spielplaene (OpenFootball, CC0)",
+      "spieleMitWert": 3830,
+      "verfuegbar": true,
+      "lueckeVorher": 1.02498,
+      "lueckeNachher": 1.02511,
+      "schliesst": -0.00013
+     },
+     {
+      "gruppe": "pokal",
+      "quelle": "Nationale Pokale (OpenFootball/Wikipedia, CC0)",
+      "spieleMitWert": 356,
+      "verfuegbar": true,
+      "lueckeVorher": 1.02498,
+      "lueckeNachher": 1.02507,
+      "schliesst": -0.0001
+     },
+     {
+      "gruppe": "trainer",
+      "quelle": "Trainerwechsel (Wikidata, CC0)",
+      "spieleMitWert": 4368,
+      "verfuegbar": true,
+      "lueckeVorher": 1.02498,
+      "lueckeNachher": 1.02533,
+      "schliesst": -0.00035
+     },
+     {
+      "gruppe": "reise",
+      "quelle": "Stadionkoordinaten (Wikidata, CC0)",
+      "spieleMitWert": 5102,
+      "verfuegbar": true,
+      "lueckeVorher": 1.02498,
+      "lueckeNachher": 1.02479,
+      "schliesst": 0.00018
+     },
+     {
+      "gruppe": "nachrichten",
+      "quelle": "Nachrichtenlage (GDELT)",
+      "spieleMitWert": 10,
+      "verfuegbar": false
+     }
+    ],
+    "luecken": 10,
+    "lueckenSpiele": 3371,
+    "kandidaten": [
+     {
+      "gruppe": "reise",
+      "schliesst": 0.00018
+     }
+    ],
+    "geprueft": [
+     {
+      "gruppe": "reise",
+      "z": 0.53,
+      "huerde": 3.82,
+      "stabil": false,
+      "besteht": false
+     }
+    ],
+    "aufgenommen": []
+   },
+   "rechenzeitSekunden": 435
   }
  ],
  "gesamt": {
   "zyklen": 9,
   "spiele": 37631,
   "neuGegenRoh": {
-   "vorsprung": 0.00063,
-   "standardfehler": 0.00025,
-   "z": 2.49,
+   "vorsprung": 0.00084,
+   "standardfehler": 0.00022,
+   "z": 3.8,
    "spiele": 37631
   },
   "neuGegenKalibriert": {
-   "vorsprung": 0.00012,
+   "vorsprung": 0.00018,
    "standardfehler": 0.00005,
-   "z": 2.5,
+   "z": 3.46,
    "spiele": 37631
   },
   "neuGegenAlt": {
-   "vorsprung": -0.00023,
-   "standardfehler": 0.00011,
-   "z": -2.14,
+   "vorsprung": 0.00007,
+   "standardfehler": 0.00005,
+   "z": 1.37,
    "spiele": 37631
   },
   "altGegenKalibriert": {
-   "vorsprung": 0.00035,
-   "standardfehler": 0.0001,
-   "z": 3.6,
+   "vorsprung": 0.00011,
+   "standardfehler": 0.00003,
+   "z": 4.07,
    "spiele": 37631
   },
   "kalibriertGegenRoh": {
-   "vorsprung": 0.00051,
-   "standardfehler": 0.00025,
-   "z": 2.06,
+   "vorsprung": 0.00065,
+   "standardfehler": 0.00022,
+   "z": 3.01,
    "spiele": 37631
   },
-  "steigungVorsprungJeZyklus": 0.00011,
-  "rechenzeitSekunden": 6602
+  "erkenntnisseBeitrag": {
+   "vorsprung": 0,
+   "standardfehler": 0,
+   "z": 0,
+   "spiele": 37631
+  },
+  "steigungVorsprungJeZyklus": 0.00013,
+  "rechenzeitSekunden": 1780
  },
  "hypothesen": {
-  "gebildet": 27,
-  "geprueft": 27,
+  "gebildet": 90,
+  "geprueft": 85,
   "besteht": 0,
-  "bestaetigtAnFolgemonaten": 4,
-  "registerEintraege": 27
+  "bestaetigungen": 0,
+  "bestaetigtAnFolgemonaten": 0,
+  "beobachtungenAbgelehnter": 85,
+  "davonNominalUeber1645": 4,
+  "davonUeberBonferroni": 0,
+  "bonferroniHuerde": 3.24,
+  "registerEintraege": 90
  },
+ "erkenntnisse": [],
+ "quellensuche": [
+  {
+   "stichtag": "2017-07-01",
+   "verfuegbar": [
+    "termin",
+    "trainer",
+    "reise"
+   ],
+   "luecken": 10,
+   "kandidaten": [
+    "reise",
+    "trainer"
+   ],
+   "geprueft": 2,
+   "aufgenommen": []
+  },
+  {
+   "stichtag": "2018-07-01",
+   "verfuegbar": [
+    "termin",
+    "trainer",
+    "reise"
+   ],
+   "luecken": 10,
+   "kandidaten": [
+    "trainer",
+    "termin"
+   ],
+   "geprueft": 2,
+   "aufgenommen": []
+  },
+  {
+   "stichtag": "2019-07-01",
+   "verfuegbar": [
+    "termin",
+    "trainer",
+    "reise"
+   ],
+   "luecken": 10,
+   "kandidaten": [
+    "termin",
+    "reise"
+   ],
+   "geprueft": 2,
+   "aufgenommen": []
+  },
+  {
+   "stichtag": "2020-07-01",
+   "verfuegbar": [
+    "termin",
+    "trainer",
+    "reise"
+   ],
+   "luecken": 10,
+   "kandidaten": [
+    "termin"
+   ],
+   "geprueft": 1,
+   "aufgenommen": []
+  },
+  {
+   "stichtag": "2021-07-01",
+   "verfuegbar": [
+    "termin",
+    "trainer",
+    "reise"
+   ],
+   "luecken": 10,
+   "kandidaten": [
+    "termin"
+   ],
+   "geprueft": 1,
+   "aufgenommen": []
+  },
+  {
+   "stichtag": "2022-07-01",
+   "verfuegbar": [
+    "termin",
+    "trainer",
+    "reise"
+   ],
+   "luecken": 10,
+   "kandidaten": [
+    "reise"
+   ],
+   "geprueft": 1,
+   "aufgenommen": []
+  },
+  {
+   "stichtag": "2023-07-01",
+   "verfuegbar": [
+    "termin",
+    "trainer",
+    "reise"
+   ],
+   "luecken": 10,
+   "kandidaten": [
+    "reise"
+   ],
+   "geprueft": 1,
+   "aufgenommen": []
+  },
+  {
+   "stichtag": "2024-07-01",
+   "verfuegbar": [
+    "termin",
+    "pokal",
+    "trainer",
+    "reise"
+   ],
+   "luecken": 10,
+   "kandidaten": [
+    "reise"
+   ],
+   "geprueft": 1,
+   "aufgenommen": []
+  },
+  {
+   "stichtag": "2025-07-01",
+   "verfuegbar": [
+    "termin",
+    "pokal",
+    "trainer",
+    "reise"
+   ],
+   "luecken": 10,
+   "kandidaten": [
+    "reise"
+   ],
+   "geprueft": 1,
+   "aufgenommen": []
+  }
+ ],
+ "pruefbuchSimulation": {
+  "versuche": 27,
+  "verbraucht": 0.0482143,
+  "huerden": [
+   "merkmalswahl 2017-07-01: 3.65",
+   "hypothesen 2017-07-01: 3.14",
+   "quellensuche 2017-07-01: 2.87",
+   "merkmalswahl 2018-07-01: 4.21",
+   "hypothesen 2018-07-01: 3.59",
+   "quellensuche 2018-07-01: 3.24",
+   "merkmalswahl 2019-07-01: 4.43",
+   "hypothesen 2019-07-01: 3.75",
+   "quellensuche 2019-07-01: 3.45",
+   "merkmalswahl 2020-07-01: 4.58",
+   "hypothesen 2020-07-01: 3.93",
+   "quellensuche 2020-07-01: 3.41",
+   "merkmalswahl 2021-07-01: 4.68",
+   "hypothesen 2021-07-01: 4.04",
+   "quellensuche 2021-07-01: 3.53",
+   "merkmalswahl 2022-07-01: 4.76",
+   "hypothesen 2022-07-01: 4.15",
+   "quellensuche 2022-07-01: 3.62",
+   "merkmalswahl 2023-07-01: 4.83",
+   "hypothesen 2023-07-01: 4.23",
+   "quellensuche 2023-07-01: 3.7",
+   "merkmalswahl 2024-07-01: 4.89",
+   "hypothesen 2024-07-01: 4.29",
+   "quellensuche 2024-07-01: 3.76",
+   "merkmalswahl 2025-07-01: 4.94",
+   "hypothesen 2025-07-01: 4.32",
+   "quellensuche 2025-07-01: 3.82"
+  ]
+ },
+ "zwischenspeicher": {
+  "treffer": 757,
+  "gerechnet": 777
+ },
+ "fortgesetztZyklen": 0,
+ "abgebrochen": null,
+ "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+ "codestand": "6e12199d",
+ "datenstand": "64897-bdd07d9b",
+ "rechenzeitDieserLauf": 1781,
  "stichtagEndtest": "2026-08-01",
  "hinweis": "Gerechnet nur auf freien Spielen vor dem Endtest-Stichtag; die versiegelten Spiele sind nicht beteiligt. Keine Buchmacherquoten (fuer die Vergangenheit keine erlaubte Quelle).",
- "text": "9 Zyklen, 37631 Spiele, jeweils zwoelf Monate nach dem Stichtag des Zyklus getippt, ohne sie zu kennen. Zahlen sind Verlust je Spiel (kleiner ist besser); Vorsprung positiv = der zweite Stand ist besser. Neuer Core gegen das rohe alte Modell: +0.00063 (Standardfehler 0.00025, z 2.49). Neuer Core gegen dasselbe Modell nur kalibriert: +0.00012 (Standardfehler 0.00005, z 2.5). Neue Regel gegen alte Regel: -0.00023 (Standardfehler 0.00011, z -2.14). Hypothesen aus eigenen Fehlern: 27 gebildet, 0 bestanden die Pruefung, 4 an den Folgemonaten bestaetigt."
+ "text": "9 Zyklen, 37631 Spiele, jeweils zwoelf Monate nach dem Stichtag des Zyklus getippt, ohne sie zu kennen. Zahlen sind Verlust je Spiel (kleiner ist besser); Vorsprung positiv = der zweite Stand ist besser. Neuer Core gegen das rohe alte Modell: +0.00084 (Standardfehler 0.00022, z 3.8). Neuer Core gegen dasselbe Modell nur kalibriert: +0.00018 (Standardfehler 0.00005, z 3.46). Neue Regel gegen alte Regel: +0.00007 (Standardfehler 0.00005, z 1.37). Hypothesen aus eigenen Fehlern: 90 gebildet, 0 bestanden die Pruefung ueber drei Zeitfenster, 0 davon an den Folgemonaten bestaetigt (mit Mehrfachtest-Korrektur) und gespeichert. Abgelehnte Hypothesen, nur beobachtet: 4 von 85 lagen an den Folgemonaten nominal ueber z 1,645, nach Bonferroni (z 3.24) 0. Historische Datensuche: keine Quelle aus dem Archiv aufgenommen. Gespeicherte Erkenntnisse: 0 aktiv, 0 verworfen. Beitrag der Erkenntnisse: +0 (Standardfehler 0, z 0)."
 }

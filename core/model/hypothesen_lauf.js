@@ -60,9 +60,9 @@ if(require.main===module){
   var out={ schema:1, stand:heute, hinweis:'Hypothesen aus den eigenen Fehlern (Fehleranalyse), nicht unter den festen Ideen. Jeder Lauf mit neuem Stand ist ein Versuch im Pruefbuch. Bestehen heisst: Kandidat fuer Champion/Challenger, keine Uebernahme.',
     feste_ideen:e.ideen, bisherGeprueft:e.vorher+e.ergebnisse.filter(function(x){ return x.r; }).length, neu:e.ergebnisse.map(function(x){ return x.r?{ hypothese:x.h.id, text:x.h.text, z:x.r.z, huerde:x.r.huerde, stabil:x.r.stabil, fenster:x.r.fenster, ergebnis:x.r.besteHuerde?'besteht':'abgelehnt' }:{ hypothese:x.h.id, grund:x.grund }; }) };
   if(process.argv.indexOf('--nur-pruefen')<0) fs.writeFileSync(path.join(g,'hypothesen.json'), JSON.stringify(out,null,1)+'\n');
-  /* Uebernahme (Korrektur 18.12.2026): Eine Hypothese, die die Huerde ihres Pruefbuch-Versuchs in allen Zeitfenstern besteht, ist eine bestaetigte Erkenntnis
-     und geht in die Tipps (erkenntnisse.json, Liste ausTageslauf) - nicht erst ueber die normale Merkmalswahl. */
-  if(process.argv.indexOf('--nur-pruefen')<0){ var EU=require('./erkenntnisse_uebergabe.js'), ef=path.join(g,'erkenntnisse.json'), neuE=EU.ausTageslauf(lies(ef), e, heute); if(neuE.geaendert) fs.writeFileSync(ef, JSON.stringify(neuE.datei,null,1)+'\n'); if(neuE.neu.length) console.log('  in die Tipps uebernommen: '+neuE.neu.join(', ')); }
+  /* Korrektur W1: Eine Hypothese, die die Huerde ihres Pruefbuch-Versuchs in allen Zeitfenstern besteht, ist ein KANDIDAT (erkenntnisse.json,
+     Liste kandidatenTageslauf), keine bestaetigte Erkenntnis: Bildung und Auswahl haben dieselben Spiele gesehen. Sie geht nicht in die Tipps. */
+  if(process.argv.indexOf('--nur-pruefen')<0){ var EU=require('./erkenntnisse_uebergabe.js'), ef=path.join(g,'erkenntnisse.json'), neuE=EU.ausTageslauf(lies(ef), e, heute); if(neuE.geaendert) fs.writeFileSync(ef, JSON.stringify(neuE.datei,null,1)+'\n'); if(neuE.neu.length) console.log('  als Kandidat vermerkt (unabhaengige Bestaetigung steht aus, nicht in den Tipps): '+neuE.neu.join(', ')); }
   console.log('Hypothesen: '+e.ergebnisse.length+' neu geprueft ('+Math.round((Date.now()-t0)/1000)+' s), bisher '+out.bisherGeprueft+'.');
   out.neu.forEach(function(n){ console.log('  '+n.hypothese+': '+(n.ergebnis||n.grund)+(n.z!==undefined?' z='+n.z+' Huerde '+n.huerde+(n.stabil?'':' (nicht in jedem Fenster vorn)'):'')); });
 }

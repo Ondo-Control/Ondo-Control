@@ -1,0 +1,567 @@
+{
+ "schema": 1,
+ "quellen": {
+  "historie": "lernverlauf.json (9 Durchgaenge, Modellversion 2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300)",
+  "buchmacher": "markt_bericht.json (TipsAudit CC BY 4.0, nur Spiele ab dem Stichtag; eigenes Quotenarchiv)",
+  "fremdmodell": "Football Analytics (serayd61/football-predictions-open-data, CC BY 4.0)"
+ },
+ "durchgaenge": [
+  {
+   "stichtag": "2017-07-01",
+   "spiele": 3816,
+   "grundmodell": "K6",
+   "verlust": {
+    "roh": 1.0079,
+    "kalibriert": 1.0078,
+    "alt": 1.0078,
+    "neu": 1.0078,
+    "neuOhneErkenntnisse": 1.0078
+   },
+   "vorNachLernen": {
+    "vorsprung": 0.0001,
+    "standardfehler": 0.00029,
+    "z": 0.35
+   },
+   "gegenBisherigesModell": {
+    "vorsprung": 0,
+    "standardfehler": 0,
+    "z": 0
+   },
+   "gegenKalibriert": {
+    "vorsprung": 0,
+    "standardfehler": 0,
+    "z": 0
+   },
+   "beitragErkenntnisse": {
+    "vorsprung": 0,
+    "standardfehler": 0,
+    "z": 0
+   },
+   "kalibrierung": {
+    "roh": {
+     "brier": 0.6031,
+     "ece": 0.006
+    },
+    "neu": {
+     "brier": 0.6031,
+     "ece": 0.0063
+    }
+   },
+   "gewaehlt": {
+    "alt": [],
+    "neu": [],
+    "champion": "erstes",
+    "erkenntnisseAngewandt": []
+   },
+   "erkenntnisseAngewandt": 0,
+   "rechenzeitSekunden": 65,
+   "huerdeWahl": 3.65
+  },
+  {
+   "stichtag": "2018-07-01",
+   "spiele": 5964,
+   "grundmodell": "K6",
+   "verlust": {
+    "roh": 1.0265,
+    "kalibriert": 1.026,
+    "alt": 1.026,
+    "neu": 1.026,
+    "neuOhneErkenntnisse": 1.026
+   },
+   "vorNachLernen": {
+    "vorsprung": 0.00052,
+    "standardfehler": 0.0004,
+    "z": 1.29
+   },
+   "gegenBisherigesModell": {
+    "vorsprung": 0,
+    "standardfehler": 0,
+    "z": 0
+   },
+   "gegenKalibriert": {
+    "vorsprung": 0,
+    "standardfehler": 0,
+    "z": 0
+   },
+   "beitragErkenntnisse": {
+    "vorsprung": 0,
+    "standardfehler": 0,
+    "z": 0
+   },
+   "kalibrierung": {
+    "roh": {
+     "brier": 0.6164,
+     "ece": 0.0086
+    },
+    "neu": {
+     "brier": 0.616,
+     "ece": 0.006
+    }
+   },
+   "gewaehlt": {
+    "alt": [],
+    "neu": [],
+    "champion": "bleibt",
+    "erkenntnisseAngewandt": []
+   },
+   "erkenntnisseAngewandt": 0,
+   "rechenzeitSekunden": 53,
+   "huerdeWahl": 4.21
+  },
+  {
+   "stichtag": "2019-07-01",
+   "spiele": 3410,
+   "grundmodell": "K6",
+   "verlust": {
+    "roh": 1.04,
+    "kalibriert": 1.0402,
+    "alt": 1.0402,
+    "neu": 1.0402,
+    "neuOhneErkenntnisse": 1.0402
+   },
+   "vorNachLernen": {
+    "vorsprung": -0.00025,
+    "standardfehler": 0.0005,
+    "z": -0.49
+   },
+   "gegenBisherigesModell": {
+    "vorsprung": 0,
+    "standardfehler": 0,
+    "z": 0
+   },
+   "gegenKalibriert": {
+    "vorsprung": 0,
+    "standardfehler": 0,
+    "z": 0
+   },
+   "beitragErkenntnisse": {
+    "vorsprung": 0,
+    "standardfehler": 0,
+    "z": 0
+   },
+   "kalibrierung": {
+    "roh": {
+     "brier": 0.6259,
+     "ece": 0.0174
+    },
+    "neu": {
+     "brier": 0.626,
+     "ece": 0.0149
+    }
+   },
+   "gewaehlt": {
+    "alt": [],
+    "neu": [],
+    "champion": "bleibt",
+    "erkenntnisseAngewandt": []
+   },
+   "erkenntnisseAngewandt": 0,
+   "rechenzeitSekunden": 81,
+   "huerdeWahl": 4.43
+  },
+  {
+   "stichtag": "2020-07-01",
+   "spiele": 6424,
+   "grundmodell": "K5",
+   "verlust": {
+    "roh": 1.0361,
+    "kalibriert": 1.0359,
+    "alt": 1.0359,
+    "neu": 1.0359,
+    "neuOhneErkenntnisse": 1.0359
+   },
+   "vorNachLernen": {
+    "vorsprung": 0.00016,
+    "standardfehler": 0.00048,
+    "z": 0.33
+   },
+   "gegenBisherigesModell": {
+    "vorsprung": 0,
+    "standardfehler": 0,
+    "z": 0
+   },
+   "gegenKalibriert": {
+    "vorsprung": 0,
+    "standardfehler": 0,
+    "z": 0
+   },
+   "beitragErkenntnisse": {
+    "vorsprung": 0,
+    "standardfehler": 0,
+    "z": 0
+   },
+   "kalibrierung": {
+    "roh": {
+     "brier": 0.6222,
+     "ece": 0.0119
+    },
+    "neu": {
+     "brier": 0.6222,
+     "ece": 0.0073
+    }
+   },
+   "gewaehlt": {
+    "alt": [],
+    "neu": [],
+    "champion": "bleibt",
+    "erkenntnisseAngewandt": []
+   },
+   "erkenntnisseAngewandt": 0,
+   "rechenzeitSekunden": 151,
+   "huerdeWahl": 4.58
+  },
+  {
+   "stichtag": "2021-07-01",
+   "spiele": 3296,
+   "grundmodell": "K5",
+   "verlust": {
+    "roh": 1.0043,
+    "kalibriert": 1.0033,
+    "alt": 1.0033,
+    "neu": 1.0033,
+    "neuOhneErkenntnisse": 1.0033
+   },
+   "vorNachLernen": {
+    "vorsprung": 0.00092,
+    "standardfehler": 0.00084,
+    "z": 1.1
+   },
+   "gegenBisherigesModell": {
+    "vorsprung": 0,
+    "standardfehler": 0,
+    "z": 0
+   },
+   "gegenKalibriert": {
+    "vorsprung": 0,
+    "standardfehler": 0,
+    "z": 0
+   },
+   "beitragErkenntnisse": {
+    "vorsprung": 0,
+    "standardfehler": 0,
+    "z": 0
+   },
+   "kalibrierung": {
+    "roh": {
+     "brier": 0.5998,
+     "ece": 0.0143
+    },
+    "neu": {
+     "brier": 0.5992,
+     "ece": 0.004
+    }
+   },
+   "gewaehlt": {
+    "alt": [],
+    "neu": [],
+    "champion": "bleibt",
+    "erkenntnisseAngewandt": []
+   },
+   "erkenntnisseAngewandt": 0,
+   "rechenzeitSekunden": 109,
+   "huerdeWahl": 4.68
+  },
+  {
+   "stichtag": "2022-07-01",
+   "spiele": 3296,
+   "grundmodell": "K5",
+   "verlust": {
+    "roh": 0.9918,
+    "kalibriert": 0.9907,
+    "alt": 0.9907,
+    "neu": 0.9907,
+    "neuOhneErkenntnisse": 0.9907
+   },
+   "vorNachLernen": {
+    "vorsprung": 0.00114,
+    "standardfehler": 0.00087,
+    "z": 1.31
+   },
+   "gegenBisherigesModell": {
+    "vorsprung": 0,
+    "standardfehler": 0,
+    "z": 0
+   },
+   "gegenKalibriert": {
+    "vorsprung": 0,
+    "standardfehler": 0,
+    "z": 0
+   },
+   "beitragErkenntnisse": {
+    "vorsprung": 0,
+    "standardfehler": 0,
+    "z": 0
+   },
+   "kalibrierung": {
+    "roh": {
+     "brier": 0.591,
+     "ece": 0.0054
+    },
+    "neu": {
+     "brier": 0.5905,
+     "ece": 0.0091
+    }
+   },
+   "gewaehlt": {
+    "alt": [],
+    "neu": [],
+    "champion": "bleibt",
+    "erkenntnisseAngewandt": []
+   },
+   "erkenntnisseAngewandt": 0,
+   "rechenzeitSekunden": 157,
+   "huerdeWahl": 4.76
+  },
+  {
+   "stichtag": "2023-07-01",
+   "spiele": 3222,
+   "grundmodell": "K1",
+   "verlust": {
+    "roh": 0.9837,
+    "kalibriert": 0.9821,
+    "alt": 0.9815,
+    "neu": 0.9821,
+    "neuOhneErkenntnisse": 0.9821
+   },
+   "vorNachLernen": {
+    "vorsprung": 0.00158,
+    "standardfehler": 0.00125,
+    "z": 1.26
+   },
+   "gegenBisherigesModell": {
+    "vorsprung": -0.00066,
+    "standardfehler": 0.00019,
+    "z": -3.56
+   },
+   "gegenKalibriert": {
+    "vorsprung": 0,
+    "standardfehler": 0,
+    "z": 0
+   },
+   "beitragErkenntnisse": {
+    "vorsprung": 0,
+    "standardfehler": 0,
+    "z": 0
+   },
+   "kalibrierung": {
+    "roh": {
+     "brier": 0.5863,
+     "ece": 0.0142
+    },
+    "neu": {
+     "brier": 0.5856,
+     "ece": 0.0091
+    }
+   },
+   "gewaehlt": {
+    "alt": [
+     "staerke"
+    ],
+    "neu": [],
+    "champion": "bleibt",
+    "erkenntnisseAngewandt": []
+   },
+   "erkenntnisseAngewandt": 0,
+   "rechenzeitSekunden": 302,
+   "huerdeWahl": 4.83
+  },
+  {
+   "stichtag": "2024-07-01",
+   "spiele": 5462,
+   "grundmodell": "K5",
+   "verlust": {
+    "roh": 1.0226,
+    "kalibriert": 1.0207,
+    "alt": 1.0203,
+    "neu": 1.0203,
+    "neuOhneErkenntnisse": 1.0203
+   },
+   "vorNachLernen": {
+    "vorsprung": 0.00238,
+    "standardfehler": 0.00063,
+    "z": 3.75
+   },
+   "gegenBisherigesModell": {
+    "vorsprung": 0,
+    "standardfehler": 0,
+    "z": 0
+   },
+   "gegenKalibriert": {
+    "vorsprung": 0.00039,
+    "standardfehler": 0.00016,
+    "z": 2.5
+   },
+   "beitragErkenntnisse": {
+    "vorsprung": 0,
+    "standardfehler": 0,
+    "z": 0
+   },
+   "kalibrierung": {
+    "roh": {
+     "brier": 0.6137,
+     "ece": 0.0121
+    },
+    "neu": {
+     "brier": 0.6122,
+     "ece": 0.0041
+    }
+   },
+   "gewaehlt": {
+    "alt": [
+     "staerke"
+    ],
+    "neu": [
+     "staerke"
+    ],
+    "champion": "ersetzt",
+    "erkenntnisseAngewandt": []
+   },
+   "erkenntnisseAngewandt": 0,
+   "rechenzeitSekunden": 427,
+   "huerdeWahl": 4.89
+  },
+  {
+   "stichtag": "2025-07-01",
+   "spiele": 2741,
+   "grundmodell": "K6",
+   "verlust": {
+    "roh": 0.9791,
+    "kalibriert": 0.9798,
+    "alt": 0.9798,
+    "neu": 0.9781,
+    "neuOhneErkenntnisse": 0.9781
+   },
+   "vorNachLernen": {
+    "vorsprung": 0.00108,
+    "standardfehler": 0.0008,
+    "z": 1.35
+   },
+   "gegenBisherigesModell": {
+    "vorsprung": 0.00173,
+    "standardfehler": 0.00065,
+    "z": 2.64
+   },
+   "gegenKalibriert": {
+    "vorsprung": 0.00173,
+    "standardfehler": 0.00065,
+    "z": 2.64
+   },
+   "beitragErkenntnisse": {
+    "vorsprung": 0,
+    "standardfehler": 0,
+    "z": 0
+   },
+   "kalibrierung": {
+    "roh": {
+     "brier": 0.5819,
+     "ece": 0.0167
+    },
+    "neu": {
+     "brier": 0.581,
+     "ece": 0.0226
+    }
+   },
+   "gewaehlt": {
+    "alt": [],
+    "neu": [
+     "staerke"
+    ],
+    "champion": "bleibt",
+    "erkenntnisseAngewandt": []
+   },
+   "erkenntnisseAngewandt": 0,
+   "rechenzeitSekunden": 435,
+   "huerdeWahl": 4.94
+  }
+ ],
+ "historieGesamt": {
+  "zyklen": 9,
+  "spiele": 37631,
+  "neuGegenRoh": {
+   "vorsprung": 0.00084,
+   "standardfehler": 0.00022,
+   "z": 3.8,
+   "spiele": 37631
+  },
+  "neuGegenKalibriert": {
+   "vorsprung": 0.00018,
+   "standardfehler": 0.00005,
+   "z": 3.46,
+   "spiele": 37631
+  },
+  "neuGegenAlt": {
+   "vorsprung": 0.00007,
+   "standardfehler": 0.00005,
+   "z": 1.37,
+   "spiele": 37631
+  },
+  "altGegenKalibriert": {
+   "vorsprung": 0.00011,
+   "standardfehler": 0.00003,
+   "z": 4.07,
+   "spiele": 37631
+  },
+  "kalibriertGegenRoh": {
+   "vorsprung": 0.00065,
+   "standardfehler": 0.00022,
+   "z": 3.01,
+   "spiele": 37631
+  },
+  "erkenntnisseBeitrag": {
+   "vorsprung": 0,
+   "standardfehler": 0,
+   "z": 0,
+   "spiele": 37631
+  },
+  "steigungVorsprungJeZyklus": 0.00013,
+  "rechenzeitSekunden": 1780
+ },
+ "hypothesen": {
+  "gebildet": 90,
+  "geprueft": 85,
+  "besteht": 0,
+  "bestaetigungen": 0,
+  "bestaetigtAnFolgemonaten": 0,
+  "beobachtungenAbgelehnter": 85,
+  "davonNominalUeber1645": 4,
+  "davonUeberBonferroni": 0,
+  "bonferroniHuerde": 3.24,
+  "registerEintraege": 90
+ },
+ "erkenntnisse": [],
+ "uebergabe": null,
+ "buchmacher": {
+  "versiegelt": {
+   "spiele": 565,
+   "logLoss": {
+    "coreAllein": 1.0019,
+    "pinnacleEroeffnung": 0.9745,
+    "pinnacleSchluss": 0.969,
+    "kombiMitEroeffnung": 0.9749,
+    "kombiMitSchluss": 0.9696
+   },
+   "kombiGegenCore": {
+    "vorsprung": 0.0269,
+    "standardfehler": 0.0073,
+    "z": 3.68
+   }
+  },
+  "laufend": {
+   "spiele": 262,
+   "logLoss": {
+    "coreAllein": 1.0332,
+    "pinnacle": 1.0282,
+    "kombi": 1.0279
+   }
+  },
+  "historisch": "keine Daten: unter den erlaubten Quellen gibt es keine Buchmacherquoten vor Juni 2026"
+ },
+ "fremdmodell": {
+  "spiele": 237,
+  "core": 1.0332,
+  "fremd": 1.0478,
+  "zCoreBesser": 0.88
+ },
+ "text": "Historische Simulation, 9 Durchgaenge, 37631 Spiele, die im jeweiligen Durchgang beim Lernen unbekannt waren (kein unberuehrter Endtest: Merkmale und Einstellungen sind auf denselben Jahren entstanden; Verlust je Spiel, kleiner ist besser; Vorsprung positiv = gelernter Core besser): nach gegen vor dem Lernen +0.00084 (z 3.8); gegen das bisherige Modell (alte Regel) +0.00007 (z 1.37); gegen nur kalibriert +0.00018 (z 3.46); Beitrag eigener Erkenntnisse +0 (z 0). Rechenzeit gesamt 1780 s. Buchmacher (versiegelte Spiele 565): Core 1.0019, Pinnacle 0.969, Kombination 0.9696. Historische Quoten: keine erlaubte Quelle. Fremdes Modell (237 Spiele): Core 1.0332, fremd 1.0478 (z 0.88).",
+ "stand": "2026-12-18"
+}

@@ -35,7 +35,7 @@ function bauen(d){
   if(Array.isArray(n.durchgaenge)){
     var g=n.historieGesamt||{};
     function s(x){ return x?((x.vorsprung>=0?'+':'')+x.vorsprung+' (z '+x.z+')'):'-'; }
-    t.push('Historie, '+n.durchgaenge.length+' Durchgaenge, '+(g.spiele||'?')+' nie gesehene Spiele (Verlust je Spiel, kleiner ist besser; Vorsprung positiv = gelernter Core besser):');
+    t.push('Historische Simulation, '+n.durchgaenge.length+' Durchgaenge, '+(g.spiele||'?')+' Spiele, die im jeweiligen Durchgang beim Lernen unbekannt waren (kein unberuehrter Endtest: Merkmale und Einstellungen sind auf denselben Jahren entstanden; Verlust je Spiel, kleiner ist besser; Vorsprung positiv = gelernter Core besser):');
     t.push('nach gegen vor dem Lernen '+s(g.neuGegenRoh)+'; gegen das bisherige Modell (alte Regel) '+s(g.neuGegenAlt)+'; gegen nur kalibriert '+s(g.neuGegenKalibriert)+'; Beitrag eigener Erkenntnisse '+s(g.erkenntnisseBeitrag)+'.');
     t.push('Rechenzeit gesamt '+(g.rechenzeitSekunden||'?')+' s.');
   }
