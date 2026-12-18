@@ -21,7 +21,7 @@ function zwert(beh, ein, varianz){ return varianz>0 ? (ein-beh)/Math.sqrt(varian
 function pruefeMenge(liste){ var b=0, e=0, v=0; liste.forEach(function(a){ b+=a.p; e+=a.ein?1:0; v+=a.p*(1-a.p); }); return { n:liste.length, behauptet:liste.length?b/liste.length:null, echt:liste.length?e/liste.length:null, z:zwert(b,e,v) }; }
 
 /* spiele: [{ p:[h,d,a], i:Ausgang 0/1/2, r:{ datum, liga } }] */
-function bewerten(spiele){
+function bewerten(spiele, alphaJeTest){   /* alphaJeTest: aus dem Pruefbuch; ohne Angabe Bonferroni ueber 5 % */
   var tests=[], aussagen=[];
   spiele.forEach(function(s){ s.p.forEach(function(p,i){ aussagen.push({ p:p, ein:s.i===i, i:i }); }); });
   var sicher=spiele.filter(function(s){ return Math.max.apply(null,s.p)>=0.6; }).map(function(s){ var m=s.p.indexOf(Math.max.apply(null,s.p)); return { p:s.p[m], ein:s.i===m }; });
@@ -32,11 +32,11 @@ function bewerten(spiele){
     var l=aussagen.filter(function(a){ return a.i===i && a.p>=r[0] && a.p<r[1]; }); if(l.length<30) return;
     tests.push(Object.assign({ art:'kalibrierung-band-abweicht', frage:name+' '+Math.round(r[0]*100)+'-'+Math.min(100,Math.round(r[1]*100)-1)+' %', richtung:0 }, pruefeMenge(l)));
   }); });
-  var huerde=LL.zFuer(0.05/Math.max(1,tests.length)*(1));   /* einseitig je Test, Bonferroni ueber alle Teilpruefungen */
+  var huerde=LL.zFuer(alphaJeTest||0.05/Math.max(1,tests.length));   /* einseitig je Test */
   tests.forEach(function(t){ var zz=t.richtung===0?Math.abs(t.z):t.z*t.richtung; t.huerde=Math.round(huerde*100)/100; t.bestaetigt=zz>=huerde; t.z=Math.round(t.z*100)/100; t.behauptet=t.behauptet===null?null:Math.round(t.behauptet*1000)/1000; t.echt=t.echt===null?null:Math.round(t.echt*1000)/1000; });
   var arten={};
   tests.forEach(function(t){ var a=arten[t.art]=arten[t.art]||{ geprueft:0, bestaetigt:0, tests:[] }; a.geprueft++; if(t.bestaetigt) a.bestaetigt++; a.tests.push(t); });
-  return { spiele:spiele.length, huerde:Math.round(huerde*100)/100, arten:arten };
+  return { spiele:spiele.length, tests:tests.length, huerde:Math.round(huerde*100)/100, arten:arten };
 }
 
 /* Kalibrierung */

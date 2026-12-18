@@ -1,0 +1,40 @@
+/* (t107) Erkennen die Tests eine fehlerhafte Umsetzung? (Ondo 18.12.2026: "Grüne Tests allein sind kein Leistungsnachweis.")
+   Jede Mutation baut absichtlich einen Fehler in den echten Code ein, der schon einmal vorkam oder genau das zerstoert, was der Baustein leisten soll.
+   Der zugehoerige Test MUSS dann fehlschlagen. Danach wird die Datei wieder hergestellt (auch bei Abbruch).
+   Aufruf: node tests/t107_mutationen.js  (schnelle Tests; laeuft im Tageslauf) */
+var fs=require('fs'), path=require('path'), cp=require('child_process'), u=require('./umgebung.js');
+var R=path.join(__dirname,'..');
+var MUT=[
+  { name:'Produktion trainiert wieder mit Spielen nach dem Stichtag', datei:'core/model/lagen_produktion.js', von:"z.r.datum<=heute && z.r.datum<stichtag &&", zu:"z.r.datum<=heute &&", test:'t106_versiegelung_lernkreis.js' },
+  { name:'Merkmalsgewinn ohne Wirkung wieder "wahr"', datei:'core/model/lagen_produktion.js', von:"gewinn=maxGewicht>1e-4 && vorsprung>0", zu:"gewinn=true", test:'t106_versiegelung_lernkreis.js' },
+  { name:'Sprech-Seite sagt bei fehlender Wirkung wieder Ja', datei:'core/model/sprache.js', von:"if(ohneWirkung.length) return", zu:"if(false) return", test:'t106_versiegelung_lernkreis.js' },
+  { name:'Spielfehler-Lehren wieder aus versiegelten Archivspielen', datei:'core/model/spielfehler_lauf.js', von:"SF.verarbeiten(g, archivFrei,", zu:"SF.verarbeiten(g, archiv,", test:'t106_versiegelung_lernkreis.js' },
+  { name:'Bzzoiro: bestaetigt ohne volle Elf gilt wieder als fertig', datei:'core/data/bsd_sammeln.js', von:"alt.aufst.status==='confirmed' && (alt.aufst.elf_h||[]).length===11 && (alt.aufst.elf_a||[]).length===11", zu:"alt.aufst.status==='confirmed'", test:'t106_versiegelung_lernkreis.js' },
+  { name:'Erkenntnis bildet ihre Lage falsch nach', datei:'core/model/erkenntnisse.js', von:"while(b<kanten.length && v>=kanten[b]) b++;", zu:"while(b<kanten.length && v>kanten[b]) b++;", test:'t106_versiegelung_lernkreis.js' },
+  { name:'Zwischenspeicher achtet nicht auf geaenderte Werte', datei:'core/model/modellcache.js', von:"s+=(typeof v==='number'?v.toFixed(6):'u')+',';", zu:"s+='';", test:'t106_versiegelung_lernkreis.js' },
+  { name:'Pruefbuch: Budget ohne Teleskopsumme (wuerde ueber 5 % steigen)', datei:'core/model/pruefbuch.js', von:"return ALPHA/(j*(j+1));", zu:"return ALPHA/j;", test:'t108_pruefbuch.js' },
+  { name:'Pruefbuch erkennt Wiederholung nicht', datei:'core/model/pruefbuch.js', von:"if(alt) return { wiederholung:true, versuch:alt };", zu:"", test:'t108_pruefbuch.js' },
+  { name:'Pruefbuch uebersieht neue Werte zu alten Spielen', datei:'core/model/pruefbuch.js', von:"s+=(typeof v==='number'?v.toFixed(6):'-')+',';", zu:"s+='';", test:'t108_pruefbuch.js' },
+  { name:'Experimentschluessel wieder mit Ergebnis statt Daten/Modellversion', datei:'core/model/experimente.js', von:"e.pruefart||'', e.daten||'?', e.modellversion||'?'].join('|')", zu:"e.z, e.vorsprung, e.entscheidung].join('|')", test:'t100_champion_register.js' },
+  { name:'Training bricht wieder nach 15 Runden ab', datei:'core/model/lagen_lauf.js', von:"var TRAINING = { maxRunden:400, geduld:100,", zu:"var TRAINING = { maxRunden:400, geduld:15,", test:'t105_produktion_training.js' },
+  { name:'Uebergabe in die Tipps ohne Huerde', datei:'core/model/erkenntnisse_uebergabe.js', von:"e.letzterBeleg.z>=huerde", zu:"true", test:'t106_versiegelung_lernkreis.js' },
+  { name:'Selbstpruefung uebersieht Training nach dem Stichtag', datei:'core/model/selbstpruefung.js', von:"m.bis && m.bis<vers.stichtag && m.stichtag===vers.stichtag", zu:"true", test:'t106_versiegelung_lernkreis.js' },
+  { name:'Hypothesen: Wiederholung wird neu geprueft', datei:'core/model/hypothesen_lauf.js', von:"if(anm.wiederholung){", zu:"if(false){", test:'t102_hypothesen.js' }
+];
+var gesichert={};
+function zurueck(){ Object.keys(gesichert).forEach(function(f){ fs.writeFileSync(f, gesichert[f]); }); gesichert={}; }
+process.on('exit', zurueck); process.on('SIGINT', function(){ zurueck(); process.exit(2); }); process.on('SIGTERM', function(){ zurueck(); process.exit(2); });
+function laeuft(test){ try{ cp.execFileSync(process.execPath, [path.join(__dirname,test)], { cwd:R, stdio:'pipe', timeout:600000 }); return true; }catch(e){ return false; } }
+u.block('Ausgangslage: alle beteiligten Tests sind ohne Mutation gruen');
+var tests={}; MUT.forEach(function(m){ tests[m.test]=1; });
+Object.keys(tests).forEach(function(t){ u.pruef(t+' gruen', laeuft(t)); });
+u.block('Mutationen: jeder eingebaute Fehler muss einen Test rot machen');
+MUT.forEach(function(m){
+  var f=path.join(R,m.datei), alt=fs.readFileSync(f,'utf8');
+  if(alt.indexOf(m.von)<0){ u.pruef(m.name+' (Stelle im Code nicht gefunden - Mutation passt nicht mehr)', false); return; }
+  gesichert[f]=alt; fs.writeFileSync(f, alt.replace(m.von, m.zu));
+  var gruen=laeuft(m.test);
+  fs.writeFileSync(f, alt); delete gesichert[f];
+  u.pruef(m.name+' -> '+m.test+' schlaegt an', !gruen);
+});
+process.exit(u.bilanz()?1:0);

@@ -45,7 +45,10 @@ function mitRollen(pool, stichtag){
    Kreislauf je Zyklus (Ondo 18.12.2026): gespeicherte Erkenntnisse anwenden -> tippen -> Wirkung jeder Erkenntnis kontrollieren -> aus den Fehlern
    neue Hypothesen bilden -> ueber Zeitfenster pruefen -> bestandene an den Folgemonaten bestaetigen (Mehrfachtest-Korrektur) -> speichern. */
 function zyklus(zeilen, stichtag, opt, zustand, uhr){
-  var t0=uhr(), ende=jahrPlus(stichtag,1), FMx=opt.fachmodul||FM, gruppen=opt.gruppen||FMx.gruppen;
+  var t0=uhr(), ende=jahrPlus(stichtag,1), FMx=opt.fachmodul||FM, gruppen=opt.gruppen||FMx.gruppen, PB=require('./pruefbuch.js');
+  /* Zeitpunkt-Treue (Ondo 18.12.2026): auch die Einstellungen des Grundmodells waehlt der Core nur mit Spielen VOR dem Zyklus-Stichtag */
+  var grund=null; if(opt.zeilenFuer){ var zf=opt.zeilenFuer(stichtag); zeilen=zf.zeilen; grund=zf.wahl; }
+  zustand.buch=zustand.buch||PB.leer();   /* Pruefbuch der Simulation: beginnt im ersten Zyklus leer, waechst mit jedem Versuch */
   var training=Object.assign({}, opt.training||LL.TRAINING, opt.cache?{ cache:opt.cache, modellstand:LL.MODELLSTAND }:{});
   var erk=(zustand.erkenntnisse||[]).filter(function(e){ return !e.verworfen; }), defs=erk.map(function(e){ return e.def; });
   var M0=(opt.fachmodul&&opt.fachmodul.merkmale)?opt.fachmodul.merkmale:LA.MERKMALE, ME=ERK.merkmale(M0, defs), trE=Object.assign({ merkmale:ME }, training);
@@ -57,14 +60,20 @@ function zyklus(zeilen, stichtag, opt, zustand, uhr){
   var sp=LL.teile(pool), ohneHyp=!!opt.ohneHypothesen, eNamen=defs.map(function(d){ return d.name; });
   var l0=FMx.startLernstand(), kal=LA.trainieren(sp.training, sp.stopp, [], training);
   var alt=LL.waehle('alle', lernenA, pruefenA, gruppen, training, null, null, stichtag);
-  var folgen=LL.folgenBauen(rp, stichtag), neuR=LL.waehle('alle', lernenA, pruefenA, gruppen, training, folgen, zustand.champion, stichtag);
+  var folgen=LL.folgenBauen(rp, stichtag);
+  /* Merkmalswahl der neuen Regel als Versuch im Pruefbuch der Simulation (Stand = Spiele und Werte vor dem Stichtag + Modellversion) */
+  var fpW=PB.fingerabdruck(pool, LA.namenVon(gruppen, M0)), anW=PB.anmelden(zustand.buch, 'merkmalswahl', fpW, LL.modellversion(), opt.ideen||LL.anzahlIdeen(__dirname));
+  LL.setzeHuerde(anW.neu?anW.huerde:anW.versuch.huerde);
+  var neuR=LL.waehle('alle', lernenA, pruefenA, gruppen, training, folgen, zustand.champion, stichtag);
+  LL.setzeHuerde(null);
+  PB.eintragen(zustand.buch, anW, 'merkmalswahl', fpW, LL.modellversion(), stichtag, { gewaehlt:neuR.gewaehlt.slice() });
   zustand.champion=neuR.champion.champion;
   var mAlt=LA.trainieren(sp.training, sp.stopp, alt.gewaehlt, training), mNeuOhne=LA.trainieren(sp.training, sp.stopp, neuR.gewaehlt, training);
   var mNeu=eNamen.length?LA.trainieren(sp.training, sp.stopp, neuR.gewaehlt.concat(eNamen), trE):mNeuOhne;
   var staende={ roh:l0, kalibriert:kal, alt:mAlt, neu:mNeu, neuOhneErkenntnisse:mNeuOhne }, verluste={}, kal2={};
   Object.keys(staende).forEach(function(k){ verluste[k]=LA.verlusteAuf(staende[k], zukunft); kal2[k]=kalibrierung(staende[k], zukunft); });
   function vgl(a,b){ var v=LA.vergleich(zukunft, verluste[a], verluste[b]); return { vorsprung:runden(v.differenz,5), standardfehler:runden(v.standardfehler,5), z:runden(v.standardfehler>0?v.differenz/v.standardfehler:0,2) }; }
-  var rec={ stichtag:stichtag, bis:ende, spieleBekannt:pool.length, spieleZukunft:zukunft.length,
+  var rec={ stichtag:stichtag, bis:ende, spieleBekannt:pool.length, spieleZukunft:zukunft.length, grundmodell:grund, huerdeWahl:anW.neu?anW.huerde:anW.versuch.huerde, pruefbuchVersuche:zustand.buch.versuche.length,
     verlust:{ roh:runden(mittel(verluste.roh)), kalibriert:runden(mittel(verluste.kalibriert)), alt:runden(mittel(verluste.alt)), neu:runden(mittel(verluste.neu)), neuOhneErkenntnisse:runden(mittel(verluste.neuOhneErkenntnisse)) },
     kalibrierung:kal2,
     gewaehlt:{ alt:alt.gewaehlt.slice(), neu:neuR.gewaehlt.slice(), champion:neuR.champion.aktion, erkenntnisseAngewandt:erk.map(function(e){ return e.def.id; }) },
@@ -74,13 +83,15 @@ function zyklus(zeilen, stichtag, opt, zustand, uhr){
     var ohneE=eNamen.filter(function(n){ return n!==e.def.name; }), mO=LA.trainieren(sp.training, sp.stopp, neuR.gewaehlt.concat(ohneE), trE);
     var v=LA.vergleich(zukunft, LA.verlusteAuf(mO, zukunft), verluste.neu), z=v.standardfehler>0?v.differenz/v.standardfehler:0, schaden=z<=ERK.Z_SCHADEN;
     e.kontrollen=(e.kontrollen||[]).concat([{ stichtag:stichtag, vorsprung:runden(v.differenz,5), z:runden(z,2) }]);
+    e.letzterBeleg={ stichtag:stichtag, art:'Wirkungskontrolle', z:runden(z,2), vorsprung:runden(v.differenz,5) };
     if(schaden){ e.verworfen=stichtag; }
     return { erkenntnis:e.def.id, vorsprung:runden(v.differenz,5), z:runden(z,2), entscheidung:schaden?'verworfen (schadet einseitig signifikant)':'bleibt' };
   });
   /* Hypothesen aus den eigenen Fehlern: gebildet an den zwoelf Monaten vor dem Stichtag, geprueft ueber Zeitfenster davor, bestaetigt an den zwoelf Monaten danach */
   if(!ohneHyp){
     var basis=neuR.gewaehlt.concat(eNamen), spA=LL.teile(lernenA), mVor=LA.trainieren(spA.training, spA.stopp, basis, trE), luecken=FA.analysieren(pruefenA, mVor, { fachmodul:FMx });
-    var ctx={ zeilen:rp, basis:basis, stichtag:stichtag, merkmale:ME };
+    var ctx={ zeilen:rp, basis:basis, stichtag:stichtag, merkmale:ME, buch:zustand.buch };
+    rec.lernstrategie=HY.lernstrategie(zustand.register);   /* Gewichte je Art der Lage aus allen frueheren Versuchen: bestimmt die Reihenfolge */
     var h=HL.lauf(ctx, luecken, zustand.register, stichtag, training);
     zustand.register=EX.ergaenzen(zustand.register, h.eintraege, stichtag).register;
     var dims=FA.dimsBauen(pruefenA.map(function(z){ return { z:z }; }), 5, FMx);
@@ -99,7 +110,7 @@ function zyklus(zeilen, stichtag, opt, zustand, uhr){
         var k=(zustand.nBestaetigung||0)+1; zustand.nBestaetigung=k;
         var zk=LL.zFuer(ERK.alphaBestaetigung(k)), ok=z>=zk && v.differenz>0;
         o.bestaetigung={ nr:k, spiele:v.n, vorsprung:runden(v.differenz,5), z:runden(z,2), huerde:runden(zk,2), bestaetigt:ok };
-        if(ok){ var def=ERK.definition(e.h, dims); if(def){ (zustand.erkenntnisse=zustand.erkenntnisse||[]).push({ def:def, angenommen:stichtag, pruefung:{ z:e.r.z, huerde:e.r.huerde }, bestaetigung:o.bestaetigung }); o.gespeichert=true; } }
+        if(ok){ var def=ERK.definition(e.h, dims); if(def){ (zustand.erkenntnisse=zustand.erkenntnisse||[]).push({ def:def, angenommen:stichtag, pruefung:{ z:e.r.z, huerde:e.r.huerde }, bestaetigung:o.bestaetigung, letzterBeleg:{ stichtag:stichtag, art:'Bestaetigung', z:o.bestaetigung.z, vorsprung:o.bestaetigung.vorsprung } }); o.gespeichert=true; } }
       } else {
         /* nur Beobachtung (keine Entscheidung): wie haette sich die abgelehnte Hypothese an den Folgemonaten gezeigt */
         o.beobachtungFolgemonate={ spiele:v.n, vorsprung:runden(v.differenz,5), z:runden(z,2), nominalUeber1645:z>=1.645 && v.differenz>0 };
@@ -136,7 +147,8 @@ function verlauf(zeilen, stichtage, opt, uhr){
       beobachtungenAbgelehnter:beob.length, davonNominalUeber1645:beob.filter(function(h){ return h.beobachtungFolgemonate.nominalUeber1645; }).length,
       davonUeberBonferroni:zBonf===null?0:beob.filter(function(h){ return h.beobachtungFolgemonate.z>=zBonf; }).length, bonferroniHuerde:zBonf===null?null:runden(zBonf,2),
       registerEintraege:zustand.register?zustand.register.eintraege.length:0 },
-    erkenntnisse:(zustand.erkenntnisse||[]).map(function(e){ return { def:e.def, angenommen:e.angenommen, pruefung:e.pruefung, bestaetigung:e.bestaetigung, kontrollen:e.kontrollen||[], verworfen:e.verworfen||null }; }),
+    erkenntnisse:(zustand.erkenntnisse||[]).map(function(e){ return { def:e.def, angenommen:e.angenommen, pruefung:e.pruefung, bestaetigung:e.bestaetigung, kontrollen:e.kontrollen||[], letzterBeleg:e.letzterBeleg||null, verworfen:e.verworfen||null }; }),
+    pruefbuchSimulation:{ versuche:zustand.buch?zustand.buch.versuche.length:0, verbraucht:zustand.buch?Math.round(require('./pruefbuch.js').verbraucht(zustand.buch)*1e7)/1e7:0, huerden:zustand.buch?zustand.buch.versuche.map(function(v){ return v.art+' '+v.am+': '+v.huerde; }):[] },
     zwischenspeicher:opt.cache?opt.cache.stand():null };
   return out;
 }
@@ -155,19 +167,41 @@ function text(o){
 }
 module.exports={ zyklus:zyklus, verlauf:verlauf, stichtageVon:stichtageVon, kalibrierung:kalibrierung, text:text, mitRollen:mitRollen };
 
+/* Zeitpunkt-treue Zeilen je Zyklus: Unter den vorab festgelegten Einstellungen des Grundmodells (kandidaten.json) waehlt der Core fuer den Zyklus mit
+   Stichtag S genau so wie lauf.js heute, aber nur mit Spielen VOR S: kleinster Log-Loss 1X2 der freien Spiele im Jahr vor S. Die Merkmale aller
+   Spiele werden dann mit diesen Einstellungen gebaut (jede Vorhersage im Grundmodell entsteht ohnehin vor ihrem Spiel). */
+function zeilenFuerBauen(bestand, kand, aufst, stichtagEnde){
+  var L=require('./lauf.js'), FMx=require('./fachmodul.js').aktiv(), par=function(k){ return Object.assign({}, kand.fest, { lernrate:k.lernrate, saisonBehalt:k.saisonBehalt, dc:k.dc }); };
+  var verlusteJe=kand.kandidaten.map(function(k){
+    var d=L.durchlauf(bestand, par(k), {}), v=[];
+    d.zeilen.forEach(function(z){ if(!z.zusatz && (z.rolle==='lernen'||z.rolle==='pruefen') && z.datum<stichtagEnde) v.push({ d:z.datum, l:-Math.log(Math.max(1e-12, z.p[z.e.m1x2])) }); });
+    return { name:k.name, k:k, v:v };
+  });
+  var zeilenCache={};
+  return function(S){
+    var von=jahrPlus(S,-1), wahl=verlusteJe.map(function(c){ var s=0, n=0; c.v.forEach(function(x){ if(x.d>=von && x.d<S){ s+=x.l; n++; } }); return { name:c.name, logLoss:n?s/n:Infinity, spiele:n, k:c.k }; }).sort(function(a,b){ return a.logLoss-b.logLoss; });
+    var w=wahl[0];
+    if(!zeilenCache[w.name]) zeilenCache[w.name]=FMx.faelleBauen(bestand, par(w.k), aufst).filter(function(z){ return !z.r.zusatz && z.r.datum<stichtagEnde && (z.r.rolle==='lernen'||z.r.rolle==='pruefen'); });
+    return { zeilen:zeilenCache[w.name], wahl:{ kandidat:w.name, logLossVorjahr:runden(w.logLoss,5), spiele:w.spiele, regel:'kleinster Log-Loss 1X2 im Jahr vor dem Stichtag, nur Spiele davor' } };
+  };
+}
+module.exports.zeilenFuerBauen=zeilenFuerBauen;
+
 if(require.main===module){
   var AL=require('./aufnahme_lauf.js'), arg=function(n,d){ var i=process.argv.indexOf(n); return i>=0?process.argv[i+1]:d; };
   var ab=Number(arg('--ab','2017')), bis=Number(arg('--bis','2025')), ctx=AL.kontextLaden();
   var frei=ctx.zeilen.filter(function(z){ return !z.r.zusatz && z.r.datum<ctx.stichtag && (z.r.rolle==='lernen'||z.r.rolle==='pruefen'); });   /* freier Bestand wie Wahl und Produktion */
   var cacheOrdner=arg('--cache',null), cache=require('./modellcache.js').neu(cacheOrdner);
-  var o=verlauf(frei, stichtageVon(ab,bis), { ohneHypothesen:process.argv.indexOf('--ohne-hypothesen')>=0, cache:cache }, Date.now);
+  var Lx=require('./lauf.js'), bestand=Lx.bestandLaden(path.join(__dirname,'..','data','generated'), JSON.parse(fs.readFileSync(path.join(__dirname,'..','data','aliases.json'),'utf8')));
+  var afx=path.join(__dirname,'..','data','generated','aufstellung.json'), aufstx=fs.existsSync(afx)?JSON.parse(fs.readFileSync(afx,'utf8')):null;
+  var zeilenFuer=zeilenFuerBauen(bestand, JSON.parse(fs.readFileSync(path.join(__dirname,'kandidaten.json'),'utf8')), aufstx, ctx.stichtag);
+  var o=verlauf(frei, stichtageVon(ab,bis), { ohneHypothesen:process.argv.indexOf('--ohne-hypothesen')>=0, cache:cache, zeilenFuer:zeilenFuer }, Date.now);
   o.modellversion=LL.modellversion();
-  /* Gespeicherte Erkenntnisse fuer den Produktionspfad: nur aktive (bestanden, bestaetigt, nicht verworfen). Kein Spieldatum, nur die Definition. */
-  if(process.argv.indexOf('--ohne-hypothesen')<0) fs.writeFileSync(path.join(__dirname,'generated','erkenntnisse.json'), JSON.stringify({ schema:1, stand:new Date().toISOString().slice(0,10), quelle:'lernverlauf.js (Zyklen '+ab+'-'+bis+')', modellversion:o.modellversion,
-    hinweis:'Selbst gefundene und bestaetigte Erkenntnisse (erkenntnisse.js). Der Produktionspfad nimmt die aktiven als Merkmale ins Modell.', aktiv:o.erkenntnisse.filter(function(e){ return !e.verworfen; }), verworfen:o.erkenntnisse.filter(function(e){ return e.verworfen; }) },null,1)+'\n');
+  /* Uebergabe an die Produktion: erkenntnisse_uebergabe.js (eigener Schritt, liest lernverlauf.json und das aktuelle Pruefbuch) */
   o.stichtagEndtest=ctx.stichtag; o.hinweis='Gerechnet nur auf freien Spielen vor dem Endtest-Stichtag; die versiegelten Spiele sind nicht beteiligt. Keine Buchmacherquoten (fuer die Vergangenheit keine erlaubte Quelle).';
   o.text=text(o);
   fs.writeFileSync(path.join(__dirname,'generated','lernverlauf.json'), JSON.stringify(o,null,1)+'\n');
   console.log(o.text);
-  o.zyklen.forEach(function(z){ console.log(z.stichtag+'  roh '+z.verlust.roh+'  kal '+z.verlust.kalibriert+'  alt '+z.verlust.alt+'  neu '+z.verlust.neu+'  ('+z.rechenzeitSekunden+' s)  neu='+JSON.stringify(z.gewaehlt.neu)); });
+  o.zyklen.forEach(function(z){ console.log(z.stichtag+'  roh '+z.verlust.roh+'  kal '+z.verlust.kalibriert+'  alt '+z.verlust.alt+'  neu '+z.verlust.neu+'  ('+z.rechenzeitSekunden+' s)  Grundmodell '+(z.grundmodell&&z.grundmodell.kandidat)+'  Huerde '+z.huerdeWahl+'  neu='+JSON.stringify(z.gewaehlt.neu)+'  Erkenntnisse '+z.gewaehlt.erkenntnisseAngewandt.length); });
+  console.log('Zwischenspeicher: '+JSON.stringify(cache.stand())+' · Uebergabe: '+JSON.stringify(o.uebergabe));
 }

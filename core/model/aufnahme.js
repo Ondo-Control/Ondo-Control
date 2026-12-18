@@ -117,7 +117,18 @@ function pruefen(zugeordnet, basis, name, huerde, stichtag, opt){
   return { entscheidung:ent, z:Math.round(z*100)/100, vorsprung:Math.round(v.differenz*1e6)/1e6, standardfehler:Math.round(v.standardfehler*1e8)/1e8, huerde:Math.round(huerde*100)/100, spiele:v.n };
 }
 
-/* Eine Datei durchlaufen: Spalten erkennen, bauen, zuordnen, jedes Merkmal pruefen. */
+/* Pruefbuch (pruefbuch.js) fuer aufgenommene Daten: ein Versuch je Quelle und Stand (zugeordnete freie Spiele, ihre Werte, Basis, Modellversion).
+   pb = { buch, art, heute }. Gleicher Stand = Wiederholung ohne neue Entscheidung. Rueckgabe { anm, fp, huerde }. */
+function versuchAnmelden(pb, zeilen, basis, namen, stichtag){
+  var PB=require('./pruefbuch.js'), frei=zeilen.filter(function(z){ return (z.r.rolle==='lernen'||z.r.rolle==='pruefen') && !z.r.zusatz && z.r.datum<stichtag; });
+  var fp=PB.fingerabdruck(frei, LA.namenVon(basis).concat(namen)), anm=PB.anmelden(pb.buch, pb.art, fp, LL.modellversion(), namen.length);
+  return { anm:anm, fp:fp, huerde:anm.neu?anm.huerde:null };
+}
+function versuchEintragen(pb, v, versuche){
+  var PB=require('./pruefbuch.js');
+  PB.eintragen(pb.buch, v.anm, pb.art, v.fp, LL.modellversion(), pb.heute, { bestanden:(versuche||[]).filter(function(x){ return x.entscheidung==='angenommen'; }).map(function(x){ return x.name; }) });
+}
+/* Eine Datei durchlaufen: Spalten erkennen, bauen, zuordnen, jedes Merkmal pruefen. huerdeFuer: Funktion (alt, nur Tests) oder { buch, art, heute } (Pruefbuch). */
 function datei(csvText, zeilen, schluessel, basis, huerdeFuer, stichtag, opt){
   var tab=csvLesen(csvText), sp=spalten(tab.kopf);
   if(!sp.ok) return { ok:false, grund:'Spalten fuer Datum, Heim und Gast nicht erkannt' };
@@ -132,11 +143,16 @@ function datei(csvText, zeilen, schluessel, basis, huerdeFuer, stichtag, opt){
   var namen=[]; sp.paare.forEach(function(p){ namen.push('dq_'+p.name+'_eigen','dq_'+p.name+'_gegen'); });
   var zu=zuordnen(zeilen, bau, namen);
   if(zu.zugeordnet<MIN_ZUGEORDNET || zu.abdeckung<MIN_ABDECKUNG) return { ok:false, grund:'nur '+zu.zugeordnet+' Spiele zugeordnet ('+Math.round(zu.abdeckung*100)+' % der Spiele im Zeitraum); verlangt '+MIN_ZUGEORDNET+' und '+Math.round(MIN_ABDECKUNG*100)+' %', zugeordnet:zu.zugeordnet, abdeckung:zu.abdeckung };
-  var erg=[], gewaehlt=[], gewaehltSpiele=null;
+  var erg=[], gewaehlt=[], gewaehltSpiele=null, pbV=null;
+  if(typeof huerdeFuer!=='function'){
+    pbV=versuchAnmelden(huerdeFuer, zu.zeilen, basis, namen, stichtag);
+    if(pbV.anm.wiederholung) return { ok:false, wiederholung:true, grund:'Wiederholung von Pruefbuch-Versuch '+pbV.anm.versuch.nr+' (gleicher Stand), keine neue Entscheidung' };
+  }
   namen.forEach(function(n,i){
-    var r=pruefen(zu.zeilen, basis.concat(gewaehlt), n, huerdeFuer(i), stichtag, opt); r.name=n; erg.push(r);
+    var r=pruefen(zu.zeilen, basis.concat(gewaehlt), n, pbV?pbV.huerde:huerdeFuer(i), stichtag, opt); r.name=n; erg.push(r);
     if(r.entscheidung==='angenommen') gewaehlt.push(n);
   });
+  if(pbV) versuchEintragen(huerdeFuer, pbV, erg);
   var modell=null;
   if(gewaehlt.length){   /* das Modell MIT den aufgenommenen Merkmalen, trainiert nur auf den zugeordneten Lernspielen vor dem Stichtag; damit kann der Core kommende Spiele rechnen */
     var lern=zu.zeilen.filter(function(z){ return z.r.rolle==='lernen' && !z.r.zusatz && z.r.datum<stichtag; }), sp3=LL.teile(lern), M3=Object.assign({}, LA.MERKMALE);
@@ -170,4 +186,4 @@ function text(b){
   var gut=b.quellen.filter(function(q){ return q.gewaehlt&&q.gewaehlt.length; }).map(function(q){ return q.name+': '+q.gewaehlt.join(', '); });
   return s+(gut.length?' Neu im Core: '+gut.join('; ')+'.':'')+(b.fehlerSumme?' '+b.fehlerSumme+' Abruf(e) ausgefallen.':'');
 }
-module.exports={ vorhersageErweitert:vorhersageErweitert, MAX_ALTER:MAX_ALTER, csvLesen:csvLesen, datumLesen:datumLesen, spalten:spalten, merkmaleBauen:merkmaleBauen, zuordnen:zuordnen, pruefen:pruefen, datei:datei, text:text, MIN_ZUGEORDNET:MIN_ZUGEORDNET, FENSTER:FENSTER };
+module.exports={ versuchAnmelden:versuchAnmelden, versuchEintragen:versuchEintragen,  vorhersageErweitert:vorhersageErweitert, MAX_ALTER:MAX_ALTER, csvLesen:csvLesen, datumLesen:datumLesen, spalten:spalten, merkmaleBauen:merkmaleBauen, zuordnen:zuordnen, pruefen:pruefen, datei:datei, text:text, MIN_ZUGEORDNET:MIN_ZUGEORDNET, FENSTER:FENSTER };

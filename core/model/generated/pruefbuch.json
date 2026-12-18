@@ -1,0 +1,78 @@
+{
+ "schema": 2,
+ "alpha": 0.05,
+ "regel": "Versuch j: Alpha 0,05/(j(j+1)), gleich verteilt auf seine Tests; Summe aller Versuche hoechstens 0,05; gleicher Stand = Wiederholung ohne Kosten",
+ "versuche": [
+  {
+   "nr": 1,
+   "kennung": "vorlauf|14.-17.12.2026",
+   "art": "vorlauf (alte Regeln, zusammengefasst)",
+   "am": "2026-12-17",
+   "n": 64897,
+   "letzte": "",
+   "summe": "vorlauf",
+   "modellversion": null,
+   "tests": 301,
+   "alpha": 0.025,
+   "alphaJeTest": 0.00008305647840531562,
+   "huerde": 3.77,
+   "huerdeDamalsBenutzt": "3.47-3.49",
+   "ergebnis": {
+    "bestanden": [
+     "alle:staerke z 5.27",
+     "mitAufstellung:aufst z 6.2",
+     "mitAufstellung:staerke z 4.82"
+    ]
+   },
+   "wiederholt": 0,
+   "nachgetragen": true
+  },
+  {
+   "nr": 2,
+   "kennung": "merkmalswahl|64897-698cf3ec|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "art": "merkmalswahl",
+   "am": "2026-12-18",
+   "n": 64897,
+   "letzte": "",
+   "summe": "698cf3ec",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "tests": 192,
+   "alpha": 0.008333333333333333,
+   "alphaJeTest": 0.00004340277777777778,
+   "huerde": 3.92,
+   "huerdeDamalsBenutzt": "3.92",
+   "ergebnis": {
+    "bestanden": [
+     "alle:staerke z 5.37",
+     "mitAufstellung:staerke z 5.11",
+     "mitAufstellung:aufst z 6.1"
+    ]
+   },
+   "wiederholt": 0,
+   "nachgetragen": true
+  },
+  {
+   "nr": 3,
+   "kennung": "tageslauf-rest|2026-12-18",
+   "art": "tageslauf 18.12. uebrige Tests (alte Regeln, zusammengefasst)",
+   "am": "2026-12-18",
+   "n": 64897,
+   "letzte": "",
+   "summe": "tageslauf-rest",
+   "modellversion": null,
+   "tests": 29,
+   "alpha": 0.004166666666666667,
+   "alphaJeTest": 0.00014367816091954023,
+   "huerde": 3.63,
+   "huerdeDamalsBenutzt": "1.96-3.49",
+   "ergebnis": {
+    "bestanden": [],
+    "hinweis": "Fehler-Logik Prozentbaender z 3,52 und 3,0 unter dem Pruefbuch nicht bestaetigt"
+   },
+   "wiederholt": 0,
+   "nachgetragen": true
+  }
+ ],
+ "hinweis": "Anfangsstand 18.12.2026: Die Versuche vor dem Pruefbuch sind nachgetragen. Versuch 1 fasst alles vom 14. bis 17.12. zusammen (Merkmalswahl mit 192 Ideen, 8 Hypothesen, 14 Pruefungen aufgenommener Daten, drei Laeufe Fehler-Logik zu je 29 Tests = 301 Tests); damals entschieden mit Huerde 3,47 bis 3,49 (Bonferroni je Lauf). Unter diesem Pruefbuch hat Versuch 1 die Huerde 3,77; keine angenommene Entscheidung lag zwischen 3,47 und 3,77 (angenommen: staerke z 5,27, aufst z 6,2, staerke mit Aufstellung z 4,82), die Entscheidungen gelten also auch hier. Ausnahme: bestaetigte Abweichungen der Fehler-Logik in Prozentbaendern (nur Hinweistexte, keine Tipps) - sie werden beim naechsten Lauf mit der Huerde des Pruefbuchs neu bewertet. Versuch 2 ist die Merkmalswahl des Tageslaufs vom 18.12. (Huerde 3,92 = Anteil von Versuch 2). Versuch 3 fasst die uebrigen Tests dieses Tageslaufs zusammen (1 Hypothese, 2 Wikipedia-Merkmale, 23 Fehler-Logik, 3 Durchgaenge = 29 Tests, Huerde des Pruefbuchs 3,63; alle abgelehnt ausser zwei Prozentbaendern der Fehler-Logik mit z 3,52 und 3,0, die unter dem Pruefbuch NICHT bestaetigt sind).",
+ "verbraucht": 0.0375
+}

@@ -34,13 +34,19 @@ var pr=SF.pruefen(g, archivFrei), bef=LH.befoerdern(g, 3);
    Korrektur der Prozentzahlen nur, wenn sie auf der zweiten Haelfte der Pruefspiele nachweislich besser ist. */
 var FL=require('./fehlerlogik.js'), LLx=require('./lagen_lauf.js'), flBericht=null;
 if(extra.length>=600){
-  var flb=FL.bewerten(extra), flk=FL.korrekturRunden(extra, LLx.HUERDE);
+  /* Pruefbuch: Bewertung der Fehler-Logik, Korrektur und Durchgaenge sind EIN Versuch je Stand der Pruefspiele (Spiel, Ergebnis, Vorhersage) */
+  var PB=require('./pruefbuch.js'), DG0=require('./durchgaenge.js'), buch=PB.laden()||PB.leer();
+  var fpF=PB.fingerabdruck(extra.map(function(g){ return { r:{ id:g.key+'@'+g.datum, datum:g.datum }, y:g.i, x:{ p0:g.p[0], p1:g.p[1], p2:g.p[2] } }; }), ['p0','p1','p2']);
+  var nBew=FL.bewerten(extra).tests, nDg=DG0.testsHoechstens(), anmF=PB.anmelden(buch, 'fehlerlogik', fpF, LLx.modellversion(), nBew+1+nDg);
+  var aJe=anmF.neu?anmF.alphaJeTest:anmF.versuch.alphaJeTest;
+  var flb=FL.bewerten(extra, aJe), flk=FL.korrekturRunden(extra, LLx.zFuer(aJe));
   LH.alle(g).forEach(function(l){ var art=/^auto:/.test(l.schluessel)?l.schluessel.slice(5):null, a=art&&flb.arten[art]; if(!a) return;
     var st=a.tests.slice().sort(function(x,y){ return Math.abs(y.z)-Math.abs(x.z); })[0];
     LH.aendernInhalt(g, l.nr, { beleg:Object.assign({}, l.beleg, { geprueft:st.n, z:st.z, differenz:st.echt!==null&&st.behauptet!==null?Math.round((st.echt-st.behauptet)*1000)/1000:null, urteil:a.bestaetigt?'gilt':'nicht bestaetigt', anPruefspielen:flb.spiele, stand:heute }), status:a.bestaetigt?'gilt':(l.status==='gilt'?'gilt':'kandidat') }); });
   var SCx=require('../data/schema.js'), ligaName=function(id){ var l=(SCx.LIGEN||[]).filter(function(x){ return x.id===id; })[0]; return l?l.name:id; };
   var karte=FL.fehlerkarte(extra, 40, ligaName), auff=karte?karte.gruppen.filter(function(x){ return x.auffaellig; }):[];
-  var DGx=require('./durchgaenge.js'), dg=DGx.laufen(extra);
+  var DGx=require('./durchgaenge.js'), dg=DGx.laufen(extra, { alpha:aJe*nDg });
+  PB.eintragen(buch, anmF, 'fehlerlogik', fpF, LLx.modellversion(), heute, { korrekturGilt:!!flk.gilt, lehrenGilt:dg.gilt||[] }); PB.speichern(buch);
   /* Vorwaerts: neue Spiele, getippt mit und ohne bestaetigte Lehren */
   var vw=Object.keys(archiv.eintraege).map(function(k){ return archiv.eintraege[k]; }).filter(function(e){ return e.ergebnis && e.pOhneLehren; }), ai=function(e){ return ['Heimsieg','Remis','Auswaertssieg'].indexOf(e.ergebnis.ausgang); };
   if(vw.length){ var mL=0, oL=0; vw.forEach(function(e){ mL-=Math.log(Math.max(1e-12,e.p[ai(e)])); oL-=Math.log(Math.max(1e-12,e.pOhneLehren[ai(e)])); }); dg.vorwaerts={ spiele:vw.length, mitLehren:Math.round(mL/vw.length*1e4)/1e4, ohneLehren:Math.round(oL/vw.length*1e4)/1e4 }; }

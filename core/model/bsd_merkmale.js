@@ -61,10 +61,14 @@ function auswerten(ctx, bau, vorher, heute, opt){
   opt=opt||LL.TRAINING; vorher=vorher||{}; var anz=LL.anzahlIdeen(__dirname), zaehl=vorher.versucheGesamt||0;
   var zu=AU.zuordnen(ctx.zeilen, bau, NAMEN), b={ zugeordnet:zu.zugeordnet, abdeckung:Math.round(zu.abdeckung*100)/100, kommend:Object.keys(bau.kommend).length, versuche:[], gewaehlt:[] };
   if(zu.zugeordnet<AU.MIN_ZUGEORDNET || zu.abdeckung<0.6){ b.grund='sammle noch: '+zu.zugeordnet+' Spiele mit Werten ('+Math.round(zu.abdeckung*100)+' % im gesammelten Zeitraum); verlangt '+AU.MIN_ZUGEORDNET+' und 60 %'; return { bericht:b, aufgenommen:vorher }; }
+  /* Pruefbuch: ein Versuch je neuem Stand (zugeordnete freie Spiele, ihre Werte, Basis, Modellversion); gleicher Stand = Wiederholung */
+  var pb={ buch:ctx.buch||(ctx.buch=require('./pruefbuch.js').leer()), art:'aufnahme:bzzoiro', heute:heute }, pv=AU.versuchAnmelden(pb, zu.zeilen, ctx.basis, NAMEN, ctx.stichtag);
+  if(pv.anm.wiederholung){ b.grund='Wiederholung von Pruefbuch-Versuch '+pv.anm.versuch.nr+' (gleicher Stand), die Entscheidung von damals gilt'; b.pruefbuchVersuch=pv.anm.versuch.nr; return { bericht:b, aufgenommen:vorher }; }
   NAMEN.forEach(function(n,i){
-    var r=AU.pruefen(zu.zeilen, ctx.basis.concat(b.gewaehlt), n, LL.zFuer(0.05/(anz+zaehl+i+1)), ctx.stichtag, opt); r.name=n; b.versuche.push(r);
+    var r=AU.pruefen(zu.zeilen, ctx.basis.concat(b.gewaehlt), n, pv.huerde, ctx.stichtag, opt); r.name=n; b.versuche.push(r);
     if(r.entscheidung==='angenommen') b.gewaehlt.push(n);
   });
+  AU.versuchEintragen(pb, pv, b.versuche); b.pruefbuchVersuch=pv.anm.nr;
   var aufg=Object.assign({}, vorher, { merkmale:(vorher.merkmale||[]).filter(function(m){ return NAMEN.indexOf(m.name)<0; }), modelle:(vorher.modelle||[]).filter(function(m){ return m.datei!==DATEI; }), versucheGesamt:zaehl+b.versuche.filter(function(v){ return v.entscheidung!=='zuwenig'; }).length });
   if(b.gewaehlt.length){
     var lern=zu.zeilen.filter(function(z){ return z.r.rolle==='lernen' && !z.r.zusatz && z.r.datum<ctx.stichtag; }), sp=LL.teile(lern), M=Object.assign({}, LA.MERKMALE);
@@ -92,9 +96,10 @@ if(require.main===module){
   var heute=new Date().toISOString().slice(0,10), spiele=[];
   if(cache && fs.existsSync(cache)) fs.readdirSync(cache).filter(function(f){ return /^spiele_\d{4}-\d{2}\.json$/.test(f); }).forEach(function(f){ var M=lies(path.join(cache,f))||{}; Object.keys(M).forEach(function(k){ spiele.push(M[k]); }); });
   if(!spiele.length){ console.log('Keine Bzzoiro-Daten im Zwischenspeicher.'); fs.writeFileSync(path.join(g,'bsd_merkmale.json'), JSON.stringify({ schema:1, text:'Bzzoiro-Aufstellungen: noch keine Daten gesammelt.' },null,1)+'\n'); process.exit(0); }
-  var bau=bauen(spiele, heute), ctx=require('./aufnahme_lauf.js').kontextLaden();
+  var bau=bauen(spiele, heute), ctx=require('./aufnahme_lauf.js').kontextLaden(); ctx.buch=require('./pruefbuch.js').laden()||require('./pruefbuch.js').leer();
   var a=auswerten(ctx, bau, lies(path.join(g,'aufgenommen.json')), heute);
   if(!a.bericht.grund) fs.writeFileSync(path.join(g,'aufgenommen.json'), JSON.stringify(a.aufgenommen,null,1)+'\n');
+  require('./pruefbuch.js').speichern(ctx.buch);
   var out={ schema:1, stand:heute, gesammelt:spiele.length, ohneWert:bau.ohneWert, monate:monatsZaehlung(spiele, bau, ctx.alleZeilen||ctx.zeilen, ctx.stichtag), kommendKeys:Object.keys(bau.kommend), bericht:a.bericht, text:text(a.bericht) };
   fs.writeFileSync(path.join(g,'bsd_merkmale.json'), JSON.stringify(out,null,1)+'\n'); console.log(out.text);
 }

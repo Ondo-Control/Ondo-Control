@@ -45,6 +45,7 @@ jobs:
           node tests/t104_budget_lernverlauf.js
           node tests/t105_produktion_training.js
           node tests/t106_versiegelung_lernkreis.js
+          node tests/t108_pruefbuch.js
       - name: Zwischenspeicher der Lernstaende laden
         uses: actions/cache/restore@v4
         with:
@@ -59,22 +60,26 @@ jobs:
         with:
           path: modell_cache
           key: modellcache-${{ github.run_id }}
+      - name: Nachweis aus den gemessenen Zahlen
+        run: node core/model/nachweis.js
       - name: Ergebnis committen
         run: |
           git config user.name "Ondo-Control-Automatik"
           git config user.email "actions@users.noreply.github.com"
-          if git diff --quiet -- core/model/generated/lernverlauf.json core/model/generated/erkenntnisse.json && [ -z "$(git ls-files --others --exclude-standard core/model/generated/lernverlauf.json core/model/generated/erkenntnisse.json)" ]; then
+          if git diff --quiet -- core/model/generated/lernverlauf.json core/model/generated/nachweis.json && [ -z "$(git ls-files --others --exclude-standard core/model/generated/lernverlauf.json core/model/generated/nachweis.json)" ]; then
             echo "Keine Aenderung - nichts zu committen."
             exit 0
           fi
           # Der Lauf dauert Stunden. Hat sich main inzwischen bewegt, wird NUR diese eine Datei auf den neuesten Stand gelegt
           # (kein Merge, kein Rebase, kein Force): Datei sichern, auf origin/main wechseln, Datei zurueckkopieren, committen.
           cp core/model/generated/lernverlauf.json "$RUNNER_TEMP/lernverlauf.json"
-          [ -f core/model/generated/erkenntnisse.json ] && cp core/model/generated/erkenntnisse.json "$RUNNER_TEMP/erkenntnisse.json"
+          cp core/model/generated/nachweis.json "$RUNNER_TEMP/nachweis.json"
           git fetch origin main
           git checkout -q -f -B main origin/main
           cp "$RUNNER_TEMP/lernverlauf.json" core/model/generated/lernverlauf.json
-          [ -f "$RUNNER_TEMP/erkenntnisse.json" ] && cp "$RUNNER_TEMP/erkenntnisse.json" core/model/generated/erkenntnisse.json
-          git add core/model/generated/lernverlauf.json core/model/generated/erkenntnisse.json
+          cp "$RUNNER_TEMP/nachweis.json" core/model/generated/nachweis.json
+          # Uebergabe an die Produktion erst jetzt, gegen das neueste Pruefbuch auf main (kein Eintrag des Tageslaufs geht verloren)
+          node core/model/erkenntnisse_uebergabe.js
+          git add core/model/generated/lernverlauf.json core/model/generated/erkenntnisse.json core/model/generated/nachweis.json core/model/generated/pruefbuch.json
           git commit -m "Core: Lernverlauf ueber die Historie (automatisch)"
           git push

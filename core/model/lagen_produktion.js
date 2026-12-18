@@ -58,7 +58,7 @@ if(require.main===module){
   var af=path.join(hier,'..','data','generated','aufstellung.json'), aufst=fs.existsSync(af)?lies(af):null;
   var bestand=L.bestandLaden(path.join(hier,'..','data','generated'), lies(path.join(hier,'..','data','aliases.json')));
   var zeilen=FM.faelleBauen(bestand, par, aufst), t0=Date.now();
-  var vs=lies(path.join(hier,'versiegelt.json')), ef=path.join(hier,'generated','erkenntnisse.json'), out=produktion(zeilen, lagen, bestand.heute, null, vs.stichtag, fs.existsSync(ef)?lies(ef):null), pf=path.join(hier,'generated','lagen_produktion.json');
+  var vs=lies(path.join(hier,'versiegelt.json')), ef=path.join(hier,'generated','erkenntnisse.json'), out=produktion(zeilen, lagen, bestand.heute, LL.trainingMitCache(), vs.stichtag, fs.existsSync(ef)?lies(ef):null), pf=path.join(hier,'generated','lagen_produktion.json');
   var alt=fs.existsSync(pf)?lies(pf):{ verlauf:[] }, verlauf=alt.verlauf||[];
   out.forEach(function(o){ var v=verlauf.filter(function(x){ return x.menge===o.menge; }); var letzt=v[v.length-1];
     if(!letzt || letzt.bis!==o.bis) verlauf.push({ menge:o.menge, bis:o.bis, trainingsspiele:o.trainingsspiele, zuwachs:letzt?o.trainingsspiele-letzt.trainingsspiele:null, pruefsumme:o.pruefsumme }); });

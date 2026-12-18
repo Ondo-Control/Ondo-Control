@@ -22,7 +22,7 @@ var h=HY.bilden(luecken, null);
 u.pruef('ohne Huerde (alte Aufrufart): alle drei Lagen werden Hypothesen, die auffaelligste zuerst', h.length===3 && h[0].id.indexOf('dElo')===0 && /^hyp_/.test(h[0].name));
 u.pruef('Hypothese steht in ganzen Saetzen im Text', /weicht Remis um -12 Prozentpunkte/.test(h[0].text));
 u.pruef('Gegenprobe: eine Hypothese, die schon im Register steht, wird nicht noch einmal gebildet', (function(){ var reg={ eintraege:[{ art:'hypothese', hypothese:h[0].id }] }; var n=HY.bilden(luecken, reg); return n.length===2 && n[0].id!==h[0].id; })());
-u.pruef('Macht-Regel (18.12.): bei Huerde 3,47 faellt nur die Lage mit z 1,0 weg (Chance unter 10 %), keine feste Hoechstzahl', (function(){ var n=HY.bilden(luecken, null, { huerde:3.47 }); return n.length===2 && n.every(function(x){ return x.dimension!=='dGd5'; }) && HY.macht(1.0,3.47)<0.1 && HY.macht(2.5,3.47)>=0.1; })());
+u.pruef('keine Vorauswahl nach Erfolgschance: alle drei gemeldeten Lagen werden Hypothesen', HY.bilden(luecken, null, {}).length===3 && typeof HY.macht==='undefined');
 u.pruef('Gegenprobe: je Lauf hoechstens drei', HY.bilden({ auffaelligsteNichtBestaetigt:[1,2,3,4,5].map(function(i){ return { dimension:'d'+i, schnitt:'s'+i, ergebnis:'Remis', z:i, n:1, abweichungProzentpunkte:1 }; }) }, null).length===3);
 
 u.block('Pruefung der Hypothese ueber Zeitfenster: Lage wirkt wirklich');
@@ -30,10 +30,11 @@ var ctxA={ zeilen:welt(31,true), basis:[], stichtag:'2023-01-01' };
 var A=HL.lauf(ctxA, luecken, null, '2026-12-15');
 var ra=A.ergebnisse[0].r;
 u.pruef('die echte Lage besteht die Huerde und ist in jedem Fenster vorn (z '+ra.z+', Huerde '+ra.huerde+')', ra.besteHuerde && ra.stabil && ra.fenster.length===3);
-u.pruef('die Huerde zaehlt die festen Ideen mit und waechst mit jeder weiteren Hypothese', A.ideen>=100 && A.ergebnisse[1].r.huerde>=ra.huerde);
-u.pruef('Ergebnis steht als Eintrag im Register, Art Hypothese', A.eintraege.length===2 && A.eintraege[0].art==='hypothese' && A.eintraege[0].entscheidung==='angenommen');
+u.pruef('Pruefbuch: ein Versuch fuer alle pruefbaren Hypothesen, Huerde = z fuer (0,05/2)/Zahl der Tests ('+ra.huerde+')', A.pruefbuchVersuch===1 && A.buch.versuche.length===1 && A.ergebnisse.filter(function(e){ return e.r; }).every(function(e){ return e.r.huerde===ra.huerde; }) && Math.abs(ra.huerde-LL.zFuer(0.025/A.buch.versuche[0].tests))<0.01);
+u.pruef('Ergebnis steht als Eintrag im Register, Art Hypothese', A.eintraege.length===A.ergebnisse.filter(function(e){ return e.eintrag; }).length && A.eintraege[0].art==='hypothese' && A.eintraege[0].entscheidung==='angenommen' && A.eintraege[0].pruefbuchVersuch===1);
 var reg=EX.ergaenzen(null, A.eintraege, '2026-12-15').register;
-u.pruef('zweiter Lauf: die Hypothesen sind bekannt, die Huerde fuer neue steigt um die schon geprueften', HY.bisherGeprueft(reg)===2 && HL.lauf(ctxA, luecken, reg, '2026-12-16').ergebnisse.length===0);
+u.pruef('zweiter Lauf: die Hypothesen sind bekannt, nichts wird neu geprueft', HY.bisherGeprueft(reg)>=2 && HL.lauf(ctxA, luecken, reg, '2026-12-16').ergebnisse.length===0);
+u.pruef('Gegenprobe Wiederholung: gleicher Stand mit demselben Pruefbuch -> kein neuer Versuch, kein Budget', (function(){ ctxA.buch=A.buch; var W=HL.lauf(ctxA, luecken, null, '2026-12-17'); delete ctxA.buch; return A.buch.versuche.length===1 && W.ergebnisse.every(function(e){ return !e.r; }) && W.ergebnisse.some(function(e){ return /Wiederholung/.test(e.grund||''); }); })());
 
 u.block('Gegenprobe: Lage wirkt nicht');
 var B=HL.lauf({ zeilen:welt(32,false), basis:[], stichtag:'2023-01-01' }, luecken, null, '2026-12-15');

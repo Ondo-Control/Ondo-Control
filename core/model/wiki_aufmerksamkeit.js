@@ -88,10 +88,14 @@ function auswerten(ctx, reihen, vorher, heute, opt){
   opt=opt||LL.TRAINING; vorher=vorher||{}; var anz=LL.anzahlIdeen(__dirname), zaehl=vorher.versucheGesamt||0;
   var zu=merkmale(ctx.zeilen, reihen), b={ zugeordnet:zu.zugeordnet, abdeckung:Math.round(zu.abdeckung*100)/100, versuche:[], gewaehlt:[] };
   if(zu.zugeordnet<AU.MIN_ZUGEORDNET || zu.abdeckung<0.6){ b.grund='nur '+zu.zugeordnet+' Spiele zugeordnet ('+Math.round(zu.abdeckung*100)+' % im Zeitraum); verlangt '+AU.MIN_ZUGEORDNET+' und 60 %'; return { bericht:b, aufgenommen:vorher, versucheNeu:0 }; }
+  /* Pruefbuch: ein Versuch je neuem Stand (zugeordnete freie Spiele, ihre Werte, Basis, Modellversion); gleicher Stand = Wiederholung */
+  var pb={ buch:ctx.buch||(ctx.buch=require('./pruefbuch.js').leer()), art:'aufnahme:wikipedia', heute:heute }, pv=AU.versuchAnmelden(pb, zu.zeilen, ctx.basis, NAMEN, ctx.stichtag);
+  if(pv.anm.wiederholung){ b.grund='Wiederholung von Pruefbuch-Versuch '+pv.anm.versuch.nr+' (gleicher Stand), die Entscheidung von damals gilt'; b.pruefbuchVersuch=pv.anm.versuch.nr; return { bericht:b, aufgenommen:vorher, versucheNeu:0 }; }
   NAMEN.forEach(function(n,i){
-    var r=AU.pruefen(zu.zeilen, ctx.basis.concat(b.gewaehlt), n, LL.zFuer(0.05/(anz+zaehl+i+1)), ctx.stichtag, opt); r.name=n; b.versuche.push(r);
+    var r=AU.pruefen(zu.zeilen, ctx.basis.concat(b.gewaehlt), n, pv.huerde, ctx.stichtag, opt); r.name=n; b.versuche.push(r);
     if(r.entscheidung==='angenommen') b.gewaehlt.push(n);
   });
+  AU.versuchEintragen(pb, pv, b.versuche); b.pruefbuchVersuch=pv.anm.nr;
   var aufg=Object.assign({}, vorher, { merkmale:(vorher.merkmale||[]).filter(function(m){ return NAMEN.indexOf(m.name)<0; }), modelle:(vorher.modelle||[]).filter(function(m){ return m.datei!=='wikimedia-pageviews'; }), versucheGesamt:zaehl+NAMEN.length });
   if(b.gewaehlt.length){
     var ts=mannschaftsstaende(reihen, heute), tsAuswahl={}; b.gewaehlt.forEach(function(n){ tsAuswahl[n]=ts[n]; });
@@ -142,12 +146,13 @@ module.exports={ zuordnen:zuordnen, abfrageUrl:abfrageUrl, vereineHolen:vereineH
 if(require.main===module){ (async function(){
   var g=path.join(__dirname,'generated'), lies=function(p){ try{ return JSON.parse(fs.readFileSync(p,'utf8')); }catch(e){ return null; } };
   var heute=new Date().toISOString().slice(0,10), bis=tageDavor(heute,1).replace(/-/g,'');
-  var ctx=require('./aufnahme_lauf.js').kontextLaden(), ms={}; ctx.zeilen.forEach(function(z){ var l=String(z.r.liga||'').split('.')[0]; ms[z.r.heimKey]={ land:l, name:z.r.heim, key:z.r.heimKey }; ms[z.r.gastKey]={ land:l, name:z.r.gast, key:z.r.gastKey }; });
+  var ctx=require('./aufnahme_lauf.js').kontextLaden(), ms={}; ctx.buch=require('./pruefbuch.js').laden()||require('./pruefbuch.js').leer(); ctx.zeilen.forEach(function(z){ var l=String(z.r.liga||'').split('.')[0]; ms[z.r.heimKey]={ land:l, name:z.r.heim, key:z.r.heimKey }; ms[z.r.gastKey]={ land:l, name:z.r.gast, key:z.r.gastKey }; });
   var holerJson=async function(u){ var r=await fetch(u,{ headers:{ 'User-Agent':UA, Accept:'application/json' } }); if(r.status===429){ await warte(30000); r=await fetch(u,{ headers:{ 'User-Agent':UA, Accept:'application/json' } }); } if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); };
   var s=await sammeln({ mannschaften:Object.keys(ms).map(function(k){ return ms[k]; }), holerJson:holerJson, bis:bis, pause:1200 });
   fs.writeFileSync(path.join(g,'wiki_zuordnung.json'), JSON.stringify({ schema:1, quelle:'Wikidata (CC0), Fussballvereine je Land mit Artikel', zuordnung:s.zuordnung.zuordnung, keiner:s.zuordnung.keiner, mehrdeutig:s.zuordnung.mehrdeutig },null,1)+'\n');
   var a=auswerten(ctx, s.reihen, lies(path.join(g,'aufgenommen.json')), heute);
   if(!a.bericht.grund) fs.writeFileSync(path.join(g,'aufgenommen.json'), JSON.stringify(a.aufgenommen,null,1)+'\n');
+  require('./pruefbuch.js').speichern(ctx.buch);
   var bericht={ schema:1, sammeln:s.bericht, auswertung:a.bericht, text:text(s, a.bericht) };
   fs.writeFileSync(path.join(g,'wiki_aufmerksamkeit.json'), JSON.stringify(bericht,null,1)+'\n'); console.log(bericht.text);
 })(); }

@@ -1,5 +1,5 @@
 /* ===================================================================================
-   ONDO CORE - Lauf "Hypothesen aus eigenen Fehlern" (Punkt 9). Liest luecken.json (Fehleranalyse), bildet neue Hypothesen mit realistischer Chance (Macht >= 10 %),
+   ONDO CORE - Lauf "Hypothesen aus eigenen Fehlern" (Punkt 9). Liest luecken.json (Fehleranalyse), bildet aus jeder gemeldeten Auffaelligkeit eine Hypothese (keine Vorauswahl),
    prueft sie ueber drei Zeitfenster gegen die Wahl des Champions und traegt jedes Ergebnis ins Experimentregister ein.
    Aufruf: node core/model/hypothesen_lauf.js [--nur-pruefen]
    Kein Netz, keine Uhr (Datum = Datenstand).
@@ -12,12 +12,15 @@ function lauf(ctx, luecken, register, heute, opt){
   if(!opt.cache) opt=Object.assign({}, opt, { cache:require('./modellcache.js').neu(null), modellstand:LL.MODELLSTAND });   /* Grundmodell je Fenster nur einmal trainieren, nicht je Hypothese */
   var geprueft=HY.bisherGeprueft(register), ideen=LL.anzahlIdeen(__dirname);
   var pool=ctx.zeilen.filter(function(z){ return (z.r.rolle==='lernen'||z.r.rolle==='pruefen') && !z.r.zusatz && z.r.datum<ctx.stichtag; });
-  var fp=require('./budget.js').fingerabdruck(pool), kennung={ daten:fp.n+'-'+fp.summe, modellversion:LL.modellversion() };
-  /* Hypothesen mit realistischer Chance (Macht >= 10 % an der Huerde der naechsten Pruefung), ohne feste Hoechstzahl */
-  var neue=HY.bilden(luecken, register, { huerde:LL.zFuer(0.05/(ideen+geprueft+1)), daten:kennung.daten, max:opt&&opt.maxJeLauf });
+  var PB=require('./pruefbuch.js'), fp=PB.fingerabdruck(pool, LA.namenVon((ctx.basis||[]).filter(function(g){ return (ctx.merkmale||LA.MERKMALE)[g]; }), ctx.merkmale||LA.MERKMALE)), kennung={ daten:fp.n+'-'+fp.summe, modellversion:LL.modellversion() };
+  /* bekannt ist eine Hypothese, die auf demselben Bestand schon geprueft wurde - auch mit dem Fingerabdruck vor dem 18.12. (nur Spiel-IDs) */
+  var hA=2166136261; pool.forEach(function(z){ var t=String(z.r.id); for(var i=0;i<t.length;i++){ hA^=t.charCodeAt(i); hA=Math.imul(hA,16777619)>>>0; } });
+  var datenAlt=pool.length+'-'+('0000000'+hA.toString(16)).slice(-8);
+  var neue=HY.bilden(luecken, register, { daten:kennung.daten, datenAlt:datenAlt });
+  var buch=ctx.buch||PB.leer();
   var dims=FA.dimsBauen(pool.filter(function(z){ return z.r.rolle==='pruefen'; }).map(function(z){ return { z:z }; }), 5);
-  var ergebnisse=[];
-  var geprueftJetzt=0;
+  var ergebnisse=[], pruefbar=[];
+  /* 1. Pruefbarkeit (nur Zaehlungen, kein Ergebnis): erst danach steht die Zahl der Tests fest */
   neue.forEach(function(h){
     var mit=HY.markieren(pool, h, dims);
     if(!mit){ ergebnisse.push({ h:h, grund:'Schnitt nicht nachbildbar' }); return; }
@@ -25,22 +28,36 @@ function lauf(ctx, luecken, register, heute, opt){
     if(folgen.length<2){ ergebnisse.push({ h:h, grund:'zu wenige Zeitfenster' }); return; }
     var ue=HY.uebertragbar(folgen, h.name);
     if(!ue.ok){ ergebnisse.push({ h:h, grund:'nicht pruefbar: Lage in nur '+ue.fensterMitFaellen+' von '+ue.je.length+' Fenstern vertreten', eintrag:HY.eintragNichtPruefbar(h, ue, heute, ctx.basis, kennung) }); return; }
-    var huerde=LL.zFuer(0.05/(ideen+geprueft+geprueftJetzt+1)); geprueftJetzt++;
-    var r=LL.pruefeKandidat(folgen, ctx.basis, h.name, Object.assign({ merkmale:M }, opt), Math.round(huerde*100)/100);
-    ergebnisse.push({ h:h, r:r, eintrag:HY.eintrag(h, r, r.huerde, heute, ctx.basis, kennung) });
+    pruefbar.push({ h:h, folgen:folgen, M:M });
   });
-  return { ergebnisse:ergebnisse, eintraege:ergebnisse.filter(function(e){ return e.eintrag; }).map(function(e){ return e.eintrag; }), vorher:geprueft, ideen:ideen };
+  /* 2. Pruefbuch: ein Versuch fuer alle pruefbaren Hypothesen dieses Laufs (Stand = Daten + Modellversion + welche Hypothesen) */
+  var anm=null;
+  if(pruefbar.length){
+    var fpH={ n:fp.n, letzte:fp.letzte, summe:fp.summe+'-'+hash(pruefbar.map(function(p){ return p.h.id; }).join(';')) };
+    anm=PB.anmelden(buch, 'hypothesen', fpH, kennung.modellversion, pruefbar.length);
+    if(anm.wiederholung){ pruefbar.forEach(function(p){ ergebnisse.push({ h:p.h, grund:'Wiederholung von Pruefbuch-Versuch '+anm.versuch.nr+' (gleicher Stand), keine neue Entscheidung' }); }); pruefbar=[]; }
+    else { PB.eintragen(buch, anm, 'hypothesen', fpH, kennung.modellversion, heute, { hypothesen:pruefbar.map(function(p){ return p.h.id; }) }); }
+  }
+  pruefbar.forEach(function(p){
+    var r=LL.pruefeKandidat(p.folgen, ctx.basis, p.h.name, Object.assign({ merkmale:p.M }, opt), anm.huerde);
+    ergebnisse.push({ h:p.h, r:r, eintrag:Object.assign(HY.eintrag(p.h, r, r.huerde, heute, ctx.basis, kennung), { pruefbuchVersuch:anm.nr }) });
+  });
+  if(anm && anm.neu){ var v=buch.versuche[buch.versuche.length-1]; v.ergebnis.bestanden=ergebnisse.filter(function(e){ return e.r && e.r.besteHuerde; }).map(function(e){ return e.h.id; }); }
+  return { buch:buch, pruefbuchVersuch:anm&&anm.neu?anm.nr:null, ergebnisse:ergebnisse, eintraege:ergebnisse.filter(function(e){ return e.eintrag; }).map(function(e){ return e.eintrag; }), vorher:geprueft, ideen:ideen };
 }
+function hash(t){ var h=2166136261; for(var i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return ('0000000'+h.toString(16)).slice(-8); }
 module.exports={ lauf:lauf };
 
 if(require.main===module){
   var hier=__dirname, g=path.join(hier,'generated'), lies=function(f){ return fs.existsSync(f)?JSON.parse(fs.readFileSync(f,'utf8')):null; };
   var ctx=AL.kontextLaden(), luecken=lies(path.join(g,'luecken.json')), register=lies(path.join(g,'experimente.json')), heute=new Date().toISOString().slice(0,10);
   if(!luecken){ console.log('Keine luecken.json - keine Hypothesen.'); process.exit(0); }
-  var t0=Date.now(), e=lauf(ctx, luecken, register, heute);
+  var PBx=require('./pruefbuch.js'); ctx.buch=PBx.laden()||PBx.leer();
+  var t0=Date.now(), e=lauf(ctx, luecken, register, heute, LL.trainingMitCache());
+  if(process.argv.indexOf('--nur-pruefen')<0) PBx.speichern(ctx.buch);
   var reg=EX.ergaenzen(register, e.eintraege, heute);
   if(process.argv.indexOf('--nur-pruefen')<0) fs.writeFileSync(path.join(g,'experimente.json'), JSON.stringify(reg.register,null,1)+'\n');
-  var out={ schema:1, stand:heute, hinweis:'Hypothesen aus den eigenen Fehlern (Fehleranalyse), nicht unter den festen Ideen. Jede zaehlt in der Huerde mit. Bestehen heisst: Kandidat fuer Champion/Challenger, keine Uebernahme.',
+  var out={ schema:1, stand:heute, hinweis:'Hypothesen aus den eigenen Fehlern (Fehleranalyse), nicht unter den festen Ideen. Jeder Lauf mit neuem Stand ist ein Versuch im Pruefbuch. Bestehen heisst: Kandidat fuer Champion/Challenger, keine Uebernahme.',
     feste_ideen:e.ideen, bisherGeprueft:e.vorher+e.ergebnisse.filter(function(x){ return x.r; }).length, neu:e.ergebnisse.map(function(x){ return x.r?{ hypothese:x.h.id, text:x.h.text, z:x.r.z, huerde:x.r.huerde, stabil:x.r.stabil, fenster:x.r.fenster, ergebnis:x.r.besteHuerde?'besteht':'abgelehnt' }:{ hypothese:x.h.id, grund:x.grund }; }) };
   if(process.argv.indexOf('--nur-pruefen')<0) fs.writeFileSync(path.join(g,'hypothesen.json'), JSON.stringify(out,null,1)+'\n');
   console.log('Hypothesen: '+e.ergebnisse.length+' neu geprueft ('+Math.round((Date.now()-t0)/1000)+' s), bisher '+out.bisherGeprueft+'.');

@@ -42,7 +42,7 @@ var opt={ hier:tmp, kontext:ctx, holerJson:hJ, holerText:hT, training:{ maxRunde
   u.pruef('Rohdatei steht nirgends im Ergebnis (kein Spielstand der CSV)', JSON.stringify(r).indexOf('TeamAx,TeamBx')<0 && fs.readdirSync(tmp).join()==='suche.json');
   fs.writeFileSync(path.join(tmp,'aufgenommen.json'), JSON.stringify(r.aufgenommen));
   var r2=await AL.lauf(opt);
-  u.pruef('Zweiter Lauf zaehlt weiter (Huerde steigt mit jedem Versuch), kein Doppeleintrag', r2.aufgenommen.versucheGesamt>r.aufgenommen.versucheGesamt && r2.aufgenommen.merkmale.length===r.aufgenommen.merkmale.length);
+  u.pruef('Zweiter Lauf auf gleichem Stand: Wiederholung im Pruefbuch, kein neuer Versuch, kein Doppeleintrag, Merkmal bleibt', r2.aufgenommen.versucheGesamt===r.aufgenommen.versucheGesamt && r2.aufgenommen.merkmale.length===r.aufgenommen.merkmale.length && r2.buch && r2.buch.versuche.length===1 && /Wiederholung/.test(JSON.stringify(r2.bericht)));
   u.block('Ausfall');
   var r3=await AL.lauf(Object.assign({}, opt, { holerText:async function(){ throw new Error('HTTP 503'); } }));
   u.pruef('Gegenprobe: Download faellt aus -> Bericht nennt es, Core laeuft weiter, nichts uebernommen', r3.bericht.fehlerSumme>=1 && r3.bericht.angenommen===0);

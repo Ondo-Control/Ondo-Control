@@ -89,7 +89,16 @@ jobs:
       - name: Test der Regeln und des Trainingsraums
         run: node tests/t14_core_regeln_raum.js
 
+      - name: Zwischenspeicher der Lernstaende laden (privat, nur Gewichte, keine Spieldaten)
+        uses: actions/cache/restore@v4
+        with:
+          path: modell_cache
+          key: modellcache-${{ github.run_id }}
+          restore-keys: modellcache-
+
       - name: Lagen lernen (Wahl der Merkmale, Training in Runden)
+        env:
+          MODELL_CACHE: modell_cache
         run: node core/model/lagen_lauf.js
 
       - name: Bericht Lagen lernen (A, B, C) mit Blockbootstrap
@@ -98,8 +107,17 @@ jobs:
       - name: Test Lagen lernen und Stichtag-Sperre
         run: node tests/t17_lagen.js
 
-      - name: Produktionspfad Lagen (Gewichte taeglich neu, versiegelt.json unveraendert)
+      - name: Produktionspfad Lagen (nur Spiele vor dem Stichtag, versiegelt.json unveraendert)
+        env:
+          MODELL_CACHE: modell_cache
         run: node core/model/lagen_produktion.js
+
+      - name: Zwischenspeicher der Lernstaende sichern
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: modell_cache
+          key: modellcache-${{ github.run_id }}
 
       - name: Bzzoiro-Zwischenspeicher laden (privat, Rohdaten nie ins Repo)
         uses: actions/cache/restore@v4
@@ -187,8 +205,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node core/model/aufnahme_lauf.js
 
-      - name: Hypothesen aus eigenen Fehlern (jede mit realistischer Chance, Huerde zaehlt jede mit, Ergebnis im Experimentregister)
+      - name: Hypothesen aus eigenen Fehlern (alle gemeldeten Auffaelligkeiten, ein Versuch im Pruefbuch, Ergebnis im Experimentregister)
+        env:
+          MODELL_CACHE: modell_cache
         run: node core/model/hypothesen_lauf.js
+
+      - name: Zwischenspeicher der Lernstaende nach den Hypothesen sichern
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: modell_cache
+          key: modellcache-${{ github.run_id }}-h
 
       - name: Prognose je Spiel (naechste 7 Tage, Position ohne Quote = keine Wette)
         run: node core/model/prognose.js --of "$RUNNER_TEMP/football.json" --ab "$(date -u +%F)"
@@ -208,6 +235,10 @@ jobs:
           QUOTEN_ROH_PFAD: ${{ runner.temp }}/quoten_roh.json
           MARKT_PROGNOSE_PFAD: ${{ runner.temp }}/markt_prognose.json
         run: node core/model/markt_kombi.js --kommend
+
+      - name: Selbstpruefung (eingebunden? wirkt im Tipp? Versiegelung? Pruefbuch unter 5 %? Berichte belegt?)
+        continue-on-error: true
+        run: node core/model/selbstpruefung.js
 
       - name: Kombi-Tipps privat aufbewahren (Artefakt, 90 Tage, nicht im Repo)
         uses: actions/upload-artifact@v4
@@ -331,6 +362,8 @@ jobs:
           node tests/t104_budget_lernverlauf.js
           node tests/t105_produktion_training.js
           node tests/t106_versiegelung_lernkreis.js
+          node tests/t108_pruefbuch.js
+          node tests/t107_mutationen.js
           node tests/t91_wiki_aufmerksamkeit.js
           node tests/t92_bsd.js
           node tests/t93_kreis.js

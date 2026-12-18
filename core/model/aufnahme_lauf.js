@@ -44,8 +44,9 @@ async function lauf(opt){
     for(var j=0;j<dateien.length;j++){
       var f=dateien[j], rec={ datei:f.name }, text;
       try{ text=await holerText(f.url); }catch(e){ bericht.fehlerSumme++; rec.grund='Download fehlgeschlagen: '+String(e&&e.message||e).slice(0,60); q.dateien.push(rec); continue; }
-      var r=AU.datei(text, ctx.zeilen, ctx.schluessel, basis, function(n){ return LL.zFuer(0.05/(anz+zaehl+n+1)); }, ctx.stichtag, opt.training||LL.TRAINING);
-      if(!r.ok){ bericht.verworfeneQuellen++; rec.grund=r.grund; q.dateien.push(rec); continue; }
+      var PBa=require('./pruefbuch.js'), buchA=opt.buch||ctx.buch||(ctx.buch=PBa.leer());   /* das echte Pruefbuch reicht der Aufruf (CLI) herein */
+      var r=AU.datei(text, ctx.zeilen, ctx.schluessel, basis, { buch:buchA, art:'aufnahme:'+k.quelle+'/'+f.name, heute:ctx.heute||new Date().toISOString().slice(0,10) }, ctx.stichtag, opt.training||LL.TRAINING);
+      if(!r.ok){ if(!r.wiederholung) bericht.verworfeneQuellen++; rec.grund=r.grund; q.dateien.push(rec); continue; }
       zaehl+=r.versuche.length; rec.zugeordnet=r.zugeordnet; rec.abdeckung=r.abdeckung; rec.stand=r.stand; rec.versuche=r.versuche; rec.gewaehlt=r.gewaehlt; q.dateien.push(rec);
       q.gewaehlt=(q.gewaehlt||[]).concat(r.gewaehlt);
       r.versuche.forEach(function(v){ if(v.entscheidung==='angenommen') bericht.angenommen++; else bericht.abgelehnt++; });
@@ -54,7 +55,7 @@ async function lauf(opt){
     }
   }
   aufg.versucheGesamt=zaehl; bericht.versucheGesamt=zaehl; bericht.text=AU.text(bericht);
-  return { bericht:bericht, aufgenommen:aufg };
+  return { bericht:bericht, aufgenommen:aufg, buch:opt.buch||ctx.buch||null };
 }
 async function jsonHoler(url){ var r=await fetch(url,{ headers:{ 'User-Agent':'ondo-control/1.0 (Forschungsprojekt)', Accept:'application/json', Authorization:process.env.GITHUB_TOKEN&&/api\.github\.com/.test(url)?'Bearer '+process.env.GITHUB_TOKEN:undefined } }); if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }
 async function textHoler(url){ var r=await fetch(url,{ headers:{ 'User-Agent':'ondo-control/1.0 (Forschungsprojekt)' } }); if(!r.ok) throw new Error('HTTP '+r.status); var b=Buffer.from(await r.arrayBuffer()); if(b.length>MAX_BYTES) throw new Error('Datei zu gross'); return b.toString('utf8'); }
@@ -69,8 +70,8 @@ function kontextLaden(){
 }
 module.exports={ kontextLaden:kontextLaden, lauf:lauf, dateienFinden:dateienFinden, schluesselFuer:schluesselFuer };
 if(require.main===module){
-  lauf().then(function(r){
-    var g=path.join(__dirname,'generated'); fs.writeFileSync(path.join(g,'aufnahme.json'), JSON.stringify(r.bericht,null,1)+'\n'); fs.writeFileSync(path.join(g,'aufgenommen.json'), JSON.stringify(r.aufgenommen,null,1)+'\n');
+  lauf({ buch:require('./pruefbuch.js').laden()||require('./pruefbuch.js').leer() }).then(function(r){
+    var g=path.join(__dirname,'generated'); fs.writeFileSync(path.join(g,'aufnahme.json'), JSON.stringify(r.bericht,null,1)+'\n'); fs.writeFileSync(path.join(g,'aufgenommen.json'), JSON.stringify(r.aufgenommen,null,1)+'\n'); if(r.buch) require('./pruefbuch.js').speichern(r.buch);
     console.log('Aufnahme: '+r.bericht.text);
   }).catch(function(e){ console.error('Aufnahme fehlgeschlagen: '+(e&&e.stack||e)); process.exit(0); });
 }

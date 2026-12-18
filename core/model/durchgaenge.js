@@ -58,6 +58,7 @@ function kreuz(spiele, arten){
 /* Die Durchgaenge. kandidaten: Arten, die der Core ausprobieren darf. */
 function laufen(spiele, opt){
   opt=opt||{}; var kandidaten=opt.kandidaten||['kalibrierung','gruppe'], maxD=opt.durchgaenge||5;
+  var nMax=0; for(var q=kandidaten.length; q>0 && (kandidaten.length-q)<maxD; q--) nMax+=q;   /* Durchgang 1 prueft alle, jeder weitere einen weniger */
   spiele=spiele.filter(function(g){ return g.x && g.p && g.r && g.r.datum; });
   var jahre={}; spiele.forEach(function(g){ jahre[g.r.datum.slice(0,4)]=1; });
   if(Object.keys(jahre).length<3) return { gilt:[], grund:'zu wenige Jahre ('+Object.keys(jahre).length+')' };
@@ -70,7 +71,7 @@ function laufen(spiele, opt){
       var e={ art:a, vorsprung:Math.round(cmp.differenz*1e6)/1e6, z:Math.round(z*100)/100, verlust:Math.round(mittel(v)*1e5)/1e5, v:v };
       if(!bester || e.z>bester.z) bester=e;
     });
-    var huerde=LL.zFuer(0.05/Math.max(1,versuche));
+    var huerde=LL.zFuer((opt.alpha||0.05)/nMax);   /* Bonferroni ueber die hoechstmoegliche Zahl an Tests (vorab bekannt); Alpha aus dem Pruefbuch */
     if(!bester){ break; }
     var haelt=bester.z>=huerde;
     verlauf.push({ durchgang:d, probiert:bester.art, z:bester.z, huerde:Math.round(huerde*100)/100, haelt:haelt, verlust:haelt?bester.verlust:Math.round(mittel(aktuell)*1e5)/1e5, lehren:haelt?bestaetigt.concat([bester.art]):bestaetigt.slice() });
@@ -97,4 +98,4 @@ function text(r){
   if(r.vorwaerts) t+='An neuen Spielen ('+r.vorwaerts.spiele+') mit Lehren '+r.vorwaerts.mitLehren+', ohne '+r.vorwaerts.ohneLehren+'. ';
   return t+(r.gilt.length?'Bestaetigte Lehren: '+r.gilt.join(', ')+' - sie wirken ab jetzt auf meine Tipps.':'Keine Lehre hat in fremden Jahren gehalten; ich tippe weiter ohne Anpassung.');
 }
-module.exports={ laufen:laufen, anwenden:anwenden, text:text, kreuz:kreuz, verschieben:verschieben };
+module.exports={ testsHoechstens:function(opt){ opt=opt||{}; var k=(opt.kandidaten||['kalibrierung','gruppe']).length, m=opt.durchgaenge||5, n=0; for(var q=k; q>0 && (k-q)<m; q--) n+=q; return n; },  laufen:laufen, anwenden:anwenden, text:text, kreuz:kreuz, verschieben:verschieben };

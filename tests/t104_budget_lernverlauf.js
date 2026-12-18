@@ -1,7 +1,7 @@
-/* (t104) Fehlerbudget gegen Wiederholung (budget.js) und Lernverlauf ueber die Historie (lernverlauf.js), 16.12.2026.
+/* (t104) Pruefbuch (pruefbuch.js, ein Fehlerbudget von 5 %) und Lernverlauf ueber die Historie (lernverlauf.js), 16.12.2026.
    Budget: gleiche Daten nie zweimal pruefen, neue Betrachtung nur nach genug neuen Spielen und Tagen, Look 1 mit unveraenderter Huerde, spaetere hoeher.
    Lernverlauf: nur Spiele vor dem Stichtag des Zyklus bekannt; echtes Signal wird gelernt und misst sich auf nie gesehenen Monaten; ohne Signal kein Gewinn. */
-var u=require('./umgebung.js'), B=require('../core/model/budget.js'), LL=require('../core/model/lagen_lauf.js'), VL=require('../core/model/lernverlauf.js');
+var u=require('./umgebung.js'), PB=require('../core/model/pruefbuch.js'), LL=require('../core/model/lagen_lauf.js'), VL=require('../core/model/lernverlauf.js');
 function rng(seed){ var s=seed>>>0; return function(){ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; }
 function normal(r){ var a=0; for(var i=0;i<12;i++) a+=r(); return a-6; }
 var BASIS=[0.45,0.27,0.28];
@@ -16,27 +16,6 @@ function baue(seed, jahre, proJahr, regel){
   } });
   return a;
 }
-u.block('Fehlerbudget');
-var zl=function(n,ids){ var a=[]; for(var i=0;i<n;i++) a.push({ r:{ id:'s'+i, datum:'2026-01-01' } }); return a; };
-var f1=B.fingerabdruck(zl(3000)), f1b=B.fingerabdruck(zl(3000)), f2=B.fingerabdruck(zl(4200));
-u.pruef('gleiche Spiele geben gleichen Fingerabdruck, andere einen anderen', f1.summe===f1b.summe && f1.summe!==f2.summe);
-u.pruef('erste Betrachtung wird gemacht', B.entscheide(null, f1, '2026-12-16').aktion==='pruefen' && B.entscheide(null, f1, '2026-12-16').look===1);
-var HV=function(j){ return B.huerdeFuer(j, 192, LL.zFuer); }, MV='mv1';
-var st=B.eintragen(null, 1, f1, '2026-12-16', 3.47, MV);
-u.pruef('Gegenprobe: dieselben Daten mit derselben Modellversion werden NIE ein zweites Mal geprueft', B.entscheide(st, f1b, '2027-06-01', MV, HV).aktion==='ueberspringen');
-var f3=B.fingerabdruck(zl(3300));
-u.pruef('gleiche Modellversion, zu wenig Zuwachs fuer die hoehere Huerde: kein neuer Blick ('+B.entscheide(st, f3, '2027-06-01', MV, HV).grund+')', B.entscheide(st, f3, '2027-06-01', MV, HV).aktion==='ueberspringen');
-var noetig=B.mindestSpiele(3000, 3.47, HV(2));
-u.pruef('Zuwachs aus der Huerde abgeleitet: noetig '+noetig+' = 3000*(Huerde2/Huerde1)^2', Math.abs(noetig-3000*Math.pow(HV(2)/3.47,2))<1);
-var e2=B.entscheide(st, B.fingerabdruck(zl(noetig)), '2026-12-17', MV, HV);
-u.pruef('genug Spiele: zweite Betrachtung (ohne Tagesgrenze)', e2.aktion==='pruefen' && e2.look===2);
-var e3=B.entscheide(st, f1b, '2026-12-17', 'mv2', HV);
-u.pruef('neue Modellversion auf denselben Daten: neue Betrachtung, aber mit der Huerde von Betrachtung 2', e3.aktion==='pruefen' && e3.look===2);
-u.pruef('Gegenprobe: alter Eintrag ohne Modellversion gilt als andere Version', B.entscheide(B.eintragen(null,1,f1,'2026-12-14',3.47), f1b, '2026-12-18', MV, HV).look===2);
-var h1=B.huerdeFuer(1, 192, LL.zFuer), h2=B.huerdeFuer(2, 192, LL.zFuer), h3=B.huerdeFuer(3, 192, LL.zFuer);
-u.pruef('Betrachtung 1 hat die bisherige Huerde unveraendert ('+h1+' gleich '+LL.HUERDE+')', h1===LL.HUERDE);
-u.pruef('jede weitere Betrachtung hat eine HOEHERE Huerde ('+h1+' < '+h2+' < '+h3+'), nie eine niedrigere', h1<h2 && h2<h3);
-
 u.block('Lernverlauf: echtes Signal');
 var OPT={ maxRunden:120, geduld:120, lernrate:1, bremse:0.0001 }, G=['staerke','form','ort','ruhe','tempo'], t=0, uhr=function(){ return t+=1000; };
 var A=baue(41,[2019,2020,2021,2022,2023],2000,function(x){ return 1.1*x.dElo+0.6*x.dPpg5; });
@@ -73,18 +52,14 @@ u.pruef('Wirkung an nie gesehenen Monaten: mit Erkenntnis besser als ohne (Beitr
 var VKN=VL.verlauf(N, ['2022-01-01','2023-01-01'], { gruppen:G, training:OPT, ohneHypothesen:false }, uhr);
 u.pruef('Gegenprobe ohne Signal: nichts gespeichert, nichts angewandt', VKN.erkenntnisse.length===0 && VKN.zyklen.every(function(z){ return z.gewaehlt.erkenntnisseAngewandt.length===0; }));
 
-u.block('Fehlerbudget im echten Lauf (lagen_lauf.lauf, echte Daten): dieselben Daten werden uebersprungen');
+u.block('Pruefbuch im echten Lauf (lagen_lauf.lauf, echte Daten): gleicher Stand wird nicht neu entschieden');
 (function(){
-  var fs=require('fs'), path=require('path'), hier=path.join(__dirname,'..','core','model'), L=require('../core/model/lauf.js'), FM=require('../core/model/fachmodul.js').aktiv();
+  var fs=require('fs'), path=require('path'), hier=path.join(__dirname,'..','core','model'), L=require('../core/model/lauf.js'), FM=require('../core/model/fachmodul.js').aktiv(), LA=require('../core/model/lagen.js');
   var aliases=JSON.parse(fs.readFileSync(path.join(hier,'..','data','aliases.json'),'utf8')), modell=JSON.parse(fs.readFileSync(path.join(hier,'generated','modell.json'),'utf8')), vers=JSON.parse(fs.readFileSync(path.join(hier,'versiegelt.json'),'utf8'));
   var af=path.join(hier,'..','data','generated','aufstellung.json'), aufst=fs.existsSync(af)?JSON.parse(fs.readFileSync(af,'utf8')):null, bestand=L.bestandLaden(path.join(hier,'..','data','generated'), aliases);
   var zeilen=FM.faelleBauen(bestand, modell.parameter, aufst), pool=zeilen.filter(function(z){ return (z.r.rolle==='lernen'||z.r.rolle==='pruefen') && !z.r.zusatz && z.r.datum<vers.stichtag; });
-  var fp=B.fingerabdruck(pool), stand=B.eintragen(null, 1, fp, '2026-12-16', LL.HUERDE, LL.modellversion());
-  var r1=LL.lauf(bestand, modell.parameter, vers.stichtag, LL.TRAINING, aufst, null, '2026-12-17', { stand:stand });
-  u.pruef('gleiche Daten und Modellversion wie Betrachtung 1: uebersprungen, nichts gerechnet ('+r1.grund+')', r1.uebersprungen===true && !r1.mengen);
-  var stand2=B.eintragen(null, 1, { n:fp.n-200, letzte:'', summe:'anders' }, '2026-12-16', LL.HUERDE, LL.modellversion());
-  var r2=LL.lauf(bestand, modell.parameter, vers.stichtag, LL.TRAINING, aufst, null, '2027-06-01', { stand:stand2 });
-  u.pruef('nur 200 Spiele mehr seit der letzten Betrachtung: uebersprungen ('+r2.grund+')', r2.uebersprungen===true);
-  u.pruef('die Huerde bleibt nach einem Sprung unveraendert bei '+LL.HUERDE, require('../core/model/lagen_lauf.js').HUERDE===LL.HUERDE);
+  var fp=PB.fingerabdruck(pool, LA.namenVon(FM.gruppenMitZusatz)), b=PB.leer(), an=PB.anmelden(b,'merkmalswahl',fp,LL.modellversion(),LL.anzahlIdeen(hier)); PB.eintragen(b, an, 'merkmalswahl', fp, LL.modellversion(), '2026-12-18');
+  var r1=LL.lauf(bestand, modell.parameter, vers.stichtag, LL.TRAINING, aufst, null, '2026-12-19', b);
+  u.pruef('gleicher Stand wie Versuch 1: Wiederholung, nichts gerechnet ('+r1.grund+')', r1.uebersprungen===true && !r1.mengen);
 })();
 process.exit(u.bilanz()?1:0);
