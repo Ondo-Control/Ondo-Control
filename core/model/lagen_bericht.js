@@ -27,7 +27,7 @@ function teil(zl){ var a=LA.verlusteAuf(l0,zl), b=LA.verlusteAuf(lernstand,zl), 
   function r(x){ return Math.round(x*1e5)/1e5; }
   return { spiele:zl.length, vorsprung:r(v.differenz), standardfehlerSpieltag:r(v.standardfehler), blockbootstrap:{ mittel:r(bb.mittel), bereich95:[r(bb.unten),r(bb.oben)], pEinseitig:Math.round(bb.p*1e4)/1e4, wochenBloecke:bb.bloecke, ziehungen:ZIEH } }; }
 var frei=LL.holdoutFreigabe(vers, 'aufst-holdout-2', lernstand.pruefsumme);
-var bericht={ schema:1, stichtag:ST, gruppen:m.gewaehlt, lernstand:m.lernstand.name, pruefsumme:lernstand.pruefsumme, versuchteIdeen:LL.anzahlIdeen(hier), huerdeAuswahl:LL.HUERDE,
+var bericht={ schema:1, stichtag:ST, gruppen:m.gewaehlt, lernstand:m.lernstand.name, pruefsumme:lernstand.pruefsumme, versuchteIdeen:LL.anzahlIdeen(hier), huerdeAuswahl:(function(){ try{ return JSON.parse(fs.readFileSync(path.join(hier,'generated','lagen.json'),'utf8')).huerde; }catch(e){ return null; } })(), huerdeHerkunft:'Pruefbuch-Versuch der letzten Merkmalswahl (lagen.json)',
   A_entwicklung:Object.assign({ was:'Pruefsaisons, Spiele mit Aufstellungsdaten; nach Sichtung gewaehlt, Auswahl-Optimismus moeglich' }, teil(pruefen)),
   B_retrospektiv:!frei.ok ? { was:'Holdout NICHT neu gerechnet', stand:frei.grund+'. Es gilt der protokollierte Blick in versiegelt.json; ein neuer Blick waere ein weiterer Test auf schon gesehenen Spielen.' } : Object.assign({ was:'Holdout-Saisons, Spiele mit Aufstellungsdaten; zwei Blicke auf dieselbe Saison (Pipeline v1 und v2, beide in versiegelt.json), Experiment a: Aufstellung als bekannt vorausgesetzt' }, teil(holdout)),
   C_prospektiv:{ was:'handelbare Vorab-Validierung', stand:'OFFEN - keine fuer ONDO verifizierte, legale, kostenlose Quelle mit Zeitstempel; keine Aussage' },

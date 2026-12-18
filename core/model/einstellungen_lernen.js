@@ -82,7 +82,7 @@ function lauf(bestand, kand, versiegelt, opt){
     einstellungen:einst, suche:{ verfahren:'Nelder-Mead, Start K6, kein Zufall', auswertungen:nm.auswertungen },
     lernsaisons:{ spiele:pA.v.length?verluste(b, parK6, 'lernen').v.length:0, logLossK6:r(lernK6), logLossGelernt:r(lernNeu), hinweis:'auf diesen Spielen angepasst, darum kein Beleg' },
     pruefsaisons:{ spiele:v.n, spieltage:v.spieltage, logLossK6:r(mittel(pA.v)), logLossGelernt:r(mittel(pB.v)), vorsprung:r(v.differenz), standardfehler:r(v.standardfehler), z:Math.round(z*100)/100 },
-    huerde:huerde, bestanden:z>=huerde,
+    huerde:huerde, bestanden:z>=huerde, art:'einmalige Messung von Hand (nicht im Tageslauf); im Pruefbuch als Teil von Versuch 1 nachgetragen. Eine Uebernahme braeuchte einen eigenen Pruefbuch-Versuch.',
     hinweis:'Aendert das laufende Modell nicht. Uebernahme waere eine Entscheidung (kandidaten.json; der Holdout waere fuer das neue Modell nicht mehr frisch).' };
 }
 

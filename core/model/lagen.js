@@ -96,6 +96,7 @@ function piTore(R){ return (R<0?-1:1)*(Math.pow(10,Math.abs(R)/3)-1); }
 var PRIOR_PPG = 1.4, PRIOR_N = 3, ELO_START = 1500, ELO_K = 20, ELO_HEIM = 60, ELO_STUFE = 80;
 var LAENDER_MITTEL_TORE = 2.7;
 
+function vortag(d){ var t=new Date(d+'T00:00:00Z'); if(isNaN(t.getTime())) return d; t.setUTCDate(t.getUTCDate()-1); return t.toISOString().slice(0,10); }
 function tage(a, b){ return Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/86400000); }
 function stufe(ligaId){ return Number(String(ligaId).split('.')[1])||1; }
 
@@ -170,7 +171,8 @@ function zeilenFuerLand(spiele, par, europa, stadien, wetter, pokal, trainer, na
     var gf10=function(l,k){ var s=l.slice(-10), t=0; s.forEach(function(e){ t+=e[k]; }); return (t+LAENDER_MITTEL_TORE/2*PRIOR_N)/(s.length+PRIOR_N); };
     var eH0=europa&&europa[H], eG0=europa&&europa[G];
     var pH0=pokal&&pokal.teams&&pokal.teams[H], pG0=pokal&&pokal.teams&&pokal.teams[G];
-    var trH=trainer&&TR.amtszeit(trainer[H], r.datum), trG=trainer&&TR.amtszeit(trainer[G], r.datum), trOk=!!(trH&&trG);
+    /* Zeitpunkt-Treue: nur Trainerwechsel, die am VORTAG schon bekannt waren (ein Wechsel am Spieltag selbst war fuer eine Prognose davor unbekannt) */
+    var vortagR=trainer?vortag(r.datum):r.datum, trH=trainer&&TR.amtszeit(trainer[H], vortagR), trG=trainer&&TR.amtszeit(trainer[G], vortagR), trOk=!!(trH&&trG);
     var trTage=function(a){ return Math.max(0, tage(a[0], r.datum)); };
     var na=NA.merkmale(nachrichten, H, G, r.datum);
     var poOk=!!(pokal&&pokal.abgedeckt&&String(r.liga).split('.')[1]==='1'&&(pokal.abgedeckt[String(r.liga).split('.')[0]]||{})[r.saison]);

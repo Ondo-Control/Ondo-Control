@@ -21,11 +21,27 @@ function r3(x){ return Math.round(x*1000)/1000; }
 function poissonP(k,l){ var f=1; for(var i=2;i<=k;i++) f*=i; return Math.pow(l,k)*Math.exp(-l)/f; }
 function haeufigstes(lh,la){ var b={ p:-1, h:0, a:0 }; for(var h=0;h<=6;h++) for(var a=0;a<=6;a++){ var p=poissonP(h,lh)*poissonP(a,la); if(p>b.p) b={ p:p, h:h, a:a }; } return b.h+':'+b.a; }
 
+/* Nachweis im Tipp: dieselbe Vorhersage ohne den Beitrag jeder uebernommenen Erkenntnis (Lage: Merkmal 0; Quelle: Spalten der Gruppe auf ihren Mittelwert,
+   das heisst Beitrag null). Gibt je Erkenntnis die Verschiebung der Wahrscheinlichkeiten zurueck (groesste absolute Aenderung). */
+function erkenntnisImTipp(q, lsMit, lsOhne, x, pa, pm){
+  var ls=/Rueckfall/.test(q.quelle||'')?lsOhne:lsMit, m=ls===lsOhne?pa:pm; if(!m || !(m.uebernahmeNachweis||[]).length) return null;
+  return m.uebernahmeNachweis.map(function(n){
+    var x2=Object.assign({}, x), istQ=n.art==='quelle', aktiv=true;
+    if(istQ){ (ls.namen||[]).forEach(function(nm){ if(m.quellenAusErkenntnissen && LA.namenVon(m.quellenAusErkenntnissen).indexOf(nm)>=0 && n.erkenntnis==='quelle:'+gruppeVon(nm, m.quellenAusErkenntnissen)) x2[nm]=ls.standardisierung&&ls.standardisierung.mittel&&typeof ls.standardisierung.mittel[nm]==='number'?ls.standardisierung.mittel[nm]:0; }); }
+    else { var de=(m.erkenntnisse||[]).filter(function(e){ return e.id===n.erkenntnis; })[0]; if(de){ aktiv=!!x[de.name]; x2[de.name]=0; } }
+    var p2=LA.vorhersage(ls, x2), d=0; for(var k=0;k<3;k++) d=Math.max(d, Math.abs(q.p[k]-p2[k]));
+    return { erkenntnis:n.erkenntnis, lageTrifft:aktiv, verschiebung:Math.round(d*1e6)/1e6 };
+  });
+}
+function gruppeVon(nm, gruppen){ for(var i=0;i<gruppen.length;i++) if(LA.namenVon([gruppen[i]]).indexOf(nm)>=0) return gruppen[i]; return null; }
 /* opt: { ofWurzel, ab, tage, aliases, modell, lagen } -> { ...Datei } */
 function prognose(opt){
   var aufloesen=ident.aliasIndex(opt.aliases), tage=opt.tage||7, bis=tageDazu(opt.ab, tage), spiele=[], ohne=0;
   var mit=opt.lagen && (opt.lagen.mengen||[]).filter(function(m){ return m.menge==='mitAufstellung'; })[0];
   var lsMit=mit&&mit.lernstand&&mit.gewaehlt.length?mit.lernstand:{ namen:LA.namenVon(['aufst']), standardisierung:{ mittel:{}, streuung:{} }, gewichte:[[0,0,0],[0,0,0],[0,0,0]] };
+  /* Korrektur 18.12.2026: Gibt es ein Produktionsmodell 'mitAufstellung' (taeglich trainiert, mit den uebernommenen Erkenntnissen), wird DIESES benutzt */
+  var pm=opt.produktion && (opt.produktion.mengen||[]).filter(function(m){ return m.menge==='mitAufstellung' && m.namen && m.gewichte && m.gruppen && m.gruppen.length; })[0];
+  if(pm) lsMit={ namen:pm.namen, standardisierung:pm.standardisierung, gewichte:pm.gewichte };
   var lsOhne=LA.startLernstand(), lagenStand='L0 (keine Gruppe)';
   /* Produktionspfad: taeglich neu trainierte Gewichte der Menge 'alle' (Kalibrierung); ohne Datei bleibt L0 */
   var pa=opt.produktion && (opt.produktion.mengen||[]).filter(function(m){ return m.menge==='alle' && m.namen && m.gewichte; })[0];
@@ -51,8 +67,11 @@ function prognose(opt){
     var eintrag={ liga:l.id, ligaName:l.name, datum:r.datum, heim:r.heim, gast:r.gast, schluessel:{ heim:hk, gast:gk } };
     if(!v.ok){ eintrag.prognose=null; eintrag.grund=v.grund; eintrag.position={ empfehlung:'keine Wette', grund:'keine Prognose moeglich' }; ohne++; spiele.push(eintrag); return; }
     var x=zk&&zk[i]?zk[i].x:LA.GRUNDVORHERSAGE.merkmale(v.p);
-    if(pa && pa.erkenntnisse && pa.erkenntnisse.length){ x=Object.assign({}, x); var ERKx=require('./erkenntnisse.js'); pa.erkenntnisse.forEach(function(d){ x[d.name]=ERKx.indikator(d, { x:x, r:{ datum:r.datum, liga:l.id, saison:c.saison } }); }); }   /* gespeicherte Erkenntnisse anwenden */
+    var erkDefs=(pa&&pa.erkenntnisse||[]).concat((pm&&pm.erkenntnisse||[]).filter(function(d){ return !(pa&&pa.erkenntnisse||[]).some(function(e){ return e.id===d.id; }); }));
+    if(erkDefs.length){ x=Object.assign({}, x); var ERKx=require('./erkenntnisse.js'); erkDefs.forEach(function(d){ x[d.name]=ERKx.indikator(d, { x:x, r:{ datum:r.datum, liga:l.id, saison:c.saison } }); }); }   /* uebernommene Lage-Erkenntnisse anwenden */
     var q=LA.vorhersageMitFallback(lsMit, lsOhne, x, {});      /* keine Aufstellung vorhanden -> Rueckfall */
+    var erkImTipp=erkenntnisImTipp(q, lsMit, lsOhne, x, pa, pm);
+    if(erkImTipp) eintrag.erkenntnisseImTipp=erkImTipp;
     if(nlEingesetzt && /Rueckfall/.test(q.quelle)) q={ p:NLM.vorhersageNetz(nlProd, x), quelle:q.quelle+' (nichtlineares Netz)' };
     var erw=opt.aufgenommen?require('./aufnahme.js').vorhersageErweitert(opt.aufgenommen, x, hk, gk, r.datum):null;
     if(erw){ eintrag.ohneAufgenommen={ heimsieg:r3(q.p[0]), remis:r3(q.p[1]), auswaertssieg:r3(q.p[2]) }; q={ p:erw.p, quelle:erw.quelle }; }
@@ -81,7 +100,7 @@ function prognose(opt){
     hinweis:'Prozentzahlen sind die Rechnung des Modells, keine Garantie. Das Modell ist auf Pruefspielen schlechter als die Pinnacle-Quote (STAND). Position: keine Wette, solange keine Quote mit Quelle und Zeitstempel und kein belegter Vorteil vorliegen.',
     spiele:spiele };
 }
-module.exports={ prognose:prognose, haeufigstes:haeufigstes };
+module.exports={ prognose:prognose, haeufigstes:haeufigstes, erkenntnisImTipp:erkenntnisImTipp };
 
 if(require.main===module){
   var a=process.argv, wert=function(k){ var i=a.indexOf(k); return i>=0?a[i+1]:null; };

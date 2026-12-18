@@ -21,7 +21,8 @@ try{
   var vers=lies(path.join(hier,'versiegelt.json')), par=lies(path.join(gen,'modell.json')).parameter, lg=lies(path.join(gen,'lagen.json'));
   var alle=lg.mengen.filter(function(m){ return m.menge==='alle'; })[0];
   var bestand=L.bestandLaden(path.join(hier,'..','data','generated'), lies(path.join(hier,'..','data','aliases.json')));
-  FM.faelleBauen(bestand, par, null).filter(function(z){ return z.r.rolle==='pruefen' && !z.r.zusatz && z.r.datum<vers.stichtag; }).forEach(function(z,n){
+  /* Zeitpunkt-Treue: Fehlerkarte und Durchgaenge (Lehren gehen in die Tipps) sehen keine Spalten, die vor dem Spiel unbekannt sind */
+  require('./quellenarchiv.js').ohneNichtVorab(FM.faelleBauen(bestand, par, null), LA.MERKMALE).filter(function(z){ return z.r.rolle==='pruefen' && !z.r.zusatz && z.r.datum<vers.stichtag; }).forEach(function(z,n){
     extra.push({ key:'pz'+n, x:z.x, p:LA.vorhersage(alle.lernstand, z.x), i:z.y, datum:z.r.datum, r:{ datum:z.r.datum, liga:z.r.liga } }); });
 }catch(e){ console.log('Hinweis: Pruefspiele nicht geladen ('+(e&&e.message||e)+'); es zaehlen nur Archivspiele mit Zahlen'); }
 /* Versiegelung (Korrektur 18.12.2026): Lehren lernt der Core nur aus Spielen VOR dem Stichtag. Archivspiele ab dem Stichtag sind versiegelt:

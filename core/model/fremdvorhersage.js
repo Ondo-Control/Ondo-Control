@@ -53,7 +53,7 @@ function messen(paare, huerde){
 function text(b){
   if(b.grund) return QUELLE.split(' (')[0]+': '+b.grund+'.';
   var t=QUELLE.split(' (')[0]+' gegen mich auf '+b.spiele+' gemeinsamen Spielen: ich '+b.coreVerlust+', fremd '+b.fremdVerlust+' (kleiner ist besser; '+(b.zCoreBesser>0?'ich besser':'fremd besser')+', z '+Math.abs(b.zCoreBesser)+'). ';
-  t+='Vorwaerts gelernte Mischung (zuletzt '+Math.round(b.mischGewichtZuletzt*100)+' % fremd): '+(b.mischungHilft?'nachweislich besser (z '+b.zMischungBesser+')':'nicht nachweislich besser (z '+b.zMischungBesser+', Huerde '+b.huerde+')')+'. ';
+  t+='Vorwaerts gelernte Mischung (zuletzt '+Math.round(b.mischGewichtZuletzt*100)+' % fremd): z '+b.zMischungBesser+' gegen die Messlatte z '+b.huerde+' (Huerde der letzten Merkmalswahl). Das ist nur eine Messung an versiegelten Spielen und aendert keinen Tipp. ';
   if(b.fremdBesserIn.length) t+='Deutlich besser als ich war die fremde Quelle in: '+b.fremdBesserIn.map(function(x){ return x.liga+' ('+x.spiele+' Spiele)'; }).join(', ')+'. ';
   return t+'Fuer kommende Spiele liefert die Quelle keine Wahrscheinlichkeiten - in Tipps wirken kann sie erst mit einer Quelle, die das tut.';
 }
@@ -64,7 +64,7 @@ if(require.main===module){
   var csv=i>=0&&fs.existsSync(args[i+1])?fs.readFileSync(args[i+1],'utf8'):null, ziel=path.join(g,'fremdvorhersage.json');
   if(!csv){ fs.writeFileSync(ziel, JSON.stringify({ schema:1, quelle:QUELLE, text:'Fremde Vorhersager: Datei nicht geholt.' },null,1)+'\n'); process.exit(0); }
   var arch=JSON.parse(fs.readFileSync(path.join(g,'prognose_archiv.json'),'utf8')).eintraege, pr=paaren(arch, csvLesen(csv));
-  var b=messen(pr.paare, require('./lagen_lauf.js').HUERDE); b.mehrdeutig=pr.mehrdeutig;
+  var lgF=fs.existsSync(path.join(g,'lagen.json'))?JSON.parse(fs.readFileSync(path.join(g,'lagen.json'),'utf8')):null, b=messen(pr.paare, (lgF&&lgF.huerde)||require('./lagen_lauf.js').HUERDE); b.mehrdeutig=pr.mehrdeutig; b.art='Messung, keine Entscheidung';
   var out={ schema:1, quelle:QUELLE, namensnennung:'Daten: Football Analytics, https://github.com/serayd61/football-predictions-open-data (CC BY 4.0)', bericht:b, text:text(b) };
   fs.writeFileSync(ziel, JSON.stringify(out,null,1)+'\n'); console.log(out.text);
 }

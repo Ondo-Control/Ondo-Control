@@ -16,13 +16,28 @@ function pruefen(d){
   /* 1. Eingebunden */
   if(lg && pr){
     lg.mengen.forEach(function(m){ var q=(pr.mengen||[]).filter(function(x){ return x.menge===m.menge; })[0];
-      p('eingebunden', 'Produktion '+m.menge+' nutzt die Gruppen des Champions ('+m.gewaehlt.join(',')+')', q && JSON.stringify(q.gruppen.filter(function(g){ return !/^hyp_/.test(g); }))===JSON.stringify(m.gewaehlt), q?q.gruppen.join(','):'fehlt');
+      p('eingebunden', 'Produktion '+m.menge+' nutzt die Gruppen des Champions ('+m.gewaehlt.join(',')+')', q && JSON.stringify(q.gruppen.filter(function(g){ return !/^hyp_/.test(g) && (q.quellenAusErkenntnissen||[]).indexOf(g)<0; }))===JSON.stringify(m.gewaehlt), q?q.gruppen.join(','):'fehlt');
       if(q) p('eingebunden', 'Produktion '+m.menge+': jede gewaehlte Gruppe steht mit ihren Spalten im Modell', m.gewaehlt.every(function(g){ return (LA.MERKMALE[g]||[]).every(function(n){ return q.namen.indexOf(n)>=0; }); }), q.namen.join(','));
     });
   }
+  /* Uebernahme (Korrektur 18.12.2026): jede uebernommene Erkenntnis - Lage UND Quelle - steht in JEDEM Produktionsmodell mit eigenem, von null verschiedenem Gewicht
+     (uebernahmeNachweis, unabhaengig von der normalen Merkmalswahl) und veraendert die gespeicherten Tipps nachweislich (erkenntnisseImTipp). */
   if(erk && pr){
-    var a=(erk.aktiv||[]).map(function(e){ return e.def.name; }), pa=(pr.mengen||[]).filter(function(m){ return m.menge==='alle'; })[0];
-    p('eingebunden', 'gespeicherte Erkenntnisse ('+a.length+') stehen im Produktionsmodell', pa && a.every(function(n){ return pa.namen.indexOf(n)>=0; }), pa?pa.namen.filter(function(n){ return /^hyp_/.test(n); }).join(',')||'keine':'fehlt');
+    var akt=(erk.aktiv||[]).filter(function(e){ return !(e.art==='quelle' && require('./quellenarchiv.js').NICHT_VORAB[e.gruppe]); });
+    (pr.mengen||[]).forEach(function(m){
+      akt.forEach(function(e){
+        var nw=(m.uebernahmeNachweis||[]).filter(function(n){ return n.erkenntnis===e.def.id; })[0];
+        var spalten=e.art==='quelle'?LA.namenVon([e.gruppe]):[e.def.name], drin=spalten.length && spalten.some(function(n){ return m.namen.indexOf(n)>=0; });
+        p('uebernahme', 'Erkenntnis '+e.def.id+' steht im Produktionsmodell '+m.menge+' mit Gewicht', !!(nw && nw.imModell && nw.wirksam && drin), nw?('Gewicht '+nw.groesstesGewicht+', Stopp ohne '+nw.stoppOhne+' / mit '+nw.stoppMit):'kein Nachweis');
+      });
+    });
+    if(akt.length && pg){
+      var mitT=(pg.spiele||[]).filter(function(s){ return s.prognose; });
+      akt.forEach(function(e){
+        var n=0, trifft=0, max=0; mitT.forEach(function(s){ (s.erkenntnisseImTipp||[]).forEach(function(t){ if(t.erkenntnis===e.def.id){ n++; if(t.lageTrifft){ trifft++; max=Math.max(max, t.verschiebung); } } }); });
+        p('uebernahme', 'Erkenntnis '+e.def.id+' ist in jedem Tipp nachgerechnet und verschiebt ihn, wo ihre Lage zutrifft', mitT.length===0 || (n===mitT.length && (trifft===0 || max>0)), n+' von '+mitT.length+' Tipps nachgerechnet, Lage trifft in '+trifft+', groesste Verschiebung '+max);
+      });
+    }
   }
   /* 2. Versiegelung */
   if(pr) (pr.mengen||[]).forEach(function(m){ p('versiegelung', 'Produktion '+m.menge+' trainiert nur vor dem Stichtag '+vers.stichtag, m.bis && m.bis<vers.stichtag && m.stichtag===vers.stichtag, 'letztes Spiel '+m.bis+', '+m.trainingsspiele+' Spiele'); });
@@ -33,7 +48,8 @@ function pruefen(d){
       var abw=0, wirk=0, n=0;
       mitX.forEach(function(s){
         var x=Object.assign({}, s.x); (pa2.erkenntnisse||[]).forEach(function(dd){ x[dd.name]=ERK.indikator(dd, { x:x, r:{ datum:s.datum, liga:s.liga } }); });
-        var pp=LA.vorhersage(pa2, x), p0=LA.vorhersage(L0, x), basis=s.ohneAufgenommen||s.ohneKorrektur||s.ohneLehren||s.prognose;
+        var pmS=(pr.mengen||[]).filter(function(m){ return m.menge==='mitAufstellung'; })[0], mitA=s.modell && s.modell.quelle && !/Rueckfall/.test(s.modell.quelle) && pmS;
+        var pp=LA.vorhersage(mitA?pmS:pa2, x), p0=LA.vorhersage(L0, x), basis=s.ohneAufgenommen||s.ohneKorrektur||s.ohneLehren||s.prognose;
         abw=Math.max(abw, Math.abs(basis.heimsieg-pp[0]), Math.abs(basis.remis-pp[1]), Math.abs(basis.auswaertssieg-pp[2]));
         wirk+=Math.abs(pp[0]-p0[0])+Math.abs(pp[1]-p0[1])+Math.abs(pp[2]-p0[2]); n++;
       });
@@ -47,6 +63,13 @@ function pruefen(d){
     var v=PB.verbraucht(pb);
     p('statistik', 'Pruefbuch: verbraucht '+(v*100).toFixed(3)+' % von 5 %', v<=0.05+1e-12, pb.versuche.length+' Versuche');
     p('statistik', 'Pruefbuch: Versuche lueckenlos nummeriert, Huerde passt zum Anteil', pb.versuche.every(function(x,i){ return x.nr===i+1 && Math.abs(x.alpha-PB.alphaVersuch(x.nr))<1e-12 && x.huerde>=require('./lagen_lauf.js').zFuer(x.alphaJeTest)-0.006; }), '');
+    /* Gesamtkonzept (pruefbuch.KONZEPT): jede Art ist eine erklaerte Entscheidung, nie mehr Tests als angemeldet, geltende Entscheidungen nur aus gueltigen Versuchen */
+    p('statistik', 'Pruefbuch: jeder Versuch gehoert zu einer im Gesamtkonzept erklaerten Entscheidung (oder ist als nachgetragen vermerkt)', pb.versuche.every(function(x){ return PB.artErlaubt(x.art) || /^nachgetragen/.test(x.gueltigkeit||''); }), pb.versuche.filter(function(x){ return !PB.artErlaubt(x.art); }).map(function(x){ return x.nr+':'+x.art; }).join(', ')||'alle erklaert');
+    var ueber=pb.versuche.filter(function(x){ return x.ergebnis && typeof x.ergebnis.testsTatsaechlich==='number' && x.ergebnis.testsTatsaechlich>x.tests; });
+    p('statistik', 'Pruefbuch: kein Versuch hat mehr Tests ausgefuehrt als angemeldet', ueber.length===0, ueber.map(function(x){ return x.nr+': '+x.ergebnis.testsTatsaechlich+' > '+x.tests; }).join(', ')||pb.versuche.filter(function(x){ return x.ergebnis && typeof x.ergebnis.testsTatsaechlich==='number'; }).map(function(x){ return x.nr+': '+x.ergebnis.testsTatsaechlich+'/'+x.tests; }).join(', '));
+    var nrW=lg?(lg.pruefbuch?lg.pruefbuch.versuch:lg.betrachtung):null;
+    if(nrW) p('statistik', 'Geltende Merkmalswahl stuetzt sich auf einen gueltigen (vorab geplanten) Versuch', PB.gueltig(pb, nrW), 'Versuch '+nrW);
+    if(erk) (erk.aktiv||[]).forEach(function(e){ var nr=e.uebernahme&&e.uebernahme.pruefbuchVersuch; p('statistik', 'Erkenntnis '+e.def.id+' stuetzt sich auf einen gueltigen Versuch', nr && PB.gueltig(pb, nr), 'Versuch '+nr); });
     if(lg && lg.pruefbuch) p('statistik', 'Merkmalswahl steht als Versuch '+lg.pruefbuch.versuch+' im Pruefbuch mit gleicher Huerde', pb.versuche.some(function(x){ return x.nr===lg.pruefbuch.versuch && x.art==='merkmalswahl' && x.huerde===lg.huerde; }), 'Huerde '+lg.huerde);
   }
   /* 5. Berichte belegt */

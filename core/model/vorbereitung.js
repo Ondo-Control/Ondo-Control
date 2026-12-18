@@ -57,7 +57,7 @@ function lauf(hier){
   hier=hier||path.join(__dirname,'generated');
   var flags=lesen(path.join(__dirname,'vorbereitung.json'))||{}, LL=require('./lagen_lauf.js');
   var auf=lesen(path.join(__dirname,'..','data','generated','aufstellung.json'));
-  var r={ markt_lehrer:marktLehrer(lesen(path.join(hier,'markt_bericht.json')), LL.HUERDE, flags.marktLehrer),
+  var lgV=lesen(path.join(hier,'lagen.json')), r={ markt_lehrer:marktLehrer(lesen(path.join(hier,'markt_bericht.json')), (lgV&&lgV.huerde)||LL.HUERDE, flags.marktLehrer),
     aufstellung:aufstellung(aufstellungEingang(path.join(__dirname,'..','data','aufstellung_eingang')), auf&&auf.zugeordnet),
     finanzen:finanzen(), aufmerksamkeit:aufmerksamkeit(lesen(path.join(hier,'wiki_aufmerksamkeit.json')), flags.gdelt) };
   r.text=['markt_lehrer','aufstellung','finanzen','aufmerksamkeit'].map(function(k){ return r[k].text; }).join('\n');

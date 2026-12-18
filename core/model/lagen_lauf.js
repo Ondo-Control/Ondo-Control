@@ -30,6 +30,13 @@ function anzahlIdeen(ordner){
 var HUERDE = Math.round(zFuer(0.05/anzahlIdeen(__dirname))*100)/100;
 /* Huerde des laufenden Versuchs (pruefbuch.js). HUERDE = alte Huerde (5 % durch alle Ideen), nur noch fuer Altbezuege. */
 var huerdeJetzt = HUERDE;
+/* Fehlerbudget (Gesamtkonzept, pruefbuch.js): Jeder Versuch hat seinen Anteil alpha_j und verteilt ihn gleich auf die angemeldete Zahl Tests (Bonferroni).
+   Gueltig ist das nur, wenn TATSAECHLICH hoechstens so viele Entscheidungstests laufen. Darum zaehlt der Lauf jeden Test (Schritte der Wahl, Champion-Vergleiche,
+   nichtlineares Netz) und fuehrt keinen Test mehr aus, wenn die angemeldete Zahl erreicht ist. testsGrenze=Infinity nur ohne Pruefbuch (Tests der Bausteine). */
+var testsGrenze = Infinity, testsGezaehlt = 0, testsAusgelassen = 0;
+function testFrei(){ if(testsGezaehlt>=testsGrenze){ testsAusgelassen++; return false; } testsGezaehlt++; return true; }
+function setzeTestgrenze(n){ testsGrenze=(n===undefined||n===null)?Infinity:n; testsGezaehlt=0; testsAusgelassen=0; return { grenze:testsGrenze }; }
+function testStand(){ return { grenze:testsGrenze===Infinity?null:testsGrenze, gezaehlt:testsGezaehlt, ausgelassen:testsAusgelassen }; }
 /* Training: gewaehlt wird die Runde mit dem kleinsten Stopp-Verlust, abgebrochen erst nach 100 Runden ohne neue Bestmarke (hoechstens 400 Runden).
    Vorher brach eine Geduld von 15 Runden ab. Der Stopp-Verlust steigt aber in den ersten Runden oft an (der Schritt waechst, die Werte pendeln),
    auch geglaettet; so blieben Lernstaende bei Runde 0 stehen: im Produktionspfad (Menge alle, staerke ohne Wirkung) und in Pruef-Fenstern des
@@ -91,6 +98,7 @@ function waehle(name, lernen, pruefen, kandidaten, opt, folgen, champion, heute)
     var rest=kandidaten.filter(function(g){ return gewaehlt.indexOf(g)<0; }), beste=null;
     if(!rest.length) break;
     rest.forEach(function(g){
+      if(!testFrei()) return;
       var m=trainiere(gewaehlt.concat([g]));
       var v=LA.vergleich(pruefen, verluste, LA.verlusteAuf(m, pruefen));     /* aktuell minus neu: positiv = besser */
       var z=v.standardfehler>0 ? v.differenz/v.standardfehler : 0;
@@ -150,6 +158,7 @@ function waehleFolgen(name, lernen, pruefen, kandidaten, opt, folgen, sp, champi
     var rest=kandidaten.filter(function(g){ return gewaehlt.indexOf(g)<0; }), beste=null;
     if(!rest.length) break;
     rest.forEach(function(g){
+      if(!testFrei()) return;
       var gr=gewaehlt.concat([g]), vNeu=verlustAlle(gr), b=bewerte(vAktuell, vNeu), besteht=b.z>=huerdeJetzt && b.stabil;
       versuche.push({ menge:name, schritt:gewaehlt.length+1, gruppe:g, zu:gewaehlt.slice(), pruefart:'walk-forward', fenster:b.je,
                       vorsprung:round(b.gesamt.differenz,5), standardfehler:round(b.gesamt.standardfehler,5), z:round(b.z,2), stabil:b.stabil, besteHuerde:besteht });
@@ -160,8 +169,8 @@ function waehleFolgen(name, lernen, pruefen, kandidaten, opt, folgen, sp, champi
   /* Champion und Challenger (champion.js): die Wahl von heute ist der Challenger; getippt wird mit dem Champion */
   var kandidatWahl=gewaehlt.slice();
   var ent=CH.entscheide(champion||null, kandidatWahl, {
-    kandidatGegenChampion:function(){ var b=bewerte(verlustAlle(champion.gruppen), verlustAlle(kandidatWahl)); return { z:b.z, stabil:b.stabil }; },
-    championGegenBasis:function(){ var b=bewerte(verlustAlle([]), verlustAlle(champion.gruppen)); return { z:b.z, stabil:b.stabil }; }
+    kandidatGegenChampion:function(){ if(!testFrei()) return { z:-Infinity, stabil:false, ausgelassen:true }; var b=bewerte(verlustAlle(champion.gruppen), verlustAlle(kandidatWahl)); return { z:b.z, stabil:b.stabil }; },
+    championGegenBasis:function(){ if(!testFrei()) return { z:-Infinity, stabil:false, ausgelassen:true }; var b=bewerte(verlustAlle([]), verlustAlle(champion.gruppen)); return { z:b.z, stabil:b.stabil }; }
   }, huerdeJetzt, heute||null);
   gewaehlt=ent.champion.gruppen.slice();
   /* Berichtsteil wie bei der Einzelaufteilung: Lernstand der gewaehlten Gruppen, Pruefsaisons wie bisher */
@@ -184,6 +193,7 @@ function waehleFolgen(name, lernen, pruefen, kandidaten, opt, folgen, sp, champi
 /* Nichtlinearer Versuch je Menge (gezaehlt in ideen.json als NL-<menge>): kleines Netz auf ALLEN waehlbaren Gruppen gegen das
    gewaehlte lineare Modell, Pruefspiele wie bei der Wahl der Gruppen, gleiche Huerde. Uebernommen wird es nur bei bestandener Huerde. */
 function nichtlinear(name, lernen, pruefen, kandidaten, gewaehlt, opt){
+  if(!testFrei()) return { versuch:'NL-'+name, ausgelassen:'Testzahl des Versuchs erreicht (Fehlerbudget)', uebernommen:false };
   var sp=teile(lernen), lin=LA.trainieren(sp.training, sp.stopp, gewaehlt, opt), vLin=LA.verlusteAuf(lin, pruefen);
   var voll=LA.trainieren(sp.training, sp.stopp, kandidaten, opt);                       /* nur fuer Namen und Standardisierung */
   var nl=NL.trainieren(sp.training, sp.stopp, voll.namen, voll.standardisierung, TRAINING_NL), vNl=nl.verlusteAuf(pruefen);
@@ -204,23 +214,28 @@ function lauf(bestand, par, stichtag, opt, aufst, champions, heute, buch){
   var pool=zeilen.filter(function(z){ return (z.r.rolle==='lernen'||z.r.rolle==='pruefen') && !z.r.zusatz && z.r.datum<stichtag; });
   /* Pruefbuch (pruefbuch.js): gleicher Stand (Spiele, Ergebnisse, ALLE Merkmalswerte, Modellversion) = Wiederholung ohne neue Entscheidung;
      jeder neue Stand ist ein neuer Versuch mit seinem Anteil am 5-%-Budget, verteilt auf alle gezaehlten Ideen. */
-  var fp=PB.fingerabdruck(pool, LA.namenVon(FM.gruppenMitZusatz)), look=null, mv=modellversion(), anm=null; huerdeJetzt=HUERDE;
+  /* Zeitpunkt-Treue: Gruppen, die vor dem Spiel nicht bekannt sind (Wetter des Spieltags), stehen nicht zur Wahl; die Aufstellung nur im eigenen, zeitgestempelten Pfad */
+  var GZ=gruppenZurWahl(FM), GA=GZ.alle, GM=GZ.mitAufstellung;
+  var fp=PB.fingerabdruck(pool, LA.namenVon(GM)), look=null, mv=modellversion(), anm=null; huerdeJetzt=HUERDE;
+  /* Fingerabdruck je Gruppe (nur zur Erklaerung): welche Werte haben sich seit dem letzten Versuch geaendert? */
+  var fpGruppen={ spiele:PB.fingerabdruck(pool, []).summe, basis:PB.fingerabdruck(pool, LA.namenVon([])).summe }; GM.forEach(function(g){ fpGruppen[g]=PB.fingerabdruck(pool, LA.namenVon([g]).filter(function(n){ return LA.namenVon([]).indexOf(n)<0; })).summe; });
   if(buch!==undefined){
     anm=PB.anmelden(buch, 'merkmalswahl', fp, mv, anzahlIdeen(__dirname));
-    if(anm.wiederholung) return { uebersprungen:true, grund:'gleicher Stand wie Versuch '+anm.versuch.nr+' ('+anm.versuch.am+'): Wiederholung, keine neue Entscheidung', look:anm.versuch.nr, fingerabdruck:fp, modellversion:mv };
+    if(anm.wiederholung) return { fpGruppen:fpGruppen, uebersprungen:true, grund:'gleicher Stand wie Versuch '+anm.versuch.nr+' ('+anm.versuch.am+'): Wiederholung, keine neue Entscheidung', look:anm.versuch.nr, fingerabdruck:fp, modellversion:mv };
     look=anm.nr; huerdeJetzt=anm.huerde;
   }
+  setzeTestgrenze(anm&&anm.neu?anm.tests:null);
   var folgenAlle=folgenBauen(pool, stichtag), folgenAufst=folgenBauen(pool.filter(function(z){ return z.mitAufst; }), stichtag);
-  var mengen=[ waehle('alle', lernen, pruefen, FM.gruppen, opt, folgenAlle, champions&&champions.alle, heute) ];
-  mengen[0].nichtlinear=nichtlinear('alle', lernen, pruefen, FM.gruppen, mengen[0].gewaehlt, opt);
+  var mengen=[ waehle('alle', lernen, pruefen, GA, opt, folgenAlle, champions&&champions.alle, heute) ];
+  mengen[0].nichtlinear=nichtlinear('alle', lernen, pruefen, GA, mengen[0].gewaehlt, opt);
   if(aufst){
     var la=lernen.filter(function(z){ return z.mitAufst; }), pa=pruefen.filter(function(z){ return z.mitAufst; });
-    if(la.length && pa.length){ var ma=waehle('mitAufstellung', la, pa, FM.gruppenMitZusatz, opt, folgenAufst, champions&&champions.mitAufstellung, heute); ma.nichtlinear=nichtlinear('mitAufstellung', la, pa, FM.gruppenMitZusatz, ma.gewaehlt, opt); mengen.push(ma); }
+    if(la.length && pa.length){ var ma=waehle('mitAufstellung', la, pa, GM, opt, folgenAufst, champions&&champions.mitAufstellung, heute); ma.nichtlinear=nichtlinear('mitAufstellung', la, pa, GM, ma.gewaehlt, opt); mengen.push(ma); }
   }
   var versuche=[]; mengen.forEach(function(m){ m.versuche.forEach(function(v){ versuche.push(v); }); });
-  var ergebnis={ schema:2, stichtag:stichtag, huerde:huerdeJetzt, betrachtung:look, pruefbuch:anm&&anm.neu?{ versuch:anm.nr, alpha:anm.alpha, alphaJeTest:anm.alphaJeTest, tests:anm.tests }:null, fingerabdruck:fp, modellversion:mv, zaehlerVersuche:versuche.length, mengen:mengen,
+  var ergebnis={ fpGruppen:fpGruppen, schema:2, stichtag:stichtag, huerde:huerdeJetzt, betrachtung:look, pruefbuch:anm&&anm.neu?{ versuch:anm.nr, alpha:anm.alpha, alphaJeTest:anm.alphaJeTest, tests:anm.tests, testsTatsaechlich:testStand().gezaehlt, testsAusgelassen:testStand().ausgelassen }:null, fingerabdruck:fp, modellversion:mv, zaehlerVersuche:versuche.length, mengen:mengen,
            regeln:{ lernenAuf:'Rolle lernen, vor Stichtag', waehlenAuf:'walk-forward: '+FOLGEN_ANZAHL+' Zeitfenster zu je zwoelf Monaten vor dem Stichtag, je Fenster nur auf Spielen davor gelernt; Huerde ueber alle Fenster, Vorsprung in jedem Fenster positiv', versiegelt:'alle Spiele ab Stichtag, Holdout-Saisons ebenfalls nicht angesehen' } };
-  huerdeJetzt=HUERDE;
+  huerdeJetzt=HUERDE; setzeTestgrenze(null);
   return ergebnis;
 }
 function avg(a){ var s=0; a.forEach(function(x){ s+=x; }); return s/a.length; }
@@ -246,7 +261,9 @@ function trainingMitCache(basis){
 }
 function cacheStand(){ return CACHE_GETEILT?CACHE_GETEILT.stand():null; }
 function setzeHuerde(h){ huerdeJetzt=h===undefined||h===null?HUERDE:h; return huerdeJetzt; }   /* fuer den Lernverlauf: Huerde aus dem Pruefbuch der Simulation */
-module.exports={ trainingMitCache:trainingMitCache, cacheStand:cacheStand, setzeHuerde:setzeHuerde, MODELLSTAND:MODELLSTAND, modellversion:modellversion, pruefeKandidat:pruefeKandidat, bewerteFolgen:bewerteFolgen, folgenBauen:folgenBauen, FOLGEN_ANZAHL:FOLGEN_ANZAHL, holdoutFreigabe:holdoutFreigabe, teile:teile, zFuer:zFuer, anzahlIdeen:anzahlIdeen, lauf:lauf, waehle:waehle, sperre:sperre, HUERDE:HUERDE, TRAINING:TRAINING, TRAINING_PRODUKTION:TRAINING_PRODUKTION, TRAINING_NL:TRAINING_NL };
+/* Gruppen, die der Merkmalswahl zur Verfuegung stehen: nichts, was erst am Spieltag bekannt ist (Wetter); die Aufstellung nur im eigenen Pfad mitAufstellung */
+function gruppenZurWahl(FMx){ var QA=require('./quellenarchiv.js'); return { alle:QA.erlaubteGruppen(FMx.gruppen), mitAufstellung:FMx.gruppenMitZusatz.filter(function(g){ return g==='aufst' || !QA.NICHT_VORAB[g]; }) }; }
+module.exports={ gruppenZurWahl:gruppenZurWahl, setzeTestgrenze:setzeTestgrenze, testStand:testStand, trainingMitCache:trainingMitCache, cacheStand:cacheStand, setzeHuerde:setzeHuerde, MODELLSTAND:MODELLSTAND, modellversion:modellversion, pruefeKandidat:pruefeKandidat, bewerteFolgen:bewerteFolgen, folgenBauen:folgenBauen, FOLGEN_ANZAHL:FOLGEN_ANZAHL, holdoutFreigabe:holdoutFreigabe, teile:teile, zFuer:zFuer, anzahlIdeen:anzahlIdeen, lauf:lauf, waehle:waehle, sperre:sperre, HUERDE:HUERDE, TRAINING:TRAINING, TRAINING_PRODUKTION:TRAINING_PRODUKTION, TRAINING_NL:TRAINING_NL };
 
 if(require.main===module){
   var hier=__dirname, nurPruefen=process.argv.indexOf('--nur-pruefen')>=0;
@@ -276,7 +293,9 @@ if(require.main===module){
   console.log('Experimentregister: '+reg.neu+' neu, '+reg.wiederholt+' wiederholt, gesamt '+reg.register.eintraege.length+'. Champion: '+e.mengen.map(function(m){ return m.menge+' '+(m.champion?m.champion.aktion:'-')+' ['+m.gewaehlt.join(',')+']'; }).join(' · '));
   fs.writeFileSync(path.join(hier,'generated','lagen.json'), JSON.stringify(e,null,1)+'\n');
   var angen=[]; e.mengen.forEach(function(m){ (m.versuche||[]).forEach(function(v){ if(v.besteHuerde) angen.push(m.menge+':'+v.gruppe+' z '+v.z); }); });
-  PB.eintragen(buch, { neu:true, nr:e.pruefbuch.versuch, kennung:['merkmalswahl', e.fingerabdruck.n+'-'+e.fingerabdruck.summe, e.modellversion].join('|'), alpha:e.pruefbuch.alpha, alphaJeTest:e.pruefbuch.alphaJeTest, huerde:e.huerde, tests:e.pruefbuch.tests }, 'merkmalswahl', e.fingerabdruck, e.modellversion, bestand.heute, { bestanden:angen });
+  var vorher=buch.versuche.filter(function(v){ return v.art==='merkmalswahl' && v.ergebnis && v.ergebnis.fpGruppen; }).pop(), geaendert=vorher?Object.keys(e.fpGruppen).filter(function(k){ return vorher.ergebnis.fpGruppen[k]!==e.fpGruppen[k]; }):null;
+  console.log('Neuer Stand gegenueber dem letzten Merkmalswahl-Versuch'+(vorher?' ('+vorher.nr+'): geaendert '+(geaendert.join(', ')||'nur Modellversion'):': kein Vergleich gespeichert')+'.');
+  PB.eintragen(buch, { neu:true, nr:e.pruefbuch.versuch, kennung:['merkmalswahl', e.fingerabdruck.n+'-'+e.fingerabdruck.summe, e.modellversion].join('|'), alpha:e.pruefbuch.alpha, alphaJeTest:e.pruefbuch.alphaJeTest, huerde:e.huerde, tests:e.pruefbuch.tests }, 'merkmalswahl', e.fingerabdruck, e.modellversion, bestand.heute, { bestanden:angen, testsTatsaechlich:e.pruefbuch.testsTatsaechlich, testsAusgelassen:e.pruefbuch.testsAusgelassen, fpGruppen:e.fpGruppen, geaendertSeit:vorher?{ versuch:vorher.nr, gruppen:geaendert }:null });
   PB.speichern(buch);
   console.log('lagen.json geschrieben. Betrachtung '+e.betrachtung+', Huerde '+e.huerde+'.');
 }

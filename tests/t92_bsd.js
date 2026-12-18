@@ -42,14 +42,17 @@ u.block('Merkmale: Stammspieler nur aus Vorspielen');
 function team(t){ return { stamm:new Array(11).fill(0).map(function(_,i){ return t*100+i; }), ersatz:[t*100+50,t*100+51,t*100+52,t*100+53,t*100+54] }; }
 function elf(T, fehlen){ return T.stamm.slice(0, 11-fehlen).concat(T.ersatz.slice(0,fehlen)); }
 var tA=team(1), tB=team(2), sp2=[];
-for(var i=0;i<6;i++) sp2.push({ datum:'2020-01-0'+(i+1), hk:'a', gk:'b', aufst:{ status:'confirmed', elf_h:elf(tA,0), elf_a:elf(tB,0), fehlt_h:[], fehlt_a:[] } });
-sp2.push({ datum:'2020-01-20', hk:'a', gk:'b', aufst:{ status:'confirmed', elf_h:elf(tA,3), elf_a:elf(tB,0), fehlt_h:[{ id:110 },{ id:109 }], fehlt_a:[] } });
+function vor(a){ return [Object.assign({}, a, { status:'predicted' })]; }   /* vorab vorausgesagte Elf (Verlauf) */
+for(var i=0;i<6;i++){ var a0={ status:'confirmed', elf_h:elf(tA,0), elf_a:elf(tB,0), fehlt_h:[], fehlt_a:[] }; sp2.push({ datum:'2020-01-0'+(i+1), hk:'a', gk:'b', aufst:a0, verlauf:vor(a0) }); }
+var a20={ status:'confirmed', elf_h:elf(tA,3), elf_a:elf(tB,0), fehlt_h:[{ id:110 },{ id:109 }], fehlt_a:[] }; sp2.push({ datum:'2020-01-20', hk:'a', gk:'b', aufst:a20, verlauf:vor(a20) });
+sp2.push({ datum:'2020-01-25', hk:'a', gk:'b', aufst:{ status:'confirmed', elf_h:elf(tA,2), elf_a:elf(tB,0), fehlt_h:[], fehlt_a:[] } });
 sp2.push({ datum:'2030-01-01', hk:'a', gk:'b', aufst:{ status:'predicted', elf_h:elf(tA,1), elf_a:elf(tB,2), fehlt_h:null, fehlt_a:null } });
 var bau=BM.bauen(sp2, '2026-12-13');
 u.pruef('Erste 5 Spiele ohne Wert (zu wenige Vorspiele), danach Werte', !bau.jeSpiel['2020-01-01|a|b'] && !bau.jeSpiel['2020-01-05|a|b'] && bau.jeSpiel['2020-01-06|a|b'] && bau.jeSpiel['2020-01-06|a|b'].dq_bsd_stamm===0);
 u.pruef('Drei Stammspieler fehlen bei a: stamm -3, gemeldete Ausfaelle -> fehlt 2', bau.jeSpiel['2020-01-20|a|b'].dq_bsd_stamm===-3 && bau.jeSpiel['2020-01-20|a|b'].dq_bsd_fehlt===2);
 u.pruef('Kommendes Spiel mit vorausgesagter Elf: Wert je Spiel, ohne Meldung fehlt = 0', bau.kommend['2030-01-01|a|b'] && bau.kommend['2030-01-01|a|b'].dq_bsd_stamm===1 && bau.kommend['2030-01-01|a|b'].dq_bsd_fehlt===0);
-var sp3=sp2.slice(0,6).concat([{ datum:'2020-01-07', hk:'a', gk:'b', aufst:{ status:'confirmed', elf_h:elf(tA,0).slice(0,10), elf_a:elf(tB,0), fehlt_h:[], fehlt_a:[] } }]);
+u.pruef('Zeitpunkt-Treue: nur bestaetigte Elf ohne vorab vorausgesagte -> kein Wert fuer das Spiel selbst (Gegenprobe)', !bau.jeSpiel['2020-01-25|a|b']);
+var a7={ status:'confirmed', elf_h:elf(tA,0).slice(0,10), elf_a:elf(tB,0), fehlt_h:[], fehlt_a:[] }, sp3=sp2.slice(0,6).concat([{ datum:'2020-01-07', hk:'a', gk:'b', aufst:a7, verlauf:vor(a7) }]);
 u.pruef('Gegenprobe: unvollstaendige Elf -> kein Wert', !BM.bauen(sp3,'2026-12-13').jeSpiel['2020-01-07|a|b']);
 
 u.block('Pruefung mit Huerde und Weg in die Tipps');
@@ -61,7 +64,7 @@ function welt(seed, info){
     var d=new Date(start+(saison*300+spt*7)*86400000).toISOString().slice(0,10), fh=r()<0.5?Math.floor(r()*5):0, fg=r()<0.5?Math.floor(r()*5):0;
     var diff=st[h]-st[g]+0.3+(info?0.5*(fg-fh):0), u1=r(), pH=1/(1+Math.exp(-(diff*1.6))), y=u1<pH*0.75?0:(u1<pH*0.75+0.25?1:2);
     zeilen.push({ r:{ datum:d, heimKey:T[h], gastKey:T[g], heim:T[h], gast:T[g], id:'s'+(id++), rolle:(saison<4?'lernen':'pruefen'), zusatz:false }, x:{ lnH:Math.log(0.45), lnD:Math.log(0.25), lnA:Math.log(0.30) }, y:y });
-    spiele.push({ datum:d, hk:T[h], gk:T[g], aufst:{ status:'confirmed', elf_h:elf(kader[T[h]],fh), elf_a:elf(kader[T[g]],fg), fehlt_h:[], fehlt_a:[] } });
+    var au={ status:'confirmed', elf_h:elf(kader[T[h]],fh), elf_a:elf(kader[T[g]],fg), fehlt_h:[], fehlt_a:[] }; spiele.push({ datum:d, hk:T[h], gk:T[g], aufst:au, verlauf:[Object.assign({}, au, { status:'predicted' })] });
   }
   spiele.push({ datum:'2030-01-01', hk:T[0], gk:T[1], aufst:{ status:'predicted', elf_h:elf(kader[T[0]],3), elf_a:elf(kader[T[1]],0), fehlt_h:null, fehlt_a:null } });
   return { zeilen:zeilen, spiele:spiele, T:T };

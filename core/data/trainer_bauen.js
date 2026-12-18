@@ -47,12 +47,16 @@ if(require.main===module){
   var jeLand={}, dateien=fs.existsSync(wd)?fs.readdirSync(wd).filter(function(f){ return /^wd_.*\.json$/.test(f); }):[];
   dateien.forEach(function(f){ var land=f.replace(/^wd_|\.json$/g,'').replace(/2$/,'');
     try{ (jeLand[land]=jeLand[land]||[]).push.apply(jeLand[land], JSON.parse(fs.readFileSync(path.join(wd,f),'utf8')).results.bindings); }catch(e){ console.log('Datei unlesbar, uebersprungen: '+f); } });
-  var laender=Object.keys(jeLand);
+  var laender=Object.keys(jeLand).filter(function(l){ return jeLand[l].length>0; });
+  /* Teil-Ausfall (18.12.2026: it 502, pt 429) darf alte Spiele nicht veraendern: fehlt ein Land, bleibt trainer.json wie es ist */
+  var erwartet=['de','en','es','fr','it','nl','pt'], fehlt=erwartet.filter(function(l){ return laender.indexOf(l)<0; });
+  if(fehlt.length){ console.log('Trainer: Abruf unvollstaendig (fehlt: '+fehlt.join(', ')+') - trainer.json bleibt unveraendert.'); process.exit(0); }
   if(laender.length<7){ console.log('Trainer: nur '+laender.length+' von 7 Laendern geholt - trainer.json bleibt unveraendert.'); process.exit(0); }
   var kat=JSON.parse(fs.readFileSync(path.join(gen,'katalog.json'),'utf8')), seen={}, ms=[];
   kat.dateien.forEach(function(k){ var d=JSON.parse(fs.readFileSync(path.join(gen,k.datei),'utf8')), land=d.liga.split('.')[0];
     d.teams.forEach(function(n){ var key=aufl(land,n).schluessel, id=land+'|'+key; if(!seen[id]){ seen[id]=1; ms.push({ land:land, name:n, key:key }); } }); });
-  var e=bauen(jeLand, ms), n=Object.keys(e.teams).length;
+  var e=bauen(jeLand, ms), n=Object.keys(e.teams).length, altF=path.join(gen,'trainer.json'), altN=fs.existsSync(altF)?(JSON.parse(fs.readFileSync(altF,'utf8')).zugeordnet||0):0;
+  if(altN && n<altN*0.98){ console.log('Trainer: nur '+n+' statt bisher '+altN+' Mannschaften zugeordnet (vermutlich Abruffehler) - trainer.json bleibt unveraendert.'); process.exit(0); }
   fs.writeFileSync(path.join(gen,'trainer.json'), JSON.stringify({ schema:1, quelle:'Wikidata (CC0): Cheftrainer P286 mit Beginn P580 und Ende P582', mannschaften:ms.length, zugeordnet:n, nichtZugeordnet:e.nichtZugeordnet, teams:e.teams })+'\n');
   console.log('Trainer: '+n+' von '+ms.length+' Mannschaften zugeordnet; unzugeordnet: '+e.nichtZugeordnet.length);
 }

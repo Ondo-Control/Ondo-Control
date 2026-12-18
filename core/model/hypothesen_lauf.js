@@ -43,7 +43,7 @@ function lauf(ctx, luecken, register, heute, opt){
     ergebnisse.push({ h:p.h, r:r, eintrag:Object.assign(HY.eintrag(p.h, r, r.huerde, heute, ctx.basis, kennung), { pruefbuchVersuch:anm.nr }) });
   });
   if(anm && anm.neu){ var v=buch.versuche[buch.versuche.length-1]; v.ergebnis.bestanden=ergebnisse.filter(function(e){ return e.r && e.r.besteHuerde; }).map(function(e){ return e.h.id; }); }
-  return { buch:buch, pruefbuchVersuch:anm&&anm.neu?anm.nr:null, ergebnisse:ergebnisse, eintraege:ergebnisse.filter(function(e){ return e.eintrag; }).map(function(e){ return e.eintrag; }), vorher:geprueft, ideen:ideen };
+  return { dims:dims, buch:buch, pruefbuchVersuch:anm&&anm.neu?anm.nr:null, ergebnisse:ergebnisse, eintraege:ergebnisse.filter(function(e){ return e.eintrag; }).map(function(e){ return e.eintrag; }), vorher:geprueft, ideen:ideen };
 }
 function hash(t){ var h=2166136261; for(var i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return ('0000000'+h.toString(16)).slice(-8); }
 module.exports={ lauf:lauf };
@@ -60,6 +60,9 @@ if(require.main===module){
   var out={ schema:1, stand:heute, hinweis:'Hypothesen aus den eigenen Fehlern (Fehleranalyse), nicht unter den festen Ideen. Jeder Lauf mit neuem Stand ist ein Versuch im Pruefbuch. Bestehen heisst: Kandidat fuer Champion/Challenger, keine Uebernahme.',
     feste_ideen:e.ideen, bisherGeprueft:e.vorher+e.ergebnisse.filter(function(x){ return x.r; }).length, neu:e.ergebnisse.map(function(x){ return x.r?{ hypothese:x.h.id, text:x.h.text, z:x.r.z, huerde:x.r.huerde, stabil:x.r.stabil, fenster:x.r.fenster, ergebnis:x.r.besteHuerde?'besteht':'abgelehnt' }:{ hypothese:x.h.id, grund:x.grund }; }) };
   if(process.argv.indexOf('--nur-pruefen')<0) fs.writeFileSync(path.join(g,'hypothesen.json'), JSON.stringify(out,null,1)+'\n');
+  /* Uebernahme (Korrektur 18.12.2026): Eine Hypothese, die die Huerde ihres Pruefbuch-Versuchs in allen Zeitfenstern besteht, ist eine bestaetigte Erkenntnis
+     und geht in die Tipps (erkenntnisse.json, Liste ausTageslauf) - nicht erst ueber die normale Merkmalswahl. */
+  if(process.argv.indexOf('--nur-pruefen')<0){ var EU=require('./erkenntnisse_uebergabe.js'), ef=path.join(g,'erkenntnisse.json'), neuE=EU.ausTageslauf(lies(ef), e, heute); if(neuE.geaendert) fs.writeFileSync(ef, JSON.stringify(neuE.datei,null,1)+'\n'); if(neuE.neu.length) console.log('  in die Tipps uebernommen: '+neuE.neu.join(', ')); }
   console.log('Hypothesen: '+e.ergebnisse.length+' neu geprueft ('+Math.round((Date.now()-t0)/1000)+' s), bisher '+out.bisherGeprueft+'.');
   out.neu.forEach(function(n){ console.log('  '+n.hypothese+': '+(n.ergebnis||n.grund)+(n.z!==undefined?' z='+n.z+' Huerde '+n.huerde+(n.stabil?'':' (nicht in jedem Fenster vorn)'):'')); });
 }

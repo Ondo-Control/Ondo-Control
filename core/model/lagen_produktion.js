@@ -15,19 +15,34 @@ function rund(x){ return Math.round(x*1e5)/1e5; }
 /* zeilen: alle Spielzeilen; gewaehlt: { menge:[gruppen] }; opt: Trainingsparameter */
 function produktion(zeilen, lagen, heute, opt, stichtag, erkenntnisse){
   stichtag=stichtag||lagen.stichtag;
-  /* Gespeicherte Erkenntnisse (erkenntnisse.json aus dem Lernverlauf): als Merkmale 1/0 ins Modell der Menge 'alle' */
-  var defs=((erkenntnisse&&erkenntnisse.aktiv)||[]).map(function(e){ return e.def; }), ERK=require('./erkenntnisse.js');
+  /* Uebernommene Erkenntnisse (erkenntnisse.json, echtes Pruefbuch) gehen in BEIDE Modelle (alle, mitAufstellung), unabhaengig von der normalen Merkmalswahl:
+     Lagen als Merkmal 1/0, selbst entdeckte Quellen als ganze Gruppe. Je Erkenntnis wird festgehalten, ob sie im Modell steht, welches Gewicht sie hat und
+     wie der Stoppblock ohne sie aussaehe (uebernahmeNachweis). */
+  var akt=((erkenntnisse&&erkenntnisse.aktiv)||[]), QA=require('./quellenarchiv.js');
+  var verbotenD=QA.ausgeschlosseneSpalten(LA.MERKMALE);   /* Zeitpunkt-Treue: eine Lage ueber eine Spalte, die vor dem Spiel unbekannt ist, geht nie in die Tipps */
+  akt=akt.filter(function(e){ return !(e.def && verbotenD.indexOf(e.def.dimension)>=0); });
+  var defs=akt.filter(function(e){ return (e.art||'lage')!=='quelle'; }).map(function(e){ return e.def; }), ERK=require('./erkenntnisse.js');
+  var qGruppen=akt.filter(function(e){ return e.art==='quelle' && !QA.NICHT_VORAB[e.gruppe] && FM.gruppen.indexOf(e.gruppe)>=0; }).map(function(e){ return e.gruppe; });
   if(defs.length) zeilen=ERK.markieren(zeilen, defs);
   if(!stichtag) throw new Error('Produktion: kein Stichtag - ohne Stichtag wird nicht trainiert (Versiegelung)');
   var alle=zeilen.filter(function(z){ return !z.r.zusatz && z.r.datum<=heute && z.r.datum<stichtag && (z.r.rolle==='lernen'||z.r.rolle==='pruefen'); });   /* derselbe freie Bestand wie bei der Wahl */
   LL.sperre([alle], stichtag);
   var ergebnis=[];
   lagen.mengen.forEach(function(m){
-    var mitE=m.menge==='alle' && defs.length, gr=mitE?m.gewaehlt.concat(defs.map(function(d){ return d.name; })):m.gewaehlt, menge=m.menge==='mitAufstellung'?alle.filter(function(z){ return z.mitAufst; }):alle;
+    var mitE=!!defs.length, qNeu=qGruppen.filter(function(g){ return m.gewaehlt.indexOf(g)<0; }), gr=m.gewaehlt.concat(qNeu).concat(defs.map(function(d){ return d.name; })), menge=m.menge==='mitAufstellung'?alle.filter(function(z){ return z.mitAufst; }):alle;
     if(!menge.length) return;
     var tr=Object.assign({}, opt||LL.TRAINING_PRODUKTION, mitE?{ merkmale:ERK.merkmale(LA.MERKMALE, defs) }:{});
     var sp=LL.teile(menge), mod=LA.trainieren(sp.training, sp.stopp, gr, tr);
     var ohne=gr.length?LA.trainieren(sp.training, sp.stopp, [], tr):mod, wirk=wirkung(mod, ohne, gr);
+    /* Nachweis je uebernommener Erkenntnis: steht im Modell, Gewicht, Stoppblock ohne sie */
+    var nachweis=akt.filter(function(e){ return (e.art||'lage')!=='quelle' || qGruppen.indexOf(e.gruppe)>=0; }).map(function(e){
+      var istQ=e.art==='quelle', spalten=istQ?LA.namenVon([e.gruppe], tr.merkmale):[e.def.name], idx=spalten.map(function(n){ return mod.namen.indexOf(n); }).filter(function(i){ return i>=0; });
+      var gw=0; idx.forEach(function(i){ mod.gewichte.forEach(function(r){ gw=Math.max(gw, Math.abs(r[i])); }); });
+      var weg=istQ?(qNeu.indexOf(e.gruppe)>=0?[e.gruppe]:[]):[e.def.name], ohneE=weg.length?LA.trainieren(sp.training, sp.stopp, gr.filter(function(g){ return weg.indexOf(g)<0; }), tr):null;
+      return { erkenntnis:e.def.id, art:istQ?'quelle':'lage', imModell:idx.length>0, spalten:idx.length, groesstesGewicht:rund(gw), wirksam:idx.length>0 && gw>1e-4,
+               stoppOhne:ohneE?rund(ohneE.verlustPruefen):null, stoppMit:rund(mod.verlustPruefen), vorsprungStopp:ohneE?rund(ohneE.verlustPruefen-mod.verlustPruefen):null,
+               hinweis:istQ&&!qNeu.length&&m.gewaehlt.indexOf(e.gruppe)>=0?'Gruppe war schon durch die normale Merkmalswahl gewaehlt':null };
+    });
     var nlm=null;
     if(m.nichtlinear && m.nichtlinear.uebernommen){      /* nur bei bestandener Huerde im Messpfad */
       var voll=LA.trainieren(sp.training, sp.stopp, m.nichtlinear.gruppen, opt||LL.TRAINING_PRODUKTION), nl=NL.trainieren(sp.training, sp.stopp, voll.namen, voll.standardisierung, LL.TRAINING_NL);
@@ -36,7 +51,7 @@ function produktion(zeilen, lagen, heute, opt, stichtag, erkenntnisse){
     var letzt=menge.reduce(function(m2,z){ return z.r.datum>m2?z.r.datum:m2; }, '');
     ergebnis.push({ nichtlinear:nlm, menge:m.menge, gruppen:gr, trainingsspiele:menge.length, bis:letzt, stichtag:stichtag,
       pruefsumme:mod.pruefsumme, runde:mod.runde, wirkung:wirk,
-      erkenntnisse:mitE?defs:[], merkmalsgewinn:wirk.gewinn, hinweis:!gr.length?'Keine Gruppe gewaehlt: nur Kalibrierung, KEIN Merkmalsgewinn':(wirk.gewinn?'Gruppen gewaehlt und im Modell wirksam (Stoppblock besser als ohne Gruppe; kein unabhaengiger Nachweis)':'Gruppen gewaehlt, im trainierten Modell aber OHNE nachweisbare Wirkung: KEIN Merkmalsgewinn'),
+      erkenntnisse:defs, quellenAusErkenntnissen:qNeu, uebernahmeNachweis:nachweis, merkmalsgewinn:wirk.gewinn, hinweis:!gr.length?'Keine Gruppe gewaehlt: nur Kalibrierung, KEIN Merkmalsgewinn':(wirk.gewinn?'Gruppen gewaehlt und im Modell wirksam (Stoppblock besser als ohne Gruppe; kein unabhaengiger Nachweis)':'Gruppen gewaehlt, im trainierten Modell aber OHNE nachweisbare Wirkung: KEIN Merkmalsgewinn'),
       namen:mod.namen, gewichte:mod.gewichte.map(function(r){ return r.map(rund); }), standardisierung:mod.standardisierung });
   });
   return ergebnis;
