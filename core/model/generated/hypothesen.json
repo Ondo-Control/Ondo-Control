@@ -1,72 +1,99 @@
 {
  "schema": 1,
- "stand": "2026-12-16",
+ "stand": "2026-12-17",
  "hinweis": "Hypothesen aus den eigenen Fehlern (Fehleranalyse), nicht unter den festen Ideen. Jede zaehlt in der Huerde mit. Bestehen heisst: Kandidat fuer Champion/Challenger, keine Uebernahme.",
  "feste_ideen": 192,
- "bisherGeprueft": 2,
+ "bisherGeprueft": 8,
  "neu": [
   {
-   "hypothese": "saison|Saison 2025-26|Remis",
-   "grund": "nicht pruefbar: Lage in nur 0 von 3 Fenstern vertreten"
-  },
-  {
-   "hypothese": "dSerieS|dSerieS Stufe 3/5|Remis",
-   "text": "In der Lage \"dSerieS Stufe 3/5\" weicht Remis um -4.885 Prozentpunkte von der Vorhersage ab; dem Modell fehlt dort etwas.",
-   "z": -0.48,
-   "huerde": 3.47,
+   "hypothese": "dLnBest|dLnBest Stufe 2/2 (hoechste)|Remis",
+   "text": "In der Lage \"dLnBest Stufe 2/2 (hoechste)\" weicht Remis um -1.962 Prozentpunkte von der Vorhersage ab; dem Modell fehlt dort etwas.",
+   "z": -2.24,
+   "huerde": 3.48,
    "stabil": false,
    "fenster": [
     {
      "ab": "2025-08-01",
      "bis": "2026-08-01",
      "spiele": 2741,
-     "vorsprung": -0.00017,
-     "z": -1.52
+     "vorsprung": -0.00095,
+     "z": -1.22
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00077,
+     "z": -1.58
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.00081,
+     "z": -1.06
+    }
+   ],
+   "ergebnis": "abgelehnt"
+  },
+  {
+   "hypothese": "dFehlt|dFehlt Stufe 2/2 (hoechste)|Remis",
+   "text": "In der Lage \"dFehlt Stufe 2/2 (hoechste)\" weicht Remis um -1.962 Prozentpunkte von der Vorhersage ab; dem Modell fehlt dort etwas.",
+   "z": -0.37,
+   "huerde": 3.48,
+   "stabil": false,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0.00103,
+     "z": 1.67
+    },
+    {
+     "ab": "2024-08-01",
+     "bis": "2025-08-01",
+     "spiele": 5462,
+     "vorsprung": -0.00036,
+     "z": -1.1
+    },
+    {
+     "ab": "2023-08-01",
+     "bis": "2024-08-01",
+     "spiele": 3213,
+     "vorsprung": -0.0006,
+     "z": -1.26
+    }
+   ],
+   "ergebnis": "abgelehnt"
+  },
+  {
+   "hypothese": "dNaUnruhe|dNaUnruhe Stufe 2/2 (hoechste)|Remis",
+   "text": "In der Lage \"dNaUnruhe Stufe 2/2 (hoechste)\" weicht Remis um -1.957 Prozentpunkte von der Vorhersage ab; dem Modell fehlt dort etwas.",
+   "z": 0,
+   "huerde": 3.48,
+   "stabil": false,
+   "fenster": [
+    {
+     "ab": "2025-08-01",
+     "bis": "2026-08-01",
+     "spiele": 2741,
+     "vorsprung": 0,
+     "z": 0
     },
     {
      "ab": "2024-08-01",
      "bis": "2025-08-01",
      "spiele": 5462,
      "vorsprung": 0,
-     "z": 0.03
+     "z": 0
     },
     {
      "ab": "2023-08-01",
      "bis": "2024-08-01",
      "spiele": 3213,
-     "vorsprung": 0.00006,
-     "z": 0.78
-    }
-   ],
-   "ergebnis": "abgelehnt"
-  },
-  {
-   "hypothese": "dGd10|dGd10 Stufe 3/5|Remis",
-   "text": "In der Lage \"dGd10 Stufe 3/5\" weicht Remis um -5.621 Prozentpunkte von der Vorhersage ab; dem Modell fehlt dort etwas.",
-   "z": -1.56,
-   "huerde": 3.47,
-   "stabil": false,
-   "fenster": [
-    {
-     "ab": "2025-08-01",
-     "bis": "2026-08-01",
-     "spiele": 2741,
-     "vorsprung": -0.00019,
-     "z": -1.42
-    },
-    {
-     "ab": "2024-08-01",
-     "bis": "2025-08-01",
-     "spiele": 5462,
-     "vorsprung": -0.00001,
-     "z": -0.11
-    },
-    {
-     "ab": "2023-08-01",
-     "bis": "2024-08-01",
-     "spiele": 3213,
-     "vorsprung": -0.00025,
-     "z": -1.78
+     "vorsprung": 0,
+     "z": 0
     }
    ],
    "ergebnis": "abgelehnt"

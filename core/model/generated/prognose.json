@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "ab": "2026-12-16",
- "bis": "2026-12-23",
+ "ab": "2026-12-17",
+ "bis": "2026-12-24",
  "anzahl": 69,
  "ohnePrognose": 0,
  "hinweis": "Prozentzahlen sind die Rechnung des Modells, keine Garantie. Das Modell ist auf Pruefspielen schlechter als die Pinnacle-Quote (STAND). Position: keine Wette, solange keine Quote mit Quelle und Zeitstempel und kein belegter Vorteil vorliegen.",
@@ -90,7 +90,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-18T20:00:00Z",
+    "anbieterSpielId": "96cbc54c1ea6c6e96fbd93cfab86b736"
    }
   },
   {
@@ -177,7 +182,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-18T19:00:00Z",
+    "anbieterSpielId": "986482be02b11ae3818dd624e2463771"
    }
   },
   {
@@ -266,7 +276,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -353,7 +363,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-19T14:30:00Z",
+    "anbieterSpielId": "592b678b0f51776333175cc4990ca4fd"
    }
   },
   {
@@ -440,7 +455,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-19T14:30:00Z",
+    "anbieterSpielId": "93366399c3dcfe51628430ae56bb543d"
    }
   },
   {
@@ -527,7 +547,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-19T14:30:00Z",
+    "anbieterSpielId": "89ba6600a4435ce9f3105249d817181f"
    }
   },
   {
@@ -616,7 +641,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -705,7 +730,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -794,7 +819,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-19T17:30:00Z",
+    "anbieterSpielId": "97932228df42d4a81f22f3863058756c"
    }
   },
   {
@@ -881,7 +911,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -968,7 +998,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-19T14:30:00Z",
+    "anbieterSpielId": "49b6a52e56428849ae93399bf72cae75"
    }
   },
   {
@@ -1055,7 +1090,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-19T15:00:00Z",
+    "anbieterSpielId": "f5e520d67f4c776f3b24ba967e835d4c"
    }
   },
   {
@@ -1144,7 +1184,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -1231,7 +1271,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-19T12:30:00Z",
+    "anbieterSpielId": "fc73f0c76cc7c7d2a4c371486578dddd"
    }
   },
   {
@@ -1320,7 +1365,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -1431,7 +1476,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -1518,7 +1563,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-19T15:00:00Z",
+    "anbieterSpielId": "66284619d2539becc21eabc92bcfdc67"
    }
   },
   {
@@ -1618,7 +1668,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-19T17:30:00Z",
+    "anbieterSpielId": "6a21bda9a4928a268d1cf1c325cc4c2e"
    }
   },
   {
@@ -1705,7 +1760,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-19T15:00:00Z",
+    "anbieterSpielId": "071f9e0e91b0a046d4ea64ceb0634310"
    }
   },
   {
@@ -1792,7 +1852,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -1879,7 +1939,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -1968,7 +2028,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-19T12:30:00Z",
+    "anbieterSpielId": "b2f32707c4c710e7e6990083eb43f6c4"
    }
   },
   {
@@ -2057,7 +2122,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-19T12:30:00Z",
+    "anbieterSpielId": "9789a7f8225a374b763c6b2b9c925168"
    }
   },
   {
@@ -2146,7 +2216,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-19T15:00:00Z",
+    "anbieterSpielId": "716a71781cfd2a2fe8c573ce066ec64a"
    }
   },
   {
@@ -2233,7 +2308,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-19T15:00:00Z",
+    "anbieterSpielId": "cfcbdc102bed265806a56fe1ccb83684"
    }
   },
   {
@@ -2320,7 +2400,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-19T15:00:00Z",
+    "anbieterSpielId": "db105e76eb13ff904ca46ec5c40a3edf"
    }
   },
   {
@@ -2407,7 +2492,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-19T12:30:00Z",
+    "anbieterSpielId": "bab6fbb8177710d49f5fc7187ebc1dea"
    }
   },
   {
@@ -2496,7 +2586,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-19T15:00:00Z",
+    "anbieterSpielId": "ebc41bd1b9bad71c2a6bae1d6acea5f7"
    }
   },
   {
@@ -2583,7 +2678,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-19T15:00:00Z",
+    "anbieterSpielId": "02ace7616ffddd2ba9e6334067f28600"
    }
   },
   {
@@ -2670,7 +2770,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-19T12:30:00Z",
+    "anbieterSpielId": "605eac3313b1367fa84ee7bddc2e4fce"
    }
   },
   {
@@ -2759,7 +2864,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-19T12:30:00Z",
+    "anbieterSpielId": "35a3e963cb6e430287abe6e6e2f8cb37"
    }
   },
   {
@@ -2846,7 +2956,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-19T15:00:00Z",
+    "anbieterSpielId": "44106665948f3a384bbf2a244d2eef7a"
    }
   },
   {
@@ -2933,7 +3048,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-19T20:00:00Z",
+    "anbieterSpielId": "17eac1300540c6ee370a04dc0f45d6e0"
    }
   },
   {
@@ -3020,7 +3140,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-19T17:45:00Z",
+    "anbieterSpielId": "f0f30a5f5ac0b01b1d2fdea1c2ab38b7"
    }
   },
   {
@@ -3107,7 +3232,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-19T15:30:00Z",
+    "anbieterSpielId": "4803af2228ffc2b4511612e2caea5f11"
    }
   },
   {
@@ -3194,7 +3324,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -3281,7 +3411,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -3368,7 +3498,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-20T17:30:00Z",
+    "anbieterSpielId": "b6df888a4e89e3e431437e7d5bc8c56b"
    }
   },
   {
@@ -3468,7 +3603,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -3557,7 +3692,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-20T17:30:00Z",
+    "anbieterSpielId": "e37452b3e3fadd50727efd890672c99b"
    }
   },
   {
@@ -3644,7 +3784,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-20T15:15:00Z",
+    "anbieterSpielId": "26db0f34cd9185b4ee432fa46b96cbcb"
    }
   },
   {
@@ -3744,7 +3889,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-20T20:00:00Z",
+    "anbieterSpielId": "f39ad3b2d7ee539f8c661ce41b931a29"
    }
   },
   {
@@ -3831,7 +3981,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-20T13:00:00Z",
+    "anbieterSpielId": "28bfbdee12aebdbb2d7447d3b355f1ef"
    }
   },
   {
@@ -3918,7 +4073,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -4005,7 +4160,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -4094,7 +4249,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -4183,7 +4338,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-20T11:30:00Z",
+    "anbieterSpielId": "14c4687a6704cdfd2e1fbec6e1830d9d"
    }
   },
   {
@@ -4270,7 +4430,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -4357,7 +4517,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-20T19:45:00Z",
+    "anbieterSpielId": "552b63b2a82982737926242c050629ef"
    }
   },
   {
@@ -4457,7 +4622,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -4544,7 +4709,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-20T17:00:00Z",
+    "anbieterSpielId": "2876473402d898662157c4c2fbf7a033"
    }
   },
   {
@@ -4631,7 +4801,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-20T14:00:00Z",
+    "anbieterSpielId": "e00b62b544ba4129ded230c9b0070d16"
    }
   },
   {
@@ -4731,7 +4906,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -4818,7 +4993,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -4907,7 +5082,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-20T14:00:00Z",
+    "anbieterSpielId": "3696f180e157affafd42bcf81e2e1f5f"
    }
   },
   {
@@ -4994,7 +5174,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -5081,7 +5261,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-20T15:45:00Z",
+    "anbieterSpielId": "bfcd460f28a448ec83a6fc205ec7164d"
    }
   },
   {
@@ -5168,7 +5353,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-20T11:15:00Z",
+    "anbieterSpielId": "cfd920b2d2ab74a4aca0d260556fd330"
    }
   },
   {
@@ -5268,7 +5458,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -5357,7 +5547,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:18Z",
+    "anstossUtc": "2026-12-20T13:30:00Z",
+    "anbieterSpielId": "f899fb2ee707e3a74b06585d50c49aab"
    }
   },
   {
@@ -5444,7 +5639,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:19Z",
+    "anstossUtc": "2026-12-20T15:30:00Z",
+    "anbieterSpielId": "ce674cd40905622e485f4f077a734c84"
    }
   },
   {
@@ -5531,7 +5731,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -5618,7 +5818,12 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-17T16:54:19Z",
+    "anstossUtc": "2026-12-20T18:00:00Z",
+    "anbieterSpielId": "c19707b1c9aa31f54b1c19e3f646a8fe"
    }
   },
   {
@@ -5705,7 +5910,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -5792,7 +5997,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -5879,7 +6084,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -5966,7 +6171,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -6087,7 +6292,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -6198,8 +6403,14 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   }
- ]
+ ],
+ "quoten": {
+  "spieleMitGeprueftQuote": 41,
+  "spieleGesamt": 69,
+  "fehler": [],
+  "hinweis": "Rohquoten liegen nur im privaten Actions-Artefakt (90 Tage), nicht im Repo (AGB der Odds API). Vorteil gegen die Quote ist nicht belegt."
+ }
 }

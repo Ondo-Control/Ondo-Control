@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "stand": "2026-12-16",
- "gesammelt": 5528,
- "ohneWert": 3146,
+ "stand": "2026-12-17",
+ "gesammelt": 6698,
+ "ohneWert": 3188,
  "monate": [
   {
    "monat": "2010-08",
@@ -1509,8 +1509,8 @@
   },
   {
    "monat": "2025-03",
-   "gesammelt": 0,
-   "elfVoll": 0,
+   "gesammelt": 159,
+   "elfVoll": 159,
    "mitWert": 0,
    "coreSpiele": 599,
    "zugeordnet": 0,
@@ -1518,56 +1518,56 @@
   },
   {
    "monat": "2025-04",
-   "gesammelt": 0,
-   "elfVoll": 0,
-   "mitWert": 0,
+   "gesammelt": 637,
+   "elfVoll": 637,
+   "mitWert": 109,
    "coreSpiele": 645,
-   "zugeordnet": 0,
+   "zugeordnet": 109,
    "davonVersiegelt": 0
   },
   {
    "monat": "2025-05",
-   "gesammelt": 38,
-   "elfVoll": 38,
-   "mitWert": 0,
+   "gesammelt": 405,
+   "elfVoll": 405,
+   "mitWert": 381,
    "coreSpiele": 410,
-   "zugeordnet": 0,
+   "zugeordnet": 381,
    "davonVersiegelt": 0
   },
   {
    "monat": "2025-08",
    "gesammelt": 472,
    "elfVoll": 244,
-   "mitWert": 12,
+   "mitWert": 200,
    "coreSpiele": 476,
-   "zugeordnet": 12,
+   "zugeordnet": 200,
    "davonVersiegelt": 0
   },
   {
    "monat": "2025-09",
    "gesammelt": 465,
    "elfVoll": 230,
-   "mitWert": 142,
+   "mitWert": 203,
    "coreSpiele": 468,
-   "zugeordnet": 142,
+   "zugeordnet": 203,
    "davonVersiegelt": 0
   },
   {
    "monat": "2025-10",
    "gesammelt": 477,
    "elfVoll": 231,
-   "mitWert": 227,
+   "mitWert": 231,
    "coreSpiele": 480,
-   "zugeordnet": 227,
+   "zugeordnet": 231,
    "davonVersiegelt": 0
   },
   {
    "monat": "2025-11",
    "gesammelt": 442,
    "elfVoll": 141,
-   "mitWert": 140,
+   "mitWert": 141,
    "coreSpiele": 445,
-   "zugeordnet": 140,
+   "zugeordnet": 141,
    "davonVersiegelt": 0
   },
   {
@@ -1610,46 +1610,46 @@
    "monat": "2026-04",
    "gesammelt": 289,
    "elfVoll": 146,
-   "mitWert": 0,
+   "mitWert": 139,
    "coreSpiele": 294,
-   "zugeordnet": 0,
+   "zugeordnet": 139,
    "davonVersiegelt": 0
   },
   {
    "monat": "2026-05",
    "gesammelt": 241,
    "elfVoll": 239,
-   "mitWert": 40,
+   "mitWert": 226,
    "coreSpiele": 244,
-   "zugeordnet": 40,
+   "zugeordnet": 226,
    "davonVersiegelt": 0
   },
   {
    "monat": "2026-08",
    "gesammelt": 186,
    "elfVoll": 185,
-   "mitWert": 130,
+   "mitWert": 169,
    "coreSpiele": 190,
-   "zugeordnet": 130,
-   "davonVersiegelt": 130
+   "zugeordnet": 169,
+   "davonVersiegelt": 169
   },
   {
    "monat": "2026-09",
    "gesammelt": 299,
    "elfVoll": 299,
-   "mitWert": 278,
+   "mitWert": 287,
    "coreSpiele": 302,
-   "zugeordnet": 278,
-   "davonVersiegelt": 278
+   "zugeordnet": 287,
+   "davonVersiegelt": 287
   },
   {
    "monat": "2026-10",
    "gesammelt": 444,
    "elfVoll": 444,
-   "mitWert": 410,
+   "mitWert": 414,
    "coreSpiele": 447,
-   "zugeordnet": 410,
-   "davonVersiegelt": 410
+   "zugeordnet": 414,
+   "davonVersiegelt": 414
   },
   {
    "monat": "2026-11",
@@ -1662,12 +1662,12 @@
   },
   {
    "monat": "2026-12",
-   "gesammelt": 325,
-   "elfVoll": 324,
-   "mitWert": 324,
+   "gesammelt": 332,
+   "elfVoll": 331,
+   "mitWert": 331,
    "coreSpiele": 265,
-   "zugeordnet": 255,
-   "davonVersiegelt": 255
+   "zugeordnet": 262,
+   "davonVersiegelt": 262
   }
  ],
  "kommendKeys": [
@@ -1737,12 +1737,12 @@
   "2026-12-20|sevilla|deracingrealsantander"
  ],
  "bericht": {
-  "zugeordnet": 40,
-  "abdeckung": 0.08,
+  "zugeordnet": 857,
+  "abdeckung": 0.24,
   "kommend": 64,
   "versuche": [],
   "gewaehlt": [],
-  "grund": "sammle noch: 40 Spiele mit Werten (8 % im gesammelten Zeitraum); verlangt 1500 und 60 %"
+  "grund": "sammle noch: 857 Spiele mit Werten (24 % im gesammelten Zeitraum); verlangt 1500 und 60 %"
  },
- "text": "Bzzoiro-Aufstellungen: sammle noch: 40 Spiele mit Werten (8 % im gesammelten Zeitraum); verlangt 1500 und 60 %."
+ "text": "Bzzoiro-Aufstellungen: sammle noch: 857 Spiele mit Werten (24 % im gesammelten Zeitraum); verlangt 1500 und 60 %."
 }
