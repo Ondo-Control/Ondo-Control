@@ -12,10 +12,10 @@
    "letzte": "",
    "summe": "vorlauf",
    "modellversion": null,
-   "tests": 301,
+   "tests": 825,
    "alpha": 0.025,
-   "alphaJeTest": 0.00008305647840531562,
-   "huerde": 3.77,
+   "alphaJeTest": 3.0303030303030306e-05,
+   "huerde": 4.01,
    "huerdeDamalsBenutzt": "3.47-3.49",
    "ergebnis": {
     "bestanden": [
@@ -25,7 +25,345 @@
     ]
    },
    "wiederholt": 0,
-   "nachgetragen": true
+   "nachgetragen": true,
+   "aufschluesselung": [
+    {
+     "art": "Ideen-Register vor dem 20.11.2026 (ideen.json Nr. 1-15, Laeufe ohne Datei im Repo)",
+     "tests": 152,
+     "huerdeDamals": "3,4-3,5",
+     "angenommen": [
+      {
+       "entscheidung": "aufst (mitAufstellung) z 4,23-4,79",
+       "z": 4.23,
+       "unterPruefbuch": "gilt (spaeter mit z 4,79 bestaetigt)"
+      }
+     ]
+    },
+    {
+     "datum": "2026-11-20",
+     "commit": "862f13e",
+     "art": "merkmalswahl",
+     "tests": 62,
+     "huerdeDamals": 3.41,
+     "angenommen": [
+      {
+       "entscheidung": "mitAufstellung:aufst 4.79",
+       "z": 4.79,
+       "unterPruefbuch": "gilt"
+      },
+      {
+       "entscheidung": "mitAufstellung:angriff 3.42",
+       "z": 3.42,
+       "unterPruefbuch": "gilt NICHT (z unter 4.01)"
+      }
+     ]
+    },
+    {
+     "datum": "2026-11-27",
+     "commit": "abfbb65",
+     "art": "merkmalswahl",
+     "tests": 66,
+     "huerdeDamals": 3.42,
+     "angenommen": [
+      {
+       "entscheidung": "mitAufstellung:aufst 4.79",
+       "z": 4.79,
+       "unterPruefbuch": "gilt"
+      },
+      {
+       "entscheidung": "mitAufstellung:angriff 3.42",
+       "z": 3.42,
+       "unterPruefbuch": "gilt NICHT (z unter 4.01)"
+      }
+     ]
+    },
+    {
+     "datum": "2026-11-27",
+     "commit": "d1bb075",
+     "art": "merkmalswahl",
+     "tests": 54,
+     "huerdeDamals": 3.44,
+     "angenommen": [
+      {
+       "entscheidung": "mitAufstellung:aufst 4.79",
+       "z": 4.79,
+       "unterPruefbuch": "gilt"
+      }
+     ]
+    },
+    {
+     "datum": "2026-11-27",
+     "commit": "9dae01c",
+     "art": "merkmalswahl",
+     "tests": 57,
+     "huerdeDamals": 3.46,
+     "angenommen": [
+      {
+       "entscheidung": "mitAufstellung:aufst 4.79",
+       "z": 4.79,
+       "unterPruefbuch": "gilt"
+      }
+     ]
+    },
+    {
+     "datum": "2026-11-28",
+     "commit": "63cfab8",
+     "art": "merkmalswahl",
+     "tests": 57,
+     "huerdeDamals": 3.46,
+     "angenommen": [
+      {
+       "entscheidung": "mitAufstellung:aufst 4.79",
+       "z": 4.79,
+       "unterPruefbuch": "gilt"
+      }
+     ]
+    },
+    {
+     "datum": "2026-12-07",
+     "commit": "fe9a508",
+     "art": "merkmalswahl",
+     "tests": 63,
+     "huerdeDamals": 3.47,
+     "angenommen": [
+      {
+       "entscheidung": "mitAufstellung:aufst 4.79",
+       "z": 4.79,
+       "unterPruefbuch": "gilt"
+      }
+     ]
+    },
+    {
+     "datum": "2026-12-14",
+     "commit": "2acb5f9",
+     "art": "merkmalswahl",
+     "tests": 43,
+     "huerdeDamals": 3.47,
+     "angenommen": []
+    },
+    {
+     "datum": "2026-12-16",
+     "commit": "8683019",
+     "art": "merkmalswahl",
+     "tests": 43,
+     "huerdeDamals": 3.47,
+     "angenommen": []
+    },
+    {
+     "datum": "2026-12-16",
+     "commit": "1a3d21e",
+     "art": "merkmalswahl",
+     "tests": 82,
+     "huerdeDamals": 3.47,
+     "angenommen": [
+      {
+       "entscheidung": "alle:staerke 5.27",
+       "z": 5.27,
+       "unterPruefbuch": "gilt"
+      },
+      {
+       "entscheidung": "mitAufstellung:staerke 4.82",
+       "z": 4.82,
+       "unterPruefbuch": "gilt"
+      },
+      {
+       "entscheidung": "mitAufstellung:aufst 6.2",
+       "z": 6.2,
+       "unterPruefbuch": "gilt"
+      }
+     ]
+    },
+    {
+     "datum": "2026-12-14",
+     "commit": "668669b",
+     "art": "fehlerlogik",
+     "tests": 24,
+     "huerdeDamals": 2.85,
+     "angenommen": []
+    },
+    {
+     "datum": "2026-12-14",
+     "commit": "283d7c0",
+     "art": "fehlerlogik",
+     "tests": 24,
+     "huerdeDamals": 2.82,
+     "angenommen": [
+      {
+       "entscheidung": "kalibrierung-band-abweicht 2.84",
+       "z": 2.84,
+       "unterPruefbuch": "gilt NICHT (z unter 4.01)"
+      }
+     ]
+    },
+    {
+     "datum": "2026-12-15",
+     "commit": "62e3adc",
+     "art": "fehlerlogik",
+     "tests": 24,
+     "huerdeDamals": 2.82,
+     "angenommen": [
+      {
+       "entscheidung": "kalibrierung-band-abweicht 2.84",
+       "z": 2.84,
+       "unterPruefbuch": "gilt NICHT (z unter 4.01)"
+      }
+     ]
+    },
+    {
+     "datum": "2026-12-16",
+     "commit": "8683019",
+     "art": "fehlerlogik",
+     "tests": 24,
+     "huerdeDamals": 2.82,
+     "angenommen": [
+      {
+       "entscheidung": "kalibrierung-band-abweicht 2.93",
+       "z": 2.93,
+       "unterPruefbuch": "gilt NICHT (z unter 4.01)"
+      }
+     ]
+    },
+    {
+     "datum": "2026-12-16",
+     "commit": "1a3d21e",
+     "art": "fehlerlogik",
+     "tests": 25,
+     "huerdeDamals": 2.84,
+     "angenommen": [
+      {
+       "entscheidung": "kalibrierung-band-abweicht 3.52",
+       "z": 3.52,
+       "unterPruefbuch": "gilt NICHT (z unter 4.01)"
+      },
+      {
+       "entscheidung": "kalibrierung-band-abweicht 3",
+       "z": 3,
+       "unterPruefbuch": "gilt NICHT (z unter 4.01)"
+      }
+     ]
+    },
+    {
+     "datum": "2026-12-16",
+     "commit": "1a3d21e",
+     "art": "hypothesen",
+     "tests": 2,
+     "huerdeDamals": null,
+     "angenommen": []
+    },
+    {
+     "datum": "2026-12-16",
+     "commit": "0844b24",
+     "art": "hypothesen",
+     "tests": 3,
+     "huerdeDamals": null,
+     "angenommen": []
+    },
+    {
+     "datum": "2026-12-17",
+     "commit": "10b406a",
+     "art": "hypothesen",
+     "tests": 3,
+     "huerdeDamals": null,
+     "angenommen": []
+    },
+    {
+     "datum": "2026-12-07",
+     "commit": "36a5d97",
+     "art": "aufnahme",
+     "tests": 0,
+     "huerdeDamals": null,
+     "angenommen": []
+    },
+    {
+     "datum": "2026-12-08",
+     "commit": "eda4a00",
+     "art": "aufnahme",
+     "tests": 0,
+     "huerdeDamals": null,
+     "angenommen": []
+    },
+    {
+     "datum": "2026-12-14",
+     "commit": "668669b",
+     "art": "aufnahme",
+     "tests": 2,
+     "huerdeDamals": null,
+     "angenommen": []
+    },
+    {
+     "datum": "2026-12-14",
+     "commit": "283d7c0",
+     "art": "aufnahme",
+     "tests": 2,
+     "huerdeDamals": null,
+     "angenommen": []
+    },
+    {
+     "datum": "2026-12-15",
+     "commit": "62e3adc",
+     "art": "aufnahme",
+     "tests": 2,
+     "huerdeDamals": null,
+     "angenommen": []
+    },
+    {
+     "datum": "2026-12-16",
+     "commit": "8683019",
+     "art": "aufnahme",
+     "tests": 2,
+     "huerdeDamals": null,
+     "angenommen": []
+    },
+    {
+     "datum": "2026-12-16",
+     "commit": "1a3d21e",
+     "art": "aufnahme",
+     "tests": 2,
+     "huerdeDamals": null,
+     "angenommen": []
+    },
+    {
+     "datum": "2026-12-16",
+     "commit": "0844b24",
+     "art": "aufnahme",
+     "tests": 2,
+     "huerdeDamals": null,
+     "angenommen": []
+    },
+    {
+     "datum": "2026-12-17",
+     "commit": "10b406a",
+     "art": "aufnahme",
+     "tests": 2,
+     "huerdeDamals": null,
+     "angenommen": []
+    },
+    {
+     "datum": "2026-12-14",
+     "commit": "668669b",
+     "art": "fremdmischung",
+     "tests": 1,
+     "huerdeDamals": 3.47,
+     "angenommen": []
+    },
+    {
+     "datum": "2026-12-15",
+     "commit": "62e3adc",
+     "art": "fremdmischung",
+     "tests": 1,
+     "huerdeDamals": 3.47,
+     "angenommen": []
+    },
+    {
+     "datum": "2026-11-27",
+     "commit": "d1bb075",
+     "art": "einstellungen",
+     "tests": 1,
+     "huerdeDamals": 3.44,
+     "angenommen": []
+    }
+   ],
+   "gueltigkeit": "nachgetragen: Diese Tests waren beim Rechnen nicht als Teil dieses Budgets geplant. Die Zuordnung stellt ihre statistische Gueltigkeit NICHT her; sie macht nur sichtbar, wie viel Budget sie verbraucht haben. Keine heute geltende Entscheidung stuetzt sich auf Versuch 1."
   },
   {
    "nr": 2,
@@ -38,7 +376,7 @@
    "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
    "tests": 192,
    "alpha": 0.008333333333333333,
-   "alphaJeTest": 0.00004340277777777778,
+   "alphaJeTest": 4.340277777777778e-05,
    "huerde": 3.92,
    "huerdeDamalsBenutzt": "3.92",
    "ergebnis": {
@@ -49,7 +387,34 @@
     ]
    },
    "wiederholt": 0,
-   "nachgetragen": true
+   "nachgetragen": true,
+   "aufschluesselung": [
+    {
+     "datum": "2026-12-18",
+     "commit": "f6cec58",
+     "art": "merkmalswahl",
+     "tests": 82,
+     "huerdeDamals": 3.92,
+     "angenommen": [
+      {
+       "entscheidung": "alle:staerke 5.37",
+       "z": 5.37,
+       "unterPruefbuch": "gilt"
+      },
+      {
+       "entscheidung": "mitAufstellung:staerke 5.11",
+       "z": 5.11,
+       "unterPruefbuch": "gilt"
+      },
+      {
+       "entscheidung": "mitAufstellung:aufst 6.1",
+       "z": 6.1,
+       "unterPruefbuch": "gilt"
+      }
+     ]
+    }
+   ],
+   "gueltigkeit": "vorab geplant: Die Huerde 3,92 (Anteil 0,05/6 je 192 Ideen) stand vor dem Rechnen fest (Fehlerbudget vom 16.12., Betrachtung 2). Der heutige Champion (staerke z 5,37; mit Aufstellung aufst z 6,1) stuetzt sich auf diesen Versuch."
   },
   {
    "nr": 3,
@@ -60,19 +425,63 @@
    "letzte": "",
    "summe": "tageslauf-rest",
    "modellversion": null,
-   "tests": 29,
+   "tests": 28,
    "alpha": 0.004166666666666667,
-   "alphaJeTest": 0.00014367816091954023,
-   "huerde": 3.63,
+   "alphaJeTest": 0.0001488095238095238,
+   "huerde": 3.62,
    "huerdeDamalsBenutzt": "1.96-3.49",
    "ergebnis": {
     "bestanden": [],
     "hinweis": "Fehler-Logik Prozentbaender z 3,52 und 3,0 unter dem Pruefbuch nicht bestaetigt"
    },
    "wiederholt": 0,
-   "nachgetragen": true
+   "nachgetragen": true,
+   "aufschluesselung": [
+    {
+     "datum": "2026-12-18",
+     "commit": "f6cec58",
+     "art": "fehlerlogik",
+     "tests": 25,
+     "huerdeDamals": 2.84,
+     "angenommen": [
+      {
+       "entscheidung": "kalibrierung-band-abweicht 3.52",
+       "z": 3.52,
+       "unterPruefbuch": "gilt NICHT (z unter 3.62)"
+      },
+      {
+       "entscheidung": "kalibrierung-band-abweicht 3",
+       "z": 3,
+       "unterPruefbuch": "gilt NICHT (z unter 3.62)"
+      }
+     ]
+    },
+    {
+     "datum": "2026-12-18",
+     "commit": "f6cec58",
+     "art": "hypothesen",
+     "tests": 1,
+     "huerdeDamals": null,
+     "angenommen": []
+    },
+    {
+     "datum": "2026-12-18",
+     "commit": "f6cec58",
+     "art": "aufnahme",
+     "tests": 2,
+     "huerdeDamals": null,
+     "angenommen": []
+    }
+   ],
+   "gueltigkeit": "nachgetragen: wie Versuch 1 nicht vorab geplant. Alle Tests waren Ablehnungen; die zwei bestaetigten Prozentbaender der Fehler-Logik gelten nicht und werden beim naechsten Lauf mit eigener Pruefbuch-Huerde neu bewertet."
   }
  ],
- "hinweis": "Anfangsstand 18.12.2026: Die Versuche vor dem Pruefbuch sind nachgetragen. Versuch 1 fasst alles vom 14. bis 17.12. zusammen (Merkmalswahl mit 192 Ideen, 8 Hypothesen, 14 Pruefungen aufgenommener Daten, drei Laeufe Fehler-Logik zu je 29 Tests = 301 Tests); damals entschieden mit Huerde 3,47 bis 3,49 (Bonferroni je Lauf). Unter diesem Pruefbuch hat Versuch 1 die Huerde 3,77; keine angenommene Entscheidung lag zwischen 3,47 und 3,77 (angenommen: staerke z 5,27, aufst z 6,2, staerke mit Aufstellung z 4,82), die Entscheidungen gelten also auch hier. Ausnahme: bestaetigte Abweichungen der Fehler-Logik in Prozentbaendern (nur Hinweistexte, keine Tipps) - sie werden beim naechsten Lauf mit der Huerde des Pruefbuchs neu bewertet. Versuch 2 ist die Merkmalswahl des Tageslaufs vom 18.12. (Huerde 3,92 = Anteil von Versuch 2). Versuch 3 fasst die uebrigen Tests dieses Tageslaufs zusammen (1 Hypothese, 2 Wikipedia-Merkmale, 23 Fehler-Logik, 3 Durchgaenge = 29 Tests, Huerde des Pruefbuchs 3,63; alle abgelehnt ausser zwei Prozentbaendern der Fehler-Logik mit z 3,52 und 3,0, die unter dem Pruefbuch NICHT bestaetigt sind).",
- "verbraucht": 0.0375
+ "hinweis": "Anfangsstand 18.12.2026, nachgetragen aus der Git-Geschichte (jede gespeicherte Fassung der Ergebnisdateien = ein Stand mit seinen Tests; ein Lauf mit gleichem Ergebnis ist eine Wiederholung). Versuch 1 fasst alle 825 Einzeltests vom 14.11. bis 17.12. zusammen, Versuch 2 ist die Merkmalswahl vom 18.12. (192 Ideen), Versuch 3 die 28 uebrigen Tests des Tageslaufs vom 18.12. Je Versuch steht in \"aufschluesselung\", welcher Lauf wie viele Tests hatte und welche damals angenommene Entscheidung unter dem Pruefbuch gilt. Drei Positionen, weil das Budget je Versuch vergeben wird, nicht je Einzeltest: die Einzeltests teilen sich den Anteil ihres Versuchs. Gueltigkeit: siehe Feld \"gueltigkeit\" je Versuch. Nachgetragene Versuche verbrauchen Budget, werden aber nicht als gueltige Tests gezaehlt.",
+ "verbraucht": 0.0375,
+ "nichtGezaehlt": {
+  "fehleranalyseDiagnose": 5193,
+  "grund": "Die Fehleranalyse (luecken.json) prueft Lage-Zellen nur als Suche nach Auffaelligkeiten; aus ihr folgt keine Entscheidung ueber Tipps. Was daraus entsteht (Hypothesen), wird als eigener Test gezaehlt. Wuerde man die 5193 Diagnose-Tests in Versuch 1 mitzaehlen, laege dessen Huerde bei 4.46; alle heute geltenden Entscheidungen (kleinstes z 4,79) laegen weiter darueber.",
+  "versiegelteSpiele": "Blicke auf versiegelte Spiele (versiegelt.json) sind Messungen auf getrennten Daten und gehoeren nicht zu diesem Budget fuer die freien Spiele.",
+  "markt": "Mischgewicht Core/Markt und Uneinigkeit: feste Regel bzw. Beschreibung ohne Signifikanztest."
+ }
 }

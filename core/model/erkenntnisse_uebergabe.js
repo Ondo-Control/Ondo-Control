@@ -9,7 +9,8 @@
 var fs=require('fs'), path=require('path');
 var PB=require('./pruefbuch.js');
 function uebergeben(lv, buch, heute){
-  var aktiv=(lv.erkenntnisse||[]).filter(function(e){ return !e.verworfen; }), uebernommen=[], huerde=null, versuch=null;
+  /* In die Tipps gehen nur Erkenntnisse ueber Lagen. Aufgenommene Quellen (Art 'quelle') stehen der Merkmalswahl der Produktion ohnehin zur Wahl. */
+  var aktiv=(lv.erkenntnisse||[]).filter(function(e){ return !e.verworfen && (e.art||'lage')!=='quelle'; }), uebernommen=[], huerde=null, versuch=null;
   if(aktiv.length){
     var fp={ n:(lv.gesamt&&lv.gesamt.spiele)||0, letzte:(lv.zyklen&&lv.zyklen.length?lv.zyklen[lv.zyklen.length-1].bis:''), summe:hash(JSON.stringify(aktiv.map(function(e){ return [e.def.id, e.letzterBeleg]; }))) };
     var an=PB.anmelden(buch, 'uebernahme-erkenntnisse', fp, lv.modellversion||'', aktiv.length);
@@ -19,7 +20,7 @@ function uebergeben(lv, buch, heute){
   }
   return { schema:1, stand:heute, quelle:'lernverlauf.json (Modellversion '+(lv.modellversion||'?')+')', pruefbuchVersuch:versuch, huerde:huerde,
     hinweis:'Selbst gefundene, bestaetigte Erkenntnisse. In die Tipps gehen nur die uebernommenen (echtes Pruefbuch).', aktiv:uebernommen,
-    nichtUebernommen:aktiv.filter(function(e){ return uebernommen.indexOf(e)<0; }), verworfen:(lv.erkenntnisse||[]).filter(function(e){ return e.verworfen; }) };
+    nichtUebernommen:aktiv.filter(function(e){ return uebernommen.indexOf(e)<0; }), verworfen:(lv.erkenntnisse||[]).filter(function(e){ return e.verworfen; }), quellen:(lv.erkenntnisse||[]).filter(function(e){ return e.art==='quelle'; }) };
 }
 function hash(t){ var h=2166136261; for(var i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return ('0000000'+h.toString(16)).slice(-8); }
 module.exports={ uebergeben:uebergeben };

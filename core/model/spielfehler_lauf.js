@@ -42,7 +42,7 @@ if(extra.length>=600){
   var flb=FL.bewerten(extra, aJe), flk=FL.korrekturRunden(extra, LLx.zFuer(aJe));
   LH.alle(g).forEach(function(l){ var art=/^auto:/.test(l.schluessel)?l.schluessel.slice(5):null, a=art&&flb.arten[art]; if(!a) return;
     var st=a.tests.slice().sort(function(x,y){ return Math.abs(y.z)-Math.abs(x.z); })[0];
-    LH.aendernInhalt(g, l.nr, { beleg:Object.assign({}, l.beleg, { geprueft:st.n, z:st.z, differenz:st.echt!==null&&st.behauptet!==null?Math.round((st.echt-st.behauptet)*1000)/1000:null, urteil:a.bestaetigt?'gilt':'nicht bestaetigt', anPruefspielen:flb.spiele, stand:heute }), status:a.bestaetigt?'gilt':(l.status==='gilt'?'gilt':'kandidat') }); });
+    LH.aendernInhalt(g, l.nr, { beleg:Object.assign({}, l.beleg, { geprueft:st.n, z:st.z, differenz:st.echt!==null&&st.behauptet!==null?Math.round((st.echt-st.behauptet)*1000)/1000:null, urteil:a.bestaetigt?'gilt':'nicht bestaetigt', anPruefspielen:flb.spiele, stand:heute }), status:a.bestaetigt?'gilt':'kandidat' }); });   /* automatische Lehre folgt der aktuellen Bewertung im Pruefbuch: nicht mehr bestaetigt = zurueck auf Kandidat (vorher blieb einmal 'gilt' fuer immer) */
   var SCx=require('../data/schema.js'), ligaName=function(id){ var l=(SCx.LIGEN||[]).filter(function(x){ return x.id===id; })[0]; return l?l.name:id; };
   var karte=FL.fehlerkarte(extra, 40, ligaName), auff=karte?karte.gruppen.filter(function(x){ return x.auffaellig; }):[];
   var DGx=require('./durchgaenge.js'), dg=DGx.laufen(extra, { alpha:aJe*nDg });

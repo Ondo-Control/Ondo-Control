@@ -46,6 +46,7 @@ jobs:
           node tests/t105_produktion_training.js
           node tests/t106_versiegelung_lernkreis.js
           node tests/t108_pruefbuch.js
+          node tests/t109_quellensuche.js
       - name: Zwischenspeicher der Lernstaende laden
         uses: actions/cache/restore@v4
         with:
