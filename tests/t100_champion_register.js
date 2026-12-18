@@ -21,7 +21,10 @@ u.pruef('erster Tag: 3 Eintraege (2 Gruppen, 1 Championentscheidung), alle abgel
 var r2=EX.ergaenzen(r1.register, EX.ausLagen(lagen), '2026-12-16');
 u.pruef('Gegenprobe: gleiche Ergebnisse am naechsten Tag werden nicht doppelt eingetragen, sondern als Wiederholung gezaehlt', r2.neu===0 && r2.wiederholt===3 && r2.register.eintraege.length===3 && r2.register.eintraege[0].wiederholt===1 && r2.register.eintraege[0].erstAm==='2026-12-15' && r2.register.eintraege[0].zuletzt==='2026-12-16');
 lagen.mengen[0].versuche[0].z=3.6; lagen.mengen[0].versuche[0].besteHuerde=true;
+var r2b=EX.ergaenzen(JSON.parse(JSON.stringify(r2.register)), EX.ausLagen(lagen), '2026-12-17');
+u.pruef('Schluessel ohne Ergebnis (18.12.): gleiche Daten und gleiches Verfahren mit anderem Ergebnis = Wiederholung mit vermerkter Abweichung, kein neuer Versuch', r2b.neu===0 && r2b.register.eintraege[0].abweichungen && r2b.register.eintraege[0].abweichungen[0].z===3.6 && r2b.register.eintraege[0].z===3.06);
+lagen.fingerabdruck={ n:70000, summe:'abcd1234' }; lagen.modellversion='mv2';
 var r3=EX.ergaenzen(r2.register, EX.ausLagen(lagen), '2026-12-17');
-u.pruef('ein neues Ergebnis wird angehaengt, das alte bleibt unveraendert stehen', r3.neu===1 && r3.register.eintraege.length===4 && r3.register.eintraege[0].z===3.06 && r3.register.eintraege[0].entscheidung==='abgelehnt' && r3.register.eintraege[3].entscheidung==='angenommen');
+u.pruef('neuer Datenbestand/Modellversion: neuer Eintrag, das alte bleibt unveraendert stehen', r3.neu===3 && r3.register.eintraege.length===6 && r3.register.eintraege[0].z===3.06 && r3.register.eintraege[0].entscheidung==='abgelehnt' && r3.register.eintraege[3].entscheidung==='angenommen' && r3.register.eintraege[3].daten==='70000-abcd1234');
 u.pruef('Eintraege tragen Nummer, erstes Datum und Fenster-Angabe wo vorhanden', r3.register.eintraege.every(function(x,i){ return x.nr===i+1 && x.erstAm; }) && r3.register.eintraege[0].pruefart==='walk-forward');
 process.exit(u.bilanz()?1:0);

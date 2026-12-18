@@ -30,7 +30,7 @@ function prognose(opt){
   /* Produktionspfad: taeglich neu trainierte Gewichte der Menge 'alle' (Kalibrierung); ohne Datei bleibt L0 */
   var pa=opt.produktion && (opt.produktion.mengen||[]).filter(function(m){ return m.menge==='alle' && m.namen && m.gewichte; })[0];
   var nlProd=pa&&pa.nichtlinear?pa.nichtlinear:null;
-  if(pa){ lsOhne={ namen:pa.namen, standardisierung:pa.standardisierung, gewichte:pa.gewichte }; lagenStand='Produktion alle '+pa.pruefsumme+' ('+pa.trainingsspiele+' Spiele bis '+pa.bis+')'+(pa.merkmalsgewinn?'':', kein Merkmalsgewinn'); }
+  if(pa){ lsOhne={ namen:pa.namen, standardisierung:pa.standardisierung, gewichte:pa.gewichte }; lagenStand='Produktion alle '+pa.pruefsumme+' ('+pa.trainingsspiele+' Spiele bis '+pa.bis+')'+(pa.merkmalsgewinn?', Merkmalsgewinn':', kein Merkmalsgewinn')+(pa.erkenntnisse&&pa.erkenntnisse.length?', '+pa.erkenntnisse.length+' gespeicherte Erkenntnis(se)':''); }
   /* 1. Kandidaten sammeln (Spielplan ohne Ergebnis im Fenster) */
   var kand=[];
   schema.LIGEN.forEach(function(l){
@@ -51,6 +51,7 @@ function prognose(opt){
     var eintrag={ liga:l.id, ligaName:l.name, datum:r.datum, heim:r.heim, gast:r.gast, schluessel:{ heim:hk, gast:gk } };
     if(!v.ok){ eintrag.prognose=null; eintrag.grund=v.grund; eintrag.position={ empfehlung:'keine Wette', grund:'keine Prognose moeglich' }; ohne++; spiele.push(eintrag); return; }
     var x=zk&&zk[i]?zk[i].x:LA.GRUNDVORHERSAGE.merkmale(v.p);
+    if(pa && pa.erkenntnisse && pa.erkenntnisse.length){ x=Object.assign({}, x); var ERKx=require('./erkenntnisse.js'); pa.erkenntnisse.forEach(function(d){ x[d.name]=ERKx.indikator(d, { x:x, r:{ datum:r.datum, liga:l.id, saison:c.saison } }); }); }   /* gespeicherte Erkenntnisse anwenden */
     var q=LA.vorhersageMitFallback(lsMit, lsOhne, x, {});      /* keine Aufstellung vorhanden -> Rueckfall */
     if(nlEingesetzt && /Rueckfall/.test(q.quelle)) q={ p:NLM.vorhersageNetz(nlProd, x), quelle:q.quelle+' (nichtlineares Netz)' };
     var erw=opt.aufgenommen?require('./aufnahme.js').vorhersageErweitert(opt.aufgenommen, x, hk, gk, r.datum):null;

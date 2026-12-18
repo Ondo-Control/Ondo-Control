@@ -1,6 +1,6 @@
 {
- "schema": 1,
- "hinweis": "Produktionspfad, aendert versiegelt.json nicht; Qualitaet nur am Vorab-Archiv gemessen.",
+ "schema": 2,
+ "hinweis": "Produktionspfad: trainiert nur mit Spielen vor dem Stichtag (versiegelt.json); merkmalsgewinn nur bei Wirkung im Modell; Qualitaet an neuen Spielen nur am Vorab-Archiv.",
  "mengen": [
   {
    "nichtlinear": null,
@@ -8,12 +8,24 @@
    "gruppen": [
     "staerke"
    ],
-   "trainingsspiele": 69266,
-   "bis": "2026-12-14",
-   "pruefsumme": "0e4d8ebc",
-   "runde": 0,
+   "trainingsspiele": 64897,
+   "bis": "2026-05-24",
+   "stichtag": "2026-08-01",
+   "pruefsumme": "7f76686f",
+   "runde": 400,
+   "wirkung": {
+    "gewinn": true,
+    "groesstesGewicht": 0.1219,
+    "stoppOhne": 1.00354,
+    "stoppMit": 1.00218,
+    "vorsprungStopp": 0.00136,
+    "rundeMit": 400,
+    "rundeOhne": 366,
+    "grund": null
+   },
+   "erkenntnisse": [],
    "merkmalsgewinn": true,
-   "hinweis": "Gruppen aus dem Messpfad uebernommen, Gewichte neu trainiert",
+   "hinweis": "Gruppen gewaehlt und im Modell wirksam (Stoppblock besser als ohne Gruppe; kein unabhaengiger Nachweis)",
    "namen": [
     "lnH",
     "lnD",
@@ -22,22 +34,22 @@
    ],
    "gewichte": [
     [
-     1,
-     0,
-     0,
-     0
+     0.71145,
+     0.17652,
+     0.01816,
+     0.12087
     ],
     [
-     0,
-     1,
-     0,
-     0
+     0.1276,
+     0.77484,
+     0.10998,
+     0.00103
     ],
     [
-     0,
-     0,
-     1,
-     0
+     0.16095,
+     0.04864,
+     0.87186,
+     -0.1219
     ]
    ],
    "standardisierung": {
@@ -45,13 +57,13 @@
      "lnH": 0,
      "lnD": 0,
      "lnA": 0,
-     "dElo": 0.14992419326073514
+     "dElo": 0.1498894679102459
     },
     "streuung": {
      "lnH": 1,
      "lnD": 1,
      "lnA": 1,
-     "dElo": 0.30874799985655754
+     "dElo": 0.305015143299656
     }
    }
   },
@@ -61,12 +73,24 @@
    "gruppen": [
     "aufst"
    ],
-   "trainingsspiele": 25564,
-   "bis": "2026-12-14",
-   "pruefsumme": "b09ec233",
-   "runde": 50,
+   "trainingsspiele": 25103,
+   "bis": "2026-05-24",
+   "stichtag": "2026-08-01",
+   "pruefsumme": "b148363f",
+   "runde": 262,
+   "wirkung": {
+    "gewinn": true,
+    "groesstesGewicht": 0.16166,
+    "stoppOhne": 0.9888,
+    "stoppMit": 0.9834,
+    "vorsprungStopp": 0.0054,
+    "rundeMit": 262,
+    "rundeOhne": 0,
+    "grund": null
+   },
+   "erkenntnisse": [],
    "merkmalsgewinn": true,
-   "hinweis": "Gruppen aus dem Messpfad uebernommen, Gewichte neu trainiert",
+   "hinweis": "Gruppen gewaehlt und im Modell wirksam (Stoppblock besser als ohne Gruppe; kein unabhaengiger Nachweis)",
    "namen": [
     "lnH",
     "lnD",
@@ -77,28 +101,28 @@
    ],
    "gewichte": [
     [
-     0.7669,
-     0.02799,
+     0.68118,
      0.13254,
-     0.13494,
-     0.1198,
-     -0.05534
+     0.07945,
+     0.15957,
+     0.11062,
+     -0.05116
     ],
     [
-     0.03773,
-     0.91277,
-     0.02179,
-     0.00366,
-     0.00223,
-     -0.0184
+     0.13043,
+     0.75997,
+     0.12598,
+     0.00208,
+     0.00897,
+     -0.0179
     ],
     [
-     0.19537,
-     0.05924,
-     0.84567,
-     -0.13861,
-     -0.12204,
-     0.07373
+     0.1884,
+     0.10749,
+     0.79457,
+     -0.16166,
+     -0.11959,
+     0.06906
     ]
    ],
    "standardisierung": {
@@ -106,17 +130,17 @@
      "lnH": 0,
      "lnD": 0,
      "lnA": 0,
-     "dLnStart": 0.01070053912081837,
-     "dLnBest": 0.00003661413694590264,
-     "dFehlt": -0.007395516542254177
+     "dLnStart": 0.010176437212791916,
+     "dLnBest": -0.0003479227234361818,
+     "dFehlt": -0.007279850886242155
     },
     "streuung": {
      "lnH": 1,
      "lnD": 1,
      "lnA": 1,
-     "dLnStart": 1.18942962776098,
-     "dLnBest": 1.166972349699412,
-     "dFehlt": 0.15895371911202602
+     "dLnStart": 1.1878753626933687,
+     "dLnBest": 1.1649402673605191,
+     "dFehlt": 0.15887459920080005
     }
    }
   }
@@ -331,6 +355,20 @@
    "trainingsspiele": 25564,
    "zuwachs": 0,
    "pruefsumme": "6d5e6a08"
+  },
+  {
+   "menge": "alle",
+   "bis": "2026-05-24",
+   "trainingsspiele": 67649,
+   "zuwachs": -1617,
+   "pruefsumme": "4b729132"
+  },
+  {
+   "menge": "mitAufstellung",
+   "bis": "2026-05-24",
+   "trainingsspiele": 25564,
+   "zuwachs": 0,
+   "pruefsumme": "ea058370"
   }
  ]
 }

@@ -17,7 +17,7 @@
    Aufruf: node core/model/lernverlauf.js [--ab 2017] [--bis 2025] [--ohne-hypothesen]   (rechnet lange; schreibt generated/lernverlauf.json)
    =================================================================================== */
 var fs=require('fs'), path=require('path');
-var LA=require('./lagen.js'), LL=require('./lagen_lauf.js'), FA=require('./fehleranalyse.js'), HY=require('./hypothesen.js'), HL=require('./hypothesen_lauf.js'), EX=require('./experimente.js');
+var LA=require('./lagen.js'), LL=require('./lagen_lauf.js'), FA=require('./fehleranalyse.js'), HY=require('./hypothesen.js'), HL=require('./hypothesen_lauf.js'), EX=require('./experimente.js'), ERK=require('./erkenntnisse.js');
 var FM=LA.FACHMODUL;
 
 function jahrPlus(datum, n){ return (Number(datum.slice(0,4))+n)+datum.slice(4); }
@@ -41,46 +41,68 @@ function mitRollen(pool, stichtag){
   return pool.map(function(z){ return Object.assign({}, z, { r:Object.assign({}, z.r, { rolle:z.r.datum<grenze?'lernen':'pruefen' }) }); });
 }
 
-/* Ein Zyklus. zeilen: alle freien Faelle (nie versiegelte). zustand: { champion, register } wird fortgeschrieben. */
+/* Ein Zyklus. zeilen: alle freien Faelle (nie versiegelte). zustand: { champion, register, erkenntnisse, nBestaetigung } wird fortgeschrieben.
+   Kreislauf je Zyklus (Ondo 18.12.2026): gespeicherte Erkenntnisse anwenden -> tippen -> Wirkung jeder Erkenntnis kontrollieren -> aus den Fehlern
+   neue Hypothesen bilden -> ueber Zeitfenster pruefen -> bestandene an den Folgemonaten bestaetigen (Mehrfachtest-Korrektur) -> speichern. */
 function zyklus(zeilen, stichtag, opt, zustand, uhr){
-  var t0=uhr(), ende=jahrPlus(stichtag,1), FMx=opt.fachmodul||FM, gruppen=opt.gruppen||FMx.gruppen, training=opt.training||LL.TRAINING;
-  var pool=zeilen.filter(function(z){ return z.r.datum<stichtag; }), zukunft=zeilen.filter(function(z){ return z.r.datum>=stichtag && z.r.datum<ende; });
+  var t0=uhr(), ende=jahrPlus(stichtag,1), FMx=opt.fachmodul||FM, gruppen=opt.gruppen||FMx.gruppen;
+  var training=Object.assign({}, opt.training||LL.TRAINING, opt.cache?{ cache:opt.cache, modellstand:LL.MODELLSTAND }:{});
+  var erk=(zustand.erkenntnisse||[]).filter(function(e){ return !e.verworfen; }), defs=erk.map(function(e){ return e.def; });
+  var M0=(opt.fachmodul&&opt.fachmodul.merkmale)?opt.fachmodul.merkmale:LA.MERKMALE, ME=ERK.merkmale(M0, defs), trE=Object.assign({ merkmale:ME }, training);
+  var roh=zeilen.filter(function(z){ return z.r.datum<ende; }), alleM=ERK.markieren(roh, defs, FMx);
+  var pool=alleM.filter(function(z){ return z.r.datum<stichtag; }), zukunft=alleM.filter(function(z){ return z.r.datum>=stichtag && z.r.datum<ende; });
   LL.sperre([pool], stichtag);
   if(pool.length<1000 || zukunft.length<300) return null;
   var rp=mitRollen(pool, stichtag), lernenA=rp.filter(function(z){ return z.r.rolle==='lernen'; }), pruefenA=rp.filter(function(z){ return z.r.rolle==='pruefen'; });
-  var sp=LL.teile(pool), ohneHyp=!!opt.ohneHypothesen;
+  var sp=LL.teile(pool), ohneHyp=!!opt.ohneHypothesen, eNamen=defs.map(function(d){ return d.name; });
   var l0=FMx.startLernstand(), kal=LA.trainieren(sp.training, sp.stopp, [], training);
   var alt=LL.waehle('alle', lernenA, pruefenA, gruppen, training, null, null, stichtag);
   var folgen=LL.folgenBauen(rp, stichtag), neuR=LL.waehle('alle', lernenA, pruefenA, gruppen, training, folgen, zustand.champion, stichtag);
   zustand.champion=neuR.champion.champion;
-  var mAlt=LA.trainieren(sp.training, sp.stopp, alt.gewaehlt, training), mNeu=LA.trainieren(sp.training, sp.stopp, neuR.gewaehlt, training);
-  var staende={ roh:l0, kalibriert:kal, alt:mAlt, neu:mNeu }, verluste={}, kal2={};
+  var mAlt=LA.trainieren(sp.training, sp.stopp, alt.gewaehlt, training), mNeuOhne=LA.trainieren(sp.training, sp.stopp, neuR.gewaehlt, training);
+  var mNeu=eNamen.length?LA.trainieren(sp.training, sp.stopp, neuR.gewaehlt.concat(eNamen), trE):mNeuOhne;
+  var staende={ roh:l0, kalibriert:kal, alt:mAlt, neu:mNeu, neuOhneErkenntnisse:mNeuOhne }, verluste={}, kal2={};
   Object.keys(staende).forEach(function(k){ verluste[k]=LA.verlusteAuf(staende[k], zukunft); kal2[k]=kalibrierung(staende[k], zukunft); });
   function vgl(a,b){ var v=LA.vergleich(zukunft, verluste[a], verluste[b]); return { vorsprung:runden(v.differenz,5), standardfehler:runden(v.standardfehler,5), z:runden(v.standardfehler>0?v.differenz/v.standardfehler:0,2) }; }
   var rec={ stichtag:stichtag, bis:ende, spieleBekannt:pool.length, spieleZukunft:zukunft.length,
-    verlust:{ roh:runden(mittel(verluste.roh)), kalibriert:runden(mittel(verluste.kalibriert)), alt:runden(mittel(verluste.alt)), neu:runden(mittel(verluste.neu)) },
+    verlust:{ roh:runden(mittel(verluste.roh)), kalibriert:runden(mittel(verluste.kalibriert)), alt:runden(mittel(verluste.alt)), neu:runden(mittel(verluste.neu)), neuOhneErkenntnisse:runden(mittel(verluste.neuOhneErkenntnisse)) },
     kalibrierung:kal2,
-    gewaehlt:{ alt:alt.gewaehlt.slice(), neu:neuR.gewaehlt.slice(), champion:neuR.champion.aktion },
-    vergleiche:{ neuGegenRoh:vgl('roh','neu'), neuGegenKalibriert:vgl('kalibriert','neu'), neuGegenAlt:vgl('alt','neu'), altGegenKalibriert:vgl('kalibriert','alt'), kalibriertGegenRoh:vgl('roh','kalibriert') } };
-  /* Hypothesen aus den eigenen Fehlern: gebildet an den zwoelf Monaten vor dem Stichtag, bestaetigt an den zwoelf Monaten danach */
+    gewaehlt:{ alt:alt.gewaehlt.slice(), neu:neuR.gewaehlt.slice(), champion:neuR.champion.aktion, erkenntnisseAngewandt:erk.map(function(e){ return e.def.id; }) },
+    vergleiche:{ neuGegenRoh:vgl('roh','neu'), neuGegenKalibriert:vgl('kalibriert','neu'), neuGegenAlt:vgl('alt','neu'), altGegenKalibriert:vgl('kalibriert','alt'), kalibriertGegenRoh:vgl('roh','kalibriert'), erkenntnisseBeitrag:vgl('neuOhneErkenntnisse','neu') } };
+  /* Wirkung jeder angewandten Erkenntnis an den nie gesehenen zwoelf Monaten: mit allen gegen ohne diese eine */
+  rec.wirkungErkenntnisse=erk.map(function(e){
+    var ohneE=eNamen.filter(function(n){ return n!==e.def.name; }), mO=LA.trainieren(sp.training, sp.stopp, neuR.gewaehlt.concat(ohneE), trE);
+    var v=LA.vergleich(zukunft, LA.verlusteAuf(mO, zukunft), verluste.neu), z=v.standardfehler>0?v.differenz/v.standardfehler:0, schaden=z<=ERK.Z_SCHADEN;
+    e.kontrollen=(e.kontrollen||[]).concat([{ stichtag:stichtag, vorsprung:runden(v.differenz,5), z:runden(z,2) }]);
+    if(schaden){ e.verworfen=stichtag; }
+    return { erkenntnis:e.def.id, vorsprung:runden(v.differenz,5), z:runden(z,2), entscheidung:schaden?'verworfen (schadet einseitig signifikant)':'bleibt' };
+  });
+  /* Hypothesen aus den eigenen Fehlern: gebildet an den zwoelf Monaten vor dem Stichtag, geprueft ueber Zeitfenster davor, bestaetigt an den zwoelf Monaten danach */
   if(!ohneHyp){
-    var spA=LL.teile(lernenA), mVor=LA.trainieren(spA.training, spA.stopp, neuR.gewaehlt, training), luecken=FA.analysieren(pruefenA, mVor, { fachmodul:FMx }), ctx={ zeilen:rp, basis:neuR.gewaehlt.slice(), stichtag:stichtag };
+    var basis=neuR.gewaehlt.concat(eNamen), spA=LL.teile(lernenA), mVor=LA.trainieren(spA.training, spA.stopp, basis, trE), luecken=FA.analysieren(pruefenA, mVor, { fachmodul:FMx });
+    var ctx={ zeilen:rp, basis:basis, stichtag:stichtag, merkmale:ME };
     var h=HL.lauf(ctx, luecken, zustand.register, stichtag, training);
     zustand.register=EX.ergaenzen(zustand.register, h.eintraege, stichtag).register;
+    var dims=FA.dimsBauen(pruefenA.map(function(z){ return { z:z }; }), 5, FMx);
     rec.hypothesen=h.ergebnisse.map(function(e){
-      var o={ hypothese:e.h.id, grund:e.grund||null };
-      if(e.r){
-        o.z=e.r.z; o.huerde=e.r.huerde; o.stabil=e.r.stabil; o.entscheidung=e.eintrag.entscheidung;
-        /* Bestaetigung an den Folgemonaten (waren beim Bilden und Pruefen unbekannt): Merkmal mit, Merkmal ohne, einseitig, EIN Test je Hypothese */
-        var dims=FA.dimsBauen(rp.filter(function(z){ return z.r.rolle==='pruefen'; }).map(function(z){ return { z:z }; }), 5, FMx);
-        var mitP=HY.markieren(pool, e.h, dims), mitZ=HY.markieren(zukunft, e.h, dims);
-        if(mitP && mitZ){
-          var M=Object.assign({}, LA.MERKMALE); if(opt.fachmodul&&opt.fachmodul.merkmale) M=Object.assign({}, opt.fachmodul.merkmale); M[e.h.name]=[e.h.name];
-          var o2=Object.assign({ merkmale:M }, training), spp=LL.teile(mitP);
-          var a=LA.trainieren(spp.training, spp.stopp, neuR.gewaehlt, o2), b=LA.trainieren(spp.training, spp.stopp, neuR.gewaehlt.concat([e.h.name]), o2);
-          var v=LA.vergleich(mitZ, LA.verlusteAuf(a, mitZ), LA.verlusteAuf(b, mitZ)), z=v.standardfehler>0?v.differenz/v.standardfehler:0;
-          o.bestaetigung={ spiele:v.n, vorsprung:runden(v.differenz,5), z:runden(z,2), bestaetigt:z>=1.645 && v.differenz>0 };
-        }
+      var o={ hypothese:e.h.id, grund:e.grund||null, zBeobachtet:e.h.zBeobachtet };
+      if(!e.r) return o;
+      o.z=e.r.z; o.huerde=e.r.huerde; o.stabil=e.r.stabil; o.entscheidung=e.eintrag.entscheidung;
+      var mitP=HY.markieren(pool, e.h, dims), mitZ=HY.markieren(zukunft, e.h, dims);
+      if(!mitP || !mitZ) return o;
+      var M2=Object.assign({}, ME); M2[e.h.name]=[e.h.name];
+      var o2=Object.assign({}, training, { merkmale:M2 }), spp=LL.teile(mitP);
+      var a=LA.trainieren(spp.training, spp.stopp, basis, o2), b=LA.trainieren(spp.training, spp.stopp, basis.concat([e.h.name]), o2);
+      var v=LA.vergleich(mitZ, LA.verlusteAuf(a, mitZ), LA.verlusteAuf(b, mitZ)), z=v.standardfehler>0?v.differenz/v.standardfehler:0;
+      if(e.r.besteHuerde){
+        /* Bestaetigung (entscheidend): nur fuer bestandene Hypothesen, laufend nummeriert, Alpha 0,05/(k(k+1)) einseitig */
+        var k=(zustand.nBestaetigung||0)+1; zustand.nBestaetigung=k;
+        var zk=LL.zFuer(ERK.alphaBestaetigung(k)), ok=z>=zk && v.differenz>0;
+        o.bestaetigung={ nr:k, spiele:v.n, vorsprung:runden(v.differenz,5), z:runden(z,2), huerde:runden(zk,2), bestaetigt:ok };
+        if(ok){ var def=ERK.definition(e.h, dims); if(def){ (zustand.erkenntnisse=zustand.erkenntnisse||[]).push({ def:def, angenommen:stichtag, pruefung:{ z:e.r.z, huerde:e.r.huerde }, bestaetigung:o.bestaetigung }); o.gespeichert=true; } }
+      } else {
+        /* nur Beobachtung (keine Entscheidung): wie haette sich die abgelehnte Hypothese an den Folgemonaten gezeigt */
+        o.beobachtungFolgemonate={ spiele:v.n, vorsprung:runden(v.differenz,5), z:runden(z,2), nominalUeber1645:z>=1.645 && v.differenz>0 };
       }
       return o;
     });
@@ -93,10 +115,10 @@ function zyklus(zeilen, stichtag, opt, zustand, uhr){
 /* Alle Zyklen. stichtage: ['2016-07-01', ...]. opt: { gruppen, training, fachmodul, ohneHypothesen }. uhr: Funktion, die Millisekunden liefert. */
 function verlauf(zeilen, stichtage, opt, uhr){
   opt=opt||{}; uhr=uhr||Date.now;
-  var zustand={ champion:null, register:null }, zyk=[];
+  var zustand={ champion:null, register:null, erkenntnisse:[], nBestaetigung:0 }, zyk=[];
   stichtage.forEach(function(s){ var z=zyklus(zeilen, s, opt, zustand, uhr); if(z) zyk.push(z); });
   /* Gesamtvergleich: alle Zukunftsmonate aller Zyklen hintereinander, gepaart, Standardfehler nach Spieltag */
-  var alle=[], v={ roh:[], kalibriert:[], alt:[], neu:[] };
+  var alle=[], v={ roh:[], kalibriert:[], alt:[], neu:[], neuOhneErkenntnisse:[] };
   zyk.forEach(function(z){ z._zukunft.forEach(function(r){ alle.push(r); }); Object.keys(v).forEach(function(k){ z._verluste[k].forEach(function(x){ v[k].push(x); }); }); });
   function gesamt(a,b){ if(!alle.length) return null; var r=LA.vergleich(alle, v[a], v[b]); return { vorsprung:runden(r.differenz,5), standardfehler:runden(r.standardfehler,5), z:runden(r.standardfehler>0?r.differenz/r.standardfehler:0,2), spiele:r.n }; }
   var folge=zyk.map(function(z){ return z.vergleiche.neuGegenKalibriert.vorsprung; });
@@ -104,12 +126,18 @@ function verlauf(zeilen, stichtage, opt, uhr){
   var hyp=[]; zyk.forEach(function(z){ (z.hypothesen||[]).forEach(function(h){ hyp.push(h); }); });
   var geprueft=hyp.filter(function(h){ return h.entscheidung; }), angenommen=geprueft.filter(function(h){ return h.entscheidung==='angenommen'; });
   var bestaetigt=hyp.filter(function(h){ return h.bestaetigung && h.bestaetigung.bestaetigt; });
+  /* Beobachtungen abgelehnter Hypothesen an den Folgemonaten: wie viele kaemen ueber 1,645, und wie viele nach Bonferroni ueber alle Beobachtungen */
+  var beob=hyp.filter(function(h){ return h.beobachtungFolgemonate; }), zBonf=beob.length?LL.zFuer(0.05/beob.length):null;
   var out={ schema:1, zyklen:zyk.map(function(z){ var c=Object.assign({}, z); delete c._verluste; delete c._zukunft; return c; }),
     gesamt:{ zyklen:zyk.length, spiele:alle.length,
-      neuGegenRoh:gesamt('roh','neu'), neuGegenKalibriert:gesamt('kalibriert','neu'), neuGegenAlt:gesamt('alt','neu'), altGegenKalibriert:gesamt('kalibriert','alt'), kalibriertGegenRoh:gesamt('roh','kalibriert'),
+      neuGegenRoh:gesamt('roh','neu'), neuGegenKalibriert:gesamt('kalibriert','neu'), neuGegenAlt:gesamt('alt','neu'), altGegenKalibriert:gesamt('kalibriert','alt'), kalibriertGegenRoh:gesamt('roh','kalibriert'), erkenntnisseBeitrag:gesamt('neuOhneErkenntnisse','neu'),
       steigungVorsprungJeZyklus:steigung, rechenzeitSekunden:zyk.reduce(function(s,z){ return s+z.rechenzeitSekunden; },0) },
-    hypothesen:{ gebildet:hyp.length, geprueft:geprueft.length, besteht:angenommen.length, bestaetigtAnFolgemonaten:bestaetigt.length,
-      registerEintraege:zustand.register?zustand.register.eintraege.length:0 } };
+    hypothesen:{ gebildet:hyp.length, geprueft:geprueft.length, besteht:angenommen.length, bestaetigungen:zustand.nBestaetigung, bestaetigtAnFolgemonaten:bestaetigt.length,
+      beobachtungenAbgelehnter:beob.length, davonNominalUeber1645:beob.filter(function(h){ return h.beobachtungFolgemonate.nominalUeber1645; }).length,
+      davonUeberBonferroni:zBonf===null?0:beob.filter(function(h){ return h.beobachtungFolgemonate.z>=zBonf; }).length, bonferroniHuerde:zBonf===null?null:runden(zBonf,2),
+      registerEintraege:zustand.register?zustand.register.eintraege.length:0 },
+    erkenntnisse:(zustand.erkenntnisse||[]).map(function(e){ return { def:e.def, angenommen:e.angenommen, pruefung:e.pruefung, bestaetigung:e.bestaetigung, kontrollen:e.kontrollen||[], verworfen:e.verworfen||null }; }),
+    zwischenspeicher:opt.cache?opt.cache.stand():null };
   return out;
 }
 function stichtageVon(ab, bis){ var a=[]; for(var j=ab;j<=bis;j++) a.push(j+'-07-01'); return a; }
@@ -119,7 +147,10 @@ function text(o){
   function s(k){ var x=g[k]; return x?(x.vorsprung>=0?'+':'')+x.vorsprung+' (Standardfehler '+x.standardfehler+', z '+x.z+')':'-'; }
   t.push(g.zyklen+' Zyklen, '+g.spiele+' Spiele, jeweils zwoelf Monate nach dem Stichtag des Zyklus getippt, ohne sie zu kennen. Zahlen sind Verlust je Spiel (kleiner ist besser); Vorsprung positiv = der zweite Stand ist besser.');
   t.push('Neuer Core gegen das rohe alte Modell: '+s('neuGegenRoh')+'. Neuer Core gegen dasselbe Modell nur kalibriert: '+s('neuGegenKalibriert')+'. Neue Regel gegen alte Regel: '+s('neuGegenAlt')+'.');
-  t.push('Hypothesen aus eigenen Fehlern: '+o.hypothesen.gebildet+' gebildet, '+o.hypothesen.besteht+' bestanden die Pruefung, '+o.hypothesen.bestaetigtAnFolgemonaten+' an den Folgemonaten bestaetigt.');
+  var H=o.hypothesen;
+  t.push('Hypothesen aus eigenen Fehlern: '+H.gebildet+' gebildet, '+H.besteht+' bestanden die Pruefung ueber drei Zeitfenster, '+H.bestaetigtAnFolgemonaten+' davon an den Folgemonaten bestaetigt (mit Mehrfachtest-Korrektur) und gespeichert.');
+  if(H.beobachtungenAbgelehnter) t.push('Abgelehnte Hypothesen, nur beobachtet: '+H.davonNominalUeber1645+' von '+H.beobachtungenAbgelehnter+' lagen an den Folgemonaten nominal ueber z 1,645, nach Bonferroni (z '+H.bonferroniHuerde+') '+H.davonUeberBonferroni+'.');
+  t.push('Gespeicherte Erkenntnisse: '+(o.erkenntnisse||[]).filter(function(e){ return !e.verworfen; }).length+' aktiv, '+(o.erkenntnisse||[]).filter(function(e){ return e.verworfen; }).length+' verworfen.'+(g.erkenntnisseBeitrag?' Beitrag der Erkenntnisse: '+s('erkenntnisseBeitrag')+'.':''));
   return t.join(' ');
 }
 module.exports={ zyklus:zyklus, verlauf:verlauf, stichtageVon:stichtageVon, kalibrierung:kalibrierung, text:text, mitRollen:mitRollen };
@@ -127,8 +158,13 @@ module.exports={ zyklus:zyklus, verlauf:verlauf, stichtageVon:stichtageVon, kali
 if(require.main===module){
   var AL=require('./aufnahme_lauf.js'), arg=function(n,d){ var i=process.argv.indexOf(n); return i>=0?process.argv[i+1]:d; };
   var ab=Number(arg('--ab','2017')), bis=Number(arg('--bis','2025')), ctx=AL.kontextLaden();
-  var frei=ctx.zeilen.filter(function(z){ return !z.r.zusatz && z.r.datum<ctx.stichtag; });
-  var o=verlauf(frei, stichtageVon(ab,bis), { ohneHypothesen:process.argv.indexOf('--ohne-hypothesen')>=0 }, Date.now);
+  var frei=ctx.zeilen.filter(function(z){ return !z.r.zusatz && z.r.datum<ctx.stichtag && (z.r.rolle==='lernen'||z.r.rolle==='pruefen'); });   /* freier Bestand wie Wahl und Produktion */
+  var cacheOrdner=arg('--cache',null), cache=require('./modellcache.js').neu(cacheOrdner);
+  var o=verlauf(frei, stichtageVon(ab,bis), { ohneHypothesen:process.argv.indexOf('--ohne-hypothesen')>=0, cache:cache }, Date.now);
+  o.modellversion=LL.modellversion();
+  /* Gespeicherte Erkenntnisse fuer den Produktionspfad: nur aktive (bestanden, bestaetigt, nicht verworfen). Kein Spieldatum, nur die Definition. */
+  if(process.argv.indexOf('--ohne-hypothesen')<0) fs.writeFileSync(path.join(__dirname,'generated','erkenntnisse.json'), JSON.stringify({ schema:1, stand:new Date().toISOString().slice(0,10), quelle:'lernverlauf.js (Zyklen '+ab+'-'+bis+')', modellversion:o.modellversion,
+    hinweis:'Selbst gefundene und bestaetigte Erkenntnisse (erkenntnisse.js). Der Produktionspfad nimmt die aktiven als Merkmale ins Modell.', aktiv:o.erkenntnisse.filter(function(e){ return !e.verworfen; }), verworfen:o.erkenntnisse.filter(function(e){ return e.verworfen; }) },null,1)+'\n');
   o.stichtagEndtest=ctx.stichtag; o.hinweis='Gerechnet nur auf freien Spielen vor dem Endtest-Stichtag; die versiegelten Spiele sind nicht beteiligt. Keine Buchmacherquoten (fuer die Vergangenheit keine erlaubte Quelle).';
   o.text=text(o);
   fs.writeFileSync(path.join(__dirname,'generated','lernverlauf.json'), JSON.stringify(o,null,1)+'\n');

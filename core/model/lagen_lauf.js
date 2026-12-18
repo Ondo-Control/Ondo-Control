@@ -30,9 +30,21 @@ function anzahlIdeen(ordner){
 var HUERDE = Math.round(zFuer(0.05/anzahlIdeen(__dirname))*100)/100;
 /* Huerde der laufenden Betrachtung (budget.js): Betrachtung 1 = HUERDE, jede weitere hoeher. Nie niedriger. */
 var huerdeJetzt = HUERDE;
-var TRAINING = { maxRunden:400, geduld:15, lernrate:1, bremse:0.0001 };
-/* Produktionspfad: die ersten Runden springen (Schritt 1), die Geduld von 15 stoppte dort bei Runde 0 und das gewaehlte Merkmal blieb ohne Wirkung (Befund 16.12.2026, echter Lauf). Messpfad bleibt unveraendert. */
-var TRAINING_PRODUKTION = Object.assign({}, TRAINING, { minRunden:100 });
+/* Training: gewaehlt wird die Runde mit dem kleinsten Stopp-Verlust, abgebrochen erst nach 100 Runden ohne neue Bestmarke (hoechstens 400 Runden).
+   Vorher brach eine Geduld von 15 Runden ab. Der Stopp-Verlust steigt aber in den ersten Runden oft an (der Schritt waechst, die Werte pendeln),
+   auch geglaettet; so blieben Lernstaende bei Runde 0 stehen: im Produktionspfad (Menge alle, staerke ohne Wirkung) und in Pruef-Fenstern des
+   Messpfads (Fenster 2021/22 mit Vorsprung genau 0, deshalb "nicht in jedem Fenster positiv"). Befund 16./18.12.2026 am echten Lauf und am Lernverlauf.
+   Warum 100: In den nachgemessenen echten Faellen fiel der Stopp-Verlust spaetestens zwischen Runde 25 und 50 unter den Startwert; mit Geduld 100
+   lief das Fenster 2021/22 bis Runde 399 und zeigte Vorsprung 0,00076 (z 2,23) statt 0. Wo das Training frueh ausgelernt ist (Simulationen), spart die
+   Geduld Rechenzeit. 400 ist eine Rechenzeitgrenze. Ein Training fuer Messpfad, Produktion und Lernverlauf: gemessen wird, was getippt wird. */
+var TRAINING = { maxRunden:400, geduld:100, lernrate:1, bremse:0.0001 };
+/* Modellstand: wird erhoeht, wenn sich das Rechenverfahren aendert (nicht die Daten). Er steht im Experimentschluessel und im Fehlerbudget:
+   ein neuer Modellstand auf denselben Daten ist eine neue Betrachtung mit hoeherer Huerde. Verlauf:
+     2026-12-14  Fassung mit Geduld 15 (Betrachtung 1)
+     2026-12-18  Training mit Geduld 100 (bis 400 Runden, beste Stopp-Runde), Versiegelung im Produktionspfad */
+var MODELLSTAND = '2026-12-18-voll';
+function modellversion(){ return MODELLSTAND+'|'+JSON.stringify(TRAINING)+'|F'+3+'x'+300; }
+var TRAINING_PRODUKTION = TRAINING;
 var TRAINING_NL = { maxRunden:300, geduld:20, lernrate:0.02, bremse:0.0001, versteckt:16 };
 
 function sperre(zeilenListen, stichtag){
@@ -191,10 +203,10 @@ function lauf(bestand, par, stichtag, opt, aufst, champions, heute, budget){
   sperre([lernen, pruefen], stichtag);
   var pool=zeilen.filter(function(z){ return (z.r.rolle==='lernen'||z.r.rolle==='pruefen') && !z.r.zusatz && z.r.datum<stichtag; });
   /* Fehlerbudget (budget.js): dieselben Daten nie zweimal, neue Betrachtung nur nach genug neuen Spielen und Tagen, Huerde nie niedriger */
-  var fp=B.fingerabdruck(pool), look=1; huerdeJetzt=HUERDE;
+  var fp=B.fingerabdruck(pool), look=1, mv=modellversion(); huerdeJetzt=HUERDE;
   if(budget){
-    var dec=B.entscheide(budget.stand, fp, heute);
-    if(dec.aktion==='ueberspringen') return { uebersprungen:true, grund:dec.grund, look:dec.look, fingerabdruck:fp };
+    var dec=B.entscheide(budget.stand, fp, heute, mv, function(j){ return B.huerdeFuer(j, anzahlIdeen(__dirname), zFuer); });
+    if(dec.aktion==='ueberspringen') return { uebersprungen:true, grund:dec.grund, look:dec.look, fingerabdruck:fp, modellversion:mv };
     look=dec.look; huerdeJetzt=B.huerdeFuer(look, anzahlIdeen(__dirname), zFuer);
   }
   var folgenAlle=folgenBauen(pool, stichtag), folgenAufst=folgenBauen(pool.filter(function(z){ return z.mitAufst; }), stichtag);
@@ -205,7 +217,7 @@ function lauf(bestand, par, stichtag, opt, aufst, champions, heute, budget){
     if(la.length && pa.length){ var ma=waehle('mitAufstellung', la, pa, FM.gruppenMitZusatz, opt, folgenAufst, champions&&champions.mitAufstellung, heute); ma.nichtlinear=nichtlinear('mitAufstellung', la, pa, FM.gruppenMitZusatz, ma.gewaehlt, opt); mengen.push(ma); }
   }
   var versuche=[]; mengen.forEach(function(m){ m.versuche.forEach(function(v){ versuche.push(v); }); });
-  var ergebnis={ schema:2, stichtag:stichtag, huerde:huerdeJetzt, betrachtung:look, fingerabdruck:fp, zaehlerVersuche:versuche.length, mengen:mengen,
+  var ergebnis={ schema:2, stichtag:stichtag, huerde:huerdeJetzt, betrachtung:look, fingerabdruck:fp, modellversion:mv, zaehlerVersuche:versuche.length, mengen:mengen,
            regeln:{ lernenAuf:'Rolle lernen, vor Stichtag', waehlenAuf:'walk-forward: '+FOLGEN_ANZAHL+' Zeitfenster zu je zwoelf Monaten vor dem Stichtag, je Fenster nur auf Spielen davor gelernt; Huerde ueber alle Fenster, Vorsprung in jedem Fenster positiv', versiegelt:'alle Spiele ab Stichtag, Holdout-Saisons ebenfalls nicht angesehen' } };
   huerdeJetzt=HUERDE;
   return ergebnis;
@@ -223,7 +235,7 @@ function holdoutFreigabe(vers, kennung, pruefsumme){
   if(b.pruefsumme!==pruefsumme) return { ok:false, grund:'Lernstand hat sich seit dem protokollierten Blick geaendert (Pruefsumme '+pruefsumme+' statt '+b.pruefsumme+')' };
   return { ok:true };
 }
-module.exports={ pruefeKandidat:pruefeKandidat, bewerteFolgen:bewerteFolgen, folgenBauen:folgenBauen, FOLGEN_ANZAHL:FOLGEN_ANZAHL, holdoutFreigabe:holdoutFreigabe, teile:teile, zFuer:zFuer, anzahlIdeen:anzahlIdeen, lauf:lauf, waehle:waehle, sperre:sperre, HUERDE:HUERDE, TRAINING:TRAINING, TRAINING_PRODUKTION:TRAINING_PRODUKTION, TRAINING_NL:TRAINING_NL };
+module.exports={ MODELLSTAND:MODELLSTAND, modellversion:modellversion, pruefeKandidat:pruefeKandidat, bewerteFolgen:bewerteFolgen, folgenBauen:folgenBauen, FOLGEN_ANZAHL:FOLGEN_ANZAHL, holdoutFreigabe:holdoutFreigabe, teile:teile, zFuer:zFuer, anzahlIdeen:anzahlIdeen, lauf:lauf, waehle:waehle, sperre:sperre, HUERDE:HUERDE, TRAINING:TRAINING, TRAINING_PRODUKTION:TRAINING_PRODUKTION, TRAINING_NL:TRAINING_NL };
 
 if(require.main===module){
   var hier=__dirname, nurPruefen=process.argv.indexOf('--nur-pruefen')>=0;
@@ -257,6 +269,6 @@ if(require.main===module){
   fs.writeFileSync(xf, JSON.stringify(reg.register,null,1)+'\n');
   console.log('Experimentregister: '+reg.neu+' neu, '+reg.wiederholt+' wiederholt, gesamt '+reg.register.eintraege.length+'. Champion: '+e.mengen.map(function(m){ return m.menge+' '+(m.champion?m.champion.aktion:'-')+' ['+m.gewaehlt.join(',')+']'; }).join(' · '));
   fs.writeFileSync(path.join(hier,'generated','lagen.json'), JSON.stringify(e,null,1)+'\n');
-  fs.writeFileSync(bf, JSON.stringify(Object.assign({ schema:1, hinweis:'Fehlerbudget (budget.js): Look 1 = bisherige Huerde, spaetere Betrachtungen hoeher; dieselben Daten nie zweimal.' }, B.eintragen(bstand, e.betrachtung, e.fingerabdruck, bestand.heute, e.huerde)),null,1)+'\n');
+  fs.writeFileSync(bf, JSON.stringify(Object.assign({ schema:1, hinweis:'Fehlerbudget (budget.js): Look 1 = bisherige Huerde, spaetere Betrachtungen hoeher; dieselben Daten nie zweimal.' }, B.eintragen(bstand, e.betrachtung, e.fingerabdruck, bestand.heute, e.huerde, e.modellversion)),null,1)+'\n');
   console.log('lagen.json geschrieben. Betrachtung '+e.betrachtung+', Huerde '+e.huerde+'.');
 }

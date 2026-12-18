@@ -15,13 +15,14 @@ function welt(seed, wirkt){
   } });
   return a;
 }
-var luecken={ auffaelligsteNichtBestaetigt:[ { dimension:'dElo', schnitt:'dElo Stufe 5/5 (hoechste)', ergebnis:'Remis', n:900, abweichungProzentpunkte:-12, z:-6.5 }, { dimension:'dPpg3', schnitt:'dPpg3 Stufe 3/5', ergebnis:'Heimsieg', n:900, abweichungProzentpunkte:2, z:2.1 } ] };
+var luecken={ auffaelligsteNichtBestaetigt:[ { dimension:'dElo', schnitt:'dElo Stufe 5/5 (hoechste)', ergebnis:'Remis', n:900, abweichungProzentpunkte:-12, z:-6.5 }, { dimension:'dPpg3', schnitt:'dPpg3 Stufe 3/5', ergebnis:'Heimsieg', n:900, abweichungProzentpunkte:2, z:2.5 }, { dimension:'dGd5', schnitt:'dGd5 Stufe 2/5', ergebnis:'Remis', n:900, abweichungProzentpunkte:1, z:1.0 } ] };
 
 u.block('Hypothesen bilden');
 var h=HY.bilden(luecken, null);
-u.pruef('beide auffaelligen Lagen werden Hypothesen, die auffaelligste zuerst', h.length===2 && h[0].id.indexOf('dElo')===0 && /^hyp_/.test(h[0].name));
+u.pruef('ohne Huerde (alte Aufrufart): alle drei Lagen werden Hypothesen, die auffaelligste zuerst', h.length===3 && h[0].id.indexOf('dElo')===0 && /^hyp_/.test(h[0].name));
 u.pruef('Hypothese steht in ganzen Saetzen im Text', /weicht Remis um -12 Prozentpunkte/.test(h[0].text));
-u.pruef('Gegenprobe: eine Hypothese, die schon im Register steht, wird nicht noch einmal gebildet', (function(){ var reg={ eintraege:[{ art:'hypothese', hypothese:h[0].id }] }; var n=HY.bilden(luecken, reg); return n.length===1 && n[0].id!==h[0].id; })());
+u.pruef('Gegenprobe: eine Hypothese, die schon im Register steht, wird nicht noch einmal gebildet', (function(){ var reg={ eintraege:[{ art:'hypothese', hypothese:h[0].id }] }; var n=HY.bilden(luecken, reg); return n.length===2 && n[0].id!==h[0].id; })());
+u.pruef('Macht-Regel (18.12.): bei Huerde 3,47 faellt nur die Lage mit z 1,0 weg (Chance unter 10 %), keine feste Hoechstzahl', (function(){ var n=HY.bilden(luecken, null, { huerde:3.47 }); return n.length===2 && n.every(function(x){ return x.dimension!=='dGd5'; }) && HY.macht(1.0,3.47)<0.1 && HY.macht(2.5,3.47)>=0.1; })());
 u.pruef('Gegenprobe: je Lauf hoechstens drei', HY.bilden({ auffaelligsteNichtBestaetigt:[1,2,3,4,5].map(function(i){ return { dimension:'d'+i, schnitt:'s'+i, ergebnis:'Remis', z:i, n:1, abweichungProzentpunkte:1 }; }) }, null).length===3);
 
 u.block('Pruefung der Hypothese ueber Zeitfenster: Lage wirkt wirklich');

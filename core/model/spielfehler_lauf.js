@@ -24,8 +24,12 @@ try{
   FM.faelleBauen(bestand, par, null).filter(function(z){ return z.r.rolle==='pruefen' && !z.r.zusatz && z.r.datum<vers.stichtag; }).forEach(function(z,n){
     extra.push({ key:'pz'+n, x:z.x, p:LA.vorhersage(alle.lernstand, z.x), i:z.y, datum:z.r.datum, r:{ datum:z.r.datum, liga:z.r.liga } }); });
 }catch(e){ console.log('Hinweis: Pruefspiele nicht geladen ('+(e&&e.message||e)+'); es zaehlen nur Archivspiele mit Zahlen'); }
-var ber=SF.verarbeiten(g, archiv, extra, stand, heute), nOhne=prog?SF.ohnePrognose(g, prog, stand):0;
-var pr=SF.pruefen(g, archiv), bef=LH.befoerdern(g, 3);
+/* Versiegelung (Korrektur 18.12.2026): Lehren lernt der Core nur aus Spielen VOR dem Stichtag. Archivspiele ab dem Stichtag sind versiegelt:
+   sie werden weiter gemessen (Prognose-Archiv), aber weder zum Anlegen noch zum Bestaetigen einer Lehre benutzt. */
+var STICHTAG=lies(path.join(hier,'versiegelt.json')).stichtag, archivFrei={ eintraege:{} }; Object.keys(archiv.eintraege).forEach(function(k){ var e=archiv.eintraege[k]; if(e.datum && e.datum<STICHTAG) archivFrei.eintraege[k]=e; });
+Object.keys(archiv).forEach(function(k){ if(k!=='eintraege') archivFrei[k]=archiv[k]; });
+var ber=SF.verarbeiten(g, archivFrei, extra, stand, heute), nOhne=prog?SF.ohnePrognose(g, prog, stand):0;
+var pr=SF.pruefen(g, archivFrei), bef=LH.befoerdern(g, 3);
 /* Fehler-Logik an den Pruefspielen bewerten (fehlerlogik.js): Ergebnis in den Beleg jeder automatischen Lehre; bestaetigte Logik gilt.
    Korrektur der Prozentzahlen nur, wenn sie auf der zweiten Haelfte der Pruefspiele nachweislich besser ist. */
 var FL=require('./fehlerlogik.js'), LLx=require('./lagen_lauf.js'), flBericht=null;

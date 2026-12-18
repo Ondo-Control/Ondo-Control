@@ -341,7 +341,13 @@ function pruefsumme(w){
    Rueckgabe: Lernstand, Rundenprotokoll (Verlust je Runde auf lernen und pruefen). */
 function trainieren(lernen, pruefen, gruppen, opt){
   var M=(opt&&opt.merkmale)||MERKMALE;     /* Fachmodul-Merkmale; ohne Angabe Fussball */
-  var namen=namenVon(gruppen, M), st=standardisierung(lernen, namen, M);
+  var namen=namenVon(gruppen, M);
+  if(opt && opt.cache){                      /* Zwischenspeicher (modellcache.js): gleiche Spiele, Werte, Gruppen und Einstellung -> kein neues Training */
+    var MC=require('./modellcache.js'), key=MC.schluessel(lernen, pruefen, gruppen, namen, opt, opt.modellstand||'');
+    var alt=opt.cache.holen(key); if(alt) return alt;
+    var o2=Object.assign({}, opt); delete o2.cache; var m=trainieren(lernen, pruefen, gruppen, o2); opt.cache.ablegen(key, m); return m;
+  }
+  var st=standardisierung(lernen, namen, M);
   var dl=lernen.map(function(z){ return { v:vektor(z.x,namen,st), y:z.y }; });
   var dp=pruefen.map(function(z){ return { v:vektor(z.x,namen,st), y:z.y }; });
   var w=anfangsGewichte(namen, M), anker=anfangsGewichte(namen, M), versionen=[], beste=null, ohneBesserung=0, schritt=opt.lernrate;
@@ -349,7 +355,7 @@ function trainieren(lernen, pruefen, gruppen, opt){
     var vl=verlust(w,dl), vp=verlust(w,dp);
     versionen.push({ runde:r, lernstand:'L'+r, verlustLernen:vl, verlustPruefen:vp, pruefsumme:pruefsumme(w) });
     if(!beste || vp<beste.vp-1e-7){ beste={ vp:vp, vl:vl, runde:r, w:w.map(function(x){return x.slice();}) }; ohneBesserung=0; }
-    else if(++ohneBesserung>=opt.geduld && r>=(opt.minRunden||0)) break;   /* minRunden: Geduld zaehlt erst danach (nur Produktion) */
+    else if(++ohneBesserung>=opt.geduld && r>=(opt.minRunden||0)) break;   /* minRunden: Geduld zaehlt erst danach (wahlweise) */
     var rr=runde(w, dl, { schritt:schritt, bremse:opt.bremse, anker:anker }); w=rr.w; schritt=rr.schritt;
   }
   return { gruppen:gruppen, namen:namen, standardisierung:st, gewichte:beste.w, runde:beste.runde,

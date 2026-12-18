@@ -42,7 +42,7 @@ function bauen(spiele, heute){
    weil sie nicht zum Lernen dienen duerfen. So sieht man, WO die Luecke zwischen gesammelt und zugeordnet entsteht. */
 function monatsZaehlung(spiele, bau, coreZeilen, stichtag){
   var m={};
-  function z(mon){ return m[mon]||(m[mon]={ monat:mon, gesammelt:0, elfVoll:0, mitWert:0, coreSpiele:0, zugeordnet:0, davonVersiegelt:0 }); }
+  function z(mon){ return m[mon]||(m[mon]={ monat:mon, gesammelt:0, elfVoll:0, mitWert:0, coreSpiele:0, zugeordnet:0, davonVersiegelt:0, davonFrei:0 }); }
   spiele.forEach(function(s){
     if(!s || !s.aufst || !s.datum || !s.hk || !s.gk) return;
     var e=z(s.datum.slice(0,7)); e.gesammelt++;
@@ -51,7 +51,7 @@ function monatsZaehlung(spiele, bau, coreZeilen, stichtag){
   });
   (coreZeilen||[]).forEach(function(r){
     var e=z(r.r.datum.slice(0,7)); e.coreSpiele++;
-    if(bau.jeSpiel[r.r.datum+'|'+r.r.heimKey+'|'+r.r.gastKey]){ e.zugeordnet++; if(stichtag && r.r.datum>=stichtag) e.davonVersiegelt++; }
+    if(bau.jeSpiel[r.r.datum+'|'+r.r.heimKey+'|'+r.r.gastKey]){ e.zugeordnet++; if(stichtag && r.r.datum>=stichtag) e.davonVersiegelt++; else if(r.r.rolle==='lernen'||r.r.rolle==='pruefen') e.davonFrei++; }   /* davonFrei = so zaehlt auch die Pruefung (Lern- und Pruefbestand vor dem Stichtag) */
   });
   return Object.keys(m).sort().map(function(k){ return m[k]; });
 }

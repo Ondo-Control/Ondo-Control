@@ -4,7 +4,9 @@ name: Core Lernverlauf ueber die Historie
 # zwoelf Monate, lernt aus den Fehlern (Hypothesen), und es wird gemessen, ob und wie stark er sich ueber die Zyklen verbessert.
 # Vier Staende werden verglichen: rohes altes Modell, kalibriertes Modell, bisherige Regel (eine Pruefsaison), neue Regel (drei Zeitfenster,
 # Champion/Challenger). Es werden nur freie Spiele vor dem Endtest-Stichtag benutzt, die versiegelten Spiele sind nicht beteiligt.
-# Kein Schluessel, keine Quoten, kein Netz ausser dem Checkout. Schreibt nur core/model/generated/lernverlauf.json.
+# Kein Schluessel, keine Quoten, kein Netz ausser dem Checkout. Schreibt core/model/generated/lernverlauf.json und erkenntnisse.json
+# (selbst gefundene, bestaetigte Erkenntnisse fuer den Produktionspfad). Trainierte Lernstaende liegen im privaten Zwischenspeicher
+# (actions/cache, modellcache.js), damit unveraenderte Berechnungen nicht wiederholt werden.
 #
 # Gleiche concurrency-Gruppe wie der Tageslauf: nie zwei Schreiber gleichzeitig. Vor dem Commit dieselbe fetch/HEAD-Pruefung - kein Merge,
 # kein Rebase, kein Force. Rechnet mehrere Stunden.
@@ -39,23 +41,40 @@ jobs:
         with:
           node-version: '22'
       - name: Test Lernverlauf und Fehlerbudget
-        run: node tests/t104_budget_lernverlauf.js
+        run: |
+          node tests/t104_budget_lernverlauf.js
+          node tests/t105_produktion_training.js
+          node tests/t106_versiegelung_lernkreis.js
+      - name: Zwischenspeicher der Lernstaende laden
+        uses: actions/cache/restore@v4
+        with:
+          path: modell_cache
+          key: modellcache-${{ github.run_id }}
+          restore-keys: modellcache-
       - name: Lernverlauf rechnen
-        run: node core/model/lernverlauf.js --ab "${{ inputs.ab || '2017' }}" --bis "${{ inputs.bis || '2025' }}"
+        run: node core/model/lernverlauf.js --ab "${{ inputs.ab || '2017' }}" --bis "${{ inputs.bis || '2025' }}" --cache modell_cache
+      - name: Zwischenspeicher der Lernstaende sichern
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: modell_cache
+          key: modellcache-${{ github.run_id }}
       - name: Ergebnis committen
         run: |
           git config user.name "Ondo-Control-Automatik"
           git config user.email "actions@users.noreply.github.com"
-          if git diff --quiet -- core/model/generated/lernverlauf.json && [ -z "$(git ls-files --others --exclude-standard core/model/generated/lernverlauf.json)" ]; then
+          if git diff --quiet -- core/model/generated/lernverlauf.json core/model/generated/erkenntnisse.json && [ -z "$(git ls-files --others --exclude-standard core/model/generated/lernverlauf.json core/model/generated/erkenntnisse.json)" ]; then
             echo "Keine Aenderung - nichts zu committen."
             exit 0
           fi
           # Der Lauf dauert Stunden. Hat sich main inzwischen bewegt, wird NUR diese eine Datei auf den neuesten Stand gelegt
           # (kein Merge, kein Rebase, kein Force): Datei sichern, auf origin/main wechseln, Datei zurueckkopieren, committen.
           cp core/model/generated/lernverlauf.json "$RUNNER_TEMP/lernverlauf.json"
+          [ -f core/model/generated/erkenntnisse.json ] && cp core/model/generated/erkenntnisse.json "$RUNNER_TEMP/erkenntnisse.json"
           git fetch origin main
           git checkout -q -f -B main origin/main
           cp "$RUNNER_TEMP/lernverlauf.json" core/model/generated/lernverlauf.json
-          git add core/model/generated/lernverlauf.json
+          [ -f "$RUNNER_TEMP/erkenntnisse.json" ] && cp "$RUNNER_TEMP/erkenntnisse.json" core/model/generated/erkenntnisse.json
+          git add core/model/generated/lernverlauf.json core/model/generated/erkenntnisse.json
           git commit -m "Core: Lernverlauf ueber die Historie (automatisch)"
           git push

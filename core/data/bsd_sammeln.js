@@ -98,14 +98,20 @@ async function tagHolen(hol, d, zustand){
 /* Ein Lauf. opt = { hol(pfad)->{status,json,rest}, speicher:{ lesen(name), schreiben(name,obj) }, bestand, kommend, heute, budget } */
 async function lauf(opt){
   var sp=opt.speicher, z=sp.lesen('zustand.json')||{ schema:1, ids:{}, fertigBis:null, variante:undefined }, ids=z.ids||{};
+  var uhr=opt.uhr||Date.now, t0=uhr(), grenzeMs=opt.zeitGrenzeMs||Infinity;
   var jeTag=unsereSpiele(opt.bestand, opt.kommend), heute=opt.heute, budget=opt.budget||4000, anfragen=0, b={ tage:0, bsdSpiele:0, zugeordnet:0, aufstellungen:0, mitElf:0, mitAusfallFeld:0, kommendGeholt:0, fehler:[], abbruch:null, rateLimitRest:null };
   async function hol(p){ if(anfragen>=budget) throw Object.assign(new Error('Budget erreicht'), { budget:true }); anfragen++; var r=await opt.hol(p); if(r.rest!==undefined && r.rest!==null) b.rateLimitRest=r.rest; if(r.status===429) throw Object.assign(new Error('HTTP 429'), { status:429 }); return r; }
   var reihe=[]; for(var i=TAGE_KOMMEND;i>=-TAGE_NACH;i--) reihe.push(tag(heute,i));
   var ab=z.fertigBis?tag(z.fertigBis,-1):tag(heute,-TAGE_NACH-1); for(var d=ab; d>=START; d=tag(d,-1)) reihe.push(d);
   var monate={};
   function monat(m){ if(!monate[m]) monate[m]=sp.lesen('spiele_'+m+'.json')||{}; return monate[m]; }
+  /* Zwischenstand nach jedem Tag sichern (Korrektur 18.12.2026): Vorher wurde erst am Ende geschrieben; der Schritt lief am 16. und 17.12. in die
+     Zeitgrenze von 45 Minuten und alles Gesammelte dieses Laufs ging verloren. */
+  var geaendert={};
+  function sichern(){ Object.keys(geaendert).forEach(function(m){ sp.schreiben('spiele_'+m+'.json', monate[m]); }); geaendert={}; z.ids=ids; sp.schreiben('zustand.json', z); }
   try{
     for(var k=0;k<reihe.length;k++){
+      if(uhr()-t0>grenzeMs){ b.abbruch='Zeitgrenze von '+Math.round(grenzeMs/60000)+' Minuten erreicht (sauber beendet, Stand gesichert)'; break; }
       var dd=reihe[k], vergangen=dd<tag(heute,-TAGE_NACH);
       if(!(jeTag[dd]||jeTag[tag(dd,-1)]||jeTag[tag(dd,1)])){ if(vergangen) z.fertigBis=dd; continue; }
       var liste=await tagHolen(hol, dd, z); b.tage++; b.bsdSpiele+=liste.length;
@@ -113,21 +119,24 @@ async function lauf(opt){
         var ev=liste[e], m=zuordnen(ev, jeTag, ids); if(!m) continue;
         b.zugeordnet++; ids[teamId(ev,'home')]=m.spiel.heimKey; ids[teamId(ev,'away')]=m.spiel.gastKey;
         var M=monat(m.spiel.datum.slice(0,7)), alt=M[m.spiel.id];
-        var fertig=alt && alt.aufst && alt.aufst.status==='confirmed';
+        /* fertig nur mit bestaetigter Aufstellung UND voller Elf auf beiden Seiten (Korrektur 18.12.2026: 2.254 Spiele waren 'bestaetigt', aber ohne volle Elf,
+           und wurden nie neu geholt; deshalb fehlten die Werte von August 2025 bis April 2026 grossteils) */
+        var fertig=alt && alt.aufst && alt.aufst.status==='confirmed' && (alt.aufst.elf_h||[]).length===11 && (alt.aufst.elf_a||[]).length===11;
         if(fertig) continue;
         var r=await hol('/api/v2/events/'+ev.id+'/lineups/');
         if(r.status!==200){ if(r.status!==404) b.fehler.push('lineups '+r.status); continue; }
         var a=aufstellungKompakt(r.json, new Date().toISOString());
         if(!a) continue;
         b.aufstellungen++; if(a.elf_h.length===11 && a.elf_a.length===11) b.mitElf++; if(a.fehlt_h && a.fehlt_a) b.mitAusfallFeld++; if(m.spiel.kommend) b.kommendGeholt++;
+        geaendert[m.spiel.datum.slice(0,7)]=1;
         M[m.spiel.id]={ bsd:ev.id, datum:m.spiel.datum, hk:m.spiel.heimKey, gk:m.spiel.gastKey, anstoss:ev.event_date||null, zuordnung:m.weg, aufst:a, verlauf:(alt&&alt.verlauf||[]).concat(alt&&alt.aufst&&m.spiel.kommend?[alt.aufst]:[]).slice(-5) };
       }
       if(vergangen) z.fertigBis=dd;
+      sichern();
     }
-    b.abbruch='alle Tage bis '+START+' fertig';
+    if(!b.abbruch) b.abbruch='alle Tage bis '+START+' fertig';
   }catch(err){ b.abbruch=err.budget?'Budget von '+budget+' Anfragen erreicht':(err.status===429?'Anfragegrenze (429)':'Fehler: '+String(err.message).slice(0,80)); if(!err.budget && err.status!==429) b.fehler.push(String(err.message).slice(0,80)); }
-  Object.keys(monate).forEach(function(m){ sp.schreiben('spiele_'+m+'.json', monate[m]); });
-  z.ids=ids; sp.schreiben('zustand.json', z);
+  sichern();
   b.anfragen=anfragen; b.fertigBis=z.fertigBis; b.idsGelernt=Object.keys(ids).length; b.variante=z.variante;
   return b;
 }
@@ -141,7 +150,7 @@ module.exports={ norm:norm, aehnlich:aehnlich, unsereSpiele:unsereSpiele, zuordn
 
 if(require.main===module){
   var args=process.argv.slice(2), arg=function(n,d){ var i=args.indexOf(n); return i>=0?args[i+1]:d; };
-  var key=process.env.BSD_API_KEY, cache=arg('--cache'), budget=Number(arg('--budget',4000));
+  var key=process.env.BSD_API_KEY, cache=arg('--cache'), budget=Number(arg('--budget',4000)), minuten=Number(arg('--minuten',0));
   var hier=__dirname, ziel=path.join(hier,'..','model','generated','bsd_stand.json');
   if(!key || !cache){ console.log('BSD_API_KEY oder --cache fehlt - nichts gesammelt.'); process.exit(0); }
   fs.mkdirSync(cache,{ recursive:true });
@@ -154,7 +163,7 @@ if(require.main===module){
   var hol=async function(p){ await warte(150);
     var r=await fetch('https://sports.bzzoiro.com'+p,{ headers:{ Authorization:'Token '+key, Accept:'application/json' } }), j=null; try{ j=await r.json(); }catch(e){}
     return { status:r.status, json:j, rest:r.headers.get('ratelimit-remaining')||r.headers.get('x-ratelimit-remaining') }; };
-  lauf({ hol:hol, speicher:speicher, bestand:bestand, kommend:kommend, heute:new Date().toISOString().slice(0,10), budget:budget }).then(function(b){
+  lauf({ hol:hol, speicher:speicher, bestand:bestand, kommend:kommend, heute:new Date().toISOString().slice(0,10), budget:budget, zeitGrenzeMs:minuten>0?minuten*60000:Infinity }).then(function(b){
     var bestandZahl=zaehlen(speicher, fs.readdirSync(cache));
     var aus={ schema:1, quelle:'Bzzoiro Sports Data (Data licence 4.0: Speichern und KI-Training erlaubt, Rohdaten nicht weitergeben)', hinweis:'Nur Zaehlwerte. Rohdaten liegen ausschliesslich im privaten Zwischenspeicher des Laufs.', lauf:b, bestand:bestandZahl,
       text:'Bzzoiro: '+bestandZahl.spiele+' unserer Spiele mit Aufstellung gesammelt ('+bestandZahl.bestaetigt+' bestaetigt, '+bestandZahl.mitAusfaellen+' mit Ausfaellen). Dieser Lauf: '+b.anfragen+' Anfragen, '+b.zugeordnet+' Spiele zugeordnet, Stand rueckwaerts bis '+(b.fertigBis||'-')+'. '+(b.abbruch||'') };

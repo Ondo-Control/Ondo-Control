@@ -80,8 +80,8 @@ button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:#3
     }
     log.appendChild(d); log.scrollTop=log.scrollHeight; }
   function holen(n){ return fetch('model/generated/'+n+'.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).catch(function(){ return null; }); }
-  Promise.all([holen('prognose'),holen('luecken'),holen('markt_bericht'),holen('lagen_bericht'),holen('markt_gewicht')]).then(function(a){
-    daten=D.bauen({ prognose:a[0], luecken:a[1], markt:a[2], lagen:a[3], gewicht:a[4] });
+  Promise.all([holen('prognose'),holen('luecken'),holen('markt_bericht'),holen('lagen_bericht'),holen('markt_gewicht'),holen('lagen_produktion'),holen('lernverlauf')]).then(function(a){
+    daten=D.bauen({ prognose:a[0], luecken:a[1], markt:a[2], lagen:a[3], gewicht:a[4], produktion:a[5], lernverlauf:a[6] });
     var n=['Prognose','Luecken','Markt','Lagen'].filter(function(x,i){ return !a[i]; });
     st.textContent=(n.length?('Nicht geladen: '+n.join(', ')+' (dazu gibt es dann keine Zahlen)'):'Alle Core-Daten geladen.')+' | Gedaechtnis: '+gedArt()+' | Stand: '+STAND;
     zeig('core','Hallo. Frag mich, was du willst. Mit einem Schluessel antworte ich frei aus meinem Wissen und meinen eigenen Zahlen, was ich nicht gemessen habe, merke ich mir als Luecke. Ohne Schluessel verstehe ich nur feste Fragen (schreib \"hilfe\").');

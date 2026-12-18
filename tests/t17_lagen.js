@@ -97,7 +97,7 @@ u.block('D. Abgelegte Datei');
 var f=path.join(REPO,'core/model/generated/lagen.json');
 if(fs.existsSync(f)){
   var e=JSON.parse(fs.readFileSync(f,'utf8'));
-  u.pruef('lagen.json: Huerde = z fuer 5 % geteilt durch Zahl aller Ideen in ideen.json', e.huerde===LL.HUERDE && e.huerde>=3 );
+  u.pruef('lagen.json: Huerde = Huerde der Betrachtung '+(e.betrachtung||1)+' im Fehlerbudget (Betrachtung 1 = z fuer 5 % durch Zahl aller Ideen), nie niedriger', e.huerde===require('../core/model/budget.js').huerdeFuer(e.betrachtung||1, LL.anzahlIdeen(path.join(REPO,'core/model')), LL.zFuer) && e.huerde>=LL.HUERDE );
   u.pruef('lagen.json: Stichtag wie in versiegelt.json', e.stichtag===vers.stichtag);
   var vs=[]; e.mengen.forEach(function(m){ m.versuche.forEach(function(v){ vs.push(v); }); });
   u.pruef('lagen.json: Zaehler = Zahl der Versuche in allen Mengen', e.zaehlerVersuche===vs.length && vs.length>=LA.GRUPPEN.length);

@@ -10,8 +10,9 @@ var b=L.bestandLaden(path.join(REPO,'core/data/generated'), lies(path.join(REPO,
 var z=LA.zeilenBauen(b, par, null);
 var opt={ maxRunden:5, geduld:3, lernrate:1, bremse:0.0001 };
 u.block('Produktionspfad');
-var a=LP.produktion(z, lagen, '2026-06-30', opt), c=LP.produktion(z, lagen, '2026-11-15', opt);
-u.pruef('mehr abgeschlossene Spiele -> mehr Trainingsspiele', c[0].trainingsspiele>a[0].trainingsspiele);
+var a=LP.produktion(z, lagen, '2025-06-30', opt), c=LP.produktion(z, lagen, '2026-11-15', opt);
+u.pruef('mehr abgeschlossene Spiele vor dem Stichtag -> mehr Trainingsspiele', c[0].trainingsspiele>a[0].trainingsspiele);
+u.pruef('Versiegelung (18.12.2026): kein Spiel ab dem Stichtag '+lagen.stichtag+' im Training (letztes '+c[0].bis+')', c.every(function(o){ return o.bis<lagen.stichtag; }) && LP.produktion(z, lagen, '2026-12-31', opt)[0].trainingsspiele===c[0].trainingsspiele);
 u.pruef('Gegenprobe: kein Spiel nach dem Datenstand im Training', LP.produktion(z, lagen, '1900-01-01', opt).length===0);
 u.pruef('Menge ohne gewaehlte Gruppe ist als "kein Merkmalsgewinn" gekennzeichnet', c.filter(function(o){ return o.gruppen.length===0; }).every(function(o){ return o.merkmalsgewinn===false && /KEIN Merkmalsgewinn/.test(o.hinweis); }));
 u.pruef('Gruppen stammen unveraendert aus lagen.json (keine neue Wahl)', c.every(function(o){ var m=lagen.mengen.filter(function(x){ return x.menge===o.menge; })[0]; return JSON.stringify(m.gewaehlt)===JSON.stringify(o.gruppen); }));

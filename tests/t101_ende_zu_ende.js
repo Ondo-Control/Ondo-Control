@@ -18,13 +18,13 @@ function baue(seed, jahre, proJahr, regel){
   } });
   return a;
 }
-var STICH='2023-01-01', OPT=LL.TRAINING, GRUPPEN=['staerke','form','ort','ruhe','tempo'];
+var STICH='2023-01-01', OPT={ maxRunden:150, geduld:150, lernrate:1, bremse:0.0001 }, GRUPPEN=['staerke','form','ort','ruhe','tempo'];
 function kette(regel, seed){
   var alt=baue(seed, [2019,2020,2021,2022], 2500, regel), neu=baue(seed+1000, [2023], 2500, regel);
   var folgen=LL.folgenBauen(alt, STICH, 3), lernen=alt.filter(function(z){ return z.r.datum<'2022-01-01'; }), pruefen=alt.filter(function(z){ return z.r.datum>='2022-01-01'; });
   var m=LL.waehle('alle', lernen, pruefen, GRUPPEN, OPT, folgen, null, '2026-12-15');
-  var prod=P.produktion(alt, { mengen:[m] }, '2022-12-31', OPT)[0];
-  var basis=P.produktion(alt, { mengen:[{ menge:'alle', gewaehlt:[] }] }, '2022-12-31', OPT)[0];
+  var prod=P.produktion(alt, { mengen:[m] }, '2022-12-31', OPT, STICH)[0];
+  var basis=P.produktion(alt, { mengen:[{ menge:'alle', gewaehlt:[] }] }, '2022-12-31', OPT, STICH)[0];
   function verlust(l){ var s=0; neu.forEach(function(z){ s+=-Math.log(Math.max(1e-12, LA.vorhersage(l, z.x)[z.y])); }); return s/neu.length; }
   var opt=0; neu.forEach(function(z){ opt+=-Math.log(z.wahr[z.y]); }); opt/=neu.length;
   return { m:m, prod:prod, vProd:verlust(prod), vBasis:verlust(basis), optimum:opt };

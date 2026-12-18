@@ -125,7 +125,9 @@ function pruefeKette(eintraege){
    Ablauf je Kandidat: registrieren -> Zeitpruefung (Informationszeit vor Spiel, sonst Abweisung OHNE Training)
    -> Training auf Lernspielen -> Vergleich auf Pruefspielen -> Huerde (Bonferroni) -> Entscheidung.
    Entscheidung: 'angenommen' | 'abgelehnt' | 'abgewiesen' (Zeit) | 'Verdacht' (Huerde bestanden, aber zu gut, Handpruefung). */
-var TRAIN=LL.TRAINING;
+/* Pruefstand fuer selbst gebaute Merkmale (Simulationen und Merkmalsbau): behaelt die kurze Geduld von 15 Runden. Das Lagen-Modell fuer echte Spiele
+   (Wahl, Produktion, Lernverlauf) rechnet mit Geduld 100 (lagen_lauf.TRAINING); hier wuerde das jede Simulation um ein Vielfaches verlaengern. */
+var TRAIN=Object.assign({}, LL.TRAINING, { geduld:15 });
 function mittel(a){ var s=0; a.forEach(function(x){ s+=x; }); return s/a.length; }
 function pruefeKandidaten(zeilen, K, kandidaten, opt){
   opt=opt||{};

@@ -26,6 +26,16 @@
       d.besser={ vorsprung:q.lagen.A_entwicklung.vorsprung, spiele:q.lagen.A_entwicklung.spiele, vorsprungB:q.lagen.B_retrospektiv&&q.lagen.B_retrospektiv.vorsprung };
       if(Array.isArray(q.lagen.gruppen)) d.besser.gruppen=q.lagen.gruppen.slice();   /* welche Merkmalsgruppen die Huerde bestanden haben (leer = keine) */
     }
+    /* Wirkt die gewaehlte Gruppe im Tippmodell wirklich? (Korrektur 18.12.2026: gewaehlt ist noch kein Gewinn) */
+    if(q.produktion && Array.isArray(q.produktion.mengen)){
+      d.besser=d.besser||{};
+      d.besser.produktion=q.produktion.mengen.map(function(m){ return { menge:m.menge, gruppen:(m.gruppen||[]).slice(), gewinn:!!m.merkmalsgewinn, grund:m.wirkung&&m.wirkung.grund||null, stoppOhne:m.wirkung&&m.wirkung.stoppOhne, stoppMit:m.wirkung&&m.wirkung.stoppMit }; });
+    }
+    /* Unabhaengige Aussage ueber das Lernen: Lernverlauf ueber die Historie (nie gesehene zwoelf Monate je Zyklus) */
+    if(q.lernverlauf && q.lernverlauf.gesamt && q.lernverlauf.gesamt.neuGegenKalibriert){
+      var g=q.lernverlauf.gesamt; d.besser=d.besser||{};
+      d.besser.historie={ zyklen:g.zyklen, spiele:g.spiele, gegenKalibriert:g.neuGegenKalibriert, gegenAlt:g.neuGegenAlt, gegenRoh:g.neuGegenRoh, erkenntnisse:(q.lernverlauf.erkenntnisse||[]).filter(function(e){ return !e.verworfen; }).length };
+    }
     return d;
   }
   var API={ bauen:bauen };

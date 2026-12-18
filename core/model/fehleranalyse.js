@@ -31,7 +31,7 @@ function dimsBauen(sp, stufen, fm){
     var w=sp.map(function(s){ return s.z.x[n]; }).sort(function(a,b){ return a-b; }), kanten=[];
     for(var i=1;i<stufen;i++) kanten.push(w[Math.floor(w.length*i/stufen)]);
     var eindeutig=kanten.filter(function(k,i){ return i===0||k!==kanten[i-1]; });
-    dims.push({ name:n, art:'zahl', f:function(s){ var v=s.z.x[n], b=0; while(b<eindeutig.length && v>=eindeutig[b]) b++; return n+' Stufe '+(b+1)+'/'+(eindeutig.length+1)+(b===0?' (niedrigste)':b===eindeutig.length?' (hoechste)':''); } });
+    dims.push({ name:n, art:'zahl', kanten:eindeutig.slice(), f:function(s){ var v=s.z.x[n], b=0; while(b<eindeutig.length && v>=eindeutig[b]) b++; return n+' Stufe '+(b+1)+'/'+(eindeutig.length+1)+(b===0?' (niedrigste)':b===eindeutig.length?' (hoechste)':''); } });
   });
   /* Bereich, Oberbereich und Zeitgruppe kommen vom Fachmodul (Fussball: Liga, Land, Saison); der Kern kennt nur die Rollen */
   FMx.felder.schnitte.forEach(function(sc){ dims.push({ name:sc.name, art:'kat', f:function(s){ return sc.text+sc.wert(s.z.r); } }); });

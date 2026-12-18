@@ -1,36 +1,56 @@
 /* ===================================================================================
    ONDO CORE - Produktionspfad der Lagen-Stufe (Backlog-Punkt 94). Aendert versiegelt.json NICHT.
    Die Merkmalsgruppen werden aus generated/lagen.json uebernommen (Wahl des Messpfads, KEINE neue Wahl,
-   der Versuchszaehler waechst nicht). Nur die GEWICHTE werden taeglich neu trainiert, mit allen
-   abgeschlossenen Spielen bis zum Datenstand (auch nach dem Stichtag). Der Messpfad bleibt davon unberuehrt.
-   Ausgewiesen wird: Zahl der Trainingsspiele, Pruefsumme, Zuwachs gegenueber dem letzten Lauf.
-   Eine Menge ohne gewaehlte Gruppe wird als "kein Merkmalsgewinn" gekennzeichnet (nur Kalibrierung).
-   Qualitaet wird NICHT hier gemessen, sondern nur am Vorab-Archiv (prognose_archiv.js).
+   der Versuchszaehler waechst nicht). Die GEWICHTE werden je Lauf neu trainiert.
+   Versiegelung (Ondos Regel, Korrektur 18.12.2026): trainiert wird NUR mit Spielen VOR dem Stichtag aus versiegelt.json.
+   Vorher flossen auch Spiele nach dem Stichtag ein (69.266 bis 14.12.2026) - das widersprach der Regel und ist entfernt.
+   Merkmalsgewinn (Korrektur 18.12.2026): Eine gewaehlte Gruppe ist noch kein Gewinn. "merkmalsgewinn" ist nur wahr, wenn das
+   trainierte Modell den Gruppen ein Gewicht gibt UND auf dem inneren Stoppblock besser ist als dasselbe Modell ohne Gruppe.
+   Der Stoppblock waehlt auch die Runde, darum ist das ein Wirkungsnachweis im Modell, kein unabhaengiger Leistungsnachweis.
+   Qualitaet an neuen Spielen misst nur das Vorab-Archiv (prognose_archiv.js).
    =================================================================================== */
 var fs=require('fs'), path=require('path');
 var L=require('./lauf.js'), LA=require('./lagen.js'), FM=require('./fachmodul.js').aktiv(), LL=require('./lagen_lauf.js'), NL=require('./nichtlinear.js');
 function rund(x){ return Math.round(x*1e5)/1e5; }
 /* zeilen: alle Spielzeilen; gewaehlt: { menge:[gruppen] }; opt: Trainingsparameter */
-function produktion(zeilen, lagen, heute, opt){
-  var alle=zeilen.filter(function(z){ return !z.r.zusatz && z.r.datum<=heute; });
+function produktion(zeilen, lagen, heute, opt, stichtag, erkenntnisse){
+  stichtag=stichtag||lagen.stichtag;
+  /* Gespeicherte Erkenntnisse (erkenntnisse.json aus dem Lernverlauf): als Merkmale 1/0 ins Modell der Menge 'alle' */
+  var defs=((erkenntnisse&&erkenntnisse.aktiv)||[]).map(function(e){ return e.def; }), ERK=require('./erkenntnisse.js');
+  if(defs.length) zeilen=ERK.markieren(zeilen, defs);
+  if(!stichtag) throw new Error('Produktion: kein Stichtag - ohne Stichtag wird nicht trainiert (Versiegelung)');
+  var alle=zeilen.filter(function(z){ return !z.r.zusatz && z.r.datum<=heute && z.r.datum<stichtag && (z.r.rolle==='lernen'||z.r.rolle==='pruefen'); });   /* derselbe freie Bestand wie bei der Wahl */
+  LL.sperre([alle], stichtag);
   var ergebnis=[];
   lagen.mengen.forEach(function(m){
-    var gr=m.gewaehlt, menge=m.menge==='mitAufstellung'?alle.filter(function(z){ return z.mitAufst; }):alle;
+    var mitE=m.menge==='alle' && defs.length, gr=mitE?m.gewaehlt.concat(defs.map(function(d){ return d.name; })):m.gewaehlt, menge=m.menge==='mitAufstellung'?alle.filter(function(z){ return z.mitAufst; }):alle;
     if(!menge.length) return;
-    var sp=LL.teile(menge), mod=LA.trainieren(sp.training, sp.stopp, gr, opt||LL.TRAINING_PRODUKTION);
+    var tr=Object.assign({}, opt||LL.TRAINING_PRODUKTION, mitE?{ merkmale:ERK.merkmale(LA.MERKMALE, defs) }:{});
+    var sp=LL.teile(menge), mod=LA.trainieren(sp.training, sp.stopp, gr, tr);
+    var ohne=gr.length?LA.trainieren(sp.training, sp.stopp, [], tr):mod, wirk=wirkung(mod, ohne, gr);
     var nlm=null;
     if(m.nichtlinear && m.nichtlinear.uebernommen){      /* nur bei bestandener Huerde im Messpfad */
       var voll=LA.trainieren(sp.training, sp.stopp, m.nichtlinear.gruppen, opt||LL.TRAINING_PRODUKTION), nl=NL.trainieren(sp.training, sp.stopp, voll.namen, voll.standardisierung, LL.TRAINING_NL);
       nlm={ namen:nl.namen, standardisierung:nl.standardisierung, netz:nl.netz, runde:nl.runde, pruefsumme:NL.pruefsumme(nl.netz) };
     }
-    ergebnis.push({ nichtlinear:nlm, menge:m.menge, gruppen:gr, trainingsspiele:menge.length, bis:heute,
-      pruefsumme:mod.pruefsumme, runde:mod.runde,
-      merkmalsgewinn:gr.length>0, hinweis:gr.length?'Gruppen aus dem Messpfad uebernommen, Gewichte neu trainiert':'Keine Gruppe gewaehlt: nur Kalibrierung, KEIN Merkmalsgewinn',
+    var letzt=menge.reduce(function(m2,z){ return z.r.datum>m2?z.r.datum:m2; }, '');
+    ergebnis.push({ nichtlinear:nlm, menge:m.menge, gruppen:gr, trainingsspiele:menge.length, bis:letzt, stichtag:stichtag,
+      pruefsumme:mod.pruefsumme, runde:mod.runde, wirkung:wirk,
+      erkenntnisse:mitE?defs:[], merkmalsgewinn:wirk.gewinn, hinweis:!gr.length?'Keine Gruppe gewaehlt: nur Kalibrierung, KEIN Merkmalsgewinn':(wirk.gewinn?'Gruppen gewaehlt und im Modell wirksam (Stoppblock besser als ohne Gruppe; kein unabhaengiger Nachweis)':'Gruppen gewaehlt, im trainierten Modell aber OHNE nachweisbare Wirkung: KEIN Merkmalsgewinn'),
       namen:mod.namen, gewichte:mod.gewichte.map(function(r){ return r.map(rund); }), standardisierung:mod.standardisierung });
   });
   return ergebnis;
 }
-module.exports={ produktion:produktion };
+/* Wirkung der Gruppen im trainierten Modell: Gewichte der Gruppen-Spalten und Stopp-Verlust mit gegen ohne Gruppe */
+function wirkung(mit, ohne, gr){
+  if(!gr.length) return { gewinn:false, grund:'keine Gruppe' };
+  var basisNamen=ohne.namen, maxGewicht=0;
+  mit.namen.forEach(function(n,i){ if(basisNamen.indexOf(n)>=0) return; mit.gewichte.forEach(function(r){ maxGewicht=Math.max(maxGewicht, Math.abs(r[i])); }); });
+  var vorsprung=ohne.verlustPruefen-mit.verlustPruefen, gewinn=maxGewicht>1e-4 && vorsprung>0;
+  return { gewinn:gewinn, groesstesGewicht:rund(maxGewicht), stoppOhne:rund(ohne.verlustPruefen), stoppMit:rund(mit.verlustPruefen), vorsprungStopp:rund(vorsprung), rundeMit:mit.runde, rundeOhne:ohne.runde,
+           grund:gewinn?null:(maxGewicht<=1e-4?'Gewicht der Gruppe ist null (Training blieb bei der Anfangsrunde)':'mit Gruppe auf dem Stoppblock nicht besser als ohne') };
+}
+module.exports={ produktion:produktion, wirkung:wirkung };
 
 if(require.main===module){
   var hier=__dirname, lies=function(p){ return JSON.parse(fs.readFileSync(p,'utf8')); };
@@ -38,11 +58,11 @@ if(require.main===module){
   var af=path.join(hier,'..','data','generated','aufstellung.json'), aufst=fs.existsSync(af)?lies(af):null;
   var bestand=L.bestandLaden(path.join(hier,'..','data','generated'), lies(path.join(hier,'..','data','aliases.json')));
   var zeilen=FM.faelleBauen(bestand, par, aufst), t0=Date.now();
-  var out=produktion(zeilen, lagen, bestand.heute), pf=path.join(hier,'generated','lagen_produktion.json');
+  var vs=lies(path.join(hier,'versiegelt.json')), ef=path.join(hier,'generated','erkenntnisse.json'), out=produktion(zeilen, lagen, bestand.heute, null, vs.stichtag, fs.existsSync(ef)?lies(ef):null), pf=path.join(hier,'generated','lagen_produktion.json');
   var alt=fs.existsSync(pf)?lies(pf):{ verlauf:[] }, verlauf=alt.verlauf||[];
   out.forEach(function(o){ var v=verlauf.filter(function(x){ return x.menge===o.menge; }); var letzt=v[v.length-1];
     if(!letzt || letzt.bis!==o.bis) verlauf.push({ menge:o.menge, bis:o.bis, trainingsspiele:o.trainingsspiele, zuwachs:letzt?o.trainingsspiele-letzt.trainingsspiele:null, pruefsumme:o.pruefsumme }); });
-  fs.writeFileSync(pf, JSON.stringify({ schema:1, hinweis:'Produktionspfad, aendert versiegelt.json nicht; Qualitaet nur am Vorab-Archiv gemessen.', mengen:out, verlauf:verlauf },null,1)+'\n');
-  out.forEach(function(o){ console.log(o.menge+': '+o.trainingsspiele+' Spiele bis '+o.bis+', Pruefsumme '+o.pruefsumme+(o.merkmalsgewinn?'':' (kein Merkmalsgewinn)')); });
+  fs.writeFileSync(pf, JSON.stringify({ schema:2, hinweis:'Produktionspfad: trainiert nur mit Spielen vor dem Stichtag (versiegelt.json); merkmalsgewinn nur bei Wirkung im Modell; Qualitaet an neuen Spielen nur am Vorab-Archiv.', mengen:out, verlauf:verlauf },null,1)+'\n');
+  out.forEach(function(o){ console.log(o.menge+': '+o.trainingsspiele+' Spiele bis '+o.bis+' (vor Stichtag '+o.stichtag+'), Pruefsumme '+o.pruefsumme+', Runde '+o.runde+(o.merkmalsgewinn?', Merkmalsgewinn (Stopp '+o.wirkung.stoppOhne+' -> '+o.wirkung.stoppMit+')':', KEIN Merkmalsgewinn'+(o.wirkung.grund?' ('+o.wirkung.grund+')':''))); });
   console.log('Dauer '+Math.round((Date.now()-t0)/1000)+' s');
 }

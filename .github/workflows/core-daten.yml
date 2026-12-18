@@ -113,7 +113,7 @@ jobs:
         timeout-minutes: 45
         env:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
-        run: node core/data/bsd_sammeln.js --cache bsd_cache --budget 3000
+        run: node core/data/bsd_sammeln.js --cache bsd_cache --budget 3000 --minuten 40
 
       - name: Bzzoiro-Zwischenspeicher sichern (auch wenn spaeter etwas scheitert)
         if: always()
@@ -187,7 +187,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node core/model/aufnahme_lauf.js
 
-      - name: Hypothesen aus eigenen Fehlern (hoechstens drei neue je Lauf, Huerde zaehlt jede mit, Ergebnis im Experimentregister)
+      - name: Hypothesen aus eigenen Fehlern (jede mit realistischer Chance, Huerde zaehlt jede mit, Ergebnis im Experimentregister)
         run: node core/model/hypothesen_lauf.js
 
       - name: Prognose je Spiel (naechste 7 Tage, Position ohne Quote = keine Wette)
@@ -329,6 +329,8 @@ jobs:
           node tests/t102_hypothesen.js
           node tests/t103_zweites_fachgebiet.js
           node tests/t104_budget_lernverlauf.js
+          node tests/t105_produktion_training.js
+          node tests/t106_versiegelung_lernkreis.js
           node tests/t91_wiki_aufmerksamkeit.js
           node tests/t92_bsd.js
           node tests/t93_kreis.js

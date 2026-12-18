@@ -1,5 +1,5 @@
 /* ===================================================================================
-   ONDO CORE - Lauf "Hypothesen aus eigenen Fehlern" (Punkt 9). Liest luecken.json (Fehleranalyse), bildet hoechstens drei neue Hypothesen,
+   ONDO CORE - Lauf "Hypothesen aus eigenen Fehlern" (Punkt 9). Liest luecken.json (Fehleranalyse), bildet neue Hypothesen mit realistischer Chance (Macht >= 10 %),
    prueft sie ueber drei Zeitfenster gegen die Wahl des Champions und traegt jedes Ergebnis ins Experimentregister ein.
    Aufruf: node core/model/hypothesen_lauf.js [--nur-pruefen]
    Kein Netz, keine Uhr (Datum = Datenstand).
@@ -9,21 +9,25 @@ var LL=require('./lagen_lauf.js'), LA=require('./lagen.js'), FA=require('./fehle
 
 function lauf(ctx, luecken, register, heute, opt){
   opt=opt||LL.TRAINING;
-  var neue=HY.bilden(luecken, register), geprueft=HY.bisherGeprueft(register), ideen=LL.anzahlIdeen(__dirname);
+  if(!opt.cache) opt=Object.assign({}, opt, { cache:require('./modellcache.js').neu(null), modellstand:LL.MODELLSTAND });   /* Grundmodell je Fenster nur einmal trainieren, nicht je Hypothese */
+  var geprueft=HY.bisherGeprueft(register), ideen=LL.anzahlIdeen(__dirname);
   var pool=ctx.zeilen.filter(function(z){ return (z.r.rolle==='lernen'||z.r.rolle==='pruefen') && !z.r.zusatz && z.r.datum<ctx.stichtag; });
+  var fp=require('./budget.js').fingerabdruck(pool), kennung={ daten:fp.n+'-'+fp.summe, modellversion:LL.modellversion() };
+  /* Hypothesen mit realistischer Chance (Macht >= 10 % an der Huerde der naechsten Pruefung), ohne feste Hoechstzahl */
+  var neue=HY.bilden(luecken, register, { huerde:LL.zFuer(0.05/(ideen+geprueft+1)), daten:kennung.daten, max:opt&&opt.maxJeLauf });
   var dims=FA.dimsBauen(pool.filter(function(z){ return z.r.rolle==='pruefen'; }).map(function(z){ return { z:z }; }), 5);
   var ergebnisse=[];
   var geprueftJetzt=0;
   neue.forEach(function(h){
     var mit=HY.markieren(pool, h, dims);
     if(!mit){ ergebnisse.push({ h:h, grund:'Schnitt nicht nachbildbar' }); return; }
-    var folgen=LL.folgenBauen(mit, ctx.stichtag), M=Object.assign({}, LA.MERKMALE); M[h.name]=[h.name];
+    var folgen=LL.folgenBauen(mit, ctx.stichtag), M=Object.assign({}, ctx.merkmale||LA.MERKMALE); M[h.name]=[h.name];
     if(folgen.length<2){ ergebnisse.push({ h:h, grund:'zu wenige Zeitfenster' }); return; }
     var ue=HY.uebertragbar(folgen, h.name);
-    if(!ue.ok){ ergebnisse.push({ h:h, grund:'nicht pruefbar: Lage in nur '+ue.fensterMitFaellen+' von '+ue.je.length+' Fenstern vertreten', eintrag:HY.eintragNichtPruefbar(h, ue, heute, ctx.basis) }); return; }
+    if(!ue.ok){ ergebnisse.push({ h:h, grund:'nicht pruefbar: Lage in nur '+ue.fensterMitFaellen+' von '+ue.je.length+' Fenstern vertreten', eintrag:HY.eintragNichtPruefbar(h, ue, heute, ctx.basis, kennung) }); return; }
     var huerde=LL.zFuer(0.05/(ideen+geprueft+geprueftJetzt+1)); geprueftJetzt++;
     var r=LL.pruefeKandidat(folgen, ctx.basis, h.name, Object.assign({ merkmale:M }, opt), Math.round(huerde*100)/100);
-    ergebnisse.push({ h:h, r:r, eintrag:HY.eintrag(h, r, r.huerde, heute, ctx.basis) });
+    ergebnisse.push({ h:h, r:r, eintrag:HY.eintrag(h, r, r.huerde, heute, ctx.basis, kennung) });
   });
   return { ergebnisse:ergebnisse, eintraege:ergebnisse.filter(function(e){ return e.eintrag; }).map(function(e){ return e.eintrag; }), vorher:geprueft, ideen:ideen };
 }
