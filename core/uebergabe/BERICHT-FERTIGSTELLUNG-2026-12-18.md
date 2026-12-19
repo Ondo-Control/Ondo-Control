@@ -22,7 +22,7 @@ Vier Dinge habe ich gebaut oder behoben. Sie sind unten einzeln beschrieben, jed
 
 ### 2. Was ich zuerst geprüft habe
 
-Alle 110 vorhandenen Tests des Übergabestands bestehen. Nach meinen Änderungen bestehen alle 112 Tests, einschließlich der zwei neuen. `python3 pruefe.py` meldet ALLES SAUBER. Die Selbstprüfung meldet „alles belegt“.
+Alle 110 vorhandenen Tests des Übergabestands bestehen. Nach meinen Änderungen bestehen alle 113 Tests, einschließlich der drei neuen. `python3 pruefe.py` meldet ALLES SAUBER. Die Selbstprüfung meldet „alles belegt“.
 
 `main` hat sich seit der Übergabe nur in den automatisch erzeugten Daten verändert, nicht im Code. Deshalb ließ sich alles ohne Konflikt zusammenführen.
 
@@ -129,21 +129,24 @@ Keine Geldkosten. Der Lernverlauf braucht rund 30 Minuten Rechenzeit, der tägli
 | `tests/t111_training_rechengleich.js` (neu) | wörtliche Kopie des alten Trainings; Vergleich bitgleich (künstlich, echte Teilmenge); Gegenprobe Schrittwachstum 1,49. |
 | `tests/t112_zeitpunkt_gesamt.js` (neu) | Abschneide-Test auf echten Daten, 3 feste + 2 automatisch gesuchte Stichtage (Nachrichten bzw. Trainer-Amtsbeginn am Spieltag); Wetter als sichtbare Gegenprobe. |
 | `tests/t92_bsd.js`, `t110_uebernahme_budget.js`, `t50_sprache.js` | neue Prüfungen mit Gegenproben. |
+| `tests/t113_trainer_teilausfall.js` (neu, 19.12.) | echtes `trainer_bauen.js` in einer Ordnerkopie mit echtem Katalog und echtem `trainer.json`; Wikidata-Antworten der Tagesläufe 18.12. und 19.12. Land für Land nachgestellt; Gegenprobe ohne Absicherung. |
 | `tests/t107_mutationen.js` | 7 neue Mutationen (Training ×2, Bzzoiro-Abrufzeit, Nachrichten Spieltag, Trainer Spieltag, W1 ×2); alte W1-Mutation umbenannt. |
 | `core/model/generated/lernverlauf.json`, `nachweis.json`, `erkenntnisse.json` | neuer Lauf, Codestand `6e12199d`. |
 
 ### B2. Nachweise
 
-- Endstand (lokal, zwei Commits direkt auf `main` `2163e0f`; der zweite enthält diesen Bericht): alle 112 Tests bestehen, t107 41 von 41 Mutationen erkannt, `python3 pruefe.py` ALLES SAUBER, Selbstprüfung „alles belegt“. Die Testreihe hat keine Datei im Repository verändert.
+- Endstand (lokal, zwei Commits direkt auf `main` `2163e0f`; der zweite enthält diesen Bericht): alle 112 Tests der vollen Testreihe bestehen (Lauf vom 18.12.), dazu `t113` (19.12., einzeln); t107 41 von 41 Mutationen erkannt, `python3 pruefe.py` ALLES SAUBER, Selbstprüfung „alles belegt“. Die Testreihe hat keine Datei im Repository verändert.
 - Training bitgleich: Referenz-Hashes (SHA-256 über das ganze Trainingsergebnis) für vier Gruppenwahlen auf echten Daten vor/nach identisch, z. B. `[]` → Prüfsumme `f67652b8`, Verlust 0.9904159322764837; Zeit 16,4 s → 2,8 s.
 - Lernverlauf 2024/2025 identisch mit dem lokalen Lauf `0d86090` des Übergabeberichts (2024 neu 1,0203; 2025 neu 0,9781).
-- Datenauffrischung (W2) gemessen: Die täglichen Änderungen von `trainer.json` zwischen 14.12. und 18.12. (6 Stände) ändern kein Merkmal eines freien Spiels; kein neuer Merkmalswahl-Versuch entsteht daraus.
+- Datenauffrischung (W2), **berichtigt am 19.12.**: Meine Messung über sechs gespeicherte Stände von `trainer.json` (14.–18.12.) fand keine Änderung an Merkmalen freier Spiele. Sie konnte aber nur gespeicherte Stände sehen. Der Tageslauf auf `main` ist am 18.12. (Run 50287314939) und am 19.12. (Run 50501843138) gescheitert, weil Wikidata die Trainerdaten nur teilweise lieferte: am 18.12. `it` 502 und `pt` 429, am 19.12. `de` 502, `en` 502 und `fr` 429. Der damalige Code von `trainer_bauen.js` schrieb dennoch ein neues `trainer.json` mit 257 bzw. 159 von 428 Mannschaften. Dadurch änderten sich Werte alter Spiele, die Merkmalswahl lief als neuer Prüfbuch-Versuch (18.12.: Versuch 4, Hürde 4,21; 19.12.: Versuch 7, Hürde 4,43), und `t38` (mehr als 300 Mannschaften) schlug fehl. Beide Läufe haben nichts gespeichert; das Prüfbuch im Repository blieb bei 6 Versuchen.
+- Absicherung in `core/data/trainer_bauen.js` (aus `0d86090`), belegt mit `tests/t113_trainer_teilausfall.js`: Fehlt ein Land, bleibt `trainer.json` bytegleich (Fall 18.12.: Meldung „fehlt: it, pt“; Fall 19.12.: „fehlt: de, fr“). Im Fall 19.12. gilt `en` als geliefert, weil die Wales-Datei `en2` ankam und unter `en` zählt; das ist hier unschädlich, weil `de` und `fr` fehlen. Fällt nur England aus, greift die zweite Stufe: weniger als 98 % der bisher zugeordneten Mannschaften → `trainer.json` bleibt unverändert (im Test geprüft). Gegenprobe: Dieselben Eingaben gegen das Skript ohne die Absicherung überschreiben `trainer.json` mit 257 (18.12., gleich wie im echten Lauf) bzw. 158 (19.12.; echter Lauf 159, der Unterschied kommt von den nachgestellten Wales-Daten) Mannschaften. Ein vollständiger Abruf wird weiterhin geschrieben.
+- Grenze der Absicherung: Ein Land, das gültige, aber nur leicht unvollständige Daten liefert (Verlust unter 2 % der Zuordnungen), wird nicht erkannt und kann Werte alter Spiele weiter verändern. Die Absicherung ist erst wirksam, wenn dieser Stand auf `main` liegt; `main` (`3f908b6`) enthält sie noch nicht.
 - Prüfbuch real: unverändert 6 Versuche, 4,29 % verbraucht (davon 3,75 % durch nachgetragene Versuche 1 und 3).
 
 ### B3. Bekannte Grenzen (aus dem Übergabebericht, Stand jetzt)
 
 - W1: behoben (siehe 3.2).
-- W2: Risiko besteht weiter, in sechs Tagesständen nicht eingetreten; keine Regeländerung ohne Ondo.
+- W2: eingetreten in den gescheiterten Tagesläufen vom 18.12. und 19.12. (siehe B2). Den gemessenen Fall (Teil-Ausfall von Wikidata) fängt die Absicherung in `trainer_bauen.js` ab, belegt mit `t113`; leichte Teilverluste unter 2 % nicht. Grundsätzlich bleibt: geänderte Quelldaten verändern Werte alter Spiele und erzeugen einen neuen Prüfbuch-Versuch; keine Regeländerung ohne Ondo.
 - W3: unverändert (Budget ist Regel, nachgetragene Versuche bleiben gezählt).
 - W4: Testgrenze ist reihenfolgeabhängig; statistisch gültig (Bonferroni mit vorab fester Zahl), kann aber späte Kandidaten auslassen.
 - W5: jetzt gemessen – voller Lernverlauf mit allen Zeitpunkt-Änderungen (Ergebnis Abschnitt 4).
