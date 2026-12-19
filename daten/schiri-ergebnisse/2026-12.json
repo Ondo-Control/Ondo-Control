@@ -1848,6 +1848,66 @@
    "torGast": 0,
    "quelle": "football-data.org",
    "halbzeit": "0:0"
+  },
+  {
+   "datum": "2026-12-18",
+   "anpfiff": "19:30",
+   "wettbewerb": "Bundesliga",
+   "heim": "FC Bayern München",
+   "gast": "SV Werder Bremen",
+   "status": "FT",
+   "torHeim": 2,
+   "torGast": 0,
+   "quelle": "football-data.org",
+   "halbzeit": "1:0"
+  },
+  {
+   "datum": "2026-12-18",
+   "anpfiff": "17:30",
+   "wettbewerb": "Serie A",
+   "heim": "Frosinone Calcio",
+   "gast": "SS Lazio",
+   "status": "FT",
+   "torHeim": 2,
+   "torGast": 6,
+   "quelle": "football-data.org",
+   "halbzeit": "0:2"
+  },
+  {
+   "datum": "2026-12-18",
+   "anpfiff": "19:00",
+   "wettbewerb": "Eredivisie",
+   "heim": "Telstar 1963",
+   "gast": "Willem II Tilburg",
+   "status": "FT",
+   "torHeim": 2,
+   "torGast": 0,
+   "quelle": "football-data.org",
+   "halbzeit": "2:0"
+  },
+  {
+   "datum": "2026-12-18",
+   "anpfiff": "19:45",
+   "wettbewerb": "Serie A",
+   "heim": "US Lecce",
+   "gast": "FC Internazionale Milano",
+   "status": "FT",
+   "torHeim": 1,
+   "torGast": 5,
+   "quelle": "football-data.org",
+   "halbzeit": "0:3"
+  },
+  {
+   "datum": "2026-12-18",
+   "anpfiff": "20:00",
+   "wettbewerb": "Championship",
+   "heim": "West Bromwich Albion FC",
+   "gast": "Sheffield United FC",
+   "status": "FT",
+   "torHeim": 2,
+   "torGast": 0,
+   "quelle": "football-data.org",
+   "halbzeit": "1:0"
   }
  ]
 }
