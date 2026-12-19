@@ -126,7 +126,7 @@ function versuchAnmelden(pb, zeilen, basis, namen, stichtag){
 }
 function versuchEintragen(pb, v, versuche){
   var PB=require('./pruefbuch.js');
-  PB.eintragen(pb.buch, v.anm, pb.art, v.fp, LL.modellversion(), pb.heute, { bestanden:(versuche||[]).filter(function(x){ return x.entscheidung==='angenommen'; }).map(function(x){ return x.name; }) });
+  PB.eintragen(pb.buch, v.anm, pb.art, v.fp, LL.modellversion(), pb.heute, { bestanden:(versuche||[]).filter(function(x){ return x.entscheidung==='angenommen'; }).map(function(x){ return x.name; }), testsTatsaechlich:(versuche||[]).length });   /* je Merkmal genau ein pruefen() */
 }
 /* Eine Datei durchlaufen: Spalten erkennen, bauen, zuordnen, jedes Merkmal pruefen. huerdeFuer: Funktion (alt, nur Tests) oder { buch, art, heute } (Pruefbuch). */
 function datei(csvText, zeilen, schluessel, basis, huerdeFuer, stichtag, opt){
@@ -167,10 +167,17 @@ function datei(csvText, zeilen, schluessel, basis, huerdeFuer, stichtag, opt){
    und der Datenstand hoechstens MAX_ALTER Tage vor dem Spiel liegt (veraltete Staende werden NICHT benutzt). Sonst null, der Aufrufer rechnet wie bisher. */
 var MAX_ALTER=21;
 function tageZwischen(a,b){ return (Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/86400000; }
-function vorhersageErweitert(auf, x, hk, gk, datum){
+/* Pruefbefund 19.12.2026: (1) nur Modelle mit status 'bestaetigt' (eine selbst gefundene Quelle wird erst nach unabhaengiger Bestaetigung an
+   Spielen, die ihre Pruefung nicht gesehen hat, produktiv; bestaetigung.js); (2) mit benutzteNamen: nur, wenn das Modell alle diese Merkmale
+   enthaelt (sonst ueberschriebe es gelernte Erkenntnisse) - dann { nichtBenutzt:Grund } statt null. */
+function vorhersageErweitert(auf, x, hk, gk, datum, benutzteNamen){
   if(!auf || !auf.modelle) return null;
+  var grund=null;
   for(var i=0;i<auf.modelle.length;i++){
     var m=auf.modelle[i], md=m.modell; if(!md || !m.stand || tageZwischen(m.stand, datum)>MAX_ALTER || tageZwischen(m.stand, datum)<0) continue;
+    if(m.status!=='bestaetigt'){ grund=grund||(m.quelle+': Kandidat, unabhaengige Bestaetigung steht aus'); continue; }
+    var fehlt=(benutzteNamen||[]).filter(function(n){ return md.namen.indexOf(n)<0; });
+    if(fehlt.length){ grund=m.quelle+': Modell ohne '+fehlt.join(', ')+' (wuerde gelernte Erkenntnisse ueberschreiben)'; continue; }
     var x2=Object.assign({}, x), ok=true;
     var sw=m.spielWerte&&m.spielWerte[datum+'|'+hk+'|'+gk];   /* Werte je Spiel (z. B. vorausgesagte Aufstellung) */
     (m.merkmale||[]).forEach(function(n){ if(m.spielWerte){ if(!sw || typeof sw[n]!=='number'){ ok=false; return; } x2[n]=sw[n]; return; } var ts=m.teamStand&&m.teamStand[n]; if(!ts || ts[hk]===undefined || ts[gk]===undefined){ ok=false; return; } x2[n]=ts[hk]-ts[gk]; });
@@ -178,12 +185,12 @@ function vorhersageErweitert(auf, x, hk, gk, datum){
     var alleDa=md.namen.every(function(n){ return typeof x2[n]==='number' && isFinite(x2[n]); }); if(!alleDa) continue;
     return { p:LA.vorhersage(md, x2), quelle:'Aufgenommene Daten ('+m.quelle+': '+(m.merkmale||[]).join(', ')+')' };
   }
-  return null;
+  return grund?{ nichtBenutzt:grund }:null;
 }
 function text(b){
   if(!b) return 'Die Aufnahme ist noch nicht gelaufen.';
   var s='Ich habe '+b.quellen.length+' Datenquelle(n) angesehen: '+b.angenommen+' Merkmal(e) uebernommen, '+b.abgelehnt+' geprueft und verworfen, '+b.verworfeneQuellen+' Quelle(n) ohne passende Daten.';
   var gut=b.quellen.filter(function(q){ return q.gewaehlt&&q.gewaehlt.length; }).map(function(q){ return q.name+': '+q.gewaehlt.join(', '); });
-  return s+(gut.length?' Neu im Core: '+gut.join('; ')+'.':'')+(b.fehlerSumme?' '+b.fehlerSumme+' Abruf(e) ausgefallen.':'');
+  return s+(gut.length?' Als Kandidat vermerkt (erst nach unabhaengiger Bestaetigung in den Tipps): '+gut.join('; ')+'.':'')+(b.fehlerSumme?' '+b.fehlerSumme+' Abruf(e) ausgefallen.':'');
 }
 module.exports={ versuchAnmelden:versuchAnmelden, versuchEintragen:versuchEintragen,  vorhersageErweitert:vorhersageErweitert, MAX_ALTER:MAX_ALTER, csvLesen:csvLesen, datumLesen:datumLesen, spalten:spalten, merkmaleBauen:merkmaleBauen, zuordnen:zuordnen, pruefen:pruefen, datei:datei, text:text, MIN_ZUGEORDNET:MIN_ZUGEORDNET, FENSTER:FENSTER };

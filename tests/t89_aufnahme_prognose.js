@@ -23,7 +23,7 @@ var R=liga(9,false), rr=A.datei(R.csv, R.core, sk, [], function(){ return 2.5; }
 u.pruef('Gegenprobe Rauschen: kein Modell', rr.ok && rr.modell===null);
 u.block('Prognose kommender Spiele');
 var n=r.gewaehlt[0], ts={}; ts[n]={ teama:1.5, teamb:-1.5 };
-var auf={ modelle:[{ quelle:'Q', datei:'d.csv', stand:'2026-12-01', merkmale:[n], teamStand:ts, modell:r.modell }] };
+var auf={ modelle:[{ status:'bestaetigt', quelle:'Q', datei:'d.csv', stand:'2026-12-01', merkmale:[n], teamStand:ts, modell:r.modell }] };   /* bestaetigt (bestaetigung.js); Kandidaten pruefen t114 */
 var x={ lnH:Math.log(0.45), lnD:Math.log(0.25), lnA:Math.log(0.30) }, L2=L.core[0].x; x=Object.assign({}, L2);
 var e=A.vorhersageErweitert(auf, x, 'teama', 'teamb', '2026-12-10');
 u.pruef('Frischer Stand, beide Mannschaften da: Wahrscheinlichkeiten, Summe 1, Quelle genannt', e && Math.abs(e.p[0]+e.p[1]+e.p[2]-1)<1e-9 && /Aufgenommene Daten/.test(e.quelle));

@@ -54,7 +54,7 @@
     "erkenntnisseAngewandt": []
    },
    "erkenntnisseAngewandt": 0,
-   "rechenzeitSekunden": 65,
+   "rechenzeitSekunden": 86,
    "huerdeWahl": 3.65
   },
   {
@@ -105,7 +105,7 @@
     "erkenntnisseAngewandt": []
    },
    "erkenntnisseAngewandt": 0,
-   "rechenzeitSekunden": 53,
+   "rechenzeitSekunden": 68,
    "huerdeWahl": 4.21
   },
   {
@@ -156,7 +156,7 @@
     "erkenntnisseAngewandt": []
    },
    "erkenntnisseAngewandt": 0,
-   "rechenzeitSekunden": 81,
+   "rechenzeitSekunden": 109,
    "huerdeWahl": 4.43
   },
   {
@@ -207,7 +207,7 @@
     "erkenntnisseAngewandt": []
    },
    "erkenntnisseAngewandt": 0,
-   "rechenzeitSekunden": 151,
+   "rechenzeitSekunden": 197,
    "huerdeWahl": 4.58
   },
   {
@@ -258,7 +258,7 @@
     "erkenntnisseAngewandt": []
    },
    "erkenntnisseAngewandt": 0,
-   "rechenzeitSekunden": 109,
+   "rechenzeitSekunden": 147,
    "huerdeWahl": 4.68
   },
   {
@@ -309,7 +309,7 @@
     "erkenntnisseAngewandt": []
    },
    "erkenntnisseAngewandt": 0,
-   "rechenzeitSekunden": 157,
+   "rechenzeitSekunden": 180,
    "huerdeWahl": 4.76
   },
   {
@@ -362,7 +362,7 @@
     "erkenntnisseAngewandt": []
    },
    "erkenntnisseAngewandt": 0,
-   "rechenzeitSekunden": 302,
+   "rechenzeitSekunden": 354,
    "huerdeWahl": 4.83
   },
   {
@@ -417,7 +417,7 @@
     "erkenntnisseAngewandt": []
    },
    "erkenntnisseAngewandt": 0,
-   "rechenzeitSekunden": 427,
+   "rechenzeitSekunden": 475,
    "huerdeWahl": 4.89
   },
   {
@@ -470,7 +470,7 @@
     "erkenntnisseAngewandt": []
    },
    "erkenntnisseAngewandt": 0,
-   "rechenzeitSekunden": 435,
+   "rechenzeitSekunden": 596,
    "huerdeWahl": 4.94
   }
  ],
@@ -514,7 +514,7 @@
    "spiele": 37631
   },
   "steigungVorsprungJeZyklus": 0.00013,
-  "rechenzeitSekunden": 1780
+  "rechenzeitSekunden": 2212
  },
  "hypothesen": {
   "gebildet": 90,
@@ -562,6 +562,6 @@
   "fremd": 1.0478,
   "zCoreBesser": 0.88
  },
- "text": "Historische Simulation, 9 Durchgaenge, 37631 Spiele, die im jeweiligen Durchgang beim Lernen unbekannt waren (kein unberuehrter Endtest: Merkmale und Einstellungen sind auf denselben Jahren entstanden; Verlust je Spiel, kleiner ist besser; Vorsprung positiv = gelernter Core besser): nach gegen vor dem Lernen +0.00084 (z 3.8); gegen das bisherige Modell (alte Regel) +0.00007 (z 1.37); gegen nur kalibriert +0.00018 (z 3.46); Beitrag eigener Erkenntnisse +0 (z 0). Rechenzeit gesamt 1780 s. Buchmacher (versiegelte Spiele 565): Core 1.0019, Pinnacle 0.969, Kombination 0.9696. Historische Quoten: keine erlaubte Quelle. Fremdes Modell (237 Spiele): Core 1.0332, fremd 1.0478 (z 0.88).",
- "stand": "2026-12-18"
+ "text": "Historische Simulation, 9 Durchgaenge, 37631 Spiele, die im jeweiligen Durchgang beim Lernen unbekannt waren (kein unberuehrter Endtest: Merkmale und Einstellungen sind auf denselben Jahren entstanden; Verlust je Spiel, kleiner ist besser; Vorsprung positiv = gelernter Core besser): nach gegen vor dem Lernen +0.00084 (z 3.8); gegen das bisherige Modell (alte Regel) +0.00007 (z 1.37); gegen nur kalibriert +0.00018 (z 3.46); Beitrag eigener Erkenntnisse +0 (z 0). Rechenzeit gesamt 2212 s. Buchmacher (versiegelte Spiele 565): Core 1.0019, Pinnacle 0.969, Kombination 0.9696. Historische Quoten: keine erlaubte Quelle. Fremdes Modell (237 Spiele): Core 1.0332, fremd 1.0478 (z 0.88).",
+ "stand": "2026-12-19"
 }

@@ -39,6 +39,11 @@ var b4=await S.lauf({ hol:async function(){ return { status:429, json:null }; },
 u.pruef('Gegenprobe: Anfragegrenze 429 -> sauberer Abbruch, kein Absturz', /429/.test(b4.abbruch));
 
 u.block('Merkmale: Stammspieler nur aus Vorspielen');
+/* Seit dem Pruefbefund 19.12.2026 zaehlt ein vorab vorausgesagter Stand nur MIT Abrufzeit (bsd_sammeln.js schreibt sie immer). Die kuenstlichen
+   Daten bekommen deshalb, wo sie fehlt, einen Abruf am Vortag 09:00 UTC; Faelle mit eigener Abrufzeit bleiben, wie sie sind. */
+function mitAbruf(l){ return l.map(function(s){ function f(a){ return a && a.status!=='confirmed' && !('geholt' in a) ? Object.assign({ geholt:new Date(Date.parse(s.datum+'T00:00:00Z')-15*3600e3).toISOString() }, a) : a; }
+  return Object.assign({}, s, { aufst:f(s.aufst), verlauf:s.verlauf?s.verlauf.map(f):s.verlauf }); }); }
+function bauM(l, h){ return BM.bauen(mitAbruf(l), h); }
 function team(t){ return { stamm:new Array(11).fill(0).map(function(_,i){ return t*100+i; }), ersatz:[t*100+50,t*100+51,t*100+52,t*100+53,t*100+54] }; }
 function elf(T, fehlen){ return T.stamm.slice(0, 11-fehlen).concat(T.ersatz.slice(0,fehlen)); }
 var tA=team(1), tB=team(2), sp2=[];
@@ -47,7 +52,7 @@ for(var i=0;i<6;i++){ var a0={ status:'confirmed', elf_h:elf(tA,0), elf_a:elf(tB
 var a20={ status:'confirmed', elf_h:elf(tA,3), elf_a:elf(tB,0), fehlt_h:[{ id:110 },{ id:109 }], fehlt_a:[] }; sp2.push({ datum:'2020-01-20', hk:'a', gk:'b', aufst:a20, verlauf:vor(a20) });
 sp2.push({ datum:'2020-01-25', hk:'a', gk:'b', aufst:{ status:'confirmed', elf_h:elf(tA,2), elf_a:elf(tB,0), fehlt_h:[], fehlt_a:[] } });
 sp2.push({ datum:'2030-01-01', hk:'a', gk:'b', aufst:{ status:'predicted', elf_h:elf(tA,1), elf_a:elf(tB,2), fehlt_h:null, fehlt_a:null } });
-var bau=BM.bauen(sp2, '2026-12-13');
+var bau=bauM(sp2, '2026-12-13');
 u.pruef('Erste 5 Spiele ohne Wert (zu wenige Vorspiele), danach Werte', !bau.jeSpiel['2020-01-01|a|b'] && !bau.jeSpiel['2020-01-05|a|b'] && bau.jeSpiel['2020-01-06|a|b'] && bau.jeSpiel['2020-01-06|a|b'].dq_bsd_stamm===0);
 u.pruef('Drei Stammspieler fehlen bei a: stamm -3, gemeldete Ausfaelle -> fehlt 2', bau.jeSpiel['2020-01-20|a|b'].dq_bsd_stamm===-3 && bau.jeSpiel['2020-01-20|a|b'].dq_bsd_fehlt===2);
 u.pruef('Kommendes Spiel mit vorausgesagter Elf: Wert je Spiel, ohne Meldung fehlt = 0', bau.kommend['2030-01-01|a|b'] && bau.kommend['2030-01-01|a|b'].dq_bsd_stamm===1 && bau.kommend['2030-01-01|a|b'].dq_bsd_fehlt===0);
@@ -56,11 +61,14 @@ var spZ=sp2.slice(0,6), aZ={ status:'predicted', elf_h:elf(tA,3), elf_a:elf(tB,0
 var spSpaet=spZ.concat([{ datum:'2020-01-20', hk:'a', gk:'b', anstoss:'2020-01-20T15:00:00Z', aufst:Object.assign({ geholt:'2020-01-20T15:30:00Z' }, aZ) }]);
 var spFrueh=spZ.concat([{ datum:'2020-01-20', hk:'a', gk:'b', anstoss:'2020-01-20T15:00:00Z', aufst:Object.assign({ geholt:'2020-01-20T09:10:00Z' }, aZ) }]);
 var spOhneAnst=spZ.concat([{ datum:'2020-01-20', hk:'a', gk:'b', aufst:Object.assign({ geholt:'2020-01-20T09:10:00Z' }, aZ) }]);
-u.pruef('Zeitpunkt-Treue (Abrufzeit): vorausgesagte Elf, NACH dem Anstoss abgerufen -> kein Wert', !BM.bauen(spSpaet,'2026-12-13').jeSpiel['2020-01-20|a|b']);
-u.pruef('Gegenprobe: dieselbe Elf VOR dem Anstoss abgerufen -> Wert (stamm -3)', (BM.bauen(spFrueh,'2026-12-13').jeSpiel['2020-01-20|a|b']||{}).dq_bsd_stamm===-3);
-u.pruef('Ohne Anstosszeit zaehlt nur ein Abruf vor Mitternacht UTC des Spieltags', !BM.bauen(spOhneAnst,'2026-12-13').jeSpiel['2020-01-20|a|b']);
+u.pruef('Zeitpunkt-Treue (Abrufzeit): vorausgesagte Elf, NACH dem Anstoss abgerufen -> kein Wert', !bauM(spSpaet,'2026-12-13').jeSpiel['2020-01-20|a|b']);
+u.pruef('Gegenprobe: dieselbe Elf VOR dem Anstoss abgerufen -> Wert (stamm -3)', (bauM(spFrueh,'2026-12-13').jeSpiel['2020-01-20|a|b']||{}).dq_bsd_stamm===-3);
+var spOhneAbruf=spZ.concat([{ datum:'2020-01-20', hk:'a', gk:'b', anstoss:'2020-01-20T15:00:00Z', aufst:Object.assign({ geholt:null }, aZ) }]);
+u.pruef('Pruefbefund 19.12.: vorausgesagte Elf OHNE Abrufzeit -> kein Wert (auch im Verlauf)', !BM.bauen(spOhneAbruf,'2026-12-13').jeSpiel['2020-01-20|a|b'] && !BM.bauen(sp2.slice(0,7),'2026-12-13').jeSpiel['2020-01-20|a|b']);
+u.pruef('Gegenprobe: dieselben Daten mit Abrufzeit -> Wert', !!bauM(sp2.slice(0,7),'2026-12-13').jeSpiel['2020-01-20|a|b']);
+u.pruef('Ohne Anstosszeit zaehlt nur ein Abruf vor Mitternacht UTC des Spieltags', !bauM(spOhneAnst,'2026-12-13').jeSpiel['2020-01-20|a|b']);
 var a7={ status:'confirmed', elf_h:elf(tA,0).slice(0,10), elf_a:elf(tB,0), fehlt_h:[], fehlt_a:[] }, sp3=sp2.slice(0,6).concat([{ datum:'2020-01-07', hk:'a', gk:'b', aufst:a7, verlauf:vor(a7) }]);
-u.pruef('Gegenprobe: unvollstaendige Elf -> kein Wert', !BM.bauen(sp3,'2026-12-13').jeSpiel['2020-01-07|a|b']);
+u.pruef('Gegenprobe: unvollstaendige Elf -> kein Wert', !bauM(sp3,'2026-12-13').jeSpiel['2020-01-07|a|b']);
 
 u.block('Pruefung mit Huerde und Weg in die Tipps');
 function welt(seed, info){
@@ -77,16 +85,18 @@ function welt(seed, info){
   return { zeilen:zeilen, spiele:spiele, T:T };
 }
 var opt={ maxRunden:60, geduld:6, lernrate:1, bremse:0.0001 };
-var w1=welt(5,true), a1=BM.auswerten({ zeilen:w1.zeilen, basis:[], stichtag:'2100-01-01' }, BM.bauen(w1.spiele,'2026-12-13'), null, '2026-12-13', opt);
+var w1=welt(5,true), a1=BM.auswerten({ zeilen:w1.zeilen, basis:[], stichtag:'2100-01-01' }, bauM(w1.spiele,'2026-12-13'), null, '2026-12-13', opt);
 u.pruef('Fehlende Stammspieler mit echter Wirkung: dq_bsd_stamm angenommen, Modell mit Werten je kommendem Spiel', a1.bericht.gewaehlt.indexOf('dq_bsd_stamm')>=0 && a1.aufgenommen.modelle.length===1 && a1.aufgenommen.modelle[0].spielWerte['2030-01-01|t0|t1'].dq_bsd_stamm<0);
-var w0=welt(9,false), a0=BM.auswerten({ zeilen:w0.zeilen, basis:[], stichtag:'2100-01-01' }, BM.bauen(w0.spiele,'2026-12-13'), null, '2026-12-13', opt);
+var w0=welt(9,false), a0=BM.auswerten({ zeilen:w0.zeilen, basis:[], stichtag:'2100-01-01' }, bauM(w0.spiele,'2026-12-13'), null, '2026-12-13', opt);
 u.pruef('Gegenprobe: ohne Wirkung -> nichts angenommen, kein Modell', a0.bericht.gewaehlt.length===0 && !(a0.aufgenommen.modelle||[]).length);
-var wenig=BM.bauen(w1.spiele.slice(0,500),'2026-12-13'), aw=BM.auswerten({ zeilen:w1.zeilen, basis:[], stichtag:'2100-01-01' }, wenig, null, '2026-12-13', opt);
+var wenig=bauM(w1.spiele.slice(0,500),'2026-12-13'), aw=BM.auswerten({ zeilen:w1.zeilen, basis:[], stichtag:'2100-01-01' }, wenig, null, '2026-12-13', opt);
 u.pruef('Zu wenige gesammelte Spiele -> "sammle noch", nichts geprueft', /sammle noch/.test(aw.bericht.grund||'') && !aw.bericht.versuche.length);
 var mod=a1.aufgenommen.modelle[0], x={ lnH:Math.log(0.45), lnD:Math.log(0.25), lnA:Math.log(0.30) };
-var p=A.vorhersageErweitert({ modelle:[Object.assign({}, mod, { stand:'2029-12-30' })] }, x, 't0', 't1', '2030-01-01');
-u.pruef('Tipp fuer das kommende Spiel nutzt die vorausgesagte Elf', p && p.p && /Bzzoiro/.test(p.quelle));
-u.pruef('Gegenprobe: Spiel ohne vorausgesagte Elf -> Rueckfall (null)', A.vorhersageErweitert({ modelle:[Object.assign({}, mod, { stand:'2029-12-30' })] }, x, 't2', 't3', '2030-01-01')===null);
-u.pruef('Text nennt Ergebnis und Weg in die Tipps', /angenommen/.test(BM.text(a1.bericht)) && /kommende Spiele/.test(BM.text(a1.bericht)));
+var pK=A.vorhersageErweitert({ modelle:[Object.assign({}, mod, { stand:'2029-12-30' })] }, x, 't0', 't1', '2030-01-01');
+u.pruef('Pruefbefund 19.12.: angenommene Quelle ist Kandidat -> nicht in den Tipps, Grund genannt', mod.status==='kandidat' && pK && !pK.p && /Kandidat/.test(pK.nichtBenutzt));
+var modB=Object.assign({}, mod, { stand:'2029-12-30', status:'bestaetigt' }), p=A.vorhersageErweitert({ modelle:[modB] }, x, 't0', 't1', '2030-01-01');
+u.pruef('nach Bestaetigung: Tipp fuer das kommende Spiel nutzt die vorausgesagte Elf', p && p.p && /Bzzoiro/.test(p.quelle));
+u.pruef('Gegenprobe: Spiel ohne vorausgesagte Elf -> Rueckfall (null)', A.vorhersageErweitert({ modelle:[modB] }, x, 't2', 't3', '2030-01-01')===null);
+u.pruef('Text nennt Ergebnis und dass die Quelle Kandidat ist', /angenommen/.test(BM.text(a1.bericht)) && /Kandidat/.test(BM.text(a1.bericht)) && /unabhaengiger Bestaetigung/.test(BM.text(a1.bericht)));
 process.exit(u.bilanz());
 })();

@@ -70,7 +70,26 @@
     "logLoss1x2": 1.0302
    }
   ],
-  "gewaehlt": "K2"
+  "gewaehlt": "K2",
+  "pruefbuch": {
+   "art": "grundmodell",
+   "kandidaten": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6",
+    "K7",
+    "K8"
+   ],
+   "gewaehlt": "K2",
+   "spiele": 5677,
+   "letzte": "2026-05-24",
+   "versiegeltBenutzt": false,
+   "stichtag": "2026-08-01",
+   "fingerabdruck": "grundmodell|1115901e"
+  }
  },
  "abschluss": {
   "regel": "Log-Loss im Markt 1X2 auf den Holdout-Saisons, Modell gegen Grundquote der Liga",

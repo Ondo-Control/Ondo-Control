@@ -63,9 +63,9 @@ function quellenSuchen(zustand, archiv, gruppen, erworben, M0, ME, trE, training
   /* Pruefen ueber Zeitfenster als Versuch im Pruefbuch der Simulation */
   var fp=PB.fingerabdruck(pool, LA.namenVon(basis.filter(function(g){ return ME[g]; }), ME).concat(LA.namenVon(kand.map(function(x){ return x.gruppe; }), ME).slice(3))), an=PB.anmelden(zustand.buch, 'quellensuche', fp, LL.modellversion(), kand.length);
   if(an.wiederholung) return out;
-  var h=an.huerde;
+  var h=an.huerde, nTests=0;
   kand.forEach(function(x){
-    var r=LL.pruefeKandidat(folgen, basis, x.gruppe, trE, h), g={ gruppe:x.gruppe, z:r.z, huerde:h, stabil:r.stabil, besteht:r.besteHuerde };
+    nTests++; var r=LL.pruefeKandidat(folgen, basis, x.gruppe, trE, h), g={ gruppe:x.gruppe, z:r.z, huerde:h, stabil:r.stabil, besteht:r.besteHuerde };
     if(r.besteHuerde){
       var a=LA.trainieren(sp.training, sp.stopp, basis, trE), b=LA.trainieren(sp.training, sp.stopp, basis.concat([x.gruppe]), trE);
       var v=LA.vergleich(zukunft, LA.verlusteAuf(a, zukunft), LA.verlusteAuf(b, zukunft)), z=v.standardfehler>0?v.differenz/v.standardfehler:0;
@@ -75,7 +75,7 @@ function quellenSuchen(zustand, archiv, gruppen, erworben, M0, ME, trE, training
     }
     out.geprueft.push(g);
   });
-  PB.eintragen(zustand.buch, an, 'quellensuche', fp, LL.modellversion(), stichtag, { aufgenommen:out.aufgenommen.slice() });
+  PB.eintragen(zustand.buch, an, 'quellensuche', fp, LL.modellversion(), stichtag, { aufgenommen:out.aufgenommen.slice(), testsTatsaechlich:nTests });
   return out;
 }
 

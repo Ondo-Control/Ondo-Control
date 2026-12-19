@@ -104,7 +104,7 @@ function auswerten(ctx, reihen, vorher, heute, opt){
     var mm=LA.trainieren(sp.training, sp.stopp, ctx.basis.concat(b.gewaehlt), Object.assign({ merkmale:M }, opt));
     var stDatum=tageDavor(heute,1);
     b.gewaehlt.forEach(function(n){ aufg.merkmale.push({ name:n, quelle:QUELLE, datei:'wikimedia-pageviews', lizenz:'CC0', stand:stDatum, zugeordnet:zu.zugeordnet, z:(b.versuche.filter(function(v){ return v.name===n; })[0]||{}).z, teamStand:tsAuswahl[n] }); });
-    aufg.modelle.push({ quelle:QUELLE, datei:'wikimedia-pageviews', lizenz:'CC0', stand:stDatum, merkmale:b.gewaehlt.slice(), teamStand:tsAuswahl,
+    aufg.modelle.push({ status:'kandidat', unbekanntAb:ctx.stichtag, quelle:QUELLE, datei:'wikimedia-pageviews', lizenz:'CC0', stand:stDatum, merkmale:b.gewaehlt.slice(), teamStand:tsAuswahl,
       modell:{ namen:mm.namen, standardisierung:mm.standardisierung, gewichte:mm.gewichte.map(function(r){ return r.map(function(v){ return Math.round(v*1e5)/1e5; }); }), trainingsspiele:lern.length, pruefsumme:mm.pruefsumme } });
   }
   return { bericht:b, aufgenommen:aufg, versucheNeu:NAMEN.length };

@@ -26,11 +26,15 @@ function antworten(extra){
 var WALES=[{ c:{ value:'Qwales1' }, lab:{ value:'Nur Wales FC' }, coach:{ value:'Cw' }, start:{ value:'2020-01-01T00:00:00Z' } }];
 
 /* Ordnerkopie: Skript, identity, aliases; Katalog und Spiele verlinkt; trainer.json als echte Kopie */
-function lauf(dateien, ohneAbsicherung){
+function lauf(dateien, ohneAbsicherung, start){   /* ohneAbsicherung: true = alle Stufen weg, 'zweimal' = nur die Zwei-Abrufe-Regel weg */
   var D=fs.mkdtempSync(path.join(os.tmpdir(),'t113-')), C=path.join(D,'core','data'), G=path.join(C,'generated'), W=path.join(D,'wd');
   fs.mkdirSync(G,{ recursive:true }); fs.mkdirSync(W);
   var skript=fs.readFileSync(path.join(QUELLE,'trainer_bauen.js'),'utf8');
   if(ohneAbsicherung){
+    var vz=skript; skript=skript.replace('zusammenfuehren(altJ&&altJ.teams, altJ&&altJ.entfernungOffen, e.teams)','zusammenfuehren(null, null, e.teams)');
+    if(skript===vz) throw new Error('Gegenprobe: Zwei-Abrufe-Regel nicht gefunden');
+  }
+  if(ohneAbsicherung===true){
     var vorher=skript;
     skript=skript.replace(/\n  if\(fehlt\.length\)\{[^\n]*/,'').replace(/\n  if\(laender\.length<7\)\{[^\n]*/,'').replace(/\n  if\(altN && n<altN\*0\.98\)\{[^\n]*/,'');
     if(skript===vorher || /altN\*0\.98\)\{/.test(skript)) throw new Error('Gegenprobe: Absicherung nicht gefunden');
@@ -40,7 +44,7 @@ function lauf(dateien, ohneAbsicherung){
   fs.copyFileSync(path.join(QUELLE,'aliases.json'), path.join(C,'aliases.json'));
   fs.symlinkSync(path.join(QUELLE,'generated','katalog.json'), path.join(G,'katalog.json'));
   fs.symlinkSync(path.join(QUELLE,'generated','spiele'), path.join(G,'spiele'));
-  fs.writeFileSync(path.join(G,'trainer.json'), ORIGINAL);
+  fs.writeFileSync(path.join(G,'trainer.json'), start||ORIGINAL);
   Object.keys(dateien).forEach(function(f){ fs.writeFileSync(path.join(W,f), dateien[f]); });
   var r=cp.spawnSync(process.execPath, [path.join(C,'trainer_bauen.js'), '--wd', W], { encoding:'utf8' });
   var neu=fs.readFileSync(path.join(G,'trainer.json'),'utf8');
@@ -74,6 +78,21 @@ u.block('Nur England faellt aus, Wales (en2) kommt an');
 var fen=lauf(dateienAus(JE, { 'wd_en.json':'502' }));
 u.pruef('Laenderpruefung greift nicht (en ueber en2), die Mannschaftszahl faengt es ab', !/Abruf unvollstaendig/.test(fen.aus) && /statt bisher \d+ Mannschaften/.test(fen.aus));
 u.pruef('trainer.json bytegleich', fen.neu===ORIGINAL);
+
+u.block('Kleiner Teilverlust (Pruefbefund 19.12.): eine Mannschaft fehlt in einem sonst vollstaendigen Abruf');
+function gleich(a,b){ var ka=Object.keys(a).sort(), kb=Object.keys(b).sort(); return JSON.stringify(ka)===JSON.stringify(kb) && ka.every(function(k){ return JSON.stringify(a[k])===JSON.stringify(b[k]); }); }
+var opfer=ms.filter(function(t){ return TJ.teams[t.key] && TJ.teams[t.key].length>=2; })[0], JEk=JSON.parse(JSON.stringify(JE));
+JEk[opfer.land]=JEk[opfer.land].filter(function(b){ return b.lab.value!==opfer.name; });
+var k1=lauf(dateienAus(JEk)), k1j=JSON.parse(k1.neu);
+u.pruef('erster Abruf ohne die Mannschaft: ihre Amtszeiten bleiben, alle Amtszeiten unveraendert ('+opfer.key+')', gleich(k1j.teams, TJ.teams) && k1j.zugeordnet===TJ.zugeordnet && k1j.entfernungOffen.length===TJ.teams[opfer.key].length);
+var k2=lauf(dateienAus(JE), false, k1.neu), k2j=JSON.parse(k2.neu);
+u.pruef('naechster Abruf wieder vollstaendig: nichts entfernt, Liste offen leer', gleich(k2j.teams, TJ.teams) && k2j.entfernungOffen.length===0);
+var k3=lauf(dateienAus(JEk), false, k1.neu), k3j=JSON.parse(k3.neu);
+u.pruef('berechtigte Korrektur: fehlt sie auch im zweiten Abruf hintereinander, wird sie entfernt (alle anderen unveraendert)', !k3j.teams[opfer.key] && k3j.zugeordnet===TJ.zugeordnet-1 && Object.keys(TJ.teams).filter(function(k){ return k!==opfer.key; }).every(function(k){ return JSON.stringify(k3j.teams[k])===JSON.stringify(TJ.teams[k]); }));
+var neuA={}; neuA[opfer.key]=[['2026-12-10', null]], kn=lauf(dateienAus(antworten(neuA)));
+u.pruef('neue Amtszeit gilt sofort', JSON.parse(kn.neu).teams[opfer.key].some(function(a){ return a[0]==='2026-12-10'; }));
+var kg=lauf(dateienAus(JEk), 'zweimal');
+u.pruef('Gegenprobe ohne Zwei-Abrufe-Regel: die Mannschaft verschwindet schon beim ersten Teilverlust', !JSON.parse(kg.neu).teams[opfer.key]);
 
 u.block('Gegenproben');
 var k=ms.filter(function(t){ return TJ.teams[t.key]; })[0], extra={}; extra[k.key]=[['2026-12-01', null]];

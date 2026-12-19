@@ -58,7 +58,7 @@ u.block('Pruefbuch im echten Lauf (lagen_lauf.lauf, echte Daten): gleicher Stand
   var aliases=JSON.parse(fs.readFileSync(path.join(hier,'..','data','aliases.json'),'utf8')), modell=JSON.parse(fs.readFileSync(path.join(hier,'generated','modell.json'),'utf8')), vers=JSON.parse(fs.readFileSync(path.join(hier,'versiegelt.json'),'utf8'));
   var af=path.join(hier,'..','data','generated','aufstellung.json'), aufst=fs.existsSync(af)?JSON.parse(fs.readFileSync(af,'utf8')):null, bestand=L.bestandLaden(path.join(hier,'..','data','generated'), aliases);
   var zeilen=FM.faelleBauen(bestand, modell.parameter, aufst), pool=zeilen.filter(function(z){ return (z.r.rolle==='lernen'||z.r.rolle==='pruefen') && !z.r.zusatz && z.r.datum<vers.stichtag; });
-  var fp=PB.fingerabdruck(pool, LA.namenVon(LL.gruppenZurWahl(FM).mitAufstellung)), b=PB.leer(), an=PB.anmelden(b,'merkmalswahl',fp,LL.modellversion(),LL.anzahlIdeen(hier)); PB.eintragen(b, an, 'merkmalswahl', fp, LL.modellversion(), '2026-12-18');
+  var fp=PB.fingerabdruck(pool, LA.namenVon(LL.gruppenZurWahl(FM).mitAufstellung)), b=PB.leer(), an=PB.anmelden(b,'merkmalswahl',fp,LL.modellversion(),LL.anzahlIdeen(hier)); PB.eintragen(b, an, 'merkmalswahl', fp, LL.modellversion(), '2026-12-18', { testsTatsaechlich:an.tests });
   var r1=LL.lauf(bestand, modell.parameter, vers.stichtag, LL.TRAINING, aufst, null, '2026-12-19', b);
   u.pruef('gleicher Stand wie Versuch 1: Wiederholung, nichts gerechnet ('+r1.grund+')', r1.uebersprungen===true && !r1.mengen);
 })();

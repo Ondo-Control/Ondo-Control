@@ -212,6 +212,16 @@ jobs:
 
       # Korrektur W1: Eine heute bestandene Hypothese ist nur ein Kandidat (erkenntnisse.json, kandidatenTageslauf) und aendert die Tipps nicht.
       # Deshalb wird das Produktionsmodell hier nicht neu trainiert; in die Tipps gehen nur unabhaengig bestaetigte Erkenntnisse (Lernverlauf + Uebergabe).
+      # Pruefbefund 19.12.2026: Bestaetigungspfad. Ein Kandidat wird genau einmal an den zwoelf Monaten unbekannter FREIER Spiele nach seiner Pruefung
+      # gemessen (echtes Pruefbuch, Art bestaetigung). Solange diese Spiele versiegelt sind, wartet er (kein Test). Nur nach einer Bestaetigung wird die
+      # Produktion neu trainiert, damit die bestaetigte Erkenntnis in die Tipps kommt.
+      - name: Kandidaten an unbekannten freien Spielen bestaetigen
+        env:
+          MODELL_CACHE: modell_cache
+        run: |
+          node core/model/bestaetigung.js
+          if [ "$(node -e "console.log(require('./core/model/generated/bestaetigung.json').neuBestaetigt||0)")" != "0" ]; then node core/model/lagen_produktion.js; fi
+
       - name: Zwischenspeicher der Lernstaende nach den Hypothesen sichern
         if: always()
         uses: actions/cache/save@v4
@@ -351,6 +361,9 @@ jobs:
           node tests/t87_berichte_core.js
           node tests/t88_pi_ratings.js
           node tests/t89_aufnahme_prognose.js
+          node tests/t113_trainer_teilausfall.js
+          node tests/t114_kandidaten_aufstellung.js
+          node tests/t115_grundmodell_budget.js
           node tests/t90_vorbereitung.js
           node tests/t95_versiegelung_gewicht.js
           node tests/t96_lauf_reihenfolge.js

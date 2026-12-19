@@ -196,13 +196,21 @@ function lauf(bestand, kand, ondoRegeln){
   function gewertet(zeilen, rolle){ return zeilen.filter(function(z){ return z.rolle===rolle && !z.zusatz; }); }
 
   /* 1. Wahl - ohne Holdout */
+  var wahlSpiele=null;
   var wahl=kand.kandidaten.map(function(k){
-    var d=durchlauf(bestand, par(k), { ohneHoldout:true });
-    var kz=kennzahlen(gewertet(d.zeilen,'pruefen'), 'm1x2');
+    var d=durchlauf(bestand, par(k), { ohneHoldout:true }), pz=gewertet(d.zeilen,'pruefen');
+    if(!wahlSpiele) wahlSpiele=pz;
+    var kz=kennzahlen(pz, 'm1x2');
     return { name:k.name, lernrate:k.lernrate, saisonBehalt:k.saisonBehalt, dc:k.dc, spiele:kz.n, logLoss1x2:kz.logLossModell };
   });
   var sieger=wahl.slice().sort(function(a,b){ return a.logLoss1x2-b.logLoss1x2; })[0];
   var siegerK=kand.kandidaten.filter(function(k){ return k.name===sieger.name; })[0];
+  /* Pruefbefund 19.12.2026: die Wahl gehoert ins Gesamtkonzept des Pruefbuchs (pruefbuch.KONZEPT.auswahlen): vorab feste Kandidaten, keine versiegelten
+     Spiele, jede Wahl mit Fingerabdruck verzeichnet. Sie verbraucht kein Alpha, weil sie keine Aussage "besser als" mit Fehlerkontrolle trifft. */
+  var stichtagW=JSON.parse(require('fs').readFileSync(require('path').join(__dirname,'versiegelt.json'),'utf8')).stichtag;
+  var wahlPb={ art:'grundmodell', kandidaten:wahl.map(function(w){ return w.name; }), gewaehlt:sieger.name, spiele:wahlSpiele?wahlSpiele.length:0,
+    letzte:(wahlSpiele||[]).reduce(function(m,z){ return z.datum>m?z.datum:m; },''), versiegeltBenutzt:(wahlSpiele||[]).some(function(z){ return z.datum>=stichtagW; }), stichtag:stichtagW };
+  wahlPb.fingerabdruck=require('./pruefbuch.js').auswahlKennung(wahlPb, wahl.map(function(w){ return w.name+':'+w.logLoss1x2; }));
 
   /* 2. Abschluss - einmal ueber alles */
   var ende=durchlauf(bestand, par(siegerK), {});
@@ -252,7 +260,7 @@ function lauf(bestand, kand, ondoRegeln){
   var modell={ schema:1, stand:bestand.heute, kandidat:sieger.name, parameter:par(siegerK),
                mindestSpiele:regeln.mindestSpieleBelastbar, laender:laender };
   var bericht={ schema:1, stand:bestand.heute, festgelegt:kand.festgelegt,
-    wahl:{ regel:'kleinster Log-Loss 1X2 auf den Pruefsaisons, Holdout weggelassen', kandidaten:wahl, gewaehlt:sieger.name },
+    wahl:{ regel:'kleinster Log-Loss 1X2 auf den Pruefsaisons, Holdout weggelassen', kandidaten:wahl, gewaehlt:sieger.name, pruefbuch:wahlPb },
     abschluss:{ regel:regeln.haupttest, art:abschlussArt, holdout:ergH, jeLiga:jeLiga },
     seitdem:{ hinweis:'Spiele nach dem Holdout (nur Beobachtung, kein Beschluss)', alle:auswerten(spaeter, regeln),
               laufendeSaison:{ saison:aktuelleSaison, werte:auswerten(laufend, regeln) } },
@@ -292,6 +300,7 @@ if(require.main===module){
   fs.writeFileSync(path.join(ziel,'modell.json'), JSON.stringify(erg.modell,null,1)+'\n');
   fs.writeFileSync(path.join(ziel,'bericht.json'), JSON.stringify(erg.bericht,null,1)+'\n');
   fs.writeFileSync(path.join(ziel,'raum.json'), JSON.stringify(erg.raum,null,1)+'\n');
+  var PBw=require('./pruefbuch.js'), buchW=PBw.laden()||PBw.leer(); PBw.auswahlEintragen(buchW, erg.bericht.wahl.pruefbuch, erg.bericht.stand); PBw.speichern(buchW);
   console.log('modell.json, bericht.json und raum.json geschrieben nach core/model/generated/');
 }
 

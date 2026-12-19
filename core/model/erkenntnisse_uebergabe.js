@@ -21,7 +21,7 @@ function uebergeben(lv, buch, heute, codestandJetzt){
     var an=PB.anmelden(buch, 'uebernahme-erkenntnisse', fp, lv.modellversion||'', aktiv.length);
     huerde=an.neu?an.huerde:an.versuch.huerde; versuch=an.neu?an.nr:an.versuch.nr;
     aktiv.forEach(function(e){ var ok=!!(e.letzterBeleg && typeof e.letzterBeleg.z==='number' && e.letzterBeleg.z>=huerde); e.uebernahme={ huerde:huerde, z:e.letzterBeleg?e.letzterBeleg.z:null, uebernommen:ok, pruefbuchVersuch:versuch }; if(ok) uebernommen.push(e); });
-    PB.eintragen(buch, an, 'uebernahme-erkenntnisse', fp, lv.modellversion||'', heute, { uebernommen:uebernommen.map(function(e){ return e.def.id; }) });
+    PB.eintragen(buch, an, 'uebernahme-erkenntnisse', fp, lv.modellversion||'', heute, { uebernommen:uebernommen.map(function(e){ return e.def.id; }), testsTatsaechlich:aktiv.length });   /* je Erkenntnis ein Vergleich */
   }
   return { schema:1, stand:heute, quelle:'lernverlauf.json (Modellversion '+(lv.modellversion||'?')+')', pruefbuchVersuch:versuch, huerde:huerde,
     hinweis:'Selbst gefundene, bestaetigte Erkenntnisse (Lagen und Quellen). In die Tipps gehen nur die uebernommenen (echtes Pruefbuch): Lagen als Merkmal, Quellen als Gruppe in beiden Modellen der Produktion.', aktiv:uebernommen,
@@ -56,7 +56,8 @@ if(require.main===module){
   var g=path.join(__dirname,'generated'), lv=JSON.parse(fs.readFileSync(path.join(g,'lernverlauf.json'),'utf8')), buch=PB.laden()||PB.leer();
   var out=uebergeben(lv, buch, new Date().toISOString().slice(0,10), require('./lernverlauf.js').codestand()), efA=path.join(g,'erkenntnisse.json'), alt=fs.existsSync(efA)?JSON.parse(fs.readFileSync(efA,'utf8')):null;
   if(out.gesperrt){ console.log('Erkenntnisse: '+out.hinweis+' erkenntnisse.json bleibt unveraendert.'); process.exit(0); }
-  if(alt){ var kt=ausTageslauf(alt, {}, out.stand).datei.kandidatenTageslauf; if(kt.length) out.kandidatenTageslauf=kt; }   /* Kandidaten des Tageslaufs bleiben Kandidaten (nicht in aktiv) */
+  if(alt){ var kt=ausTageslauf(alt, {}, out.stand).datei.kandidatenTageslauf; if(kt.length) out.kandidatenTageslauf=kt;
+    (alt.aktiv||[]).filter(function(e){ return e.herkunft==='tageslauf-bestaetigt'; }).forEach(function(e){ if(!out.aktiv.some(function(a){ return a.def.id===e.def.id; })) out.aktiv.push(e); }); }   /* an unbekannten Spielen bestaetigte Kandidaten (bestaetigung.js) bleiben aktiv */   /* Kandidaten des Tageslaufs bleiben Kandidaten (nicht in aktiv) */
   fs.writeFileSync(path.join(g,'erkenntnisse.json'), JSON.stringify(out,null,1)+'\n'); PB.speichern(buch);
   console.log('Erkenntnisse: '+out.aktiv.length+' uebernommen, '+out.nichtUebernommen.length+' nicht uebernommen, '+out.verworfen.length+' verworfen'+(out.huerde?' (Huerde '+out.huerde+', Pruefbuch-Versuch '+out.pruefbuchVersuch+')':'')+'.');
 }

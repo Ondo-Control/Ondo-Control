@@ -29,7 +29,11 @@ var KONZEPT={
     { art:'hypothesen', wo:'hypothesen_lauf.js', tests:'Zahl der pruefbaren Hypothesen, je eine Pruefung; bestandene werden Kandidaten (erkenntnisse.json, kandidatenTageslauf), gehen ohne unabhaengige Bestaetigung nicht in die Tipps' },
     { art:'aufnahme:*', wo:'aufnahme.js (Datenaufnahme, Bzzoiro, Wikipedia)', tests:'Zahl der neuen Merkmale der Quelle, je eine Pruefung' },
     { art:'fehlerlogik', wo:'spielfehler_lauf.js', tests:'Bewertungen der Fehler-Logik + Korrektur + Hoechstzahl der Durchgaenge (testsHoechstens)' },
+    { art:'bestaetigung', wo:'bestaetigung.js', tests:'Zahl der Kandidaten (Tages-Hypothesen, selbst gefundene Quellen), deren zwoelf Monate unbekannter freier Spiele vollstaendig vorliegen; je Kandidat ein Vergleich, genau einmal je Fenster' },
     { art:'uebernahme-erkenntnisse', wo:'erkenntnisse_uebergabe.js', tests:'Zahl der aktiven Erkenntnisse aus dem Lernverlauf (Lagen und Quellen), je ein letzter Beleg an nie gesehenen Monaten' }
+  ],
+  auswahlen:[
+    { art:'grundmodell', wo:'lauf.js', regel:'Wahl der Grundeinstellung (Lernrate, Saisonbehalt, dc) unter den vorab in kandidaten.json festgelegten Kandidaten nach kleinstem Log-Loss 1X2 auf den Pruefspielen vor dem Stichtag. Das ist eine Schaetzung, keine Aussage "besser als" mit Fehlerkontrolle: sie verbraucht kein Alpha und belegt keine Versuchsnummer. Bedingungen (selbstpruefung.js): Kandidatenliste fest, keine versiegelten Spiele, jede Wahl mit Fingerabdruck in der Liste auswahlen. Wirkung auf das Budget: eine andere Grundeinstellung veraendert die Grundmerkmale aller Spiele; jeder spaetere Test (Merkmalswahl, Hypothesen, Bestaetigung) hat damit einen neuen Fingerabdruck und ist ein neuer Versuch gegen genau dieses Grundmodell.' }
   ],
   keineEntscheidungen:[
     'Fehleranalyse, Uneinigkeit, Fehlerkarte: Suche nach Auffaelligkeiten (Bonferroni nur zur Sortierung); sie aendern keinen Tipp, sie liefern Hypothesen, die erst als Versuch geprueft werden',
@@ -70,9 +74,19 @@ function anmelden(buch, art, fp, mv, tests){
 function eintragen(buch, anm, art, fp, mv, am, ergebnis){
   buch=buch||leer();
   if(anm.wiederholung){ anm.versuch.wiederholt=(anm.versuch.wiederholt||0)+1; anm.versuch.zuletzt=am; return buch; }
+  /* Pruefbefund 19.12.2026: ohne gezaehlte Testzahl ist nicht belegt, dass nicht mehr Tests liefen als angemeldet -> kein Eintrag ohne Zahl */
+  if(!ergebnis || typeof ergebnis.testsTatsaechlich!=='number' || !isFinite(ergebnis.testsTatsaechlich)) throw new Error('Pruefbuch: Versuch '+anm.nr+' ('+art+') ohne gezaehlte Testzahl (ergebnis.testsTatsaechlich)');
   buch.versuche.push({ nr:anm.nr, kennung:anm.kennung, art:art, am:am, n:fp.n, letzte:fp.letzte, summe:fp.summe, modellversion:mv||null,
                        tests:anm.tests, alpha:anm.alpha, alphaJeTest:anm.alphaJeTest, huerde:anm.huerde, ergebnis:ergebnis||null, wiederholt:0 });
   return buch;
+}
+/* Auswahlen (kein Alpha, keine Versuchsnummer): Fingerabdruck und Eintrag */
+function auswahlKennung(a, werte){ return a.art+'|'+hex(fnv(2166136261, JSON.stringify([a.kandidaten, a.gewaehlt, a.spiele, a.letzte, werte||[]]))); }
+function auswahlEintragen(buch, a, am){
+  buch.auswahlen=buch.auswahlen||[];
+  var alt=buch.auswahlen.filter(function(x){ return x.fingerabdruck===a.fingerabdruck; })[0];
+  if(alt){ alt.zuletzt=am; return buch; }
+  buch.auswahlen.push(Object.assign({ am:am }, a)); return buch;
 }
 function artErlaubt(art){ return KONZEPT.entscheidungen.some(function(e){ return e.art===art || (/\*$/.test(e.art) && art.indexOf(e.art.slice(0,-1))===0); }); }
 function gueltig(buch, nr){ var v=(buch&&buch.versuche||[]).filter(function(x){ return x.nr===nr; })[0]; return !!(v && !/^nachgetragen/.test(v.gueltigkeit||'')); }
@@ -80,4 +94,4 @@ function verbraucht(buch){ return (buch&&buch.versuche||[]).reduce(function(s,v)
 function datei(){ return path.join(__dirname,'generated','pruefbuch.json'); }
 function laden(f){ f=f||datei(); return fs.existsSync(f)?JSON.parse(fs.readFileSync(f,'utf8')):null; }
 function speichern(buch, f){ buch.verbraucht=Math.round(verbraucht(buch)*1e7)/1e7; buch.konzept=KONZEPT; fs.writeFileSync(f||datei(), JSON.stringify(buch,null,1)+'\n'); }
-module.exports={ KONZEPT:KONZEPT, artErlaubt:artErlaubt, gueltig:gueltig, ALPHA:ALPHA, fingerabdruck:fingerabdruck, alphaVersuch:alphaVersuch, leer:leer, anmelden:anmelden, eintragen:eintragen, verbraucht:verbraucht, laden:laden, speichern:speichern, datei:datei };
+module.exports={ auswahlKennung:auswahlKennung, auswahlEintragen:auswahlEintragen, KONZEPT:KONZEPT, artErlaubt:artErlaubt, gueltig:gueltig, ALPHA:ALPHA, fingerabdruck:fingerabdruck, alphaVersuch:alphaVersuch, leer:leer, anmelden:anmelden, eintragen:eintragen, verbraucht:verbraucht, laden:laden, speichern:speichern, datei:datei };

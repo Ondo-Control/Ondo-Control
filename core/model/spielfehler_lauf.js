@@ -47,7 +47,7 @@ if(extra.length>=600){
   var SCx=require('../data/schema.js'), ligaName=function(id){ var l=(SCx.LIGEN||[]).filter(function(x){ return x.id===id; })[0]; return l?l.name:id; };
   var karte=FL.fehlerkarte(extra, 40, ligaName), auff=karte?karte.gruppen.filter(function(x){ return x.auffaellig; }):[];
   var DGx=require('./durchgaenge.js'), dg=DGx.laufen(extra, { alpha:aJe*nDg });
-  PB.eintragen(buch, anmF, 'fehlerlogik', fpF, LLx.modellversion(), heute, { korrekturGilt:!!flk.gilt, lehrenGilt:dg.gilt||[] }); PB.speichern(buch);
+  PB.eintragen(buch, anmF, 'fehlerlogik', fpF, LLx.modellversion(), heute, { korrekturGilt:!!flk.gilt, lehrenGilt:dg.gilt||[], testsTatsaechlich:(flb.tests||0)+1+(dg.versuche||0) }); PB.speichern(buch);   /* Bewertungen + Korrektur + gelaufene Durchgaenge */
   /* Vorwaerts: neue Spiele, getippt mit und ohne bestaetigte Lehren */
   var vw=Object.keys(archiv.eintraege).map(function(k){ return archiv.eintraege[k]; }).filter(function(e){ return e.ergebnis && e.pOhneLehren; }), ai=function(e){ return ['Heimsieg','Remis','Auswaertssieg'].indexOf(e.ergebnis.ausgang); };
   if(vw.length){ var mL=0, oL=0; vw.forEach(function(e){ mL-=Math.log(Math.max(1e-12,e.p[ai(e)])); oL-=Math.log(Math.max(1e-12,e.pOhneLehren[ai(e)])); }); dg.vorwaerts={ spiele:vw.length, mitLehren:Math.round(mL/vw.length*1e4)/1e4, ohneLehren:Math.round(oL/vw.length*1e4)/1e4 }; }

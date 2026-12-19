@@ -50,7 +50,7 @@ async function lauf(opt){
       zaehl+=r.versuche.length; rec.zugeordnet=r.zugeordnet; rec.abdeckung=r.abdeckung; rec.stand=r.stand; rec.versuche=r.versuche; rec.gewaehlt=r.gewaehlt; q.dateien.push(rec);
       q.gewaehlt=(q.gewaehlt||[]).concat(r.gewaehlt);
       r.versuche.forEach(function(v){ if(v.entscheidung==='angenommen') bericht.angenommen++; else bericht.abgelehnt++; });
-      if(r.modell && r.gewaehlt.length){ aufg.modelle=aufg.modelle.filter(function(m){ return !(m.quelle===k.quelle && m.datei===f.name); }); aufg.modelle.push({ quelle:k.quelle, datei:f.name, lizenz:k.lizenz, stand:r.stand, merkmale:r.gewaehlt.slice(), teamStand:r.teamStand, modell:r.modell }); }
+      if(r.modell && r.gewaehlt.length){ aufg.modelle=aufg.modelle.filter(function(m){ return !(m.quelle===k.quelle && m.datei===f.name); }); aufg.modelle.push({ status:'kandidat', unbekanntAb:ctx.stichtag, quelle:k.quelle, datei:f.name, lizenz:k.lizenz, stand:r.stand, merkmale:r.gewaehlt.slice(), teamStand:r.teamStand, modell:r.modell }); }
       r.gewaehlt.forEach(function(n){ aufg.merkmale=aufg.merkmale.filter(function(m){ return !(m.name===n && m.quelle===k.quelle); }); aufg.merkmale.push({ name:n, quelle:k.quelle, datei:f.name, lizenz:k.lizenz, stand:r.stand, zugeordnet:r.zugeordnet, z:(r.versuche.filter(function(v){ return v.name===n; })[0]||{}).z, teamStand:r.teamStand[n]||{} }); });
     }
   }

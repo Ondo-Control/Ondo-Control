@@ -563,9 +563,21 @@
     "tests": "Bewertungen der Fehler-Logik + Korrektur + Hoechstzahl der Durchgaenge (testsHoechstens)"
    },
    {
+    "art": "bestaetigung",
+    "wo": "bestaetigung.js",
+    "tests": "Zahl der Kandidaten (Tages-Hypothesen, selbst gefundene Quellen), deren zwoelf Monate unbekannter freier Spiele vollstaendig vorliegen; je Kandidat ein Vergleich, genau einmal je Fenster"
+   },
+   {
     "art": "uebernahme-erkenntnisse",
     "wo": "erkenntnisse_uebergabe.js",
     "tests": "Zahl der aktiven Erkenntnisse aus dem Lernverlauf (Lagen und Quellen), je ein letzter Beleg an nie gesehenen Monaten"
+   }
+  ],
+  "auswahlen": [
+   {
+    "art": "grundmodell",
+    "wo": "lauf.js",
+    "regel": "Wahl der Grundeinstellung (Lernrate, Saisonbehalt, dc) unter den vorab in kandidaten.json festgelegten Kandidaten nach kleinstem Log-Loss 1X2 auf den Pruefspielen vor dem Stichtag. Das ist eine Schaetzung, keine Aussage \"besser als\" mit Fehlerkontrolle: sie verbraucht kein Alpha und belegt keine Versuchsnummer. Bedingungen (selbstpruefung.js): Kandidatenliste fest, keine versiegelten Spiele, jede Wahl mit Fingerabdruck in der Liste auswahlen. Wirkung auf das Budget: eine andere Grundeinstellung veraendert die Grundmerkmale aller Spiele; jeder spaetere Test (Merkmalswahl, Hypothesen, Bestaetigung) hat damit einen neuen Fingerabdruck und ist ein neuer Versuch gegen genau dieses Grundmodell."
    }
   ],
   "keineEntscheidungen": [
@@ -576,5 +588,27 @@
    "e-Werte: zweiter Bericht, nicht freigegeben"
   ],
   "gueltig": "Nur Versuche ohne Vermerk \"nachgetragen\" stuetzen geltende Entscheidungen; selbstpruefung.js prueft das fuer Champion, Erkenntnisse, Aufnahme und Fehler-Logik."
- }
+ },
+ "auswahlen": [
+  {
+   "am": "2026-12-14",
+   "art": "grundmodell",
+   "kandidaten": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6",
+    "K7",
+    "K8"
+   ],
+   "gewaehlt": "K2",
+   "spiele": 5677,
+   "letzte": "2026-05-24",
+   "versiegeltBenutzt": false,
+   "stichtag": "2026-08-01",
+   "fingerabdruck": "grundmodell|1115901e"
+  }
+ ]
 }

@@ -71,12 +71,25 @@ function pruefen(d){
     p('statistik', 'Pruefbuch: Versuche lueckenlos nummeriert, Huerde passt zum Anteil', pb.versuche.every(function(x,i){ return x.nr===i+1 && Math.abs(x.alpha-PB.alphaVersuch(x.nr))<1e-12 && x.huerde>=require('./lagen_lauf.js').zFuer(x.alphaJeTest)-0.006; }), '');
     /* Gesamtkonzept (pruefbuch.KONZEPT): jede Art ist eine erklaerte Entscheidung, nie mehr Tests als angemeldet, geltende Entscheidungen nur aus gueltigen Versuchen */
     p('statistik', 'Pruefbuch: jeder Versuch gehoert zu einer im Gesamtkonzept erklaerten Entscheidung (oder ist als nachgetragen vermerkt)', pb.versuche.every(function(x){ return PB.artErlaubt(x.art) || /^nachgetragen/.test(x.gueltigkeit||''); }), pb.versuche.filter(function(x){ return !PB.artErlaubt(x.art); }).map(function(x){ return x.nr+':'+x.art; }).join(', ')||'alle erklaert');
+    /* Pruefbefund 19.12.2026: eine fehlende Testzahl ist ein Fehler (ohne Zahl ist "nicht mehr als angemeldet" unbelegt); nachgetragene Versuche sind ausgenommen,
+       sie stuetzen ohnehin keine Entscheidung */
+    var ohneZahl=pb.versuche.filter(function(x){ return !/^nachgetragen/.test(x.gueltigkeit||'') && !(x.ergebnis && typeof x.ergebnis.testsTatsaechlich==='number'); });
+    p('statistik', 'Pruefbuch: jeder geltende Versuch hat eine gezaehlte Testzahl', ohneZahl.length===0, ohneZahl.length?'ohne Zahl: '+ohneZahl.map(function(x){ return x.nr+' ('+x.art+')'; }).join(', '):'alle gezaehlt');
     var ueber=pb.versuche.filter(function(x){ return x.ergebnis && typeof x.ergebnis.testsTatsaechlich==='number' && x.ergebnis.testsTatsaechlich>x.tests; });
     p('statistik', 'Pruefbuch: kein Versuch hat mehr Tests ausgefuehrt als angemeldet', ueber.length===0, ueber.map(function(x){ return x.nr+': '+x.ergebnis.testsTatsaechlich+' > '+x.tests; }).join(', ')||pb.versuche.filter(function(x){ return x.ergebnis && typeof x.ergebnis.testsTatsaechlich==='number'; }).map(function(x){ return x.nr+': '+x.ergebnis.testsTatsaechlich+'/'+x.tests; }).join(', '));
     var nrW=lg?(lg.pruefbuch?lg.pruefbuch.versuch:lg.betrachtung):null;
     if(nrW) p('statistik', 'Geltende Merkmalswahl stuetzt sich auf einen gueltigen (vorab geplanten) Versuch', PB.gueltig(pb, nrW), 'Versuch '+nrW);
     if(erk) (erk.aktiv||[]).forEach(function(e){ var nr=e.uebernahme&&e.uebernahme.pruefbuchVersuch; p('statistik', 'Erkenntnis '+e.def.id+' stuetzt sich auf einen gueltigen Versuch', nr && PB.gueltig(pb, nr), 'Versuch '+nr); });
     if(lg && lg.pruefbuch) p('statistik', 'Merkmalswahl steht als Versuch '+lg.pruefbuch.versuch+' im Pruefbuch mit gleicher Huerde', pb.versuche.some(function(x){ return x.nr===lg.pruefbuch.versuch && x.art==='merkmalswahl' && x.huerde===lg.huerde; }), 'Huerde '+lg.huerde);
+  }
+  /* Pruefbefund 19.12.2026: Wahl des Grundmodells im Gesamtkonzept (pruefbuch.KONZEPT.auswahlen) */
+  var bw=d.bericht&&d.bericht.wahl;
+  if(bw){
+    var wp=bw.pruefbuch, festK=d.kandidaten?d.kandidaten.kandidaten.map(function(k){ return k.name; }):null;
+    p('statistik', 'Grundmodell: Wahl mit Fingerabdruck, ohne versiegelte Spiele', !!(wp && wp.fingerabdruck && wp.versiegeltBenutzt===false && wp.letzte<wp.stichtag), wp?('Wahl '+wp.gewaehlt+' aus '+wp.kandidaten.join(',')+', '+wp.spiele+' Spiele bis '+wp.letzte):'keine Angaben zur Wahl');
+    if(wp && festK) p('statistik', 'Grundmodell: gewaehlt nur unter den vorab festgelegten Kandidaten', JSON.stringify(wp.kandidaten)===JSON.stringify(festK) && festK.indexOf(wp.gewaehlt)>=0, 'kandidaten.json: '+festK.join(','));
+    if(wp && pb) p('statistik', 'Grundmodell: Wahl steht im Pruefbuch (auswahlen)', (pb.auswahlen||[]).some(function(x){ return x.fingerabdruck===wp.fingerabdruck; }), wp.fingerabdruck);
+    if(wp && d.modell) p('statistik', 'Grundmodell: modell.json rechnet mit der gewaehlten Einstellung', d.modell.kandidat===wp.gewaehlt, 'modell.json '+d.modell.kandidat);
   }
   /* 5. Berichte belegt */
   if(pr){
@@ -92,7 +105,7 @@ function pruefen(d){
 }
 module.exports={ pruefen:pruefen };
 if(require.main===module){
-  var d={ lagen:lies('lagen.json'), produktion:lies('lagen_produktion.json'), prognose:lies('prognose.json'), erkenntnisse:lies('erkenntnisse.json'), pruefbuch:lies('pruefbuch.json'), lernverlauf:lies('lernverlauf.json'), lagenBericht:lies('lagen_bericht.json') };
+  var d={ lagen:lies('lagen.json'), produktion:lies('lagen_produktion.json'), prognose:lies('prognose.json'), erkenntnisse:lies('erkenntnisse.json'), pruefbuch:lies('pruefbuch.json'), lernverlauf:lies('lernverlauf.json'), lagenBericht:lies('lagen_bericht.json'), bericht:lies('bericht.json'), modell:lies('modell.json'), kandidaten:JSON.parse(fs.readFileSync(path.join(__dirname,'kandidaten.json'),'utf8')) };
   var r=pruefen(d), fehl=r.filter(function(x){ return !x.ok; });
   fs.writeFileSync(path.join(G,'selbstpruefung.json'), JSON.stringify({ schema:1, stand:new Date().toISOString().slice(0,10), ok:fehl.length===0, pruefungen:r },null,1)+'\n');
   r.forEach(function(x){ console.log((x.ok?'  ok   ':'  FEHL ')+x.gruppe+': '+x.frage+(x.beleg?' | '+x.beleg:'')); });

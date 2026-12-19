@@ -36,6 +36,17 @@ var MUT=[
   { name:'Tages-Hypothese wird nicht einmal als Kandidat vermerkt', datei:'core/model/erkenntnisse_uebergabe.js', von:"if(!x.r || !x.r.besteHuerde) return;", zu:"return;", test:'t110_uebernahme_budget.js' },
   { name:'Selbstpruefung uebersieht fehlende Erkenntnis im Modell', datei:'core/model/selbstpruefung.js', von:"!!(nw && nw.imModell && nw.wirksam && drin)", zu:"true", test:'t110_uebernahme_budget.js' },
   { name:'Fehlerbudget: Testzahl wird nicht begrenzt', datei:'core/model/lagen_lauf.js', von:"function testFrei(){ if(testsGezaehlt>=testsGrenze){", zu:"function testFrei(){ if(false){", test:'t110_uebernahme_budget.js' },
+  /* Pruefbefunde 19.12.2026 */
+  { name:'Bzzoiro-Elf ohne Abrufzeit gilt wieder als vorab', datei:'core/model/bsd_merkmale.js', von:"if(!a.geholt) return false;", zu:"if(!a.geholt) return true;", test:'t92_bsd.js' },
+  { name:'Prognose gibt dem Aufstellungsmodell wieder keine Aufstellung', datei:'core/model/prognose.js', von:"{ aufstellungVorab:av||null, spielId:sid }", zu:"{}", test:'t114_kandidaten_aufstellung.js' },
+  { name:'Aufgenommene Daten ueberschreiben gelernte Erkenntnisse wieder', datei:'core/model/aufnahme.js', von:"if(fehlt.length){ grund=", zu:"if(false){ grund=", test:'t114_kandidaten_aufstellung.js' },
+  { name:'Selbst gefundene Quelle wieder ohne Bestaetigung produktiv', datei:'core/model/aufnahme.js', von:"if(m.status!=='bestaetigt'){", zu:"if(false){", test:'t114_kandidaten_aufstellung.js' },
+  { name:'Bestaetigung an versiegelten Spielen', datei:'core/model/bestaetigung.js', von:"if(datum<vers.stichtag) return true;", zu:"return true;", test:'t114_kandidaten_aufstellung.js' },
+  { name:'Bestaetigung ohne Huerde', datei:'core/model/bestaetigung.js', von:"r.bestaetigt=r.z>=an.huerde && r.vorsprung>0;", zu:"r.bestaetigt=true;", test:'t114_kandidaten_aufstellung.js' },
+  { name:'Pruefbuch nimmt Versuch ohne Testzahl', datei:'core/model/pruefbuch.js', von:"throw new Error('Pruefbuch: Versuch '+anm.nr+' ('+art+') ohne gezaehlte Testzahl", zu:"if(0) throw new Error('Pruefbuch: Versuch '+anm.nr+' ('+art+') ohne gezaehlte Testzahl", test:'t108_pruefbuch.js' },
+  { name:'Selbstpruefung uebersieht fehlende Testzahl', datei:'core/model/selbstpruefung.js', von:"ohneZahl.length===0,", zu:"true,", test:'t108_pruefbuch.js' },
+  { name:'Selbstpruefung uebersieht Grundmodell-Wahl mit versiegelten Spielen', datei:'core/model/selbstpruefung.js', von:"wp.versiegeltBenutzt===false && wp.letzte<wp.stichtag", zu:"true", test:'t115_grundmodell_budget.js' },
+  { name:'Trainer: kleiner Teilverlust entfernt Amtszeiten sofort', datei:'core/data/trainer_bauen.js', von:"(teams[k]=teams[k]||[]).push(a.slice()); offen.push(id); behalten++;", zu:"offen.push(id);", test:'t113_trainer_teilausfall.js' },
   { name:'Selbstpruefung uebersieht mehr Tests als angemeldet', datei:'core/model/selbstpruefung.js', value:null, von:"x.ergebnis.testsTatsaechlich>x.tests; });", zu:"false; });", test:'t110_uebernahme_budget.js' }
 ];
 var gesichert={};

@@ -69,12 +69,24 @@ function prognose(opt){
     var x=zk&&zk[i]?zk[i].x:LA.GRUNDVORHERSAGE.merkmale(v.p);
     var erkDefs=(pa&&pa.erkenntnisse||[]).concat((pm&&pm.erkenntnisse||[]).filter(function(d){ return !(pa&&pa.erkenntnisse||[]).some(function(e){ return e.id===d.id; }); }));
     if(erkDefs.length){ x=Object.assign({}, x); var ERKx=require('./erkenntnisse.js'); erkDefs.forEach(function(d){ x[d.name]=ERKx.indikator(d, { x:x, r:{ datum:r.datum, liga:l.id, saison:c.saison } }); }); }   /* uebernommene Lage-Erkenntnisse anwenden */
-    var q=LA.vorhersageMitFallback(lsMit, lsOhne, x, {});      /* keine Aufstellung vorhanden -> Rueckfall */
+    /* Pruefbefund 19.12.2026: das Aufstellungsmodell bekommt die Aufstellung, wenn eine vorab erfasste vorliegt (opt.aufstellungVorab, Schluessel
+       datum|heim|gast: { erfasstUtc, anstossUtc, spielId, starterHeim, starterGast, werte:[dLnStart, dLnBest, dFehlt] }). Ob sie gilt, entscheidet
+       vorhersageGeprueft (Zeitstempel vor Anstoss, gleiches Spiel, 11 Starter je Seite); sonst Rueckfall mit Grund. */
+    var sid=r.datum+'|'+hk+'|'+gk, av=opt.aufstellungVorab&&opt.aufstellungVorab[sid], xA=x;
+    if(av && Array.isArray(av.werte) && av.werte.length===LA.MERKMALE.aufst.length){ xA=Object.assign({}, x); LA.MERKMALE.aufst.forEach(function(n,j){ xA[n]=av.werte[j]; }); }
+    var q=LA.vorhersageMitFallback(lsMit, lsOhne, xA, { aufstellungVorab:av||null, spielId:sid });
+    eintrag.aufstellung=/Rueckfall/.test(q.quelle)?{ verwendet:false, grund:q.grundRueckfall||'keine Aufstellung vorhanden' }:{ verwendet:true, erfasstUtc:av.erfasstUtc };
+    if(!/Rueckfall/.test(q.quelle)) x=xA;
     var erkImTipp=erkenntnisImTipp(q, lsMit, lsOhne, x, pa, pm);
     if(erkImTipp) eintrag.erkenntnisseImTipp=erkImTipp;
     if(nlEingesetzt && /Rueckfall/.test(q.quelle)) q={ p:NLM.vorhersageNetz(nlProd, x), quelle:q.quelle+' (nichtlineares Netz)' };
-    var erw=opt.aufgenommen?require('./aufnahme.js').vorhersageErweitert(opt.aufgenommen, x, hk, gk, r.datum):null;
-    if(erw){ eintrag.ohneAufgenommen={ heimsieg:r3(q.p[0]), remis:r3(q.p[1]), auswaertssieg:r3(q.p[2]) }; q={ p:erw.p, quelle:erw.quelle }; }
+    /* Pruefbefund 19.12.2026: aufgenommene Daten ersetzen die Rechnung nur, wenn (a) die Quelle unabhaengig bestaetigt ist (aufnahme.js) und
+       (b) ihr Modell ALLE Merkmale des eben benutzten Modells enthaelt (auch die uebernommenen Erkenntnisse). Sonst wuerde ein Modell ohne
+       diese Erkenntnisse sie stillschweigend ueberschreiben; dann bleibt die Rechnung, und der Grund steht im Tipp. */
+    var benutzt=(/Rueckfall/.test(q.quelle)?lsOhne:lsMit).namen||[];
+    var erw=opt.aufgenommen?require('./aufnahme.js').vorhersageErweitert(opt.aufgenommen, x, hk, gk, r.datum, benutzt):null;
+    if(erw && erw.p){ eintrag.ohneAufgenommen={ heimsieg:r3(q.p[0]), remis:r3(q.p[1]), auswaertssieg:r3(q.p[2]) }; q={ p:erw.p, quelle:erw.quelle }; }
+    else if(erw && erw.nichtBenutzt) eintrag.aufgenommenNichtBenutzt=erw.nichtBenutzt;
     var flk=opt.fehlerlogik&&opt.fehlerlogik.korrektur;
     if(flk && flk.gilt && flk.kAlle){ eintrag.ohneKorrektur={ heimsieg:r3(q.p[0]), remis:r3(q.p[1]), auswaertssieg:r3(q.p[2]) }; q={ p:require('./fehlerlogik.js').anwenden(flk.kAlle, q.p), quelle:q.quelle+' + bestaetigte Korrektur der Fehler-Logik' }; }
     var dgm=opt.fehlerlogik&&opt.fehlerlogik.durchgaenge;
@@ -110,12 +122,13 @@ if(require.main===module){
   var slf=path.join(hier,'generated','spiel_lehren.json'), GD=require('./gedaechtnis.js');
   var spielLehren=fs.existsSync(slf)?GD.neu(GD.dateiAdapter(fs, slf)):null;
   var af2=path.join(hier,'generated','aufgenommen.json'), aufgenommen=fs.existsSync(af2)?lies(af2):null;
+  var avf=path.join(hier,'..','data','generated','aufstellung_vorab.json'), aufstellungVorab=fs.existsSync(avf)?(lies(avf).spiele||null):null;   /* heute gibt es keine Quelle, die diese Datei fuellt (Bericht) */
   var opt2=function(n){ var f=path.join(hier,'generated',n); return fs.existsSync(f)?lies(f):null; };
   /* Quellen, die der Core selbst sammelt (Name aus dem eigenen Bericht), fuer die Pruefung je Spiel */
   var bsdM=opt2('bsd_merkmale.json'), bsdS=opt2('bsd_stand.json'), wz=opt2('wiki_zuordnung.json'), sammeln=[];
   if(bsdM && bsdM.kommendKeys){ var kk={}; bsdM.kommendKeys.forEach(function(k){ kk[k]=1; }); sammeln.push({ name:String((bsdS&&bsdS.quelle)||'Bzzoiro Sports Data').split(' (')[0]+' (Aufstellung)', keys:kk }); }
   if(wz && wz.zuordnung){ var tt={}; Object.keys(wz.zuordnung).forEach(function(k){ tt[k]=1; }); sammeln.push({ name:'Wikipedia-Aufrufe', teams:tt }); }
-  var e=prognose({ fehlerlogik:opt2('fehlerlogik.json'), sammeln:sammeln, aufgenommen:aufgenommen, spielLehren:spielLehren, ofWurzel:of, ab:ab, tage:tage, aliases:lies(path.join(hier,'..','data','aliases.json')), modell:lies(path.join(hier,'generated','modell.json')), lagen:lies(path.join(hier,'generated','lagen.json')), produktion:fs.existsSync(path.join(hier,'generated','lagen_produktion.json'))?lies(path.join(hier,'generated','lagen_produktion.json')):null,
+  var e=prognose({ aufstellungVorab:aufstellungVorab, fehlerlogik:opt2('fehlerlogik.json'), sammeln:sammeln, aufgenommen:aufgenommen, spielLehren:spielLehren, ofWurzel:of, ab:ab, tage:tage, aliases:lies(path.join(hier,'..','data','aliases.json')), modell:lies(path.join(hier,'generated','modell.json')), lagen:lies(path.join(hier,'generated','lagen.json')), produktion:fs.existsSync(path.join(hier,'generated','lagen_produktion.json'))?lies(path.join(hier,'generated','lagen_produktion.json')):null,
     bestand:require('./lauf.js').bestandLaden(path.join(hier,'..','data','generated'), lies(path.join(hier,'..','data','aliases.json'))) });
   fs.writeFileSync(path.join(hier,'generated','prognose.json'), JSON.stringify(e,null,1)+'\n');
   var lu=require('./spiel_pruefung.js').luecken(e.spiele.filter(function(s){ return s.pruefung; }).map(function(s){ return s.pruefung; }));

@@ -24,8 +24,9 @@ function bauen(spiele, heute){
      das Spiel selbst NICHT benutzt; fuer die Stammspieler-Geschichte der spaeteren Spiele schon (sie lag dann vor). */
   /* Zusaetzlich (Zeitpunkt-Treue, Abrufzeit): eine vorausgesagte Elf zaehlt nur, wenn sie STRENG VOR dem Anstoss abgerufen wurde
      (geholt < anstoss; ohne Anstosszeit: vor Mitternacht UTC des Spieltags). Ein nach dem Anstoss abgerufener Stand kann schon
-     die tatsaechliche Elf enthalten. Unlesbare Zeiten = nicht verwendbar. Staende ohne Abrufzeit (nur alte Testdaten) bleiben zulaessig. */
-  function vorAnstoss(a, s){ if(!a.geholt) return true; var g=Date.parse(a.geholt), z=Date.parse(s.anstoss||(s.datum+'T00:00:00Z')); return isFinite(g) && isFinite(z) && g<z; }
+     die tatsaechliche Elf enthalten. Unlesbare Zeiten = nicht verwendbar. Ein Stand OHNE nachweisbare Abrufzeit wird nie verwendet (Pruefbefund 19.12.2026): ohne Zeitpunkt ist
+     nicht belegt, dass er vor dem Spiel bekannt war. bsd_sammeln.js schreibt die Abrufzeit bei jedem Stand. */
+  function vorAnstoss(a, s){ if(!a.geholt) return false; var g=Date.parse(a.geholt), z=Date.parse(s.anstoss||(s.datum+'T00:00:00Z')); return isFinite(g) && isFinite(z) && g<z; }
   function vorab(s){ if(s.aufst && s.aufst.status!=='confirmed' && vorAnstoss(s.aufst, s)) return s.aufst; var v=(s.verlauf||[]).filter(function(a){ return a && a.status!=='confirmed' && vorAnstoss(a, s); }); return v.length?v[v.length-1]:null; }
   function werte(s){
     var sh=stamm(s.hk), sa=stamm(s.gk); if(!sh || !sa) return null;
@@ -84,7 +85,7 @@ function auswerten(ctx, bau, vorher, heute, opt){
     var mm=LA.trainieren(sp.training, sp.stopp, ctx.basis.concat(b.gewaehlt), Object.assign({ merkmale:M }, opt));
     var sw={}; Object.keys(bau.kommend).forEach(function(k){ sw[k]={}; b.gewaehlt.forEach(function(n){ sw[k][n]=bau.kommend[k][n]; }); });
     b.gewaehlt.forEach(function(n){ aufg.merkmale.push({ name:n, quelle:QUELLE, datei:DATEI, lizenz:'Bzzoiro Data licence 4.0', stand:heute, zugeordnet:zu.zugeordnet, z:(b.versuche.filter(function(v){ return v.name===n; })[0]||{}).z }); });
-    aufg.modelle.push({ quelle:QUELLE, datei:DATEI, lizenz:'Bzzoiro Data licence 4.0', stand:heute, merkmale:b.gewaehlt.slice(), spielWerte:sw,
+    aufg.modelle.push({ status:'kandidat', unbekanntAb:ctx.stichtag, quelle:QUELLE, datei:DATEI, lizenz:'Bzzoiro Data licence 4.0', stand:heute, merkmale:b.gewaehlt.slice(), spielWerte:sw,
       modell:{ namen:mm.namen, standardisierung:mm.standardisierung, gewichte:mm.gewichte.map(function(r){ return r.map(function(v){ return Math.round(v*1e5)/1e5; }); }), trainingsspiele:lern.length, pruefsumme:mm.pruefsumme } });
   }
   return { bericht:b, aufgenommen:aufg };
@@ -94,7 +95,7 @@ function text(b){
   if(b.grund) return 'Bzzoiro-Aufstellungen: '+b.grund+'.';
   var t='Bzzoiro-Aufstellungen: '+b.zugeordnet+' Spiele mit Werten geprueft. ';
   b.versuche.forEach(function(v){ t+=v.name+': '+v.entscheidung+(v.z!==undefined?' (z '+v.z+', Huerde '+v.huerde+')':'')+'. '; });
-  return t+(b.gewaehlt.length?'Fliesst in Tipps fuer '+b.kommend+' kommende Spiele mit vorausgesagter Elf ein.':'Fliesst nicht in die Tipps ein.');
+  return t+(b.gewaehlt.length?'Als Kandidat vermerkt: geht erst nach unabhaengiger Bestaetigung an Spielen, die diese Pruefung nicht gesehen hat, in die Tipps.':'Fliesst nicht in die Tipps ein.');
 }
 module.exports={ monatsZaehlung:monatsZaehlung, bauen:bauen, auswerten:auswerten, text:text, NAMEN:NAMEN, DATEI:DATEI };
 

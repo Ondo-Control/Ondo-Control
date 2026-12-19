@@ -36,13 +36,13 @@ function lauf(ctx, luecken, register, heute, opt){
     var fpH={ n:fp.n, letzte:fp.letzte, summe:fp.summe+'-'+hash(pruefbar.map(function(p){ return p.h.id; }).join(';')) };
     anm=PB.anmelden(buch, 'hypothesen', fpH, kennung.modellversion, pruefbar.length);
     if(anm.wiederholung){ pruefbar.forEach(function(p){ ergebnisse.push({ h:p.h, grund:'Wiederholung von Pruefbuch-Versuch '+anm.versuch.nr+' (gleicher Stand), keine neue Entscheidung' }); }); pruefbar=[]; }
-    else { PB.eintragen(buch, anm, 'hypothesen', fpH, kennung.modellversion, heute, { hypothesen:pruefbar.map(function(p){ return p.h.id; }) }); }
   }
+  var nTests=0;   /* gezaehlt, nicht geplant: eingetragen wird erst nach den Tests */
   pruefbar.forEach(function(p){
-    var r=LL.pruefeKandidat(p.folgen, ctx.basis, p.h.name, Object.assign({ merkmale:p.M }, opt), anm.huerde);
+    nTests++; var r=LL.pruefeKandidat(p.folgen, ctx.basis, p.h.name, Object.assign({ merkmale:p.M }, opt), anm.huerde);
     ergebnisse.push({ h:p.h, r:r, eintrag:Object.assign(HY.eintrag(p.h, r, r.huerde, heute, ctx.basis, kennung), { pruefbuchVersuch:anm.nr }) });
   });
-  if(anm && anm.neu){ var v=buch.versuche[buch.versuche.length-1]; v.ergebnis.bestanden=ergebnisse.filter(function(e){ return e.r && e.r.besteHuerde; }).map(function(e){ return e.h.id; }); }
+  if(anm && anm.neu) PB.eintragen(buch, anm, 'hypothesen', fpH, kennung.modellversion, heute, { hypothesen:pruefbar.map(function(p){ return p.h.id; }), bestanden:ergebnisse.filter(function(e){ return e.r && e.r.besteHuerde; }).map(function(e){ return e.h.id; }), testsTatsaechlich:nTests });
   return { dims:dims, buch:buch, pruefbuchVersuch:anm&&anm.neu?anm.nr:null, ergebnisse:ergebnisse, eintraege:ergebnisse.filter(function(e){ return e.eintrag; }).map(function(e){ return e.eintrag; }), vorher:geprueft, ideen:ideen };
 }
 function hash(t){ var h=2166136261; for(var i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return ('0000000'+h.toString(16)).slice(-8); }
