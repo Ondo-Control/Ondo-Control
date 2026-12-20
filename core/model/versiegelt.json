@@ -56,5 +56,12 @@
    "begruendung": "Quoten gibt es fuer unsere Ligen nur nach dem Stichtag; ohne diese Regel kann die Mischung nie gelernt werden.",
    "messung": "Gemessen wird nur die Vorhersage vor dem Lernen aus dem jeweiligen Spiel (Vorab-Log-Loss); ein Vergleich gegen die feste Regel 0,95/0,05 auf denselben Spielen."
   }
- ]
+ ],
+ "lernfreigabe": {
+  "ab": "2026-12-21",
+  "versiegeltBis": "2026-12-20",
+  "zustimmung": "Ondo, 20.12.2026 (Entscheidung E2): Lernfreigabe ab 21.12.2026. Alle Spiele vom 01.08.2026 bis einschliesslich 20.12.2026 bleiben dauerhaft versiegelt. Neue Spiele duerfen erst nach archivierter Vorhersage und Auswertung zum Lernen verwendet werden.",
+  "bedingung": "Eintrag in generated/prognose_archiv.json, erstellt strikt vor dem Spieltag, mit Feld ergebnis (lernfreigabe.js)",
+  "eingetragen": "2026-12-20"
+ }
 }

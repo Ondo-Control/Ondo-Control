@@ -41,28 +41,38 @@ u.pruef('bestaetigt, aber ohne die gelernte Erkenntnis hyp_k1 -> NICHT benutzt (
 ['aufnahme_lauf.js','bsd_merkmale.js','wiki_aufmerksamkeit.js'].forEach(function(f){ var t=fs.readFileSync(path.join(R,'core/model',f),'utf8');
   u.pruef(f+': neue Quellen-Modelle werden als Kandidat gespeichert', /aufg\.modelle\.push\(\{ status:'kandidat', unbekanntAb:ctx\.stichtag/.test(t)); });
 
-u.block('(d) Bestaetigungspfad an unbekannten Spielen');
+u.block('(d) Bestaetigungspfad an unbekannten Spielen (sequenziell, Ondo 20.12.2026)');
 function rnd(s){ return function(){ s=(s*1664525+1013904223)%4294967296; return s/4294967296; }; }
-function welt(seed, wirkt){ var r=rnd(seed), z=[], id=0, t0=Date.UTC(2023,0,1);
-  for(var d=0; d<3*365; d+=3) for(var k=0;k<12;k++){ var dat=new Date(t0+d*864e5).toISOString().slice(0,10), f=r()<0.3?1:0;
+function welt(seed, wirkt, jahre){ var r=rnd(seed), z=[], id=0, t0=Date.UTC(2023,0,1);
+  for(var d=0; d<(jahre||3)*365; d+=3) for(var k=0;k<12;k++){ var dat=new Date(t0+d*864e5).toISOString().slice(0,10), f=r()<0.3?1:0;
     var p=[0.45+(wirkt&&f?0.12:0), 0.27, 0.28-(wirkt&&f?0.12:0)], v=r(), y=v<p[0]?0:(v<p[0]+p[1]?1:2);
-    z.push({ r:{ id:'s'+(id++), datum:dat, rolle:'lernen', liga:'x.1', saison:'s' }, y:y, x:{ lnH:Math.log(0.45), lnD:Math.log(0.27), lnA:Math.log(0.28), kf:f } }); }
+    z.push({ r:{ id:'s'+(id++), datum:dat, rolle:dat<'2024-07-01'?'lernen':'spaeter', liga:'x.1', saison:'s', heimKey:'h'+id, gastKey:'g'+id }, y:y, x:{ lnH:Math.log(0.45), lnD:Math.log(0.27), lnA:Math.log(0.28), kf:f } }); }
   return z; }
-var VERS={ stichtag:'2024-07-01' }, FREI={ stichtag:'2024-07-01', lernfreigabe:{ ab:'2024-07-01', zustimmung:'Test' } };
-function faelle(){ return [{ id:'k1', ab:'2024-07-01', zeilen:welt(1,true), kand:{ gruppe:'kf', M:{ kf:['kf'] } } }, { id:'k0', ab:'2024-07-01', zeilen:welt(2,false), kand:{ gruppe:'kf', M:{ kf:['kf'] } } }]; }
-var b0=PB.leer(), r0=B.lauf(faelle(), [], VERS, b0, '2026-12-19');
-u.pruef('versiegelte Folgespiele (heutige Regel): wartet, kein Test, kein Pruefbuch-Eintrag', !r0.ergebnisse.length && b0.versuche.length===0 && r0.stand.every(function(s){ return !s.fenster.vollstaendig && /versiegelt/.test(s.fenster.grund); }));
-var b1=PB.leer(), r1=B.lauf(faelle(), [], FREI, b1, '2026-12-19'), je={}; r1.ergebnisse.forEach(function(x){ je[x.id]=x; });
-u.pruef('mit Lernfreigabe: echter Zusammenhang bestaetigt (z '+je.k1.z+', Huerde '+je.k1.huerde+'), kein Zusammenhang nicht (z '+je.k0.z+')', je.k1.bestaetigt && !je.k0.bestaetigt);
-u.pruef('ein Pruefbuch-Versuch, Art bestaetigung, gezaehlte Tests = 2', b1.versuche.length===1 && b1.versuche[0].art==='bestaetigung' && b1.versuche[0].ergebnis.testsTatsaechlich===2 && PB.artErlaubt('bestaetigung'));
-var r1b=B.lauf(faelle(), [], FREI, b1, '2026-12-20');
-u.pruef('Gegenprobe: dasselbe Fenster noch einmal -> Wiederholung, keine zweite Entscheidung', r1b.wiederholung===1 && !r1b.ergebnisse.length && b1.versuche.length===1);
-var halb=faelle().map(function(f){ f.zeilen=f.zeilen.filter(function(z){ return z.r.datum<'2025-03-01'; }); return f; }), r2=B.lauf(halb, [], FREI, PB.leer(), '2026-12-19');
-u.pruef('Gegenprobe: Fenster unvollstaendig -> wartet', !r2.ergebnisse.length && /nicht abgeschlossen/.test(r2.stand[0].fenster.grund));
+var VERS={ stichtag:'2024-07-01' }, FREI={ stichtag:'2024-07-01', lernfreigabe:{ ab:'2024-07-02', versiegeltBis:'2024-07-01', zustimmung:'Test' } };
+function idxVon(zl){ var o={}; zl.forEach(function(z){ o['x.1|'+z.r.datum+'|'+z.r.heimKey+'|'+z.r.gastKey]=true; }); return o; }
+function faelle(j){ return [{ id:'k1', ab:'2024-07-01', zeilen:welt(1,true,j), kand:{ gruppe:'kf', M:{ kf:['kf'] } } }, { id:'k0', ab:'2024-07-01', zeilen:welt(2,false,j), kand:{ gruppe:'kf', M:{ kf:['kf'] } } }]; }
+var F3=faelle(3), IDX=idxVon(F3[0].zeilen);
+var b0=PB.leer(), r0=B.lauf(F3, [], VERS, b0, '2026-12-19', null, IDX);
+u.pruef('ohne Lernfreigabe (heutige Regel bis 20.12.): wartet, kein Test, kein Pruefbuch-Eintrag', !r0.ergebnisse.length && b0.versuche.length===0 && r0.stand.every(function(s){ return s.stand.blick===0 && /Lernfreigabe/.test(s.stand.grund); }));
+var r0b=B.lauf(F3, [], FREI, PB.leer(), '2026-12-19', null, {});
+u.pruef('Gegenprobe: Lernfreigabe, aber keine archivierten Vorhersagen -> nichts frei, kein Test', !r0b.ergebnisse.length && r0b.stand.every(function(s){ return s.stand.freieSpiele===0; }));
+var b1=PB.leer(), r1=B.lauf(F3, [], FREI, b1, '2026-12-19', null, IDX), je={}; r1.ergebnisse.forEach(function(x){ je[x.id]=x; });
+u.pruef('mit Lernfreigabe: echter Zusammenhang frueh bestaetigt (Blick '+je.k1.blick+', '+je.k1.spiele+' Spiele, z '+je.k1.z+', Grenze '+je.k1.grenze+'), kein Zusammenhang nicht (z '+je.k0.z+', '+je.k0.entscheidung+')', je.k1.bestaetigt && !je.k0.bestaetigt && je.k1.spiele===je.k1.blick*B.SCHRITT);
+u.pruef('ein Pruefbuch-Versuch je Kandidatengruppe, Art bestaetigung, Tests = 2, Blicke angehaengt', b1.versuche.length===1 && b1.versuche[0].art==='bestaetigung' && b1.versuche[0].ergebnis.testsTatsaechlich===2 && b1.versuche[0].ergebnis.blicke.length===2 && PB.artErlaubt('bestaetigung'));
+var r1b=B.lauf(F3, [], FREI, b1, '2026-12-20', null, IDX);
+u.pruef('Gegenprobe: gleiche Daten noch einmal -> kein neuer Blick, keine zweite Entscheidung, kein neuer Versuch', b1.versuche.length===1 && b1.versuche[0].ergebnis.blicke.length===2 && r1b.ergebnisse.every(function(x){ return x.abgeschlossen || x.unveraendert; }));
+var F4=faelle(4), r1c=B.lauf(F4, [], FREI, b1, '2026-12-21', null, idxVon(F4[0].zeilen)), k1c=r1c.ergebnisse.filter(function(x){ return x.id==='k1'; })[0], k0c=r1c.ergebnisse.filter(function(x){ return x.id==='k0'; })[0];
+u.pruef('mehr Daten: bestaetigter Kandidat bleibt abgeschlossen, laufender bekommt genau einen neuen Blick', k1c.abgeschlossen && (k0c.abgeschlossen || (k0c.blick>je.k0.blick && b1.versuche[0].ergebnis.blicke.length===3)) && b1.versuche.length===1);
+var aj=0.0125, s=0; for(var k=1;k<=B.BLICKE;k++) s+=B.ausgabe(k/B.BLICKE, aj)-B.ausgabe((k-1)/B.BLICKE, aj);
+var gg=B.grenzen(aj);
+u.pruef('Plan: Summe der Teil-Alphas aller Blicke = Alpha des Kandidaten ('+s.toExponential(4)+'), Grenzen fallen ('+gg.join(', ')+')', Math.abs(s-aj)<1e-12 && gg.every(function(x,i){ return i===0 || x<=gg[i-1]; }));
+u.pruef('Gegenprobe: letzte Grenze liegt ueber der festen Huerde ohne Zwischenblicke (Preis der Zwischenblicke)', gg[gg.length-1]>require("../core/model/lagen_lauf.js").zFuer(aj));
+var halb=faelle(3).map(function(f){ f.zeilen=f.zeilen.filter(function(z){ return z.r.datum<'2024-09-01'; }); return f; }), r2=B.lauf(halb, [], FREI, PB.leer(), '2026-12-19', null, IDX);
+u.pruef('Gegenprobe: weniger als '+B.SCHRITT+' freie Spiele -> wartet', !r2.ergebnisse.length && r2.stand[0].stand.blick===0);
 var erk={ aktiv:[], verworfen:[], kandidatenTageslauf:[{ def:{ id:'k1', name:'hyp_k1' }, herkunft:'tageslauf', status:'kandidat' }, { def:{ id:'k0', name:'hyp_k0' }, herkunft:'tageslauf', status:'kandidat' }, { def:{ id:'k9', name:'hyp_k9' }, herkunft:'tageslauf', status:'kandidat' }] };
-var neu=B.inErkenntnisse(erk, faelle(), r1);
-u.pruef('bestaetigt -> aktiv (herkunft tageslauf-bestaetigt, uebernommen, Pruefbuch-Versuch), nicht bestaetigt -> verworfen, ungerechnet bleibt Kandidat',
-  neu.aktiv.length===1 && neu.aktiv[0].def.id==='k1' && neu.aktiv[0].herkunft==='tageslauf-bestaetigt' && neu.aktiv[0].uebernahme.uebernommen && neu.aktiv[0].uebernahme.pruefbuchVersuch===1 && neu.verworfen[0].def.id==='k0' && neu.kandidatenTageslauf.length===1 && neu.kandidatenTageslauf[0].def.id==='k9');
+var neu=B.inErkenntnisse(erk, F3, r1);
+u.pruef('bestaetigt -> aktiv (herkunft tageslauf-bestaetigt, uebernommen, Pruefbuch-Versuch), nicht bestaetigt -> nicht aktiv, ungerechnet bleibt Kandidat',
+  neu.aktiv.length===1 && neu.aktiv[0].def.id==='k1' && neu.aktiv[0].herkunft==='tageslauf-bestaetigt' && neu.aktiv[0].uebernahme.uebernommen && neu.aktiv[0].uebernahme.pruefbuchVersuch===1 && neu.kandidatenTageslauf.some(function(k){ return k.def.id==='k9'; }) && !neu.aktiv.some(function(k){ return k.def.id==='k0'; }));
 var w1=SP.pruefen({ erkenntnisse:neu, pruefbuch:b1 }), kein=w1.filter(function(x){ return /Kandidat des Tageslaufs/.test(x.frage); })[0], gv=w1.filter(function(x){ return /Erkenntnis k1 stuetzt/.test(x.frage); })[0];
 u.pruef('Selbstpruefung: bestaetigter Kandidat ist kein unbestaetigter, stuetzt sich auf gueltigen Versuch', kein.ok && gv && gv.ok);
 var prodFilter=/e\.herkunft!=='tageslauf' && !\(e\.uebernahme && e\.uebernahme\.uebernommen===false\)/.test(fs.readFileSync(path.join(R,'core/model/lagen_produktion.js'),'utf8'));

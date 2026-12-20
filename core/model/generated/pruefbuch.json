@@ -384,7 +384,14 @@
      "alle:staerke z 5.37",
      "mitAufstellung:staerke z 5.11",
      "mitAufstellung:aufst z 6.1"
-    ]
+    ],
+    "testsTatsaechlich": 82,
+    "testsBeleg": {
+     "commit": "f6cec58",
+     "datei": "core/model/generated/lagen.json",
+     "rechnung": "alle: 39 Gruppentests + alle: 1 Test nichtlinear + mitAufstellung: 41 Gruppentests + mitAufstellung: 1 Test nichtlinear",
+     "nachgezaehlt": "Ondo E3, 20.12.2026: nur aus der committeten Ausgabe des Laufs"
+    }
    },
    "wiederholt": 1,
    "nachgetragen": true,
@@ -490,7 +497,14 @@
    "alphaJeTest": 0.00125,
    "huerde": 3.02,
    "ergebnis": {
-    "bestanden": []
+    "bestanden": [],
+    "testsTatsaechlich": 2,
+    "testsBeleg": {
+     "commit": "2163e0f",
+     "datei": "core/model/generated/bsd_merkmale.json",
+     "rechnung": "bericht.versuche: dq_bsd_stamm, dq_bsd_fehlt",
+     "nachgezaehlt": "Ondo E3, 20.12.2026: nur aus der committeten Ausgabe des Laufs"
+    }
    },
    "wiederholt": 0
   },
@@ -508,7 +522,14 @@
    "alphaJeTest": 0.0008333333333333334,
    "huerde": 3.14,
    "ergebnis": {
-    "bestanden": []
+    "bestanden": [],
+    "testsTatsaechlich": 2,
+    "testsBeleg": {
+     "commit": "2163e0f",
+     "datei": "core/model/generated/wiki_aufmerksamkeit.json",
+     "rechnung": "auswertung.versuche: dq_wiki_stand, dq_wiki_stoss",
+     "nachgezaehlt": "Ondo E3, 20.12.2026: nur aus der committeten Ausgabe des Laufs"
+    }
    },
    "wiederholt": 0
   },
@@ -527,13 +548,95 @@
    "huerde": 3.91,
    "ergebnis": {
     "korrekturGilt": false,
-    "lehrenGilt": []
+    "lehrenGilt": [],
+    "testsTatsaechlich": 25,
+    "testsBeleg": {
+     "commit": "2163e0f",
+     "datei": "core/model/generated/fehlerlogik.json",
+     "rechnung": "bewertung.tests 22 + Korrektur 1 + Durchgaenge 2",
+     "nachgezaehlt": "Ondo E3, 20.12.2026: nur aus der committeten Ausgabe des Laufs"
+    }
+   },
+   "wiederholt": 0
+  },
+  {
+   "nr": 7,
+   "kennung": "verfahren|22582-30eb7de7|verfahren-F-v1:4b24552b236c",
+   "art": "verfahren",
+   "am": "2026-12-20",
+   "n": 22582,
+   "letzte": "2017-06-11",
+   "summe": "30eb7de7",
+   "modellversion": "verfahren-F-v1:4b24552b236c",
+   "tests": 1,
+   "alpha": 0.0008928571428571429,
+   "alphaJeTest": 0.0008928571428571429,
+   "huerde": 3.12,
+   "ergebnis": {
+    "studie": "verfahren-bestaetigung",
+    "status": "angemeldet",
+    "plan": {
+     "frage": "Tippt das Verfahren F (Mittel der Wahrscheinlichkeiten aus A = lineares Modell mit allen bekannten Gruppen und E = Gradient Boosting auf den Logits von A) mit kleinerem Log-Loss 1X2 als der heutige Core (neu = Merkmalswahl je Zyklus wie im Lernverlauf)?",
+     "zyklen": [
+      "2012-07-01",
+      "2013-07-01",
+      "2014-07-01",
+      "2015-07-01",
+      "2016-07-01"
+     ],
+     "getippt": "je Zyklus die zwoelf Monate ab dem Stichtag (01.07.2012 bis 30.06.2017), gelernt nur mit Spielen vor dem Stichtag",
+     "test": "einseitig, gepaart ueber alle getippten Spiele, Standardfehler nach Liga und Spieltag (lagen.vergleich); bestanden, wenn z >= Huerde und Vorsprung > 0",
+     "hauptvergleiche": 1,
+     "nebenwerte": "A und E gegen neu, F gegen kal, Werte je Zyklus: nur Bericht, keine Entscheidung",
+     "einstellungen": "unveraendert wie im Verfahrensvergleich 2017..2025 (baeume.EINST, lagen_lauf.TRAINING); keine Anpassung nach diesem Lauf",
+     "folge": "bestanden: Empfehlung an Ondo, F als Herausforderer vorausschauend mitzufuehren; nicht bestanden: F bleibt unbelegt. In keinem Fall eine eigenstaendige Uebernahme.",
+     "ehrlich": "Diese Zyklen sind nicht unberuehrt im strengen Sinn: ihre Spiele gingen als Lerndaten in das heutige Grundmodell ein. Sie wurden aber nie benutzt, um Verfahren zu bewerten oder zu entwerfen.",
+     "codestand": "4b24552b236c",
+     "dateien": [
+      "baeume.js",
+      "lagen.js",
+      "lagen_lauf.js",
+      "forschung/vv_lauf.js"
+     ],
+     "spieleJeZyklus": {
+      "2012-07-01": {
+       "grundmodell": "K6",
+       "spiele": 3490
+      },
+      "2013-07-01": {
+       "grundmodell": "K6",
+       "spiele": 4332
+      },
+      "2014-07-01": {
+       "grundmodell": "K5",
+       "spiele": 5472
+      },
+      "2015-07-01": {
+       "grundmodell": "K5",
+       "spiele": 5472
+      },
+      "2016-07-01": {
+       "grundmodell": "K6",
+       "spiele": 3816
+      }
+     },
+     "huerde": 3.12,
+     "alphaJeTest": 0.0008928571428571429,
+     "macht": {
+      "effektEntwurf": 0.00086,
+      "standardfehlerErwartet": 0.000387,
+      "zErwartet": 2.22,
+      "macht": 0.184,
+      "hinweis": "Der Effekt im Entwurf ist eher zu gross geschaetzt (Auswahl des Besten); die wahre Macht ist eher kleiner."
+     }
+    },
+    "testsTatsaechlich": 1
    },
    "wiederholt": 0
   }
  ],
  "hinweis": "Anfangsstand 18.12.2026, nachgetragen aus der Git-Geschichte (jede gespeicherte Fassung der Ergebnisdateien = ein Stand mit seinen Tests; ein Lauf mit gleichem Ergebnis ist eine Wiederholung). Versuch 1 fasst alle 825 Einzeltests vom 14.11. bis 17.12. zusammen, Versuch 2 ist die Merkmalswahl vom 18.12. (192 Ideen), Versuch 3 die 28 uebrigen Tests des Tageslaufs vom 18.12. Je Versuch steht in \"aufschluesselung\", welcher Lauf wie viele Tests hatte und welche damals angenommene Entscheidung unter dem Pruefbuch gilt. Drei Positionen, weil das Budget je Versuch vergeben wird, nicht je Einzeltest: die Einzeltests teilen sich den Anteil ihres Versuchs. Gueltigkeit: siehe Feld \"gueltigkeit\" je Versuch. Nachgetragene Versuche verbrauchen Budget, werden aber nicht als gueltige Tests gezaehlt.",
- "verbraucht": 0.0428571,
+ "verbraucht": 0.04375,
  "nichtGezaehlt": {
   "fehleranalyseDiagnose": 5193,
   "grund": "Die Fehleranalyse (luecken.json) prueft Lage-Zellen nur als Suche nach Auffaelligkeiten; aus ihr folgt keine Entscheidung ueber Tipps. Was daraus entsteht (Hypothesen), wird als eigener Test gezaehlt. Wuerde man die 5193 Diagnose-Tests in Versuch 1 mitzaehlen, laege dessen Huerde bei 4.46; alle heute geltenden Entscheidungen (kleinstes z 4,79) laegen weiter darueber.",
@@ -566,6 +669,11 @@
     "art": "bestaetigung",
     "wo": "bestaetigung.js",
     "tests": "Zahl der Kandidaten (Tages-Hypothesen, selbst gefundene Quellen), deren zwoelf Monate unbekannter freier Spiele vollstaendig vorliegen; je Kandidat ein Vergleich, genau einmal je Fenster"
+   },
+   {
+    "art": "verfahren",
+    "wo": "forschung/vv_bestaetigung.js",
+    "tests": "vorab festgelegter Vergleich eines Lernverfahrens (Modellarchitektur) gegen den heutigen Core an Zyklen, die noch nie zur Bewertung von Verfahren benutzt wurden; Zahl der Hauptvergleiche steht im Plan vor dem Rechnen (20.12.2026: einer). Ein bestandener Versuch ist ein Beleg, keine Uebernahme: ein Wechsel des Verfahrens braucht Ondos Freigabe"
    },
    {
     "art": "uebernahme-erkenntnisse",
