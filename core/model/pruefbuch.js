@@ -31,6 +31,7 @@ var KONZEPT={
     { art:'fehlerlogik', wo:'spielfehler_lauf.js', tests:'Bewertungen der Fehler-Logik + Korrektur + Hoechstzahl der Durchgaenge (testsHoechstens)' },
     { art:'bestaetigung', wo:'bestaetigung.js', tests:'Zahl der Kandidaten (Tages-Hypothesen, selbst gefundene Quellen), deren zwoelf Monate unbekannter freier Spiele vollstaendig vorliegen; je Kandidat ein Vergleich, genau einmal je Fenster' },
     { art:'verfahren', wo:'forschung/vv_bestaetigung.js', tests:'vorab festgelegter Vergleich eines Lernverfahrens (Modellarchitektur) gegen den heutigen Core an Zyklen, die noch nie zur Bewertung von Verfahren benutzt wurden; Zahl der Hauptvergleiche steht im Plan vor dem Rechnen (20.12.2026: einer). Ein bestandener Versuch ist ein Beleg, keine Uebernahme: ein Wechsel des Verfahrens braucht Ondos Freigabe' },
+    { art:'herausforderer', wo:'herausforderer.js', tests:'Zahl der alternativen Verfahren, die im laufenden Betrieb mitgetippt werden; je Verfahren ein gruppensequenzieller Vergleich gegen den Tipp des Cores an freigegebenen, vorab archivierten Spielen (Blicke wie bestaetigung.js); ein Versuch je Vergleichsgruppe (Basis); ein bestaetigtes Verfahren wird uebernommen (Ondo F2, 20.12.2026)' },
     { art:'uebernahme-erkenntnisse', wo:'erkenntnisse_uebergabe.js', tests:'Zahl der aktiven Erkenntnisse aus dem Lernverlauf (Lagen und Quellen), je ein letzter Beleg an nie gesehenen Monaten' }
   ],
   auswahlen:[

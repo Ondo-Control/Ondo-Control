@@ -5,7 +5,11 @@
 var fs=require('fs'), path=require('path'), cp=require('child_process'), u=require('./umgebung.js');
 var R=path.join(__dirname,'..');
 var MUT=[
-  { name:'Produktion trainiert wieder mit Spielen nach dem Stichtag', datei:'core/model/lagen_produktion.js', von:"z.r.datum<=heute && z.r.datum<stichtag &&", zu:"z.r.datum<=heute &&", test:'t106_versiegelung_lernkreis.js' },
+  { name:'Produktion trainiert wieder mit Spielen nach dem Stichtag', datei:'core/model/lagen_produktion.js', von:"var freigegeben=function(z){ return !!freigabe && z.r.datum>=stichtag && LF.frei(z.r, freigabe.vers, freigabe.idx); };", zu:"var freigegeben=function(z){ return z.r.datum>=stichtag; };", test:'t106_versiegelung_lernkreis.js' },
+  { name:'F4: Produktion nimmt neue Spiele ohne archivierte und ausgewertete Vorhersage', datei:'core/model/lagen_produktion.js', von:"var freigegeben=function(z){ return !!freigabe && z.r.datum>=stichtag && LF.frei(z.r, freigabe.vers, freigabe.idx); };", zu:"var freigegeben=function(z){ return !!freigabe && z.r.datum>=freigabe.vers.lernfreigabe.ab; };", test:'t118_lernbetrieb.js' },
+  { name:'F2: Herausforderer-Vergleich nimmt den versiegelten Block', datei:'core/model/herausforderer.js', von:"(q.s.alternativen.basis||'core')===basis && LF.frei(q.r, vers, idx); })", zu:"(q.s.alternativen.basis||'core')===basis; })", test:'t118_lernbetrieb.js' },
+  { name:'F2: Herausforderer uebernommen ohne Grenze', datei:'core/model/herausforderer.js', von:"var ent=(r.z>=gz && r.vorsprung>0)?'bestaetigt'", zu:"var ent=(r.vorsprung>0)?'bestaetigt'", test:'t118_lernbetrieb.js' },
+  { name:'F2: Archiv legt die Alternativen nicht ab', datei:'core/model/prognose_archiv.js', von:"if(s.alternativen) ee.alternativen=s.alternativen;", zu:"", test:'t118_lernbetrieb.js' },
   { name:'Merkmalsgewinn ohne Wirkung wieder "wahr"', datei:'core/model/lagen_produktion.js', von:"gewinn=maxGewicht>1e-4 && vorsprung>0", zu:"gewinn=true", test:'t106_versiegelung_lernkreis.js' },
   { name:'Sprech-Seite sagt bei fehlender Wirkung wieder Ja', datei:'core/model/sprache.js', von:"if(ohneWirkung.length) return", zu:"if(false) return", test:'t106_versiegelung_lernkreis.js' },
   { name:'Spielfehler-Lehren wieder aus versiegelten Archivspielen', datei:'core/model/spielfehler_lauf.js', von:"SF.verarbeiten(g, archivFrei,", zu:"SF.verarbeiten(g, archiv,", test:'t106_versiegelung_lernkreis.js' },

@@ -17,10 +17,19 @@ function aufnehmen(archiv, prog, stand){
   prog.spiele.forEach(function(s){
     if(!s.prognose || !s.schluessel) return;
     if(!(prog.ab<s.datum)) return;                       /* nur Spiele ab dem Folgetag */
-    var k=schluessel(s); if(archiv.eintraege[k]) return;  /* nie ueberschreiben */
+    var k=schluessel(s), alt=archiv.eintraege[k];
+    if(alt){   /* nie ueberschreiben; zusaetzlich der LETZTE Stand vor dem Spiel (Ondo F2/F3, 20.12.2026): Tipp und Alternativen vom selben Tag, strikt vor dem Spieltag.
+                  Grund: Aufstellungen und Ausfaelle gibt es erst wenige Tage vor dem Spiel. Der erste Eintrag bleibt unveraendert. */
+      if(!alt.ergebnis && prog.ab>((alt.letzter&&alt.letzter.erstelltAm)||alt.erstelltAm)){
+        alt.letzter={ erstelltAm:prog.ab, p:[s.prognose.heimsieg,s.prognose.remis,s.prognose.auswaertssieg], tipp:s.tipp };
+        if(s.alternativen) alt.letzter.alternativen=s.alternativen;
+        if(s.bsdVorab && s.x) alt.letzter.bsd={ dq_bsd_stamm:s.x.dq_bsd_stamm, dq_bsd_fehlt:s.x.dq_bsd_fehlt };
+      }
+      return;
+    }
     archiv.eintraege[k]={ liga:s.liga, datum:s.datum, heim:s.heim, gast:s.gast, erstelltAm:prog.ab, modellStand:stand, lagenStand:(s.modell&&s.modell.lagenStand)||null,
       p:[s.prognose.heimsieg,s.prognose.remis,s.prognose.auswaertssieg], tipp:s.tipp };
-    var ee=archiv.eintraege[k]; if(s.x) ee.x=s.x; if(s.erwarteteTore) ee.erwTore=s.erwarteteTore; if(s.schwaechen) ee.schwaechen=s.schwaechen; if(s.ohneLehren) ee.pOhneLehren=[s.ohneLehren.heimsieg,s.ohneLehren.remis,s.ohneLehren.auswaertssieg]; if(s.pruefung) ee.vertrauen=s.pruefung.vertrauen;   /* vorwaerts messen: Tipp mit und ohne bestaetigte Lehren */   /* Zahlen der Lage, erwartete Tore, Hinweise auf bestaetigte Schwaechen */ neu++;
+    var ee=archiv.eintraege[k]; if(s.x) ee.x=s.x; if(s.erwarteteTore) ee.erwTore=s.erwarteteTore; if(s.schwaechen) ee.schwaechen=s.schwaechen; if(s.ohneLehren) ee.pOhneLehren=[s.ohneLehren.heimsieg,s.ohneLehren.remis,s.ohneLehren.auswaertssieg]; if(s.pruefung) ee.vertrauen=s.pruefung.vertrauen; if(s.alternativen) ee.alternativen=s.alternativen; if(s.ohneUebernahme) ee.pOhneUebernahme=[s.ohneUebernahme.heimsieg,s.ohneUebernahme.remis,s.ohneUebernahme.auswaertssieg]; if(s.bsdVorab) ee.bsdVorab=true;   /* Herausforderer (herausforderer.js): gleich alt wie der Tipp, vorab abgelegt */   /* vorwaerts messen: Tipp mit und ohne bestaetigte Lehren */   /* Zahlen der Lage, erwartete Tore, Hinweise auf bestaetigte Schwaechen */ neu++;
   });
   return neu;
 }
@@ -38,6 +47,8 @@ function bewerten(archiv, zeilen){
     }
     var i=ergebnisIndex(r);
     e.ergebnis={ tore:r.th+':'+r.tg, ausgang:['Heimsieg','Remis','Auswaertssieg'][i], verlust:Math.round(-Math.log(Math.max(1e-12,e.p[i]))*10000)/10000, treffer:['Heimsieg','Remis','Auswaertssieg'][i]===e.tipp };
+    if(e.letzter){ var Lz=e.letzter; e.ergebnis.verlustLetzter=Math.round(-Math.log(Math.max(1e-12,Lz.p[i]))*10000)/10000; if(Lz.alternativen){ var vl={}; Object.keys(Lz.alternativen).forEach(function(id){ var pa=Lz.alternativen[id]; if(Array.isArray(pa)) vl[id]=Math.round(-Math.log(Math.max(1e-12,pa[i]))*10000)/10000; }); e.ergebnis.verlustAlternativenLetzter=vl; } }
+    if(e.alternativen){ var va={}; Object.keys(e.alternativen).forEach(function(id){ var pa=e.alternativen[id]; if(Array.isArray(pa)) va[id]=Math.round(-Math.log(Math.max(1e-12,pa[i]))*10000)/10000; }); e.ergebnis.verlustAlternativen=va; }
     neu++;
   });
   return neu;

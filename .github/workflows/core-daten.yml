@@ -232,6 +232,10 @@ jobs:
       - name: Prognose je Spiel (naechste 7 Tage, Position ohne Quote = keine Wette)
         run: node core/model/prognose.js --of "$RUNNER_TEMP/football.json" --ab "$(date -u +%F)"
 
+      - name: Herausforderer mitlernen, mittippen und vergleichen (Ondo F2/F3; Bzzoiro-Werte nur aus dem privaten Zwischenspeicher, im Repo nur abgeleitete Zahlen)
+        continue-on-error: true
+        run: node core/model/herausforderer.js --bsd-cache bsd_cache
+
       - name: Prognose-Archiv (zweiter Aufruf, die heutigen Tipps ablegen nachdem Bzzoiro, Fehlerlogik, Aufnahme und Wikipedia gelernt haben)
         run: node core/model/prognose_archiv.js
 
@@ -366,6 +370,7 @@ jobs:
           node tests/t115_grundmodell_budget.js
           node tests/t116_lernfreigabe_nachzaehlen.js
           node tests/t117_verfahren_baeume.js
+          node tests/t118_lernbetrieb.js
           node tests/t90_vorbereitung.js
           node tests/t95_versiegelung_gewicht.js
           node tests/t96_lauf_reihenfolge.js

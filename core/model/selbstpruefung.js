@@ -77,6 +77,9 @@ function pruefen(d){
     p('statistik', 'Pruefbuch: jeder geltende Versuch hat eine gezaehlte Testzahl', ohneZahl.length===0, ohneZahl.length?'ohne Zahl: '+ohneZahl.map(function(x){ return x.nr+' ('+x.art+')'; }).join(', '):'alle gezaehlt');
     var ueber=pb.versuche.filter(function(x){ return x.ergebnis && typeof x.ergebnis.testsTatsaechlich==='number' && x.ergebnis.testsTatsaechlich>x.tests; });
     p('statistik', 'Pruefbuch: kein Versuch hat mehr Tests ausgefuehrt als angemeldet', ueber.length===0, ueber.map(function(x){ return x.nr+': '+x.ergebnis.testsTatsaechlich+' > '+x.tests; }).join(', ')||pb.versuche.filter(function(x){ return x.ergebnis && typeof x.ergebnis.testsTatsaechlich==='number'; }).map(function(x){ return x.nr+': '+x.ergebnis.testsTatsaechlich+'/'+x.tests; }).join(', '));
+    /* Ondo F2 (20.12.2026): ein uebernommener Herausforderer stuetzt sich auf einen bestaetigten Blick in einem gueltigen Versuch der Art herausforderer */
+    var hf=d.herausforderer;
+    if(hf && hf.uebernommen) p('statistik', 'Uebernommener Herausforderer '+hf.uebernommen.id+' ist im Pruefbuch bestaetigt', pb.versuche.some(function(x){ return x.nr===hf.uebernommen.versuch && x.art==='herausforderer' && PB.gueltig(pb, x.nr) && (x.ergebnis.blicke||[]).some(function(b){ return b.id===hf.uebernommen.id && b.entscheidung==='bestaetigt'; }); }), 'Versuch '+hf.uebernommen.versuch);
     var nrW=lg?(lg.pruefbuch?lg.pruefbuch.versuch:lg.betrachtung):null;
     if(nrW) p('statistik', 'Geltende Merkmalswahl stuetzt sich auf einen gueltigen (vorab geplanten) Versuch', PB.gueltig(pb, nrW), 'Versuch '+nrW);
     if(erk) (erk.aktiv||[]).forEach(function(e){ var nr=e.uebernahme&&e.uebernahme.pruefbuchVersuch; p('statistik', 'Erkenntnis '+e.def.id+' stuetzt sich auf einen gueltigen Versuch', nr && PB.gueltig(pb, nr), 'Versuch '+nr); });
@@ -105,7 +108,7 @@ function pruefen(d){
 }
 module.exports={ pruefen:pruefen };
 if(require.main===module){
-  var d={ lagen:lies('lagen.json'), produktion:lies('lagen_produktion.json'), prognose:lies('prognose.json'), erkenntnisse:lies('erkenntnisse.json'), pruefbuch:lies('pruefbuch.json'), lernverlauf:lies('lernverlauf.json'), lagenBericht:lies('lagen_bericht.json'), bericht:lies('bericht.json'), modell:lies('modell.json'), kandidaten:JSON.parse(fs.readFileSync(path.join(__dirname,'kandidaten.json'),'utf8')) };
+  var d={ lagen:lies('lagen.json'), produktion:lies('lagen_produktion.json'), prognose:lies('prognose.json'), erkenntnisse:lies('erkenntnisse.json'), pruefbuch:lies('pruefbuch.json'), herausforderer:lies('herausforderer.json'), lernverlauf:lies('lernverlauf.json'), lagenBericht:lies('lagen_bericht.json'), bericht:lies('bericht.json'), modell:lies('modell.json'), kandidaten:JSON.parse(fs.readFileSync(path.join(__dirname,'kandidaten.json'),'utf8')) };
   var r=pruefen(d), fehl=r.filter(function(x){ return !x.ok; });
   fs.writeFileSync(path.join(G,'selbstpruefung.json'), JSON.stringify({ schema:1, stand:new Date().toISOString().slice(0,10), ok:fehl.length===0, pruefungen:r },null,1)+'\n');
   r.forEach(function(x){ console.log((x.ok?'  ok   ':'  FEHL ')+x.gruppe+': '+x.frage+(x.beleg?' | '+x.beleg:'')); });
