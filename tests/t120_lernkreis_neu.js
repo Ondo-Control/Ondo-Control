@@ -78,6 +78,40 @@ var dL=LA.vorhersage(lsM, xL)[0]-LA.vorhersage(lsO, xL)[0], dN=LA.vorhersage(lsM
 u.pruef('Tipp aendert sich in der Lage: Heimsieg +'+(dL*100).toFixed(1)+' Punkte (ausserhalb der Lage '+(dN*100).toFixed(1)+')', dL>0.05 && Math.abs(dN)<dL/3);
 u.pruef('Gegenprobe: ein nur vermuteter Kandidat (herkunft tageslauf) kommt NICHT in die Produktion', LP.produktion(Z, lagen, heute, T, VERS.stichtag, { aktiv:[kand] }, fr)[0].namen.indexOf('hyp_ruhe')<0);
 
+u.block('Auftrag 2.3: Erkenntnis bestaetigt -> angewandt -> Verfahren bestaetigt -> Wechsel -> Erkenntnis bleibt im Tipp und wird kontrolliert');
+var H=require('../core/model/herausforderer.js'), SP=require('../core/model/selbstpruefung.js'), HN=LA.namenVon(H.bekannteGruppen(), LA.MERKMALE);
+function mitAllen(Zw){ return Zw.map(function(z){ var x=Object.assign({}, z.x); HN.forEach(function(n){ if(typeof x[n]!=='number') x[n]=0; }); return { y:z.y, mitAufst:z.mitAufst, x:x, r:z.r }; }); }
+var ZH=mitAllen(Z), erkB=laden('erkenntnisse.json'), lernH=H.lernbestand(ZH, heute, VERS, fr.idx), TB={ maxRunden:10, geduld:10 };
+var hMit=H.trainieren(lernH, T, null, TB, erkB), hOhne=H.trainieren(lernH, T, null, TB, { aktiv:[] });
+var nwE=(hMit.info.erkenntnisNachweis||[])[0]||{};
+u.pruef('Verfahren lernen mit der uebernommenen Erkenntnis: in A, F und Absd (Gewicht in A '+nwE.groesstesGewichtA+')', hMit.info.erkenntnisse.join()==='h_ruhe' && nwE.inA && nwE.inF && nwE.inAbsd && hMit.A.namen.indexOf('hyp_ruhe')>=0 && hMit.Absd.namen.indexOf('hyp_ruhe')>=0 && hOhne.A.namen.indexOf('hyp_ruhe')<0);
+/* Wechsel auf A (bestaetigt im Pruefbuch-Versuch 9): Tipp kommt jetzt von A */
+var stA={ schema:2, uebernommen:{ id:'A', name:'A', am:heute, versuch:9, vorher:'core', vorherStand:null }, basisSeit:heute, gruppen:[], verlauf:[{ am:heute, von:'core', zu:'A', aktiv:'A', versuch:9, grund:'bestaetigt im Pruefbuch-Versuch 9' }] };
+function tippA(hm, x, extra){ var pr={ ab:heute, spiele:[Object.assign({ datum:tag(heute,2), liga:'t.1', schluessel:{ heim:'hq', gast:'gq' }, prognose:{ heimsieg:0.45, remis:0.27, auswaertssieg:0.28 }, tipp:'Heimsieg', x:x }, extra||{})] }; H.anhaengen(pr, hm, stA, null); return pr; }
+var xLH=Object.assign({}, xL), xNH=Object.assign({}, xN); HN.forEach(function(n){ if(typeof xLH[n]!=='number'){ xLH[n]=0; xNH[n]=0; } });
+var tML=tippA(hMit, xLH).spiele[0], tMN=tippA(hMit, xNH).spiele[0], tOL=tippA(hOhne, xLH).spiele[0], tON=tippA(hOhne, xNH).spiele[0];
+var dA=(tML.prognose.heimsieg-tOL.prognose.heimsieg), dAn=(tMN.prognose.heimsieg-tON.prognose.heimsieg);
+u.pruef('nach dem Wechsel tippt A und beruecksichtigt die Erkenntnis: in der Lage Heimsieg +'+(dA*100).toFixed(1)+' Punkte gegenueber A ohne sie, ausserhalb '+(dAn*100).toFixed(1)+' (Unterschied Lage/ausserhalb '+((dA-dAn)*100).toFixed(1)+' Punkte)', tML.alternativen.basis==='A' && Math.abs(tML.prognose.heimsieg-tML.alternativen.A[0])<0.001 && dA>0.05 && dA-dAn>0.08 && dAn<0.01);
+var xOhneInd=Object.assign({}, xLH); delete xOhneInd.hyp_ruhe; var tInd=tippA(hMit, xOhneInd).spiele[0];
+u.pruef('fehlt der Indikator im Tipp (Produktion noch ohne die Erkenntnis), wird er aus der Lage berechnet: gleicher Tipp', tInd.x.hyp_ruhe===1 && tInd.prognose.heimsieg===tML.prognose.heimsieg);
+var spE=function(hm, pr){ return SP.pruefen({ herausforderer:Object.assign({}, stA, { lernen:hm.info }), erkenntnisse:erkB, prognose:pr, pruefbuch:PB.leer() }).filter(function(x){ return /Erkenntnissen|aktiven Verfahren/.test(x.frage); }); };
+var sp1=spE(hMit, tippA(hMit, xLH));
+u.pruef('Selbstpruefung: Erkenntnis in allen Verfahren, Prognose mit dem aktiven Verfahren ('+sp1.length+' Pruefungen ok)', sp1.length===2 && sp1.every(function(x){ return x.ok; }));
+u.pruef('Gegenprobe (alter Stand): Verfahren ohne die Erkenntnis -> Selbstpruefung FEHL, die Erkenntnis waere aus dem Tipp verdraengt', spE(hOhne, tippA(hOhne, xLH)).some(function(x){ return !x.ok && /fehlt: h_ruhe/.test(x.beleg); }));
+/* Bestaetigtes Wissen, das die Verfahren nicht kennen (hier: bestaetigte Quelle im Tipp): Tipp des Cores bleibt, Grund steht dabei */
+var tQ=tippA(hMit, xLH, { ohneAufgenommen:{ heimsieg:0.4, remis:0.3, auswaertssieg:0.3 }, prognose:{ heimsieg:0.61, remis:0.2, auswaertssieg:0.19 } }), sQ=tQ.spiele[0];
+u.pruef('bestaetigte Quelle im Tipp: nicht verdraengt (Tipp bleibt '+sQ.prognose.heimsieg+', Grund: '+(sQ.uebernahmeAusgesetzt&&sQ.uebernahmeAusgesetzt.grund)+')', sQ.prognose.heimsieg===0.61 && !sQ.ohneUebernahme && sQ.uebernahmeAusgesetzt.verfahren==='A' && sQ.alternativen.A && spE(hMit, tQ).every(function(x){ return x.ok; }));
+var tQf=kopie(tQ); delete tQf.spiele[0].ohneAufgenommen;
+u.pruef('Gegenprobe: Aussetzen ohne belegtes Wissen im Tipp -> Selbstpruefung FEHL', spE(hMit, tQf).some(function(x){ return !x.ok && /aktiven Verfahren/.test(x.frage); }));
+/* Wirkungskontrolle der Erkenntnis nach dem Wechsel: gemessen in den Gruppen von A */
+var KG=H.kontrollGruppen(erkB), hW=heute, kW=null; for(var iw=0; iw<12; iw++){ hW=tag(hW,7); kW=B.kontrolleErkenntnisse(erkB, ZH.filter(function(z){ return z.r.datum<=hW; }), KG, VERS, T, LF.archivIndex(archivFuer(Z, hW)), hW, 'Herausforderer A (lineare Gruppen)'); if((kW.datei.aktiv[0].wirkung||[]).length>=1) break; }
+var wbA=kW.datei.aktiv[0].wirkung||[];
+u.pruef('Wirkungskontrolle laeuft nach dem Wechsel weiter, gegen A ('+wbA.length+' Block, z '+(wbA[0]&&wbA[0].z)+', '+KG.length+' Gruppen): Erkenntnis bleibt aktiv', wbA.length>=1 && wbA.every(function(b){ return b.gegen==='Herausforderer A (lineare Gruppen)' && !b.schaedlich; }) && kW.datei.aktiv[0].def.id==='h_ruhe');
+var ZHK=mitAllen(welt(7, function(d){ return d<=heute?0.9:-0.9; }, '2026-03-01', '2027-12-31', 30)), hK2=heute, kK2=null; for(var ik=0; ik<16; ik++){ hK2=tag(hK2,7); kK2=B.kontrolleErkenntnisse(erkB, ZHK.filter(function(z){ return z.r.datum<=hK2; }), KG, VERS, T, LF.archivIndex(archivFuer(ZHK, hK2)), hK2, 'Herausforderer A (lineare Gruppen)'); if(kK2.verworfen.length) break; }
+u.pruef('Gegenprobe: kehrt sich die Lage um, wird die Erkenntnis auch unter A erkannt und dokumentiert verworfen ('+(kK2.datei.verworfen[0]&&kK2.datei.verworfen[0].verworfenGrund)+')', kK2.verworfen.join()==='h_ruhe' && !kK2.datei.aktiv.length && kK2.datei.schaedlich.indexOf('h_ruhe')>=0);
+var hNach=H.trainieren(lernH, T, null, TB, kK2.datei);
+u.pruef('nur die dokumentierte Verwerfung nimmt sie heraus: danach lernen die Verfahren ohne sie, Selbstpruefung ok', hNach.A.namen.indexOf('hyp_ruhe')<0 && SP.pruefen({ herausforderer:Object.assign({}, stA, { lernen:hNach.info }), erkenntnisse:kK2.datei }).filter(function(x){ return /Erkenntnissen/.test(x.frage); }).every(function(x){ return x.ok; }));
+
 u.block('2k Wirkungskontrolle: schaedliche Erkenntnis wird erkannt und bleibt draussen');
 var gespeichert=kopie(laden('erkenntnisse.json')), seitB=heute;
 /* gleiche Welt, ab dem Tag nach der Bestaetigung kehrt sich die Lage um */

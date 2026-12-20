@@ -41,12 +41,20 @@ function archivieren(qa, m, bau, kommende, heute){
   });
   return neu;
 }
-/* 2. Zeilen mit Werten der Quelle: vor 'ab' aus dem Merkmalsbau, ab 'ab' NUR vorab archivierte Werte. Zeilen ohne Wert fallen weg. */
+/* 2. Zeilen mit Werten der Quelle (Auftrag 2.2 vom 21.12.2026: zeitpunkttreu belegt):
+   - Liegt ein vorab archivierter Wert vor (erstelltAm vor dem Spieltag), gilt IMMER er - nie ein spaeter aus der (womoeglich veraenderten) Datei
+     nachgerechneter Wert.
+   - Ein aus der Datei gebauter Wert (Merkmalsbau, nur Eintraege vor dem Spieltag) gilt nur fuer Spiele vor 'ab' UND bis zum ersten Archivtag
+     der Quelle. Ab dem ersten Archivtag haette jeder Wert vorab festgehalten werden koennen; fehlt er im Archiv, ist seine zeitliche
+     Verfuegbarkeit nicht belegt und das Spiel faellt weg.
+   - Ab 'ab' zaehlen NUR vorab archivierte Werte. Zeilen ohne Wert fallen weg. */
+function ersterArchivtag(e){ var t=null; Object.keys(e).forEach(function(k){ var a=e[k]; if(a && a.erstelltAm && (!t || a.erstelltAm<t)) t=a.erstelltAm; }); return t; }
 function zeilenFuer(alle, m, bau, qa, ab){
-  var e=((qa.quellen[schluessel(m)])||{ werte:{} }).werte, out=[];
+  var e=((qa.quellen[schluessel(m)])||{ werte:{} }).werte, erst=ersterArchivtag(e), out=[];
   alle.forEach(function(z){
-    var key=z.r.datum+'|'+z.r.heimKey+'|'+z.r.gastKey, w=null;
-    if(z.r.datum<ab) w=bau.jeSpiel[key]; else { var a=e[key]; if(a && a.erstelltAm<z.r.datum) w=a.werte; }
+    var key=z.r.datum+'|'+z.r.heimKey+'|'+z.r.gastKey, w=null, a=e[key];
+    if(a && a.erstelltAm<z.r.datum) w=a.werte;
+    else if(z.r.datum<ab && (!erst || z.r.datum<=erst)) w=bau.jeSpiel[key];
     if(!w) return;
     var x=Object.assign({}, z.x); m.merkmale.forEach(function(n){ x[n]=typeof w[n]==='number'?w[n]:0; });
     out.push({ r:z.r, y:z.y, x:x, mitAufst:z.mitAufst });
@@ -66,7 +74,7 @@ function anwendenModell(m, bau, qa, ctx, erk, opt, heute){
   var vers=ctx.vers, idx=ctx.idx, ea=erkenntnisAuswahl(erk), defs=ea.defs, g=gruppe(m);
   var basisLern=ctx.alleZeilen.filter(function(z){ return typeof z.y==='number' && z.y>=0 && !z.r.zusatz && (!heute || z.r.datum<=heute) && ((z.r.datum<vers.stichtag && (z.r.rolle==='lernen'||z.r.rolle==='pruefen')) || (z.r.datum>=vers.stichtag && LF.frei(z.r, vers, idx))); });
   LF.sperre([basisLern], vers, idx);
-  var lern=zeilenFuer(basisLern, m, bau, qa, '9999-12-31');
+  var lern=zeilenFuer(basisLern, m, bau, qa, '9999-12-31');   /* archivierte Werte haben Vorrang; nachgerechnete nur bis zum ersten Archivtag */
   if(defs.length) lern=ERK.markieren(lern, defs);
   var M=ERK.merkmale(LA.MERKMALE, defs); M[g]=m.merkmale.slice();
   var gr=ctx.basis.concat(ea.gruppen.filter(function(x){ return ctx.basis.indexOf(x)<0; })).concat(defs.map(function(d){ return d.name; })).concat([g]);
@@ -104,4 +112,4 @@ function schritt(m, text, ctx, qa, buch, heute, kommende, erk, opt){
   }
   ber.status=m.status; return ber;
 }
-module.exports={ leer:leer, bauen:bauen, archivieren:archivieren, zeilenFuer:zeilenFuer, anwendenModell:anwendenModell, erkenntnisAuswahl:erkenntnisAuswahl, schritt:schritt, gruppe:gruppe, schluessel:schluessel };
+module.exports={ leer:leer, bauen:bauen, archivieren:archivieren, zeilenFuer:zeilenFuer, ersterArchivtag:ersterArchivtag, anwendenModell:anwendenModell, erkenntnisAuswahl:erkenntnisAuswahl, schritt:schritt, gruppe:gruppe, schluessel:schluessel };

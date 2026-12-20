@@ -40,16 +40,32 @@ function lernbestand(zeilen, heute, vers, idx){
 function mitBsd(zeilen, werte){ return zeilen.map(function(z){ var w=werte&&werte[schluessel(z.r)], x=Object.assign({}, z.x); BSD.forEach(function(n){ x[n]=w&&typeof w[n]==='number'?w[n]:(typeof z.x[n]==='number'?z.x[n]:0); }); return { r:z.r, y:z.y, x:x }; }); }
 function matrix(zeilen, namen){ var n=zeilen.length, D=namen.length, X=new Float64Array(n*D); zeilen.forEach(function(z,i){ for(var d=0; d<D; d++){ var v=z.x[namen[d]]; X[i*D+d]=(typeof v==='number'&&isFinite(v))?v:0; } }); return X; }
 function logitsVon(ls, zeilen){ var F=new Float64Array(zeilen.length*K); zeilen.forEach(function(z,i){ var v=LA.vorhersage(ls, z.x); for(var k=0;k<K;k++) F[i*K+k]=Math.log(Math.max(1e-12,v[k])); }); return F; }
-/* Alle Verfahren trainieren. opt: Trainingsparameter (LL.TRAINING), bsdWerte: { 'datum|hk|gk':{dq_bsd_stamm, dq_bsd_fehlt} } */
-function trainieren(zeilen, opt, bsdWerte, einstBaeume){
+/* Auftrag 2.3 (21.12.2026): bestaetigtes Wissen bleibt beim Verfahrenswechsel erhalten. Jedes Verfahren lernt mit denselben uebernommenen
+   Erkenntnissen wie die Produktion (gleiche Auswahl: quellen_kreis.erkenntnisAuswahl = Filter von lagen_produktion.js): Lagen als Merkmal 1/0,
+   uebernommene Quellengruppen als ganze Gruppe. So enthalten A, F und Absd jede Erkenntnis, die im Tipp des Cores steht. */
+function wissen(erk){ var ea=require('./quellen_kreis.js').erkenntnisAuswahl(erk); return { defs:ea.defs, gruppen:ea.gruppen }; }
+function gruppenMit(w){ var g=bekannteGruppen(); w.gruppen.forEach(function(x){ if(g.indexOf(x)<0) g.push(x); }); return g.concat(w.defs.map(function(d){ return d.name; })); }
+/* Gruppen fuer die Wirkungskontrolle der Erkenntnisse, solange ein Herausforderer aktiv ist (lineare Gruppen des Verfahrens, ohne die Erkenntnisse selbst) */
+function kontrollGruppen(erk){ var w=wissen(erk), g=bekannteGruppen(); w.gruppen.forEach(function(x){ if(g.indexOf(x)<0) g.push(x); }); return g; }
+/* Alle Verfahren trainieren. opt: Trainingsparameter (LL.TRAINING), bsdWerte: { 'datum|hk|gk':{dq_bsd_stamm, dq_bsd_fehlt} }, erk: erkenntnisse.json */
+function trainieren(zeilen, opt, bsdWerte, einstBaeume, erk){
   /* Auftrag 1.1: wie die Produktion zweistufig - Rundenzahl auf getrennten Daten, Gewichte bzw. Baeume dann auf ALLEN Lernspielen */
-  var gr=bekannteGruppen(), M=merkmale(), tr=Object.assign({}, opt||LL.TRAINING, { merkmale:M }), zA=LL.zweistufig(zeilen, gr, tr), sp=zA.teilung, A=zA.modell, Aw=zA.wahl, namen=LA.namenVon(gr, M);
+  var ERK=require('./erkenntnisse.js'), w=wissen(erk);
+  if(w.defs.length) zeilen=ERK.markieren(zeilen, w.defs);
+  var gr=gruppenMit(w), M=ERK.merkmale(merkmale(), w.defs), tr=Object.assign({}, opt||LL.TRAINING, { merkmale:M }), zA=LL.zweistufig(zeilen, gr, tr), sp=zA.teilung, A=zA.modell, Aw=zA.wahl, namen=LA.namenVon(gr, M);
   function ys(z){ return Int8Array.from(z.map(function(q){ return q.y; })); }
   var eW=BA.trainieren(matrix(sp.training, namen), logitsVon(Aw, sp.training), ys(sp.training), matrix(sp.stopp, namen), logitsVon(Aw, sp.stopp), ys(sp.stopp), namen.length, K, einstBaeume);
   var mE=BA.trainieren(matrix(zeilen, namen), logitsVon(A, zeilen), ys(zeilen), new Float64Array(0), new Float64Array(0), new Int8Array(0), namen.length, K, Object.assign({}, einstBaeume||{}, { festeRunden:eW.runden }));
   var alleB=mitBsd(zeilen, bsdWerte), Absd=LL.zweistufig(alleB, gr.concat(['bsd']), tr).modell;
   var mitWert=alleB.filter(function(z){ return z.x.dq_bsd_stamm!==0 || z.x.dq_bsd_fehlt!==0; }).length;
-  return { A:A, E:mE, namen:namen, Absd:Absd, info:{ lernspiele:zeilen.length, gewichtsspiele:zeilen.length, rundenA:A.runde, baeumeRunden:eW.runden, rundenAbsd:Absd.runde, bsdMitWert:mitWert, gruppen:gr } };
+  /* Nachweis je Erkenntnis: steht in A und Absd (und damit in F), groesstes Gewicht in A */
+  var nachweis=w.defs.map(function(d){ return { id:d.id||d.name, art:'lage', spalten:[d.name] }; }).concat(w.gruppen.map(function(g){ return { id:g, art:'quelle', spalten:LA.namenVon([g], M) }; })).map(function(e){
+    var iA=e.spalten.map(function(n){ return A.namen.indexOf(n); }).filter(function(i){ return i>=0; }), iB=e.spalten.filter(function(n){ return Absd.namen.indexOf(n)>=0; }), gw=0;
+    iA.forEach(function(i){ A.gewichte.forEach(function(r){ gw=Math.max(gw, Math.abs(r[i])); }); });
+    return { id:e.id, art:e.art, inA:iA.length===e.spalten.length, inF:iA.length===e.spalten.length && e.spalten.every(function(n){ return namen.indexOf(n)>=0; }), inAbsd:iB.length===e.spalten.length, groesstesGewichtA:runden(gw,4) };
+  });
+  return { A:A, E:mE, namen:namen, Absd:Absd, defs:w.defs, info:{ lernspiele:zeilen.length, gewichtsspiele:zeilen.length, rundenA:A.runde, baeumeRunden:eW.runden, rundenAbsd:Absd.runde, bsdMitWert:mitWert, gruppen:gr,
+    erkenntnisse:w.defs.map(function(d){ return d.id||d.name; }), quellenGruppen:w.gruppen.slice(), erkenntnisNachweis:nachweis } };
 }
 function vorhersagen(m, x){
   var pA=LA.vorhersage(m.A, x), F0=new Float64Array(K); for(var k=0;k<K;k++) F0[k]=Math.log(Math.max(1e-12,pA[k]));
@@ -57,6 +73,7 @@ function vorhersagen(m, x){
   var xb=Object.assign({}, x); BSD.forEach(function(n){ if(typeof xb[n]!=='number') xb[n]=0; });
   return { A:pA.map(function(v){ return runden(v); }), F:pA.map(function(v,i){ return runden((v+pE[i])/2); }), Absd:LA.vorhersage(m.Absd, xb).map(function(v){ return runden(v); }) };
 }
+function wissenNurImCore(s){ var g=[]; if(s.ohneAufgenommen) g.push('bestaetigte Quelle'); if(s.ohneKorrektur) g.push('Korrektur der Fehler-Logik'); if(s.ohneLehren) g.push('Lehren aus fremden Jahren'); return g.join(', '); }
 function tippVon(p){ return p[0]>=p[1]&&p[0]>=p[2]?'Heimsieg':(p[2]>=p[1]?'Auswaertssieg':'Remis'); }
 /* prognose.json ergaenzen. stand = herausforderer.json (uebernommen, basis). bsdKommend: Werte kommender Spiele. */
 function anhaengen(prog, m, stand, bsdKommend){
@@ -65,10 +82,16 @@ function anhaengen(prog, m, stand, bsdKommend){
     if(!s.prognose || !s.x || !s.schluessel) return;
     var w=bsdKommend&&bsdKommend[s.datum+'|'+s.schluessel.heim+'|'+s.schluessel.gast];
     if(w){ s.x=Object.assign({}, s.x); BSD.forEach(function(nm){ if(typeof w[nm]==='number') s.x[nm]=w[nm]; }); s.bsdVorab=true; }
+    var fehlt=(m.defs||[]).filter(function(d){ return typeof s.x[d.name]!=='number'; });   /* Erkenntnis-Indikator setzt prognose.js; fehlt er (Produktion noch ohne sie), hier wie dort berechnen */
+    if(fehlt.length){ var ERK=require('./erkenntnisse.js'); s.x=Object.assign({}, s.x); fehlt.forEach(function(d){ s.x[d.name]=ERK.indikator(d, { x:s.x, r:{ datum:s.datum, liga:s.liga } }); }); }
     var alt=vorhersagen(m, s.x); if(!VERFAHREN.every(function(v){ return alt[v.id].every(function(q){ return isFinite(q); }); })){ s.alternativenFehlen='Merkmale unvollstaendig'; return; }   /* nie NaN archivieren */
     alt.basis=basis; if(basis!=='core') alt.core=[s.prognose.heimsieg, s.prognose.remis, s.prognose.auswaertssieg];   /* Auftrag 1.3: der Core bleibt als Herausforderer im Vergleich (Verschlechterung erkennen) */
     s.alternativen=alt;
-    if(basis!=='core' && alt[basis]){ s.ohneUebernahme=Object.assign({}, s.prognose); var p=alt[basis]; s.prognose={ heimsieg:runden(p[0],3), remis:runden(p[1],3), auswaertssieg:runden(p[2],3) }; s.tipp=tippVon(p);
+    /* Auftrag 2.3: Bestaetigtes Wissen, das die Verfahren nicht kennen (bestaetigte selbst gefundene Quelle, bestaetigte Korrektur der Fehler-Logik,
+       in fremden Jahren bestaetigte Lehren), wird nie verdraengt: fuer dieses Spiel bleibt der Tipp des Cores, mit Grund vermerkt. */
+    var ausgesetzt=basis!=='core' && wissenNurImCore(s);
+    if(ausgesetzt){ s.uebernahmeAusgesetzt={ verfahren:basis, grund:'bestaetigtes Wissen im Tipp, das '+basis+' nicht kennt ('+ausgesetzt+') - der Tipp mit diesem Wissen bleibt' }; }
+    else if(basis!=='core' && alt[basis]){ s.ohneUebernahme=Object.assign({}, s.prognose); var p=alt[basis]; s.prognose={ heimsieg:runden(p[0],3), remis:runden(p[1],3), auswaertssieg:runden(p[2],3) }; s.tipp=tippVon(p);
       if(s.modell) s.modell.quelle=(s.modell.quelle||'')+' + uebernommener Herausforderer '+basis+' (bestaetigt im Pruefbuch-Versuch '+stand.uebernommen.versuch+')'; }
     n++;
   });
@@ -99,7 +122,22 @@ function blickRechnen(liste, id){
    Gibt den neuen Stand zurueck; buch wird ergaenzt. */
 function idsFuer(basis){ var ids=VERFAHREN.map(function(v){ return v.id; }).filter(function(id){ return id!==basis; }); if(basis!=='core') ids.push('core'); return ids.sort(); }
 function nameVon(id){ return id==='core'?'Core (Produktionsmodell ohne Herausforderer)':VERFAHREN.filter(function(x){ return x.id===id; })[0].name; }
-function ohneVorher(u){ if(!u) return null; var c=Object.assign({}, u); delete c.vorherStand; return c; }
+/* Auftrag 2.1 (21.12.2026): Jede Uebernahme speichert den VOLLSTAENDIGEN vorherigen Stand (mit dessen eigener Vorgeschichte). Eine Ruecknahme stellt genau
+   diesen Stand wieder her - auch bei mehreren Ruecknahmen nacheinander (Core -> A -> F -> Absd -> F -> A -> Core). Fehlt die Vorgeschichte (alte Datei),
+   wird der Stand aus Verlauf und Pruefbuch nachgebaut; nie wird stillschweigend ein anderes Verfahren aktiviert als gemeldet. */
+function vorherigerStand(u, stand, buch){
+  var ziel=u.vorher||'core'; if(ziel==='core') return null;
+  if(u.vorherStand && u.vorherStand.id===ziel) return u.vorherStand;
+  return nachbauen(ziel, stand, buch, (stand.verlauf||[]).length);
+}
+function nachbauen(id, stand, buch, bis){
+  var v=stand.verlauf||[], i; for(i=Math.min(bis, v.length)-1; i>=0; i--) if(v[i].zu===id && !/Wirkungskontrolle/.test(v[i].grund||'')) break;
+  if(i<0) throw new Error('Herausforderer: Vorgeschichte von '+id+' fehlt - Ruecknahme nicht eindeutig');
+  var w=v[i], vor=w.von==='core'?null:nachbauen(w.von, stand, buch, i);
+  var nr=w.versuch||Number((/Pruefbuch-Versuch (\d+)/.exec(w.grund||'')||[])[1])||null;   /* alte Eintraege: Versuch steht nur im Grund */
+  return { id:id, name:nameVon(id), am:w.am, versuch:nr, z:w.z, vorsprung:w.vorsprung, spiele:w.spiele, vorher:w.von, vorherStand:vor, nachgebaut:true };
+}
+function aktivId(stand){ return (stand.uebernommen&&stand.uebernommen.id)||'core'; }
 function vergleichen(archiv, vers, idx, buch, stand, heute){
   stand=JSON.parse(JSON.stringify(stand||{ schema:2, uebernommen:null, gruppen:[] })); stand.verlauf=stand.verlauf||[];
   var basis=(stand.uebernommen&&stand.uebernommen.id)||'core', seit=stand.basisSeit!==undefined?stand.basisSeit:((stand.uebernommen&&stand.uebernommen.am)||''), ids=idsFuer(basis);
@@ -114,8 +152,9 @@ function vergleichen(archiv, vers, idx, buch, stand, heute){
       var rk=blickRechnen(s.slice((bk-1)*B.SCHRITT, bk*B.SCHRITT), vorher);   /* vorsprung > 0: der Vorgaenger waere besser gewesen */
       var schaden=rk.z>=-ERK.Z_SCHADEN; g.kontrolle.push(Object.assign({ block:bk, gegen:vorher, am:heute, schaedlich:schaden }, rk));
       if(schaden){
-        stand.verlauf.push({ am:heute, von:basis, zu:vorher, grund:'Wirkungskontrolle: in Block '+bk+' ('+rk.spiele+' Spiele nach dem Wechsel) signifikant schlechter als '+vorher+' (z '+rk.z+' >= '+(-ERK.Z_SCHADEN)+')' });
-        stand.uebernommen=vorher==='core'?null:ohneVorher(stand.uebernommen.vorherStand); stand.basisSeit=heute;
+        stand.uebernommen=vorherigerStand(stand.uebernommen, stand, buch); stand.basisSeit=heute;
+        stand.verlauf.push({ am:heute, von:basis, zu:vorher, aktiv:aktivId(stand), grund:'Wirkungskontrolle: in Block '+bk+' ('+rk.spiele+' Spiele nach dem Wechsel) signifikant schlechter als '+vorher+' (z '+rk.z+' >= '+(-ERK.Z_SCHADEN)+')' });
+        if(aktivId(stand)!==vorher) throw new Error('Herausforderer: Ruecknahme auf '+vorher+' gemeldet, aktiv waere '+aktivId(stand));
         return stand;
       }
     }
@@ -140,9 +179,9 @@ function vergleichen(archiv, vers, idx, buch, stand, heute){
   var best=bl.filter(function(b){ return b.entscheidung==='bestaetigt'; }).sort(function(a,b){ return b.vorsprung-a.vorsprung; })[0];
   if(best){   /* Wechsel - auch nach frueheren Wechseln; danach neue Gruppe mit neuem Versuch ab heute */
     var alter=stand.uebernommen;
-    stand.verlauf.push({ am:heute, von:basis, zu:best.id, grund:'bestaetigt im Pruefbuch-Versuch '+v.nr+' (Blick '+best.blick+', '+best.spiele+' Spiele seit '+(seit||'Beginn')+', z '+best.z+')' });
-    stand.uebernommen=best.id==='core'?null:{ id:best.id, name:nameVon(best.id), am:heute, versuch:v.nr, z:best.z, vorsprung:best.vorsprung, spiele:best.spiele, vorher:basis, vorherStand:ohneVorher(alter) };
+    stand.uebernommen=best.id==='core'?null:{ id:best.id, name:nameVon(best.id), am:heute, versuch:v.nr, z:best.z, vorsprung:best.vorsprung, spiele:best.spiele, vorher:basis, vorherStand:alter||null };
     stand.basisSeit=heute;
+    stand.verlauf.push({ am:heute, von:basis, zu:best.id, aktiv:aktivId(stand), versuch:v.nr, z:best.z, vorsprung:best.vorsprung, spiele:best.spiele, grund:'bestaetigt im Pruefbuch-Versuch '+v.nr+' (Blick '+best.blick+', '+best.spiele+' Spiele seit '+(seit||'Beginn')+', z '+best.z+')' });
   }
   return stand;
 }
@@ -154,7 +193,7 @@ function text(st){
   if(g && g.grund) t+=g.grund+'.'; else if(g){ var je={}; (g.blicke||[]).forEach(function(b){ je[b.id]=b; }); t+=Object.keys(je).map(function(id){ var b=je[id]; return id+': Blick '+b.blick+', '+b.spiele+' Spiele, z '+b.z+' (Grenze '+b.grenze+'), '+b.entscheidung; }).join('; ')+'.'; }
   return t;
 }
-module.exports={ idsFuer:idsFuer, VERFAHREN:VERFAHREN, BSD:BSD, MODELL:MODELL, bekannteGruppen:bekannteGruppen, lernbestand:lernbestand, mitBsd:mitBsd, trainieren:trainieren, vorhersagen:vorhersagen, anhaengen:anhaengen, strom:strom, vergleichen:vergleichen, text:text };
+module.exports={ wissenNurImCore:wissenNurImCore, kontrollGruppen:kontrollGruppen, wissen:wissen, aktivId:aktivId, idsFuer:idsFuer, VERFAHREN:VERFAHREN, BSD:BSD, MODELL:MODELL, bekannteGruppen:bekannteGruppen, lernbestand:lernbestand, mitBsd:mitBsd, trainieren:trainieren, vorhersagen:vorhersagen, anhaengen:anhaengen, strom:strom, vergleichen:vergleichen, text:text };
 
 if(require.main===module){
   var hier=__dirname, lies=function(p){ return JSON.parse(fs.readFileSync(p,'utf8')); }, opt=function(n){ var f=path.join(hier,'generated',n); return fs.existsSync(f)?lies(f):null; };
@@ -170,7 +209,7 @@ if(require.main===module){
   if(cache && fs.existsSync(cache)){ var sp=[]; fs.readdirSync(cache).filter(function(f){ return /^spiele_\d{4}-\d{2}\.json$/.test(f); }).forEach(function(f){ var M=lies(path.join(cache,f))||{}; Object.keys(M).forEach(function(k){ sp.push(M[k]); }); });
     var bau=BM.bauen(sp, (prog&&prog.ab)||heute); Object.keys(bau.jeSpiel).forEach(function(k){ if(!werte[k]) werte[k]=bau.jeSpiel[k]; }); bsdKommend=bau.kommend; }
   var lern=lernbestand(zeilen, heute, vers, idx);
-  var m=trainieren(lern, LL.TRAINING, werte);
+  var erkD=opt('erkenntnisse.json'), m=trainieren(lern, LL.TRAINING, werte, null, erkD);   /* Auftrag 2.3: mit denselben Erkenntnissen wie die Produktion */
   var buch=PB.laden()||PB.leer(), alt=opt('herausforderer.json'), st=vergleichen(archiv, vers, idx, buch, alt, heute);
   var n=prog?anhaengen(prog, m, st, bsdKommend):0;
   if(prog) fs.writeFileSync(path.join(hier,'generated','prognose.json'), JSON.stringify(prog,null,1)+'\n');

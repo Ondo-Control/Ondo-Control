@@ -60,13 +60,13 @@ for(var D='2025-10-01'; D<=BIS; D=tag(D,7)){
     vorherFb=fb.n;
   }
   /* 5. Wirkungskontrolle und Bestaetigung */
-  var kk=B.kontrolleErkenntnisse(erk, SICHT, BASIS, VERS, T, idx, D); erk=kk.datei;
+  var aktH=hst&&hst.uebernommen&&hst.uebernommen.id, kk=B.kontrolleErkenntnisse(erk, SICHT, aktH?H.kontrollGruppen(erk):BASIS, VERS, T, idx, D, aktH?'Herausforderer '+aktH+' (lineare Gruppen)':'Produktion'); erk=kk.datei;   /* wie bestaetigung.js (Auftrag 2.3) */
   var faelle=B.lagenFaelle(erk, SICHT, VERS), rb=B.lauf(faelle, BASIS, VERS, buch, D, T, idx); erk=B.inErkenntnisse(erk, faelle, rb);
   /* 6. Prognose der naechsten 7 Tage mit dem Produktionsmodell; Herausforderer */
   var ls={ namen:p.namen, standardisierung:p.standardisierung, gewichte:p.gewichte }, kommend=ECHT.filter(function(z){ return z.r.datum>D && z.r.datum<=tag(D,7); });
   var ERKm=M('erkenntnisse.js'), defs=(p.erkenntnisse||[]), kommX=defs.length?ERKm.markieren(kommend, defs):kommend;
   var prog={ ab:D, spiele:kommX.map(function(z){ var q=LA.vorhersage(ls, z.x); return { liga:z.r.liga, datum:z.r.datum, heim:z.r.heim, gast:z.r.gast, schluessel:{ heim:z.r.heimKey, gast:z.r.gastKey }, prognose:{ heimsieg:q[0], remis:q[1], auswaertssieg:q[2] }, tipp:['Heimsieg','Remis','Auswaertssieg'][q.indexOf(Math.max.apply(null,q))], x:z.x }; }) };
-  var lernH=H.lernbestand(SICHT, D, VERS, idx), mH=H.trainieren(lernH, T, {}, { maxRunden:40, geduld:20 }), hNeu=H.vergleichen(archiv, VERS, idx, buch, hst, D); H.anhaengen(prog, mH, hNeu, null);
+  var lernH=H.lernbestand(SICHT, D, VERS, idx), mH=H.trainieren(lernH, T, {}, { maxRunden:40, geduld:20 }, erk), hNeu=H.vergleichen(archiv, VERS, idx, buch, hst, D); H.anhaengen(prog, mH, hNeu, null); hNeu.lernen=mH.info;   /* Auftrag 2.3: mit den Erkenntnissen */
   var ohneAlt=prog.spiele.filter(function(s){ return !s.alternativen; }); if(ohneAlt.length && !fehler.altGrund){ var s0=ohneAlt[0], nan=mH.namen.filter(function(n){ return !(typeof s0.x[n]==='number' && isFinite(s0.x[n])); }); fehler.altGrund=(s0.alternativenFehlen||'?')+' fehlend: '+nan.slice(0,8).join(','); }
   fehler.ohneAlt=(fehler.ohneAlt||0)+ohneAlt.length;
   var neuA=0; prog.spiele.forEach(function(s){ var k=s.liga+'|'+s.datum+'|'+s.schluessel.heim+'|'+s.schluessel.gast; if(!archiv.eintraege[k]) neuA++; });
@@ -76,7 +76,7 @@ for(var D='2025-10-01'; D<=BIS; D=tag(D,7)){
   Object.keys(archivVorher.eintraege).forEach(function(k){ var v=archivVorher.eintraege[k], e=archiv.eintraege[k];
     if(!e || JSON.stringify(e.p)!==JSON.stringify(v.p) || e.erstelltAm!==v.erstelltAm || JSON.stringify(e.alternativen)!==JSON.stringify(v.alternativen) || (v.ergebnis && JSON.stringify(e.ergebnis)!==JSON.stringify(v.ergebnis))) fehler.archiv++; });
   /* 8. Selbstpruefung des Laufs mit dem simulierten Stichtag */
-  var sp=SP.pruefen({ vers:VERS, produktion:{ mengen:[p] }, archiv:archiv, pruefbuch:buch, erkenntnisse:erk, herausforderer:hNeu }).filter(function(x){ return !x.ok; });
+  var sp=SP.pruefen({ vers:VERS, produktion:{ mengen:[p] }, archiv:archiv, pruefbuch:buch, erkenntnisse:erk, herausforderer:hNeu, prognose:prog }).filter(function(x){ return !x.ok; });
   sp.forEach(function(x){ fehler.selbst.push(D+': '+x.frage+' ('+x.beleg+')'); });
   /* --- Zustand in Dateien --- */
   schreib('prognose_archiv.json', archiv); schreib('pruefbuch.json', buch); schreib('erkenntnisse.json', erk); schreib('experimente.json', reg); schreib('herausforderer.json', hNeu);

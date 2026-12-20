@@ -98,6 +98,21 @@ function pruefen(d){
     p('statistik', 'Pruefbuch: kein Versuch hat mehr Tests ausgefuehrt als angemeldet', ueber.length===0, ueber.map(function(x){ return x.nr+': '+x.ergebnis.testsTatsaechlich+' > '+x.tests; }).join(', ')||pb.versuche.filter(function(x){ return x.ergebnis && typeof x.ergebnis.testsTatsaechlich==='number'; }).map(function(x){ return x.nr+': '+x.ergebnis.testsTatsaechlich+'/'+x.tests; }).join(', '));
     /* Ondo F2 (20.12.2026): ein uebernommener Herausforderer stuetzt sich auf einen bestaetigten Blick in einem gueltigen Versuch der Art herausforderer */
     var hf=d.herausforderer;
+    /* Auftrag 2.1: aktives Verfahren, letzter Wechsel, Vorgeschichte und Prognose stimmen ueberein */
+    if(hf){ var akt=(hf.uebernommen&&hf.uebernommen.id)||'core', lw=(hf.verlauf||[]).slice(-1)[0];
+      if(lw) p('statistik', 'Herausforderer: letzter Wechsel ('+lw.von+' -> '+lw.zu+') und aktives Verfahren ('+akt+') stimmen ueberein', lw.zu===akt && (lw.aktiv===undefined || lw.aktiv===akt), lw.am);
+      var kette=[], u0=hf.uebernommen, okK=true; while(u0){ kette.push(u0.id); var vs=u0.vorherStand||null; if((u0.vorher||'core')!==(vs?vs.id:'core')) okK=false; u0=vs; if(kette.length>50) break; }
+      if(hf.uebernommen) p('statistik', 'Herausforderer: Vorgeschichte vollstaendig (Ruecknahmen landen beim gemeldeten Verfahren)', okK, kette.concat(['core']).join(' <- '));
+      var mitA=((d.prognose&&d.prognose.spiele)||[]).filter(function(s){ return s.alternativen; });
+      var HFm=require('./herausforderer.js'), nAus=0;
+      if(mitA.length) p('wirkung', 'Prognose tippt mit dem aktiven Verfahren ('+akt+')', mitA.every(function(s){ var b=s.alternativen.basis||'core'; if(b!==akt) return false; if(b==='core') return !s.uebernahmeAusgesetzt;
+        if(s.uebernahmeAusgesetzt){ nAus++; return !!HFm.wissenNurImCore(s) && s.uebernahmeAusgesetzt.verfahren===akt && !s.ohneUebernahme; }   /* Auftrag 2.3: nur mit belegtem bestaetigtem Wissen im Tipp */
+        var q=s.alternativen[b]; return Math.abs(q[0]-s.prognose.heimsieg)<0.002 && Math.abs(q[2]-s.prognose.auswaertssieg)<0.002; }), mitA.length+' Spiele mit Alternativen'+(nAus?', davon '+nAus+' mit bestaetigtem Wissen, das '+akt+' nicht kennt (Tipp des Cores bleibt)':''));
+      /* Auftrag 2.3: die Verfahren lernen mit allen uebernommenen Erkenntnissen der Produktion - ein Wechsel verdraengt keine Erkenntnis aus dem Tipp */
+      if(hf.lernen && erk){ var sollE=HFm.wissen(erk), istE=(hf.lernen.erkenntnisse||[]), istQ=(hf.lernen.quellenGruppen||[]), nw=hf.lernen.erkenntnisNachweis||[];
+        var fehltE=sollE.defs.map(function(x){ return x.id||x.name; }).filter(function(id){ return istE.indexOf(id)<0 || !nw.some(function(n){ return n.id===id && n.inA && n.inF && n.inAbsd; }); }).concat(sollE.gruppen.filter(function(g){ return istQ.indexOf(g)<0; }));
+        if(sollE.defs.length || sollE.gruppen.length || hf.uebernommen) p('wirkung', 'Herausforderer lernen mit allen uebernommenen Erkenntnissen ('+(sollE.defs.length+sollE.gruppen.length)+')', !fehltE.length, fehltE.length?'fehlt: '+fehltE.join(', '):(istE.concat(istQ).join(', ')||'keine aktiven Erkenntnisse')); }
+    }
     if(hf && hf.uebernommen) p('statistik', 'Uebernommener Herausforderer '+hf.uebernommen.id+' ist im Pruefbuch bestaetigt', pb.versuche.some(function(x){ return x.nr===hf.uebernommen.versuch && x.art==='herausforderer' && PB.gueltig(pb, x.nr) && (x.ergebnis.blicke||[]).some(function(b){ return b.id===hf.uebernommen.id && b.entscheidung==='bestaetigt'; }); }), 'Versuch '+hf.uebernommen.versuch);
     var nrW=lg?(lg.pruefbuch?lg.pruefbuch.versuch:lg.betrachtung):null;
     if(nrW) p('statistik', 'Geltende Merkmalswahl stuetzt sich auf einen gueltigen (vorab geplanten) Versuch', PB.gueltig(pb, nrW), 'Versuch '+nrW);

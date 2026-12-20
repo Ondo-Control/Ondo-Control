@@ -141,7 +141,7 @@ function lagenFaelle(erk, zeilen, vers){
 }
 /* Wirkungskontrolle aller aktiven Lage-Erkenntnisse: seit = Tag ihrer Bestaetigung bzw. Uebernahme, fruehestens Beginn der Lernfreigabe. Schaedliche
    gehen nach verworfen (mit Grund) und auf die Liste 'schaedlich', damit sie keine spaetere Uebergabe wieder in die Tipps bringt. */
-function kontrolleErkenntnisse(erk, zeilen, basis, vers, opt, idx, heute){
+function kontrolleErkenntnisse(erk, zeilen, basis, vers, opt, idx, heute, basisName){
   var d=JSON.parse(JSON.stringify(erk||{})), ERK=require('./erkenntnisse.js'), ab=(vers.lernfreigabe&&vers.lernfreigabe.ab)||vers.stichtag, ber=[], weg=[];
   d.aktiv=d.aktiv||[]; d.verworfen=d.verworfen||[]; d.schaedlich=d.schaedlich||[];
   d.aktiv=d.aktiv.filter(function(e){
@@ -149,7 +149,8 @@ function kontrolleErkenntnisse(erk, zeilen, basis, vers, opt, idx, heute){
     var seit=e.wirkungSeit||(e.bestaetigung&&e.bestaetigung.am)||e.angenommen||d.stand||ab; if(seit<ab) seit=ab;
     var nm=e.def.name, zz=zeilen.map(function(z){ var x=Object.assign({}, z.x); x[nm]=ERK.indikator(e.def, z); return { r:z.r, y:z.y, x:x }; }), M={}; M[nm]=[nm];
     var wk=wirkungskontrolle(zz, basis, { gruppe:nm, M:M }, seit, vers, opt, idx, e.wirkung||[]);
-    e.wirkungSeit=seit; e.wirkung=wk.bloecke; ber.push({ id:e.def.id, seit:seit, freieSpiele:wk.freieSpiele, bloecke:wk.bloecke.length, schaedlich:wk.schaedlich });
+    if(basisName) wk.bloecke.forEach(function(b,i){ if(i>=(e.wirkung||[]).length) b.gegen=basisName; });   /* Auftrag 2.3: gegen welches Verfahren der neue Block gemessen wurde */
+    e.wirkungSeit=seit; e.wirkung=wk.bloecke; ber.push({ id:e.def.id, seit:seit, freieSpiele:wk.freieSpiele, bloecke:wk.bloecke.length, schaedlich:wk.schaedlich, gegen:basisName||null });
     if(!wk.schaedlich) return true;
     var b=wk.bloecke[wk.bloecke.length-1]; e.verworfen=true; e.verworfenAm=heute; e.verworfenGrund='Wirkungskontrolle: in Block '+b.block+' ('+b.ab+' bis '+b.bis+') signifikant schaedlich (z '+b.z+' <= '+ERK.Z_SCHADEN+')';
     d.verworfen.push(e); if(d.schaedlich.indexOf(e.def.id)<0) d.schaedlich.push(e.def.id); weg.push(e.def.id); return false;
@@ -180,16 +181,19 @@ if(require.main===module){
   var bericht=function(o){ fs.writeFileSync(path.join(g,'bestaetigung.json'), JSON.stringify(Object.assign({ schema:2, plan:{ schritt:SCHRITT, blicke:BLICKE, abbruchAb:ABBRUCH_AB }, lernfreigabe:LF.pruefen(vers), quellen:qK.map(function(m){ return { quelle:m.quelle, datei:m.datei, status:m.status, merkmale:m.merkmale, unbekanntAb:m.unbekanntAb||null, stand:m.bestaetigungsstand||null, hinweis:/zenodo\.org|github\.com/.test(String(m.quelle))?'Bestaetigung, Anwendung und Wirkungskontrolle im Quellenkreislauf (aufnahme_lauf.js, quellen_kreis.js)':'eigener Schritt des Core; kein automatischer Bestaetigungspfad' }; }) }, o),null,1)+'\n'); };
   var ctx=require('./aufnahme_lauf.js').kontextLaden(), buch=PB.laden()||PB.leer(), heute=ctx.heute||new Date().toISOString().slice(0,10), optB=LL.trainingMitCache?LL.trainingMitCache():LL.TRAINING;
   var mitErg=ctx.alleZeilen.filter(function(z){ return typeof z.y==='number' && z.y>=0; });
-  /* Wirkungskontrolle der Lage-Erkenntnisse, die schon in den Tipps stehen (Auftrag 2k) */
-  var erkK=kontrolleErkenntnisse(erk||{}, mitErg, ctx.basis, vers, optB, idx, heute);
-  if(!nK){ if(erkK.geaendert) fs.writeFileSync(path.join(g,'erkenntnisse.json'), JSON.stringify(erkK.datei,null,1)+'\n'); bericht({ neuBestaetigt:0, kandidaten:0, wirkungskontrolle:erkK.bericht, verworfenWirkung:erkK.verworfen.length, produktionNeu:erkK.verworfen.length>0, text:'keine Kandidaten des Tageslaufs' }); console.log('Bestaetigung: keine Kandidaten des Tageslaufs. Wirkungskontrolle: '+erkK.bericht.length+' Erkenntnis(se) geprueft, verworfen: '+erkK.verworfen.length+'. Quellen-Kandidaten bestaetigt der Lauf der Aufnahme (quellen_kreis.js).'); process.exit(0); }
+  /* Wirkungskontrolle der Lage-Erkenntnisse, die schon in den Tipps stehen (Auftrag 2k). Auftrag 2.3: ist ein Herausforderer uebernommen, tippt der Core
+     mit ihm - dann wird die Wirkung jeder Erkenntnis in dessen (linearen) Gruppen gemessen, nicht mehr im alten Produktionsmodell. */
+  var hfS=lies('herausforderer.json'), aktivV=hfS&&hfS.uebernommen&&hfS.uebernommen.id, HK=require('./herausforderer.js');
+  var basisK=aktivV?HK.kontrollGruppen(erk):ctx.basis, nameK=aktivV?'Herausforderer '+aktivV+' (lineare Gruppen)':'Produktion';
+  var erkK=kontrolleErkenntnisse(erk||{}, mitErg, basisK, vers, optB, idx, heute, nameK);
+  if(!nK){ if(erkK.geaendert) fs.writeFileSync(path.join(g,'erkenntnisse.json'), JSON.stringify(erkK.datei,null,1)+'\n'); bericht({ neuBestaetigt:0, kandidaten:0, wirkungskontrolle:erkK.bericht, wirkungskontrolleGegen:nameK, verworfenWirkung:erkK.verworfen.length, produktionNeu:erkK.verworfen.length>0, text:'keine Kandidaten des Tageslaufs' }); console.log('Bestaetigung: keine Kandidaten des Tageslaufs. Wirkungskontrolle: '+erkK.bericht.length+' Erkenntnis(se) geprueft, verworfen: '+erkK.verworfen.length+'. Quellen-Kandidaten bestaetigt der Lauf der Aufnahme (quellen_kreis.js).'); process.exit(0); }
   erk=erkK.datei;
   var faelle=lagenFaelle(erk, mitErg, vers);
   var r=lauf(faelle, ctx.basis, vers, buch, heute, optB, idx), neu=inErkenntnisse(erk, faelle, r);
   if(r.pruefbuchVersuche.length) PB.speichern(buch);
   fs.writeFileSync(path.join(g,'erkenntnisse.json'), JSON.stringify(neu,null,1)+'\n');
   var nB=r.ergebnisse.filter(function(x){ return x.bestaetigt && !x.abgeschlossen && !x.unveraendert; }).length;
-  bericht({ wirkungskontrolle:erkK.bericht, verworfenWirkung:erkK.verworfen.length, produktionNeu:nB>0 || erkK.verworfen.length>0, neuBestaetigt:nB, kandidaten:nK, pruefbuchVersuche:r.pruefbuchVersuche, stand:r.stand, ergebnisse:r.ergebnisse });
+  bericht({ wirkungskontrolle:erkK.bericht, wirkungskontrolleGegen:nameK, verworfenWirkung:erkK.verworfen.length, produktionNeu:nB>0 || erkK.verworfen.length>0, neuBestaetigt:nB, kandidaten:nK, pruefbuchVersuche:r.pruefbuchVersuche, stand:r.stand, ergebnisse:r.ergebnisse });
   r.stand.forEach(function(s){ console.log('Kandidat '+s.id+': '+s.stand.freieSpiele+' freie Spiele ab '+s.stand.ab+', Blick '+s.stand.blick+(s.stand.grund?' - '+s.stand.grund:'')); });
   r.ergebnisse.forEach(function(x){ console.log('  '+x.id+': Blick '+x.blick+', z '+x.z+' (Grenze '+x.grenze+') -> '+x.entscheidung); });
 }

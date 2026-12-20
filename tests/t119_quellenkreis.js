@@ -97,6 +97,33 @@ u.pruef('Gegenprobe: ohne Kipp bleibt die Quelle bestaetigt ('+(S3.m.wirkung||[]
 var mV=kopie(S2.m), qV=kopie(S2.qa), bV=QK.schritt(mV, csvBis(WS,'2027-08-31'), ctxFuer(WS,'2027-08-31'), qV, S2.buch, '2027-08-31', [], ERK, T);
 u.pruef('verworfene Quelle bleibt verworfen (nichts zu tun)', mV.status==='verworfen (schaedlich)' && /nichts zu tun/.test(bV.grund||''));
 
+u.block('Auftrag 2.2: vorab archivierte Werte gelten - nachtraeglich veraenderte Quelldaten wirken nicht');
+var SCHL='https://zenodo.org/records/1|xg.csv', schlF=function(n){ return [n]; };
+/* direkter Fall aus der Pruefung: archiviert 1, spaeter aus der Datei nachgerechnet 99 */
+var r99={ r:{ datum:'2027-02-10', heimKey:'t1', gastKey:'t2' }, y:0, x:{} }, qa1=QK.leer(); qa1.quellen[SCHL]={ werte:{ '2027-02-10|t1|t2':{ erstelltAm:'2027-02-08', werte:{ dq_xg_eigen:1 } } } };
+var z1=QK.zeilenFuer([r99], neuesModell(), { jeSpiel:{ '2027-02-10|t1|t2':{ dq_xg_eigen:99 } } }, qa1, '9999-12-31');
+u.pruef('archivierter Wert 1 bleibt 1, auch wenn die Datei spaeter 99 ergibt (Training mit ab = 9999-12-31)', z1.length===1 && z1[0].x.dq_xg_eigen===1);
+var z2=QK.zeilenFuer([{ r:{ datum:'2027-02-11', heimKey:'t1', gastKey:'t3' }, y:0, x:{} }], neuesModell(), { jeSpiel:{ '2027-02-11|t1|t3':{ dq_xg_eigen:99 } } }, qa1, '9999-12-31');
+u.pruef('Spiel nach dem ersten Archivtag ohne archivierten Wert: zeitliche Verfuegbarkeit nicht belegt -> faellt weg', z2.length===0);
+var z3=QK.zeilenFuer([{ r:{ datum:'2027-02-01', heimKey:'t1', gastKey:'t3' }, y:0, x:{} }], neuesModell(), { jeSpiel:{ '2027-02-01|t1|t3':{ dq_xg_eigen:0.4 } } }, qa1, '9999-12-31');
+u.pruef('Spiel vor dem ersten Archivtag: zeitpunkttreu gebauter Wert aus der Datei gilt weiter', z3.length===1 && z3[0].x.dq_xg_eigen===0.4);
+/* im Kreislauf: Quelle bestaetigt, Archiv seit dem ersten Tag. Danach werden in der Datei alle Messwerte ab dem ersten Archivtag auf 99 gesetzt. */
+var hA2=S1.m.bestaetigung.am, erstA=QK.ersterArchivtag(S1.qa.quellen[SCHL].werte);
+function csvVeraendert(w, heute){ return 'date,home,away,home_xg,away_xg\n'+w.csv.filter(function(c){ return c[0]<=heute; }).map(function(c){ return c[0]>erstA?[c[0],c[1],c[2],'99','99'].join(','):c.join(','); }).join('\n')+'\n'; }
+var bauEcht=QK.bauen(csvBis(W, hA2), schlF), bauFalsch=QK.bauen(csvVeraendert(W, hA2), schlF), ctx2=ctxFuer(W, hA2);
+var zE=QK.zeilenFuer(ctx2.alleZeilen, S1.m, bauEcht, S1.qa, '9999-12-31'), zF=QK.zeilenFuer(ctx2.alleZeilen, S1.m, bauFalsch, S1.qa, '9999-12-31');
+var nachArch=zE.filter(function(z){ return z.r.datum>erstA; });
+u.pruef('Voraussetzung: veraenderte Datei ergibt andere nachgerechnete Werte fuer archivierte Spiele', nachArch.length>500 && nachArch.some(function(z){ var k=z.r.datum+'|'+z.r.heimKey+'|'+z.r.gastKey; return bauFalsch.jeSpiel[k] && bauFalsch.jeSpiel[k].dq_xg_eigen!==z.x.dq_xg_eigen; }));
+u.pruef('Lernzeilen nach dem ersten Archivtag ('+erstA+') tragen genau die archivierten Werte ('+nachArch.length+' Spiele)', nachArch.every(function(z){ var a=S1.qa.quellen[SCHL].werte[z.r.datum+'|'+z.r.heimKey+'|'+z.r.gastKey]; return a && a.erstelltAm<z.r.datum && a.werte.dq_xg_eigen===z.x.dq_xg_eigen; }));
+u.pruef('nachtraeglich veraenderte Datei: Lernzeilen unveraendert ('+zE.length+' Zeilen)', JSON.stringify(zE)===JSON.stringify(zF));
+var mdE=QK.anwendenModell(S1.m, bauEcht, S1.qa, ctx2, ERK, T, hA2), mdF=QK.anwendenModell(S1.m, bauFalsch, S1.qa, ctx2, ERK, T, hA2);
+u.pruef('nachtraeglich veraenderte Datei: angewandtes Modell (Gewichte) unveraendert', JSON.stringify(mdE.gewichte)===JSON.stringify(mdF.gewichte) && mdE.trainingsspiele===mdF.trainingsspiele);
+var qLeer=QK.leer(), mdEo=QK.anwendenModell(S1.m, bauEcht, qLeer, ctx2, ERK, T, hA2), mdFo=QK.anwendenModell(S1.m, bauFalsch, qLeer, ctx2, ERK, T, hA2);
+u.pruef('Gegenprobe (Test ist empfindlich): ohne Archiv wuerde die veraenderte Datei das Modell aendern', JSON.stringify(mdEo.gewichte)!==JSON.stringify(mdFo.gewichte));
+var hW=tag(hA2,60), mW=kopie(S1.m), qW=kopie(S1.qa); Object.keys(S3.qa.quellen[SCHL].werte).forEach(function(k){ if(!qW.quellen[SCHL].werte[k]) qW.quellen[SCHL].werte[k]=S3.qa.quellen[SCHL].werte[k]; });   /* durchgehendes Archiv seit dem ersten Tag */ mW.wirkungSeit=hA2; delete mW.wirkung;
+var mW1=kopie(mW), bW1=QK.schritt(mW1, csvBis(W, hW), ctxFuer(W, hW), kopie(qW), PB.leer(), hW, [], ERK, T), mW2=kopie(mW), bW2=QK.schritt(mW2, csvVeraendert(W, hW), ctxFuer(W, hW), kopie(qW), PB.leer(), hW, [], ERK, T);
+u.pruef('Wirkungskontrolle mit veraenderter Datei: gleiche Bloecke und gleiches Ergebnis ('+((bW1.wirkung||{}).bloecke)+' Bloecke)', bW1.wirkung && bW1.wirkung.bloecke>=1 && JSON.stringify(mW1.wirkung)===JSON.stringify(mW2.wirkung) && bW1.status===bW2.status);
+
 u.block('1.4 (c) Gegenproben: stumme Quelle, Ausfall, Lizenz');
 var WN=welt(11, null, true), SN=simuliere(WN, '2026-12-31', '2027-08-31', { stop:function(m){ return m.status!=='kandidat'; } });
 u.pruef('Quelle ohne Information wird NICHT bestaetigt (Status '+SN.m.status+')', SN.m.status!=='bestaetigt' && !SN.m.modell);

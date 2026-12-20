@@ -143,13 +143,15 @@ u.pruef('Vergleich nimmt Tipp und Alternativen aus demselben (letzten) Stand', q
 u.block('Auftrag 1.3: fortlaufende Verfahrenswechsel, Rueckkehr und Verschlechterung');
 /* Tag-fuer-Tag-Simulation: je Tag 40 Spiele, Tipp und Alternativen am Vortag archiviert (mit der dann geltenden Basis), Ergebnis nach dem Spiel.
    Welt (nur vom Datum abhaengig): A besser als der Core; F ab Tag 30 deutlich besser als A; F ab Tag 160 schaedlich. */
-function simuliere(tage, start, welt, seed){
+function simuliere(tage, start, welt, seed, nachVergleich){
   var R=rnd(seed), ar={ eintraege:{} }, st=null, pb=PB.leer(), log=[];
   for(var t=0;t<tage;t++){
     var heute=tag(start, t), idxS;
     Object.keys(ar.eintraege).forEach(function(k){ var a=ar.eintraege[k]; if(!a.ergebnis && a.datum<heute){ var p=a.wahr, v=a.zufall, y=v<p[0]?0:(v<p[0]+p[1]?1:2); a.ergebnis={ ausgang:['Heimsieg','Remis','Auswaertssieg'][y] }; } });
     idxS=LF.archivIndex(ar); st=H.vergleichen(ar, VERS, idxS, pb, st, heute); log.push({ heute:heute, basis:(st.uebernommen&&st.uebernommen.id)||'core', seit:st.basisSeit });
-    var basis=(st.uebernommen&&st.uebernommen.id)||'core', d=tag(heute,1), q=welt(t+1);
+    st=JSON.parse(JSON.stringify(st)); pb=JSON.parse(JSON.stringify(pb));   /* wie im Tageslauf: Zustand wird gespeichert und am naechsten Tag neu gelesen */
+    if(nachVergleich) nachVergleich(st, heute, pb);
+    var basis=(st.uebernommen&&st.uebernommen.id)||'core', d=tag(heute,1), q=welt(t+1, st);
     for(var i=0;i<40;i++){ var h=0.25+0.5*R(), wahr=[h,0.24,0.76-h], z=R(), mix=function(m){ return m>=0?wahr.map(function(x,j){ return m*x+(1-m)*[0.45,0.27,0.28][j]; }):[wahr[2],wahr[1],wahr[0]].map(function(x,j){ return -m*x+(1+m)*[0.45,0.27,0.28][j]; }); };
       var al={ core:mix(q.core), A:mix(q.A), F:mix(q.F), Absd:mix(q.Absd) }, alt={ A:al.A, F:al.F, Absd:al.Absd, basis:basis }; if(basis!=='core') alt.core=al.core;
       ar.eintraege['t.1|'+d+'|h'+t+'_'+i+'|g'+t+'_'+i]={ liga:'t.1', datum:d, erstelltAm:heute, p:al[basis], alternativen:alt, wahr:wahr, zufall:z }; }
@@ -174,4 +176,47 @@ var S3=simuliere(80, '2027-01-01', function(){ return { core:0.6, A:0.2, Absd:0.
 u.pruef('Gegenprobe: Core ist am besten -> kein Wechsel', S3.st.verlauf.length===0 && !S3.st.uebernommen);
 var SP3=require('../core/model/selbstpruefung.js'), spR=SP3.pruefen({ pruefbuch:S.pb, herausforderer:S.st }).filter(function(x){ return /Herausforderer/.test(x.frage); });
 u.pruef('Selbstpruefung erkennt den nach der Ruecknahme geltenden Stand als belegt', spR.length>0 && spR.every(function(x){ return x.ok; }));
+
+u.block('Auftrag 2.1: mehrere Ruecknahmen nacheinander (Core -> A -> F -> Absd -> F -> A -> Core)');
+/* Die Welt reagiert auf die Zahl der bisherigen Wechsel k: jedes neue Verfahren ist zuerst deutlich besser und wird danach schaedlich.
+   So entsteht die vollstaendige Kette mit drei Ruecknahmen nacheinander. */
+var QK=[ { core:0.2, A:0.6, F:0.2, Absd:0.2 },      /* k=0: A besser als der Core          -> Core -> A   */
+         { core:0.2, A:0.6, F:0.95, Absd:0.2 },     /* k=1: F besser als A                 -> A -> F      */
+         { core:0.1, A:0.3, F:0.6, Absd:1.0 },      /* k=2: Absd besser als F              -> F -> Absd   */
+         { core:0.1, A:0.3, F:0.6, Absd:-0.3 },     /* k=3: Absd schaedlich                -> zurueck F   */
+         { core:0.1, A:0.6, F:-0.3, Absd:-0.3 },    /* k=4: F schaedlich                   -> zurueck A   */
+         { core:0.3, A:-0.3, F:-0.3, Absd:-0.3 },   /* k=5: A schaedlich                   -> zurueck Core */
+         { core:0.6, A:0.2, F:0.2, Absd:0.2 } ];    /* k=6: Core am besten, Ruhe */
+var WK=function(t, st){ var k=st?(st.verlauf||[]).length:0; return QK[Math.min(k, QK.length-1)]; };
+var SOLL=[['core','A'],['A','F'],['F','Absd'],['Absd','F'],['F','A'],['A','core']], beiWechsel=[], nV=0;
+function pruefeWechsel(st, heute, pb){
+  var V=st.verlauf||[]; if(V.length===nV) return; nV=V.length;
+  var w=V[V.length-1], akt=H.aktivId(st), pr={ ab:heute, spiele:[{ datum:tag(heute,2), liga:'t.1', schluessel:{ heim:'hk', gast:'gk' }, prognose:{ heimsieg:0.45, remis:0.27, auswaertssieg:0.28 }, tipp:'Heimsieg', x:Z[7].x, modell:{ quelle:'Core' } }] };
+  H.anhaengen(pr, m, st, null); var s=pr.spiele[0], tx=H.text(st);
+  var progOk=s.alternativen.basis===akt && (akt==='core' ? (s.prognose.heimsieg===0.45 && !s.ohneUebernahme) : (Math.abs(s.prognose.heimsieg-s.alternativen[akt][0])<0.001 && Math.abs(s.prognose.auswaertssieg-s.alternativen[akt][2])<0.001 && s.ohneUebernahme.heimsieg===0.45));
+  var textOk=tx.indexOf(w.von+' -> '+w.zu)>=0 && (akt==='core' ? tx.indexOf('Uebernommen:')<0 : tx.indexOf('Uebernommen: '+akt+' ')>=0);
+  var sp=SP.pruefen({ pruefbuch:pb, herausforderer:st, prognose:pr }).filter(function(x){ return /Herausforderer|aktiven Verfahren/.test(x.frage); });
+  beiWechsel.push({ st:JSON.parse(JSON.stringify(st)), pb:JSON.parse(JSON.stringify(pb)), pr:pr, am:heute, von:w.von, zu:w.zu, aktiv:akt, verlaufAktiv:w.aktiv, prognose:progOk, text:textOk, selbst:sp.length>0 && sp.every(function(x){ return x.ok; }), fehl:sp.filter(function(x){ return !x.ok; }).map(function(x){ return x.frage; }) });
+}
+var SK=simuliere(420, '2027-01-01', WK, 21, pruefeWechsel), VK2=SK.st.verlauf, kette=VK2.map(function(w){ return w.von+'->'+w.zu; }).join(', ');
+u.pruef('vollstaendige Kette entsteht: '+VK2.map(function(w){ return w.am+' '+w.von+'->'+w.zu; }).join(' | '), VK2.length===6 && SOLL.every(function(p,i){ return VK2[i] && VK2[i].von===p[0] && VK2[i].zu===p[1]; }));
+u.pruef('die drei letzten Wechsel sind Ruecknahmen der Wirkungskontrolle, die drei ersten Bestaetigungen im Pruefbuch', VK2.length===6 && VK2.slice(3).every(function(w){ return /Wirkungskontrolle/.test(w.grund); }) && VK2.slice(0,3).every(function(w){ return /bestaetigt im Pruefbuch-Versuch/.test(w.grund); }));
+u.pruef('bei jedem Wechsel: gemeldetes Ziel = tatsaechlich aktives Verfahren = gespeicherter Zustand ('+beiWechsel.map(function(b){ return b.zu+'/'+b.aktiv; }).join(', ')+')', beiWechsel.length===6 && beiWechsel.every(function(b){ return b.zu===b.aktiv && b.verlaufAktiv===b.aktiv; }));
+u.pruef('bei jedem Wechsel: Prognose tippt mit dem aktiven Verfahren (Core: eigener Tipp, sonst Wahrscheinlichkeit des Verfahrens)', beiWechsel.length===6 && beiWechsel.every(function(b){ return b.prognose; }));
+u.pruef('bei jedem Wechsel: Bericht nennt den Wechsel und das aktive Verfahren', beiWechsel.length===6 && beiWechsel.every(function(b){ return b.text; }));
+u.pruef('bei jedem Wechsel: Selbstpruefung bestaetigt Zustand, Vorgeschichte und Prognose'+(beiWechsel.some(function(b){ return !b.selbst; })?' (FEHL: '+beiWechsel.filter(function(b){ return !b.selbst; }).map(function(b){ return b.am+' '+b.fehl.join('/'); }).join('; ')+')':''), beiWechsel.length===6 && beiWechsel.every(function(b){ return b.selbst; }));
+u.pruef('Endzustand: Core aktiv, keine Uebernahme, Basis seit der letzten Ruecknahme', !SK.st.uebernommen && H.aktivId(SK.st)==='core' && SK.st.basisSeit===VK2[5].am);
+/* Gegenproben der Selbstpruefung am Stand nach der Ruecknahme Absd -> F (aktiv F, Vorgaenger A) */
+var b4=beiWechsel[3]||{ st:{}, pb:PB.leer(), pr:{ spiele:[] } }, spF=function(st, pr){ return SP.pruefen({ pruefbuch:b4.pb, herausforderer:st, prognose:pr||b4.pr }).filter(function(x){ return !x.ok && /Herausforderer|aktiven Verfahren/.test(x.frage); }); };
+u.pruef('Voraussetzung: Stand nach Absd -> F ist sauber (aktiv '+(b4.st.uebernommen&&b4.st.uebernommen.id)+', Vorgaenger '+(b4.st.uebernommen&&b4.st.uebernommen.vorher)+')', b4.aktiv==='F' && b4.st.uebernommen.vorher==='A' && spF(b4.st).length===0);
+var gK=kopie(b4.st); gK.uebernommen.vorherStand.id='Absd';
+u.pruef('Gegenprobe: Vorgeschichte passt nicht zum gemeldeten Vorgaenger -> FEHL', spF(gK).some(function(x){ return /Vorgeschichte/.test(x.frage); }));
+var gW=kopie(b4.st); gW.verlauf[gW.verlauf.length-1].zu='A';
+u.pruef('Gegenprobe: letzter Wechsel meldet ein anderes Verfahren als aktiv -> FEHL', spF(gW).some(function(x){ return /letzter Wechsel/.test(x.frage); }));
+var gP=kopie(b4.pr); gP.spiele[0].prognose=Object.assign({}, gP.spiele[0].ohneUebernahme);
+u.pruef('Gegenprobe: Prognose tippt nicht mit dem aktiven Verfahren -> FEHL', spF(b4.st, gP).some(function(x){ return /aktiven Verfahren/.test(x.frage); }));
+/* Gegenprobe: gespeicherte Datei aus der Zeit vor dieser Korrektur (ohne Vorgeschichte im Zustand) - der Stand wird aus Verlauf und Pruefbuch nachgebaut */
+function ohneVorgeschichte(st){ var u0=st.uebernommen; while(u0){ var n=u0.vorherStand; delete u0.vorherStand; u0=n; } st.verlauf.forEach(function(w){ delete w.aktiv; delete w.versuch; }); }
+var nV0=0, SA=simuliere(420, '2027-01-01', WK, 21, function(st){ if((st.verlauf||[]).length!==nV0){ nV0=st.verlauf.length; if(nV0===3) ohneVorgeschichte(st); } }), VA2=SA.st.verlauf;
+u.pruef('Gegenprobe alte Datei ohne Vorgeschichte: dieselbe Kette ('+VA2.map(function(w){ return w.von+'->'+w.zu; }).join(', ')+')', VA2.map(function(w){ return w.von+'->'+w.zu; }).join(', ')===kette && VA2.slice(3).every(function(w){ return w.aktiv===w.zu; }));
 process.exit(u.bilanz()?1:0);
