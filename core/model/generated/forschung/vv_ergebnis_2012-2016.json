@@ -1,0 +1,440 @@
+{
+ "schema": 1,
+ "vorab": {
+  "verfahren": [
+   "A",
+   "A2",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "baeume": {
+   "tiefe": 3,
+   "schritt": 0.05,
+   "lambda": 5,
+   "minHessian": 20,
+   "minZeilen": 150,
+   "maxRunden": 600,
+   "geduld": 40,
+   "anteil": 0.7,
+   "stufen": 32,
+   "seed": 20261220
+  },
+  "netz": {
+   "maxRunden": 300,
+   "geduld": 20,
+   "lernrate": 0.02,
+   "bremse": 0.0001,
+   "versteckt": 16
+  },
+  "training": {
+   "maxRunden": 400,
+   "geduld": 100,
+   "lernrate": 1,
+   "bremse": 0.0001
+  },
+  "bekannt": [
+   "form",
+   "ort",
+   "ruhe",
+   "saison",
+   "staerke",
+   "tempo",
+   "serie",
+   "last",
+   "angriff",
+   "duell",
+   "kalender",
+   "motiv",
+   "mitte",
+   "pi"
+  ],
+  "archiv": [
+   "termin",
+   "pokal",
+   "trainer",
+   "wetter",
+   "reise",
+   "nachrichten"
+  ],
+  "wechselwirkungen": 52
+ },
+ "zyklen": [
+  {
+   "stichtag": "2012-07-01",
+   "grundmodell": "K6",
+   "lernen": 4684,
+   "zukunft": 3490,
+   "zeit": {
+    "kal": 0.092,
+    "neu": 0.084,
+    "A": 0.181,
+    "E": 0.266,
+    "F": 0
+   },
+   "verlust": {
+    "kal": 1.0456,
+    "neu": 1.0456,
+    "A": 1.0461,
+    "E": 1.0462,
+    "F": 1.0461
+   },
+   "kalibrierung": {
+    "kal": {
+     "brier": 0.6292,
+     "ece": 0.0074
+    },
+    "neu": {
+     "brier": 0.6292,
+     "ece": 0.0074
+    },
+    "A": {
+     "brier": 0.6295,
+     "ece": 0.0094
+    },
+    "E": {
+     "brier": 0.6296,
+     "ece": 0.0101
+    },
+    "F": {
+     "brier": 0.6295,
+     "ece": 0.0091
+    }
+   },
+   "kontrolleNeu": {
+    "lernverlauf": 1.0456,
+    "hier": 1.0456
+   },
+   "baeumeE": {
+    "runden": 1,
+    "wichtig": [
+     "lnD",
+     "dDuell",
+     "piErw",
+     "dAbstieg",
+     "dGd10",
+     "dPpg10",
+     "dEuropa",
+     "dGf10"
+    ]
+   },
+   "sekunden": 1
+  },
+  {
+   "stichtag": "2013-07-01",
+   "grundmodell": "K6",
+   "lernen": 8174,
+   "zukunft": 4332,
+   "zeit": {
+    "kal": 0.471,
+    "neu": 0.46,
+    "A": 0.32,
+    "E": 0.367,
+    "F": 0
+   },
+   "verlust": {
+    "kal": 1.0331,
+    "neu": 1.0331,
+    "A": 1.0335,
+    "E": 1.0335,
+    "F": 1.0334
+   },
+   "kalibrierung": {
+    "kal": {
+     "brier": 0.6202,
+     "ece": 0.0089
+    },
+    "neu": {
+     "brier": 0.6202,
+     "ece": 0.0089
+    },
+    "A": {
+     "brier": 0.6205,
+     "ece": 0.0096
+    },
+    "E": {
+     "brier": 0.6204,
+     "ece": 0.0104
+    },
+    "F": {
+     "brier": 0.6204,
+     "ece": 0.0085
+    }
+   },
+   "kontrolleNeu": {
+    "lernverlauf": 1.0331,
+    "hier": 1.0331
+   },
+   "baeumeE": {
+    "runden": 4,
+    "wichtig": [
+     "lnD",
+     "dEuropa",
+     "dOrt",
+     "dGf10",
+     "dGd5",
+     "saisonFortschritt",
+     "dGa10",
+     "dAbstieg"
+    ]
+   },
+   "sekunden": 2
+  },
+  {
+   "stichtag": "2014-07-01",
+   "grundmodell": "K5",
+   "lernen": 12506,
+   "zukunft": 5472,
+   "zeit": {
+    "kal": 0.204,
+    "neu": 0.196,
+    "A": 0.49,
+    "E": 0.561,
+    "F": 0
+   },
+   "verlust": {
+    "kal": 1.0346,
+    "neu": 1.0346,
+    "A": 1.0344,
+    "E": 1.0344,
+    "F": 1.0343
+   },
+   "kalibrierung": {
+    "kal": {
+     "brier": 0.6218,
+     "ece": 0.0067
+    },
+    "neu": {
+     "brier": 0.6218,
+     "ece": 0.0067
+    },
+    "A": {
+     "brier": 0.6217,
+     "ece": 0.0062
+    },
+    "E": {
+     "brier": 0.6217,
+     "ece": 0.005
+    },
+    "F": {
+     "brier": 0.6217,
+     "ece": 0.0058
+    }
+   },
+   "kontrolleNeu": {
+    "lernverlauf": 1.0346,
+    "hier": 1.0346
+   },
+   "baeumeE": {
+    "runden": 4,
+    "wichtig": [
+     "lnD",
+     "dGf10",
+     "dDuell",
+     "piErw",
+     "dSaisonPpg",
+     "dEuropa",
+     "dSaisonGd",
+     "dGa10"
+    ]
+   },
+   "sekunden": 1
+  },
+  {
+   "stichtag": "2015-07-01",
+   "grundmodell": "K5",
+   "lernen": 17978,
+   "zukunft": 5472,
+   "zeit": {
+    "kal": 0.281,
+    "neu": 0.303,
+    "A": 0.773,
+    "E": 0.738,
+    "F": 0
+   },
+   "verlust": {
+    "kal": 1.0415,
+    "neu": 1.0415,
+    "A": 1.0417,
+    "E": 1.0417,
+    "F": 1.0417
+   },
+   "kalibrierung": {
+    "kal": {
+     "brier": 0.627,
+     "ece": 0.0094
+    },
+    "neu": {
+     "brier": 0.627,
+     "ece": 0.0094
+    },
+    "A": {
+     "brier": 0.6271,
+     "ece": 0.0089
+    },
+    "E": {
+     "brier": 0.6271,
+     "ece": 0.0094
+    },
+    "F": {
+     "brier": 0.6271,
+     "ece": 0.0088
+    }
+   },
+   "kontrolleNeu": {
+    "lernverlauf": 1.0415,
+    "hier": 1.0415
+   },
+   "baeumeE": {
+    "runden": 1,
+    "wichtig": [
+     "dEuropa",
+     "dSaisonPpg",
+     "lnD",
+     "dFormSchrumpf",
+     "dAbstieg",
+     "dGd10",
+     "lnA",
+     "dTitel"
+    ]
+   },
+   "sekunden": 2
+  },
+  {
+   "stichtag": "2016-07-01",
+   "grundmodell": "K6",
+   "lernen": 23450,
+   "zukunft": 3816,
+   "zeit": {
+    "kal": 1.318,
+    "neu": 1.366,
+    "A": 0.945,
+    "E": 1.172,
+    "F": 0
+   },
+   "verlust": {
+    "kal": 1.0119,
+    "neu": 1.0119,
+    "A": 1.0108,
+    "E": 1.0108,
+    "F": 1.0107
+   },
+   "kalibrierung": {
+    "kal": {
+     "brier": 0.6063,
+     "ece": 0.0124
+    },
+    "neu": {
+     "brier": 0.6063,
+     "ece": 0.0124
+    },
+    "A": {
+     "brier": 0.6057,
+     "ece": 0.006
+    },
+    "E": {
+     "brier": 0.6056,
+     "ece": 0.01
+    },
+    "F": {
+     "brier": 0.6056,
+     "ece": 0.0091
+    }
+   },
+   "kontrolleNeu": {
+    "lernverlauf": 1.0119,
+    "hier": 1.0119
+   },
+   "baeumeE": {
+    "runden": 12,
+    "wichtig": [
+     "lnD",
+     "dEuropa",
+     "lnA",
+     "dGf10",
+     "dPpg3",
+     "dTitel",
+     "saisonFortschritt",
+     "dSerieS"
+    ]
+   },
+   "sekunden": 5
+  }
+ ],
+ "gesamt": {
+  "spiele": 22582,
+  "neuGegenKal": {
+   "vorsprung": 0,
+   "standardfehler": 0,
+   "z": 0,
+   "spiele": 22582
+  },
+  "A": {
+   "gegenNeu": {
+    "vorsprung": 0.00003,
+    "standardfehler": 0.00027,
+    "z": 0.12,
+    "spiele": 22582,
+    "p": 0.452241
+   },
+   "gegenKal": {
+    "vorsprung": 0.00003,
+    "standardfehler": 0.00027,
+    "z": 0.12,
+    "spiele": 22582
+   },
+   "verlust": 1.0338,
+   "holm": {
+    "rang": 2,
+    "grenze": 0.025,
+    "signifikant": false
+   }
+  },
+  "E": {
+   "gegenNeu": {
+    "vorsprung": 0.00003,
+    "standardfehler": 0.00027,
+    "z": 0.11,
+    "spiele": 22582,
+    "p": 0.456205
+   },
+   "gegenKal": {
+    "vorsprung": 0.00003,
+    "standardfehler": 0.00027,
+    "z": 0.11,
+    "spiele": 22582
+   },
+   "verlust": 1.0338,
+   "holm": {
+    "rang": 3,
+    "grenze": 0.05,
+    "signifikant": false
+   }
+  },
+  "F": {
+   "gegenNeu": {
+    "vorsprung": 0.00008,
+    "standardfehler": 0.00026,
+    "z": 0.3,
+    "spiele": 22582,
+    "p": 0.382089
+   },
+   "gegenKal": {
+    "vorsprung": 0.00008,
+    "standardfehler": 0.00026,
+    "z": 0.3,
+    "spiele": 22582
+   },
+   "verlust": 1.0338,
+   "holm": {
+    "rang": 1,
+    "grenze": 0.01667,
+    "signifikant": false
+   }
+  },
+  "verlustKal": 1.0339,
+  "verlustNeu": 1.0339
+ }
+}

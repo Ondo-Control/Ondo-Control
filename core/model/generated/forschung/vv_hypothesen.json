@@ -1,0 +1,1903 @@
+{
+ "schema": 1,
+ "vorab": {
+  "bildner": [
+   "G0",
+   "G1",
+   "G2"
+  ],
+  "top": 10,
+  "grundmodell": "A (alle bekannten Gruppen)"
+ },
+ "zyklen": [
+  {
+   "stichtag": "2017-07-01",
+   "bildner": {
+    "G0": [
+     {
+      "name": "dTitel Fuenftel 2",
+      "wertBilden": -3.79,
+      "nBilden": 761,
+      "nachZ": 0.07,
+      "nachVorsprung": 0.000014,
+      "anteilZukunft": 0.186
+     },
+     {
+      "name": "dSaisonPpg Fuenftel 2",
+      "wertBilden": -3.38,
+      "nBilden": 762,
+      "nachZ": 0,
+      "nachVorsprung": 0,
+      "anteilZukunft": 0.166
+     },
+     {
+      "name": "dGd5 Fuenftel 2",
+      "wertBilden": -3.31,
+      "nBilden": 702,
+      "nachZ": -0.75,
+      "nachVorsprung": -0.000072,
+      "anteilZukunft": 0.171
+     },
+     {
+      "name": "dGd10 Fuenftel 3",
+      "wertBilden": -3.07,
+      "nBilden": 883,
+      "nachZ": -1.24,
+      "nachVorsprung": -0.000204,
+      "anteilZukunft": 0.208
+     },
+     {
+      "name": "dLast14 Fuenftel 1",
+      "wertBilden": -3.05,
+      "nBilden": 3415,
+      "nachZ": -0.58,
+      "nachVorsprung": -0.000092,
+      "anteilZukunft": 0.89
+     },
+     {
+      "name": "dFormSchrumpf Fuenftel 4",
+      "wertBilden": -3.03,
+      "nBilden": 750,
+      "nachZ": -0.82,
+      "nachVorsprung": -0.000111,
+      "anteilZukunft": 0.192
+     },
+     {
+      "name": "dDuell Fuenftel 5",
+      "wertBilden": -2.95,
+      "nBilden": 678,
+      "nachZ": 0.23,
+      "nachVorsprung": 0.000045,
+      "anteilZukunft": 0.199
+     },
+     {
+      "name": "dGf10 Fuenftel 3",
+      "wertBilden": -2.93,
+      "nBilden": 683,
+      "nachZ": -1.53,
+      "nachVorsprung": -0.000347,
+      "anteilZukunft": 0.168
+     },
+     {
+      "name": "dLast21 Fuenftel 1",
+      "wertBilden": -2.9,
+      "nBilden": 3380,
+      "nachZ": -0.75,
+      "nachVorsprung": -0.000131,
+      "anteilZukunft": 0.882
+     },
+     {
+      "name": "dRuhe Fuenftel 1",
+      "wertBilden": -2.89,
+      "nBilden": 890,
+      "nachZ": 0.3,
+      "nachVorsprung": 0.000044,
+      "anteilZukunft": 0.248
+     }
+    ],
+    "G1": [
+     {
+      "name": "dGf10 Drittel 2 & dEuropa Drittel 2",
+      "wertBilden": -4.46,
+      "nBilden": 494,
+      "nachZ": -2.48,
+      "nachVorsprung": -0.00031,
+      "anteilZukunft": 0.108
+     },
+     {
+      "name": "dSaisonPpg Drittel 2 & dLast14 Drittel 1",
+      "wertBilden": -3.88,
+      "nBilden": 1138,
+      "nachZ": 1.76,
+      "nachVorsprung": 0.000358,
+      "anteilZukunft": 0.286
+     },
+     {
+      "name": "dSaisonPpg Drittel 2 & dLast21 Drittel 1",
+      "wertBilden": -3.85,
+      "nBilden": 1128,
+      "nachZ": 1.65,
+      "nachVorsprung": 0.000413,
+      "anteilZukunft": 0.284
+     },
+     {
+      "name": "dLast14 Drittel 1 & dElo Drittel 2",
+      "wertBilden": -3.78,
+      "nBilden": 1137,
+      "nachZ": -0.6,
+      "nachVorsprung": -0.000111,
+      "anteilZukunft": 0.284
+     },
+     {
+      "name": "dGf10 Drittel 2 & dElo Drittel 2",
+      "wertBilden": -3.76,
+      "nBilden": 583,
+      "nachZ": -1.38,
+      "nachVorsprung": -0.000096,
+      "anteilZukunft": 0.135
+     },
+     {
+      "name": "dTitel Drittel 2 & dEuropa Drittel 2",
+      "wertBilden": -3.71,
+      "nBilden": 886,
+      "nachZ": -0.46,
+      "nachVorsprung": -0.000028,
+      "anteilZukunft": 0.231
+     },
+     {
+      "name": "dGd10 Drittel 2 & dDuell Drittel 2",
+      "wertBilden": -3.68,
+      "nBilden": 432,
+      "nachZ": 2.73,
+      "nachVorsprung": 0.000118,
+      "anteilZukunft": 0.095
+     },
+     {
+      "name": "dSaisonPpg Drittel 2 & dGf10 Drittel 2",
+      "wertBilden": -3.66,
+      "nBilden": 572,
+      "nachZ": -2.17,
+      "nachVorsprung": -0.000159,
+      "anteilZukunft": 0.13
+     },
+     {
+      "name": "dSaisonPpg Drittel 2 & dPpg10 Drittel 1",
+      "wertBilden": -3.65,
+      "nBilden": 375,
+      "nachZ": -0.36,
+      "nachVorsprung": -0.000053,
+      "anteilZukunft": 0.093
+     },
+     {
+      "name": "dLast14 Drittel 1 & dEuropa Drittel 2",
+      "wertBilden": -3.63,
+      "nBilden": 1137,
+      "nachZ": 0.92,
+      "nachVorsprung": 0.000029,
+      "anteilZukunft": 0.278
+     }
+    ],
+    "G2": []
+   }
+  },
+  {
+   "stichtag": "2018-07-01",
+   "bildner": {
+    "G0": [
+     {
+      "name": "dSaisonPpg Fuenftel 3",
+      "wertBilden": 3.13,
+      "nBilden": 751,
+      "nachZ": -0.83,
+      "nachVorsprung": -0.000097,
+      "anteilZukunft": 0.184
+     },
+     {
+      "name": "dElo Fuenftel 1",
+      "wertBilden": -3.12,
+      "nBilden": 764,
+      "nachZ": 0.8,
+      "nachVorsprung": 0.000107,
+      "anteilZukunft": 0.204
+     },
+     {
+      "name": "dSaisonPpg Fuenftel 1",
+      "wertBilden": -2.86,
+      "nBilden": 764,
+      "nachZ": 1.71,
+      "nachVorsprung": 0.000079,
+      "anteilZukunft": 0.195
+     },
+     {
+      "name": "dLast21 Fuenftel 5",
+      "wertBilden": -2.68,
+      "nBilden": 450,
+      "nachZ": 2.24,
+      "nachVorsprung": 0.000292,
+      "anteilZukunft": 0.129
+     },
+     {
+      "name": "dGd5 Fuenftel 4",
+      "wertBilden": -2.66,
+      "nBilden": 774,
+      "nachZ": -0.26,
+      "nachVorsprung": -0.000009,
+      "anteilZukunft": 0.219
+     },
+     {
+      "name": "dPiAlle Fuenftel 1",
+      "wertBilden": -2.43,
+      "nBilden": 764,
+      "nachZ": 1.91,
+      "nachVorsprung": 0.0001,
+      "anteilZukunft": 0.195
+     },
+     {
+      "name": "dPpg10 Fuenftel 1",
+      "wertBilden": -2.39,
+      "nBilden": 794,
+      "nachZ": 0.6,
+      "nachVorsprung": 0.000329,
+      "anteilZukunft": 0.207
+     },
+     {
+      "name": "dElo Fuenftel 2",
+      "wertBilden": 2.25,
+      "nBilden": 763,
+      "nachZ": 0.34,
+      "nachVorsprung": 0.000056,
+      "anteilZukunft": 0.191
+     },
+     {
+      "name": "dPpg5 Fuenftel 4",
+      "wertBilden": -2.24,
+      "nBilden": 688,
+      "nachZ": -0.2,
+      "nachVorsprung": -0.000016,
+      "anteilZukunft": 0.202
+     },
+     {
+      "name": "dFormExtrem Fuenftel 4",
+      "wertBilden": -2.24,
+      "nBilden": 688,
+      "nachZ": -0.2,
+      "nachVorsprung": -0.000016,
+      "anteilZukunft": 0.202
+     }
+    ],
+    "G1": [
+     {
+      "name": "dElo Drittel 3 & dSerieU Drittel 1",
+      "wertBilden": 4.03,
+      "nBilden": 333,
+      "nachZ": -0.61,
+      "nachVorsprung": -0.000091,
+      "anteilZukunft": 0.089
+     },
+     {
+      "name": "dPiAlle Drittel 3 & dSerieU Drittel 1",
+      "wertBilden": 3.32,
+      "nBilden": 340,
+      "nachZ": 1.13,
+      "nachVorsprung": 0.000069,
+      "anteilZukunft": 0.081
+     },
+     {
+      "name": "dGd5 Drittel 1 & dPiAlle Drittel 3",
+      "wertBilden": 3.28,
+      "nBilden": 111,
+      "nachZ": -0.97,
+      "nachVorsprung": -0.000178,
+      "anteilZukunft": 0.03
+     },
+     {
+      "name": "dSaisonPpg Drittel 3 & dSerieS Drittel 1",
+      "wertBilden": 3.24,
+      "nBilden": 680,
+      "nachZ": -0.13,
+      "nachVorsprung": -0.000015,
+      "anteilZukunft": 0.195
+     },
+     {
+      "name": "dSerieU Drittel 1 & piErw Drittel 3",
+      "wertBilden": 3.16,
+      "nBilden": 374,
+      "nachZ": -1.36,
+      "nachVorsprung": -0.000135,
+      "anteilZukunft": 0.079
+     },
+     {
+      "name": "dSaisonPpg Drittel 3 & dPpg3 Drittel 3",
+      "wertBilden": 3.06,
+      "nBilden": 713,
+      "nachZ": -0.79,
+      "nachVorsprung": -0.000057,
+      "anteilZukunft": 0.191
+     },
+     {
+      "name": "dGf10 Drittel 2 & dPpg3 Drittel 2",
+      "wertBilden": 3.04,
+      "nBilden": 491,
+      "nachZ": -0.61,
+      "nachVorsprung": -0.000061,
+      "anteilZukunft": 0.141
+     },
+     {
+      "name": "dSaisonPpg Drittel 2 & dPiAlle Drittel 3",
+      "wertBilden": 3.02,
+      "nBilden": 267,
+      "nachZ": 0.33,
+      "nachVorsprung": 0.000014,
+      "anteilZukunft": 0.062
+     },
+     {
+      "name": "dPiAlle Drittel 3 & dPpg5 Drittel 1",
+      "wertBilden": 3.01,
+      "nBilden": 176,
+      "nachZ": 0.71,
+      "nachVorsprung": 0.000009,
+      "anteilZukunft": 0.041
+     },
+     {
+      "name": "dPiAlle Drittel 3 & dFormExtrem Drittel 1",
+      "wertBilden": 3.01,
+      "nBilden": 176,
+      "nachZ": 0.71,
+      "nachVorsprung": 0.000009,
+      "anteilZukunft": 0.041
+     }
+    ],
+    "G2": []
+   }
+  },
+  {
+   "stichtag": "2019-07-01",
+   "bildner": {
+    "G0": [
+     {
+      "name": "dRuhe Fuenftel 4",
+      "wertBilden": 2.58,
+      "nBilden": 937,
+      "nachZ": 0.98,
+      "nachVorsprung": 0.000197,
+      "anteilZukunft": 0.187
+     },
+     {
+      "name": "dSaisonGd Fuenftel 2",
+      "wertBilden": 2.58,
+      "nBilden": 1192,
+      "nachZ": 1.32,
+      "nachVorsprung": 0.000048,
+      "anteilZukunft": 0.214
+     },
+     {
+      "name": "dElo Fuenftel 3",
+      "wertBilden": 2.51,
+      "nBilden": 1193,
+      "nachZ": -1.05,
+      "nachVorsprung": -0.000277,
+      "anteilZukunft": 0.185
+     },
+     {
+      "name": "dElo Fuenftel 2",
+      "wertBilden": -2.35,
+      "nBilden": 1193,
+      "nachZ": 0.52,
+      "nachVorsprung": 0.000108,
+      "anteilZukunft": 0.222
+     },
+     {
+      "name": "dSaisonGd Fuenftel 4",
+      "wertBilden": 2.32,
+      "nBilden": 1195,
+      "nachZ": -1.66,
+      "nachVorsprung": -0.000147,
+      "anteilZukunft": 0.201
+     },
+     {
+      "name": "dFormSchrumpf Fuenftel 4",
+      "wertBilden": 2.28,
+      "nBilden": 1085,
+      "nachZ": -1.87,
+      "nachVorsprung": -0.00034,
+      "anteilZukunft": 0.192
+     },
+     {
+      "name": "tempo10 Fuenftel 4",
+      "wertBilden": -2.12,
+      "nBilden": 1068,
+      "nachZ": 0.21,
+      "nachVorsprung": 0.00004,
+      "anteilZukunft": 0.179
+     },
+     {
+      "name": "piErw Fuenftel 1",
+      "wertBilden": -2.11,
+      "nBilden": 1193,
+      "nachZ": 0.99,
+      "nachVorsprung": 0.000243,
+      "anteilZukunft": 0.18
+     },
+     {
+      "name": "dElo Fuenftel 1",
+      "wertBilden": 2.08,
+      "nBilden": 1193,
+      "nachZ": 2.75,
+      "nachVorsprung": 0.000666,
+      "anteilZukunft": 0.189
+     },
+     {
+      "name": "dPiAlle Fuenftel 2",
+      "wertBilden": -2.03,
+      "nBilden": 1193,
+      "nachZ": -1.38,
+      "nachVorsprung": -0.000148,
+      "anteilZukunft": 0.215
+     }
+    ],
+    "G1": [
+     {
+      "name": "dGd5 Drittel 3 & dPpg3 Drittel 1",
+      "wertBilden": 3.39,
+      "nBilden": 124,
+      "nachZ": 0.09,
+      "nachVorsprung": 0.000011,
+      "anteilZukunft": 0.022
+     },
+     {
+      "name": "dPiAlle Drittel 1 & dAbstieg Drittel 2",
+      "wertBilden": 3.14,
+      "nBilden": 575,
+      "nachZ": -0.96,
+      "nachVorsprung": -0.000156,
+      "anteilZukunft": 0.104
+     },
+     {
+      "name": "dRuhe Drittel 3 & dPpg3 Drittel 3",
+      "wertBilden": 2.97,
+      "nBilden": 435,
+      "nachZ": 0.33,
+      "nachVorsprung": 0.000041,
+      "anteilZukunft": 0.075
+     },
+     {
+      "name": "dPiAlle Drittel 1 & dPpg3 Drittel 3",
+      "wertBilden": -2.95,
+      "nBilden": 249,
+      "nachZ": -0.17,
+      "nachVorsprung": -0.000011,
+      "anteilZukunft": 0.043
+     },
+     {
+      "name": "piErw Drittel 1 & dGd5 Drittel 3",
+      "wertBilden": 2.95,
+      "nBilden": 191,
+      "nachZ": -0.64,
+      "nachVorsprung": -0.000104,
+      "anteilZukunft": 0.028
+     },
+     {
+      "name": "dElo Drittel 3 & dGd10 Drittel 2",
+      "wertBilden": 2.8,
+      "nBilden": 562,
+      "nachZ": 0.92,
+      "nachVorsprung": 0.000124,
+      "anteilZukunft": 0.095
+     },
+     {
+      "name": "dLast7 Drittel 3 & dAbstieg Drittel 3",
+      "wertBilden": -2.8,
+      "nBilden": 196,
+      "nachZ": 0.18,
+      "nachVorsprung": 0.00003,
+      "anteilZukunft": 0.034
+     },
+     {
+      "name": "dLast21 Drittel 3 & dGd5 Drittel 3",
+      "wertBilden": 2.79,
+      "nBilden": 253,
+      "nachZ": 0.48,
+      "nachVorsprung": 0.000109,
+      "anteilZukunft": 0.03
+     },
+     {
+      "name": "dElo Drittel 1 & dAbstieg Drittel 2",
+      "wertBilden": 2.69,
+      "nBilden": 578,
+      "nachZ": -0.17,
+      "nachVorsprung": -0.000022,
+      "anteilZukunft": 0.099
+     },
+     {
+      "name": "dSaisonGd Drittel 1 & dGd5 Drittel 3",
+      "wertBilden": 2.68,
+      "nBilden": 126,
+      "nachZ": 0.42,
+      "nachVorsprung": 0.000042,
+      "anteilZukunft": 0.023
+     }
+    ],
+    "G2": []
+   }
+  },
+  {
+   "stichtag": "2020-07-01",
+   "bildner": {
+    "G0": [
+     {
+      "name": "dPiAlle Fuenftel 5",
+      "wertBilden": -3.9,
+      "nBilden": 681,
+      "nachZ": 0.22,
+      "nachVorsprung": 0.00002,
+      "anteilZukunft": 0.223
+     },
+     {
+      "name": "dElo Fuenftel 5",
+      "wertBilden": -3.77,
+      "nBilden": 681,
+      "nachZ": 1.54,
+      "nachVorsprung": 0.000155,
+      "anteilZukunft": 0.219
+     },
+     {
+      "name": "dTitel Fuenftel 5",
+      "wertBilden": -3.77,
+      "nBilden": 681,
+      "nachZ": -0.16,
+      "nachVorsprung": -0.000016,
+      "anteilZukunft": 0.196
+     },
+     {
+      "name": "dSaisonPpg Fuenftel 5",
+      "wertBilden": -3.62,
+      "nBilden": 679,
+      "nachZ": 1.91,
+      "nachVorsprung": 0.00026,
+      "anteilZukunft": 0.222
+     },
+     {
+      "name": "dLast14 Fuenftel 1",
+      "wertBilden": -3.52,
+      "nBilden": 3048,
+      "nachZ": -2.38,
+      "nachVorsprung": -0.000057,
+      "anteilZukunft": 0.837
+     },
+     {
+      "name": "dEuropa Fuenftel 1",
+      "wertBilden": 3.51,
+      "nBilden": 684,
+      "nachZ": -2.09,
+      "nachVorsprung": -0.00014,
+      "anteilZukunft": 0.229
+     },
+     {
+      "name": "dElo Fuenftel 2",
+      "wertBilden": 3.45,
+      "nBilden": 682,
+      "nachZ": -0.85,
+      "nachVorsprung": -0.000146,
+      "anteilZukunft": 0.19
+     },
+     {
+      "name": "dSaisonGd Fuenftel 5",
+      "wertBilden": 3.36,
+      "nBilden": 680,
+      "nachZ": 0.36,
+      "nachVorsprung": 0.000039,
+      "anteilZukunft": 0.215
+     },
+     {
+      "name": "dPpg3 Fuenftel 3",
+      "wertBilden": -3.36,
+      "nBilden": 782,
+      "nachZ": -0.89,
+      "nachVorsprung": -0.000084,
+      "anteilZukunft": 0.228
+     },
+     {
+      "name": "dGd10 Fuenftel 2",
+      "wertBilden": 3.25,
+      "nBilden": 654,
+      "nachZ": 0.37,
+      "nachVorsprung": 0.000068,
+      "anteilZukunft": 0.182
+     }
+    ],
+    "G1": [
+     {
+      "name": "dSaisonPpg Drittel 3 & dLast14 Drittel 1",
+      "wertBilden": -3.77,
+      "nBilden": 1016,
+      "nachZ": 1.84,
+      "nachVorsprung": 0.000145,
+      "anteilZukunft": 0.29
+     },
+     {
+      "name": "dRuhe Drittel 1 & dGf10 Drittel 3",
+      "wertBilden": -3.77,
+      "nBilden": 862,
+      "nachZ": -1.33,
+      "nachVorsprung": -0.0001,
+      "anteilZukunft": 0.266
+     },
+     {
+      "name": "dEuropa Drittel 1 & dFormSchrumpf Drittel 1",
+      "wertBilden": 3.74,
+      "nBilden": 640,
+      "nachZ": -1.75,
+      "nachVorsprung": -0.000208,
+      "anteilZukunft": 0.203
+     },
+     {
+      "name": "dElo Drittel 3 & dFormSchrumpf Drittel 3",
+      "wertBilden": -3.72,
+      "nBilden": 733,
+      "nachZ": 1.38,
+      "nachVorsprung": 0.00017,
+      "anteilZukunft": 0.241
+     },
+     {
+      "name": "dLast14 Drittel 1 & dGf10 Drittel 3",
+      "wertBilden": -3.71,
+      "nBilden": 1010,
+      "nachZ": -1.26,
+      "nachVorsprung": -0.00009,
+      "anteilZukunft": 0.288
+     },
+     {
+      "name": "dLast7 Drittel 1 & dAbstieg Drittel 1",
+      "wertBilden": 3.7,
+      "nBilden": 1027,
+      "nachZ": -1.77,
+      "nachVorsprung": -0.00012,
+      "anteilZukunft": 0.296
+     },
+     {
+      "name": "dElo Drittel 3 & dLast14 Drittel 1",
+      "wertBilden": -3.68,
+      "nBilden": 1005,
+      "nachZ": 1.68,
+      "nachVorsprung": 0.000207,
+      "anteilZukunft": 0.295
+     },
+     {
+      "name": "dElo Drittel 3 & dLast7 Drittel 1",
+      "wertBilden": -3.66,
+      "nBilden": 1001,
+      "nachZ": 1.16,
+      "nachVorsprung": 0.000151,
+      "anteilZukunft": 0.309
+     },
+     {
+      "name": "dPpg3 Drittel 2 & dLast7 Drittel 1",
+      "wertBilden": -3.65,
+      "nBilden": 1086,
+      "nachZ": -0.98,
+      "nachVorsprung": -0.000051,
+      "anteilZukunft": 0.296
+     },
+     {
+      "name": "dPiAlle Drittel 3 & dLast7 Drittel 1",
+      "wertBilden": -3.55,
+      "nBilden": 1008,
+      "nachZ": 0.95,
+      "nachVorsprung": 0.000089,
+      "anteilZukunft": 0.307
+     }
+    ],
+    "G2": []
+   }
+  },
+  {
+   "stichtag": "2021-07-01",
+   "bildner": {
+    "G0": [
+     {
+      "name": "dGa10 Fuenftel 5",
+      "wertBilden": 4.36,
+      "nBilden": 1224,
+      "nachZ": -1.83,
+      "nachVorsprung": -0.000386,
+      "anteilZukunft": 0.201
+     },
+     {
+      "name": "dLast14 Fuenftel 1",
+      "wertBilden": 4.09,
+      "nBilden": 5375,
+      "nachZ": 1.62,
+      "nachVorsprung": 0.000086,
+      "anteilZukunft": 0.863
+     },
+     {
+      "name": "tempo10 Fuenftel 5",
+      "wertBilden": -4.06,
+      "nBilden": 1260,
+      "nachZ": 0.73,
+      "nachVorsprung": 0.000028,
+      "anteilZukunft": 0.304
+     },
+     {
+      "name": "dLast7 Fuenftel 5",
+      "wertBilden": 3.78,
+      "nBilden": 831,
+      "nachZ": 1.51,
+      "nachVorsprung": 0.000049,
+      "anteilZukunft": 0.117
+     },
+     {
+      "name": "dOrt Fuenftel 4",
+      "wertBilden": 3.76,
+      "nBilden": 1338,
+      "nachZ": -2.05,
+      "nachVorsprung": -0.000406,
+      "anteilZukunft": 0.225
+     },
+     {
+      "name": "dGd10 Fuenftel 1",
+      "wertBilden": 3.73,
+      "nBilden": 1419,
+      "nachZ": 0.96,
+      "nachVorsprung": 0.00008,
+      "anteilZukunft": 0.262
+     },
+     {
+      "name": "dLast21 Fuenftel 1",
+      "wertBilden": 3.69,
+      "nBilden": 5245,
+      "nachZ": 0.42,
+      "nachVorsprung": 0.000031,
+      "anteilZukunft": 0.854
+     },
+     {
+      "name": "dAbstieg Fuenftel 1",
+      "wertBilden": 3.68,
+      "nBilden": 1285,
+      "nachZ": 1.5,
+      "nachVorsprung": 0.000058,
+      "anteilZukunft": 0.202
+     },
+     {
+      "name": "dDuell Fuenftel 5",
+      "wertBilden": 3.64,
+      "nBilden": 1272,
+      "nachZ": 0.28,
+      "nachVorsprung": 0.000033,
+      "anteilZukunft": 0.231
+     },
+     {
+      "name": "dLast7 Fuenftel 1",
+      "wertBilden": 3.62,
+      "nBilden": 5593,
+      "nachZ": 1.51,
+      "nachVorsprung": 0.000049,
+      "anteilZukunft": 0.883
+     }
+    ],
+    "G1": [
+     {
+      "name": "dGd10 Drittel 1 & dRuhe Drittel 1",
+      "wertBilden": 4.56,
+      "nBilden": 1739,
+      "nachZ": -1.75,
+      "nachVorsprung": -0.000379,
+      "anteilZukunft": 0.281
+     },
+     {
+      "name": "dOrt Drittel 2 & dGd10 Drittel 1",
+      "wertBilden": 4.35,
+      "nBilden": 655,
+      "nachZ": -2.02,
+      "nachVorsprung": -0.000406,
+      "anteilZukunft": 0.111
+     },
+     {
+      "name": "dGa10 Drittel 3 & dRuhe Drittel 1",
+      "wertBilden": 4.16,
+      "nBilden": 1580,
+      "nachZ": -1.63,
+      "nachVorsprung": -0.000333,
+      "anteilZukunft": 0.244
+     },
+     {
+      "name": "dOrt Drittel 2 & dGd5 Drittel 1",
+      "wertBilden": 4.12,
+      "nBilden": 694,
+      "nachZ": -2.28,
+      "nachVorsprung": -0.000455,
+      "anteilZukunft": 0.116
+     },
+     {
+      "name": "dGd10 Drittel 1 & dGd5 Drittel 1",
+      "wertBilden": 4.02,
+      "nBilden": 1654,
+      "nachZ": 1.06,
+      "nachVorsprung": 0.000035,
+      "anteilZukunft": 0.286
+     },
+     {
+      "name": "dRuhe Drittel 1 & dGd5 Drittel 1",
+      "wertBilden": 3.98,
+      "nBilden": 1703,
+      "nachZ": -1.77,
+      "nachVorsprung": -0.000371,
+      "anteilZukunft": 0.266
+     },
+     {
+      "name": "dOrt Drittel 2 & dDuell Drittel 2",
+      "wertBilden": 3.93,
+      "nBilden": 862,
+      "nachZ": 0.93,
+      "nachVorsprung": 0.000113,
+      "anteilZukunft": 0.107
+     },
+     {
+      "name": "tempo10 Drittel 3 & saisonFortschritt Drittel 1",
+      "wertBilden": -3.88,
+      "nBilden": 828,
+      "nachZ": -1.26,
+      "nachVorsprung": -0.000188,
+      "anteilZukunft": 0.21
+     },
+     {
+      "name": "dLast14 Drittel 1 & dLast7 Drittel 3",
+      "wertBilden": 3.83,
+      "nBilden": 408,
+      "nachZ": 0.67,
+      "nachVorsprung": 0.000027,
+      "anteilZukunft": 0.077
+     },
+     {
+      "name": "dGa10 Drittel 3 & dGd10 Drittel 1",
+      "wertBilden": 3.82,
+      "nBilden": 1532,
+      "nachZ": 0.5,
+      "nachVorsprung": 0.000013,
+      "anteilZukunft": 0.261
+     }
+    ],
+    "G2": [
+     {
+      "name": "tempo10 <= 0.6 & dOrt <= 0.5",
+      "wertBilden": 5.31,
+      "nBilden": 4486,
+      "nachZ": -1.86,
+      "nachVorsprung": -0.000391,
+      "anteilZukunft": 0.65
+     },
+     {
+      "name": "dDuell > -0.35 & dGf10 > -0.077",
+      "wertBilden": 4.99,
+      "nBilden": 2988,
+      "nachZ": -1.78,
+      "nachVorsprung": -0.00037,
+      "anteilZukunft": 0.454
+     },
+     {
+      "name": "dAbstieg <= 0.333 & lnD <= -1.168",
+      "wertBilden": 4.94,
+      "nBilden": 4941,
+      "nachZ": 1,
+      "nachVorsprung": 0.000175,
+      "anteilZukunft": 0.831
+     },
+     {
+      "name": "dSerieS > 0 & dPpg3 <= 0",
+      "wertBilden": 4.87,
+      "nBilden": 2334,
+      "nachZ": 2.57,
+      "nachVorsprung": 0.000061,
+      "anteilZukunft": 0.378
+     },
+     {
+      "name": "dOrt > -0.5 & dGd10 <= -0.231",
+      "wertBilden": 4.76,
+      "nBilden": 1725,
+      "nachZ": -1.47,
+      "nachVorsprung": -0.000317,
+      "anteilZukunft": 0.29
+     },
+     {
+      "name": "dElo <= 0.582 & lnD > -1.492",
+      "wertBilden": 4.66,
+      "nBilden": 5379,
+      "nachZ": -1.57,
+      "nachVorsprung": -0.000329,
+      "anteilZukunft": 0.746
+     },
+     {
+      "name": "dLast14 <= -1 & lnD <= -1.35",
+      "wertBilden": -4.57,
+      "nBilden": 391,
+      "nachZ": -0.56,
+      "nachVorsprung": -0.000046,
+      "anteilZukunft": 0.072
+     },
+     {
+      "name": "dDuell > -0.2 & lnD <= -1.396",
+      "wertBilden": 4.57,
+      "nBilden": 1251,
+      "nachZ": -1.85,
+      "nachVorsprung": -0.000376,
+      "anteilZukunft": 0.26
+     },
+     {
+      "name": "lnD <= -1.112 & dOrt > -0.75",
+      "wertBilden": 4.55,
+      "nBilden": 5606,
+      "nachZ": 1.93,
+      "nachVorsprung": 0.000385,
+      "anteilZukunft": 0.904
+     },
+     {
+      "name": "tempo10 > 0.45 & dDuell <= -0.033",
+      "wertBilden": 4.51,
+      "nBilden": 332,
+      "nachZ": -1.44,
+      "nachVorsprung": -0.000117,
+      "anteilZukunft": 0.082
+     }
+    ]
+   }
+  },
+  {
+   "stichtag": "2022-07-01",
+   "bildner": {
+    "G0": [
+     {
+      "name": "piErw Fuenftel 3",
+      "wertBilden": 2.8,
+      "nBilden": 659,
+      "nachZ": 1,
+      "nachVorsprung": 0.000208,
+      "anteilZukunft": 0.195
+     },
+     {
+      "name": "dLast7 Fuenftel 5",
+      "wertBilden": -2.75,
+      "nBilden": 386,
+      "nachZ": 1.61,
+      "nachVorsprung": 0.000237,
+      "anteilZukunft": 0.133
+     },
+     {
+      "name": "tempo10 Fuenftel 4",
+      "wertBilden": -2.69,
+      "nBilden": 702,
+      "nachZ": -1.78,
+      "nachVorsprung": -0.000197,
+      "anteilZukunft": 0.191
+     },
+     {
+      "name": "dGa10 Fuenftel 2",
+      "wertBilden": 2.45,
+      "nBilden": 735,
+      "nachZ": -0.59,
+      "nachVorsprung": -0.00003,
+      "anteilZukunft": 0.222
+     },
+     {
+      "name": "dSaisonPpg Fuenftel 4",
+      "wertBilden": 2.41,
+      "nBilden": 659,
+      "nachZ": 0.58,
+      "nachVorsprung": 0.000062,
+      "anteilZukunft": 0.188
+     },
+     {
+      "name": "dDuell Fuenftel 1",
+      "wertBilden": 2.27,
+      "nBilden": 800,
+      "nachZ": 2.24,
+      "nachVorsprung": 0.000513,
+      "anteilZukunft": 0.256
+     },
+     {
+      "name": "piErw Fuenftel 2",
+      "wertBilden": -2.11,
+      "nBilden": 659,
+      "nachZ": 0.16,
+      "nachVorsprung": 0.000024,
+      "anteilZukunft": 0.193
+     },
+     {
+      "name": "dGd10 Fuenftel 4",
+      "wertBilden": -2.08,
+      "nBilden": 651,
+      "nachZ": -0.6,
+      "nachVorsprung": -0.000107,
+      "anteilZukunft": 0.206
+     },
+     {
+      "name": "dTitel Fuenftel 5",
+      "wertBilden": 2.08,
+      "nBilden": 659,
+      "nachZ": 2.13,
+      "nachVorsprung": 0.001566,
+      "anteilZukunft": 0.188
+     },
+     {
+      "name": "dRuhe Fuenftel 2",
+      "wertBilden": 2.07,
+      "nBilden": 1580,
+      "nachZ": 0.64,
+      "nachVorsprung": 0.0001,
+      "anteilZukunft": 0.456
+     }
+    ],
+    "G1": [
+     {
+      "name": "piErw Drittel 3 & dDuell Drittel 1",
+      "wertBilden": 3.88,
+      "nBilden": 182,
+      "nachZ": 0.75,
+      "nachVorsprung": 0.000071,
+      "anteilZukunft": 0.059
+     },
+     {
+      "name": "dGa10 Drittel 1 & dRuhe Drittel 1",
+      "wertBilden": 3.16,
+      "nBilden": 854,
+      "nachZ": 1.93,
+      "nachVorsprung": 0.000093,
+      "anteilZukunft": 0.271
+     },
+     {
+      "name": "dGa10 Drittel 1 & dDuell Drittel 1",
+      "wertBilden": 3.16,
+      "nBilden": 285,
+      "nachZ": -1.46,
+      "nachVorsprung": -0.000134,
+      "anteilZukunft": 0.094
+     },
+     {
+      "name": "dDuell Drittel 1 & saisonFortschritt Drittel 2",
+      "wertBilden": -3.16,
+      "nBilden": 402,
+      "nachZ": -1.19,
+      "nachVorsprung": -0.000026,
+      "anteilZukunft": 0.122
+     },
+     {
+      "name": "tempo10 Drittel 1 & dRuhe Drittel 3",
+      "wertBilden": 3.12,
+      "nBilden": 298,
+      "nachZ": 0.31,
+      "nachVorsprung": 0.000021,
+      "anteilZukunft": 0.107
+     },
+     {
+      "name": "dDuell Drittel 1 & dRuhe Drittel 1",
+      "wertBilden": 3.03,
+      "nBilden": 851,
+      "nachZ": -0.72,
+      "nachVorsprung": -0.000027,
+      "anteilZukunft": 0.264
+     },
+     {
+      "name": "piErw Drittel 3 & dLast7 Drittel 3",
+      "wertBilden": -2.97,
+      "nBilden": 128,
+      "nachZ": -0.94,
+      "nachVorsprung": -0.000164,
+      "anteilZukunft": 0.051
+     },
+     {
+      "name": "dGa10 Drittel 1 & saisonFortschritt Drittel 2",
+      "wertBilden": 2.95,
+      "nBilden": 376,
+      "nachZ": 1.45,
+      "nachVorsprung": 0.000155,
+      "anteilZukunft": 0.114
+     },
+     {
+      "name": "tempo10 Drittel 1 & dTitel Drittel 2",
+      "wertBilden": -2.83,
+      "nBilden": 437,
+      "nachZ": 0.16,
+      "nachVorsprung": 0.00002,
+      "anteilZukunft": 0.146
+     },
+     {
+      "name": "dLast7 Drittel 3 & dTitel Drittel 3",
+      "wertBilden": -2.79,
+      "nBilden": 128,
+      "nachZ": 0.36,
+      "nachVorsprung": 0.000072,
+      "anteilZukunft": 0.044
+     }
+    ],
+    "G2": [
+     {
+      "name": "saisonFortschritt > 0.367 & lnD <= -1.342",
+      "wertBilden": 3.39,
+      "nBilden": 1169,
+      "nachZ": 1.81,
+      "nachVorsprung": 0.000145,
+      "anteilZukunft": 0.335
+     },
+     {
+      "name": "tempo10 <= 0.55 & lnD <= -1.329",
+      "wertBilden": 3.04,
+      "nBilden": 1444,
+      "nachZ": -0.01,
+      "nachVorsprung": -0.000002,
+      "anteilZukunft": 0.421
+     },
+     {
+      "name": "dGa10 <= -0.231 & dDuell <= 0.125",
+      "wertBilden": 3.03,
+      "nBilden": 582,
+      "nachZ": 1.33,
+      "nachVorsprung": 0.000157,
+      "anteilZukunft": 0.18
+     },
+     {
+      "name": "dLast7 > 0",
+      "wertBilden": -2.75,
+      "nBilden": 386,
+      "nachZ": 1.61,
+      "nachVorsprung": 0.000237,
+      "anteilZukunft": 0.133
+     },
+     {
+      "name": "dDuell > -0.56 & dTitel > 0.175",
+      "wertBilden": 2.75,
+      "nBilden": 412,
+      "nachZ": 2.06,
+      "nachVorsprung": 0.001464,
+      "anteilZukunft": 0.123
+     },
+     {
+      "name": "dGd10 > 0.615 & saisonFortschritt > 0.6",
+      "wertBilden": -2.67,
+      "nBilden": 365,
+      "nachZ": -0.25,
+      "nachVorsprung": -0.000027,
+      "anteilZukunft": 0.106
+     },
+     {
+      "name": "dLast7 <= 0 & tempo10 > -0.15",
+      "wertBilden": -2.66,
+      "nBilden": 1903,
+      "nachZ": -0.08,
+      "nachVorsprung": -0.000007,
+      "anteilZukunft": 0.52
+     },
+     {
+      "name": "dPpg3 > -0.667 & dSaisonPpg <= -0.379",
+      "wertBilden": -2.63,
+      "nBilden": 517,
+      "nachZ": 0.84,
+      "nachVorsprung": 0.00017,
+      "anteilZukunft": 0.161
+     },
+     {
+      "name": "dSerieU <= -0.2 & dDuell > -0.033",
+      "wertBilden": 2.62,
+      "nBilden": 386,
+      "nachZ": 1.86,
+      "nachVorsprung": 0.000243,
+      "anteilZukunft": 0.113
+     },
+     {
+      "name": "dDuell <= -0.56",
+      "wertBilden": 2.58,
+      "nBilden": 325,
+      "nachZ": 2,
+      "nachVorsprung": 0.000342,
+      "anteilZukunft": 0.114
+     }
+    ]
+   }
+  },
+  {
+   "stichtag": "2023-07-01",
+   "bildner": {
+    "G0": [
+     {
+      "name": "dGd5 Fuenftel 3",
+      "wertBilden": -3.8,
+      "nBilden": 596,
+      "nachZ": 0,
+      "nachVorsprung": 0,
+      "anteilZukunft": 0.17
+     },
+     {
+      "name": "dTitel Fuenftel 2",
+      "wertBilden": 3.34,
+      "nBilden": 1436,
+      "nachZ": -0.75,
+      "nachVorsprung": -0.000118,
+      "anteilZukunft": 0.44
+     },
+     {
+      "name": "tempo10 Fuenftel 1",
+      "wertBilden": -3.15,
+      "nBilden": 769,
+      "nachZ": -1.34,
+      "nachVorsprung": -0.000076,
+      "anteilZukunft": 0.144
+     },
+     {
+      "name": "dSerieS Fuenftel 1",
+      "wertBilden": -3.13,
+      "nBilden": 761,
+      "nachZ": 2.1,
+      "nachVorsprung": 0.000148,
+      "anteilZukunft": 0.241
+     },
+     {
+      "name": "dRuhe Fuenftel 1",
+      "wertBilden": 3.13,
+      "nBilden": 910,
+      "nachZ": -0.47,
+      "nachVorsprung": -0.0001,
+      "anteilZukunft": 0.274
+     },
+     {
+      "name": "dPpg10 Fuenftel 5",
+      "wertBilden": 2.96,
+      "nBilden": 652,
+      "nachZ": -0.94,
+      "nachVorsprung": -0.000123,
+      "anteilZukunft": 0.2
+     },
+     {
+      "name": "dFormSchrumpf Fuenftel 5",
+      "wertBilden": 2.92,
+      "nBilden": 653,
+      "nachZ": -0.94,
+      "nachVorsprung": -0.000128,
+      "anteilZukunft": 0.2
+     },
+     {
+      "name": "dLast7 Fuenftel 1",
+      "wertBilden": 2.91,
+      "nBilden": 2856,
+      "nachZ": -1.17,
+      "nachVorsprung": -0.000139,
+      "anteilZukunft": 0.89
+     },
+     {
+      "name": "dSerieU Fuenftel 3",
+      "wertBilden": 2.91,
+      "nBilden": 773,
+      "nachZ": 0.71,
+      "nachVorsprung": 0.000123,
+      "anteilZukunft": 0.214
+     },
+     {
+      "name": "dLast14 Fuenftel 5",
+      "wertBilden": 2.87,
+      "nBilden": 407,
+      "nachZ": 1.86,
+      "nachVorsprung": 0.000117,
+      "anteilZukunft": 0.123
+     }
+    ],
+    "G1": [
+     {
+      "name": "dRuhe Drittel 1 & dFormSchrumpf Drittel 3",
+      "wertBilden": 3.78,
+      "nBilden": 765,
+      "nachZ": 0.14,
+      "nachVorsprung": 0.000012,
+      "anteilZukunft": 0.229
+     },
+     {
+      "name": "dRuhe Drittel 1 & dPpg10 Drittel 3",
+      "wertBilden": 3.74,
+      "nBilden": 766,
+      "nachZ": 0.16,
+      "nachVorsprung": 0.000015,
+      "anteilZukunft": 0.229
+     },
+     {
+      "name": "dGd5 Drittel 2 & dRuhe Drittel 1",
+      "wertBilden": 3.52,
+      "nBilden": 825,
+      "nachZ": 0.53,
+      "nachVorsprung": 0.000034,
+      "anteilZukunft": 0.233
+     },
+     {
+      "name": "dPpg10 Drittel 3 & dFormSchrumpf Drittel 3",
+      "wertBilden": 3.44,
+      "nBilden": 1062,
+      "nachZ": -0.32,
+      "nachVorsprung": -0.000039,
+      "anteilZukunft": 0.318
+     },
+     {
+      "name": "dGd5 Drittel 2 & dPpg10 Drittel 2",
+      "wertBilden": -3.4,
+      "nBilden": 540,
+      "nachZ": -1.17,
+      "nachVorsprung": -0.000142,
+      "anteilZukunft": 0.164
+     },
+     {
+      "name": "dGd5 Drittel 2 & dPpg5 Drittel 2",
+      "wertBilden": -3.38,
+      "nBilden": 658,
+      "nachZ": -0.47,
+      "nachVorsprung": -0.000075,
+      "anteilZukunft": 0.204
+     },
+     {
+      "name": "dGd5 Drittel 2 & dFormExtrem Drittel 2",
+      "wertBilden": -3.38,
+      "nBilden": 658,
+      "nachZ": -0.47,
+      "nachVorsprung": -0.000075,
+      "anteilZukunft": 0.204
+     },
+     {
+      "name": "dGd5 Drittel 2 & dFormSchrumpf Drittel 2",
+      "wertBilden": -3.38,
+      "nBilden": 539,
+      "nachZ": -1.39,
+      "nachVorsprung": -0.000164,
+      "anteilZukunft": 0.163
+     },
+     {
+      "name": "tempo10 Drittel 3 & dSerieU Drittel 2",
+      "wertBilden": 3.28,
+      "nBilden": 343,
+      "nachZ": 0.04,
+      "nachVorsprung": 0.000002,
+      "anteilZukunft": 0.144
+     },
+     {
+      "name": "dGd5 Drittel 2 & dLast7 Drittel 1",
+      "wertBilden": -3.27,
+      "nBilden": 981,
+      "nachZ": 0.2,
+      "nachVorsprung": 0.000028,
+      "anteilZukunft": 0.299
+     }
+    ],
+    "G2": []
+   }
+  },
+  {
+   "stichtag": "2024-07-01",
+   "bildner": {
+    "G0": [
+     {
+      "name": "dGf10 Fuenftel 5",
+      "wertBilden": -2.1,
+      "nBilden": 637,
+      "nachZ": -0.29,
+      "nachVorsprung": -0.000052,
+      "anteilZukunft": 0.168
+     },
+     {
+      "name": "dTitel Fuenftel 5",
+      "wertBilden": 1.96,
+      "nBilden": 643,
+      "nachZ": -1.24,
+      "nachVorsprung": -0.000235,
+      "anteilZukunft": 0.195
+     },
+     {
+      "name": "dElo Fuenftel 5",
+      "wertBilden": -1.89,
+      "nBilden": 644,
+      "nachZ": -0.9,
+      "nachVorsprung": -0.000206,
+      "anteilZukunft": 0.158
+     },
+     {
+      "name": "dSerieS Fuenftel 1",
+      "wertBilden": -1.86,
+      "nBilden": 777,
+      "nachZ": -0.93,
+      "nachVorsprung": -0.000046,
+      "anteilZukunft": 0.236
+     },
+     {
+      "name": "dOrt Fuenftel 4",
+      "wertBilden": -1.77,
+      "nBilden": 670,
+      "nachZ": -0.77,
+      "nachVorsprung": -0.000061,
+      "anteilZukunft": 0.21
+     },
+     {
+      "name": "dPpg3 Fuenftel 4",
+      "wertBilden": 1.76,
+      "nBilden": 549,
+      "nachZ": 0,
+      "nachVorsprung": 0,
+      "anteilZukunft": 0.18
+     },
+     {
+      "name": "dEuropa Fuenftel 3",
+      "wertBilden": -1.71,
+      "nBilden": 647,
+      "nachZ": 0.5,
+      "nachVorsprung": 0.000008,
+      "anteilZukunft": 0.189
+     },
+     {
+      "name": "piErw Fuenftel 3",
+      "wertBilden": 1.61,
+      "nBilden": 645,
+      "nachZ": -0.01,
+      "nachVorsprung": -0.000002,
+      "anteilZukunft": 0.24
+     },
+     {
+      "name": "dGd5 Fuenftel 1",
+      "wertBilden": 1.61,
+      "nBilden": 733,
+      "nachZ": -0.49,
+      "nachVorsprung": -0.000071,
+      "anteilZukunft": 0.19
+     },
+     {
+      "name": "dLast21 Fuenftel 5",
+      "wertBilden": -1.56,
+      "nBilden": 429,
+      "nachZ": -0.08,
+      "nachVorsprung": -0.000011,
+      "anteilZukunft": 0.146
+     }
+    ],
+    "G1": [
+     {
+      "name": "dElo Drittel 2 & dGd5 Drittel 2",
+      "wertBilden": 2.85,
+      "nBilden": 446,
+      "nachZ": 0.08,
+      "nachVorsprung": 0.000012,
+      "anteilZukunft": 0.182
+     },
+     {
+      "name": "dGd5 Drittel 3 & dLast21 Drittel 3",
+      "wertBilden": 2.84,
+      "nBilden": 130,
+      "nachZ": 0.86,
+      "nachVorsprung": 0.000201,
+      "anteilZukunft": 0.04
+     },
+     {
+      "name": "dGf10 Drittel 3 & tempo10 Drittel 3",
+      "wertBilden": 2.83,
+      "nBilden": 350,
+      "nachZ": 0.59,
+      "nachVorsprung": 0.000044,
+      "anteilZukunft": 0.07
+     },
+     {
+      "name": "dElo Drittel 2 & tempo10 Drittel 1",
+      "wertBilden": -2.79,
+      "nBilden": 390,
+      "nachZ": 0.97,
+      "nachVorsprung": 0.000133,
+      "anteilZukunft": 0.236
+     },
+     {
+      "name": "dElo Drittel 1 & dPpg5 Drittel 2",
+      "wertBilden": -2.74,
+      "nBilden": 247,
+      "nachZ": -1.73,
+      "nachVorsprung": -0.00016,
+      "anteilZukunft": 0.077
+     },
+     {
+      "name": "dElo Drittel 1 & dFormExtrem Drittel 2",
+      "wertBilden": -2.74,
+      "nBilden": 247,
+      "nachZ": -1.73,
+      "nachVorsprung": -0.00016,
+      "anteilZukunft": 0.077
+     },
+     {
+      "name": "dOrt Drittel 2 & tempo10 Drittel 3",
+      "wertBilden": -2.73,
+      "nBilden": 313,
+      "nachZ": 1.84,
+      "nachVorsprung": 0.000105,
+      "anteilZukunft": 0.057
+     },
+     {
+      "name": "dTitel Drittel 2 & dEuropa Drittel 3",
+      "wertBilden": 2.64,
+      "nBilden": 194,
+      "nachZ": -0.11,
+      "nachVorsprung": -0.00002,
+      "anteilZukunft": 0.047
+     },
+     {
+      "name": "dLast21 Drittel 3 & tempo10 Drittel 3",
+      "wertBilden": -2.59,
+      "nBilden": 140,
+      "nachZ": -1.6,
+      "nachVorsprung": -0.00012,
+      "anteilZukunft": 0.028
+     },
+     {
+      "name": "dGf10 Drittel 3 & dLast21 Drittel 3",
+      "wertBilden": -2.54,
+      "nBilden": 132,
+      "nachZ": -0.12,
+      "nachVorsprung": -0.000017,
+      "anteilZukunft": 0.04
+     }
+    ],
+    "G2": [
+     {
+      "name": "dPpg10 > 0.308 & dOrt <= 0.875",
+      "wertBilden": -2.9,
+      "nBilden": 535,
+      "nachZ": 0.13,
+      "nachVorsprung": 0.00001,
+      "anteilZukunft": 0.167
+     },
+     {
+      "name": "lnD <= -1.275 & piErw <= 0.087",
+      "wertBilden": -2.58,
+      "nBilden": 1016,
+      "nachZ": -1.56,
+      "nachVorsprung": -0.000046,
+      "anteilZukunft": 0.25
+     },
+     {
+      "name": "tempo10 <= 0.6 & dTitel > 0",
+      "wertBilden": 2.16,
+      "nBilden": 941,
+      "nachZ": -0.54,
+      "nachVorsprung": -0.000083,
+      "anteilZukunft": 0.339
+     },
+     {
+      "name": "lnD > -1.275 & tempo10 > -0.2",
+      "wertBilden": 1.62,
+      "nBilden": 302,
+      "nachZ": -1.22,
+      "nachVorsprung": -0.00006,
+      "anteilZukunft": 0.109
+     },
+     {
+      "name": "dPpg10 <= 0.308 & dSerieS > 0.2",
+      "wertBilden": 1.56,
+      "nBilden": 580,
+      "nachZ": 0.87,
+      "nachVorsprung": 0.000054,
+      "anteilZukunft": 0.179
+     },
+     {
+      "name": "lnD <= -1.275 & piErw > 0.087",
+      "wertBilden": 1.41,
+      "nBilden": 1439,
+      "nachZ": -0.8,
+      "nachVorsprung": -0.000057,
+      "anteilZukunft": 0.379
+     },
+     {
+      "name": "dPpg10 <= 0.308 & dSerieS <= 0.2",
+      "wertBilden": 1.39,
+      "nBilden": 1749,
+      "nachZ": -0.45,
+      "nachVorsprung": -0.000054,
+      "anteilZukunft": 0.561
+     },
+     {
+      "name": "tempo10 <= 0.6 & dTitel <= 0",
+      "wertBilden": -1.34,
+      "nBilden": 1697,
+      "nachZ": -0.37,
+      "nachVorsprung": -0.000069,
+      "anteilZukunft": 0.571
+     },
+     {
+      "name": "tempo10 > 0.6",
+      "wertBilden": 0.92,
+      "nBilden": 584,
+      "nachZ": -0.02,
+      "nachVorsprung": -0.000002,
+      "anteilZukunft": 0.09
+     },
+     {
+      "name": "lnD > -1.275 & tempo10 <= -0.2",
+      "wertBilden": -0.26,
+      "nBilden": 465,
+      "nachZ": -1.14,
+      "nachVorsprung": -0.000131,
+      "anteilZukunft": 0.262
+     }
+    ]
+   }
+  },
+  {
+   "stichtag": "2025-07-01",
+   "bildner": {
+    "G0": [
+     {
+      "name": "dAbstieg Fuenftel 4",
+      "wertBilden": 3.12,
+      "nBilden": 1104,
+      "nachZ": -0.11,
+      "nachVorsprung": -0.000008,
+      "anteilZukunft": 0.196
+     },
+     {
+      "name": "dGd5 Fuenftel 1",
+      "wertBilden": 2.94,
+      "nBilden": 1304,
+      "nachZ": 0.08,
+      "nachVorsprung": 0.000015,
+      "anteilZukunft": 0.265
+     },
+     {
+      "name": "dPiAlle Fuenftel 1",
+      "wertBilden": 2.57,
+      "nBilden": 1093,
+      "nachZ": -1.22,
+      "nachVorsprung": -0.000409,
+      "anteilZukunft": 0.208
+     },
+     {
+      "name": "dGf10 Fuenftel 1",
+      "wertBilden": 2.5,
+      "nBilden": 1108,
+      "nachZ": -1.35,
+      "nachVorsprung": -0.000178,
+      "anteilZukunft": 0.213
+     },
+     {
+      "name": "dLast7 Fuenftel 5",
+      "wertBilden": 2.48,
+      "nBilden": 686,
+      "nachZ": 0.21,
+      "nachVorsprung": 0.000037,
+      "anteilZukunft": 0.139
+     },
+     {
+      "name": "dTitel Fuenftel 2",
+      "wertBilden": -2.44,
+      "nBilden": 1092,
+      "nachZ": -0.48,
+      "nachVorsprung": -0.000113,
+      "anteilZukunft": 0.194
+     },
+     {
+      "name": "dPpg3 Fuenftel 1",
+      "wertBilden": 2.24,
+      "nBilden": 1226,
+      "nachZ": 1.24,
+      "nachVorsprung": 0.000075,
+      "anteilZukunft": 0.233
+     },
+     {
+      "name": "dOrt Fuenftel 5",
+      "wertBilden": -2.15,
+      "nBilden": 913,
+      "nachZ": -0.45,
+      "nachVorsprung": -0.000038,
+      "anteilZukunft": 0.176
+     },
+     {
+      "name": "dRuhe Fuenftel 1",
+      "wertBilden": 2.06,
+      "nBilden": 1349,
+      "nachZ": -1.13,
+      "nachVorsprung": -0.000364,
+      "anteilZukunft": 0.286
+     },
+     {
+      "name": "saisonFortschritt Fuenftel 1",
+      "wertBilden": 1.96,
+      "nBilden": 1120,
+      "nachZ": 0.55,
+      "nachVorsprung": 0.00002,
+      "anteilZukunft": 0.222
+     }
+    ],
+    "G1": [
+     {
+      "name": "dPpg3 Drittel 1 & dOrt Drittel 3",
+      "wertBilden": 3.37,
+      "nBilden": 244,
+      "nachZ": 1.66,
+      "nachVorsprung": 0.000106,
+      "anteilZukunft": 0.049
+     },
+     {
+      "name": "dPiAlle Drittel 1 & dGa10 Drittel 3",
+      "wertBilden": 3.27,
+      "nBilden": 1058,
+      "nachZ": -0.07,
+      "nachVorsprung": -0.000003,
+      "anteilZukunft": 0.209
+     },
+     {
+      "name": "dPiAlle Drittel 1 & dGf10 Drittel 1",
+      "wertBilden": 3.2,
+      "nBilden": 1165,
+      "nachZ": -1.7,
+      "nachVorsprung": -0.000283,
+      "anteilZukunft": 0.235
+     },
+     {
+      "name": "dPiAlle Drittel 1 & dTitel Drittel 1",
+      "wertBilden": 3.17,
+      "nBilden": 1217,
+      "nachZ": -0.14,
+      "nachVorsprung": -0.000026,
+      "anteilZukunft": 0.225
+     },
+     {
+      "name": "dTitel Drittel 1 & dElo Drittel 1",
+      "wertBilden": 3.1,
+      "nBilden": 1217,
+      "nachZ": 0.16,
+      "nachVorsprung": 0.00003,
+      "anteilZukunft": 0.235
+     },
+     {
+      "name": "dAbstieg Drittel 2 & dDuell Drittel 2",
+      "wertBilden": -3.03,
+      "nBilden": 760,
+      "nachZ": -2.01,
+      "nachVorsprung": -0.000161,
+      "anteilZukunft": 0.114
+     },
+     {
+      "name": "saisonFortschritt Drittel 1 & dFormSchrumpf Drittel 1",
+      "wertBilden": 3,
+      "nBilden": 629,
+      "nachZ": 0.33,
+      "nachVorsprung": 0.000037,
+      "anteilZukunft": 0.134
+     },
+     {
+      "name": "dPiAlle Drittel 1 & dElo Drittel 1",
+      "wertBilden": 2.97,
+      "nBilden": 1672,
+      "nachZ": 0.27,
+      "nachVorsprung": 0.000067,
+      "anteilZukunft": 0.311
+     },
+     {
+      "name": "dGf10 Drittel 1 & dLast7 Drittel 3",
+      "wertBilden": -2.97,
+      "nBilden": 235,
+      "nachZ": -1.98,
+      "nachVorsprung": -0.000341,
+      "anteilZukunft": 0.047
+     },
+     {
+      "name": "dOrt Drittel 3 & saisonFortschritt Drittel 3",
+      "wertBilden": -2.94,
+      "nBilden": 534,
+      "nachZ": 0.7,
+      "nachVorsprung": 0.000033,
+      "anteilZukunft": 0.079
+     }
+    ],
+    "G2": [
+     {
+      "name": "dRuhe <= -0.286",
+      "wertBilden": 4.08,
+      "nBilden": 449,
+      "nachZ": -0.95,
+      "nachVorsprung": -0.000142,
+      "anteilZukunft": 0.104
+     },
+     {
+      "name": "dGf10 <= -0.308 & lnH <= -1.201",
+      "wertBilden": 3.44,
+      "nBilden": 780,
+      "nachZ": -1.38,
+      "nachVorsprung": -0.000493,
+      "anteilZukunft": 0.154
+     },
+     {
+      "name": "dGa10 > 0.769",
+      "wertBilden": 3.29,
+      "nBilden": 292,
+      "nachZ": 0.04,
+      "nachVorsprung": 0.000005,
+      "anteilZukunft": 0.053
+     },
+     {
+      "name": "dPpg3 > 0.833",
+      "wertBilden": -3.13,
+      "nBilden": 326,
+      "nachZ": -1.77,
+      "nachVorsprung": -0.000184,
+      "anteilZukunft": 0.085
+     },
+     {
+      "name": "dPiAlle <= -0.04 & dGa10 <= -0.077",
+      "wertBilden": 2.97,
+      "nBilden": 520,
+      "nachZ": 0.47,
+      "nachVorsprung": 0.000063,
+      "anteilZukunft": 0.087
+     },
+     {
+      "name": "dTitel <= -0.005 & dOrt > 0.375",
+      "wertBilden": -2.94,
+      "nBilden": 373,
+      "nachZ": -1.25,
+      "nachVorsprung": -0.000147,
+      "anteilZukunft": 0.062
+     },
+     {
+      "name": "saisonFortschritt <= 0.567 & dDuell <= 0.125",
+      "wertBilden": -2.79,
+      "nBilden": 1873,
+      "nachZ": -1.52,
+      "nachVorsprung": -0.000134,
+      "anteilZukunft": 0.35
+     },
+     {
+      "name": "dDuell <= 0.375 & dGf10 <= -0.308",
+      "wertBilden": 2.71,
+      "nBilden": 1476,
+      "nachZ": -1.94,
+      "nachVorsprung": -0.000233,
+      "anteilZukunft": 0.282
+     },
+     {
+      "name": "dPiAlle <= -0.08 & dRuhe <= -0.143",
+      "wertBilden": -2.67,
+      "nBilden": 437,
+      "nachZ": -1.11,
+      "nachVorsprung": -0.000138,
+      "anteilZukunft": 0.089
+     },
+     {
+      "name": "dSerieS > -0.1 & lnD > -1.367",
+      "wertBilden": 2.61,
+      "nBilden": 2267,
+      "nachZ": -1.69,
+      "nachVorsprung": -0.000364,
+      "anteilZukunft": 0.318
+     }
+    ]
+   }
+  }
+ ],
+ "gesamt": {
+  "G0": {
+   "hypothesen": 90,
+   "mittelNachZ": 0.023,
+   "ueber1645": 9,
+   "erwartetZufall": 4.5,
+   "ueber2576": 1,
+   "korrelationBildenNach": 0.024,
+   "mittelVorsprung": 0.000006
+  },
+  "G1": {
+   "hypothesen": 90,
+   "mittelNachZ": -0.166,
+   "ueber1645": 8,
+   "erwartetZufall": 4.5,
+   "ueber2576": 1,
+   "korrelationBildenNach": -0.156,
+   "mittelVorsprung": -0.000031
+  },
+  "G2": {
+   "hypothesen": 40,
+   "mittelNachZ": -0.251,
+   "ueber1645": 6,
+   "erwartetZufall": 2,
+   "ueber2576": 0,
+   "korrelationBildenNach": -0.048,
+   "mittelVorsprung": -0.00002
+  }
+ },
+ "lernstrategie": {
+  "festG0": 9,
+  "gleich": 10,
+  "thompson": 7.13,
+  "laeufe": 200
+ }
+}

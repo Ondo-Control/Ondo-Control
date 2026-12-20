@@ -1,0 +1,407 @@
+{
+ "schema": 1,
+ "plan": {
+  "schritt": 500,
+  "blicke": 8,
+  "abbruchAb": 4
+ },
+ "fehlerquote": {
+  "stroeme": 7200,
+  "niveau": 0.05,
+  "festBestaetigt": 351,
+  "festQuote": 0.0488,
+  "sequenziellBestaetigt": 243,
+  "sequenziellQuote": 0.0338
+ },
+ "entscheidungszeit": [
+  {
+   "stichtag": "2017-07-01",
+   "verfahren": "A",
+   "spieleZyklus": 3816,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 3816,
+    "z": 0.12
+   },
+   "sequenziell": {
+    "entscheidung": "offen",
+    "spiele": 3500
+   }
+  },
+  {
+   "stichtag": "2017-07-01",
+   "verfahren": "E",
+   "spieleZyklus": 3816,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 3816,
+    "z": 0.12
+   },
+   "sequenziell": {
+    "entscheidung": "offen",
+    "spiele": 3500
+   }
+  },
+  {
+   "stichtag": "2017-07-01",
+   "verfahren": "F",
+   "spieleZyklus": 3816,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 3816,
+    "z": 0.12
+   },
+   "sequenziell": {
+    "entscheidung": "offen",
+    "spiele": 3500
+   }
+  },
+  {
+   "stichtag": "2018-07-01",
+   "verfahren": "A",
+   "spieleZyklus": 5964,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 5964,
+    "z": 0.39
+   },
+   "sequenziell": {
+    "entscheidung": "verworfen",
+    "spiele": 4000,
+    "blick": 8
+   }
+  },
+  {
+   "stichtag": "2018-07-01",
+   "verfahren": "E",
+   "spieleZyklus": 5964,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 5964,
+    "z": 0.46
+   },
+   "sequenziell": {
+    "entscheidung": "verworfen",
+    "spiele": 4000,
+    "blick": 8
+   }
+  },
+  {
+   "stichtag": "2018-07-01",
+   "verfahren": "F",
+   "spieleZyklus": 5964,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 5964,
+    "z": 0.43
+   },
+   "sequenziell": {
+    "entscheidung": "verworfen",
+    "spiele": 4000,
+    "blick": 8
+   }
+  },
+  {
+   "stichtag": "2019-07-01",
+   "verfahren": "A",
+   "spieleZyklus": 3410,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 3410,
+    "z": 0.82
+   },
+   "sequenziell": {
+    "entscheidung": "offen",
+    "spiele": 3000
+   }
+  },
+  {
+   "stichtag": "2019-07-01",
+   "verfahren": "E",
+   "spieleZyklus": 3410,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 3410,
+    "z": 0.93
+   },
+   "sequenziell": {
+    "entscheidung": "offen",
+    "spiele": 3000
+   }
+  },
+  {
+   "stichtag": "2019-07-01",
+   "verfahren": "F",
+   "spieleZyklus": 3410,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 3410,
+    "z": 1.05
+   },
+   "sequenziell": {
+    "entscheidung": "offen",
+    "spiele": 3000
+   }
+  },
+  {
+   "stichtag": "2020-07-01",
+   "verfahren": "A",
+   "spieleZyklus": 6424,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 6424,
+    "z": 0.17
+   },
+   "sequenziell": {
+    "entscheidung": "verworfen",
+    "spiele": 4000
+   }
+  },
+  {
+   "stichtag": "2020-07-01",
+   "verfahren": "E",
+   "spieleZyklus": 6424,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 6424,
+    "z": 0.09
+   },
+   "sequenziell": {
+    "entscheidung": "verworfen",
+    "spiele": 4000
+   }
+  },
+  {
+   "stichtag": "2020-07-01",
+   "verfahren": "F",
+   "spieleZyklus": 6424,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 6424,
+    "z": 0.18
+   },
+   "sequenziell": {
+    "entscheidung": "verworfen",
+    "spiele": 4000
+   }
+  },
+  {
+   "stichtag": "2021-07-01",
+   "verfahren": "A",
+   "spieleZyklus": 3296,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 3296,
+    "z": 1.99
+   },
+   "sequenziell": {
+    "entscheidung": "offen",
+    "spiele": 3000
+   }
+  },
+  {
+   "stichtag": "2021-07-01",
+   "verfahren": "E",
+   "spieleZyklus": 3296,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 3296,
+    "z": 2.04
+   },
+   "sequenziell": {
+    "entscheidung": "offen",
+    "spiele": 3000
+   }
+  },
+  {
+   "stichtag": "2021-07-01",
+   "verfahren": "F",
+   "spieleZyklus": 3296,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 3296,
+    "z": 2.24
+   },
+   "sequenziell": {
+    "entscheidung": "offen",
+    "spiele": 3000
+   }
+  },
+  {
+   "stichtag": "2022-07-01",
+   "verfahren": "A",
+   "spieleZyklus": 3296,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 3296,
+    "z": 0.57
+   },
+   "sequenziell": {
+    "entscheidung": "verworfen",
+    "spiele": 2000,
+    "blick": 4
+   }
+  },
+  {
+   "stichtag": "2022-07-01",
+   "verfahren": "E",
+   "spieleZyklus": 3296,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 3296,
+    "z": 0.59
+   },
+   "sequenziell": {
+    "entscheidung": "verworfen",
+    "spiele": 2000,
+    "blick": 4
+   }
+  },
+  {
+   "stichtag": "2022-07-01",
+   "verfahren": "F",
+   "spieleZyklus": 3296,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 3296,
+    "z": 0.7
+   },
+   "sequenziell": {
+    "entscheidung": "verworfen",
+    "spiele": 2000,
+    "blick": 4
+   }
+  },
+  {
+   "stichtag": "2023-07-01",
+   "verfahren": "A",
+   "spieleZyklus": 3222,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 3222,
+    "z": 2.95
+   },
+   "sequenziell": {
+    "entscheidung": "offen",
+    "spiele": 3000
+   }
+  },
+  {
+   "stichtag": "2023-07-01",
+   "verfahren": "E",
+   "spieleZyklus": 3222,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 3222,
+    "z": 2.17
+   },
+   "sequenziell": {
+    "entscheidung": "offen",
+    "spiele": 3000
+   }
+  },
+  {
+   "stichtag": "2023-07-01",
+   "verfahren": "F",
+   "spieleZyklus": 3222,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 3222,
+    "z": 2.64
+   },
+   "sequenziell": {
+    "entscheidung": "offen",
+    "spiele": 3000
+   }
+  },
+  {
+   "stichtag": "2024-07-01",
+   "verfahren": "A",
+   "spieleZyklus": 5462,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 5462,
+    "z": 2.5
+   },
+   "sequenziell": {
+    "entscheidung": "verworfen",
+    "spiele": 4000
+   }
+  },
+  {
+   "stichtag": "2024-07-01",
+   "verfahren": "E",
+   "spieleZyklus": 5462,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 5462,
+    "z": 2.52
+   },
+   "sequenziell": {
+    "entscheidung": "verworfen",
+    "spiele": 4000
+   }
+  },
+  {
+   "stichtag": "2024-07-01",
+   "verfahren": "F",
+   "spieleZyklus": 5462,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 5462,
+    "z": 2.55
+   },
+   "sequenziell": {
+    "entscheidung": "verworfen",
+    "spiele": 4000
+   }
+  },
+  {
+   "stichtag": "2025-07-01",
+   "verfahren": "A",
+   "spieleZyklus": 2741,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 2741,
+    "z": 0.82
+   },
+   "sequenziell": {
+    "entscheidung": "offen",
+    "spiele": 2500
+   }
+  },
+  {
+   "stichtag": "2025-07-01",
+   "verfahren": "E",
+   "spieleZyklus": 2741,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 2741,
+    "z": 0.86
+   },
+   "sequenziell": {
+    "entscheidung": "offen",
+    "spiele": 2500
+   }
+  },
+  {
+   "stichtag": "2025-07-01",
+   "verfahren": "F",
+   "spieleZyklus": 2741,
+   "fest": {
+    "entscheidung": "verworfen",
+    "spiele": 2741,
+    "z": 0.94
+   },
+   "sequenziell": {
+    "entscheidung": "offen",
+    "spiele": 2500
+   }
+  }
+ ],
+ "mindesteffekt": {
+  "streuungJeSpiel": 0.059,
+  "bei4000": 0.00371,
+  "bei37631": 0.0012
+ }
+}

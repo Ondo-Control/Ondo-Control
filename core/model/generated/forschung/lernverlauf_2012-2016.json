@@ -1,0 +1,516 @@
+{
+ "schema": 1,
+ "zyklen": [
+  {
+   "stichtag": "2012-07-01",
+   "bis": "2013-07-01",
+   "spieleBekannt": 4684,
+   "spieleZukunft": 3490,
+   "grundmodell": {
+    "kandidat": "K6",
+    "logLossVorjahr": 1.03479,
+    "spiele": 2342,
+    "regel": "kleinster Log-Loss 1X2 im Jahr vor dem Stichtag, nur Spiele davor"
+   },
+   "huerdeWahl": 3.65,
+   "pruefbuchVersuche": 1,
+   "verlust": {
+    "roh": 1.0461,
+    "kalibriert": 1.0456,
+    "alt": 1.0456,
+    "neu": 1.0456,
+    "neuOhneErkenntnisse": 1.0456
+   },
+   "kalibrierung": {
+    "roh": {
+     "brier": 0.6295,
+     "ece": 0.0094
+    },
+    "kalibriert": {
+     "brier": 0.6292,
+     "ece": 0.0074
+    },
+    "alt": {
+     "brier": 0.6292,
+     "ece": 0.0074
+    },
+    "neu": {
+     "brier": 0.6292,
+     "ece": 0.0074
+    },
+    "neuOhneErkenntnisse": {
+     "brier": 0.6292,
+     "ece": 0.0074
+    }
+   },
+   "gewaehlt": {
+    "alt": [],
+    "neu": [],
+    "champion": "ohne Champion-Regel (weniger als zwei Jahresfolgen)",
+    "erkenntnisseAngewandt": []
+   },
+   "vergleiche": {
+    "neuGegenRoh": {
+     "vorsprung": 0.00046,
+     "standardfehler": 0.00022,
+     "z": 2.08
+    },
+    "neuGegenKalibriert": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "neuGegenAlt": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "altGegenKalibriert": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "kalibriertGegenRoh": {
+     "vorsprung": 0.00046,
+     "standardfehler": 0.00022,
+     "z": 2.08
+    },
+    "erkenntnisseBeitrag": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    }
+   },
+   "wirkungErkenntnisse": [],
+   "rechenzeitSekunden": 12
+  },
+  {
+   "stichtag": "2013-07-01",
+   "bis": "2014-07-01",
+   "spieleBekannt": 8174,
+   "spieleZukunft": 4332,
+   "grundmodell": {
+    "kandidat": "K6",
+    "logLossVorjahr": 1.04486,
+    "spiele": 3490,
+    "regel": "kleinster Log-Loss 1X2 im Jahr vor dem Stichtag, nur Spiele davor"
+   },
+   "huerdeWahl": 3.92,
+   "pruefbuchVersuche": 2,
+   "verlust": {
+    "roh": 1.0329,
+    "kalibriert": 1.0331,
+    "alt": 1.0331,
+    "neu": 1.0331,
+    "neuOhneErkenntnisse": 1.0331
+   },
+   "kalibrierung": {
+    "roh": {
+     "brier": 0.6199,
+     "ece": 0.0128
+    },
+    "kalibriert": {
+     "brier": 0.6202,
+     "ece": 0.0089
+    },
+    "alt": {
+     "brier": 0.6202,
+     "ece": 0.0089
+    },
+    "neu": {
+     "brier": 0.6202,
+     "ece": 0.0089
+    },
+    "neuOhneErkenntnisse": {
+     "brier": 0.6202,
+     "ece": 0.0089
+    }
+   },
+   "gewaehlt": {
+    "alt": [],
+    "neu": [],
+    "champion": "erstes",
+    "erkenntnisseAngewandt": []
+   },
+   "vergleiche": {
+    "neuGegenRoh": {
+     "vorsprung": -0.00024,
+     "standardfehler": 0.00066,
+     "z": -0.37
+    },
+    "neuGegenKalibriert": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "neuGegenAlt": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "altGegenKalibriert": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "kalibriertGegenRoh": {
+     "vorsprung": -0.00024,
+     "standardfehler": 0.00066,
+     "z": -0.37
+    },
+    "erkenntnisseBeitrag": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    }
+   },
+   "wirkungErkenntnisse": [],
+   "rechenzeitSekunden": 3
+  },
+  {
+   "stichtag": "2014-07-01",
+   "bis": "2015-07-01",
+   "spieleBekannt": 12506,
+   "spieleZukunft": 5472,
+   "grundmodell": {
+    "kandidat": "K5",
+    "logLossVorjahr": 1.03267,
+    "spiele": 4332,
+    "regel": "kleinster Log-Loss 1X2 im Jahr vor dem Stichtag, nur Spiele davor"
+   },
+   "huerdeWahl": 4.09,
+   "pruefbuchVersuche": 3,
+   "verlust": {
+    "roh": 1.0351,
+    "kalibriert": 1.0346,
+    "alt": 1.0346,
+    "neu": 1.0346,
+    "neuOhneErkenntnisse": 1.0346
+   },
+   "kalibrierung": {
+    "roh": {
+     "brier": 0.6222,
+     "ece": 0.0077
+    },
+    "kalibriert": {
+     "brier": 0.6218,
+     "ece": 0.0067
+    },
+    "alt": {
+     "brier": 0.6218,
+     "ece": 0.0067
+    },
+    "neu": {
+     "brier": 0.6218,
+     "ece": 0.0067
+    },
+    "neuOhneErkenntnisse": {
+     "brier": 0.6218,
+     "ece": 0.0067
+    }
+   },
+   "gewaehlt": {
+    "alt": [],
+    "neu": [],
+    "champion": "bleibt",
+    "erkenntnisseAngewandt": []
+   },
+   "vergleiche": {
+    "neuGegenRoh": {
+     "vorsprung": 0.0005,
+     "standardfehler": 0.00027,
+     "z": 1.85
+    },
+    "neuGegenKalibriert": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "neuGegenAlt": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "altGegenKalibriert": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "kalibriertGegenRoh": {
+     "vorsprung": 0.0005,
+     "standardfehler": 0.00027,
+     "z": 1.85
+    },
+    "erkenntnisseBeitrag": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    }
+   },
+   "wirkungErkenntnisse": [],
+   "rechenzeitSekunden": 21
+  },
+  {
+   "stichtag": "2015-07-01",
+   "bis": "2016-07-01",
+   "spieleBekannt": 17978,
+   "spieleZukunft": 5472,
+   "grundmodell": {
+    "kandidat": "K5",
+    "logLossVorjahr": 1.0352,
+    "spiele": 5472,
+    "regel": "kleinster Log-Loss 1X2 im Jahr vor dem Stichtag, nur Spiele davor"
+   },
+   "huerdeWahl": 4.21,
+   "pruefbuchVersuche": 4,
+   "verlust": {
+    "roh": 1.0418,
+    "kalibriert": 1.0415,
+    "alt": 1.0415,
+    "neu": 1.0415,
+    "neuOhneErkenntnisse": 1.0415
+   },
+   "kalibrierung": {
+    "roh": {
+     "brier": 0.6272,
+     "ece": 0.0126
+    },
+    "kalibriert": {
+     "brier": 0.627,
+     "ece": 0.0094
+    },
+    "alt": {
+     "brier": 0.627,
+     "ece": 0.0094
+    },
+    "neu": {
+     "brier": 0.627,
+     "ece": 0.0094
+    },
+    "neuOhneErkenntnisse": {
+     "brier": 0.627,
+     "ece": 0.0094
+    }
+   },
+   "gewaehlt": {
+    "alt": [],
+    "neu": [],
+    "champion": "bleibt",
+    "erkenntnisseAngewandt": []
+   },
+   "vergleiche": {
+    "neuGegenRoh": {
+     "vorsprung": 0.00036,
+     "standardfehler": 0.00031,
+     "z": 1.16
+    },
+    "neuGegenKalibriert": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "neuGegenAlt": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "altGegenKalibriert": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "kalibriertGegenRoh": {
+     "vorsprung": 0.00036,
+     "standardfehler": 0.00031,
+     "z": 1.16
+    },
+    "erkenntnisseBeitrag": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    }
+   },
+   "wirkungErkenntnisse": [],
+   "rechenzeitSekunden": 8
+  },
+  {
+   "stichtag": "2016-07-01",
+   "bis": "2017-07-01",
+   "spieleBekannt": 23450,
+   "spieleZukunft": 3816,
+   "grundmodell": {
+    "kandidat": "K6",
+    "logLossVorjahr": 1.04044,
+    "spiele": 5472,
+    "regel": "kleinster Log-Loss 1X2 im Jahr vor dem Stichtag, nur Spiele davor"
+   },
+   "huerdeWahl": 4.3,
+   "pruefbuchVersuche": 5,
+   "verlust": {
+    "roh": 1.0114,
+    "kalibriert": 1.0119,
+    "alt": 1.0119,
+    "neu": 1.0119,
+    "neuOhneErkenntnisse": 1.0119
+   },
+   "kalibrierung": {
+    "roh": {
+     "brier": 0.606,
+     "ece": 0.0082
+    },
+    "kalibriert": {
+     "brier": 0.6063,
+     "ece": 0.0124
+    },
+    "alt": {
+     "brier": 0.6063,
+     "ece": 0.0124
+    },
+    "neu": {
+     "brier": 0.6063,
+     "ece": 0.0124
+    },
+    "neuOhneErkenntnisse": {
+     "brier": 0.6063,
+     "ece": 0.0124
+    }
+   },
+   "gewaehlt": {
+    "alt": [],
+    "neu": [],
+    "champion": "bleibt",
+    "erkenntnisseAngewandt": []
+   },
+   "vergleiche": {
+    "neuGegenRoh": {
+     "vorsprung": -0.0005,
+     "standardfehler": 0.00052,
+     "z": -0.96
+    },
+    "neuGegenKalibriert": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "neuGegenAlt": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "altGegenKalibriert": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    },
+    "kalibriertGegenRoh": {
+     "vorsprung": -0.0005,
+     "standardfehler": 0.00052,
+     "z": -0.96
+    },
+    "erkenntnisseBeitrag": {
+     "vorsprung": 0,
+     "standardfehler": 0,
+     "z": 0
+    }
+   },
+   "wirkungErkenntnisse": [],
+   "rechenzeitSekunden": 22
+  }
+ ],
+ "gesamt": {
+  "zyklen": 5,
+  "spiele": 22582,
+  "neuGegenRoh": {
+   "vorsprung": 0.00015,
+   "standardfehler": 0.00019,
+   "z": 0.8,
+   "spiele": 22582
+  },
+  "neuGegenKalibriert": {
+   "vorsprung": 0,
+   "standardfehler": 0,
+   "z": 0,
+   "spiele": 22582
+  },
+  "neuGegenAlt": {
+   "vorsprung": 0,
+   "standardfehler": 0,
+   "z": 0,
+   "spiele": 22582
+  },
+  "altGegenKalibriert": {
+   "vorsprung": 0,
+   "standardfehler": 0,
+   "z": 0,
+   "spiele": 22582
+  },
+  "kalibriertGegenRoh": {
+   "vorsprung": 0.00015,
+   "standardfehler": 0.00019,
+   "z": 0.8,
+   "spiele": 22582
+  },
+  "erkenntnisseBeitrag": {
+   "vorsprung": 0,
+   "standardfehler": 0,
+   "z": 0,
+   "spiele": 22582
+  },
+  "steigungVorsprungJeZyklus": 0,
+  "rechenzeitSekunden": 66
+ },
+ "hypothesen": {
+  "gebildet": 0,
+  "geprueft": 0,
+  "besteht": 0,
+  "bestaetigungen": 0,
+  "bestaetigtAnFolgemonaten": 0,
+  "beobachtungenAbgelehnter": 0,
+  "davonNominalUeber1645": 0,
+  "davonUeberBonferroni": 0,
+  "bonferroniHuerde": null,
+  "registerEintraege": 0
+ },
+ "erkenntnisse": [],
+ "quellensuche": [
+  {
+   "stichtag": "2012-07-01"
+  },
+  {
+   "stichtag": "2013-07-01"
+  },
+  {
+   "stichtag": "2014-07-01"
+  },
+  {
+   "stichtag": "2015-07-01"
+  },
+  {
+   "stichtag": "2016-07-01"
+  }
+ ],
+ "pruefbuchSimulation": {
+  "versuche": 5,
+  "verbraucht": 0.0416667,
+  "huerden": [
+   "merkmalswahl 2012-07-01: 3.65",
+   "merkmalswahl 2013-07-01: 3.92",
+   "merkmalswahl 2014-07-01: 4.09",
+   "merkmalswahl 2015-07-01: 4.21",
+   "merkmalswahl 2016-07-01: 4.3"
+  ]
+ },
+ "zwischenspeicher": {
+  "treffer": 156,
+  "gerechnet": 147
+ },
+ "fortgesetztZyklen": 0,
+ "abgebrochen": null,
+ "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+ "codestand": "2ca0ba57",
+ "datenstand": "64897-bdd07d9b",
+ "rechenzeitDieserLauf": 66,
+ "stichtagEndtest": "2026-08-01",
+ "hinweis": "Gerechnet nur auf freien Spielen vor dem Endtest-Stichtag; die versiegelten Spiele sind nicht beteiligt. Keine Buchmacherquoten (fuer die Vergangenheit keine erlaubte Quelle).",
+ "text": "5 Zyklen, 22582 Spiele, jeweils zwoelf Monate nach dem Stichtag des Zyklus getippt, ohne sie zu kennen. Zahlen sind Verlust je Spiel (kleiner ist besser); Vorsprung positiv = der zweite Stand ist besser. Neuer Core gegen das rohe alte Modell: +0.00015 (Standardfehler 0.00019, z 0.8). Neuer Core gegen dasselbe Modell nur kalibriert: +0 (Standardfehler 0, z 0). Neue Regel gegen alte Regel: +0 (Standardfehler 0, z 0). Hypothesen aus eigenen Fehlern: 0 gebildet, 0 bestanden die Pruefung ueber drei Zeitfenster, 0 davon an den Folgemonaten bestaetigt (mit Mehrfachtest-Korrektur) und gespeichert. Historische Datensuche: keine Quelle aus dem Archiv aufgenommen. Gespeicherte Erkenntnisse: 0 aktiv, 0 verworfen. Beitrag der Erkenntnisse: +0 (Standardfehler 0, z 0)."
+}
