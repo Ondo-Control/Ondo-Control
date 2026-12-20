@@ -75,11 +75,16 @@ if(require.main===module){
   var par=lies(path.join(hier,'generated','modell.json')).parameter, lg=lies(path.join(hier,'generated','lagen.json'));
   var bestand=L.bestandLaden(path.join(hier,'..','data','generated'), aliases), zeilen=require('./quellenarchiv.js').ohneNichtVorab(FM.faelleBauen(bestand, par, null), require('./lagen.js').MERKMALE);   /* keine Lage-Schnitte ueber Spalten, die vor dem Spiel unbekannt sind */
   var pruefen=zeilen.filter(function(z){ return z.r.rolle==='pruefen' && !z.r.zusatz && z.r.datum<vers.stichtag; });
+  /* Auftrag 2 (20.12.2026): dazu die freigegebenen neuen Spiele in ganzen Bloecken (lernfreigabe.freiBlock). Gerechnet wird mit dem Lernstand der Wahl
+     (gelernt nur vor dem Stichtag) - fuer die neuen Spiele ist das eine echte Vorhersage. Versiegelte Spiele bleiben draussen. */
+  var LFf=require('./lernfreigabe.js'), pa=path.join(hier,'generated','prognose_archiv.json'), blkF=LFf.pruefen(vers).gueltig?LFf.freiBlock(zeilen, vers, LFf.archivIndex(fs.existsSync(pa)?lies(pa):null), require('./bestaetigung.js').SCHRITT):{ zeilen:[], n:0, bis:null };
+  pruefen=pruefen.concat(blkF.zeilen);
   var alle=lg.mengen.filter(function(m){ return m.menge==='alle'; })[0];
   var e=analysieren(pruefen, alle.lernstand);
+  e.freigegebeneSpiele=blkF.n; e.freigegebenBis=blkF.bis;
   e.modell='Menge alle, Lernstand '+alle.lernstand.pruefsumme+' (Gruppen: '+(alle.gewaehlt.join(',')||'keine; nur Kalibrierung des alten Modells')+')';
   fs.writeFileSync(path.join(hier,'generated','luecken.json'), JSON.stringify(e,null,1)+'\n');
-  console.log('Fehleranalyse: '+e.spielePruef+' Pruefspiele, '+e.geprueft+' Schnitte x Ergebnis geprueft, Huerde z='+e.huerdeZweiseitig+', bestaetigte Funde: '+e.funde.length);
+  console.log('Fehleranalyse: '+e.spielePruef+' Pruefspiele (davon freigegebene neue Spiele '+e.freigegebeneSpiele+(e.freigegebenBis?' bis '+e.freigegebenBis:'')+'), '+e.geprueft+' Schnitte x Ergebnis geprueft, Huerde z='+e.huerdeZweiseitig+', bestaetigte Funde: '+e.funde.length);
   e.funde.forEach(function(f){ console.log('  FUND '+f.schnitt+' | '+f.ergebnis+' | '+f.abweichungProzentpunkte+' Prozentpunkte | z='+f.z+' (A '+f.zHaelfteA+', B '+f.zHaelfteB+') | n='+f.n+' | Kandidat: '+f.kandidaten); });
   e.auffaelligsteNichtBestaetigt.slice(0,5).forEach(function(f){ console.log('  (nicht bestaetigt) '+f.schnitt+' | '+f.ergebnis+' | '+f.abweichungProzentpunkte+' pp | z='+f.z+' (A '+f.zHaelfteA+', B '+f.zHaelfteB+')'); });
 }

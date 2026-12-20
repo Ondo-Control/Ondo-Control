@@ -15,7 +15,8 @@ function rund(x){ return Math.round(x*1e5)/1e5; }
 /* zeilen: alle Spielzeilen; gewaehlt: { menge:[gruppen] }; opt: Trainingsparameter */
 /* freigabe (Ondo F4, 20.12.2026): { vers, idx } = versiegelt.json und Index des Prognose-Archivs. Dann lernt die Produktion zusaetzlich mit Spielen ab der
    Lernfreigabe, deren Vorhersage vorab archiviert und deren Ergebnis eingetragen ist (lernfreigabe.js). Der versiegelte Block bleibt immer draussen.
-   Die Merkmalsgruppen bleiben die der letzten Wahl (keine neue Wahl, kein neuer Pruefbuch-Versuch); nur die Gewichte lernen nach. */
+   Die Merkmalsgruppen bleiben die der letzten Wahl (keine neue Wahl, kein neuer Pruefbuch-Versuch); nur die Gewichte lernen nach.
+   Auftrag 1.1 (20.12.2026): Die Gewichte entstehen zweistufig (LL.zweistufig) auf ALLEN Spielen der Menge, auch den neuesten. */
 function produktion(zeilen, lagen, heute, opt, stichtag, erkenntnisse, freigabe){
   stichtag=stichtag||lagen.stichtag;
   /* Uebernommene Erkenntnisse (erkenntnisse.json, echtes Pruefbuch) gehen in BEIDE Modelle (alle, mitAufstellung), unabhaengig von der normalen Merkmalswahl:
@@ -38,15 +39,17 @@ function produktion(zeilen, lagen, heute, opt, stichtag, erkenntnisse, freigabe)
     var mitE=!!defs.length, qNeu=qGruppen.filter(function(g){ return m.gewaehlt.indexOf(g)<0; }), gr=m.gewaehlt.concat(qNeu).concat(defs.map(function(d){ return d.name; })), menge=m.menge==='mitAufstellung'?alle.filter(function(z){ return z.mitAufst; }):alle;
     if(!menge.length) return;
     var tr=Object.assign({}, opt||LL.TRAINING_PRODUKTION, mitE?{ merkmale:ERK.merkmale(LA.MERKMALE, defs) }:{});
-    var sp=LL.teile(menge), mod=LA.trainieren(sp.training, sp.stopp, gr, tr);
-    var ohne=gr.length?LA.trainieren(sp.training, sp.stopp, [], tr):mod, wirk=wirkung(mod, ohne, gr);
+    /* Auftrag 1.1: Rundenzahl auf getrennten Daten bestimmen (modW), Gewichte dann mit dieser Rundenzahl auf ALLEN Spielen der Menge (mod) -
+       so tragen die neu freigegebenen Spiele zu den Gewichten bei. Wirkungsvergleich (mit/ohne Gruppe) bleibt auf der getrennten Stufe. */
+    var zs=LL.zweistufig(menge, gr, tr), sp=zs.teilung, modW=zs.wahl, mod=zs.modell;
+    var ohne=gr.length?LA.trainieren(sp.training, sp.stopp, [], tr):modW, wirk=wirkung(modW, ohne, gr);
     /* Nachweis je uebernommener Erkenntnis: steht im Modell, Gewicht, Stoppblock ohne sie */
     var nachweis=akt.filter(function(e){ return (e.art||'lage')!=='quelle' || qGruppen.indexOf(e.gruppe)>=0; }).map(function(e){
       var istQ=e.art==='quelle', spalten=istQ?LA.namenVon([e.gruppe], tr.merkmale):[e.def.name], idx=spalten.map(function(n){ return mod.namen.indexOf(n); }).filter(function(i){ return i>=0; });
       var gw=0; idx.forEach(function(i){ mod.gewichte.forEach(function(r){ gw=Math.max(gw, Math.abs(r[i])); }); });
       var weg=istQ?(qNeu.indexOf(e.gruppe)>=0?[e.gruppe]:[]):[e.def.name], ohneE=weg.length?LA.trainieren(sp.training, sp.stopp, gr.filter(function(g){ return weg.indexOf(g)<0; }), tr):null;
       return { erkenntnis:e.def.id, art:istQ?'quelle':'lage', imModell:idx.length>0, spalten:idx.length, groesstesGewicht:rund(gw), wirksam:idx.length>0 && gw>1e-4,
-               stoppOhne:ohneE?rund(ohneE.verlustPruefen):null, stoppMit:rund(mod.verlustPruefen), vorsprungStopp:ohneE?rund(ohneE.verlustPruefen-mod.verlustPruefen):null,
+               stoppOhne:ohneE?rund(ohneE.verlustPruefen):null, stoppMit:rund(modW.verlustPruefen), vorsprungStopp:ohneE?rund(ohneE.verlustPruefen-modW.verlustPruefen):null,
                hinweis:istQ&&!qNeu.length&&m.gewaehlt.indexOf(e.gruppe)>=0?'Gruppe war schon durch die normale Merkmalswahl gewaehlt':null };
     });
     var nlm=null;
@@ -55,7 +58,10 @@ function produktion(zeilen, lagen, heute, opt, stichtag, erkenntnisse, freigabe)
       nlm={ namen:nl.namen, standardisierung:nl.standardisierung, netz:nl.netz, runde:nl.runde, pruefsumme:NL.pruefsumme(nl.netz) };
     }
     var letzt=menge.reduce(function(m2,z){ return z.r.datum>m2?z.r.datum:m2; }, '');
-    ergebnis.push({ nichtlinear:nlm, menge:m.menge, gruppen:gr, trainingsspiele:menge.length, freigegebeneSpiele:menge.filter(function(z){ return z.r.datum>=stichtag; }).length, bis:letzt, stichtag:stichtag,
+    ergebnis.push({ nichtlinear:nlm, menge:m.menge, gruppen:gr, trainingsspiele:menge.length, gewichtsspiele:mod.rundenwahl.gewichtsspiele, rundenwahl:mod.rundenwahl, freigegebeneSpiele:menge.filter(function(z){ return z.r.datum>=stichtag; }).length,
+      /* Auftrag 1.2: Belege je Spiel fuer die Selbstpruefung - jede benutzte Spiel-ID ab dem Stichtag mit Archivschluessel, dazu Zahl und letztes Datum der Spiele davor */
+      freigegebene:menge.filter(function(z){ return z.r.datum>=stichtag; }).map(function(z){ return [z.r.id, LF.archivSchluessel(z.r)]; }),
+      vorStichtagSpiele:menge.filter(function(z){ return z.r.datum<stichtag; }).length, vorStichtagBis:menge.reduce(function(m2,z){ return z.r.datum<stichtag && z.r.datum>m2?z.r.datum:m2; }, ''), bis:letzt, stichtag:stichtag,
       pruefsumme:mod.pruefsumme, runde:mod.runde, wirkung:wirk,
       erkenntnisse:defs, quellenAusErkenntnissen:qNeu, uebernahmeNachweis:nachweis, merkmalsgewinn:wirk.gewinn, hinweis:!gr.length?'Keine Gruppe gewaehlt: nur Kalibrierung, KEIN Merkmalsgewinn':(wirk.gewinn?'Gruppen gewaehlt und im Modell wirksam (Stoppblock besser als ohne Gruppe; kein unabhaengiger Nachweis)':'Gruppen gewaehlt, im trainierten Modell aber OHNE nachweisbare Wirkung: KEIN Merkmalsgewinn'),
       namen:mod.namen, gewichte:mod.gewichte.map(function(r){ return r.map(rund); }), standardisierung:mod.standardisierung });

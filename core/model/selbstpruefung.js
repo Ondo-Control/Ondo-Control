@@ -10,7 +10,7 @@ var G=path.join(__dirname,'generated');
 function lies(n){ var f=path.join(G,n); return fs.existsSync(f)?JSON.parse(fs.readFileSync(f,'utf8')):null; }
 function pruefen(d){
   var LA=require('./lagen.js'), S=require('./sprache.js'), SD=require('./sprechen_daten.js'), PB=require('./pruefbuch.js'), ERK=require('./erkenntnisse.js');
-  var vers=JSON.parse(fs.readFileSync(path.join(__dirname,'versiegelt.json'),'utf8')), out=[];
+  var vers=d.vers||JSON.parse(fs.readFileSync(path.join(__dirname,'versiegelt.json'),'utf8')), out=[];   /* d.vers nur fuer Simulationen mit eigenem Stichtag (t121) */
   function p(gruppe, frage, ok, beleg){ out.push({ gruppe:gruppe, frage:frage, ok:!!ok, beleg:beleg }); }
   var lg=d.lagen, pr=d.produktion, pg=d.prognose, erk=d.erkenntnisse, pb=d.pruefbuch, lv=d.lernverlauf;
   /* 1. Eingebunden */
@@ -46,7 +46,26 @@ function pruefen(d){
     }
   }
   /* 2. Versiegelung */
-  if(pr) (pr.mengen||[]).forEach(function(m){ p('versiegelung', 'Produktion '+m.menge+' trainiert nur vor dem Stichtag '+vers.stichtag, m.bis && m.bis<vers.stichtag && m.stichtag===vers.stichtag, 'letztes Spiel '+m.bis+', '+m.trainingsspiele+' Spiele'); });
+  /* Auftrag 1.2 (20.12.2026): Nach der Lernfreigabe (E2) darf die Produktion Spiele ab lernfreigabe.ab benutzen, aber nur vorab archivierte und ausgewertete.
+     Geprueft wird jede benutzte Spiel-ID einzeln gegen versiegelt.json und das Prognose-Archiv - nicht nur ein zusammengefasstes Datum.
+     Eine Produktionsdatei ohne Einzelbelege (alter Ablauf) gilt nur, wenn sie kein einziges Spiel ab dem Stichtag enthaelt. */
+  if(pr){
+    var LFm=require('./lernfreigabe.js'), idxA=LFm.archivIndex(d.archiv||null);
+    (pr.mengen||[]).forEach(function(m){
+      if(!m.freigegebene){ p('versiegelung', 'Produktion '+m.menge+' trainiert nur vor dem Stichtag '+vers.stichtag+' (Datei ohne Einzelbelege)', m.bis && m.bis<vers.stichtag && m.stichtag===vers.stichtag, 'letztes Spiel '+m.bis+', '+m.trainingsspiele+' Spiele'); return; }
+      p('versiegelung', 'Produktion '+m.menge+': Spiele vor dem Stichtag enden vor '+vers.stichtag, m.stichtag===vers.stichtag && (!m.vorStichtagSpiele || (m.vorStichtagBis && m.vorStichtagBis<vers.stichtag)), 'letztes Spiel davor '+m.vorStichtagBis+', '+m.vorStichtagSpiele+' Spiele');
+      var gesehen={}, doppelt=[], schlecht=[];
+      m.freigegebene.forEach(function(f){
+        var id=f[0], t=String(f[1]).split('|'), r={ id:id, liga:t[0], datum:t[1], heimKey:t[2], gastKey:t[3] }, idTag=(String(id).match(/(\d{8})/)||[])[1];
+        if(gesehen[id]) doppelt.push(id); gesehen[id]=1;
+        var grund=LFm.zustand(r, vers, idxA)!=='frei'?LFm.zustand(r, vers, idxA):(idTag && idTag!==r.datum.replace(/-/g,'')?'Spiel-ID passt nicht zum Datum':null);
+        if(grund) schlecht.push(id+' ('+r.datum+': '+grund+')');
+      });
+      p('versiegelung', 'Produktion '+m.menge+': jede Spiel-ID ab dem Stichtag ist freigegeben (vorab archiviert, ausgewertet, nicht versiegelt)', schlecht.length===0 && doppelt.length===0 && m.freigegebene.length===m.freigegebeneSpiele && m.trainingsspiele===m.vorStichtagSpiele+m.freigegebene.length,
+        m.freigegebene.length+' Spiel-IDs einzeln geprueft'+(schlecht.length?'; nicht frei: '+schlecht.slice(0,5).join(', ')+(schlecht.length>5?' ...':''):'')+(doppelt.length?'; doppelt: '+doppelt.slice(0,5).join(', '):''));
+      p('eingebunden', 'Produktion '+m.menge+': alle Lernspiele tragen zu den Gewichten bei (zweistufiges Training)', m.gewichtsspiele===m.trainingsspiele && !!m.rundenwahl, m.gewichtsspiele?('Gewichte auf '+m.gewichtsspiele+' von '+m.trainingsspiele+' Spielen, Rundenzahl '+(m.rundenwahl&&m.rundenwahl.runde)+' aus getrennten Daten'):'keine Angabe (alter Ablauf: Gewichte nur auf 85 %)');
+    });
+  }
   /* 3. Wirkt in der realen Prognose */
   if(pr && pg){
     var pa2=(pr.mengen||[]).filter(function(m){ return m.menge==='alle'; })[0], L0=LA.startLernstand(), mitX=(pg.spiele||[]).filter(function(s){ return s.prognose && s.x; });
@@ -94,6 +113,17 @@ function pruefen(d){
     if(wp && pb) p('statistik', 'Grundmodell: Wahl steht im Pruefbuch (auswahlen)', (pb.auswahlen||[]).some(function(x){ return x.fingerabdruck===wp.fingerabdruck; }), wp.fingerabdruck);
     if(wp && d.modell) p('statistik', 'Grundmodell: modell.json rechnet mit der gewaehlten Einstellung', d.modell.kandidat===wp.gewaehlt, 'modell.json '+d.modell.kandidat);
   }
+  /* Auftrag 1.4: Quellenkreislauf - jede bestaetigte Quelle hat einen Bestaetigungsversuch im Pruefbuch und enthaelt alle gelernten Erkenntnisse;
+     jeder vorab archivierte Wert ist vor dem Spieltag erstellt */
+  var qm=((d.aufgenommen&&d.aufgenommen.modelle)||[]).filter(function(m){ return /zenodo\.org|github\.com/.test(String(m.quelle)); });
+  qm.filter(function(m){ return m.status==='bestaetigt'; }).forEach(function(m){
+    var nr=m.bestaetigung&&m.bestaetigung.pruefbuchVersuch, id='quelle:'+m.quelle+'|'+m.datei;
+    p('statistik', 'Bestaetigte Quelle '+m.datei+' ist im Pruefbuch bestaetigt', !!pb && pb.versuche.some(function(x){ return x.nr===nr && x.art==='bestaetigung' && (x.ergebnis.blicke||[]).some(function(b){ return b.id===id && b.entscheidung==='bestaetigt'; }); }), 'Versuch '+nr);
+    var namenE=((erk&&erk.aktiv)||[]).filter(function(e){ return (e.art||'lage')!=='quelle' && e.def && e.herkunft!=='tageslauf' && !(e.uebernahme && e.uebernahme.uebernommen===false); }).map(function(e){ return e.def.name; });
+    p('eingebunden', 'Bestaetigte Quelle '+m.datei+' enthaelt alle gelernten Erkenntnisse (ueberschreibt keine)', !!m.modell && namenE.every(function(n){ return m.modell.namen.indexOf(n)>=0; }), namenE.join(',')||'keine Erkenntnis');
+  });
+  if(d.quellenArchiv){ var falsch=0, n=0; Object.keys(d.quellenArchiv.quellen||{}).forEach(function(k){ var w=d.quellenArchiv.quellen[k].werte||{}; Object.keys(w).forEach(function(s){ n++; if(!(w[s].erstelltAm<s.split('|')[0])) falsch++; }); });
+    p('versiegelung', 'Vorab archivierte Quellenwerte sind alle vor dem Spieltag erstellt', falsch===0, n+' Werte, '+falsch+' nicht vorab'); }
   /* 5. Berichte belegt */
   if(pr){
     var dd2=SD.bauen({ lagen:d.lagenBericht, produktion:pr, lernverlauf:lv }), ant=S.frageStellen('bist du besser geworden', dd2).text;
@@ -108,7 +138,7 @@ function pruefen(d){
 }
 module.exports={ pruefen:pruefen };
 if(require.main===module){
-  var d={ lagen:lies('lagen.json'), produktion:lies('lagen_produktion.json'), prognose:lies('prognose.json'), erkenntnisse:lies('erkenntnisse.json'), pruefbuch:lies('pruefbuch.json'), herausforderer:lies('herausforderer.json'), lernverlauf:lies('lernverlauf.json'), lagenBericht:lies('lagen_bericht.json'), bericht:lies('bericht.json'), modell:lies('modell.json'), kandidaten:JSON.parse(fs.readFileSync(path.join(__dirname,'kandidaten.json'),'utf8')) };
+  var d={ lagen:lies('lagen.json'), produktion:lies('lagen_produktion.json'), prognose:lies('prognose.json'), erkenntnisse:lies('erkenntnisse.json'), pruefbuch:lies('pruefbuch.json'), herausforderer:lies('herausforderer.json'), archiv:lies('prognose_archiv.json'), aufgenommen:lies('aufgenommen.json'), quellenArchiv:lies('quellen_archiv.json'), lernverlauf:lies('lernverlauf.json'), lagenBericht:lies('lagen_bericht.json'), bericht:lies('bericht.json'), modell:lies('modell.json'), kandidaten:JSON.parse(fs.readFileSync(path.join(__dirname,'kandidaten.json'),'utf8')) };
   var r=pruefen(d), fehl=r.filter(function(x){ return !x.ok; });
   fs.writeFileSync(path.join(G,'selbstpruefung.json'), JSON.stringify({ schema:1, stand:new Date().toISOString().slice(0,10), ok:fehl.length===0, pruefungen:r },null,1)+'\n');
   r.forEach(function(x){ console.log((x.ok?'  ok   ':'  FEHL ')+x.gruppe+': '+x.frage+(x.beleg?' | '+x.beleg:'')); });

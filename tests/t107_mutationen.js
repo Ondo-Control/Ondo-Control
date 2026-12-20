@@ -7,7 +7,7 @@ var R=path.join(__dirname,'..');
 var MUT=[
   { name:'Produktion trainiert wieder mit Spielen nach dem Stichtag', datei:'core/model/lagen_produktion.js', von:"var freigegeben=function(z){ return !!freigabe && z.r.datum>=stichtag && LF.frei(z.r, freigabe.vers, freigabe.idx); };", zu:"var freigegeben=function(z){ return z.r.datum>=stichtag; };", test:'t106_versiegelung_lernkreis.js' },
   { name:'F4: Produktion nimmt neue Spiele ohne archivierte und ausgewertete Vorhersage', datei:'core/model/lagen_produktion.js', von:"var freigegeben=function(z){ return !!freigabe && z.r.datum>=stichtag && LF.frei(z.r, freigabe.vers, freigabe.idx); };", zu:"var freigegeben=function(z){ return !!freigabe && z.r.datum>=freigabe.vers.lernfreigabe.ab; };", test:'t118_lernbetrieb.js' },
-  { name:'F2: Herausforderer-Vergleich nimmt den versiegelten Block', datei:'core/model/herausforderer.js', von:"(q.s.alternativen.basis||'core')===basis && LF.frei(q.r, vers, idx); })", zu:"(q.s.alternativen.basis||'core')===basis; })", test:'t118_lernbetrieb.js' },
+  { name:'F2: Herausforderer-Vergleich nimmt den versiegelten Block', datei:'core/model/herausforderer.js', von:"(!seit || q.r.datum>seit) && LF.frei(q.r, vers, idx); })", zu:"(!seit || q.r.datum>seit); })", test:'t118_lernbetrieb.js' },
   { name:'F2: Herausforderer uebernommen ohne Grenze', datei:'core/model/herausforderer.js', von:"var ent=(r.z>=gz && r.vorsprung>0)?'bestaetigt'", zu:"var ent=(r.vorsprung>0)?'bestaetigt'", test:'t118_lernbetrieb.js' },
   { name:'F2: Archiv legt die Alternativen nicht ab', datei:'core/model/prognose_archiv.js', von:"if(s.alternativen) ee.alternativen=s.alternativen;", zu:"", test:'t118_lernbetrieb.js' },
   { name:'Merkmalsgewinn ohne Wirkung wieder "wahr"', datei:'core/model/lagen_produktion.js', von:"gewinn=maxGewicht>1e-4 && vorsprung>0", zu:"gewinn=true", test:'t106_versiegelung_lernkreis.js' },
@@ -55,7 +55,21 @@ var MUT=[
   { name:'Selbstpruefung uebersieht fehlende Testzahl', datei:'core/model/selbstpruefung.js', von:"ohneZahl.length===0,", zu:"true,", test:'t108_pruefbuch.js' },
   { name:'Selbstpruefung uebersieht Grundmodell-Wahl mit versiegelten Spielen', datei:'core/model/selbstpruefung.js', von:"wp.versiegeltBenutzt===false && wp.letzte<wp.stichtag", zu:"true", test:'t115_grundmodell_budget.js' },
   { name:'Trainer: kleiner Teilverlust entfernt Amtszeiten sofort', datei:'core/data/trainer_bauen.js', von:"(teams[k]=teams[k]||[]).push(a.slice()); offen.push(id); behalten++;", zu:"offen.push(id);", test:'t113_trainer_teilausfall.js' },
-  { name:'Selbstpruefung uebersieht mehr Tests als angemeldet', datei:'core/model/selbstpruefung.js', value:null, von:"x.ergebnis.testsTatsaechlich>x.tests; });", zu:"false; });", test:'t110_uebernahme_budget.js' }
+  { name:'Selbstpruefung uebersieht mehr Tests als angemeldet', datei:'core/model/selbstpruefung.js', value:null, von:"x.ergebnis.testsTatsaechlich>x.tests; });", zu:"false; });", test:'t110_uebernahme_budget.js' },
+  /* Auftrag vom 20.12.2026 (1.1-1.4, Teil 2) */
+  { name:'1.1 Gewichte wieder nur auf 85 % (zweistufig abgeschaltet)', datei:'core/model/lagen_lauf.js', von:"var modell=LA.trainieren(lernen, [], gruppen, Object.assign({}, opt, { festeRunden:wahl.runde }));", zu:"var modell=Object.assign({}, wahl);", test:'t118_lernbetrieb.js' },
+  { name:'1.2 Selbstpruefung uebersieht versiegelte Spiel-ID', datei:'core/model/selbstpruefung.js', von:"var grund=LFm.zustand(r, vers, idxA)!=='frei'?LFm.zustand(r, vers, idxA):", zu:"var grund=false?LFm.zustand(r, vers, idxA):", test:'t118_lernbetrieb.js' },
+  { name:'1.2 Selbstpruefung uebersieht Gewichte auf 85 %', datei:'core/model/selbstpruefung.js', von:"m.gewichtsspiele===m.trainingsspiele && !!m.rundenwahl,", zu:"true,", test:'t118_lernbetrieb.js' },
+  { name:'1.3 Vergleich nach Wechsel nimmt alte Spiele mit', datei:'core/model/herausforderer.js', von:"(!seit || q.r.datum>seit)", zu:"true", test:'t118_lernbetrieb.js' },
+  { name:'1.3 Verschlechterung des uebernommenen Verfahrens unerkannt', datei:'core/model/herausforderer.js', von:"var schaden=rk.z>=-ERK.Z_SCHADEN;", zu:"var schaden=false;", test:'t118_lernbetrieb.js' },
+  { name:'2 Freie Spiele ohne ganze Bloecke', datei:'core/model/lernfreigabe.js', von:"var voll=Math.floor(neu.length/schritt)*schritt;", zu:"var voll=neu.length;", test:'t120_lernkreis_neu.js' },
+  { name:'2k Schaedliche Erkenntnis nicht erkannt', datei:'core/model/bestaetigung.js', von:"schaedlich:z<=ERK.Z_SCHADEN };", zu:"schaedlich:false };", test:'t120_lernkreis_neu.js' },
+  { name:'2k Schaedliche Erkenntnis kommt durch Uebergabe zurueck', datei:'core/model/erkenntnisse_uebergabe.js', von:"out.aktiv=out.aktiv.filter(function(e){ return schaed.indexOf(e.def.id)<0; });", zu:"", test:'t120_lernkreis_neu.js' },
+  { name:'1.4 Vorab-Archiv der Quelle wird ueberschrieben', datei:'core/model/quellen_kreis.js', von:"var key=k.datum+'|'+k.heimKey+'|'+k.gastKey; if(e.werte[key]) return;", zu:"var key=k.datum+'|'+k.heimKey+'|'+k.gastKey;", test:'t119_quellenkreis.js' },
+  { name:'1.4 Bestaetigung mit nachtraeglich gebauten Quellenwerten', datei:'core/model/quellen_kreis.js', von:"if(a && a.erstelltAm<z.r.datum) w=a.werte;", zu:"w=bau.jeSpiel[key];", test:'t119_quellenkreis.js' },
+  { name:'1.4 Quellenmodell ueberschreibt gelernte Erkenntnisse', datei:'core/model/quellen_kreis.js', von:".concat(defs.map(function(d){ return d.name; })).concat([g]);", zu:".concat([g]);", test:'t119_quellenkreis.js' },
+  { name:'1.4 Neuer Fund ersetzt bestaetigte Quelle', datei:'core/model/aufnahme_lauf.js', von:"if(r.modell && r.gewaehlt.length && !schonDa){", zu:"if(r.modell && r.gewaehlt.length){", test:'t119_quellenkreis.js' },
+  { name:'1.4 Selbstpruefung uebersieht nachtraeglich archivierte Quellenwerte', datei:'core/model/selbstpruefung.js', von:"if(!(w[s].erstelltAm<s.split('|')[0])) falsch++;", zu:"", test:'t119_quellenkreis.js' }
 ];
 var gesichert={};
 function zurueck(){ Object.keys(gesichert).forEach(function(f){ fs.writeFileSync(f, gesichert[f]); }); gesichert={}; }

@@ -58,4 +58,17 @@ function zaehlen(zeilen, vers, idx){
   zeilen.forEach(function(z){ var r=z.r||z, s=zustand(r, vers, idx); n[s]++; if(s==='frei' && r.datum>=vers.stichtag) n.freiNeu++; });
   return n;
 }
-module.exports={ pruefen:pruefen, archivIndex:archivIndex, archivSchluessel:archivSchluessel, zustand:zustand, frei:frei, sperre:sperre, zaehlen:zaehlen };
+/* Freigegebene neue Spiele in ganzen Bloecken (Auftrag 2, 20.12.2026) fuer alles, was aus Spielen Kandidaten BILDET (Fehleranalyse, Hypothesen,
+   Aufnahme, Fehler-Logik). Genommen werden die freien Spiele ab dem Stichtag in Datumsreihenfolge bis einschliesslich des Spieltags, an dem der
+   letzte volle Block von 'schritt' Spielen endet (Blockgroesse = Blickgroesse der Bestaetigung). So entsteht nur je vollem Block ein neuer Stand
+   (ein neuer Pruefbuch-Versuch), nicht jeden Tag. unbekanntAb = Tag nach dem letzten genommenen Spiel: Kandidaten aus diesem Stand duerfen nur an
+   Spielen ab diesem Tag bestaetigt werden. -> { zeilen, n, bis, unbekanntAb } (ohne vollen Block: zeilen [], unbekanntAb = Stichtag) */
+function freiBlock(zeilen, vers, idx, schritt){
+  var neu=zeilen.filter(function(z){ var r=z.r||z; return r.datum>=vers.stichtag && !r.zusatz && frei(r, vers, idx); })
+    .sort(function(a,b){ var x=(a.r||a), y=(b.r||b); return x.datum<y.datum?-1:x.datum>y.datum?1:0; });
+  var voll=Math.floor(neu.length/schritt)*schritt;
+  if(!voll) return { zeilen:[], n:0, bis:null, unbekanntAb:vers.stichtag };
+  var bis=(neu[voll-1].r||neu[voll-1]).datum, drin=neu.filter(function(z){ return (z.r||z).datum<=bis; }), t=new Date(bis+'T00:00:00Z'); t.setUTCDate(t.getUTCDate()+1);
+  return { zeilen:drin, n:drin.length, bis:bis, unbekanntAb:t.toISOString().slice(0,10) };
+}
+module.exports={ freiBlock:freiBlock, pruefen:pruefen, archivIndex:archivIndex, archivSchluessel:archivSchluessel, zustand:zustand, frei:frei, sperre:sperre, zaehlen:zaehlen };

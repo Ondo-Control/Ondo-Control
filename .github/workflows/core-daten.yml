@@ -214,13 +214,14 @@ jobs:
       # Deshalb wird das Produktionsmodell hier nicht neu trainiert; in die Tipps gehen nur unabhaengig bestaetigte Erkenntnisse (Lernverlauf + Uebergabe).
       # Pruefbefund 19.12.2026: Bestaetigungspfad. Ein Kandidat wird genau einmal an den zwoelf Monaten unbekannter FREIER Spiele nach seiner Pruefung
       # gemessen (echtes Pruefbuch, Art bestaetigung). Solange diese Spiele versiegelt sind, wartet er (kein Test). Nur nach einer Bestaetigung wird die
-      # Produktion neu trainiert, damit die bestaetigte Erkenntnis in die Tipps kommt.
+      # Produktion neu trainiert, damit die bestaetigte Erkenntnis in die Tipps kommt. Ebenso, wenn die Wirkungskontrolle eine Erkenntnis als schaedlich verworfen hat
+      # (Auftrag 2k): dann verschwindet sie noch am selben Tag aus den Tipps.
       - name: Kandidaten an unbekannten freien Spielen bestaetigen
         env:
           MODELL_CACHE: modell_cache
         run: |
           node core/model/bestaetigung.js
-          if [ "$(node -e "console.log(require('./core/model/generated/bestaetigung.json').neuBestaetigt||0)")" != "0" ]; then node core/model/lagen_produktion.js; fi
+          if [ "$(node -e "var b=require('./core/model/generated/bestaetigung.json'); console.log(b.produktionNeu||(b.neuBestaetigt||0)>0?1:0)")" = "1" ]; then node core/model/lagen_produktion.js; fi
 
       - name: Zwischenspeicher der Lernstaende nach den Hypothesen sichern
         if: always()
@@ -371,6 +372,8 @@ jobs:
           node tests/t116_lernfreigabe_nachzaehlen.js
           node tests/t117_verfahren_baeume.js
           node tests/t118_lernbetrieb.js
+          node tests/t119_quellenkreis.js
+          node tests/t120_lernkreis_neu.js
           node tests/t90_vorbereitung.js
           node tests/t95_versiegelung_gewicht.js
           node tests/t96_lauf_reihenfolge.js

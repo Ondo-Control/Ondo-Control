@@ -34,7 +34,8 @@ async function lauf(opt){
   opt=opt||{}; var hier=opt.hier||path.join(__dirname,'generated'), such=lesen(path.join(hier,'suche.json')), vorher=lesen(path.join(hier,'aufgenommen.json'))||{ schema:1, versucheGesamt:0, merkmale:[] };
   var bericht={ schema:1, quellen:[], angenommen:0, abgelehnt:0, verworfeneQuellen:0, fehlerSumme:0 };
   var kand=((such&&such.kandidaten)||[]).filter(function(k){ return k.lizenzSeite==='auf der Seite bestaetigt' && /zenodo\.org|github\.com/.test(k.quelle); }).slice(0,MAX_QUELLEN);
-  if(!kand.length){ bericht.text='Keine Quelle mit auf der Seite bestaetigter Lizenz zur Aufnahme vorhanden.'; return { bericht:bericht, aufgenommen:vorher }; }
+  var offen=((vorher.modelle)||[]).filter(kreisOffen);
+  if(!kand.length && !offen.length){ bericht.text='Keine Quelle mit auf der Seite bestaetigter Lizenz zur Aufnahme vorhanden.'; return { bericht:bericht, aufgenommen:vorher }; }
   var ctx=opt.kontext||kontextLaden(), holerJson=opt.holerJson||jsonHoler, holerText=opt.holerText||textHoler;
   var basis=ctx.basis, anz=LL.anzahlIdeen(path.join(__dirname)), zaehl=vorher.versucheGesamt||0, aufg=Object.assign({}, vorher, { merkmale:(vorher.merkmale||[]).slice(), modelle:(vorher.modelle||[]).slice() });
   for(var i=0;i<kand.length;i++){
@@ -45,17 +46,45 @@ async function lauf(opt){
       var f=dateien[j], rec={ datei:f.name }, text;
       try{ text=await holerText(f.url); }catch(e){ bericht.fehlerSumme++; rec.grund='Download fehlgeschlagen: '+String(e&&e.message||e).slice(0,60); q.dateien.push(rec); continue; }
       var PBa=require('./pruefbuch.js'), buchA=opt.buch||ctx.buch||(ctx.buch=PBa.leer());   /* das echte Pruefbuch reicht der Aufruf (CLI) herein */
-      var r=AU.datei(text, ctx.zeilen, ctx.schluessel, basis, { buch:buchA, art:'aufnahme:'+k.quelle+'/'+f.name, heute:ctx.heute||new Date().toISOString().slice(0,10) }, ctx.stichtag, opt.training||LL.TRAINING);
+      var zeilenA=ctx.zeilen.concat(ctx.freiNeu||[]), endeA=ctx.ende||ctx.stichtag;   /* Auftrag 2: auch freigegebene neue Spiele (ganze Bloecke); Kandidat gilt erst ab endeA als unbekannt */
+      if(ctx.vers) require('./lernfreigabe.js').sperre([zeilenA], ctx.vers, require('./lernfreigabe.js').archivIndex(lesen(path.join(__dirname,'generated','prognose_archiv.json'))));
+      var r=AU.datei(text, zeilenA, ctx.schluessel, basis, { buch:buchA, art:'aufnahme:'+k.quelle+'/'+f.name, heute:ctx.heute||new Date().toISOString().slice(0,10) }, endeA, opt.training||LL.TRAINING);
       if(!r.ok){ if(!r.wiederholung) bericht.verworfeneQuellen++; rec.grund=r.grund; q.dateien.push(rec); continue; }
       zaehl+=r.versuche.length; rec.zugeordnet=r.zugeordnet; rec.abdeckung=r.abdeckung; rec.stand=r.stand; rec.versuche=r.versuche; rec.gewaehlt=r.gewaehlt; q.dateien.push(rec);
       q.gewaehlt=(q.gewaehlt||[]).concat(r.gewaehlt);
       r.versuche.forEach(function(v){ if(v.entscheidung==='angenommen') bericht.angenommen++; else bericht.abgelehnt++; });
-      if(r.modell && r.gewaehlt.length){ aufg.modelle=aufg.modelle.filter(function(m){ return !(m.quelle===k.quelle && m.datei===f.name); }); aufg.modelle.push({ status:'kandidat', unbekanntAb:ctx.stichtag, quelle:k.quelle, datei:f.name, lizenz:k.lizenz, stand:r.stand, merkmale:r.gewaehlt.slice(), teamStand:r.teamStand, modell:r.modell }); }
+      /* 1.4: eine schon bekannte Quelle (Kandidat, bestaetigt oder verworfen) wird NICHT durch einen neuen Fund ersetzt - ihr Weg laeuft im Quellenkreislauf weiter */
+      var schonDa=aufg.modelle.some(function(m){ return m.quelle===k.quelle && m.datei===f.name; });
+      if(r.modell && r.gewaehlt.length && !schonDa){ aufg.modelle.push({ status:'kandidat', unbekanntAb:ctx.ende||ctx.stichtag, quelle:k.quelle, datei:f.name, lizenz:k.lizenz, lizenzSeite:k.lizenzSeite, gefundenAm:ctx.heute||null, stand:r.stand, merkmale:r.gewaehlt.slice(), teamStand:r.teamStand, modell:r.modell }); }
       r.gewaehlt.forEach(function(n){ aufg.merkmale=aufg.merkmale.filter(function(m){ return !(m.name===n && m.quelle===k.quelle); }); aufg.merkmale.push({ name:n, quelle:k.quelle, datei:f.name, lizenz:k.lizenz, stand:r.stand, zugeordnet:r.zugeordnet, z:(r.versuche.filter(function(v){ return v.name===n; })[0]||{}).z, teamStand:r.teamStand[n]||{} }); });
     }
   }
   aufg.versucheGesamt=zaehl; bericht.versucheGesamt=zaehl; bericht.text=AU.text(bericht);
-  return { bericht:bericht, aufgenommen:aufg, buch:opt.buch||ctx.buch||null };
+  /* 1.4 Quellenkreislauf: jede offene Quelle (Kandidat oder bestaetigt) in jedem Lauf neu abrufen, Werte vorab archivieren, unabhaengig bestaetigen,
+     anwenden und ihre Wirkung kontrollieren (quellen_kreis.js). Faellt der Abruf aus, bleibt alles Gespeicherte, wie es ist. */
+  var kreis=await quellenKreis(aufg, ctx, opt, holerJson, holerText);
+  bericht.quellenKreis=kreis.berichte; if(kreis.berichte.length) bericht.text+=' Quellenkreislauf: '+kreis.berichte.map(function(b){ return b.quelle.split('|').pop()+' '+(b.status||b.statusVorher)+(b.grund?' ('+b.grund+')':''); }).join('; ')+'.';
+  return { bericht:bericht, aufgenommen:aufg, buch:opt.buch||ctx.buch||null, quellenArchiv:kreis.archiv };
+}
+/* Im Kreislauf: selbst gefundene Quellen (Zenodo, GitHub) mit Status kandidat oder bestaetigt. Bzzoiro und Wikimedia bauen ihre Modelle in eigenen Schritten. */
+function kreisOffen(m){ return (m.status==='kandidat' || m.status==='bestaetigt') && /zenodo\.org|github\.com/.test(String(m.quelle)); }
+async function quellenKreis(aufg, ctx, opt, holerJson, holerText){
+  var QK=require('./quellen_kreis.js'), LFq=require('./lernfreigabe.js'), hier=opt.hier||path.join(__dirname,'generated');
+  var qa=opt.quellenArchiv||lesen(path.join(hier,'quellen_archiv.json'))||QK.leer(), berichte=[];
+  var offen=aufg.modelle.filter(kreisOffen);
+  if(!offen.length || !ctx.vers || !ctx.alleZeilen) return { berichte:berichte, archiv:qa };
+  var buch=opt.buch||ctx.buch||(ctx.buch=require('./pruefbuch.js').leer()), heute=ctx.heute;
+  var idx=ctx.idx||LFq.archivIndex(opt.archiv||lesen(path.join(hier,'prognose_archiv.json'))), erk=opt.erkenntnisse||lesen(path.join(hier,'erkenntnisse.json'));
+  var pr=opt.prognose||lesen(path.join(hier,'prognose.json')), kommende=((pr&&pr.spiele)||[]).map(function(s){ return { liga:s.liga, datum:s.datum, heimKey:s.schluessel&&s.schluessel.heim, gastKey:s.schluessel&&s.schluessel.gast }; });
+  var ctxK=Object.assign({}, ctx, { idx:idx });
+  for(var i=0;i<offen.length;i++){
+    var m=offen[i], text=null;
+    try{ var fs2=await dateienFinden(m.quelle, holerJson), f=fs2.filter(function(x){ return x.name===m.datei; })[0]; if(f) text=await holerText(f.url); }catch(e){ text=null; }
+    var alt=JSON.stringify(m);
+    try{ berichte.push(QK.schritt(m, text, ctxK, qa, buch, heute, kommende, erk, opt.training)); }
+    catch(e){ var w=JSON.parse(alt); Object.keys(m).forEach(function(k){ delete m[k]; }); Object.assign(m, w); berichte.push({ quelle:QK.schluessel(m), statusVorher:m.status, grund:'Fehler im Kreislauf, nichts veraendert: '+String(e&&e.message||e).slice(0,80) }); }
+  }
+  return { berichte:berichte, archiv:qa };
 }
 async function jsonHoler(url){ var r=await fetch(url,{ headers:{ 'User-Agent':'ondo-control/1.0 (Forschungsprojekt)', Accept:'application/json', Authorization:process.env.GITHUB_TOKEN&&/api\.github\.com/.test(url)?'Bearer '+process.env.GITHUB_TOKEN:undefined } }); if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }
 async function textHoler(url){ var r=await fetch(url,{ headers:{ 'User-Agent':'ondo-control/1.0 (Forschungsprojekt)' } }); if(!r.ok) throw new Error('HTTP '+r.status); var b=Buffer.from(await r.arrayBuffer()); if(b.length>MAX_BYTES) throw new Error('Datei zu gross'); return b.toString('utf8'); }
@@ -68,12 +97,16 @@ function kontextLaden(){
   /* Zeitpunkt-Treue: Spalten, die vor dem Spiel nicht bekannt sind (Wetter des Spieltags, Aufstellung), kommen gar nicht erst in den Kontext */
   var QAk=require('./quellenarchiv.js'); alle=QAk.ohneNichtVorab(alle, LA.MERKMALE); zeilen=QAk.ohneNichtVorab(zeilen, LA.MERKMALE);
   var lg=lesen(path.join(hier,'generated','lagen.json')), basis=((lg&&lg.mengen&&lg.mengen[0]&&lg.mengen[0].gewaehlt)||[]).filter(function(g){ return !QAk.NICHT_VORAB[g]; });
-  return { zeilen:zeilen, alleZeilen:alle, basis:basis, stichtag:vers.stichtag, schluessel:schluesselFuer(zeilen, ident.aliasIndex(aliases), ident) };
+  /* Auftrag 2 (20.12.2026): freigegebene neue Spiele in ganzen Bloecken (lernfreigabe.freiBlock) fuer Fehleranalyse, Hypothesen und Aufnahme. Sie bekommen die
+     Rolle 'pruefen' (neue Pruefspiele); ende = unbekanntAb: Kandidaten aus diesem Stand werden nur an Spielen danach bestaetigt. */
+  var LFk=require('./lernfreigabe.js'), blk=LFk.pruefen(vers).gueltig?LFk.freiBlock(alle, vers, LFk.archivIndex(lesen(path.join(hier,'generated','prognose_archiv.json'))), require('./bestaetigung.js').SCHRITT):{ zeilen:[], n:0, bis:null, unbekanntAb:vers.stichtag };
+  var freiNeu=blk.zeilen.map(function(z){ return Object.assign({}, z, { r:Object.assign({}, z.r, { rolle:'pruefen', freigegeben:true }) }); });
+  return { zeilen:zeilen, alleZeilen:alle, freiNeu:freiNeu, freiBlock:{ n:blk.n, bis:blk.bis }, ende:blk.unbekanntAb, heute:bestand.heute, basis:basis, stichtag:vers.stichtag, vers:vers, schluessel:schluesselFuer(zeilen.concat(freiNeu), ident.aliasIndex(aliases), ident) };
 }
-module.exports={ kontextLaden:kontextLaden, lauf:lauf, dateienFinden:dateienFinden, schluesselFuer:schluesselFuer };
+module.exports={ kontextLaden:kontextLaden, lauf:lauf, quellenKreis:quellenKreis, dateienFinden:dateienFinden, schluesselFuer:schluesselFuer };
 if(require.main===module){
   lauf({ buch:require('./pruefbuch.js').laden()||require('./pruefbuch.js').leer() }).then(function(r){
-    var g=path.join(__dirname,'generated'); fs.writeFileSync(path.join(g,'aufnahme.json'), JSON.stringify(r.bericht,null,1)+'\n'); fs.writeFileSync(path.join(g,'aufgenommen.json'), JSON.stringify(r.aufgenommen,null,1)+'\n'); if(r.buch) require('./pruefbuch.js').speichern(r.buch);
+    var g=path.join(__dirname,'generated'); fs.writeFileSync(path.join(g,'aufnahme.json'), JSON.stringify(r.bericht,null,1)+'\n'); fs.writeFileSync(path.join(g,'aufgenommen.json'), JSON.stringify(r.aufgenommen,null,1)+'\n'); if(r.quellenArchiv && Object.keys(r.quellenArchiv.quellen||{}).length) fs.writeFileSync(path.join(g,'quellen_archiv.json'), JSON.stringify(r.quellenArchiv)+'\n'); if(r.buch) require('./pruefbuch.js').speichern(r.buch);
     console.log('Aufnahme: '+r.bericht.text);
   }).catch(function(e){ console.error('Aufnahme fehlgeschlagen: '+(e&&e.stack||e)); process.exit(0); });
 }

@@ -22,12 +22,18 @@ try{
   var alle=lg.mengen.filter(function(m){ return m.menge==='alle'; })[0];
   var bestand=L.bestandLaden(path.join(hier,'..','data','generated'), lies(path.join(hier,'..','data','aliases.json')));
   /* Zeitpunkt-Treue: Fehlerkarte und Durchgaenge (Lehren gehen in die Tipps) sehen keine Spalten, die vor dem Spiel unbekannt sind */
-  require('./quellenarchiv.js').ohneNichtVorab(FM.faelleBauen(bestand, par, null), LA.MERKMALE).filter(function(z){ return z.r.rolle==='pruefen' && !z.r.zusatz && z.r.datum<vers.stichtag; }).forEach(function(z,n){
+  /* Auftrag 2 (20.12.2026): dazu freigegebene neue Spiele in ganzen Bloecken (lernfreigabe.freiBlock); versiegelte nie */
+  var zsF=require('./quellenarchiv.js').ohneNichtVorab(FM.faelleBauen(bestand, par, null), LA.MERKMALE), LFs=require('./lernfreigabe.js');
+  var blkS=LFs.pruefen(vers).gueltig?LFs.freiBlock(zsF, vers, LFs.archivIndex(archiv), require('./bestaetigung.js').SCHRITT).zeilen:[];
+  zsF.filter(function(z){ return z.r.rolle==='pruefen' && !z.r.zusatz && z.r.datum<vers.stichtag; }).concat(blkS).forEach(function(z,n){
     extra.push({ key:'pz'+n, x:z.x, p:LA.vorhersage(alle.lernstand, z.x), i:z.y, datum:z.r.datum, r:{ datum:z.r.datum, liga:z.r.liga } }); });
 }catch(e){ console.log('Hinweis: Pruefspiele nicht geladen ('+(e&&e.message||e)+'); es zaehlen nur Archivspiele mit Zahlen'); }
 /* Versiegelung (Korrektur 18.12.2026): Lehren lernt der Core nur aus Spielen VOR dem Stichtag. Archivspiele ab dem Stichtag sind versiegelt:
    sie werden weiter gemessen (Prognose-Archiv), aber weder zum Anlegen noch zum Bestaetigen einer Lehre benutzt. */
-var STICHTAG=lies(path.join(hier,'versiegelt.json')).stichtag, archivFrei={ eintraege:{} }; Object.keys(archiv.eintraege).forEach(function(k){ var e=archiv.eintraege[k]; if(e.datum && e.datum<STICHTAG) archivFrei.eintraege[k]=e; });
+/* Auftrag 2 (20.12.2026): nach Ondos Lernfreigabe (E2) zaehlen auch Archivspiele ab lernfreigabe.ab, wenn sie vorab archiviert und ausgewertet sind
+   (lernfreigabe.js). Der Block 01.08.-20.12.2026 bleibt versiegelt: diese Spiele werden gemessen, aber nie zum Anlegen oder Bestaetigen benutzt. */
+var VERSs=lies(path.join(hier,'versiegelt.json')), STICHTAG=VERSs.stichtag, LFa=require('./lernfreigabe.js'), idxSF=LFa.archivIndex(archiv), archivFrei={ eintraege:{} };
+Object.keys(archiv.eintraege).forEach(function(k){ var e=archiv.eintraege[k], t=k.split('|'); if(e.datum && (e.datum<STICHTAG || LFa.frei({ liga:t[0], datum:t[1], heimKey:t[2], gastKey:t[3] }, VERSs, idxSF))) archivFrei.eintraege[k]=e; });
 Object.keys(archiv).forEach(function(k){ if(k!=='eintraege') archivFrei[k]=archiv[k]; });
 var ber=SF.verarbeiten(g, archivFrei, extra, stand, heute), nOhne=prog?SF.ohnePrognose(g, prog, stand):0;
 var pr=SF.pruefen(g, archivFrei), bef=LH.befoerdern(g, 3);

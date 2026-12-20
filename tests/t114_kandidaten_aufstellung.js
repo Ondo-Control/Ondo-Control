@@ -39,7 +39,7 @@ u.pruef('Gegenprobe: bestaetigt und Modell enthaelt alle benutzten Merkmale -> b
 var e3=AU.vorhersageErweitert(aufB, x, 'a', 'b', '2026-12-20', ['lnH','lnD','lnA','hyp_k1']);
 u.pruef('bestaetigt, aber ohne die gelernte Erkenntnis hyp_k1 -> NICHT benutzt (kein Ueberschreiben)', e3 && !e3.p && /hyp_k1/.test(e3.nichtBenutzt));
 ['aufnahme_lauf.js','bsd_merkmale.js','wiki_aufmerksamkeit.js'].forEach(function(f){ var t=fs.readFileSync(path.join(R,'core/model',f),'utf8');
-  u.pruef(f+': neue Quellen-Modelle werden als Kandidat gespeichert', /aufg\.modelle\.push\(\{ status:'kandidat', unbekanntAb:ctx\.stichtag/.test(t)); });
+  u.pruef(f+': neue Quellen-Modelle werden als Kandidat gespeichert', /aufg\.modelle\.push\(\{ status:'kandidat', unbekanntAb:ctx\.(ende\|\|ctx\.)?stichtag/.test(t)); });
 
 u.block('(d) Bestaetigungspfad an unbekannten Spielen (sequenziell, Ondo 20.12.2026)');
 function rnd(s){ return function(){ s=(s*1664525+1013904223)%4294967296; return s/4294967296; }; }

@@ -11,7 +11,7 @@ function lauf(ctx, luecken, register, heute, opt){
   opt=opt||LL.TRAINING;
   if(!opt.cache) opt=Object.assign({}, opt, { cache:require('./modellcache.js').neu(null), modellstand:LL.MODELLSTAND });   /* Grundmodell je Fenster nur einmal trainieren, nicht je Hypothese */
   var geprueft=HY.bisherGeprueft(register), ideen=LL.anzahlIdeen(__dirname);
-  var pool=ctx.zeilen.filter(function(z){ return (z.r.rolle==='lernen'||z.r.rolle==='pruefen') && !z.r.zusatz && z.r.datum<ctx.stichtag; });
+  var pool=ctx.zeilen.filter(function(z){ return (z.r.rolle==='lernen'||z.r.rolle==='pruefen') && !z.r.zusatz && z.r.datum<ctx.stichtag; }).concat(ctx.freiNeu||[]), ende=ctx.ende||ctx.stichtag;   /* Auftrag 2: plus freigegebene neue Spiele (ganze Bloecke) */
   var PB=require('./pruefbuch.js'), fp=PB.fingerabdruck(pool, LA.namenVon((ctx.basis||[]).filter(function(g){ return (ctx.merkmale||LA.MERKMALE)[g]; }), ctx.merkmale||LA.MERKMALE)), kennung={ daten:fp.n+'-'+fp.summe, modellversion:LL.modellversion() };
   /* bekannt ist eine Hypothese, die auf demselben Bestand schon geprueft wurde - auch mit dem Fingerabdruck vor dem 18.12. (nur Spiel-IDs) */
   var hA=2166136261; pool.forEach(function(z){ var t=String(z.r.id); for(var i=0;i<t.length;i++){ hA^=t.charCodeAt(i); hA=Math.imul(hA,16777619)>>>0; } });
@@ -24,7 +24,7 @@ function lauf(ctx, luecken, register, heute, opt){
   neue.forEach(function(h){
     var mit=HY.markieren(pool, h, dims);
     if(!mit){ ergebnisse.push({ h:h, grund:'Schnitt nicht nachbildbar' }); return; }
-    var folgen=LL.folgenBauen(mit, ctx.stichtag), M=Object.assign({}, ctx.merkmale||LA.MERKMALE); M[h.name]=[h.name];
+    var folgen=LL.folgenBauen(mit, ende), M=Object.assign({}, ctx.merkmale||LA.MERKMALE); M[h.name]=[h.name];
     if(folgen.length<2){ ergebnisse.push({ h:h, grund:'zu wenige Zeitfenster' }); return; }
     var ue=HY.uebertragbar(folgen, h.name);
     if(!ue.ok){ ergebnisse.push({ h:h, grund:'nicht pruefbar: Lage in nur '+ue.fensterMitFaellen+' von '+ue.je.length+' Fenstern vertreten', eintrag:HY.eintragNichtPruefbar(h, ue, heute, ctx.basis, kennung) }); return; }
@@ -43,7 +43,7 @@ function lauf(ctx, luecken, register, heute, opt){
     ergebnisse.push({ h:p.h, r:r, eintrag:Object.assign(HY.eintrag(p.h, r, r.huerde, heute, ctx.basis, kennung), { pruefbuchVersuch:anm.nr }) });
   });
   if(anm && anm.neu) PB.eintragen(buch, anm, 'hypothesen', fpH, kennung.modellversion, heute, { hypothesen:pruefbar.map(function(p){ return p.h.id; }), bestanden:ergebnisse.filter(function(e){ return e.r && e.r.besteHuerde; }).map(function(e){ return e.h.id; }), testsTatsaechlich:nTests });
-  return { dims:dims, buch:buch, pruefbuchVersuch:anm&&anm.neu?anm.nr:null, ergebnisse:ergebnisse, eintraege:ergebnisse.filter(function(e){ return e.eintrag; }).map(function(e){ return e.eintrag; }), vorher:geprueft, ideen:ideen };
+  return { unbekanntAb:ende, freigegebeneSpiele:(ctx.freiNeu||[]).length, dims:dims, buch:buch, pruefbuchVersuch:anm&&anm.neu?anm.nr:null, ergebnisse:ergebnisse, eintraege:ergebnisse.filter(function(e){ return e.eintrag; }).map(function(e){ return e.eintrag; }), vorher:geprueft, ideen:ideen };
 }
 function hash(t){ var h=2166136261; for(var i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return ('0000000'+h.toString(16)).slice(-8); }
 module.exports={ lauf:lauf };

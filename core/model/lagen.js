@@ -382,12 +382,16 @@ function trainieren(lernen, pruefen, gruppen, opt){
      berechnet und fuer Verlust und Lernschritt benutzt; der Verlust des angenommenen Schritts ist der Lernverlust
      der naechsten Runde. Gegenprobe: tests/t111_training_rechengleich.js vergleicht mit dem langsamen Weg. */
   var R=rechner(dl, w.length), vl=R.verlust(w, R.P), RP=dp.length?rechner(dp, w.length):null, PP=RP?new Float64Array(dp.length*w.length):null;
-  for(var r=0;r<=opt.maxRunden;r++){
-    var vp=RP?RP.verlust(w,PP):verlust(w,dp);
+  /* festeRunden (Auftrag 1.1, 20.12.2026): genau so viele Runden auf ALLEN uebergebenen Spielen, ohne Stoppblock. Die Rundenzahl
+     bestimmt vorher ein Training mit Stoppblock (LL.zweistufig); so lernen auch die neuesten Spiele in den Gewichten mit. */
+  var fest=opt.festeRunden!==undefined && opt.festeRunden!==null, maxR=fest?opt.festeRunden:opt.maxRunden;
+  for(var r=0;r<=maxR;r++){
+    var vp=fest?null:(RP?RP.verlust(w,PP):verlust(w,dp));
     versionen.push({ runde:r, lernstand:'L'+r, verlustLernen:vl, verlustPruefen:vp, pruefsumme:pruefsumme(w) });
-    if(!beste || vp<beste.vp-1e-7){ beste={ vp:vp, vl:vl, runde:r, w:w.map(function(x){return x.slice();}) }; ohneBesserung=0; }
+    if(fest){ if(r===maxR) beste={ vp:null, vl:vl, runde:r, w:w.map(function(x){return x.slice();}) }; }
+    else if(!beste || vp<beste.vp-1e-7){ beste={ vp:vp, vl:vl, runde:r, w:w.map(function(x){return x.slice();}) }; ohneBesserung=0; }
     else if(++ohneBesserung>=opt.geduld && r>=(opt.minRunden||0)) break;   /* minRunden: Geduld zaehlt erst danach (wahlweise) */
-    if(r===opt.maxRunden) break;            /* der Schritt nach der letzten Runde wird nie benutzt */
+    if(r===maxR) break;            /* der Schritt nach der letzten Runde wird nie benutzt */
     var rr=R.runde(w, vl, { schritt:schritt, bremse:opt.bremse, anker:anker }); w=rr.w; schritt=rr.schritt; vl=rr.vl;
   }
   return { gruppen:gruppen, namen:namen, standardisierung:st, gewichte:beste.w, runde:beste.runde,

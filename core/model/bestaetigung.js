@@ -113,6 +113,24 @@ function lauf(faelle, basis, vers, buch, heute, opt, idx){
   });
   return out;
 }
+/* Wirkungskontrolle (Auftrag 2k, 20.12.2026) fuer etwas, das schon in den Tipps steht (bestaetigte Erkenntnis, bestaetigte Quelle):
+   Gelernt wird auf freien Spielen VOR 'seit' (ohne / mit Kandidat); gemessen in jedem neuen, getrennten Block von SCHRITT freien Spielen ab 'seit'.
+   Ist der Kandidat in einem Block einseitig signifikant schaedlich (Schadensregel ERK.Z_SCHADEN = -1,645, erkenntnisse.js), wird er verworfen.
+   bisher: Liste frueherer Bloecke (wird nur ergaenzt, nie veraendert). -> { bloecke, schaedlich, freieSpiele } */
+function wirkungskontrolle(zeilen, basis, kand, seit, vers, opt, idx, bisher){
+  var ERK=require('./erkenntnisse.js'), bl=(bisher||[]).slice(), s=strom(zeilen, seit, vers, idx), n=Math.min(Math.floor(s.length/SCHRITT), 1000);
+  if(n<=bl.length) return { bloecke:bl, schaedlich:bl.some(function(b){ return b.schaedlich; }), freieSpiele:s.length };
+  var lern=zeilen.filter(function(z){ return z.r.datum<seit && !z.r.zusatz && typeof z.y==='number' && z.y>=0 && frei(z, vers, idx) && (z.r.rolle==='lernen'||z.r.rolle==='pruefen'||!z.r.rolle||z.r.datum>=vers.stichtag); });
+  LF.sperre([lern], vers, idx);
+  var M=Object.assign({}, LA.MERKMALE, kand.M), o=Object.assign({}, opt||LL.TRAINING, { merkmale:M }), sp=LL.teile(lern);
+  var a=LA.trainieren(sp.training, sp.stopp, basis, o), b=LA.trainieren(sp.training, sp.stopp, basis.concat([kand.gruppe]), o), va=LA.verlusteAuf(a, s), vb=LA.verlusteAuf(b, s);
+  for(var k=bl.length+1; k<=n; k++){
+    var von=(k-1)*SCHRITT, bis=k*SCHRITT, v=LA.vergleich(s.slice(von,bis), va.slice(von,bis), vb.slice(von,bis)), z=v.standardfehler>0?v.differenz/v.standardfehler:0;
+    var e={ block:k, spiele:v.n, ab:s[von].r.datum, bis:s[bis-1].r.datum, vorsprung:Math.round(v.differenz*1e6)/1e6, z:Math.round(z*100)/100, schaedlich:z<=ERK.Z_SCHADEN };
+    bl.push(e); if(e.schaedlich) break;
+  }
+  return { bloecke:bl, schaedlich:bl.some(function(b){ return b.schaedlich; }), freieSpiele:s.length };
+}
 /* Lage-Kandidaten aus erkenntnisse.json als Faelle (Spalte = Indikator der Lage) */
 function lagenFaelle(erk, zeilen, vers){
   var ERK=require('./erkenntnisse.js');
@@ -120,6 +138,23 @@ function lagenFaelle(erk, zeilen, vers){
     var nm=k.def.name, zz=zeilen.map(function(z){ var x=Object.assign({}, z.x); x[nm]=ERK.indikator(k.def, z); return { r:z.r, y:z.y, x:x }; }), M={}; M[nm]=[nm];
     return { id:k.def.id, ab:k.unbekanntAb||vers.stichtag, zeilen:zz, kand:{ gruppe:nm, M:M }, eintrag:k };
   });
+}
+/* Wirkungskontrolle aller aktiven Lage-Erkenntnisse: seit = Tag ihrer Bestaetigung bzw. Uebernahme, fruehestens Beginn der Lernfreigabe. Schaedliche
+   gehen nach verworfen (mit Grund) und auf die Liste 'schaedlich', damit sie keine spaetere Uebergabe wieder in die Tipps bringt. */
+function kontrolleErkenntnisse(erk, zeilen, basis, vers, opt, idx, heute){
+  var d=JSON.parse(JSON.stringify(erk||{})), ERK=require('./erkenntnisse.js'), ab=(vers.lernfreigabe&&vers.lernfreigabe.ab)||vers.stichtag, ber=[], weg=[];
+  d.aktiv=d.aktiv||[]; d.verworfen=d.verworfen||[]; d.schaedlich=d.schaedlich||[];
+  d.aktiv=d.aktiv.filter(function(e){
+    if((e.art||'lage')!=='lage' || !e.def || !e.def.name) return true;
+    var seit=e.wirkungSeit||(e.bestaetigung&&e.bestaetigung.am)||e.angenommen||d.stand||ab; if(seit<ab) seit=ab;
+    var nm=e.def.name, zz=zeilen.map(function(z){ var x=Object.assign({}, z.x); x[nm]=ERK.indikator(e.def, z); return { r:z.r, y:z.y, x:x }; }), M={}; M[nm]=[nm];
+    var wk=wirkungskontrolle(zz, basis, { gruppe:nm, M:M }, seit, vers, opt, idx, e.wirkung||[]);
+    e.wirkungSeit=seit; e.wirkung=wk.bloecke; ber.push({ id:e.def.id, seit:seit, freieSpiele:wk.freieSpiele, bloecke:wk.bloecke.length, schaedlich:wk.schaedlich });
+    if(!wk.schaedlich) return true;
+    var b=wk.bloecke[wk.bloecke.length-1]; e.verworfen=true; e.verworfenAm=heute; e.verworfenGrund='Wirkungskontrolle: in Block '+b.block+' ('+b.ab+' bis '+b.bis+') signifikant schaedlich (z '+b.z+' <= '+ERK.Z_SCHADEN+')';
+    d.verworfen.push(e); if(d.schaedlich.indexOf(e.def.id)<0) d.schaedlich.push(e.def.id); weg.push(e.def.id); return false;
+  });
+  return { datei:d, bericht:ber, verworfen:weg, geaendert:ber.length>0 };
 }
 /* Ergebnis in erkenntnisse.json uebernehmen: bestaetigt -> aktiv (herkunft tageslauf-bestaetigt), verworfen -> verworfen; laufende bleiben Kandidaten (mit Stand) */
 function inErkenntnisse(erk, faelle, r){
@@ -136,20 +171,25 @@ function inErkenntnisse(erk, faelle, r){
   });
   return d;
 }
-module.exports={ vergleicheBlicke:vergleicheBlicke, grenzenExakt:grenzenExakt, Q:Q, SCHRITT:SCHRITT, BLICKE:BLICKE, ABBRUCH_AB:ABBRUCH_AB, ausgabe:ausgabe, grenze:grenze, grenzen:grenzen, frei:frei, strom:strom, stand:stand, vergleichen:vergleichen, lauf:lauf, lagenFaelle:lagenFaelle, inErkenntnisse:inErkenntnisse };
+module.exports={ kontrolleErkenntnisse:kontrolleErkenntnisse, wirkungskontrolle:wirkungskontrolle, vergleicheBlicke:vergleicheBlicke, grenzenExakt:grenzenExakt, Q:Q, SCHRITT:SCHRITT, BLICKE:BLICKE, ABBRUCH_AB:ABBRUCH_AB, ausgabe:ausgabe, grenze:grenze, grenzen:grenzen, frei:frei, strom:strom, stand:stand, vergleichen:vergleichen, lauf:lauf, lagenFaelle:lagenFaelle, inErkenntnisse:inErkenntnisse };
 
 if(require.main===module){
   var fs=require('fs'), path=require('path'), g=path.join(__dirname,'generated'), lies=function(n){ var f=path.join(g,n); return fs.existsSync(f)?JSON.parse(fs.readFileSync(f,'utf8')):null; };
   var vers=JSON.parse(fs.readFileSync(path.join(__dirname,'versiegelt.json'),'utf8')), erk=lies('erkenntnisse.json'), idx=LF.archivIndex(lies('prognose_archiv.json'));
-  var nK=(erk&&erk.kandidatenTageslauf||[]).length, aufg=lies('aufgenommen.json'), qK=((aufg&&aufg.modelle)||[]).filter(function(m){ return m.status!=='bestaetigt'; });
-  var bericht=function(o){ fs.writeFileSync(path.join(g,'bestaetigung.json'), JSON.stringify(Object.assign({ schema:2, plan:{ schritt:SCHRITT, blicke:BLICKE, abbruchAb:ABBRUCH_AB }, lernfreigabe:LF.pruefen(vers), quellenKandidaten:qK.map(function(m){ return { quelle:m.quelle, merkmale:m.merkmale, unbekanntAb:m.unbekanntAb||null }; }) }, o),null,1)+'\n'); };
-  if(!nK){ bericht({ neuBestaetigt:0, kandidaten:0, text:'keine Kandidaten des Tageslaufs' }); console.log('Bestaetigung: keine Kandidaten des Tageslaufs.'+(qK.length?' Quellen-Kandidaten: '+qK.length+' (Pfad wie Tages-Hypothesen; Spalten je Spiel liefert der Lauf der Quelle).':'')); process.exit(0); }
-  var ctx=require('./aufnahme_lauf.js').kontextLaden(), buch=PB.laden()||PB.leer(), heute=new Date().toISOString().slice(0,10);
-  var mitErg=ctx.alleZeilen.filter(function(z){ return typeof z.y==='number' && z.y>=0; }), faelle=lagenFaelle(erk, mitErg, vers);
-  var r=lauf(faelle, ctx.basis, vers, buch, heute, LL.trainingMitCache?LL.trainingMitCache():LL.TRAINING, idx), neu=inErkenntnisse(erk, faelle, r);
+  var nK=(erk&&erk.kandidatenTageslauf||[]).length, aufg=lies('aufgenommen.json'), qK=((aufg&&aufg.modelle)||[]);
+  var bericht=function(o){ fs.writeFileSync(path.join(g,'bestaetigung.json'), JSON.stringify(Object.assign({ schema:2, plan:{ schritt:SCHRITT, blicke:BLICKE, abbruchAb:ABBRUCH_AB }, lernfreigabe:LF.pruefen(vers), quellen:qK.map(function(m){ return { quelle:m.quelle, datei:m.datei, status:m.status, merkmale:m.merkmale, unbekanntAb:m.unbekanntAb||null, stand:m.bestaetigungsstand||null, hinweis:/zenodo\.org|github\.com/.test(String(m.quelle))?'Bestaetigung, Anwendung und Wirkungskontrolle im Quellenkreislauf (aufnahme_lauf.js, quellen_kreis.js)':'eigener Schritt des Core; kein automatischer Bestaetigungspfad' }; }) }, o),null,1)+'\n'); };
+  var ctx=require('./aufnahme_lauf.js').kontextLaden(), buch=PB.laden()||PB.leer(), heute=ctx.heute||new Date().toISOString().slice(0,10), optB=LL.trainingMitCache?LL.trainingMitCache():LL.TRAINING;
+  var mitErg=ctx.alleZeilen.filter(function(z){ return typeof z.y==='number' && z.y>=0; });
+  /* Wirkungskontrolle der Lage-Erkenntnisse, die schon in den Tipps stehen (Auftrag 2k) */
+  var erkK=kontrolleErkenntnisse(erk||{}, mitErg, ctx.basis, vers, optB, idx, heute);
+  if(!nK){ if(erkK.geaendert) fs.writeFileSync(path.join(g,'erkenntnisse.json'), JSON.stringify(erkK.datei,null,1)+'\n'); bericht({ neuBestaetigt:0, kandidaten:0, wirkungskontrolle:erkK.bericht, verworfenWirkung:erkK.verworfen.length, produktionNeu:erkK.verworfen.length>0, text:'keine Kandidaten des Tageslaufs' }); console.log('Bestaetigung: keine Kandidaten des Tageslaufs. Wirkungskontrolle: '+erkK.bericht.length+' Erkenntnis(se) geprueft, verworfen: '+erkK.verworfen.length+'. Quellen-Kandidaten bestaetigt der Lauf der Aufnahme (quellen_kreis.js).'); process.exit(0); }
+  erk=erkK.datei;
+  var faelle=lagenFaelle(erk, mitErg, vers);
+  var r=lauf(faelle, ctx.basis, vers, buch, heute, optB, idx), neu=inErkenntnisse(erk, faelle, r);
   if(r.pruefbuchVersuche.length) PB.speichern(buch);
   fs.writeFileSync(path.join(g,'erkenntnisse.json'), JSON.stringify(neu,null,1)+'\n');
-  bericht({ neuBestaetigt:r.ergebnisse.filter(function(x){ return x.bestaetigt && !x.abgeschlossen && !x.unveraendert; }).length, kandidaten:nK, pruefbuchVersuche:r.pruefbuchVersuche, stand:r.stand, ergebnisse:r.ergebnisse });
+  var nB=r.ergebnisse.filter(function(x){ return x.bestaetigt && !x.abgeschlossen && !x.unveraendert; }).length;
+  bericht({ wirkungskontrolle:erkK.bericht, verworfenWirkung:erkK.verworfen.length, produktionNeu:nB>0 || erkK.verworfen.length>0, neuBestaetigt:nB, kandidaten:nK, pruefbuchVersuche:r.pruefbuchVersuche, stand:r.stand, ergebnisse:r.ergebnisse });
   r.stand.forEach(function(s){ console.log('Kandidat '+s.id+': '+s.stand.freieSpiele+' freie Spiele ab '+s.stand.ab+', Blick '+s.stand.blick+(s.stand.grund?' - '+s.stand.grund:'')); });
   r.ergebnisse.forEach(function(x){ console.log('  '+x.id+': Blick '+x.blick+', z '+x.z+' (Grenze '+x.grenze+') -> '+x.entscheidung); });
 }

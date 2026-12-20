@@ -69,6 +69,18 @@ function teile(lernen){
   var d=lernen.map(function(z){ return z.r.datum; }).sort(), grenze=d[Math.floor(d.length*0.85)];
   return { training:lernen.filter(function(z){ return z.r.datum<grenze; }), stopp:lernen.filter(function(z){ return z.r.datum>=grenze; }), grenze:grenze };
 }
+/* Zweistufiges Training fuer alles, womit getippt wird (Auftrag 1.1 vom 20.12.2026):
+   Stufe 1 bestimmt auf getrennten Daten (85 % Training, die zeitlich letzten 15 % Stoppblock) die beste Rundenzahl.
+   Stufe 2 trainiert mit genau dieser Rundenzahl auf ALLEN uebergebenen Lernspielen. Ohne Stufe 2 landeten die neuesten
+   Spiele - also gerade die neu freigegebenen - nur im Stoppblock und nie in den Gewichten.
+   -> { modell (Stufe 2, fuer Tipps), wahl (Stufe 1, fuer Stopp-Verlust und Wirkungsvergleich), teilung } */
+function zweistufig(lernen, gruppen, opt){
+  var sp=teile(lernen), wahl=LA.trainieren(sp.training, sp.stopp, gruppen, opt);
+  var modell=LA.trainieren(lernen, [], gruppen, Object.assign({}, opt, { festeRunden:wahl.runde }));
+  modell.verlustPruefen=wahl.verlustPruefen;
+  modell.rundenwahl={ runde:wahl.runde, training:sp.training.length, stopp:sp.stopp.length, stoppAb:sp.grenze, gewichtsspiele:lernen.length };
+  return { modell:modell, wahl:wahl, teilung:sp };
+}
 /* Pruefen ueber mehrere Zeitfenster (walk-forward, Punkt 3 der Gesamtpruefung 15.12.2026): Je Fenster dienen zwoelf Monate
    als Pruefzeit, gelernt wird nur auf Spielen DAVOR. Fenster 0 endet am Stichtag, jedes weitere liegt ein Jahr frueher.
    Ein Merkmal bestaht nur, wenn die Huerde ueber alle Fenster zusammen genommen bestanden ist UND der Vorsprung in jedem Fenster
@@ -263,7 +275,7 @@ function cacheStand(){ return CACHE_GETEILT?CACHE_GETEILT.stand():null; }
 function setzeHuerde(h){ huerdeJetzt=h===undefined||h===null?HUERDE:h; return huerdeJetzt; }   /* fuer den Lernverlauf: Huerde aus dem Pruefbuch der Simulation */
 /* Gruppen, die der Merkmalswahl zur Verfuegung stehen: nichts, was erst am Spieltag bekannt ist (Wetter); die Aufstellung nur im eigenen Pfad mitAufstellung */
 function gruppenZurWahl(FMx){ var QA=require('./quellenarchiv.js'); return { alle:QA.erlaubteGruppen(FMx.gruppen), mitAufstellung:FMx.gruppenMitZusatz.filter(function(g){ return g==='aufst' || !QA.NICHT_VORAB[g]; }) }; }
-module.exports={ gruppenZurWahl:gruppenZurWahl, setzeTestgrenze:setzeTestgrenze, testStand:testStand, trainingMitCache:trainingMitCache, cacheStand:cacheStand, setzeHuerde:setzeHuerde, MODELLSTAND:MODELLSTAND, modellversion:modellversion, pruefeKandidat:pruefeKandidat, bewerteFolgen:bewerteFolgen, folgenBauen:folgenBauen, FOLGEN_ANZAHL:FOLGEN_ANZAHL, holdoutFreigabe:holdoutFreigabe, teile:teile, zFuer:zFuer, anzahlIdeen:anzahlIdeen, lauf:lauf, waehle:waehle, sperre:sperre, HUERDE:HUERDE, TRAINING:TRAINING, TRAINING_PRODUKTION:TRAINING_PRODUKTION, TRAINING_NL:TRAINING_NL };
+module.exports={ gruppenZurWahl:gruppenZurWahl, setzeTestgrenze:setzeTestgrenze, testStand:testStand, trainingMitCache:trainingMitCache, cacheStand:cacheStand, setzeHuerde:setzeHuerde, MODELLSTAND:MODELLSTAND, modellversion:modellversion, pruefeKandidat:pruefeKandidat, bewerteFolgen:bewerteFolgen, folgenBauen:folgenBauen, FOLGEN_ANZAHL:FOLGEN_ANZAHL, holdoutFreigabe:holdoutFreigabe, teile:teile, zweistufig:zweistufig, zFuer:zFuer, anzahlIdeen:anzahlIdeen, lauf:lauf, waehle:waehle, sperre:sperre, HUERDE:HUERDE, TRAINING:TRAINING, TRAINING_PRODUKTION:TRAINING_PRODUKTION, TRAINING_NL:TRAINING_NL };
 
 if(require.main===module){
   var hier=__dirname, nurPruefen=process.argv.indexOf('--nur-pruefen')>=0;

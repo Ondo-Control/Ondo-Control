@@ -74,8 +74,8 @@ function trainieren(Xt, Ft0, yt, Xs, Fs0, ys, D, K, einst){
   var Bt=einstufen(Xt, nt, D, cuts), Bs=einstufen(Xs, ns, D, cuts);
   var Ft=Float64Array.from(Ft0), Fs=Float64Array.from(Fs0), p=new Float64Array(K), g=new Float64Array(nt), h=new Float64Array(nt);
   var alle=[], beste={ v:logLoss(Fs, ys, ns, K), r:0 }, ohne=0, verlauf=[beste.v];
-  var Pt=new Float64Array(nt*K);
-  for(var r=1; r<=e.maxRunden; r++){
+  var Pt=new Float64Array(nt*K), fest=e.festeRunden!==undefined && e.festeRunden!==null;   /* festeRunden: genau so viele Runden, ohne Stoppblock (Auftrag 1.1) */
+  for(var r=1; r<=(fest?e.festeRunden:e.maxRunden); r++){
     for(var i=0;i<nt;i++){ softmaxZeile(Ft,i,K,p); for(var k=0;k<K;k++) Pt[i*K+k]=p[k]; }
     var idx=[]; for(i=0;i<nt;i++) if(R()<e.anteil) idx.push(i);
     var runde=[];
@@ -85,6 +85,7 @@ function trainieren(Xt, Ft0, yt, Xs, Fs0, ys, D, K, einst){
     }
     for(k=0;k<K;k++){ var tk=runde[k]; for(i=0;i<nt;i++) Ft[i*K+k]+=baumWert(tk, Bt, nt, i); for(i=0;i<ns;i++) Fs[i*K+k]+=baumWert(tk, Bs, ns, i); }
     alle.push(runde);
+    if(fest){ beste={ v:null, r:r }; continue; }
     var vs=logLoss(Fs, ys, ns, K); verlauf.push(vs);
     if(vs<beste.v-1e-7){ beste={ v:vs, r:r }; ohne=0; } else if(++ohne>=e.geduld) break;
   }

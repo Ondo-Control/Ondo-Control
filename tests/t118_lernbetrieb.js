@@ -32,6 +32,57 @@ u.pruef('Gegenprobe: versiegelter Block (01.12.-20.12.), nicht archivierte (28.1
 var vOhneZ=JSON.parse(JSON.stringify(VERS)); delete vOhneZ.lernfreigabe.zustimmung;
 u.pruef('Gegenprobe: Freigabe ohne Zustimmung -> keine neuen Spiele', LP.produktion(Z, lagen, '2027-06-30', T, '2026-08-01', null, { vers:vOhneZ, idx:idx })[0].freigegebeneSpiele===0);
 
+u.block('Auftrag 1.1: neue Spiele wirken in den Gewichten (nicht nur im Stoppblock)');
+/* Ergebnis-Test: Die Ergebnisse eines Teils der zeitlich juengsten freigegebenen Spiele werden umgedreht. Diese Spiele lagen beim alten
+   Ablauf ausschliesslich im Stoppblock. Aendern sich die Gewichte bei gleicher Rundenzahl, sind sie an der Gewichtsberechnung beteiligt.
+   Wenige Runden (T4): der Stopp-Verlust faellt bis zur letzten Runde, die Rundenwahl bleibt bei jeder Umkehrung gleich. */
+var T4={ maxRunden:4, geduld:4, lernrate:1, bremse:0.0001 };
+function umdrehen(zeilen, wahl){ return zeilen.map(function(z){ return wahl(z) ? { y:2-z.y, mitAufst:z.mitAufst, x:z.x, r:z.r } : z; }); }
+function prod(zz){ return LP.produktion(zz, lagen, '2027-06-30', T4, '2026-08-01', null, { vers:VERS, idx:idx })[0]; }
+var gleicheGewichte=function(a,b){ return JSON.stringify(a.gewichte)===JSON.stringify(b.gewichte); };
+var p0=prod(Z), FREI=p0.freigegebene.map(function(f){ return f[0]; }), stoppAb=p0.rundenwahl.stoppAb, letzteFrei={};
+Z.filter(function(z){ return FREI.indexOf(z.r.id)>=0 && z.r.datum>=stoppAb; }).forEach(function(z,i){ if(i%8===0) letzteFrei[z.r.id]=1; });
+var nLetzte=Object.keys(letzteFrei).length, istLetzte=function(z){ return letzteFrei[z.r.id]; };
+u.pruef('Gewichtsspiele = alle Lernspiele der Menge ('+p0.gewichtsspiele+'), alle freigegebenen Spiel-IDs darunter ('+FREI.length+')', p0.gewichtsspiele===p0.trainingsspiele && FREI.length===p0.freigegebeneSpiele && FREI.length>0);
+var pU=prod(umdrehen(Z, istLetzte));
+u.pruef('Ergebnisse von '+nLetzte+' juengsten freigegebenen Spielen (alter Ablauf: nur Stoppblock ab '+stoppAb+') umgedreht -> Gewichte aendern sich bei gleicher Rundenzahl ('+p0.runde+'/'+pU.runde+')', nLetzte>20 && pU.runde===p0.runde && !gleicheGewichte(p0, pU));
+var sieg=function(g){ var i=g.namen.indexOf('dElo'); return g.gewichte[0][i]-g.gewichte[2][i]; };
+u.pruef('Richtung stimmt: umgedrehte Ergebnisse schwaechen das gelernte Gewicht der Staerke ('+sieg(p0).toFixed(4)+' -> '+sieg(pU).toFixed(4)+')', sieg(pU)<sieg(p0));
+/* Gegenprobe zum alten Ablauf (Gewichte nur auf den ersten 85 %): dieselbe Umkehrung laesst die Gewichte unveraendert - das war der Fehler */
+var LLm=require('../core/model/lagen_lauf.js'), altAblauf=function(zz){ var me=zz.filter(function(z){ return !z.r.zusatz && ((z.r.datum<'2026-08-01' && (z.r.rolle==='lernen'||z.r.rolle==='pruefen')) || (z.r.datum>='2026-08-01' && LF.frei(z.r, VERS, idx))); }), sp=LLm.teile(me); return LA.trainieren(sp.training, sp.stopp, ['staerke'], T4); };
+var a0=altAblauf(Z), a1=altAblauf(umdrehen(Z, istLetzte));
+u.pruef('Gegenprobe alter Ablauf: dieselbe Umkehrung aendert die Gewichte NICHT (Runde '+a0.runde+'/'+a1.runde+') - so blieben neue Spiele ohne Wirkung', a0.runde===a1.runde && JSON.stringify(a0.gewichte)===JSON.stringify(a1.gewichte));
+var pV=prod(umdrehen(Z, function(z){ return z.r.datum>='2026-08-01' && z.r.datum<'2026-12-21'; }));
+u.pruef('Gegenprobe: Ergebnisse des versiegelten Blocks umgedreht -> Gewichte, Runde und Rundenwahl unveraendert', gleicheGewichte(p0, pV) && pV.runde===p0.runde && JSON.stringify(pV.rundenwahl)===JSON.stringify(p0.rundenwahl));
+var pN=prod(umdrehen(Z, function(z){ return z.r.datum==='2026-12-28' || z.r.datum==='2026-12-29'; }));
+u.pruef('Gegenprobe: nicht archivierte bzw. nicht ausgewertete Spiele umgedreht -> Gewichte unveraendert', gleicheGewichte(p0, pN));
+var T2={ maxRunden:2, geduld:2, lernrate:1, bremse:0.0001 };   /* alle 47 Spalten: noch weniger Runden, damit die Rundenwahl gleich bleibt */
+var hA=H.trainieren(H.lernbestand(Z, '2027-06-30', VERS, idx), T2, null, { maxRunden:10, geduld:10 }), hU=H.trainieren(H.lernbestand(umdrehen(Z, istLetzte), '2027-06-30', VERS, idx), T2, null, { maxRunden:10, geduld:10 });
+u.pruef('Herausforderer A und Absd: juengste freigegebene Spiele wirken ebenfalls in den Gewichten (Runde A '+hA.A.runde+'/'+hU.A.runde+')', JSON.stringify(hA.A.gewichte)!==JSON.stringify(hU.A.gewichte) && JSON.stringify(hA.Absd.gewichte)!==JSON.stringify(hU.Absd.gewichte) && hA.A.runde===hU.A.runde);
+u.block('Auftrag 1.2: Selbstpruefung nach der Lernfreigabe, Spiel-ID fuer Spiel-ID');
+var SP=require('../core/model/selbstpruefung.js'), VREAL=JSON.parse(require('fs').readFileSync(require('path').join(__dirname,'..','core','model','versiegelt.json'),'utf8'));
+u.pruef('Voraussetzung: Testwelt nutzt die echten Daten der Lernfreigabe ('+VREAL.stichtag+', ab '+VREAL.lernfreigabe.ab+')', VREAL.stichtag===VERS.stichtag && VREAL.lernfreigabe.ab===VERS.lernfreigabe.ab && VREAL.lernfreigabe.versiegeltBis===VERS.lernfreigabe.versiegeltBis);
+function sp(prod){ return SP.pruefen({ produktion:{ mengen:[prod] }, archiv:archiv }).filter(function(x){ return x.gruppe==='versiegelung' || /Gewichten/.test(x.frage); }); }
+function kopie(o){ return JSON.parse(JSON.stringify(o)); }
+var r0=sp(p0);
+u.pruef('ordnungsgemaess freigegebene Spiele werden NICHT beanstandet ('+p0.freigegebene.length+' Spiel-IDs, letztes Spiel '+p0.bis+')', r0.length===3 && r0.every(function(x){ return x.ok; }) && p0.bis>'2026-12-21');
+var zV=Z.filter(function(z){ return z.r.datum==='2026-12-10'; })[0], bV=kopie(p0); bV.freigegebene.push([zV.r.id, LF.archivSchluessel(zV.r)]); bV.freigegebeneSpiele++; bV.trainingsspiele++;
+u.pruef('Gegenprobe: eine Spiel-ID aus dem versiegelten Block (10.12.) -> FEHL, obwohl die Zahlen zusammenpassen', sp(bV).some(function(x){ return !x.ok && /versiegelt/.test(x.beleg); }));
+var zG=Z.filter(function(z){ return z.r.datum==='2026-12-28'; })[0], bG=kopie(p0); bG.freigegebene.push([zG.r.id, LF.archivSchluessel(zG.r)]); bG.freigegebeneSpiele++; bG.trainingsspiele++;
+u.pruef('Gegenprobe: eine nicht vorab archivierte Spiel-ID (28.12.) -> FEHL', sp(bG).some(function(x){ return !x.ok && /gesperrt/.test(x.beleg); }));
+var bD=kopie(p0), f0=bD.freigegebene[0], t0=f0[1].split('|'); bD.freigegebene[0]=['fx20270115_'+t0[2]+'_'+t0[3], f0[1]];
+u.pruef('Gegenprobe: Spiel-ID mit anderem Datum als der Archiveintrag -> FEHL', sp(bD).some(function(x){ return !x.ok && /passt nicht/.test(x.beleg); }));
+var bW=kopie(p0); bW.freigegebene.push(bW.freigegebene[0]); bW.freigegebeneSpiele++; bW.trainingsspiele++;
+u.pruef('Gegenprobe: doppelt gezaehlte Spiel-ID -> FEHL', sp(bW).some(function(x){ return !x.ok && /doppelt/.test(x.beleg); }));
+var bZ=kopie(p0); bZ.trainingsspiele+=5;
+u.pruef('Gegenprobe: Zahl der Lernspiele passt nicht zu den Einzelbelegen -> FEHL', sp(bZ).some(function(x){ return !x.ok; }));
+var bS=kopie(p0); bS.vorStichtagBis='2026-09-03';
+u.pruef('Gegenprobe: Spiel nach dem Stichtag unter "vor dem Stichtag" -> FEHL', sp(bS).some(function(x){ return !x.ok; }));
+var bA=kopie(p0); bA.gewichtsspiele=Math.round(bA.trainingsspiele*0.85);
+u.pruef('Gegenprobe: Gewichte nur auf 85 % der Lernspiele (alter Ablauf) -> FEHL', sp(bA).some(function(x){ return !x.ok && /Gewichten/.test(x.frage); }));
+var bO=kopie(p0); delete bO.freigegebene;
+u.pruef('Gegenprobe: Datei ohne Einzelbelege mit Spielen nach dem Stichtag -> FEHL', sp(bO).some(function(x){ return !x.ok; }));
+u.pruef('Gegenprobe: ohne Archiv ist keine freigegebene Spiel-ID belegbar -> FEHL', SP.pruefen({ produktion:{ mengen:[p0] }, archiv:null }).some(function(x){ return x.gruppe==='versiegelung' && !x.ok; }));
 u.block('F2/F3: Herausforderer lernen, tippen, werden archiviert');
 var lern=H.lernbestand(Z, '2027-06-30', VERS, idx);
 u.pruef('Lernbestand der Herausforderer = Lernbestand der Produktion', lern.length===mit.trainingsspiele);
@@ -89,4 +140,38 @@ var sp4=JSON.parse(JSON.stringify(prog)); sp4.ab='2027-01-11'; PA.aufnehmen(arL,
 u.pruef('nach der Auswertung bleibt alles fest; Verlust fuer den letzten Stand gerechnet', eL.letzter.erstelltAm==='2027-01-10' && typeof eL.ergebnis.verlustLetzter==='number' && typeof eL.ergebnis.verlustAlternativenLetzter.A==='number');
 var VL={ eintraege:{ 't.1|2027-01-12|hx|gx':eL } }, qL=H.strom(VL, VERS, LF.archivIndex(VL), 'core');
 u.pruef('Vergleich nimmt Tipp und Alternativen aus demselben (letzten) Stand', qL.length===1 && qL[0].s.stand==='letzter' && qL[0].s.p[0]===0.5);
+u.block('Auftrag 1.3: fortlaufende Verfahrenswechsel, Rueckkehr und Verschlechterung');
+/* Tag-fuer-Tag-Simulation: je Tag 40 Spiele, Tipp und Alternativen am Vortag archiviert (mit der dann geltenden Basis), Ergebnis nach dem Spiel.
+   Welt (nur vom Datum abhaengig): A besser als der Core; F ab Tag 30 deutlich besser als A; F ab Tag 160 schaedlich. */
+function simuliere(tage, start, welt, seed){
+  var R=rnd(seed), ar={ eintraege:{} }, st=null, pb=PB.leer(), log=[];
+  for(var t=0;t<tage;t++){
+    var heute=tag(start, t), idxS;
+    Object.keys(ar.eintraege).forEach(function(k){ var a=ar.eintraege[k]; if(!a.ergebnis && a.datum<heute){ var p=a.wahr, v=a.zufall, y=v<p[0]?0:(v<p[0]+p[1]?1:2); a.ergebnis={ ausgang:['Heimsieg','Remis','Auswaertssieg'][y] }; } });
+    idxS=LF.archivIndex(ar); st=H.vergleichen(ar, VERS, idxS, pb, st, heute); log.push({ heute:heute, basis:(st.uebernommen&&st.uebernommen.id)||'core', seit:st.basisSeit });
+    var basis=(st.uebernommen&&st.uebernommen.id)||'core', d=tag(heute,1), q=welt(t+1);
+    for(var i=0;i<40;i++){ var h=0.25+0.5*R(), wahr=[h,0.24,0.76-h], z=R(), mix=function(m){ return m>=0?wahr.map(function(x,j){ return m*x+(1-m)*[0.45,0.27,0.28][j]; }):[wahr[2],wahr[1],wahr[0]].map(function(x,j){ return -m*x+(1+m)*[0.45,0.27,0.28][j]; }); };
+      var al={ core:mix(q.core), A:mix(q.A), F:mix(q.F), Absd:mix(q.Absd) }, alt={ A:al.A, F:al.F, Absd:al.Absd, basis:basis }; if(basis!=='core') alt.core=al.core;
+      ar.eintraege['t.1|'+d+'|h'+t+'_'+i+'|g'+t+'_'+i]={ liga:'t.1', datum:d, erstelltAm:heute, p:al[basis], alternativen:alt, wahr:wahr, zufall:z }; }
+  }
+  return { st:st, pb:pb, log:log, archiv:ar };
+}
+var W=function(t){ return { core:0.2, A:0.6, Absd:0.2, F:t<30?0.2:(t<160?0.97:-0.6) }; };
+var S=simuliere(230, '2027-01-01', W, 11), V=S.st.verlauf;
+u.pruef('Wechselkette Core -> A -> F -> (Verschlechterung) zurueck zu A: '+V.map(function(w){ return w.am+' '+w.von+'->'+w.zu; }).join(' | '), V.length>=3 && V[0].von==='core' && V[0].zu==='A' && V[1].von==='A' && V[1].zu==='F' && V[2].von==='F' && V[2].zu==='A' && /Wirkungskontrolle/.test(V[2].grund));
+var hv=S.pb.versuche.filter(function(v){ return v.art==='herausforderer'; });
+u.pruef('je Vergleichsgruppe ein eigener Pruefbuch-Versuch ('+hv.map(function(v){ return v.nr+':'+v.ergebnis.basis+'@'+(v.ergebnis.seit||'Beginn'); }).join(', ')+')', hv.length>=3 && hv[0].ergebnis.basis==='core' && hv[1].ergebnis.basis==='A' && hv[2].ergebnis.basis==='F' && new Set(hv.map(function(v){ return v.kennung; })).size===hv.length);
+var tagDiff=function(a,b){ return (Date.parse(b)-Date.parse(a))/86400000; };
+var erstBlick=function(v){ return v.ergebnis.blicke.length?v.ergebnis.blicke[0].am:null; };
+u.pruef('neue Gruppe zaehlt nur Spiele nach dem Wechsel: erster Blick fruehestens 500 Spiele (13 Spieltage) danach ('+hv.slice(1).map(function(v){ return v.ergebnis.seit+' -> '+erstBlick(v); }).join(', ')+')', hv.slice(1).every(function(v){ return !erstBlick(v) || tagDiff(v.ergebnis.seit, erstBlick(v))>=13; }));
+u.pruef('nach dem Wechsel tritt der Core als Herausforderer mit an', hv[1].ergebnis.verfahren.indexOf('core')>=0 && hv[1].ergebnis.verfahren.indexOf('A')<0);
+var gR=S.st.gruppen.filter(function(g){ return g.basis==='A' && g.seit===V[2].am; })[0];
+u.pruef('nach der Ruecknahme beginnt fuer A eine neue Gruppe ab '+V[2].am+'; ihre Kontrolle und Blicke nutzen nur Spiele danach', !!gR && (gR.kontrolle||[]).every(function(k){ return tagDiff(V[2].am, k.am)>=13; }) && (gR.blicke||[]).every(function(b){ return tagDiff(V[2].am, b.am)>=13; }));
+u.pruef('F wird nach der Ruecknahme nicht aus alten Daten wieder uebernommen', V.slice(3).every(function(w){ return w.zu!=='F'; }));
+var S2=simuliere(230, '2027-01-01', function(t){ return { core:0.2, A:0.6, Absd:0.2, F:t<30?0.2:0.97 }; }, 11);
+u.pruef('Gegenprobe: ohne Verschlechterung bleibt F (keine Ruecknahme)', S2.st.verlauf.length===2 && S2.st.uebernommen.id==='F');
+var S3=simuliere(80, '2027-01-01', function(){ return { core:0.6, A:0.2, Absd:0.2, F:0.2 }; }, 12);
+u.pruef('Gegenprobe: Core ist am besten -> kein Wechsel', S3.st.verlauf.length===0 && !S3.st.uebernommen);
+var SP3=require('../core/model/selbstpruefung.js'), spR=SP3.pruefen({ pruefbuch:S.pb, herausforderer:S.st }).filter(function(x){ return /Herausforderer/.test(x.frage); });
+u.pruef('Selbstpruefung erkennt den nach der Ruecknahme geltenden Stand als belegt', spR.length>0 && spR.every(function(x){ return x.ok; }));
 process.exit(u.bilanz()?1:0);

@@ -45,19 +45,32 @@ function ausTageslauf(datei, e, heute){
   (e.ergebnisse||[]).forEach(function(x){
     if(!x.r || !x.r.besteHuerde) return;
     var def=ERK.definition(x.h, e.dims||[]); if(!def || liste.some(function(a){ return a.def.id===def.id; })) return;
-    liste.push(alsKandidat({ art:'lage', def:def, angenommen:heute, pruefung:{ z:x.r.z, huerde:x.r.huerde, pruefbuchVersuch:e.pruefbuchVersuch, fenster:x.r.fenster }, uebernahme:{ huerde:x.r.huerde, z:x.r.z, pruefbuchVersuch:e.pruefbuchVersuch } }));
+    liste.push(alsKandidat({ art:'lage', def:def, angenommen:heute, unbekanntAb:e.unbekanntAb||undefined, pruefung:{ z:x.r.z, huerde:x.r.huerde, pruefbuchVersuch:e.pruefbuchVersuch, fenster:x.r.fenster }, uebernahme:{ huerde:x.r.huerde, z:x.r.z, pruefbuchVersuch:e.pruefbuchVersuch } }));
     neu.push(def.id); geaendert=true;
   });
   return { datei:d, neu:neu, geaendert:geaendert };
 }
 function hash(t){ var h=2166136261; for(var i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return ('0000000'+h.toString(16)).slice(-8); }
-module.exports={ uebergeben:uebergeben, ausTageslauf:ausTageslauf, GRUND_KANDIDAT:GRUND_KANDIDAT };
+/* Auftrag 2k (20.12.2026): die neue Uebergabe behaelt das Gedaechtnis der alten Datei.
+   - Von der Wirkungskontrolle verworfene (schaedliche) Erkenntnisse kommen durch keine neue Uebergabe zurueck in die Tipps.
+   - Wirkungsbloecke (wirkung, wirkungSeit) bleiben erhalten; Kandidaten des Tageslaufs bleiben Kandidaten;
+     an unbekannten Spielen bestaetigte Erkenntnisse (bestaetigung.js) bleiben aktiv, ausser sie sind schaedlich. */
+function mitGedaechtnis(out, alt){
+  if(!alt) return out;
+  var schaed=alt.schaedlich||[];
+  if(schaed.length){ out.aktiv=out.aktiv.filter(function(e){ return schaed.indexOf(e.def.id)<0; }); out.schaedlich=schaed.slice(); out.verworfen=out.verworfen||[];
+    (alt.verworfen||[]).filter(function(e){ return schaed.indexOf(e.def&&e.def.id)>=0; }).forEach(function(e){ if(!out.verworfen.some(function(v){ return v.def&&v.def.id===e.def.id; })) out.verworfen.push(e); }); }
+  out.aktiv.forEach(function(e){ var a=(alt.aktiv||[]).filter(function(x){ return x.def&&e.def&&x.def.id===e.def.id; })[0]; if(a && a.wirkung){ e.wirkung=a.wirkung; e.wirkungSeit=a.wirkungSeit; } });
+  var kt=ausTageslauf(alt, {}, out.stand).datei.kandidatenTageslauf; if(kt.length) out.kandidatenTageslauf=kt;
+  (alt.aktiv||[]).filter(function(e){ return e.herkunft==='tageslauf-bestaetigt' && schaed.indexOf(e.def.id)<0; }).forEach(function(e){ if(!out.aktiv.some(function(a){ return a.def.id===e.def.id; })) out.aktiv.push(e); });
+  return out;
+}
+module.exports={ mitGedaechtnis:mitGedaechtnis, uebergeben:uebergeben, ausTageslauf:ausTageslauf, GRUND_KANDIDAT:GRUND_KANDIDAT };
 if(require.main===module){
   var g=path.join(__dirname,'generated'), lv=JSON.parse(fs.readFileSync(path.join(g,'lernverlauf.json'),'utf8')), buch=PB.laden()||PB.leer();
   var out=uebergeben(lv, buch, new Date().toISOString().slice(0,10), require('./lernverlauf.js').codestand()), efA=path.join(g,'erkenntnisse.json'), alt=fs.existsSync(efA)?JSON.parse(fs.readFileSync(efA,'utf8')):null;
   if(out.gesperrt){ console.log('Erkenntnisse: '+out.hinweis+' erkenntnisse.json bleibt unveraendert.'); process.exit(0); }
-  if(alt){ var kt=ausTageslauf(alt, {}, out.stand).datei.kandidatenTageslauf; if(kt.length) out.kandidatenTageslauf=kt;
-    (alt.aktiv||[]).filter(function(e){ return e.herkunft==='tageslauf-bestaetigt'; }).forEach(function(e){ if(!out.aktiv.some(function(a){ return a.def.id===e.def.id; })) out.aktiv.push(e); }); }   /* an unbekannten Spielen bestaetigte Kandidaten (bestaetigung.js) bleiben aktiv */   /* Kandidaten des Tageslaufs bleiben Kandidaten (nicht in aktiv) */
+  out=mitGedaechtnis(out, alt);
   fs.writeFileSync(path.join(g,'erkenntnisse.json'), JSON.stringify(out,null,1)+'\n'); PB.speichern(buch);
   console.log('Erkenntnisse: '+out.aktiv.length+' uebernommen, '+out.nichtUebernommen.length+' nicht uebernommen, '+out.verworfen.length+' verworfen'+(out.huerde?' (Huerde '+out.huerde+', Pruefbuch-Versuch '+out.pruefbuchVersuch+')':'')+'.');
 }
