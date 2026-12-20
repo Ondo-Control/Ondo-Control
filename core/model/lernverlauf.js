@@ -117,7 +117,8 @@ function zyklus(zeilen, stichtag, opt, zustand, uhr){
   var neuR=LL.waehle('alle', lernenA, pruefenA, basisKand, training, folgen, zustand.champion, stichtag);
   var testsW=LL.testStand(); LL.setzeHuerde(null); LL.setzeTestgrenze(null);
   PB.eintragen(zustand.buch, anW, 'merkmalswahl', fpW, LL.modellversion(), stichtag, { gewaehlt:neuR.gewaehlt.slice(), testsTatsaechlich:testsW.gezaehlt, testsAusgelassen:testsW.ausgelassen });
-  zustand.champion=neuR.champion.champion;
+  /* 20.12.2026: in fruehen Zyklen (weniger als zwei Jahresfolgen, z. B. 2012) waehlt lagen_lauf.waehle ohne Champion-Regel; dann bleibt der bisherige Champion */
+  zustand.champion=neuR.champion?neuR.champion.champion:zustand.champion;
   var mAlt=LA.trainieren(spV.training, spV.stopp, alt.gewaehlt, training), mNeuOhne=LA.trainieren(sp.training, sp.stopp, neuR.gewaehlt, training);
   var gNeu=neuR.gewaehlt.concat(erworben.filter(function(g){ return neuR.gewaehlt.indexOf(g)<0; })).concat(eNamen);
   var mNeu=gNeu.length>neuR.gewaehlt.length?LA.trainieren(sp.training, sp.stopp, gNeu, trE):mNeuOhne;
@@ -128,7 +129,7 @@ function zyklus(zeilen, stichtag, opt, zustand, uhr){
   var rec={ stichtag:stichtag, bis:ende, spieleBekannt:pool.length, spieleZukunft:zukunft.length, grundmodell:grund, huerdeWahl:anW.neu?anW.huerde:anW.versuch.huerde, pruefbuchVersuche:zustand.buch.versuche.length,
     verlust:{ roh:runden(mittel(verluste.roh)), kalibriert:runden(mittel(verluste.kalibriert)), alt:runden(mittel(verluste.alt)), neu:runden(mittel(verluste.neu)), neuOhneErkenntnisse:runden(mittel(verluste.neuOhneErkenntnisse)) },
     kalibrierung:kal2,
-    gewaehlt:{ alt:alt.gewaehlt.slice(), neu:neuR.gewaehlt.slice(), champion:neuR.champion.aktion, erkenntnisseAngewandt:erk.map(function(e){ return e.def.id; }) },
+    gewaehlt:{ alt:alt.gewaehlt.slice(), neu:neuR.gewaehlt.slice(), champion:neuR.champion?neuR.champion.aktion:'ohne Champion-Regel (weniger als zwei Jahresfolgen)', erkenntnisseAngewandt:erk.map(function(e){ return e.def.id; }) },
     vergleiche:{ neuGegenRoh:vgl('roh','neu'), neuGegenKalibriert:vgl('kalibriert','neu'), neuGegenAlt:vgl('alt','neu'), altGegenKalibriert:vgl('kalibriert','alt'), kalibriertGegenRoh:vgl('roh','kalibriert'), erkenntnisseBeitrag:vgl('neuOhneErkenntnisse','neu') } };
   /* Wirkung jeder angewandten Erkenntnis an den nie gesehenen zwoelf Monaten: mit allen gegen ohne diese eine */
   rec.wirkungErkenntnisse=erk.map(function(e){

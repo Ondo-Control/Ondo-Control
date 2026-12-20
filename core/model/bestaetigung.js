@@ -91,7 +91,7 @@ function lauf(faelle, basis, vers, buch, heute, opt, idx){
     var g=gruppen[ab].sort(function(a,b){ return a.f.id<b.f.id?-1:1; });
     var ids=faelle.filter(function(f){ return f.ab===ab; }).map(function(f){ return f.id; }).sort();
     var fp={ n:ids.length, letzte:ab, summe:ids.join(';')+'@'+ab }, an=PB.anmelden(buch, 'bestaetigung', fp, MODELL, ids.length), v;
-    if(an.neu){ PB.eintragen(buch, an, 'bestaetigung', fp, MODELL, heute, { studie:'sequenziell', plan:{ schritt:SCHRITT, blicke:BLICKE, abbruchAb:ABBRUCH_AB, ausgabe:'OBF-artig, Bonferroni ueber Blicke' }, kandidaten:ids, testsTatsaechlich:ids.length, blicke:[] }); v=buch.versuche[buch.versuche.length-1]; }
+    if(an.neu){ PB.eintragen(buch, an, 'bestaetigung', fp, MODELL, heute, { studie:'sequenziell', plan:{ schritt:SCHRITT, blicke:BLICKE, abbruchAb:ABBRUCH_AB, ausgabe:'O\'Brien-Fleming-artige Ausgabefunktion (Lan-DeMets), exakte Grenzen (Armitage-McPherson-Rowe)' }, kandidaten:ids, testsTatsaechlich:ids.length, blicke:[] }); v=buch.versuche[buch.versuche.length-1]; }
     else v=an.versuch;
     out.pruefbuchVersuche.push(v.nr);
     var bl=v.ergebnis.blicke=v.ergebnis.blicke||[];

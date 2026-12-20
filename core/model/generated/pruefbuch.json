@@ -574,7 +574,7 @@
    "huerde": 3.12,
    "ergebnis": {
     "studie": "verfahren-bestaetigung",
-    "status": "angemeldet",
+    "status": "ausgewertet",
     "plan": {
      "frage": "Tippt das Verfahren F (Mittel der Wahrscheinlichkeiten aus A = lineares Modell mit allen bekannten Gruppen und E = Gradient Boosting auf den Logits von A) mit kleinerem Log-Loss 1X2 als der heutige Core (neu = Merkmalswahl je Zyklus wie im Lernverlauf)?",
      "zyklen": [
@@ -630,7 +630,126 @@
       "hinweis": "Der Effekt im Entwurf ist eher zu gross geschaetzt (Auswahl des Besten); die wahre Macht ist eher kleiner."
      }
     },
-    "testsTatsaechlich": 1
+    "testsTatsaechlich": 1,
+    "ausgewertetAm": "2026-12-20",
+    "haupt": {
+     "vorsprung": 0.00008,
+     "standardfehler": 0.00026,
+     "z": 0.3,
+     "huerde": 3.12,
+     "bestanden": false,
+     "spiele": 22582
+    },
+    "neben": {
+     "A": {
+      "vorsprung": 0.00003,
+      "standardfehler": 0.00027,
+      "z": 0.12,
+      "spiele": 22582,
+      "p": 0.452241
+     },
+     "E": {
+      "vorsprung": 0.00003,
+      "standardfehler": 0.00027,
+      "z": 0.11,
+      "spiele": 22582,
+      "p": 0.456205
+     },
+     "FgegenKal": {
+      "vorsprung": 0.00008,
+      "standardfehler": 0.00026,
+      "z": 0.3,
+      "spiele": 22582
+     },
+     "neuGegenKal": {
+      "vorsprung": 0,
+      "standardfehler": 0,
+      "z": 0,
+      "spiele": 22582
+     },
+     "verlust": {
+      "kal": 1.0339,
+      "neu": 1.0339,
+      "A": 1.0338,
+      "E": 1.0338,
+      "F": 1.0338
+     },
+     "jeZyklus": [
+      {
+       "stichtag": "2012-07-01",
+       "n": 3490,
+       "kal": 1.0456,
+       "neu": 1.0456,
+       "A": 1.0461,
+       "E": 1.0462,
+       "F": 1.0461
+      },
+      {
+       "stichtag": "2013-07-01",
+       "n": 4332,
+       "kal": 1.0331,
+       "neu": 1.0331,
+       "A": 1.0335,
+       "E": 1.0335,
+       "F": 1.0334
+      },
+      {
+       "stichtag": "2014-07-01",
+       "n": 5472,
+       "kal": 1.0346,
+       "neu": 1.0346,
+       "A": 1.0344,
+       "E": 1.0344,
+       "F": 1.0343
+      },
+      {
+       "stichtag": "2015-07-01",
+       "n": 5472,
+       "kal": 1.0415,
+       "neu": 1.0415,
+       "A": 1.0417,
+       "E": 1.0417,
+       "F": 1.0417
+      },
+      {
+       "stichtag": "2016-07-01",
+       "n": 3816,
+       "kal": 1.0119,
+       "neu": 1.0119,
+       "A": 1.0108,
+       "E": 1.0108,
+       "F": 1.0107
+      }
+     ]
+    },
+    "kontrolleNeu": [
+     {
+      "stichtag": "2012-07-01",
+      "lernverlauf": 1.0456,
+      "hier": 1.0456
+     },
+     {
+      "stichtag": "2013-07-01",
+      "lernverlauf": 1.0331,
+      "hier": 1.0331
+     },
+     {
+      "stichtag": "2014-07-01",
+      "lernverlauf": 1.0346,
+      "hier": 1.0346
+     },
+     {
+      "stichtag": "2015-07-01",
+      "lernverlauf": 1.0415,
+      "hier": 1.0415
+     },
+     {
+      "stichtag": "2016-07-01",
+      "lernverlauf": 1.0119,
+      "hier": 1.0119
+     }
+    ],
+    "angenommen": []
    },
    "wiederholt": 0
   }
