@@ -67,6 +67,9 @@ function trainieren(zeilen, opt, bsdWerte, einstBaeume, erk){
   return { A:A, E:mE, namen:namen, Absd:Absd, defs:w.defs, info:{ lernspiele:zeilen.length, gewichtsspiele:zeilen.length, rundenA:A.runde, baeumeRunden:eW.runden, rundenAbsd:Absd.runde, bsdMitWert:mitWert, gruppen:gr,
     erkenntnisse:w.defs.map(function(d){ return d.id||d.name; }), quellenGruppen:w.gruppen.slice(), erkenntnisNachweis:nachweis } };
 }
+/* Gespeicherte Modelle aller Verfahren (fuer die Selbstpruefung: das aktive Modell wird nachgerechnet; zusammen etwa 25 KB) */
+function packen(m){ var lin=function(a){ return { namen:a.namen, standardisierung:a.standardisierung, gewichte:a.gewichte }; };
+  return { A:lin(m.A), Absd:lin(m.Absd), E:{ cuts:m.E.cuts, baeume:m.E.baeume }, namen:m.namen, defs:m.defs||[] }; }
 function vorhersagen(m, x){
   var pA=LA.vorhersage(m.A, x), F0=new Float64Array(K); for(var k=0;k<K;k++) F0[k]=Math.log(Math.max(1e-12,pA[k]));
   var pE=Array.prototype.slice.call(BA.wahrscheinlichkeiten(BA.logits(m.E, matrix([{ x:x }], m.namen), F0, m.namen.length, K), K));
@@ -137,20 +140,28 @@ function nachbauen(id, stand, buch, bis){
   var nr=w.versuch||Number((/Pruefbuch-Versuch (\d+)/.exec(w.grund||'')||[])[1])||null;   /* alte Eintraege: Versuch steht nur im Grund */
   return { id:id, name:nameVon(id), am:w.am, versuch:nr, z:w.z, vorsprung:w.vorsprung, spiele:w.spiele, vorher:w.von, vorherStand:vor, nachgebaut:true };
 }
+function kurz(t){ var h=2166136261; for(var i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return ('0000000'+h.toString(16)).slice(-8); }
 function aktivId(stand){ return (stand.uebernommen&&stand.uebernommen.id)||'core'; }
 function vergleichen(archiv, vers, idx, buch, stand, heute){
   stand=JSON.parse(JSON.stringify(stand||{ schema:2, uebernommen:null, gruppen:[] })); stand.verlauf=stand.verlauf||[];
   var basis=(stand.uebernommen&&stand.uebernommen.id)||'core', seit=stand.basisSeit!==undefined?stand.basisSeit:((stand.uebernommen&&stand.uebernommen.am)||''), ids=idsFuer(basis);
-  var s=strom(archiv, vers, idx, basis, seit), k=Math.min(B.BLICKE, Math.floor(s.length/B.SCHRITT));
-  var g={ basis:basis, seit:seit, verfahren:ids, freieSpiele:s.length, naechsterBlickBei:k<B.BLICKE?(k+1)*B.SCHRITT:null, blicke:[] }, alt=stand.gruppen.filter(function(x){ return x.basis===basis && (x.seit||'')===seit; })[0];
+  var s0=strom(archiv, vers, idx, basis, seit), alt=stand.gruppen.filter(function(x){ return x.basis===basis && (x.seit||'')===seit; })[0];
+  /* Auftrag 21.12.2026: feste Reihenfolge der Vergleichsspiele je Gruppe (gespeichert, Kurzschluessel). Spaet ausgewertete Spiele frueherer Tage
+     kommen hinten dazu; jeder Blick und jeder Kontrollblock nimmt genau die gespeicherten Spiele. */
+  var fest=alt&&alt.pruefdaten||[], jeK={}, drin={}; s0.forEach(function(q){ jeK[kurz(q.k)]=q; }); fest.forEach(function(x){ drin[x]=1; });
+  var fehlt=fest.filter(function(x){ return !jeK[x]; }), s=fest.filter(function(x){ return jeK[x]; }).map(function(x){ return jeK[x]; }).concat(s0.filter(function(q){ return !drin[kurz(q.k)]; }));
+  var k=Math.min(B.BLICKE, Math.floor(s.length/B.SCHRITT));
+  var g={ basis:basis, seit:seit, verfahren:ids, freieSpiele:s.length, naechsterBlickBei:k<B.BLICKE?(k+1)*B.SCHRITT:null, blicke:[], pruefdaten:[] };
   if(alt) g=Object.assign(alt, { freieSpiele:s.length, naechsterBlickBei:g.naechsterBlickBei }); else stand.gruppen.push(g);
+  if(fehlt.length){ g.grund='Vergleichsspiele frueherer Blicke unvollstaendig ('+fehlt.length+' fehlen) - kein neuer Blick, keine Entscheidung'; stand.stand=heute; return stand; }
+  var merke=function(n){ if((g.pruefdaten||[]).length<n) g.pruefdaten=s.slice(0, n).map(function(q){ return kurz(q.k); }); };
   stand.stand=heute; stand.basisSeit=seit; stand.lernfreigabe=vers.lernfreigabe?vers.lernfreigabe.ab:null;
   /* Wirkungskontrolle des uebernommenen Verfahrens (vor dem Vergleich: ein schaedliches Verfahren wird sofort zurueckgenommen) */
   if(basis!=='core'){
     var vorher=stand.uebernommen.vorher||'core', ERK=require('./erkenntnisse.js'); g.kontrolle=g.kontrolle||[];
     for(var bk=g.kontrolle.length+1; bk*B.SCHRITT<=s.length; bk++){
       var rk=blickRechnen(s.slice((bk-1)*B.SCHRITT, bk*B.SCHRITT), vorher);   /* vorsprung > 0: der Vorgaenger waere besser gewesen */
-      var schaden=rk.z>=-ERK.Z_SCHADEN; g.kontrolle.push(Object.assign({ block:bk, gegen:vorher, am:heute, schaedlich:schaden }, rk));
+      merke(bk*B.SCHRITT); var schaden=rk.z>=-ERK.Z_SCHADEN; g.kontrolle.push(Object.assign({ block:bk, gegen:vorher, am:heute, schaedlich:schaden }, rk));
       if(schaden){
         stand.uebernommen=vorherigerStand(stand.uebernommen, stand, buch); stand.basisSeit=heute;
         stand.verlauf.push({ am:heute, von:basis, zu:vorher, aktiv:aktivId(stand), grund:'Wirkungskontrolle: in Block '+bk+' ('+rk.spiele+' Spiele nach dem Wechsel) signifikant schlechter als '+vorher+' (z '+rk.z+' >= '+(-ERK.Z_SCHADEN)+')' });
@@ -164,7 +175,7 @@ function vergleichen(archiv, vers, idx, buch, stand, heute){
   var fp={ n:ids.length, letzte:stand.lernfreigabe||'', summe:ids.join(';')+'@'+basis+(seit?'@'+seit:'') }, an=PB.anmelden(buch, 'herausforderer', fp, MODELL, ids.length), v;
   if(an.neu){ PB.eintragen(buch, an, 'herausforderer', fp, MODELL, heute, { studie:'herausforderer', basis:basis, seit:seit||null, verfahren:ids, plan:{ schritt:B.SCHRITT, blicke:B.BLICKE, abbruchAb:B.ABBRUCH_AB }, testsTatsaechlich:ids.length, blicke:[] }); v=buch.versuche[buch.versuche.length-1]; }
   else v=an.versuch;
-  g.pruefbuchVersuch=v.nr; var bl=v.ergebnis.blicke=v.ergebnis.blicke||[];
+  g.pruefbuchVersuch=v.nr; var bl=v.ergebnis.blicke=v.ergebnis.blicke||[]; merke(k*B.SCHRITT);
   ids.forEach(function(id){
     var fr=bl.filter(function(b){ return b.id===id; }), letzter=fr[fr.length-1];
     if(letzter && letzter.entscheidung!=='laufend') return;
@@ -182,6 +193,12 @@ function vergleichen(archiv, vers, idx, buch, stand, heute){
     stand.uebernommen=best.id==='core'?null:{ id:best.id, name:nameVon(best.id), am:heute, versuch:v.nr, z:best.z, vorsprung:best.vorsprung, spiele:best.spiele, vorher:basis, vorherStand:alter||null };
     stand.basisSeit=heute;
     stand.verlauf.push({ am:heute, von:basis, zu:best.id, aktiv:aktivId(stand), versuch:v.nr, z:best.z, vorsprung:best.vorsprung, spiele:best.spiele, grund:'bestaetigt im Pruefbuch-Versuch '+v.nr+' (Blick '+best.blick+', '+best.spiele+' Spiele seit '+(seit||'Beginn')+', z '+best.z+')' });
+  } else if(ids.every(function(id){ var f=bl.filter(function(b){ return b.id===id; }); return f.length && f[f.length-1].entscheidung!=='laufend'; })){
+    /* Auftrag 21.12.2026: alle Verfahren dieser Gruppe abgelehnt -> der Vergleich hoert nicht auf. Die Verfahren lernen taeglich weiter; ab heute
+       beginnt eine neue Runde mit eigenem Pruefbuch-Versuch (Regel unveraendert: Alpha des Versuchs aus dem Pruefbuch, Blicke je 500 Spiele) und
+       NUR mit Spielen nach heute. Die Basis bleibt; eine laufende Wirkungskontrolle geht in der neuen Gruppe mit neuen Spielen weiter. */
+    stand.runden=stand.runden||[]; stand.runden.push({ am:heute, basis:basis, seit:seit||null, versuch:v.nr, ergebnis:'alle Verfahren abgelehnt ('+ids.map(function(id){ var f=bl.filter(function(b){ return b.id===id; }); return id+': '+f[f.length-1].entscheidung; }).join(', ')+')', neueRundeAb:heute });
+    g.abgeschlossen=heute; stand.basisSeit=heute;
   }
   return stand;
 }
@@ -193,7 +210,7 @@ function text(st){
   if(g && g.grund) t+=g.grund+'.'; else if(g){ var je={}; (g.blicke||[]).forEach(function(b){ je[b.id]=b; }); t+=Object.keys(je).map(function(id){ var b=je[id]; return id+': Blick '+b.blick+', '+b.spiele+' Spiele, z '+b.z+' (Grenze '+b.grenze+'), '+b.entscheidung; }).join('; ')+'.'; }
   return t;
 }
-module.exports={ wissenNurImCore:wissenNurImCore, kontrollGruppen:kontrollGruppen, wissen:wissen, aktivId:aktivId, idsFuer:idsFuer, VERFAHREN:VERFAHREN, BSD:BSD, MODELL:MODELL, bekannteGruppen:bekannteGruppen, lernbestand:lernbestand, mitBsd:mitBsd, trainieren:trainieren, vorhersagen:vorhersagen, anhaengen:anhaengen, strom:strom, vergleichen:vergleichen, text:text };
+module.exports={ packen:packen, wissenNurImCore:wissenNurImCore, kontrollGruppen:kontrollGruppen, wissen:wissen, aktivId:aktivId, idsFuer:idsFuer, VERFAHREN:VERFAHREN, BSD:BSD, MODELL:MODELL, bekannteGruppen:bekannteGruppen, lernbestand:lernbestand, mitBsd:mitBsd, trainieren:trainieren, vorhersagen:vorhersagen, anhaengen:anhaengen, strom:strom, vergleichen:vergleichen, text:text };
 
 if(require.main===module){
   var hier=__dirname, lies=function(p){ return JSON.parse(fs.readFileSync(p,'utf8')); }, opt=function(n){ var f=path.join(hier,'generated',n); return fs.existsSync(f)?lies(f):null; };
@@ -213,7 +230,7 @@ if(require.main===module){
   var buch=PB.laden()||PB.leer(), alt=opt('herausforderer.json'), st=vergleichen(archiv, vers, idx, buch, alt, heute);
   var n=prog?anhaengen(prog, m, st, bsdKommend):0;
   if(prog) fs.writeFileSync(path.join(hier,'generated','prognose.json'), JSON.stringify(prog,null,1)+'\n');
-  st.lernen=m.info; st.lernen.freigegebeneSpiele=lern.filter(function(z){ return z.r.datum>=vers.stichtag; }).length; st.lernen.bsdKommend=Object.keys(bsdKommend).length; st.getippt=n; st.text=text(st);
+  st.modelle=packen(m); st.lernen=m.info; st.lernen.freigegebeneSpiele=lern.filter(function(z){ return z.r.datum>=vers.stichtag; }).length; st.lernen.bsdKommend=Object.keys(bsdKommend).length; st.getippt=n; st.text=text(st);
   st.verfahren=VERFAHREN; st.hinweis='Alternative Verfahren werden mit demselben freien Bestand wie die Produktion trainiert, vorab archiviert und an freigegebenen Spielen gruppensequenziell gegen den Core verglichen (Pruefbuch, keine e-Werte). Ein bestaetigtes Verfahren wird uebernommen.';
   fs.writeFileSync(path.join(hier,'generated','herausforderer.json'), JSON.stringify(st,null,1)+'\n'); PB.speichern(buch);
   console.log(st.text+' Gelernt mit '+m.info.lernspiele+' Spielen (davon freigegeben '+st.lernen.freigegebeneSpiele+'), Bzzoiro-Werte '+m.info.bsdMitWert+', getippt '+n+' Spiele ('+Math.round((Date.now()-t0)/1000)+' s).');

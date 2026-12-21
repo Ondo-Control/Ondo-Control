@@ -6,7 +6,8 @@
      1. Vorab-Archiv: fuer kommende Spiele wird der Wert der Quelle VOR dem Anstoss festgehalten (quellen_archiv.json, nie ueberschrieben).
      2. Unabhaengige Bestaetigung (bestaetigung.lauf, gruppensequenziell, Pruefbuch): gelernt wird auf freien Spielen vor 'unbekanntAb' (Werte
         aus der Quelle, nur aus Spielen vor dem jeweiligen Spieltag gebaut), gemessen NUR an freien Spielen ab 'unbekanntAb' mit vorab
-        archiviertem Wert. Bestaetigt -> status 'bestaetigt'; verworfen -> status 'verworfen'.
+        archiviertem Wert. Bestaetigt -> status 'bestaetigt'; verworfen -> neue Runde (bleibt Kandidat, nur Spiele nach dem Tag der Ablehnung,
+        eigener Pruefbuch-Versuch; die Ablehnung steht in runden).
      3. Anwenden: das Modell der Quelle wird auf dem Lernbestand der Produktion neu trainiert (zweistufig) - mit den Gruppen der Produktion UND
         allen uebernommenen Lage-Erkenntnissen UND der Quelle. So ueberschreibt es keine gelernte Erkenntnis; prognose.js setzt es nur ein,
         wenn es alle Merkmale des benutzten Produktionsmodells enthaelt (aufnahme.vorhersageErweitert), sonst steht der Grund im Tipp.
@@ -18,6 +19,7 @@ var AU=require('./aufnahme.js'), LA=require('./lagen.js'), LL=require('./lagen_l
 function hash(t){ var h=2166136261; for(var i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return ('0000000'+h.toString(16)).slice(-8); }
 function schluessel(m){ return m.quelle+'|'+m.datei; }
 function gruppe(m){ return 'quelle_'+hash(schluessel(m)); }
+function naechsterTag(d){ var t=new Date(d+'T00:00:00Z'); t.setUTCDate(t.getUTCDate()+1); return t.toISOString().slice(0,10); }
 function tage(a,b){ return (Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/86400000; }
 function leer(){ return { schema:1, hinweis:'Werte selbst gefundener Quellen fuer kommende Spiele, festgehalten VOR dem Anstoss (erstelltAm < Spieltag); nie ueberschrieben. Nur abgeleitete Zahlen.', quellen:{} }; }
 /* CSV-Text -> Merkmalsbau (zeitpunkttreu: nur Spiele vor dem Spieltag; zeitFehler muss 0 sein) */
@@ -99,7 +101,11 @@ function schritt(m, text, ctx, qa, buch, heute, kommende, erk, opt){
     m.bestaetigungsstand=r.stand[0]&&r.stand[0].stand; ber.stand=m.bestaetigungsstand;
     if(x && x.entscheidung && x.entscheidung!=='laufend'){   /* auch eine frueher gerechnete, noch nicht eingetragene Entscheidung */
       if(x.entscheidung==='bestaetigt'){ m.status='bestaetigt'; m.bestaetigung={ am:heute, blick:x.blick, z:x.z, grenze:x.grenze, vorsprung:x.vorsprung, spiele:x.spiele, pruefbuchVersuch:x.pruefbuchVersuch||null }; m.wirkungSeit=heute; }
-      else { m.status='verworfen'; m.verworfen={ am:heute, grund:'unabhaengige Bestaetigung: '+x.entscheidung+' (Blick '+x.blick+', z '+x.z+')' }; }
+      else {   /* Auftrag 21.12.2026: eine abgelehnte Quelle sperrt sich nicht fuer immer. Die naechste Runde zaehlt nur Spiele nach heute,
+                  mit eigenem Pruefbuch-Versuch (neues unbekanntAb = neue Kennung, eigenes Alpha); die Regel selbst bleibt unveraendert. */
+        m.verworfen={ am:heute, grund:'unabhaengige Bestaetigung: '+x.entscheidung+' (Blick '+x.blick+', z '+x.z+')' };
+        m.runden=m.runden||[]; m.runden.push({ am:heute, unbekanntAb:ab, pruefbuchVersuch:x.pruefbuchVersuch||null, ergebnis:'abgelehnt: '+x.entscheidung+' (Blick '+x.blick+', z '+x.z+')', neueRundeAb:naechsterTag(heute) });
+        m.unbekanntAb=naechsterTag(heute); delete m.letzterBlick; delete m.bestaetigungsstand; ber.neueRunde=m.unbekanntAb; }
     } else if(x) m.letzterBlick={ blick:x.blick, z:x.z, grenze:x.grenze, entscheidung:x.entscheidung };
   } else {
     var Zk=zeilenFuer(mitErg, m, bau, qa, m.wirkungSeit), wk=B.wirkungskontrolle(Zk, ctx.basis, kand, m.wirkungSeit, vers, opt, idx, m.wirkung||[]);

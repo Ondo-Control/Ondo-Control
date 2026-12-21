@@ -191,6 +191,7 @@ var WK=function(t, st){ var k=st?(st.verlauf||[]).length:0; return QK[Math.min(k
 var SOLL=[['core','A'],['A','F'],['F','Absd'],['Absd','F'],['F','A'],['A','core']], beiWechsel=[], nV=0;
 function pruefeWechsel(st, heute, pb){
   var V=st.verlauf||[]; if(V.length===nV) return; nV=V.length;
+  st.modelle=H.packen(m);   /* wie herausforderer.js: gespeicherte Modelle fuer die Nachrechnung */
   var w=V[V.length-1], akt=H.aktivId(st), pr={ ab:heute, spiele:[{ datum:tag(heute,2), liga:'t.1', schluessel:{ heim:'hk', gast:'gk' }, prognose:{ heimsieg:0.45, remis:0.27, auswaertssieg:0.28 }, tipp:'Heimsieg', x:Z[7].x, modell:{ quelle:'Core' } }] };
   H.anhaengen(pr, m, st, null); var s=pr.spiele[0], tx=H.text(st);
   var progOk=s.alternativen.basis===akt && (akt==='core' ? (s.prognose.heimsieg===0.45 && !s.ohneUebernahme) : (Math.abs(s.prognose.heimsieg-s.alternativen[akt][0])<0.001 && Math.abs(s.prognose.auswaertssieg-s.alternativen[akt][2])<0.001 && s.ohneUebernahme.heimsieg===0.45));
@@ -205,7 +206,8 @@ u.pruef('bei jedem Wechsel: gemeldetes Ziel = tatsaechlich aktives Verfahren = g
 u.pruef('bei jedem Wechsel: Prognose tippt mit dem aktiven Verfahren (Core: eigener Tipp, sonst Wahrscheinlichkeit des Verfahrens)', beiWechsel.length===6 && beiWechsel.every(function(b){ return b.prognose; }));
 u.pruef('bei jedem Wechsel: Bericht nennt den Wechsel und das aktive Verfahren', beiWechsel.length===6 && beiWechsel.every(function(b){ return b.text; }));
 u.pruef('bei jedem Wechsel: Selbstpruefung bestaetigt Zustand, Vorgeschichte und Prognose'+(beiWechsel.some(function(b){ return !b.selbst; })?' (FEHL: '+beiWechsel.filter(function(b){ return !b.selbst; }).map(function(b){ return b.am+' '+b.fehl.join('/'); }).join('; ')+')':''), beiWechsel.length===6 && beiWechsel.every(function(b){ return b.selbst; }));
-u.pruef('Endzustand: Core aktiv, keine Uebernahme, Basis seit der letzten Ruecknahme', !SK.st.uebernommen && H.aktivId(SK.st)==='core' && SK.st.basisSeit===VK2[5].am);
+var rNach=(SK.st.runden||[]).filter(function(r){ return r.am>VK2[5].am; }), sollSeit=rNach.length?rNach[rNach.length-1].am:VK2[5].am;
+u.pruef('Endzustand: Core aktiv, keine Uebernahme, Basis seit der letzten Ruecknahme bzw. seit der letzten neuen Runde danach ('+SK.st.basisSeit+', Runden danach: '+rNach.map(function(r){ return r.am; }).join(',')+')', !SK.st.uebernommen && H.aktivId(SK.st)==='core' && SK.st.basisSeit===sollSeit && rNach.every(function(r){ return r.basis==='core' && /alle Verfahren abgelehnt/.test(r.ergebnis); }));
 /* Gegenproben der Selbstpruefung am Stand nach der Ruecknahme Absd -> F (aktiv F, Vorgaenger A) */
 var b4=beiWechsel[3]||{ st:{}, pb:PB.leer(), pr:{ spiele:[] } }, spF=function(st, pr){ return SP.pruefen({ pruefbuch:b4.pb, herausforderer:st, prognose:pr||b4.pr }).filter(function(x){ return !x.ok && /Herausforderer|aktiven Verfahren/.test(x.frage); }); };
 u.pruef('Voraussetzung: Stand nach Absd -> F ist sauber (aktiv '+(b4.st.uebernommen&&b4.st.uebernommen.id)+', Vorgaenger '+(b4.st.uebernommen&&b4.st.uebernommen.vorher)+')', b4.aktiv==='F' && b4.st.uebernommen.vorher==='A' && spF(b4.st).length===0);

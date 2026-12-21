@@ -83,32 +83,72 @@ function vergleicheBlicke(zeilen, basis, kand, ab, vers, opt, idx, Ns){
     return { spiele:v.n, vorsprung:Math.round(v.differenz*1e6)/1e6, standardfehler:Math.round(v.standardfehler*1e6)/1e6, z:v.standardfehler>0?Math.round(v.differenz/v.standardfehler*100)/100:0 }; });
 }
 function vergleichen(zeilen, basis, kand, ab, vers, opt, idx, N){ return vergleicheBlicke(zeilen, basis, kand, ab, vers, opt, idx, [N])[0]; }
-/* Lauf ueber alle Kandidaten. faelle: [{ id, ab, zeilen, kand:{ gruppe, M } }]. Je Gruppe gleichen ab-Datums ein Pruefbuch-Versuch (bei Start). */
+/* Auftrag 21.12.2026: Waehrend einer laufenden Bestaetigung bleiben Versuch, Vergleichsmodelle und Pruefdaten fest und nachvollziehbar.
+   - Versuchsidentitaet: ein Kandidat gehoert zu genau dem Pruefbuch-Versuch, in dem er angemeldet wurde (Mitgliedschaft in ergebnis.kandidaten).
+     Scheiden andere Kandidaten derselben Gruppe aus (entschieden), wechselt sein Versuch nicht - frueher entstand dann ein neuer Versuch und der
+     Kandidat begann mit frischem Alpha von vorn. Spaeter hinzukommende Kandidaten mit gleichem unbekanntAb bekommen einen eigenen Versuch.
+   - Vergleichsmodelle: beim ersten Blick einmal auf den freien Spielen vor unbekanntAb trainiert und im Versuch gespeichert (ergebnis.modelle);
+     jeder spaetere Blick rechnet mit genau diesen Gewichten (keine Aenderung durch neue Daten, neue Merkmalswahl oder Rechenweg).
+   - Pruefdaten: die Reihenfolge der Spiele wird im Versuch festgehalten (ergebnis.pruefdaten, Kurzschluessel). Blick k nimmt genau die ersten
+     k*SCHRITT gespeicherten Spiele; neue freie Spiele (auch spaet ausgewertete aelterer Spieltage) kommen nur hinten dazu. Fehlt ein Spiel eines
+     frueheren Blicks, wird kein neuer Blick gerechnet und der Grund steht im Versuch. */
+function kurz(z){ var t=LF.archivSchluessel(z.r), h=2166136261; for(var i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return ('0000000'+h.toString(16)).slice(-8); }
+function lin(a){ return { namen:a.namen, standardisierung:a.standardisierung, gewichte:a.gewichte, runde:a.runde }; }
+function lernVor(zeilen, ab, vers, idx){
+  var lern=zeilen.filter(function(z){ return z.r.datum<ab && !z.r.zusatz && typeof z.y==='number' && z.y>=0 && frei(z, vers, idx) && (z.r.rolle==='lernen'||z.r.rolle==='pruefen'||!z.r.rolle); });
+  LF.sperre([lern], vers, idx); return lern;
+}
+function fingerLern(lern){ var h=2166136261; lern.map(function(z){ return kurz(z)+z.y; }).sort().forEach(function(t){ for(var i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } }); return lern.length+'-'+('0000000'+h.toString(16)).slice(-8); }
+function festerStrom(zeilen, ab, vers, idx, liste){
+  var s=strom(zeilen, ab, vers, idx), je={}, drin={}; s.forEach(function(z){ je[kurz(z)]=z; }); (liste||[]).forEach(function(k){ drin[k]=1; });
+  return { zeilen:(liste||[]).filter(function(k){ return je[k]; }).map(function(k){ return je[k]; }).concat(s.filter(function(z){ return !drin[kurz(z)]; })), fehlt:(liste||[]).filter(function(k){ return !je[k]; }) };
+}
+function versuchVon(buch, id, ab){ return ((buch&&buch.versuche)||[]).filter(function(v){ return v.art==='bestaetigung' && v.letzte===ab && v.ergebnis && (v.ergebnis.kandidaten||[]).indexOf(id)>=0; })[0]||null; }
+/* Lauf ueber alle Kandidaten. faelle: [{ id, ab, zeilen, kand:{ gruppe, M } }]. */
 function lauf(faelle, basis, vers, buch, heute, opt, idx){
   var out={ stand:[], ergebnisse:[], pruefbuchVersuche:[] }, gruppen={};
   faelle.forEach(function(f){ var st=stand(f.ab, f.zeilen, vers, idx); out.stand.push({ id:f.id, stand:st }); if(st.blick>0) (gruppen[f.ab]=gruppen[f.ab]||[]).push({ f:f, st:st }); });
   Object.keys(gruppen).sort().forEach(function(ab){
-    var g=gruppen[ab].sort(function(a,b){ return a.f.id<b.f.id?-1:1; });
-    var ids=faelle.filter(function(f){ return f.ab===ab; }).map(function(f){ return f.id; }).sort();
-    var fp={ n:ids.length, letzte:ab, summe:ids.join(';')+'@'+ab }, an=PB.anmelden(buch, 'bestaetigung', fp, MODELL, ids.length), v;
-    if(an.neu){ PB.eintragen(buch, an, 'bestaetigung', fp, MODELL, heute, { studie:'sequenziell', plan:{ schritt:SCHRITT, blicke:BLICKE, abbruchAb:ABBRUCH_AB, ausgabe:'O\'Brien-Fleming-artige Ausgabefunktion (Lan-DeMets), exakte Grenzen (Armitage-McPherson-Rowe)' }, kandidaten:ids, testsTatsaechlich:ids.length, blicke:[] }); v=buch.versuche[buch.versuche.length-1]; }
-    else v=an.versuch;
-    out.pruefbuchVersuche.push(v.nr);
-    var bl=v.ergebnis.blicke=v.ergebnis.blicke||[];
-    g.forEach(function(e){
-      var frueher=bl.filter(function(b){ return b.id===e.f.id; }), letzter=frueher[frueher.length-1];
-      if(letzter && letzter.entscheidung!=='laufend'){ out.ergebnisse.push(Object.assign({ abgeschlossen:true }, letzter)); return; }
-      if(letzter && letzter.blick>=e.st.blick){ out.ergebnisse.push(Object.assign({ unveraendert:true }, letzter)); return; }
-      /* alle noch nicht gerechneten Blicke in Reihenfolge (jeder an genau den ersten k*SCHRITT freien Spielen), Halt bei Entscheidung */
-      var von=letzter?letzter.blick+1:1, ks=[]; for(var k=von;k<=e.st.blick;k++) ks.push(k);
-      var rs=vergleicheBlicke(e.f.zeilen, basis, e.f.kand, ab, vers, opt, idx, ks.map(function(k){ return k*SCHRITT; }));
-      for(var q=0;q<ks.length;q++){
-        var k2=ks[q], r=rs[q], gz=Math.round(grenze(k2, v.alphaJeTest)*100)/100;
-        var ent=(r.z>=gz && r.vorsprung>0)?'bestaetigt':(k2>=BLICKE?'verworfen':(k2>=ABBRUCH_AB && r.z<0?'verworfen (aussichtslos)':'laufend'));
-        var b={ id:e.f.id, blick:k2, am:heute, spiele:r.spiele, vorsprung:r.vorsprung, standardfehler:r.standardfehler, z:r.z, grenze:gz, entscheidung:ent };
-        bl.push(b);
-        if(ent!=='laufend' || q===ks.length-1){ out.ergebnisse.push(Object.assign({ huerde:gz, bestaetigt:ent==='bestaetigt', pruefbuchVersuch:v.nr }, b)); break; }
-      }
+    var je={}, neue=[];
+    gruppen[ab].forEach(function(e){ var v=versuchVon(buch, e.f.id, ab); if(v) (je[v.nr]=je[v.nr]||{ v:v, g:[] }).g.push(e); else neue.push(e); });
+    if(neue.length){   /* neu anzumelden: genau die Kandidaten, die noch in keinem Versuch stehen (gleiches ab, noch ohne Blick) */
+      var ids=neue.map(function(e){ return e.f.id; }).sort(), fp={ n:ids.length, letzte:ab, summe:ids.join(';')+'@'+ab }, an=PB.anmelden(buch, 'bestaetigung', fp, MODELL, ids.length), v0;
+      if(an.neu){ PB.eintragen(buch, an, 'bestaetigung', fp, MODELL, heute, { studie:'sequenziell', plan:{ schritt:SCHRITT, blicke:BLICKE, abbruchAb:ABBRUCH_AB, ausgabe:'O\'Brien-Fleming-artige Ausgabefunktion (Lan-DeMets), exakte Grenzen (Armitage-McPherson-Rowe)' }, kandidaten:ids, testsTatsaechlich:ids.length, blicke:[], modelle:{}, pruefdaten:[] }); v0=buch.versuche[buch.versuche.length-1]; }
+      else v0=an.versuch;
+      je[v0.nr]=je[v0.nr]||{ v:v0, g:[] }; je[v0.nr].g=je[v0.nr].g.concat(neue);
+    }
+    Object.keys(je).map(Number).sort(function(a,b){ return a-b; }).forEach(function(nr){
+      var v=je[nr].v, g=je[nr].g.sort(function(a,b){ return a.f.id<b.f.id?-1:1; }), E=v.ergebnis;
+      out.pruefbuchVersuche.push(v.nr);
+      var bl=E.blicke=E.blicke||[]; E.modelle=E.modelle||{}; E.pruefdaten=E.pruefdaten||[];
+      g.forEach(function(e){
+        var frueher=bl.filter(function(b){ return b.id===e.f.id; }), letzter=frueher[frueher.length-1];
+        if(letzter && letzter.entscheidung!=='laufend'){ out.ergebnisse.push(Object.assign({ abgeschlossen:true, huerde:letzter.grenze, bestaetigt:letzter.entscheidung==='bestaetigt', pruefbuchVersuch:v.nr }, letzter)); return; }
+        var fs=festerStrom(e.f.zeilen, ab, vers, idx, E.pruefdaten);
+        if(fs.fehlt.length){ var gr='Pruefdaten frueherer Blicke unvollstaendig ('+fs.fehlt.length+' Spiele fehlen) - kein neuer Blick';
+          E.hinweise=(E.hinweise||[]); if(!E.hinweise.some(function(h){ return h.am===heute && h.grund===gr; })) E.hinweise.push({ am:heute, grund:gr });
+          out.ergebnisse.push(Object.assign({ unveraendert:true, grund:gr }, letzter||{ id:e.f.id, blick:0, entscheidung:'laufend' })); return; }
+        var kMax=Math.min(BLICKE, Math.floor(fs.zeilen.length/SCHRITT));
+        if(letzter && letzter.blick>=kMax){ out.ergebnisse.push(Object.assign({ unveraendert:true }, letzter)); return; }
+        if(E.pruefdaten.length<kMax*SCHRITT) E.pruefdaten=fs.zeilen.slice(0, kMax*SCHRITT).map(kurz);   /* nur hinten verlaengert: die ersten Eintraege stehen schon so */
+        var lern=lernVor(e.f.zeilen, ab, vers, idx), fl=fingerLern(lern), mo=E.modelle[e.f.id];
+        if(!mo){   /* Vergleichsmodelle einmal festlegen */
+          var M=Object.assign({}, LA.MERKMALE, e.f.kand.M), o=Object.assign({}, opt||LL.TRAINING, { merkmale:M }), sp=LL.teile(lern);
+          mo=E.modelle[e.f.id]={ am:heute, basis:basis.slice(), gruppe:e.f.kand.gruppe, lernspiele:lern.length, lernFingerabdruck:fl, ohne:lin(LA.trainieren(sp.training, sp.stopp, basis, o)), mit:lin(LA.trainieren(sp.training, sp.stopp, basis.concat([e.f.kand.gruppe]), o)), abBlick:letzter?letzter.blick+1:1 };
+        } else if(mo.lernFingerabdruck!==fl || JSON.stringify(mo.basis)!==JSON.stringify(basis)){
+          var gr2='Lernbestand oder Basis seit dem Festlegen veraendert ('+(mo.lernFingerabdruck!==fl?'Lernbestand '+mo.lernFingerabdruck+' -> '+fl:'')+(JSON.stringify(mo.basis)!==JSON.stringify(basis)?' Basis '+mo.basis.join(',')+' -> '+basis.join(','):'')+') - gerechnet wird weiter mit den festgelegten Modellen';
+          E.hinweise=(E.hinweise||[]); if(!E.hinweise.some(function(h){ return h.grund===gr2; })) E.hinweise.push({ am:heute, id:e.f.id, grund:gr2 });
+        }
+        var von=letzter?letzter.blick+1:1, rows=fs.zeilen.slice(0, kMax*SCHRITT), va=LA.verlusteAuf(mo.ohne, rows), vb=LA.verlusteAuf(mo.mit, rows);
+        for(var k2=von;k2<=kMax;k2++){
+          var N=k2*SCHRITT, vv=LA.vergleich(rows.slice(0,N), va.slice(0,N), vb.slice(0,N)), r={ spiele:vv.n, vorsprung:Math.round(vv.differenz*1e6)/1e6, standardfehler:Math.round(vv.standardfehler*1e6)/1e6, z:vv.standardfehler>0?Math.round(vv.differenz/vv.standardfehler*100)/100:0 };
+          var gz=Math.round(grenze(k2, v.alphaJeTest)*100)/100;
+          var ent=(r.z>=gz && r.vorsprung>0)?'bestaetigt':(k2>=BLICKE?'verworfen':(k2>=ABBRUCH_AB && r.z<0?'verworfen (aussichtslos)':'laufend'));
+          var b={ id:e.f.id, blick:k2, am:heute, spiele:r.spiele, vorsprung:r.vorsprung, standardfehler:r.standardfehler, z:r.z, grenze:gz, entscheidung:ent };
+          bl.push(b);
+          if(ent!=='laufend' || k2===kMax){ out.ergebnisse.push(Object.assign({ huerde:gz, bestaetigt:ent==='bestaetigt', pruefbuchVersuch:v.nr }, b)); break; }
+        }
+      });
     });
   });
   return out;
@@ -159,7 +199,7 @@ function kontrolleErkenntnisse(erk, zeilen, basis, vers, opt, idx, heute, basisN
 }
 /* Ergebnis in erkenntnisse.json uebernehmen: bestaetigt -> aktiv (herkunft tageslauf-bestaetigt), verworfen -> verworfen; laufende bleiben Kandidaten (mit Stand) */
 function inErkenntnisse(erk, faelle, r){
-  var d=JSON.parse(JSON.stringify(erk||{})), je={}; r.ergebnisse.forEach(function(x){ if(!x.abgeschlossen && !x.unveraendert) je[x.id]=x; });
+  var d=JSON.parse(JSON.stringify(erk||{})), je={}; r.ergebnisse.forEach(function(x){ if(!x.unveraendert) je[x.id]=x; });   /* Auftrag 21.12.: auch eine frueher entschiedene, noch nicht eingetragene Entscheidung (sonst bliebe der Kandidat fuer immer haengen) */
   d.aktiv=d.aktiv||[]; d.verworfen=d.verworfen||[];
   d.kandidatenTageslauf=(d.kandidatenTageslauf||[]).filter(function(k){
     var x=k.def&&je[k.def.id], st=r.stand.filter(function(s){ return k.def && s.id===k.def.id; })[0];
@@ -172,7 +212,7 @@ function inErkenntnisse(erk, faelle, r){
   });
   return d;
 }
-module.exports={ kontrolleErkenntnisse:kontrolleErkenntnisse, wirkungskontrolle:wirkungskontrolle, vergleicheBlicke:vergleicheBlicke, grenzenExakt:grenzenExakt, Q:Q, SCHRITT:SCHRITT, BLICKE:BLICKE, ABBRUCH_AB:ABBRUCH_AB, ausgabe:ausgabe, grenze:grenze, grenzen:grenzen, frei:frei, strom:strom, stand:stand, vergleichen:vergleichen, lauf:lauf, lagenFaelle:lagenFaelle, inErkenntnisse:inErkenntnisse };
+module.exports={ kurz:kurz, versuchVon:versuchVon, festerStrom:festerStrom, kontrolleErkenntnisse:kontrolleErkenntnisse, wirkungskontrolle:wirkungskontrolle, vergleicheBlicke:vergleicheBlicke, grenzenExakt:grenzenExakt, Q:Q, SCHRITT:SCHRITT, BLICKE:BLICKE, ABBRUCH_AB:ABBRUCH_AB, ausgabe:ausgabe, grenze:grenze, grenzen:grenzen, frei:frei, strom:strom, stand:stand, vergleichen:vergleichen, lauf:lauf, lagenFaelle:lagenFaelle, inErkenntnisse:inErkenntnisse };
 
 if(require.main===module){
   var fs=require('fs'), path=require('path'), g=path.join(__dirname,'generated'), lies=function(n){ var f=path.join(g,n); return fs.existsSync(f)?JSON.parse(fs.readFileSync(f,'utf8')):null; };
@@ -192,7 +232,7 @@ if(require.main===module){
   var r=lauf(faelle, ctx.basis, vers, buch, heute, optB, idx), neu=inErkenntnisse(erk, faelle, r);
   if(r.pruefbuchVersuche.length) PB.speichern(buch);
   fs.writeFileSync(path.join(g,'erkenntnisse.json'), JSON.stringify(neu,null,1)+'\n');
-  var nB=r.ergebnisse.filter(function(x){ return x.bestaetigt && !x.abgeschlossen && !x.unveraendert; }).length;
+  var nB=r.ergebnisse.filter(function(x){ return x.bestaetigt && !x.unveraendert; }).length;
   bericht({ wirkungskontrolle:erkK.bericht, wirkungskontrolleGegen:nameK, verworfenWirkung:erkK.verworfen.length, produktionNeu:nB>0 || erkK.verworfen.length>0, neuBestaetigt:nB, kandidaten:nK, pruefbuchVersuche:r.pruefbuchVersuche, stand:r.stand, ergebnisse:r.ergebnisse });
   r.stand.forEach(function(s){ console.log('Kandidat '+s.id+': '+s.stand.freieSpiele+' freie Spiele ab '+s.stand.ab+', Blick '+s.stand.blick+(s.stand.grund?' - '+s.stand.grund:'')); });
   r.ergebnisse.forEach(function(x){ console.log('  '+x.id+': Blick '+x.blick+', z '+x.z+' (Grenze '+x.grenze+') -> '+x.entscheidung); });

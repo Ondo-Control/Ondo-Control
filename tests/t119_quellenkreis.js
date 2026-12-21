@@ -40,7 +40,7 @@ var ERK={ aktiv:[{ art:'lage', herkunft:'tageslauf-bestaetigt', def:{ id:'h_elo'
 function neuesModell(){ return { status:'kandidat', unbekanntAb:'2027-01-01', quelle:'https://zenodo.org/records/1', datei:'xg.csv', lizenz:'CC-BY-4.0', lizenzSeite:'auf der Seite bestaetigt', merkmale:['dq_xg_eigen'], stand:null }; }
 /* Tag fuer Tag: vor dem Beginn des Kreislaufs (Kandidat gefunden am 2026-12-31) wird nichts archiviert. Gibt Verlauf zurueck. */
 function simuliere(w, von, bis, opt){
-  opt=opt||{}; var m=opt.m||neuesModell(), qa=QK.leer(), buch=PB.leer(), log=[], heute=von, snap=null, ueberschrieben=0, aenderungen=0;
+  opt=opt||{}; var m=opt.m||neuesModell(), qa=opt.qa||QK.leer(), buch=opt.buch||PB.leer(), log=[], heute=von, snap=null, ueberschrieben=0, aenderungen=0;
   while(heute<=bis){
     var ausfall=opt.ausfall && opt.ausfall.indexOf(heute)>=0, vorM=kopie(m), vorQ=kopie(qa);
     var ber=QK.schritt(m, ausfall?null:csvBis(w, heute), ctxFuer(w, heute), qa, buch, heute, kommendeFuer(w, heute), opt.erk||ERK, T);
@@ -125,8 +125,15 @@ var mW1=kopie(mW), bW1=QK.schritt(mW1, csvBis(W, hW), ctxFuer(W, hW), kopie(qW),
 u.pruef('Wirkungskontrolle mit veraenderter Datei: gleiche Bloecke und gleiches Ergebnis ('+((bW1.wirkung||{}).bloecke)+' Bloecke)', bW1.wirkung && bW1.wirkung.bloecke>=1 && JSON.stringify(mW1.wirkung)===JSON.stringify(mW2.wirkung) && bW1.status===bW2.status);
 
 u.block('1.4 (c) Gegenproben: stumme Quelle, Ausfall, Lizenz');
-var WN=welt(11, null, true), SN=simuliere(WN, '2026-12-31', '2027-08-31', { stop:function(m){ return m.status!=='kandidat'; } });
-u.pruef('Quelle ohne Information wird NICHT bestaetigt (Status '+SN.m.status+')', SN.m.status!=='bestaetigt' && !SN.m.modell);
+var WN=welt(11, null, true), SN=simuliere(WN, '2026-12-31', '2027-12-31', { stop:function(m){ return m.status!=='kandidat' || (m.runden||[]).length>0; } });
+var rN=(SN.m.runden||[])[0]||{};
+u.pruef('Quelle ohne Information wird NICHT bestaetigt (Status '+SN.m.status+', abgelehnt am '+rN.am+': '+rN.ergebnis+')', SN.m.status!=='bestaetigt' && !SN.m.modell && /verworfen/.test(rN.ergebnis||''));
+/* Auftrag 21.12.2026: die Ablehnung sperrt die Quelle nicht fuer immer - neue Runde nur mit Spielen nach dem Tag der Ablehnung, eigener Versuch */
+u.pruef('nach der Ablehnung neue Runde: Kandidat mit unbekanntAb = Tag nach der Ablehnung ('+SN.m.unbekanntAb+'), Ablehnung dokumentiert', SN.m.status==='kandidat' && SN.m.unbekanntAb===tag(rN.am,1) && !!SN.m.verworfen && rN.unbekanntAb==='2027-01-01');
+var SN2=simuliere(WN, tag(rN.am,1), '2027-12-31', { m:SN.m, qa:SN.qa, buch:SN.buch, stop:function(m){ return !!m.letzterBlick || m.status!=='kandidat' || (m.runden||[]).length>1; } });
+var vQ=SN2.buch.versuche.filter(function(v){ return v.art==='bestaetigung'; }), bQ2=vQ[1]&&vQ[1].ergebnis.blicke||[];
+u.pruef('zweite Runde mit eigenem Pruefbuch-Versuch (Versuche '+vQ.map(function(v){ return v.nr+'@'+v.letzte; }).join(', ')+'), erster Blick fruehestens 500 neue Spiele (25 Spieltage) nach der Ablehnung ('+(bQ2[0]&&bQ2[0].am)+')', vQ.length===2 && vQ[0].letzte==='2027-01-01' && vQ[1].letzte===SN.m.unbekanntAb && vQ[1].kennung!==vQ[0].kennung && bQ2.length>=1 && (Date.parse(bQ2[0].am)-Date.parse(rN.am))/86400000>=25);
+u.pruef('Gegenprobe: die Blicke der ersten Runde bleiben unveraendert', JSON.stringify(vQ[0].ergebnis.blicke)===JSON.stringify(SN.buch.versuche.filter(function(v){ return v.art==='bestaetigung'; })[0].ergebnis.blicke));
 var SA=simuliere(W, '2026-12-31', '2027-01-15', { ausfall:['2027-01-03','2027-01-04','2027-01-10'] });
 u.pruef('ausgefallener Abruf veraendert weder Modell noch Archiv (3 Ausfalltage)', SA.aenderungen===0 && SA.log.filter(function(l){ return /ausgefallen/.test(l.ber.grund||''); }).length===3);
 var mB=kopie(S1.m), qB=kopie(S1.qa), rB=QK.schritt(mB, 'kaputt;ohne;spalten\n1;2;3\n', ctxFuer(W,'2027-03-01'), qB, PB.leer(), '2027-03-01', [], ERK, T);

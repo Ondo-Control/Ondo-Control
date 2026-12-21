@@ -94,9 +94,10 @@ var dA=(tML.prognose.heimsieg-tOL.prognose.heimsieg), dAn=(tMN.prognose.heimsieg
 u.pruef('nach dem Wechsel tippt A und beruecksichtigt die Erkenntnis: in der Lage Heimsieg +'+(dA*100).toFixed(1)+' Punkte gegenueber A ohne sie, ausserhalb '+(dAn*100).toFixed(1)+' (Unterschied Lage/ausserhalb '+((dA-dAn)*100).toFixed(1)+' Punkte)', tML.alternativen.basis==='A' && Math.abs(tML.prognose.heimsieg-tML.alternativen.A[0])<0.001 && dA>0.05 && dA-dAn>0.08 && dAn<0.01);
 var xOhneInd=Object.assign({}, xLH); delete xOhneInd.hyp_ruhe; var tInd=tippA(hMit, xOhneInd).spiele[0];
 u.pruef('fehlt der Indikator im Tipp (Produktion noch ohne die Erkenntnis), wird er aus der Lage berechnet: gleicher Tipp', tInd.x.hyp_ruhe===1 && tInd.prognose.heimsieg===tML.prognose.heimsieg);
-var spE=function(hm, pr){ return SP.pruefen({ herausforderer:Object.assign({}, stA, { lernen:hm.info }), erkenntnisse:erkB, prognose:pr, pruefbuch:PB.leer() }).filter(function(x){ return /Erkenntnissen|aktiven Verfahren/.test(x.frage); }); };
+var spE=function(hm, pr, mod){ return SP.pruefen({ herausforderer:Object.assign({}, stA, { lernen:hm.info, modelle:H.packen(mod||hm) }), erkenntnisse:erkB, prognose:pr, pruefbuch:PB.leer() }).filter(function(x){ return /Erkenntnissen|aktiven Verfahren/.test(x.frage); }); };
 var sp1=spE(hMit, tippA(hMit, xLH));
-u.pruef('Selbstpruefung: Erkenntnis in allen Verfahren, Prognose mit dem aktiven Verfahren ('+sp1.length+' Pruefungen ok)', sp1.length===2 && sp1.every(function(x){ return x.ok; }));
+u.pruef('Selbstpruefung: Erkenntnis in allen Verfahren, Prognose mit dem aktiven Verfahren, aktives Modell A nachgerechnet ('+sp1.length+' Pruefungen ok)', sp1.length===3 && sp1.every(function(x){ return x.ok; }) && sp1.some(function(x){ return /nachgerechnet/.test(x.frage); }));
+u.pruef('Gegenprobe: gespeichertes Modell passt nicht zum Tipp (anderes A) -> FEHL beim Nachrechnen des aktiven Verfahrens', spE(hMit, tippA(hMit, xLH), hOhne).some(function(x){ return !x.ok && /nachgerechnet/.test(x.frage); }));
 u.pruef('Gegenprobe (alter Stand): Verfahren ohne die Erkenntnis -> Selbstpruefung FEHL, die Erkenntnis waere aus dem Tipp verdraengt', spE(hOhne, tippA(hOhne, xLH)).some(function(x){ return !x.ok && /fehlt: h_ruhe/.test(x.beleg); }));
 /* Bestaetigtes Wissen, das die Verfahren nicht kennen (hier: bestaetigte Quelle im Tipp): Tipp des Cores bleibt, Grund steht dabei */
 var tQ=tippA(hMit, xLH, { ohneAufgenommen:{ heimsieg:0.4, remis:0.3, auswaertssieg:0.3 }, prognose:{ heimsieg:0.61, remis:0.2, auswaertssieg:0.19 } }), sQ=tQ.spiele[0];

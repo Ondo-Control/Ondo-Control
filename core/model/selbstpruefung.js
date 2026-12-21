@@ -74,7 +74,7 @@ function pruefen(d){
       mitX.forEach(function(s){
         var x=Object.assign({}, s.x); (pa2.erkenntnisse||[]).forEach(function(dd){ x[dd.name]=ERK.indikator(dd, { x:x, r:{ datum:s.datum, liga:s.liga } }); });
         var pmS=(pr.mengen||[]).filter(function(m){ return m.menge==='mitAufstellung'; })[0], mitA=s.modell && s.modell.quelle && !/Rueckfall/.test(s.modell.quelle) && pmS;
-        var pp=LA.vorhersage(mitA?pmS:pa2, x), p0=LA.vorhersage(L0, x), basis=s.ohneAufgenommen||s.ohneKorrektur||s.ohneLehren||s.prognose;
+        var pp=LA.vorhersage(mitA?pmS:pa2, x), p0=LA.vorhersage(L0, x), basis=s.ohneAufgenommen||s.ohneKorrektur||s.ohneLehren||s.ohneUebernahme||s.prognose;   /* Auftrag 21.12.: nach einem Verfahrenswechsel wird das Produktionsmodell an SEINEM Tipp (ohneUebernahme) geprueft, nicht am Tipp des uebernommenen Verfahrens */
         abw=Math.max(abw, Math.abs(basis.heimsieg-pp[0]), Math.abs(basis.remis-pp[1]), Math.abs(basis.auswaertssieg-pp[2]));
         wirk+=Math.abs(pp[0]-p0[0])+Math.abs(pp[1]-p0[1])+Math.abs(pp[2]-p0[2]); n++;
       });
@@ -96,6 +96,18 @@ function pruefen(d){
     p('statistik', 'Pruefbuch: jeder geltende Versuch hat eine gezaehlte Testzahl', ohneZahl.length===0, ohneZahl.length?'ohne Zahl: '+ohneZahl.map(function(x){ return x.nr+' ('+x.art+')'; }).join(', '):'alle gezaehlt');
     var ueber=pb.versuche.filter(function(x){ return x.ergebnis && typeof x.ergebnis.testsTatsaechlich==='number' && x.ergebnis.testsTatsaechlich>x.tests; });
     p('statistik', 'Pruefbuch: kein Versuch hat mehr Tests ausgefuehrt als angemeldet', ueber.length===0, ueber.map(function(x){ return x.nr+': '+x.ergebnis.testsTatsaechlich+' > '+x.tests; }).join(', ')||pb.versuche.filter(function(x){ return x.ergebnis && typeof x.ergebnis.testsTatsaechlich==='number'; }).map(function(x){ return x.nr+': '+x.ergebnis.testsTatsaechlich+'/'+x.tests; }).join(', '));
+    /* Auftrag 21.12.2026: laufende Bestaetigungen bleiben nachvollziehbar - jeder Kandidat in genau einem Versuch, Blicke lueckenlos,
+       Vergleichsmodelle festgelegt, Pruefdaten fuer jeden Blick gespeichert */
+    var vB=pb.versuche.filter(function(x){ return x.art==='bestaetigung' && x.ergebnis; });
+    if(vB.length){ var mehrfach=[], luecke=[], ohneMod=[], ohneDaten=[], seen={};
+      vB.forEach(function(x){ var E=x.ergebnis; (E.kandidaten||[]).forEach(function(id){ var kk=id+'@'+x.letzte; if(seen[kk]) mehrfach.push(id+' (Versuche '+seen[kk]+' und '+x.nr+')'); else seen[kk]=x.nr; });
+        var jeId={}; (E.blicke||[]).forEach(function(b){ (jeId[b.id]=jeId[b.id]||[]).push(b); });
+        Object.keys(jeId).forEach(function(id){ var bb=jeId[id]; if(!bb.every(function(b,i){ return b.blick===i+1; })) luecke.push(id+' in Versuch '+x.nr);
+          if(E.modelle && !E.modelle[id]) ohneMod.push(id+' in Versuch '+x.nr);
+          if(E.pruefdaten && E.pruefdaten.length<Math.max.apply(null, bb.map(function(b){ return b.spiele; }))) ohneDaten.push(id+' in Versuch '+x.nr);
+          if((E.kandidaten||[]).indexOf(id)<0) mehrfach.push(id+' blickt in Versuch '+x.nr+' ohne dort angemeldet zu sein'); }); });
+      p('statistik', 'Bestaetigung: jeder Kandidat in genau einem Versuch, Blicke lueckenlos ab 1 (kein Neubeginn mit frischem Alpha)', !mehrfach.length && !luecke.length, mehrfach.concat(luecke).join(', ')||vB.length+' Versuch(e)');
+      p('statistik', 'Bestaetigung: Vergleichsmodelle festgelegt und Pruefdaten jedes Blicks gespeichert', !ohneMod.length && !ohneDaten.length, ohneMod.concat(ohneDaten).join(', ')||'ok'); }
     /* Ondo F2 (20.12.2026): ein uebernommener Herausforderer stuetzt sich auf einen bestaetigten Blick in einem gueltigen Versuch der Art herausforderer */
     var hf=d.herausforderer;
     /* Auftrag 2.1: aktives Verfahren, letzter Wechsel, Vorgeschichte und Prognose stimmen ueberein */
@@ -108,6 +120,10 @@ function pruefen(d){
       if(mitA.length) p('wirkung', 'Prognose tippt mit dem aktiven Verfahren ('+akt+')', mitA.every(function(s){ var b=s.alternativen.basis||'core'; if(b!==akt) return false; if(b==='core') return !s.uebernahmeAusgesetzt;
         if(s.uebernahmeAusgesetzt){ nAus++; return !!HFm.wissenNurImCore(s) && s.uebernahmeAusgesetzt.verfahren===akt && !s.ohneUebernahme; }   /* Auftrag 2.3: nur mit belegtem bestaetigtem Wissen im Tipp */
         var q=s.alternativen[b]; return Math.abs(q[0]-s.prognose.heimsieg)<0.002 && Math.abs(q[2]-s.prognose.auswaertssieg)<0.002; }), mitA.length+' Spiele mit Alternativen'+(nAus?', davon '+nAus+' mit bestaetigtem Wissen, das '+akt+' nicht kennt (Tipp des Cores bleibt)':''));
+      /* Auftrag 21.12.: das tatsaechlich aktive Modell nachrechnen (gespeicherte Gewichte bzw. Baeume des Verfahrens aus herausforderer.json) */
+      if(akt!=='core' && mitA.length){ var nachA=mitA.filter(function(s){ return !s.uebernahmeAusgesetzt; }), abwA=0, fehltM=!hf.modelle;
+        if(!fehltM) nachA.forEach(function(s){ var q=HFm.vorhersagen(hf.modelle, s.x)[akt]; abwA=Math.max(abwA, Math.abs(q[0]-s.prognose.heimsieg), Math.abs(q[1]-s.prognose.remis), Math.abs(q[2]-s.prognose.auswaertssieg)); });
+        p('wirkung', 'Tipps stammen aus dem aktiven Verfahren '+akt+' (nachgerechnet an '+nachA.length+' Spielen'+(fehltM?'':', groesste Abweichung '+abwA.toFixed(4))+')', !fehltM && abwA<0.002, fehltM?'gespeichertes Modell des Verfahrens fehlt in herausforderer.json':'Toleranz 0,002 (Tipp auf 3 Stellen gerundet)'); }
       /* Auftrag 2.3: die Verfahren lernen mit allen uebernommenen Erkenntnissen der Produktion - ein Wechsel verdraengt keine Erkenntnis aus dem Tipp */
       if(hf.lernen && erk){ var sollE=HFm.wissen(erk), istE=(hf.lernen.erkenntnisse||[]), istQ=(hf.lernen.quellenGruppen||[]), nw=hf.lernen.erkenntnisNachweis||[];
         var fehltE=sollE.defs.map(function(x){ return x.id||x.name; }).filter(function(id){ return istE.indexOf(id)<0 || !nw.some(function(n){ return n.id===id && n.inA && n.inF && n.inAbsd; }); }).concat(sollE.gruppen.filter(function(g){ return istQ.indexOf(g)<0; }));
