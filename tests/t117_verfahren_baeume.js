@@ -1,7 +1,7 @@
 /* (t117) Verfahrensvergleich vom 20.12.2026: Gradient Boosting (baeume.js) und die vorab angemeldete Bestaetigung eines Verfahrens
    (forschung/vv_bestaetigung.js, Pruefbuch-Art 'verfahren'). Erst anmelden, dann rechnen; Daten oder Code geaendert -> Sperre. */
 var u=require('./umgebung.js'), fs=require('fs'), path=require('path'), os=require('os');
-var BA=require('../core/model/baeume.js'), PB=require('../core/model/pruefbuch.js'), VB=require('../core/model/forschung/vv_bestaetigung.js');
+var BA=require('../core/model/baeume.js'), PB=require('../core/model/pruefbuch.js'), VB=require('../core/model/forschung/vv_bestaetigung.js'); var LL=require('../core/model/lagen_lauf.js');
 
 u.block('(a) baeume.js: lernt einen Zusammenhang, den das Ausgangsmodell nicht kennt; bei reinem Rauschen kaum Runden');
 function rnd(s){ return function(){ s=(s*1664525+1013904223)%4294967296; return s/4294967296; }; }
@@ -50,8 +50,11 @@ u.pruef('an der Huerde und Vorsprung positiv -> bestanden, F angenommen (nur als
 var vor=JSON.stringify(b.versuche[0].ergebnis); VB.auswerten(b, d1, erg(20,-0.01,-9), '2026-12-22');
 u.pruef('zweite Auswertung aendert das eingetragene Ergebnis nicht', JSON.stringify(b.versuche[0].ergebnis)===vor);
 
-u.block('(c) echter Versuch Nr. 7 im Pruefbuch');
+u.block('(c) echter Verfahrensversuch im Pruefbuch (angemeldet als Nr. 7, nach der Zusammenfuehrung mit main Nr. 9)');
 var echt=PB.laden(), v7=echt.versuche.filter(function(v){ return v.art==='verfahren'; })[0];
-u.pruef('Versuch '+(v7&&v7.nr)+': angemeldet vor dem Rechnen, ausgewertet mit der angemeldeten Huerde '+(v7&&v7.huerde)+', Ergebnis z '+(v7&&v7.ergebnis.haupt&&v7.ergebnis.haupt.z), !!v7 && v7.ergebnis.status==='ausgewertet' && v7.ergebnis.haupt.huerde===v7.huerde && v7.ergebnis.plan.huerde===v7.huerde && v7.ergebnis.haupt.bestanden===(v7.ergebnis.haupt.z>=v7.huerde && v7.ergebnis.haupt.vorsprung>0));
+var um=v7&&v7.umnummerierung, hAlt=um?um.urspruenglich.huerde:(v7&&v7.huerde);
+u.pruef('Versuch '+(v7&&v7.nr)+': angemeldet vor dem Rechnen, ausgewertet mit der damals angemeldeten Huerde '+hAlt+', Ergebnis z '+(v7&&v7.ergebnis.haupt&&v7.ergebnis.haupt.z), !!v7 && v7.ergebnis.status==='ausgewertet' && v7.ergebnis.haupt.huerde===hAlt && v7.ergebnis.plan.huerde===hAlt && v7.ergebnis.haupt.bestanden===(v7.ergebnis.haupt.z>=hAlt && v7.ergebnis.haupt.vorsprung>0));
+u.pruef('Umnummerierung belegt: von Nr. 7 nach Nr. '+(v7&&v7.nr)+', urspruengliches Alpha und Huerde festgehalten, geltendes Alpha 0,05/(9*10) und Huerde '+(v7&&v7.huerde), !!um && um.vonNr===7 && um.nachNr===v7.nr && v7.nr===9 && Math.abs(um.urspruenglich.alpha-PB.alphaVersuch(7))<1e-12 && Math.abs(v7.alpha-PB.alphaVersuch(9))<1e-12 && um.geltend.huerde===v7.huerde && v7.huerde===Math.round(LL.zFuer(v7.alphaJeTest)*100)/100 && v7.huerde>um.urspruenglich.huerde);
+u.pruef('Entscheidung unter der geltenden strengeren Huerde unveraendert: nicht bestanden', !!v7 && v7.ergebnis.haupt.bestanden===false && !(v7.ergebnis.haupt.z>=v7.huerde && v7.ergebnis.haupt.vorsprung>0));
 u.pruef('Plan haelt den Code-Stand der Verfahren fest (Dateien und Pruefsumme), Kennung enthaelt ihn', !!v7 && /^[0-9a-f]{12}$/.test(v7.ergebnis.plan.codestand) && v7.ergebnis.plan.dateien.length===4 && v7.kennung.indexOf(v7.ergebnis.plan.codestand)>0);
 process.exit(u.bilanz()?1:0);

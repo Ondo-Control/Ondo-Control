@@ -2,38 +2,41 @@
  "schema": 1,
  "sammeln": {
   "mannschaften": 422,
-  "zugeordnet": 386,
-  "ohneTitel": 36,
-  "mehrdeutig": 11,
+  "zugeordnet": 282,
+  "ohneTitel": 140,
+  "mehrdeutig": 4,
   "ohneVerlauf": 0,
   "fehler": 0,
-  "wikidataFehler": []
+  "wikidataFehler": [
+   "Q29: HTTP 502",
+   "Q142: terminated"
+  ]
  },
  "auswertung": {
-  "zugeordnet": 38996,
-  "abdeckung": 0.85,
+  "zugeordnet": 29243,
+  "abdeckung": 0.64,
   "versuche": [
    {
     "entscheidung": "abgelehnt",
-    "z": 1.62,
-    "vorsprung": 0.00064,
-    "standardfehler": 0.00039576,
-    "huerde": 3.14,
-    "spiele": 5084,
+    "z": 1.48,
+    "vorsprung": 0.000905,
+    "standardfehler": 0.00061172,
+    "huerde": 3.39,
+    "spiele": 3993,
     "name": "dq_wiki_stand"
    },
    {
     "entscheidung": "abgelehnt",
-    "z": 0.19,
-    "vorsprung": 0.000039,
-    "standardfehler": 0.00020841,
-    "huerde": 3.14,
-    "spiele": 5084,
+    "z": 0.47,
+    "vorsprung": 0.000103,
+    "standardfehler": 0.0002181,
+    "huerde": 3.39,
+    "spiele": 3993,
     "name": "dq_wiki_stoss"
    }
   ],
   "gewaehlt": [],
-  "pruefbuchVersuch": 5
+  "pruefbuchVersuch": 8
  },
- "text": "Wikipedia-Aufmerksamkeit (CC0): 386 von 422 Mannschaften mit Aufrufen (36 ohne sicheren Artikel, davon 11 mehrdeutig; 0 Abruffehler). dq_wiki_stand: abgelehnt (z 1.62); dq_wiki_stoss: abgelehnt (z 0.19)."
+ "text": "Wikipedia-Aufmerksamkeit (CC0): 282 von 422 Mannschaften mit Aufrufen (140 ohne sicheren Artikel, davon 4 mehrdeutig; 0 Abruffehler, Wikidata: 2 Land/Laender fehlgeschlagen). dq_wiki_stand: abgelehnt (z 1.48); dq_wiki_stoss: abgelehnt (z 0.47)."
 }

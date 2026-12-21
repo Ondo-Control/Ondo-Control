@@ -561,6 +561,56 @@
   },
   {
    "nr": 7,
+   "kennung": "aufnahme:bzzoiro|13256-5e429f62|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "art": "aufnahme:bzzoiro",
+   "am": "2026-12-21",
+   "n": 13256,
+   "letzte": "2026-05-24",
+   "summe": "5e429f62",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "tests": 2,
+   "alpha": 0.0008928571428571429,
+   "alphaJeTest": 0.00044642857142857147,
+   "huerde": 3.32,
+   "ergebnis": {
+    "bestanden": [],
+    "testsTatsaechlich": 2,
+    "testsBeleg": {
+     "commit": "103564f",
+     "datei": "core/model/generated/bsd_merkmale.json",
+     "rechnung": "bericht.versuche: dq_bsd_stamm, dq_bsd_fehlt (Huerde je 3.32), bericht.pruefbuchVersuch = 7",
+     "nachgezaehlt": "Ondo, Auftrag 21.12.2026: Testzahl 2 von ChatGPT unabhaengig bestaetigt und von Claude Code in denselben Dateien nachgesehen"
+    }
+   },
+   "wiederholt": 0
+  },
+  {
+   "nr": 8,
+   "kennung": "aufnahme:wikipedia|29243-69ea12ac|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "art": "aufnahme:wikipedia",
+   "am": "2026-12-21",
+   "n": 29243,
+   "letzte": "2026-05-24",
+   "summe": "69ea12ac",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "tests": 2,
+   "alpha": 0.0006944444444444445,
+   "alphaJeTest": 0.00034722222222222224,
+   "huerde": 3.39,
+   "ergebnis": {
+    "bestanden": [],
+    "testsTatsaechlich": 2,
+    "testsBeleg": {
+     "commit": "103564f",
+     "datei": "core/model/generated/wiki_aufmerksamkeit.json",
+     "rechnung": "auswertung.versuche: dq_wiki_stand, dq_wiki_stoss (Huerde je 3.39), auswertung.pruefbuchVersuch = 8",
+     "nachgezaehlt": "Ondo, Auftrag 21.12.2026: Testzahl 2 von ChatGPT unabhaengig bestaetigt und von Claude Code in denselben Dateien nachgesehen"
+    }
+   },
+   "wiederholt": 0
+  },
+  {
+   "nr": 9,
    "kennung": "verfahren|22582-30eb7de7|verfahren-F-v1:4b24552b236c",
    "art": "verfahren",
    "am": "2026-12-20",
@@ -569,9 +619,9 @@
    "summe": "30eb7de7",
    "modellversion": "verfahren-F-v1:4b24552b236c",
    "tests": 1,
-   "alpha": 0.0008928571428571429,
-   "alphaJeTest": 0.0008928571428571429,
-   "huerde": 3.12,
+   "alpha": 0.0005555555555555556,
+   "alphaJeTest": 0.0005555555555555556,
+   "huerde": 3.26,
    "ergebnis": {
     "studie": "verfahren-bestaetigung",
     "status": "ausgewertet",
@@ -751,11 +801,31 @@
     ],
     "angenommen": []
    },
-   "wiederholt": 0
+   "wiederholt": 0,
+   "umnummerierung": {
+    "am": "2026-12-21",
+    "vonNr": 7,
+    "nachNr": 9,
+    "urspruenglich": {
+     "nr": 7,
+     "alpha": 0.0008928571428571429,
+     "alphaJeTest": 0.0008928571428571429,
+     "huerde": 3.12
+    },
+    "geltend": {
+     "nr": 9,
+     "alpha": 0.0005555555555555556,
+     "alphaJeTest": 0.0005555555555555556,
+     "huerde": 3.26
+    },
+    "grund": "Zusammenfuehrung mit main (103564f): dort hat der echte Tageslauf vom 21.12. die Versuche 7 (Bzzoiro) und 8 (Wikipedia) angelegt; sie behalten ihre Nummern (Ondo, 21.12.2026). Der auf dem Pruef-Branch als Nr. 7 angemeldete Verfahrensvergleich wird Nr. 9 mit dem Anteil 0,05/90.",
+    "entscheidung": "Messergebnis z 0.3 (Vorsprung 0.00008): unter der urspruenglichen Huerde 3.12 und unter der geltenden Huerde 3.26 - nicht bestanden, unveraendert.",
+    "unveraendert": "Anmeldung (Kennung, Plan, Fingerabdruck, Tag) und ergebnis (einschliesslich ergebnis.haupt.huerde = urspruengliche Huerde) bleiben wie eingetragen."
+   }
   }
  ],
  "hinweis": "Anfangsstand 18.12.2026, nachgetragen aus der Git-Geschichte (jede gespeicherte Fassung der Ergebnisdateien = ein Stand mit seinen Tests; ein Lauf mit gleichem Ergebnis ist eine Wiederholung). Versuch 1 fasst alle 825 Einzeltests vom 14.11. bis 17.12. zusammen, Versuch 2 ist die Merkmalswahl vom 18.12. (192 Ideen), Versuch 3 die 28 uebrigen Tests des Tageslaufs vom 18.12. Je Versuch steht in \"aufschluesselung\", welcher Lauf wie viele Tests hatte und welche damals angenommene Entscheidung unter dem Pruefbuch gilt. Drei Positionen, weil das Budget je Versuch vergeben wird, nicht je Einzeltest: die Einzeltests teilen sich den Anteil ihres Versuchs. Gueltigkeit: siehe Feld \"gueltigkeit\" je Versuch. Nachgetragene Versuche verbrauchen Budget, werden aber nicht als gueltige Tests gezaehlt.",
- "verbraucht": 0.04375,
+ "verbraucht": 0.045,
  "nichtGezaehlt": {
   "fehleranalyseDiagnose": 5193,
   "grund": "Die Fehleranalyse (luecken.json) prueft Lage-Zellen nur als Suche nach Auffaelligkeiten; aus ihr folgt keine Entscheidung ueber Tipps. Was daraus entsteht (Hypothesen), wird als eigener Test gezaehlt. Wuerde man die 5193 Diagnose-Tests in Versuch 1 mitzaehlen, laege dessen Huerde bei 4.46; alle heute geltenden Entscheidungen (kleinstes z 4,79) laegen weiter darueber.",
@@ -793,6 +863,11 @@
     "art": "verfahren",
     "wo": "forschung/vv_bestaetigung.js",
     "tests": "vorab festgelegter Vergleich eines Lernverfahrens (Modellarchitektur) gegen den heutigen Core an Zyklen, die noch nie zur Bewertung von Verfahren benutzt wurden; Zahl der Hauptvergleiche steht im Plan vor dem Rechnen (20.12.2026: einer). Ein bestandener Versuch ist ein Beleg, keine Uebernahme: ein Wechsel des Verfahrens braucht Ondos Freigabe"
+   },
+   {
+    "art": "herausforderer",
+    "wo": "herausforderer.js",
+    "tests": "Zahl der alternativen Verfahren, die im laufenden Betrieb mitgetippt werden; je Verfahren ein gruppensequenzieller Vergleich gegen den Tipp des Cores an freigegebenen, vorab archivierten Spielen (Blicke wie bestaetigung.js); ein Versuch je Vergleichsgruppe (Basis); ein bestaetigtes Verfahren wird uebernommen (Ondo F2, 20.12.2026)"
    },
    {
     "art": "uebernahme-erkenntnisse",
@@ -837,5 +912,63 @@
    "stichtag": "2026-08-01",
    "fingerabdruck": "grundmodell|1115901e"
   }
- ]
+ ],
+ "budget": {
+  "am": "2026-12-21",
+  "rechnung": "Summe der Anteile 0,05/(j(j+1)) fuer j = 1..9 = 0,05 x (1 - 1/10) = 0.0450000",
+  "vorher": "Pruef-Branch 0.04375 (7 Versuche), main 0.0444444 (8 Versuche)",
+  "jeVersuch": [
+   {
+    "nr": 1,
+    "art": "vorlauf (alte Regeln, zusammengefasst)",
+    "alpha": 0.025
+   },
+   {
+    "nr": 2,
+    "art": "merkmalswahl",
+    "alpha": 0.008333333333333333
+   },
+   {
+    "nr": 3,
+    "art": "tageslauf 18.12. uebrige Tests (alte Regeln, zusammengefasst)",
+    "alpha": 0.004166666666666667
+   },
+   {
+    "nr": 4,
+    "art": "aufnahme:bzzoiro",
+    "alpha": 0.0025
+   },
+   {
+    "nr": 5,
+    "art": "aufnahme:wikipedia",
+    "alpha": 0.0016666666666666668
+   },
+   {
+    "nr": 6,
+    "art": "fehlerlogik",
+    "alpha": 0.0011904761904761906
+   },
+   {
+    "nr": 7,
+    "art": "aufnahme:bzzoiro",
+    "alpha": 0.0008928571428571429
+   },
+   {
+    "nr": 8,
+    "art": "aufnahme:wikipedia",
+    "alpha": 0.0006944444444444445
+   },
+   {
+    "nr": 9,
+    "art": "verfahren",
+    "alpha": 0.0005555555555555556
+   }
+  ]
+ },
+ "zusammenfuehrung": {
+  "am": "2026-12-21",
+  "main": "103564f",
+  "pruefBranch": "72e4ac3",
+  "regel": "Versuche 1-6 gleich (Fassung mit E3-Belegen), 7-8 von main, 9 = Verfahrensvergleich (vorher 7). Kein Versuch, keine Daten, keine Erkenntnis entfernt."
+ }
 }
