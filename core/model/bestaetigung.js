@@ -103,6 +103,21 @@ function festerStrom(zeilen, ab, vers, idx, liste){
   var s=strom(zeilen, ab, vers, idx), je={}, drin={}; s.forEach(function(z){ je[kurz(z)]=z; }); (liste||[]).forEach(function(k){ drin[k]=1; });
   return { zeilen:(liste||[]).filter(function(k){ return je[k]; }).map(function(k){ return je[k]; }).concat(s.filter(function(z){ return !drin[kurz(z)]; })), fehlt:(liste||[]).filter(function(k){ return !je[k]; }) };
 }
+/* Auftrag 21.12.2026 (Ondo, Punkt 2): nachtraeglich veraenderte Merkmalswerte duerfen eine laufende Bestaetigung nicht verfaelschen.
+   Die Verluste beider Vergleichsmodelle werden je Pruefspiel festgehalten (ergebnis.verluste[id], auf 1e-6 gerundet, in der Reihenfolge von
+   ergebnis.pruefdaten). Fruehere Pruefspiele rechnen immer mit den festgehaltenen Werten; nur neu hinzukommende Spiele werden berechnet und angehaengt.
+   Liefert eine Neuberechnung frueherer Spiele andere Werte (z. B. weil eine Quelle Daten alter Spiele nachgeliefert hat), steht das als Hinweis im
+   Versuch - der Lernbetrieb laeuft weiter, nichts wird gesperrt. */
+function r6(x){ return Math.round(x*1e6)/1e6; }
+function festeVerluste(E, id, mo, rows, heute){
+  E.verluste=E.verluste||{}; var f=E.verluste[id]=E.verluste[id]||{ ohne:[], mit:[] };
+  var na=LA.verlusteAuf(mo.ohne, rows).map(r6), nb=LA.verlusteAuf(mo.mit, rows).map(r6), L=Math.min(f.ohne.length, f.mit.length, rows.length), abw=0;
+  for(var i=0;i<L;i++) if(Math.abs(na[i]-f.ohne[i])>1e-9 || Math.abs(nb[i]-f.mit[i])>1e-9) abw++;
+  if(abw){ var gr='Merkmalswerte von '+abw+' Pruefspielen seit dem Festhalten veraendert - gerechnet wird mit den festgehaltenen Verlusten';
+    E.hinweise=E.hinweise||[]; if(!E.hinweise.some(function(h){ return h.am===heute && h.id===id && h.grund===gr; })) E.hinweise.push({ am:heute, id:id, grund:gr }); }
+  f.ohne=f.ohne.slice(0, L).concat(na.slice(L)); f.mit=f.mit.slice(0, L).concat(nb.slice(L));
+  return { ohne:f.ohne.slice(0, rows.length), mit:f.mit.slice(0, rows.length), abweichend:abw };
+}
 function versuchVon(buch, id, ab){ return ((buch&&buch.versuche)||[]).filter(function(v){ return v.art==='bestaetigung' && v.letzte===ab && v.ergebnis && (v.ergebnis.kandidaten||[]).indexOf(id)>=0; })[0]||null; }
 /* Lauf ueber alle Kandidaten. faelle: [{ id, ab, zeilen, kand:{ gruppe, M } }]. */
 function lauf(faelle, basis, vers, buch, heute, opt, idx){
@@ -139,7 +154,7 @@ function lauf(faelle, basis, vers, buch, heute, opt, idx){
           var gr2='Lernbestand oder Basis seit dem Festlegen veraendert ('+(mo.lernFingerabdruck!==fl?'Lernbestand '+mo.lernFingerabdruck+' -> '+fl:'')+(JSON.stringify(mo.basis)!==JSON.stringify(basis)?' Basis '+mo.basis.join(',')+' -> '+basis.join(','):'')+') - gerechnet wird weiter mit den festgelegten Modellen';
           E.hinweise=(E.hinweise||[]); if(!E.hinweise.some(function(h){ return h.grund===gr2; })) E.hinweise.push({ am:heute, id:e.f.id, grund:gr2 });
         }
-        var von=letzter?letzter.blick+1:1, rows=fs.zeilen.slice(0, kMax*SCHRITT), va=LA.verlusteAuf(mo.ohne, rows), vb=LA.verlusteAuf(mo.mit, rows);
+        var von=letzter?letzter.blick+1:1, rows=fs.zeilen.slice(0, kMax*SCHRITT), fv=festeVerluste(E, e.f.id, mo, rows, heute), va=fv.ohne, vb=fv.mit;
         for(var k2=von;k2<=kMax;k2++){
           var N=k2*SCHRITT, vv=LA.vergleich(rows.slice(0,N), va.slice(0,N), vb.slice(0,N)), r={ spiele:vv.n, vorsprung:Math.round(vv.differenz*1e6)/1e6, standardfehler:Math.round(vv.standardfehler*1e6)/1e6, z:vv.standardfehler>0?Math.round(vv.differenz/vv.standardfehler*100)/100:0 };
           var gz=Math.round(grenze(k2, v.alphaJeTest)*100)/100;
@@ -212,7 +227,7 @@ function inErkenntnisse(erk, faelle, r){
   });
   return d;
 }
-module.exports={ kurz:kurz, versuchVon:versuchVon, festerStrom:festerStrom, kontrolleErkenntnisse:kontrolleErkenntnisse, wirkungskontrolle:wirkungskontrolle, vergleicheBlicke:vergleicheBlicke, grenzenExakt:grenzenExakt, Q:Q, SCHRITT:SCHRITT, BLICKE:BLICKE, ABBRUCH_AB:ABBRUCH_AB, ausgabe:ausgabe, grenze:grenze, grenzen:grenzen, frei:frei, strom:strom, stand:stand, vergleichen:vergleichen, lauf:lauf, lagenFaelle:lagenFaelle, inErkenntnisse:inErkenntnisse };
+module.exports={ kurz:kurz, festeVerluste:festeVerluste, versuchVon:versuchVon, festerStrom:festerStrom, kontrolleErkenntnisse:kontrolleErkenntnisse, wirkungskontrolle:wirkungskontrolle, vergleicheBlicke:vergleicheBlicke, grenzenExakt:grenzenExakt, Q:Q, SCHRITT:SCHRITT, BLICKE:BLICKE, ABBRUCH_AB:ABBRUCH_AB, ausgabe:ausgabe, grenze:grenze, grenzen:grenzen, frei:frei, strom:strom, stand:stand, vergleichen:vergleichen, lauf:lauf, lagenFaelle:lagenFaelle, inErkenntnisse:inErkenntnisse };
 
 if(require.main===module){
   var fs=require('fs'), path=require('path'), g=path.join(__dirname,'generated'), lies=function(n){ var f=path.join(g,n); return fs.existsSync(f)?JSON.parse(fs.readFileSync(f,'utf8')):null; };

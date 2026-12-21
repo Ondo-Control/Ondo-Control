@@ -92,7 +92,9 @@ var MUT=[
   { name:"21.12 Bestaetigung: frueher entschiedene Entscheidung wird nie eingetragen (Kandidat haengt fest)", datei:'core/model/bestaetigung.js', von:"r.ergebnisse.forEach(function(x){ if(!x.unveraendert) je[x.id]=x; });", zu:"r.ergebnisse.forEach(function(x){ if(!x.abgeschlossen && !x.unveraendert) je[x.id]=x; });", test:'t122_bestaetigung_fest.js' },
   { name:"21.12 Quelle: nach der Ablehnung fuer immer gesperrt (keine neue Runde)", datei:'core/model/quellen_kreis.js', von:"m.unbekanntAb=naechsterTag(heute); delete m.letzterBlick;", zu:"m.status='verworfen'; delete m.letzterBlick;", test:'t119_quellenkreis.js' },
   { name:"21.12 Suche: Gedaechtnis wird nicht benutzt (feste Reihenfolge)", datei:'core/model/suche_lauf.js', von:"lesen(path.join(hier,'spiel_luecken.json')), erf), beschaffer=", zu:"lesen(path.join(hier,'spiel_luecken.json')), null), beschaffer=", test:'t123_suche_lernt.js' },
-  { name:"21.12 Suche: kein Platz fuer die Spur mit der laengsten Pause", datei:'core/model/suche_lauf.js', von:"kand=(frei.length?frei:rest).slice()", zu:"kand=[].slice()", test:'t123_suche_lernt.js' }
+  { name:"21.12 Suche: kein Platz fuer die Spur mit der laengsten Pause", datei:'core/model/suche_lauf.js', von:"kand=(frei.length?frei:rest).slice()", zu:"kand=[].slice()", test:'t123_suche_lernt.js' },
+  { name:"21.12 Bestaetigung: veraenderte Merkmalswerte frueherer Pruefspiele aendern laufende Blicke (Verluste nicht festgehalten)", datei:'core/model/bestaetigung.js', von:"f.ohne=f.ohne.slice(0, L).concat(na.slice(L)); f.mit=f.mit.slice(0, L).concat(nb.slice(L));", zu:"f.ohne=na; f.mit=nb;", test:'t122_bestaetigung_fest.js' },
+  { name:"21.12 Selbstpruefung uebersieht zu kurz festgehaltene Verluste", datei:'core/model/selbstpruefung.js', von:"if(fv && !(fv.ohne.length===fv.mit.length", zu:"if(false && fv && !(fv.ohne.length===fv.mit.length", test:'t122_bestaetigung_fest.js' }
 ];
 var gesichert={};
 function zurueck(){ Object.keys(gesichert).forEach(function(f){ fs.writeFileSync(f, gesichert[f]); }); gesichert={}; }

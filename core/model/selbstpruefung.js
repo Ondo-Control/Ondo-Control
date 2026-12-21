@@ -105,9 +105,11 @@ function pruefen(d){
         Object.keys(jeId).forEach(function(id){ var bb=jeId[id]; if(!bb.every(function(b,i){ return b.blick===i+1; })) luecke.push(id+' in Versuch '+x.nr);
           if(E.modelle && !E.modelle[id]) ohneMod.push(id+' in Versuch '+x.nr);
           if(E.pruefdaten && E.pruefdaten.length<Math.max.apply(null, bb.map(function(b){ return b.spiele; }))) ohneDaten.push(id+' in Versuch '+x.nr);
+          var fv=E.verluste&&E.verluste[id], mx=Math.max.apply(null, bb.map(function(b){ return b.spiele; }));
+          if(fv && !(fv.ohne.length===fv.mit.length && fv.ohne.length>=mx && fv.ohne.length<=(E.pruefdaten||[]).length)) ohneDaten.push(id+' in Versuch '+x.nr+': festgehaltene Verluste '+fv.ohne.length+'/'+fv.mit.length+' fuer '+mx+' Spiele');
           if((E.kandidaten||[]).indexOf(id)<0) mehrfach.push(id+' blickt in Versuch '+x.nr+' ohne dort angemeldet zu sein'); }); });
       p('statistik', 'Bestaetigung: jeder Kandidat in genau einem Versuch, Blicke lueckenlos ab 1 (kein Neubeginn mit frischem Alpha)', !mehrfach.length && !luecke.length, mehrfach.concat(luecke).join(', ')||vB.length+' Versuch(e)');
-      p('statistik', 'Bestaetigung: Vergleichsmodelle festgelegt und Pruefdaten jedes Blicks gespeichert', !ohneMod.length && !ohneDaten.length, ohneMod.concat(ohneDaten).join(', ')||'ok'); }
+      p('statistik', 'Bestaetigung: Vergleichsmodelle festgelegt, Pruefdaten und festgehaltene Verluste jedes Blicks gespeichert', !ohneMod.length && !ohneDaten.length, ohneMod.concat(ohneDaten).join(', ')||'ok'); }
     /* Ondo F2 (20.12.2026): ein uebernommener Herausforderer stuetzt sich auf einen bestaetigten Blick in einem gueltigen Versuch der Art herausforderer */
     var hf=d.herausforderer;
     /* Auftrag 2.1: aktives Verfahren, letzter Wechsel, Vorgeschichte und Prognose stimmen ueberein */

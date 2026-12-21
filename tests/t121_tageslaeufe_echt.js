@@ -6,6 +6,9 @@
    Bestaetigung -> Prognose der naechsten 7 Tage -> Herausforderer (trainieren, vergleichen, anhaengen) -> Archiv -> Selbstpruefung.
    Ausgelassen (Netz): Datenabruf, Quellensuche/-aufnahme, Bzzoiro, Quoten. Der Quellenkreislauf ist in t119 geprueft.
    Die Kennzahl "Log-Loss gegen eingefrorenes Modell" ist BESCHREIBEND und getrennt von der technischen Pruefung; sie ist kein Nachweis.
+   Verkuerztes Training (Ondo, 21.12.2026): hier 60 Trainingsrunden (Geduld 30), Herausforderer 40 (Geduld 20); die Produktion trainiert mit
+   400 Runden (Geduld 100, LL.TRAINING). Dieser Lauf zeigt, dass der Lernkreis technisch funktioniert. Er ist KEIN vollstaendiger Leistungsnachweis
+   unter Produktionsbedingungen und kein unberuehrter Endtest (die Jahre 2025/26 wurden bei der Entwicklung schon angesehen).
    Laufzeit einige Minuten; nicht in der Testliste des Tageslaufs. Aufruf: node tests/t121_tageslaeufe_echt.js [--bis JJJJ-MM-TT] */
 var u=require('./umgebung.js'), fs=require('fs'), os=require('os'), path=require('path'), R=path.join(__dirname,'..','core','model');
 function M(n){ return require(path.join(R,n)); }
@@ -116,9 +119,9 @@ var luecke=ECHT.filter(function(z){ return z.r.datum>AUSFALL_LAUF && z.r.datum<=
 var imArchiv=Object.keys(arE.eintraege).filter(function(k){ return lk[k]; }).length, imLernen=pLetzt.freigegebene.filter(function(f){ var d=f[1].split('|')[1]; return d>AUSFALL_LAUF && d<=tag(AUSFALL_LAUF,7); }).length;
 u.pruef('ein Lauf faellt ganz aus: seine '+luecke.length+' Spiele haben keinen Vorab-Tipp ('+imArchiv+' im Archiv) und kommen nie ins Lernen ('+imLernen+' in den Gewichten)', luecke.length>20 && imArchiv===0 && imLernen===0);
 u.pruef('Gegenprobe: die Spiele der Woche davor sind normal archiviert und gelernt', pLetzt.freigegebene.some(function(f){ var d=f[1].split('|')[1]; return d>tag(AUSFALL_LAUF,-7) && d<=AUSFALL_LAUF; }));
-u.block('Beschreibend (kein Nachweis): Produktion mit Freigabe gegen eingefrorenes Modell, nur vorab archivierte Tipps');
+u.block('Beschreibend (kein Nachweis, verkuerztes Training): Produktion mit Freigabe gegen eingefrorenes Modell, nur vorab archivierte Tipps');
 var dP=st.n?st.sP/st.n:0, dE=st.n?st.sE/st.n:0;
-console.log('  '+st.n+' bewertete Spiele: Log-Loss Produktion '+dP.toFixed(4)+', eingefroren '+dE.toFixed(4)+', Unterschied '+(dE-dP).toFixed(4)+' (positiv = Produktion besser). Ohne Standardfehler und ohne Pruefbuch: nur Beschreibung.');
+console.log('  '+st.n+' bewertete Spiele: Log-Loss Produktion '+dP.toFixed(4)+', eingefroren '+dE.toFixed(4)+', Unterschied '+(dE-dP).toFixed(4)+' (positiv = Produktion besser). Ohne Standardfehler und ohne Pruefbuch: nur Beschreibung; verkuerztes Training ('+T.maxRunden+' statt '+LL.TRAINING.maxRunden+' Runden), kein Leistungsnachweis unter Produktionsbedingungen.');
 u.pruef('Messung vorhanden (beide Werte endlich)', st.n>1000 && isFinite(dP) && isFinite(dE));
 fs.writeFileSync(path.join(os.tmpdir(),'t121_bericht.json'), JSON.stringify({ laeufe:LOG, hypothesen:hypLaeufe, pruefbuch:bP.versuche.map(function(v){ return { nr:v.nr, art:v.art, tests:v.tests, alpha:v.alphaJeTest }; }), herausforderer:{ gruppen:hE.gruppen, uebernommen:hE.uebernommen||null, verlauf:hE.verlauf||[] }, erkenntnisse:lies('erkenntnisse.json',{}), messung:{ n:st.n, logLossProduktion:dP, logLossEingefroren:dE }, rechenzeit:(Date.now()-t0)/1000 }, null, 1));
 fs.rmSync(DIR, { recursive:true, force:true });

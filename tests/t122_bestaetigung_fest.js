@@ -4,7 +4,9 @@
    (b) Vergleichsmodelle: nach dem ersten Blick fest gespeichert; spaetere Aenderungen an Basis oder Lernbestand aendern nichts.
    (c) Pruefdaten: feste Reihenfolge; ein spaet ausgewertetes Spiel eines frueheren Tages kommt hinten dazu; fehlt ein Spiel, kein neuer Blick.
    (d) Herausforderer: sind alle Verfahren abgelehnt, beginnt eine neue Runde mit eigenem Versuch und nur neuen Spielen; wird ein Verfahren spaeter
-       besser, wird es in einer spaeteren Runde bestaetigt und uebernommen. */
+       besser, wird es in einer spaeteren Runde bestaetigt und uebernommen.
+   (g) Nachtraeglich veraenderte Merkmalswerte frueherer Pruefspiele aendern keinen Blick: gerechnet wird mit den festgehaltenen Verlusten,
+       die Aenderung steht als Hinweis im Versuch, der Lernbetrieb laeuft weiter. */
 var u=require('./umgebung.js');
 var B=require('../core/model/bestaetigung.js'), PB=require('../core/model/pruefbuch.js'), LF=require('../core/model/lernfreigabe.js'), LA=require('../core/model/lagen.js'), H=require('../core/model/herausforderer.js'), SP=require('../core/model/selbstpruefung.js');
 function rnd(s){ return function(){ s=(s*1664525+1013904223)%4294967296; return s/4294967296; }; }
@@ -129,4 +131,24 @@ var erkH={ aktiv:[], verworfen:[], kandidatenTageslauf:[{ art:'lage', def:{ id:'
 var rH=B.lauf([fall('h1', Z, hH, AB)], ['staerke'], VERS, bH, hH, T, LF.archivIndex(archivFuer(Z, hH))), eH=B.inErkenntnisse(erkH, [], rH), h1E=laeufe.filter(function(l){ return l.am===h1Ende; })[0].h1;
 u.pruef('naechster Lauf traegt die Entscheidung nach (h1: '+h1E+'; aktiv '+eH.aktiv.length+', verworfen '+eH.verworfen.length+', Kandidaten '+eH.kandidatenTageslauf.length+')', rH.ergebnisse[0].abgeschlossen && !eH.kandidatenTageslauf.length && (h1E==='bestaetigt' ? (eH.aktiv.length===1 && eH.aktiv[0].uebernahme.pruefbuchVersuch===vB[0].nr) : eH.verworfen.length===1));
 u.pruef('Gegenprobe: kein neuer Blick und kein neuer Versuch dabei', JSON.stringify(bH)===JSON.stringify(buch));
+u.block('(g) Nachtraeglich veraenderte Merkmalswerte verfaelschen keine laufende Bestaetigung');
+/* Nach dem ersten Blick liefert eine Quelle fuer die ersten Pruefspiele (21.12.-28.12.2026) andere Werte nach: h2 wird umgedreht */
+var umMerkmal=function(Zw){ return Zw.map(function(z){ return (z.r.datum>=AB && z.r.datum<='2026-12-28') ? { y:z.y, x:Object.assign({}, z.x, { h2:1-z.x.h2 }), r:z.r } : z; }); };
+function durchgangG(aendern){
+  var bu=PB.leer(), h=AB, ein=null, nachEin=0; for(var i=0;i<14;i++){ h=tag(h,7); var Zi=(aendern && ein)?aendern(Z):Z; if(ein) nachEin++;
+    var rr=B.lauf([fall('h2', Zi, h, AB)], ['staerke'], VERS, bu, h, T, LF.archivIndex(archivFuer(Zi, h))); if(!ein && rr.ergebnisse.length && rr.ergebnisse[0].blick>=1) ein=h; }
+  return { v:bu.versuche[0], ein:ein, buch:bu }; }
+var gN=durchgangG(null), gM=durchgangG(umMerkmal), EN=gN.v.ergebnis, EM=gM.v.ergebnis, sig=function(E){ return JSON.stringify(E.blicke.map(function(b){ return [b.blick,b.spiele,b.z,b.vorsprung,b.entscheidung]; })); };
+u.pruef('Verluste je Pruefspiel festgehalten (ohne/mit, '+(EN.verluste&&EN.verluste.h2.ohne.length)+' Spiele, Reihenfolge der Pruefdaten)', !!EN.verluste && EN.verluste.h2.ohne.length===EN.verluste.h2.mit.length && EN.verluste.h2.ohne.length>=EN.blicke[EN.blicke.length-1].spiele && EN.verluste.h2.ohne.length<=EN.pruefdaten.length);
+u.pruef('Merkmalswerte nach dem ersten Blick ('+gM.ein+') veraendert: alle Blicke gleich (z: '+EN.blicke.map(function(b){ return b.z; }).join(',')+')', sig(EN)===sig(EM) && JSON.stringify(EN.verluste)===JSON.stringify(EM.verluste));
+var hG=(EM.hinweise||[]).filter(function(h){ return /Merkmalswerte von \d+ Pruefspielen/.test(h.grund); });
+u.pruef('die Aenderung steht als Hinweis im Versuch ('+(hG[0]&&hG[0].grund)+'), ohne Aenderung kein Hinweis', hG.length>=1 && !(EN.hinweise||[]).length);
+u.pruef('der Lernbetrieb laeuft weiter: nach der Aenderung weitere Blicke ('+EM.blicke.filter(function(b){ return b.am>gM.ein; }).length+')', EM.blicke.filter(function(b){ return b.am>gM.ein; }).length>=2);
+/* Gegenprobe: mit den neuen Werten frisch gerechnet haette sich ein Blick veraendert */
+var ZM=umMerkmal(Z), lB=EM.blicke[EM.blicke.length-1], fsM=B.festerStrom(ZM.filter(function(z){ return z.r.datum<=lB.am; }), AB, VERS, LF.archivIndex(archivFuer(ZM, lB.am)), EM.pruefdaten), rM=fsM.zeilen.slice(0, lB.spiele);
+var vgM=LA.vergleich(rM, LA.verlusteAuf(EM.modelle.h2.ohne, rM), LA.verlusteAuf(EM.modelle.h2.mit, rM)), zM=Math.round(vgM.differenz/vgM.standardfehler*100)/100;
+u.pruef('Gegenprobe: frisch mit den veraenderten Werten gerechnet waere Blick '+lB.blick+' anders (z '+zM+' statt '+lB.z+')', zM!==lB.z);
+u.pruef('Selbstpruefung mit festgehaltenen Verlusten ohne Befund', spB(gM.buch).length===2 && spB(gM.buch).every(function(x){ return x.ok; }));
+var bV=kopie(gM.buch); bV.versuche[0].ergebnis.verluste.h2.ohne.length=100;
+u.pruef('Gegenprobe: festgehaltene Verluste zu kurz -> Selbstpruefung FEHL', spB(bV).some(function(x){ return !x.ok && /festgehaltene Verluste/.test(x.frage); }));
 process.exit(u.bilanz()?1:0);
