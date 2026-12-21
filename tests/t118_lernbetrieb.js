@@ -216,7 +216,7 @@ u.pruef('Gegenprobe: Vorgeschichte passt nicht zum gemeldeten Vorgaenger -> FEHL
 var gW=kopie(b4.st); gW.verlauf[gW.verlauf.length-1].zu='A';
 u.pruef('Gegenprobe: letzter Wechsel meldet ein anderes Verfahren als aktiv -> FEHL', spF(gW).some(function(x){ return /letzter Wechsel/.test(x.frage); }));
 var gP=kopie(b4.pr); gP.spiele[0].prognose=Object.assign({}, gP.spiele[0].ohneUebernahme);
-u.pruef('Gegenprobe: Prognose tippt nicht mit dem aktiven Verfahren -> FEHL', spF(b4.st, gP).some(function(x){ return /aktiven Verfahren/.test(x.frage); }));
+u.pruef('Gegenprobe: Prognose tippt nicht mit dem aktiven Verfahren -> FEHL', spF(b4.st, gP).some(function(x){ return /^Prognose tippt mit dem aktiven Verfahren/.test(x.frage); }));
 /* Gegenprobe: gespeicherte Datei aus der Zeit vor dieser Korrektur (ohne Vorgeschichte im Zustand) - der Stand wird aus Verlauf und Pruefbuch nachgebaut */
 function ohneVorgeschichte(st){ var u0=st.uebernommen; while(u0){ var n=u0.vorherStand; delete u0.vorherStand; u0=n; } st.verlauf.forEach(function(w){ delete w.aktiv; delete w.versuch; }); }
 var nV0=0, SA=simuliere(420, '2027-01-01', WK, 21, function(st){ if((st.verlauf||[]).length!==nV0){ nV0=st.verlauf.length; if(nV0===3) ohneVorgeschichte(st); } }), VA2=SA.st.verlauf;

@@ -29,13 +29,17 @@ var DIR=fs.mkdtempSync(path.join(os.tmpdir(),'t121-'));
 function lies(n,d){ var f=path.join(DIR,n); return fs.existsSync(f)?JSON.parse(fs.readFileSync(f,'utf8')):d; } function schreib(n,o){ fs.writeFileSync(path.join(DIR,n), JSON.stringify(o)); }
 function stats(){ return { n:0, sP:0, sE:0 }; }
 var LOG=[], fehler={ freigabe:0, gewichte:0, archiv:0, selbst:[], versiegelt:0 }, vorherFb=0, hypLaeufe=[], st=stats(), proWoche=[];
+/* Auftrag 21.12.2026 (Datenausfaelle): zwei Wochen ohne Ergebnisse (Quelle faellt aus, Nachholen beim naechsten Lauf) und ein ganz ausgefallener Lauf
+   (seine Spiele werden nie vorab getippt und duerfen darum nie ins Lernen). */
+var AUSFALL_ERG=['2025-12-17','2025-12-24'], AUSFALL_LAUF='2026-02-04', pLetzt=null, nachAusfall=null;
 for(var D='2025-10-01'; D<=BIS; D=tag(D,7)){
+  if(D===AUSFALL_LAUF){ console.log('  '+D+': Lauf ausgefallen (Testfall)'); continue; }
   var tl=Date.now();
   /* --- Zustand aus Dateien --- */
   var archiv=lies('prognose_archiv.json',{ eintraege:{} }), buch=lies('pruefbuch.json', PB.leer()), erk=lies('erkenntnisse.json',{ aktiv:[], verworfen:[], kandidatenTageslauf:[] }), reg=lies('experimente.json', null), hst=lies('herausforderer.json', null);
   var archivVorher=kopie(archiv), SICHT=ECHT.filter(function(z){ return z.r.datum<=D; });   /* Spiele nach D sind unbekannt */
   /* 1. bewerten */
-  PA.bewerten(archiv, SICHT.map(function(z){ return z.r; }));
+  PA.bewerten(archiv, AUSFALL_ERG.indexOf(D)>=0 ? [] : SICHT.map(function(z){ return z.r; }));   /* Ausfall: keine Ergebnisse */
   var idx=LF.archivIndex(archiv);
   /* beschreibende Messung: diese Woche neu bewertete Spiele, archivierte Produktion gegen eingefrorenes Modell */
   var wP=0, wE=0, wn=0;
@@ -82,7 +86,7 @@ for(var D='2025-10-01'; D<=BIS; D=tag(D,7)){
   schreib('prognose_archiv.json', archiv); schreib('pruefbuch.json', buch); schreib('erkenntnisse.json', erk); schreib('experimente.json', reg); schreib('herausforderer.json', hNeu);
   var z={ am:D, frei:p.freigegebeneSpiele, gewichtsspiele:p.gewichtsspiele, runde:p.runde, fbN:fb.n, fbBis:fb.bis, pruefSpiele:luecken.spielePruef, funde:luecken.funde.length, kand:(erk.kandidatenTageslauf||[]).length, aktiv:(erk.aktiv||[]).length, verworfen:(erk.verworfen||[]).length,
     basisH:(hNeu.uebernommen&&hNeu.uebernommen.id)||'core', hBlick:((hNeu.gruppen||[]).map(function(g){ return g.blick||0; })[0])||0, neuArchiviert:neuA, bewertetWoche:wn, s:((Date.now()-tl)/1000).toFixed(1) };
-  LOG.push(z);
+  LOG.push(z); pLetzt=p; if(!nachAusfall && D>AUSFALL_ERG[AUSFALL_ERG.length-1]) nachAusfall=z;
   console.log('  '+D+': frei '+z.frei+', Gewichtsspiele '+z.gewichtsspiele+' (Runde '+z.runde+'), Block '+z.fbN+(z.fbBis?' bis '+z.fbBis:'')+', Pruefspiele '+z.pruefSpiele+' (Funde '+z.funde+'), Kandidaten '+z.kand+', aktiv '+z.aktiv+', verworfen '+z.verworfen+', Basis '+z.basisH+', archiviert +'+z.neuArchiviert+', bewertet '+z.bewertetWoche+' ['+z.s+' s]');
 }
 u.block('Technischer Ablauf ueber '+LOG.length+' Laeufe ('+LOG[0].am+' bis '+LOG[LOG.length-1].am+')');
@@ -103,6 +107,15 @@ var hE=lies('herausforderer.json',{});
 var blH=[].concat.apply([], (hE.gruppen||[]).map(function(g){ return g.blicke||[]; }));
 u.pruef('Herausforderer-Vergleich laeuft an freigegebenen Spielen ('+(hE.gruppen||[]).map(function(g){ return 'Basis '+g.basis+': '+g.verfahren.join('/')+', '+g.freieSpiele+' freie Spiele, '+(g.blicke||[]).length+' Blicke'; }).join('; ')+'; letzte Blicke '+blH.slice(-3).map(function(b){ return b.id+' z '+b.z+' Grenze '+b.grenze+' '+b.entscheidung; }).join(', ')+')', blH.length>=3);
 u.pruef('Selbstpruefung in jedem Lauf ohne Befund'+(fehler.selbst.length?' ('+fehler.selbst.slice(0,3).join(' | ')+')':''), fehler.selbst.length===0);
+u.block('Datenausfaelle');
+var zA=LOG.filter(function(z){ return AUSFALL_ERG.indexOf(z.am)>=0; });
+u.pruef('Ergebnisse fallen zwei Wochen aus: dann nichts bewertet ('+zA.map(function(z){ return z.am+': '+z.bewertetWoche; }).join(', ')+'), beim naechsten Lauf nachgeholt ('+nachAusfall.am+': '+nachAusfall.bewertetWoche+')', zA.length===2 && zA.every(function(z){ return z.bewertetWoche===0; }) && nachAusfall.bewertetWoche>LOG.filter(function(z){ return z.am<AUSFALL_ERG[0]; }).slice(-1)[0].bewertetWoche);
+var offen=eintr.filter(function(e){ return !e.ergebnis && e.datum<=LOG[LOG.length-1].am; });
+u.pruef('am Ende ist jedes archivierte Spiel bis zum letzten Lauftag bewertet (offen: '+offen.length+')', offen.length===0);
+var luecke=ECHT.filter(function(z){ return z.r.datum>AUSFALL_LAUF && z.r.datum<=tag(AUSFALL_LAUF,7); }), lk={}; luecke.forEach(function(z){ lk[z.r.liga+'|'+z.r.datum+'|'+z.r.heimKey+'|'+z.r.gastKey]=1; });
+var imArchiv=Object.keys(arE.eintraege).filter(function(k){ return lk[k]; }).length, imLernen=pLetzt.freigegebene.filter(function(f){ var d=f[1].split('|')[1]; return d>AUSFALL_LAUF && d<=tag(AUSFALL_LAUF,7); }).length;
+u.pruef('ein Lauf faellt ganz aus: seine '+luecke.length+' Spiele haben keinen Vorab-Tipp ('+imArchiv+' im Archiv) und kommen nie ins Lernen ('+imLernen+' in den Gewichten)', luecke.length>20 && imArchiv===0 && imLernen===0);
+u.pruef('Gegenprobe: die Spiele der Woche davor sind normal archiviert und gelernt', pLetzt.freigegebene.some(function(f){ var d=f[1].split('|')[1]; return d>tag(AUSFALL_LAUF,-7) && d<=AUSFALL_LAUF; }));
 u.block('Beschreibend (kein Nachweis): Produktion mit Freigabe gegen eingefrorenes Modell, nur vorab archivierte Tipps');
 var dP=st.n?st.sP/st.n:0, dE=st.n?st.sE/st.n:0;
 console.log('  '+st.n+' bewertete Spiele: Log-Loss Produktion '+dP.toFixed(4)+', eingefroren '+dE.toFixed(4)+', Unterschied '+(dE-dP).toFixed(4)+' (positiv = Produktion besser). Ohne Standardfehler und ohne Pruefbuch: nur Beschreibung.');
