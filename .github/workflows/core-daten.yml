@@ -374,6 +374,8 @@ jobs:
           node tests/t118_lernbetrieb.js
           node tests/t119_quellenkreis.js
           node tests/t120_lernkreis_neu.js
+          node tests/t122_bestaetigung_fest.js
+          node tests/t123_suche_lernt.js
           node tests/t90_vorbereitung.js
           node tests/t95_versiegelung_gewicht.js
           node tests/t96_lauf_reihenfolge.js
