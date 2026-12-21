@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "stand": "2026-12-18",
+ "stand": "2026-12-21",
  "ok": true,
  "pruefungen": [
   {
@@ -41,21 +41,21 @@
   },
   {
    "gruppe": "wirkung",
-   "frage": "Tipps stammen aus dem Produktionsmodell (nachgerechnet an 69 Spielen, groesste Abweichung 0.0006)",
+   "frage": "Tipps stammen aus dem Produktionsmodell (nachgerechnet an 31 Spielen, groesste Abweichung 0.0006)",
    "ok": true,
    "beleg": "Toleranz 0,012 wegen gerundeter Merkmale in prognose.json"
   },
   {
    "gruppe": "wirkung",
-   "frage": "Merkmalsgewinn und Tippwirkung passen zusammen (mittlere Aenderung gegen das alte Modell 0.0171)",
+   "frage": "Merkmalsgewinn und Tippwirkung passen zusammen (mittlere Aenderung gegen das alte Modell 0.0158)",
    "ok": true,
    "beleg": "Gewinn gemeldet"
   },
   {
    "gruppe": "statistik",
-   "frage": "Pruefbuch: verbraucht 4.286 % von 5 %",
+   "frage": "Pruefbuch: verbraucht 4.444 % von 5 %",
    "ok": true,
-   "beleg": "6 Versuche"
+   "beleg": "8 Versuche"
   },
   {
    "gruppe": "statistik",

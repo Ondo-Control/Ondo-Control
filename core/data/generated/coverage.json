@@ -1,16 +1,16 @@
 {
  "schema": 1,
- "heute": "2026-12-14",
+ "heute": "2026-12-20",
  "aktuelleSaison": "2026-27",
  "summen": {
   "ligen": 15,
   "saisons": 186,
-  "spiele": 69362,
+  "spiele": 69453,
   "lernbestand": 59316,
   "nachRolle": {
    "lernen": 59316,
    "pruefen": 5677,
-   "spaeter": 2738,
+   "spaeter": 2829,
    "aus": 1631
   },
   "nachStatus": {
@@ -30,36 +30,36 @@
    "bra.2": 104,
    "uefa.nations": 156,
    "den.1": 54,
-   "ned.2": 126,
-   "jpn.1": 118,
-   "sco.1": 69,
-   "sco.2": 59,
-   "bel.1": 72,
+   "ned.2": 136,
+   "jpn.1": 128,
+   "sco.1": 75,
+   "sco.2": 64,
+   "bel.1": 81,
    "aut.1": 60,
    "fifa.friendly": 117,
-   "tur.1": 90,
-   "gre.1": 69,
+   "tur.1": 98,
+   "gre.1": 76,
    "concacaf.nations.league": 106,
-   "club.friendly": 330,
+   "club.friendly": 342,
    "ned.cup": 62,
    "esp.copa_del_rey": 120,
    "caf.nations_qual": 96,
-   "usa.1": 164,
+   "usa.1": 165,
    "uefa.champions": 90,
    "uefa.europa": 90,
    "uefa.europa.conf": 108,
    "ger.dfb_pokal": 24,
    "eng.fa": 60,
-   "fra.coupe_de_france": 137,
+   "fra.coupe_de_france": 169,
    "ita.coppa_italia": 5
   },
   "verarbeitet": {
-   "neu": 418,
-   "gefuellt": 758,
+   "neu": 446,
+   "gefuellt": 821,
    "bestaetigt": 74,
    "konflikt": 0,
    "doppelt": 0,
-   "unaufgeloest": 26
+   "unaufgeloest": 27
   }
  },
  "aliasZeilen": 64,
@@ -375,16 +375,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "115 von 306 Spielen der Doppelrunde",
+     "grund": "124 von 306 Spielen der Doppelrunde",
      "teams": 18,
      "soll": 306,
      "angesetzt": 306,
-     "mitErgebnis": 115,
+     "mitErgebnis": 124,
      "zusatz": 0,
-     "gespeichert": 115,
+     "gespeichert": 124,
      "quellen": {
       "of": 25,
-      "espn": 82,
+      "espn": 91,
       "beide": 8
      },
      "ofDatei": true,
@@ -668,16 +668,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "90 von 306 Spielen der Doppelrunde",
+     "grund": "99 von 306 Spielen der Doppelrunde",
      "teams": 18,
      "soll": 306,
-     "angesetzt": 90,
-     "mitErgebnis": 90,
+     "angesetzt": 99,
+     "mitErgebnis": 99,
      "zusatz": 0,
-     "gespeichert": 90,
+     "gespeichert": 99,
      "quellen": {
       "of": 0,
-      "espn": 90,
+      "espn": 99,
       "beide": 0
      },
      "ofDatei": false,
@@ -1140,16 +1140,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "146 von 380 Spielen der Doppelrunde",
+     "grund": "155 von 380 Spielen der Doppelrunde",
      "teams": 20,
      "soll": 380,
      "angesetzt": 380,
-     "mitErgebnis": 146,
+     "mitErgebnis": 155,
      "zusatz": 0,
-     "gespeichert": 146,
+     "gespeichert": 155,
      "quellen": {
       "of": 36,
-      "espn": 101,
+      "espn": 110,
       "beide": 9
      },
      "ofDatei": true,
@@ -1433,16 +1433,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "245 von 552 Spielen der Doppelrunde",
+     "grund": "257 von 552 Spielen der Doppelrunde",
      "teams": 24,
      "soll": 552,
      "angesetzt": 552,
-     "mitErgebnis": 245,
+     "mitErgebnis": 257,
      "zusatz": 0,
-     "gespeichert": 245,
+     "gespeichert": 257,
      "quellen": {
       "of": 76,
-      "espn": 157,
+      "espn": 169,
       "beide": 12
      },
      "ofDatei": true,
@@ -2160,16 +2160,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "158 von 380 Spielen der Doppelrunde",
+     "grund": "167 von 380 Spielen der Doppelrunde",
      "teams": 20,
      "soll": 380,
      "angesetzt": 380,
-     "mitErgebnis": 158,
+     "mitErgebnis": 167,
      "zusatz": 0,
-     "gespeichert": 158,
+     "gespeichert": 167,
      "quellen": {
       "of": 55,
-      "espn": 94,
+      "espn": 103,
       "beide": 9
      },
      "ofDatei": true,
@@ -2396,16 +2396,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "130 von 420 Spielen der Doppelrunde",
+     "grund": "140 von 420 Spielen der Doppelrunde",
      "teams": 21,
      "soll": 420,
-     "angesetzt": 130,
-     "mitErgebnis": 130,
+     "angesetzt": 140,
+     "mitErgebnis": 140,
      "zusatz": 0,
-     "gespeichert": 130,
+     "gespeichert": 140,
      "quellen": {
       "of": 0,
-      "espn": 130,
+      "espn": 140,
       "beide": 0
      },
      "ofDatei": false,
@@ -3125,16 +3125,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "150 von 380 Spielen der Doppelrunde",
+     "grund": "160 von 380 Spielen der Doppelrunde",
      "teams": 20,
      "soll": 380,
      "angesetzt": 380,
-     "mitErgebnis": 150,
+     "mitErgebnis": 160,
      "zusatz": 0,
-     "gespeichert": 150,
+     "gespeichert": 160,
      "quellen": {
       "of": 40,
-      "espn": 100,
+      "espn": 110,
       "beide": 10
      },
      "ofDatei": true,
@@ -3342,16 +3342,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "117 von 342 Spielen der Doppelrunde",
+     "grund": "126 von 342 Spielen der Doppelrunde",
      "teams": 19,
      "soll": 342,
-     "angesetzt": 117,
-     "mitErgebnis": 117,
+     "angesetzt": 126,
+     "mitErgebnis": 126,
      "zusatz": 0,
-     "gespeichert": 117,
+     "gespeichert": 126,
      "quellen": {
       "of": 0,
-      "espn": 117,
+      "espn": 126,
       "beide": 0
      },
      "ofDatei": false,
@@ -3361,7 +3361,7 @@
     }
    },
    "espnUnaufgeloest": {
-    "Arezzo": 13
+    "Arezzo": 14
    }
   },
   "nl.1": {
@@ -3523,16 +3523,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "141 von 306 Spielen der Doppelrunde",
+     "grund": "150 von 306 Spielen der Doppelrunde",
      "teams": 18,
      "soll": 306,
      "angesetzt": 306,
-     "mitErgebnis": 141,
+     "mitErgebnis": 150,
      "zusatz": 0,
-     "gespeichert": 141,
+     "gespeichert": 150,
      "quellen": {
       "of": 53,
-      "espn": 79,
+      "espn": 88,
       "beide": 9
      },
      "ofDatei": true,
@@ -3702,16 +3702,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "122 von 306 Spielen der Doppelrunde",
+     "grund": "127 von 306 Spielen der Doppelrunde",
      "teams": 18,
      "soll": 306,
      "angesetzt": 306,
-     "mitErgebnis": 122,
+     "mitErgebnis": 127,
      "zusatz": 0,
-     "gespeichert": 122,
+     "gespeichert": 127,
      "quellen": {
       "of": 50,
-      "espn": 64,
+      "espn": 69,
       "beide": 8
      },
      "ofDatei": true,

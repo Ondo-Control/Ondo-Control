@@ -1,46 +1,46 @@
 {
  "schema": 2,
- "spiele": 69,
+ "spiele": 31,
  "vertrauen": {
-  "hoch": 66,
-  "mittel": 2,
+  "hoch": 27,
+  "mittel": 3,
   "niedrig": 1
  },
  "fehlend": {
-  "Bzzoiro Sports Data (Aufstellung)": 5,
-  "Wikipedia-Aufrufe": 7,
+  "Bzzoiro Sports Data (Aufstellung)": 31,
+  "Wikipedia-Aufrufe": 4,
   "Ergebnisdaten beider Mannschaften": 1
  },
  "auftraege": [
-  {
-   "schnitt": "Spiel-Luecke: Wikipedia-Aufrufe",
-   "wert": "Wikipedia-Aufrufe",
-   "klasse": "alle",
-   "abweichung": 0,
-   "richtung": "In 7 kommenden Spielen fehlt mir das",
-   "spiele": 7,
-   "spur": "spiel-luecke",
-   "art": "quelle",
-   "suchwoerter": [
-    "football",
-    "wikipedia",
-    "aufrufe",
-    "data"
-   ]
-  },
   {
    "schnitt": "Spiel-Luecke: Bzzoiro Sports Data (Aufstellung)",
    "wert": "Bzzoiro Sports Data (Aufstellung)",
    "klasse": "alle",
    "abweichung": 0,
-   "richtung": "In 5 kommenden Spielen fehlt mir das",
-   "spiele": 5,
+   "richtung": "In 31 kommenden Spielen fehlt mir das",
+   "spiele": 31,
    "spur": "spiel-luecke",
    "art": "quelle",
    "suchwoerter": [
     "football",
     "bzzoiro",
     "sports",
+    "data"
+   ]
+  },
+  {
+   "schnitt": "Spiel-Luecke: Wikipedia-Aufrufe",
+   "wert": "Wikipedia-Aufrufe",
+   "klasse": "alle",
+   "abweichung": 0,
+   "richtung": "In 4 kommenden Spielen fehlt mir das",
+   "spiele": 4,
+   "spur": "spiel-luecke",
+   "art": "quelle",
+   "suchwoerter": [
+    "football",
+    "wikipedia",
+    "aufrufe",
     "data"
    ]
   },
@@ -60,5 +60,5 @@
    ]
   }
  ],
- "text": "Pruefung je Spiel (69 kommende Spiele): Vertrauen hoch 66, mittel 2, niedrig 1. Es fehlt: Wikipedia-Aufrufe (7 Spiele); Bzzoiro Sports Data (Aufstellung) (5 Spiele); Ergebnisdaten beider Mannschaften (1 Spiele). Daraus werden Suchauftraege."
+ "text": "Pruefung je Spiel (31 kommende Spiele): Vertrauen hoch 27, mittel 3, niedrig 1. Es fehlt: Bzzoiro Sports Data (Aufstellung) (31 Spiele); Wikipedia-Aufrufe (4 Spiele); Ergebnisdaten beider Mannschaften (1 Spiele). Daraus werden Suchauftraege."
 }
