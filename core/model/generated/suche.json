@@ -6,15 +6,15 @@
    "schnitt": "Spiel-Luecke: Bzzoiro Sports Data (Aufstellung)",
    "wert": "Bzzoiro Sports Data (Aufstellung)",
    "klasse": "alle",
-   "spiele": 5,
+   "spiele": 20,
    "suchwoerter": [
     "football",
     "bzzoiro",
     "sports",
     "data"
    ],
-   "gewicht": 1,
-   "platz": "Reihenfolge"
+   "gewicht": 1.5,
+   "platz": "Gewicht"
   },
   {
    "spur": "spiel-luecke",
@@ -28,8 +28,22 @@
     "aufrufe",
     "data"
    ],
-   "gewicht": 1,
-   "platz": "Reihenfolge"
+   "gewicht": 1.5,
+   "platz": "Gewicht"
+  },
+  {
+   "spur": "spiel-luecke",
+   "schnitt": "Spiel-Luecke: Ergebnisdaten beider Mannschaften",
+   "wert": "Ergebnisdaten beider Mannschaften",
+   "klasse": "alle",
+   "spiele": 1,
+   "suchwoerter": [
+    "football",
+    "results",
+    "data"
+   ],
+   "gewicht": 1.5,
+   "platz": "Gewicht"
   },
   {
    "spur": "gesamt",
@@ -38,13 +52,13 @@
    "klasse": "alle",
    "spiele": 0,
    "suchwoerter": null,
-   "gewicht": 1,
-   "platz": "Reihenfolge"
+   "gewicht": 1.333,
+   "platz": "Gewicht"
   }
  ],
- "hinweise": 39,
- "brauchbar": 27,
- "abgelehnt": 1,
+ "hinweise": 55,
+ "brauchbar": 33,
+ "abgelehnt": 2,
  "fehler": [],
  "kandidaten": [
   {
@@ -97,8 +111,8 @@
   },
   {
    "spur": "spiel-luecke",
-   "name": "DISTRIBUTION OF TRAINING LOADS IN THE ANNUAL CYCLE OF FOOTBALL PLAYERS",
-   "quelle": "https://zenodo.org/records/18752291",
+   "name": "IMPROVING THE METHODOLOGY OF APPLYING MODERN TRAINING METHODS TO ENHANCE FOOTBALL PLAYERS' SPECIFIC PHYSICAL PREPARATION",
+   "quelle": "https://zenodo.org/records/24985346",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -109,8 +123,8 @@
   },
   {
    "spur": "spiel-luecke",
-   "name": "IMPROVING THE METHODOLOGY OF APPLYING MODERN TRAINING METHODS TO ENHANCE FOOTBALL PLAYERS' SPECIFIC PHYSICAL PREPARATION",
-   "quelle": "https://zenodo.org/records/24985346",
+   "name": "DISTRIBUTION OF TRAINING LOADS IN THE ANNUAL CYCLE OF FOOTBALL PLAYERS",
+   "quelle": "https://zenodo.org/records/18752291",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -264,6 +278,78 @@
    "felder": []
   },
   {
+   "spur": "spiel-luecke",
+   "name": "mominullptr/FIFA-World-Cup-2026-Dataset",
+   "quelle": "https://github.com/mominullptr/FIFA-World-Cup-2026-Dataset",
+   "lizenz": "CC0-1.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "github"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "spur": "spiel-luecke",
+   "name": "EFFECTIVE METHODS OF DEVELOPING PHYSICAL FITNESS IN THE PROCESS OF FOOTBALL TRAINING",
+   "quelle": "https://zenodo.org/records/19441890",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "spur": "spiel-luecke",
+   "name": "Towards a Comprehensive Ontology and Dataset for Football Players",
+   "quelle": "https://zenodo.org/records/11202585",
+   "lizenz": "cc-zero",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "spur": "spiel-luecke",
+   "name": "Estadísticas fútbol",
+   "quelle": "https://zenodo.org/records/7604034",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "spur": "spiel-luecke",
+   "name": "Dataset and Statistical Analysis Results Using SPSS",
+   "quelle": "https://zenodo.org/records/14518979",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "spur": "spiel-luecke",
+   "name": "Cheltenham Town Association Football Club: 1989–2026",
+   "quelle": "https://zenodo.org/records/19994838",
+   "lizenz": "cc-zero",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
    "spur": "gesamt",
    "name": "serayd61/football-predictions-open-data",
    "quelle": "https://github.com/serayd61/football-predictions-open-data",
@@ -361,8 +447,8 @@
   },
   {
    "spur": "gesamt",
-   "name": "ENHANCING INDIVIDUAL TACTICAL PERFORMANCE IN YOUNG FOOTBALL PLAYERS THROUGH GAME-BASED TRAINING METHODS",
-   "quelle": "https://zenodo.org/records/25103077",
+   "name": "TECHNOLOGY FOR DEVELOPING THE ACCURACY AND SPEED OF TECHNICAL ACTIONS IN FIRST LEAGUE FOOTBALL PLAYERS THROUGH SIMULATOR-BASED EXERCISES",
+   "quelle": "https://zenodo.org/records/20108711",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -382,59 +468,64 @@
    "quelle": "https://openalex.org/W3202833724"
   },
   {
-   "name": "Associations between Hamstring Fatigue and Sprint Kinematics during a Simulated Football (Soccer) Match",
-   "quelle": "https://openalex.org/W3179195868"
+   "name": "Sports Data Mining: Predicting Results for the College Football Games",
+   "quelle": "https://openalex.org/W2727607080"
   },
   {
-   "name": "Neophyte experiences of football (soccer) match analysis: a multiple case study approach",
-   "quelle": "https://openalex.org/W2789714181"
+   "name": "Results of 2 Decades of Injury Surveillance and Public Release of Data in the Australian Football League",
+   "quelle": "https://openalex.org/W1997186205"
   },
   {
-   "name": "Hamstrings on focus: Are 72 hours sufficient for recovery after a football (soccer) match? A multidisciplinary approach based on hamstring injury risk factors and histology",
-   "quelle": "https://openalex.org/W4401220272"
+   "name": "Count data - a tale of Poisson and predicting football results",
+   "quelle": "https://openalex.org/W3139171231"
   },
   {
-   "name": "Psychological stress in referees during a football (soccer) match: a potential cause of burnout and cardiac risk",
-   "quelle": "https://openalex.org/W7172533791"
+   "name": "Fantasy Football Case Studies: Code, Data and Results",
+   "quelle": "https://openalex.org/W7224951601"
   },
   {
-   "name": "Football (soccer) match-derived hamstring muscles residual fatigue can be monitored using early rate of torque development",
-   "quelle": "https://openalex.org/W4405852580"
+   "name": "Predicting 2-way football results by means of data mining",
+   "quelle": "https://openalex.org/W2788788069"
   },
   {
-   "name": "Total Distance Covered During Football (Soccer) Matches Predict Performance in the FIFA World Cup Brazil 2014",
-   "quelle": "https://openalex.org/W2468403816"
+   "name": "Football Match Result Prediction Using Twitter Statistical/Historical Data",
+   "quelle": "https://openalex.org/W4401684299"
   },
   {
-   "name": "Development and Validation of W-SAFT90: A Simulation Designed to Elicit the Physical and Physiological Responses of Women’s Football (Soccer) Matches",
-   "quelle": "https://openalex.org/W4414317211"
+   "name": "Fantasy Football Case Studies: Code, Data and Results",
+   "quelle": "https://openalex.org/W7225132503"
   },
   {
-   "name": "Activity profiles of professional soccer, rugby league and Australian football match play",
-   "quelle": "https://openalex.org/W2027760398"
+   "name": "Forecasting results of football matches: data analysis and models estimation",
+   "quelle": "https://openalex.org/W7250580419"
   }
  ],
  "hinweis": "Alles hier ist ein Hinweis, kein Beleg. Ein Datensatz wird erst Merkmal, wenn seine Lizenz auf der Seite steht, er ins Repo aufgenommen ist und das Merkmal die Zeit- und Huerdenpruefung besteht.",
- "text": "Ich habe 3 Suchauftraege gestellt (Spuren: spiel-luecke, gesamt) und 39 Hinweise gefunden, davon 27 mit passender Lizenz. Kandidaten: O'ZBEKISTON SPORT ILMIDA RAQAMLI TEXNOLOGIYALARNI RIVOJLANTIRISH ISTIQBOLLARI; INDIVIDUAL SELECTION OF THE POSITION OF A YOUNG FOOTBALL PLAYER BASED ON A SYSTEMIC ASSESSMENT OF MORPHOMETRY, PSYCHOTYPE AND FUNCTIONAL -METABOLIC INDICATORS; COMPARATIVE ANALYSIS OF THE ANTHROPOMETRIC PROFILE OF ADOLESCENT ATHLETES. Aufnahme und Pruefung als Merkmal sind der naechste Schritt.",
+ "text": "Ich habe 4 Suchauftraege gestellt (Spuren: spiel-luecke, gesamt) und 55 Hinweise gefunden, davon 33 mit passender Lizenz. Kandidaten: O'ZBEKISTON SPORT ILMIDA RAQAMLI TEXNOLOGIYALARNI RIVOJLANTIRISH ISTIQBOLLARI; INDIVIDUAL SELECTION OF THE POSITION OF A YOUNG FOOTBALL PLAYER BASED ON A SYSTEMIC ASSESSMENT OF MORPHOMETRY, PSYCHOTYPE AND FUNCTIONAL -METABOLIC INDICATORS; COMPARATIVE ANALYSIS OF THE ANTHROPOMETRIC PROFILE OF ADOLESCENT ATHLETES. Aufnahme und Pruefung als Merkmal sind der naechste Schritt.",
  "gewichte": {
-  "spiel-luecke": 1.5,
-  "gesamt": 1.333
+  "spiel-luecke": 1.714,
+  "gesamt": 1.5
  },
  "auswahl": [
   {
    "spur": "spiel-luecke",
-   "gewicht": 1,
-   "platz": "Reihenfolge"
+   "gewicht": 1.5,
+   "platz": "Gewicht"
   },
   {
    "spur": "spiel-luecke",
-   "gewicht": 1,
-   "platz": "Reihenfolge"
+   "gewicht": 1.5,
+   "platz": "Gewicht"
+  },
+  {
+   "spur": "spiel-luecke",
+   "gewicht": 1.5,
+   "platz": "Gewicht"
   },
   {
    "spur": "gesamt",
-   "gewicht": 1,
-   "platz": "Reihenfolge"
+   "gewicht": 1.333,
+   "platz": "Gewicht"
   }
  ]
 }

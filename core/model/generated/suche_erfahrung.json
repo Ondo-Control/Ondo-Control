@@ -1,17 +1,17 @@
 {
  "schema": 1,
  "hinweis": "Gedaechtnis der Quellensuche je Spur (Zaehlwerte, keine Rohdaten).",
- "laeufe": 1,
+ "laeufe": 2,
  "spuren": {
   "spiel-luecke": {
-   "auftraege": 2,
-   "erfolge": 2,
-   "zuletzt": 1
+   "auftraege": 5,
+   "erfolge": 5,
+   "zuletzt": 2
   },
   "gesamt": {
-   "auftraege": 1,
-   "erfolge": 1,
-   "zuletzt": 1
+   "auftraege": 2,
+   "erfolge": 2,
+   "zuletzt": 2
   }
  },
  "quellen": {
@@ -41,7 +41,14 @@
   "https://zenodo.org/records/14041931": "gesamt",
   "https://zenodo.org/records/5636156": "gesamt",
   "https://zenodo.org/records/24392944": "gesamt",
-  "https://zenodo.org/records/25103077": "gesamt"
+  "https://zenodo.org/records/25103077": "gesamt",
+  "https://github.com/mominullptr/FIFA-World-Cup-2026-Dataset": "spiel-luecke",
+  "https://zenodo.org/records/19441890": "spiel-luecke",
+  "https://zenodo.org/records/11202585": "spiel-luecke",
+  "https://zenodo.org/records/7604034": "spiel-luecke",
+  "https://zenodo.org/records/14518979": "spiel-luecke",
+  "https://zenodo.org/records/19994838": "spiel-luecke",
+  "https://zenodo.org/records/20108711": "gesamt"
  },
  "gutgeschrieben": {}
 }

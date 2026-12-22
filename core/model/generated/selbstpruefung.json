@@ -43,19 +43,19 @@
    "gruppe": "versiegelung",
    "frage": "Produktion alle: gemeldetes letztes Lernspiel ist durch die Einzelbelege gedeckt",
    "ok": true,
-   "beleg": "gemeldet 2026-05-24, belegt 2026-05-24"
+   "beleg": "gemeldet 2026-12-21, belegt 2026-12-21"
   },
   {
    "gruppe": "versiegelung",
    "frage": "Produktion alle: jede Spiel-ID ab dem Stichtag ist freigegeben (vorab archiviert, ausgewertet, nicht versiegelt)",
    "ok": true,
-   "beleg": "0 Spiel-IDs einzeln geprueft"
+   "beleg": "4 Spiel-IDs einzeln geprueft"
   },
   {
    "gruppe": "eingebunden",
    "frage": "Produktion alle: alle Lernspiele tragen zu den Gewichten bei (zweistufiges Training)",
    "ok": true,
-   "beleg": "Gewichte auf 64897 von 64897 Spielen, Rundenzahl 400 aus getrennten Daten"
+   "beleg": "Gewichte auf 64901 von 64901 Spielen, Rundenzahl 400 aus getrennten Daten"
   },
   {
    "gruppe": "versiegelung",
@@ -83,7 +83,7 @@
   },
   {
    "gruppe": "wirkung",
-   "frage": "Tipps stammen aus dem Produktionsmodell (nachgerechnet an 46 Spielen, groesste Abweichung 0.0006)",
+   "frage": "Tipps stammen aus dem Produktionsmodell (nachgerechnet an 46 Spielen, groesste Abweichung 0.0007)",
    "ok": true,
    "beleg": "Toleranz 0,012 wegen gerundeter Merkmale in prognose.json"
   },

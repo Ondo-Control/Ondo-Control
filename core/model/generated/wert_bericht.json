@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "ereignisseImArchiv": 479,
- "mitMindestensZweiAbrufen": 418,
- "abgeschlossen": 365,
+ "ereignisseImArchiv": 481,
+ "mitMindestensZweiAbrufen": 442,
+ "abgeschlossen": 368,
  "margeTipicoMittel": 0.0697,
  "margePinnacleMittel": 0.0382,
  "schwellen": [
@@ -34,5 +34,5 @@
   "hinweis": "positiv = die Profis haben sich nachtraeglich in diese Richtung bewegt"
  },
  "hinweis": "Summenzahlen, keine einzelne Quote. Aussage erst ab 300 gewerteten Wetten je Schwelle.",
- "stand": "37 neue Abrufe in diesem Lauf"
+ "stand": "38 neue Abrufe in diesem Lauf"
 }

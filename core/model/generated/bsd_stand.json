@@ -4,26 +4,26 @@
  "hinweis": "Nur Zaehlwerte. Rohdaten liegen ausschliesslich im privaten Zwischenspeicher des Laufs.",
  "lauf": {
   "tage": 147,
-  "bsdSpiele": 8538,
-  "zugeordnet": 2285,
-  "aufstellungen": 2198,
-  "mitElf": 1914,
-  "mitAusfallFeld": 1914,
-  "kommendGeholt": 26,
+  "bsdSpiele": 6567,
+  "zugeordnet": 2339,
+  "aufstellungen": 2250,
+  "mitElf": 1941,
+  "mitAusfallFeld": 1941,
+  "kommendGeholt": 41,
   "fehler": [],
-  "abbruch": "Zeitgrenze von 40 Minuten erreicht (sauber beendet, Stand gesichert)",
+  "abbruch": "Anfragegrenze (429)",
   "rateLimitRest": null,
-  "anfragen": 2345,
-  "fertigBis": "2020-06-19",
-  "idsGelernt": 365,
+  "anfragen": 2398,
+  "fertigBis": "2019-11-30",
+  "idsGelernt": 370,
   "variante": 0
  },
  "bestand": {
-  "spiele": 26827,
-  "mitElf": 23689,
-  "bestaetigt": 25954,
-  "mitAusfaellen": 2002,
-  "monate": 72
+  "spiele": 29051,
+  "mitElf": 25604,
+  "bestaetigt": 27854,
+  "mitAusfaellen": 2017,
+  "monate": 78
  },
- "text": "Bzzoiro: 26827 unserer Spiele mit Aufstellung gesammelt (25954 bestaetigt, 2002 mit Ausfaellen). Dieser Lauf: 2345 Anfragen, 2285 Spiele zugeordnet, Stand rueckwaerts bis 2020-06-19. Zeitgrenze von 40 Minuten erreicht (sauber beendet, Stand gesichert)"
+ "text": "Bzzoiro: 29051 unserer Spiele mit Aufstellung gesammelt (27854 bestaetigt, 2017 mit Ausfaellen). Dieser Lauf: 2398 Anfragen, 2339 Spiele zugeordnet, Stand rueckwaerts bis 2019-11-30. Anfragegrenze (429)"
 }

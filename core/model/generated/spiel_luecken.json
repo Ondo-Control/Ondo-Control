@@ -8,7 +8,7 @@
  },
  "fehlend": {
   "Wikipedia-Aufrufe": 4,
-  "Bzzoiro Sports Data (Aufstellung)": 20,
+  "Bzzoiro Sports Data (Aufstellung)": 5,
   "Ergebnisdaten beider Mannschaften": 1
  },
  "auftraege": [
@@ -17,8 +17,8 @@
    "wert": "Bzzoiro Sports Data (Aufstellung)",
    "klasse": "alle",
    "abweichung": 0,
-   "richtung": "In 20 kommenden Spielen fehlt mir das",
-   "spiele": 20,
+   "richtung": "In 5 kommenden Spielen fehlt mir das",
+   "spiele": 5,
    "spur": "spiel-luecke",
    "art": "quelle",
    "suchwoerter": [
@@ -60,5 +60,5 @@
    ]
   }
  ],
- "text": "Pruefung je Spiel (46 kommende Spiele): Vertrauen hoch 44, mittel 1, niedrig 1. Es fehlt: Bzzoiro Sports Data (Aufstellung) (20 Spiele); Wikipedia-Aufrufe (4 Spiele); Ergebnisdaten beider Mannschaften (1 Spiele). Daraus werden Suchauftraege."
+ "text": "Pruefung je Spiel (46 kommende Spiele): Vertrauen hoch 44, mittel 1, niedrig 1. Es fehlt: Bzzoiro Sports Data (Aufstellung) (5 Spiele); Wikipedia-Aufrufe (4 Spiele); Ergebnisdaten beider Mannschaften (1 Spiele). Daraus werden Suchauftraege."
 }

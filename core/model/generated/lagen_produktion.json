@@ -8,28 +8,45 @@
    "gruppen": [
     "staerke"
    ],
-   "trainingsspiele": 64897,
-   "gewichtsspiele": 64897,
+   "trainingsspiele": 64901,
+   "gewichtsspiele": 64901,
    "rundenwahl": {
     "runde": 400,
     "training": 55141,
-    "stopp": 9756,
+    "stopp": 9760,
     "stoppAb": "2024-01-14",
-    "gewichtsspiele": 64897
+    "gewichtsspiele": 64901
    },
-   "freigegebeneSpiele": 0,
-   "freigegebene": [],
+   "freigegebeneSpiele": 4,
+   "freigegebene": [
+    [
+     "fx20261221_chelsea_astonvilla",
+     "en.1|2026-12-21|chelsea|astonvilla"
+    ],
+    [
+     "fx20261221_athletic_balompiebetisreal",
+     "es.1|2026-12-21|athletic|balompiebetisreal"
+    ],
+    [
+     "fx20261221_averio_benficaelisboasport",
+     "pt.1|2026-12-21|averio|benficaelisboasport"
+    ],
+    [
+     "fx20261221_famalicao_porto",
+     "pt.1|2026-12-21|famalicao|porto"
+    ]
+   ],
    "vorStichtagSpiele": 64897,
    "vorStichtagBis": "2026-05-24",
-   "bis": "2026-05-24",
+   "bis": "2026-12-21",
    "stichtag": "2026-08-01",
-   "pruefsumme": "fb73eb14",
+   "pruefsumme": "da0f7ae2",
    "runde": 400,
    "wirkung": {
     "gewinn": true,
     "groesstesGewicht": 0.1219,
-    "stoppOhne": 1.00354,
-    "stoppMit": 1.00218,
+    "stoppOhne": 1.00341,
+    "stoppMit": 1.00204,
     "vorsprungStopp": 0.00136,
     "rundeMit": 400,
     "rundeOhne": 366,
@@ -48,22 +65,22 @@
    ],
    "gewichte": [
     [
-     0.67594,
-     0.17669,
-     0.04006,
-     0.1478
+     0.6763,
+     0.1767,
+     0.03982,
+     0.1476
     ],
     [
-     0.14571,
-     0.77168,
-     0.10435,
-     -0.00473
+     0.14524,
+     0.77223,
+     0.10409,
+     -0.00458
     ],
     [
-     0.17835,
-     0.05163,
-     0.85559,
-     -0.14307
+     0.17845,
+     0.05107,
+     0.85609,
+     -0.14303
     ]
    ],
    "standardisierung": {
@@ -71,13 +88,13 @@
      "lnH": 0,
      "lnD": 0,
      "lnA": 0,
-     "dElo": 0.15008596119390377
+     "dElo": 0.15005281960932285
     },
     "streuung": {
      "lnH": 1,
      "lnD": 1,
      "lnA": 1,
-     "dElo": 0.3205056606062249
+     "dElo": 0.32054088145442633
     }
    }
   },
@@ -397,6 +414,13 @@
    "trainingsspiele": 25564,
    "zuwachs": 0,
    "pruefsumme": "ea058370"
+  },
+  {
+   "menge": "alle",
+   "bis": "2026-12-21",
+   "trainingsspiele": 64901,
+   "zuwachs": -2748,
+   "pruefsumme": "da0f7ae2"
   }
  ]
 }
