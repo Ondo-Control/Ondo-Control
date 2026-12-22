@@ -85,25 +85,17 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-21T20:00:32Z",
+    "anstossUtc": "2026-12-26T12:30:00Z",
+    "anbieterSpielId": "9b2b8f1670af8c1e03edf1e9f5e2e2f7"
    }
   },
   {
@@ -185,25 +177,17 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-21T20:00:32Z",
+    "anstossUtc": "2026-12-26T15:00:00Z",
+    "anbieterSpielId": "7064340b123ba9c9621fc6e531258efa"
    }
   },
   {
@@ -285,25 +269,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -384,18 +355,8 @@
     "hinweis": ""
    },
    "pruefung": {
-    "vertrauen": "mittel",
+    "vertrauen": "hoch",
     "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     },
      {
       "art": "quelle",
       "name": "Wikipedia-Aufrufe",
@@ -408,13 +369,17 @@
      }
     ],
     "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)",
      "fehlt: Wikipedia-Aufrufe"
     ]
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-21T20:00:32Z",
+    "anstossUtc": "2026-12-26T17:30:00Z",
+    "anbieterSpielId": "680ffa7384c1137e4ff2049506e55af2"
    }
   },
   {
@@ -496,25 +461,17 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-21T20:00:32Z",
+    "anstossUtc": "2026-12-26T15:00:00Z",
+    "anbieterSpielId": "a9308d139486c3c9767c76add61aada4"
    }
   },
   {
@@ -596,25 +553,17 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-21T20:00:32Z",
+    "anstossUtc": "2026-12-26T20:00:00Z",
+    "anbieterSpielId": "ea74062cacb8d0c5b9267b578f2c63db"
    }
   },
   {
@@ -696,25 +645,17 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-21T20:00:32Z",
+    "anstossUtc": "2026-12-26T15:00:00Z",
+    "anbieterSpielId": "0b8ecdf8f5e3a8d2aed9fb8c890c0f25"
    }
   },
   {
@@ -796,25 +737,17 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-21T20:00:32Z",
+    "anstossUtc": "2026-12-26T15:00:00Z",
+    "anbieterSpielId": "328eadc860cab9e8fb910ea92bc52281"
    }
   },
   {
@@ -896,25 +829,17 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-21T20:00:32Z",
+    "anstossUtc": "2026-12-26T12:30:00Z",
+    "anbieterSpielId": "a85c893b7b5227423127b9fdfaa08c8c"
    }
   },
   {
@@ -996,25 +921,17 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-21T20:00:32Z",
+    "anstossUtc": "2026-12-26T15:00:00Z",
+    "anbieterSpielId": "314e3c225a7fd237280c9630b2cec9f2"
    }
   },
   {
@@ -1096,25 +1013,17 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-21T20:00:32Z",
+    "anstossUtc": "2026-12-26T15:00:00Z",
+    "anbieterSpielId": "8e5dc78d8cc905482fadfab96edc31c3"
    }
   },
   {
@@ -1196,25 +1105,17 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-21T20:00:32Z",
+    "anstossUtc": "2026-12-26T15:00:00Z",
+    "anbieterSpielId": "b5e0cc7b85ce8076bc34ed6def01a063"
    }
   },
   {
@@ -1296,25 +1197,17 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-21T20:00:32Z",
+    "anstossUtc": "2026-12-26T15:00:00Z",
+    "anbieterSpielId": "d922f07d0e54f5fa9b184e49187b4d6d"
    }
   },
   {
@@ -1396,25 +1289,17 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-21T20:00:32Z",
+    "anstossUtc": "2026-12-26T15:00:00Z",
+    "anbieterSpielId": "79dcbbbd67ed17ef1ca23339107867dc"
    }
   },
   {
@@ -1496,25 +1381,17 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-21T20:00:32Z",
+    "anstossUtc": "2026-12-26T15:00:00Z",
+    "anbieterSpielId": "1ce889191716c2463b6fc13c224fcdab"
    }
   },
   {
@@ -1596,25 +1473,17 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-21T20:00:32Z",
+    "anstossUtc": "2026-12-26T12:30:00Z",
+    "anbieterSpielId": "4ef09d78018f0bcc1c0d7365760e00a8"
    }
   },
   {
@@ -1696,25 +1565,17 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-21T20:00:32Z",
+    "anstossUtc": "2026-12-26T15:00:00Z",
+    "anbieterSpielId": "3b30b37910c1a84cb509453cb81d898d"
    }
   },
   {
@@ -1796,25 +1657,17 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-21T20:00:32Z",
+    "anstossUtc": "2026-12-26T15:00:00Z",
+    "anbieterSpielId": "61bf45ee8c5c3d4adbe8352cdab1a3fc"
    }
   },
   {
@@ -1896,25 +1749,17 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-21T20:00:32Z",
+    "anstossUtc": "2026-12-26T15:00:00Z",
+    "anbieterSpielId": "9f478edaec4fc063be0265735992857e"
    }
   },
   {
@@ -1995,18 +1840,8 @@
     "hinweis": ""
    },
    "pruefung": {
-    "vertrauen": "mittel",
+    "vertrauen": "hoch",
     "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     },
      {
       "art": "quelle",
       "name": "Wikipedia-Aufrufe",
@@ -2019,13 +1854,17 @@
      }
     ],
     "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)",
      "fehlt: Wikipedia-Aufrufe"
     ]
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-21T20:00:32Z",
+    "anstossUtc": "2026-12-27T14:00:00Z",
+    "anbieterSpielId": "35e5fdddd98872b3c4efe4a58ce46563"
    }
   },
   {
@@ -2107,25 +1946,17 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-21T20:00:32Z",
+    "anstossUtc": "2026-12-27T19:00:00Z",
+    "anbieterSpielId": "66cb0f1b125af7ca4659af3183762b24"
    }
   },
   {
@@ -2207,25 +2038,17 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-21T20:00:32Z",
+    "anstossUtc": "2026-12-27T16:30:00Z",
+    "anbieterSpielId": "5b74cd66d034e40568553b0e702b69f1"
    }
   },
   {
@@ -2307,25 +2130,17 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pinnacle",
+    "abgerufenUtc": "2026-12-21T20:00:32Z",
+    "anstossUtc": "2026-12-27T15:30:00Z",
+    "anbieterSpielId": "054964c59ca26de663dc123ca3d6f0c5"
    }
   },
   {
@@ -2407,25 +2222,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -2525,7 +2327,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -2607,25 +2409,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -2736,7 +2525,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -2818,25 +2607,12 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -2957,7 +2733,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -3057,7 +2833,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   },
   {
@@ -3157,8 +2933,14 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+    "grund": "Quote nicht pruefbar: keine Quote"
    }
   }
- ]
+ ],
+ "quoten": {
+  "spieleMitGeprueftQuote": 22,
+  "spieleGesamt": 31,
+  "fehler": [],
+  "hinweis": "Rohquoten liegen nur im privaten Actions-Artefakt (90 Tage), nicht im Repo (AGB der Odds API). Vorteil gegen die Quote ist nicht belegt."
+ }
 }

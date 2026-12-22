@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "stand": "2026-12-21",
- "gesammelt": 19379,
- "ohneWert": 3373,
+ "gesammelt": 22192,
+ "ohneWert": 3581,
  "monate": [
   {
    "monat": "2010-08",
@@ -1226,8 +1226,8 @@
   },
   {
    "monat": "2021-03",
-   "gesammelt": 0,
-   "elfVoll": 0,
+   "gesammelt": 262,
+   "elfVoll": 231,
    "mitWert": 0,
    "coreSpiele": 642,
    "zugeordnet": 0,
@@ -1236,28 +1236,28 @@
   },
   {
    "monat": "2021-04",
-   "gesammelt": 0,
-   "elfVoll": 0,
-   "mitWert": 0,
+   "gesammelt": 720,
+   "elfVoll": 634,
+   "mitWert": 226,
    "coreSpiele": 785,
-   "zugeordnet": 0,
+   "zugeordnet": 226,
    "davonVersiegelt": 0,
-   "davonFrei": 0
+   "davonFrei": 226
   },
   {
    "monat": "2021-05",
-   "gesammelt": 0,
-   "elfVoll": 0,
-   "mitWert": 0,
+   "gesammelt": 527,
+   "elfVoll": 456,
+   "mitWert": 437,
    "coreSpiele": 580,
-   "zugeordnet": 0,
+   "zugeordnet": 437,
    "davonVersiegelt": 0,
-   "davonFrei": 0
+   "davonFrei": 437
   },
   {
    "monat": "2021-07",
-   "gesammelt": 0,
-   "elfVoll": 0,
+   "gesammelt": 15,
+   "elfVoll": 15,
    "mitWert": 0,
    "coreSpiele": 15,
    "zugeordnet": 0,
@@ -1266,73 +1266,73 @@
   },
   {
    "monat": "2021-08",
-   "gesammelt": 0,
-   "elfVoll": 0,
-   "mitWert": 0,
+   "gesammelt": 291,
+   "elfVoll": 291,
+   "mitWert": 230,
    "coreSpiele": 298,
-   "zugeordnet": 0,
+   "zugeordnet": 230,
    "davonVersiegelt": 0,
-   "davonFrei": 0
+   "davonFrei": 230
   },
   {
    "monat": "2021-09",
-   "gesammelt": 0,
-   "elfVoll": 0,
-   "mitWert": 0,
+   "gesammelt": 318,
+   "elfVoll": 318,
+   "mitWert": 297,
    "coreSpiele": 324,
-   "zugeordnet": 0,
+   "zugeordnet": 297,
    "davonVersiegelt": 0,
-   "davonFrei": 0
+   "davonFrei": 297
   },
   {
    "monat": "2021-10",
-   "gesammelt": 0,
-   "elfVoll": 0,
-   "mitWert": 0,
+   "gesammelt": 362,
+   "elfVoll": 362,
+   "mitWert": 362,
    "coreSpiele": 368,
-   "zugeordnet": 0,
+   "zugeordnet": 362,
    "davonVersiegelt": 0,
-   "davonFrei": 0
+   "davonFrei": 362
   },
   {
    "monat": "2021-11",
-   "gesammelt": 10,
-   "elfVoll": 10,
-   "mitWert": 0,
+   "gesammelt": 285,
+   "elfVoll": 285,
+   "mitWert": 285,
    "coreSpiele": 289,
-   "zugeordnet": 0,
+   "zugeordnet": 285,
    "davonVersiegelt": 0,
-   "davonFrei": 0
+   "davonFrei": 285
   },
   {
    "monat": "2021-12",
    "gesammelt": 341,
    "elfVoll": 341,
-   "mitWert": 1,
+   "mitWert": 341,
    "coreSpiele": 347,
-   "zugeordnet": 1,
+   "zugeordnet": 341,
    "davonVersiegelt": 0,
-   "davonFrei": 1
+   "davonFrei": 341
   },
   {
    "monat": "2022-01",
    "gesammelt": 276,
    "elfVoll": 276,
-   "mitWert": 169,
+   "mitWert": 276,
    "coreSpiele": 284,
-   "zugeordnet": 169,
+   "zugeordnet": 276,
    "davonVersiegelt": 0,
-   "davonFrei": 169
+   "davonFrei": 276
   },
   {
    "monat": "2022-02",
    "gesammelt": 371,
    "elfVoll": 371,
-   "mitWert": 369,
+   "mitWert": 371,
    "coreSpiele": 380,
-   "zugeordnet": 369,
+   "zugeordnet": 371,
    "davonVersiegelt": 0,
-   "davonFrei": 369
+   "davonFrei": 371
   },
   {
    "monat": "2022-03",
@@ -1368,31 +1368,31 @@
    "monat": "2022-07",
    "gesammelt": 29,
    "elfVoll": 29,
-   "mitWert": 20,
+   "mitWert": 23,
    "coreSpiele": 29,
-   "zugeordnet": 20,
+   "zugeordnet": 23,
    "davonVersiegelt": 0,
-   "davonFrei": 20
+   "davonFrei": 23
   },
   {
    "monat": "2022-08",
    "gesammelt": 374,
    "elfVoll": 374,
-   "mitWert": 295,
+   "mitWert": 338,
    "coreSpiele": 379,
-   "zugeordnet": 295,
+   "zugeordnet": 338,
    "davonVersiegelt": 0,
-   "davonFrei": 295
+   "davonFrei": 338
   },
   {
    "monat": "2022-09",
    "gesammelt": 260,
    "elfVoll": 260,
-   "mitWert": 246,
+   "mitWert": 252,
    "coreSpiele": 264,
-   "zugeordnet": 246,
+   "zugeordnet": 252,
    "davonVersiegelt": 0,
-   "davonFrei": 246
+   "davonFrei": 252
   },
   {
    "monat": "2022-10",
@@ -1498,21 +1498,21 @@
    "monat": "2023-08",
    "gesammelt": 245,
    "elfVoll": 245,
-   "mitWert": 207,
+   "mitWert": 228,
    "coreSpiele": 248,
-   "zugeordnet": 207,
+   "zugeordnet": 228,
    "davonVersiegelt": 0,
-   "davonFrei": 207
+   "davonFrei": 228
   },
   {
    "monat": "2023-09",
    "gesammelt": 344,
    "elfVoll": 344,
-   "mitWert": 326,
+   "mitWert": 335,
    "coreSpiele": 348,
-   "zugeordnet": 326,
+   "zugeordnet": 335,
    "davonVersiegelt": 0,
-   "davonFrei": 326
+   "davonFrei": 335
   },
   {
    "monat": "2023-10",
@@ -1608,21 +1608,21 @@
    "monat": "2024-08",
    "gesammelt": 444,
    "elfVoll": 443,
-   "mitWert": 242,
+   "mitWert": 352,
    "coreSpiele": 451,
-   "zugeordnet": 242,
+   "zugeordnet": 352,
    "davonVersiegelt": 0,
-   "davonFrei": 242
+   "davonFrei": 352
   },
   {
    "monat": "2024-09",
    "gesammelt": 505,
    "elfVoll": 505,
-   "mitWert": 400,
+   "mitWert": 451,
    "coreSpiele": 512,
-   "zugeordnet": 400,
+   "zugeordnet": 451,
    "davonVersiegelt": 0,
-   "davonFrei": 400
+   "davonFrei": 451
   },
   {
    "monat": "2024-10",
@@ -1708,9 +1708,9 @@
    "monat": "2025-08",
    "gesammelt": 472,
    "elfVoll": 244,
-   "mitWert": 207,
+   "mitWert": 213,
    "coreSpiele": 476,
-   "zugeordnet": 207,
+   "zugeordnet": 213,
    "davonVersiegelt": 0,
    "davonFrei": 0
   },
@@ -1718,9 +1718,9 @@
    "monat": "2025-09",
    "gesammelt": 465,
    "elfVoll": 230,
-   "mitWert": 205,
+   "mitWert": 208,
    "coreSpiele": 468,
-   "zugeordnet": 205,
+   "zugeordnet": 208,
    "davonVersiegelt": 0,
    "davonFrei": 0
   },
@@ -1808,66 +1808,93 @@
    "monat": "2026-08",
    "gesammelt": 186,
    "elfVoll": 185,
-   "mitWert": 176,
+   "mitWert": 180,
    "coreSpiele": 190,
-   "zugeordnet": 176,
-   "davonVersiegelt": 176,
+   "zugeordnet": 180,
+   "davonVersiegelt": 180,
    "davonFrei": 0
   },
   {
    "monat": "2026-09",
    "gesammelt": 299,
    "elfVoll": 299,
-   "mitWert": 290,
+   "mitWert": 295,
    "coreSpiele": 302,
-   "zugeordnet": 290,
-   "davonVersiegelt": 290,
+   "zugeordnet": 295,
+   "davonVersiegelt": 295,
    "davonFrei": 0
   },
   {
    "monat": "2026-10",
    "gesammelt": 444,
    "elfVoll": 444,
-   "mitWert": 418,
+   "mitWert": 432,
    "coreSpiele": 447,
-   "zugeordnet": 418,
-   "davonVersiegelt": 418,
+   "zugeordnet": 432,
+   "davonVersiegelt": 432,
    "davonFrei": 0
   },
   {
    "monat": "2026-11",
    "gesammelt": 411,
    "elfVoll": 411,
-   "mitWert": 410,
+   "mitWert": 411,
    "coreSpiele": 413,
-   "zugeordnet": 410,
-   "davonVersiegelt": 410,
+   "zugeordnet": 411,
+   "davonVersiegelt": 411,
    "davonFrei": 0
   },
   {
    "monat": "2026-12",
-   "gesammelt": 406,
-   "elfVoll": 405,
-   "mitWert": 405,
+   "gesammelt": 449,
+   "elfVoll": 448,
+   "mitWert": 448,
    "coreSpiele": 356,
-   "zugeordnet": 336,
-   "davonVersiegelt": 336,
+   "zugeordnet": 353,
+   "davonVersiegelt": 353,
    "davonFrei": 0
   }
  ],
- "kommendKeys": [],
+ "kommendKeys": [
+  "2026-12-26|newcastleunited|citymanchester",
+  "2026-12-26|cityhull|liverpool",
+  "2026-12-26|wandererswolverhampton|cityswansea",
+  "2026-12-26|hamunitedwest|citynorwich",
+  "2026-12-26|citystoke|wrexham",
+  "2026-12-26|parkqueensrangers|bristolcity",
+  "2026-12-26|endnorthpreston|countyderby",
+  "2026-12-26|portsmouth|watford",
+  "2026-12-26|citylincoln|albionbromwichwest",
+  "2026-12-26|athleticcharlton|southampton",
+  "2026-12-26|cardiffcity|millwall",
+  "2026-12-26|blackburnrovers|birminghamcity",
+  "2026-12-26|hotspurtottenham|bournemouth",
+  "2026-12-26|ipswichtown|brentford",
+  "2026-12-26|fulham|albionbrightonhove",
+  "2026-12-26|everton|sunderland",
+  "2026-12-26|sheffieldunited|middlesbrough",
+  "2026-12-26|boltonwanderers|burnley",
+  "2026-12-26|astonvilla|leedsunited",
+  "2026-12-27|porto|nacional",
+  "2026-12-27|gilvicente|arouca",
+  "2026-12-27|csmaritimo|bragaclubedesporting",
+  "2026-12-27|crystalpalace|arsenal",
+  "2026-12-27|manchesterunited|forestnottingham",
+  "2026-12-27|clarasanta|amadoradaestrela",
+  "2026-12-27|citycoventry|chelsea"
+ ],
  "bericht": {
-  "zugeordnet": 13256,
-  "abdeckung": 0.81,
-  "kommend": 0,
+  "zugeordnet": 15785,
+  "abdeckung": 0.82,
+  "kommend": 26,
   "versuche": [
    {
     "entscheidung": "abgelehnt",
-    "z": 0.44,
-    "vorsprung": 0.000296,
-    "standardfehler": 0.00067173,
-    "huerde": 3.32,
-    "spiele": 2632,
+    "z": 0.55,
+    "vorsprung": 0.000305,
+    "standardfehler": 0.00055401,
+    "huerde": 3.45,
+    "spiele": 2769,
     "name": "dq_bsd_stamm"
    },
    {
@@ -1875,13 +1902,13 @@
     "z": 0,
     "vorsprung": 0,
     "standardfehler": 0,
-    "huerde": 3.32,
-    "spiele": 2632,
+    "huerde": 3.45,
+    "spiele": 2769,
     "name": "dq_bsd_fehlt"
    }
   ],
   "gewaehlt": [],
-  "pruefbuchVersuch": 7
+  "pruefbuchVersuch": 9
  },
- "text": "Bzzoiro-Aufstellungen: 13256 Spiele mit Werten geprueft. dq_bsd_stamm: abgelehnt (z 0.44, Huerde 3.32). dq_bsd_fehlt: abgelehnt (z 0, Huerde 3.32). Fliesst nicht in die Tipps ein."
+ "text": "Bzzoiro-Aufstellungen: 15785 Spiele mit Werten geprueft. dq_bsd_stamm: abgelehnt (z 0.55, Huerde 3.45). dq_bsd_fehlt: abgelehnt (z 0, Huerde 3.45). Fliesst nicht in die Tipps ein."
 }

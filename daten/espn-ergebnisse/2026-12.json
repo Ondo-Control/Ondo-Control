@@ -10603,6 +10603,46 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401879202",
+   "providerCompetitionSlug": "eng.1",
+   "providerCompetitionName": "English Premier League",
+   "datum": "2026-12-21",
+   "kickoffUtc": "2026-12-21T20:00Z",
+   "heim": "Chelsea",
+   "gast": "Aston Villa",
+   "torHeim": 0,
+   "torGast": 2,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "363",
+      "teamDisplayName": "Chelsea",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     },
+     {
+      "teamId": "362",
+      "teamDisplayName": "Aston Villa",
+      "homeAway": "away",
+      "linescores": [
+       "2",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:2",
+   "fetchedAt": "2026-12-22T04:22:39.913Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401879203",
    "providerCompetitionSlug": "eng.1",
    "providerCompetitionName": "English Premier League",
@@ -14643,6 +14683,46 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401882765",
+   "providerCompetitionSlug": "esp.1",
+   "providerCompetitionName": "Spanish LALIGA",
+   "datum": "2026-12-21",
+   "kickoffUtc": "2026-12-21T20:00Z",
+   "heim": "Athletic Club",
+   "gast": "Real Betis",
+   "torHeim": 2,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "93",
+      "teamDisplayName": "Athletic Club",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "2"
+      ]
+     },
+     {
+      "teamId": "244",
+      "teamDisplayName": "Real Betis",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:1",
+   "fetchedAt": "2026-12-22T04:22:41.995Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401882766",
    "providerCompetitionSlug": "esp.1",
    "providerCompetitionName": "Spanish LALIGA",
@@ -16440,6 +16520,46 @@
    },
    "halbzeit": "0:1",
    "fetchedAt": "2026-12-10T11:36:00.652Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401883300",
+   "providerCompetitionSlug": "esp.2",
+   "providerCompetitionName": "Spanish LALIGA 2",
+   "datum": "2026-12-21",
+   "kickoffUtc": "2026-12-21T19:30Z",
+   "heim": "RC Celta Fortuna",
+   "gast": "Eldense",
+   "torHeim": 1,
+   "torGast": 3,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "131858",
+      "teamDisplayName": "RC Celta Fortuna",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     },
+     {
+      "teamId": "7320",
+      "teamDisplayName": "Eldense",
+      "homeAway": "away",
+      "linescores": [
+       "2",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:2",
+   "fetchedAt": "2026-12-22T04:22:42.474Z"
   },
   {
    "provider": "espn",
@@ -18723,6 +18843,46 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401885360",
+   "providerCompetitionSlug": "por.1",
+   "providerCompetitionName": "Portuguese Primeira Liga",
+   "datum": "2026-12-21",
+   "kickoffUtc": "2026-12-21T18:45Z",
+   "heim": "Rio Ave",
+   "gast": "Benfica",
+   "torHeim": 2,
+   "torGast": 5,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "3822",
+      "teamDisplayName": "Rio Ave",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "1"
+      ]
+     },
+     {
+      "teamId": "1929",
+      "teamDisplayName": "Benfica",
+      "homeAway": "away",
+      "linescores": [
+       "2",
+       "3"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:2",
+   "fetchedAt": "2026-12-22T04:22:46.131Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401885361",
    "providerCompetitionSlug": "por.1",
    "providerCompetitionName": "Portuguese Primeira Liga",
@@ -18760,6 +18920,46 @@
    },
    "halbzeit": "0:1",
    "fetchedAt": "2026-12-21T02:44:00.198Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401885362",
+   "providerCompetitionSlug": "por.1",
+   "providerCompetitionName": "Portuguese Primeira Liga",
+   "datum": "2026-12-21",
+   "kickoffUtc": "2026-12-21T20:45Z",
+   "heim": "FC Famalicao",
+   "gast": "FC Porto",
+   "torHeim": 3,
+   "torGast": 4,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "12698",
+      "teamDisplayName": "FC Famalicao",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "2"
+      ]
+     },
+     {
+      "teamId": "437",
+      "teamDisplayName": "FC Porto",
+      "homeAway": "away",
+      "linescores": [
+       "3",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:3",
+   "fetchedAt": "2026-12-22T04:22:46.296Z"
   },
   {
    "provider": "espn",
@@ -19840,6 +20040,46 @@
    },
    "halbzeit": "0:0",
    "fetchedAt": "2026-12-19T02:44:04.968Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401888220",
+   "providerCompetitionSlug": "tur.1",
+   "providerCompetitionName": "Turkish Super Lig",
+   "datum": "2026-12-21",
+   "kickoffUtc": "2026-12-21T17:00Z",
+   "heim": "Trabzonspor",
+   "gast": "Kocaelispor",
+   "torHeim": 0,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "997",
+      "teamDisplayName": "Trabzonspor",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     },
+     {
+      "teamId": "995",
+      "teamDisplayName": "Kocaelispor",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-22T04:22:48.045Z"
   },
   {
    "provider": "espn",

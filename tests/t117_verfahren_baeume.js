@@ -50,11 +50,13 @@ u.pruef('an der Huerde und Vorsprung positiv -> bestanden, F angenommen (nur als
 var vor=JSON.stringify(b.versuche[0].ergebnis); VB.auswerten(b, d1, erg(20,-0.01,-9), '2026-12-22');
 u.pruef('zweite Auswertung aendert das eingetragene Ergebnis nicht', JSON.stringify(b.versuche[0].ergebnis)===vor);
 
-u.block('(c) echter Verfahrensversuch im Pruefbuch (angemeldet als Nr. 7, nach der Zusammenfuehrung mit main Nr. 9)');
+u.block('(c) echter Verfahrensversuch im Pruefbuch (angemeldet als Nr. 7; bei Zusammenfuehrungen mit main jeweils die naechste freie Nummer)');
 var echt=PB.laden(), v7=echt.versuche.filter(function(v){ return v.art==='verfahren'; })[0];
 var um=v7&&v7.umnummerierung, hAlt=um?um.urspruenglich.huerde:(v7&&v7.huerde);
 u.pruef('Versuch '+(v7&&v7.nr)+': angemeldet vor dem Rechnen, ausgewertet mit der damals angemeldeten Huerde '+hAlt+', Ergebnis z '+(v7&&v7.ergebnis.haupt&&v7.ergebnis.haupt.z), !!v7 && v7.ergebnis.status==='ausgewertet' && v7.ergebnis.haupt.huerde===hAlt && v7.ergebnis.plan.huerde===hAlt && v7.ergebnis.haupt.bestanden===(v7.ergebnis.haupt.z>=hAlt && v7.ergebnis.haupt.vorsprung>0));
-u.pruef('Umnummerierung belegt: von Nr. 7 nach Nr. '+(v7&&v7.nr)+', urspruengliches Alpha und Huerde festgehalten, geltendes Alpha 0,05/(9*10) und Huerde '+(v7&&v7.huerde), !!um && um.vonNr===7 && um.nachNr===v7.nr && v7.nr===9 && Math.abs(um.urspruenglich.alpha-PB.alphaVersuch(7))<1e-12 && Math.abs(v7.alpha-PB.alphaVersuch(9))<1e-12 && um.geltend.huerde===v7.huerde && v7.huerde===Math.round(LL.zFuer(v7.alphaJeTest)*100)/100 && v7.huerde>um.urspruenglich.huerde);
+var wege=(um&&um.verlauf)||[];
+u.pruef('Umnummerierung belegt: '+wege.map(function(w){ return w.von.nr+' -> '+w.nach.nr+' (Huerde '+w.von.huerde+' -> '+w.nach.huerde+')'; }).join(', ')+'; urspruengliche Werte erhalten, geltendes Alpha und Huerde passen zu Nr. '+(v7&&v7.nr), !!um && um.vonNr===7 && um.urspruenglich.huerde===3.12 && um.nachNr===v7.nr && um.geltend.nr===v7.nr && um.geltend.huerde===v7.huerde && Math.abs(um.urspruenglich.alpha-PB.alphaVersuch(7))<1e-12 && Math.abs(v7.alpha-PB.alphaVersuch(v7.nr))<1e-12 && v7.huerde===Math.round(LL.zFuer(v7.alphaJeTest)*100)/100);
+u.pruef('Verlauf der Nummern lueckenlos, jeder Schritt mit strengerer Huerde (nie gesenkt)', wege.length>=2 && wege[0].von.nr===7 && wege[wege.length-1].nach.nr===v7.nr && wege.every(function(w,i){ return w.nach.nr>w.von.nr && w.nach.huerde>w.von.huerde && Math.abs(w.nach.alpha-PB.alphaVersuch(w.nach.nr))<1e-12 && (!i || (wege[i-1].nach.nr===w.von.nr && wege[i-1].nach.huerde===w.von.huerde)); }));
 u.pruef('Entscheidung unter der geltenden strengeren Huerde unveraendert: nicht bestanden', !!v7 && v7.ergebnis.haupt.bestanden===false && !(v7.ergebnis.haupt.z>=v7.huerde && v7.ergebnis.haupt.vorsprung>0));
 u.pruef('Plan haelt den Code-Stand der Verfahren fest (Dateien und Pruefsumme), Kennung enthaelt ihn', !!v7 && /^[0-9a-f]{12}$/.test(v7.ergebnis.plan.codestand) && v7.ergebnis.plan.dateien.length===4 && v7.kennung.indexOf(v7.ergebnis.plan.codestand)>0);
 process.exit(u.bilanz()?1:0);

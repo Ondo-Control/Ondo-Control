@@ -2,7 +2,7 @@
  "schema": 1,
  "ideenGesamt": 192,
  "huerde": 3.47,
- "aufnahmeVersuche": 24,
+ "aufnahmeVersuche": 26,
  "aufgenommen": 0,
  "kriterien": {
   "geprueft": 20,
@@ -22,5 +22,5 @@
   "ausreichend": false,
   "funde": 0
  },
- "text": "Ich habe bisher 192 Ideen geprueft (dazu 24 Versuche mit gefundenen Daten); darum liegt meine Huerde bei z = 3,47. Kriterien: 20 geprueft, 2 aktiv, 8 offen, 3 ohne_quelle. Gewicht gegen den Markt: bleibt bei den festen 5 % nach 0 Spielen. Uneinigkeit mit dem Markt: noch zu wenige Spiele."
+ "text": "Ich habe bisher 192 Ideen geprueft (dazu 26 Versuche mit gefundenen Daten); darum liegt meine Huerde bei z = 3,47. Kriterien: 20 geprueft, 2 aktiv, 8 offen, 3 ohne_quelle. Gewicht gegen den Markt: bleibt bei den festen 5 % nach 0 Spielen. Uneinigkeit mit dem Markt: noch zu wenige Spiele."
 }
