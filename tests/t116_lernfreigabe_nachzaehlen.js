@@ -28,6 +28,19 @@ var wurf=null; try{ LF.sperre([[{ r:sp('2026-12-23','c','d') }]], VERS, idx); }c
 u.pruef('Sperre bricht bei gesperrtem Spiel ab, laesst freies durch', !!wurf && (function(){ try{ LF.sperre([[{ r:sp('2026-12-22','a','b') }, { r:sp('2026-07-01','a','b') }]], VERS, idx); return true; }catch(e){ return false; } })());
 u.pruef('Bestaetigungspfad nutzt dieselbe Regel (versiegelter Block nie frei)', B.frei({ r:sp('2026-10-01','x','y') }, VERS, idx)===false && B.frei({ r:sp('2026-12-22','a','b') }, VERS, idx)===true);
 
+u.block('Verlegte Spiele: es zaehlt der tatsaechliche Spieltag (Befund 22.12.2026)');
+var arV={ eintraege:{
+  'de.1|2026-12-20|n1|n2':{ liga:'de.1', datum:'2026-12-20', erstelltAm:'2026-12-14', ergebnisDatum:'2026-12-21', ergebnis:{ ausgang:'Remis' }, letzter:{ erstelltAm:'2026-12-19' } },   /* nach hinten verlegt */
+  'de.1|2026-12-21|v1|v2':{ liga:'de.1', datum:'2026-12-21', erstelltAm:'2026-12-14', ergebnisDatum:'2026-12-20', ergebnis:{ ausgang:'Remis' } },   /* in den versiegelten Block vorgezogen */
+  'de.1|2026-12-25|w1|w2':{ liga:'de.1', datum:'2026-12-25', erstelltAm:'2026-12-22', ergebnisDatum:'2026-12-24', ergebnis:{ ausgang:'Remis' }, letzter:{ erstelltAm:'2026-12-24' } },
+  'de.1|2026-12-26|s1|s2':{ liga:'de.1', datum:'2026-12-26', erstelltAm:'2026-12-24', ergebnisDatum:'2026-12-24', ergebnis:{ ausgang:'Remis' } } } }, idV=LF.archivIndex(arV), ausA=function(k){ return LF.zustand(LF.archivZeile(k, arV.eintraege[k]), VERS, idV); };
+u.pruef('fuer den 20.12. geplant, am 21.12. gespielt: frei (im Spielbestand und im Archiv)', LF.zustand(sp('2026-12-21','n1','n2'), VERS, idV)==='frei' && ausA('de.1|2026-12-20|n1|n2')==='frei');
+u.pruef('Gegenprobe: fuer den 21.12. geplant, am 20.12. gespielt: bleibt versiegelt', LF.zustand(sp('2026-12-20','v1','v2'), VERS, idV)==='versiegelt' && ausA('de.1|2026-12-21|v1|v2')==='versiegelt');
+u.pruef('Gegenprobe: Vorhersage erst am tatsaechlichen Spieltag erstellt -> gesperrt', LF.zustand(sp('2026-12-24','s1','s2'), VERS, idV)==='gesperrt' && ausA('de.1|2026-12-26|s1|s2')==='gesperrt');
+u.pruef('letzter Stand zaehlt nur, wenn er vor dem tatsaechlichen Spieltag entstand', LF.letzterVorab('de.1|2026-12-20|n1|n2', arV.eintraege['de.1|2026-12-20|n1|n2'])!==null && LF.letzterVorab('de.1|2026-12-25|w1|w2', arV.eintraege['de.1|2026-12-25|w1|w2'])===null);
+var qS=fs.readFileSync(path.join(__dirname,'..','core','model','spielfehler_lauf.js'),'utf8');
+u.pruef('Fehlerlehren entscheiden nach demselben tatsaechlichen Spieltag', /rA=LFa\.archivZeile\(k, e\); if\(e\.datum && LFa\.frei\(rA, VERSs, idxSF\)\)/.test(qS));
+
 u.block('E3: Testzahlen nur aus Belegen');
 var v6={ nr:6, art:'fehlerlogik', n:5677, tests:26 }, d6={ bewertung:{ spiele:5677, tests:22 }, korrektur:{ z:-0.51 }, durchgaenge:{ versuche:2 } };
 u.pruef('Fehlerlogik: 22 Bewertungen + 1 Korrektur + 2 Durchgaenge = 25', NZ.zaehlen(NZ.BELEGE[3], d6, v6).tests===25);

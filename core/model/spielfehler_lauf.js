@@ -33,7 +33,7 @@ try{
 /* Auftrag 2 (20.12.2026): nach Ondos Lernfreigabe (E2) zaehlen auch Archivspiele ab lernfreigabe.ab, wenn sie vorab archiviert und ausgewertet sind
    (lernfreigabe.js). Der Block 01.08.-20.12.2026 bleibt versiegelt: diese Spiele werden gemessen, aber nie zum Anlegen oder Bestaetigen benutzt. */
 var VERSs=lies(path.join(hier,'versiegelt.json')), STICHTAG=VERSs.stichtag, LFa=require('./lernfreigabe.js'), idxSF=LFa.archivIndex(archiv), archivFrei={ eintraege:{} };
-Object.keys(archiv.eintraege).forEach(function(k){ var e=archiv.eintraege[k], t=k.split('|'); if(e.datum && (e.datum<STICHTAG || LFa.frei({ liga:t[0], datum:t[1], heimKey:t[2], gastKey:t[3] }, VERSs, idxSF))) archivFrei.eintraege[k]=e; });
+Object.keys(archiv.eintraege).forEach(function(k){ var e=archiv.eintraege[k], rA=LFa.archivZeile(k, e); if(e.datum && LFa.frei(rA, VERSs, idxSF)) archivFrei.eintraege[k]=e; });
 Object.keys(archiv).forEach(function(k){ if(k!=='eintraege') archivFrei[k]=archiv[k]; });
 var ber=SF.verarbeiten(g, archivFrei, extra, stand, heute), nOhne=prog?SF.ohnePrognose(g, prog, stand):0;
 var pr=SF.pruefen(g, archivFrei), bef=LH.befoerdern(g, 3);

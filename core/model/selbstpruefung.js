@@ -54,6 +54,9 @@ function pruefen(d){
     (pr.mengen||[]).forEach(function(m){
       if(!m.freigegebene){ p('versiegelung', 'Produktion '+m.menge+' trainiert nur vor dem Stichtag '+vers.stichtag+' (Datei ohne Einzelbelege)', m.bis && m.bis<vers.stichtag && m.stichtag===vers.stichtag, 'letztes Spiel '+m.bis+', '+m.trainingsspiele+' Spiele'); return; }
       p('versiegelung', 'Produktion '+m.menge+': Spiele vor dem Stichtag enden vor '+vers.stichtag, m.stichtag===vers.stichtag && (!m.vorStichtagSpiele || (m.vorStichtagBis && m.vorStichtagBis<vers.stichtag)), 'letztes Spiel davor '+m.vorStichtagBis+', '+m.vorStichtagSpiele+' Spiele');
+      /* Befund Tageslauf 50987631931 (22.12.2026): das gemeldete letzte Spiel (bis) wurde im neuen Dateiformat nicht mehr geprueft */
+      var letztesB=m.freigegebene.reduce(function(x,f){ var t=String(f[1]).split('|')[1]; return t>x?t:x; }, m.vorStichtagBis||'');
+      p('versiegelung', 'Produktion '+m.menge+': gemeldetes letztes Lernspiel ist durch die Einzelbelege gedeckt', !!m.bis && m.bis===letztesB, 'gemeldet '+m.bis+', belegt '+letztesB);
       var gesehen={}, doppelt=[], schlecht=[];
       m.freigegebene.forEach(function(f){
         var id=f[0], t=String(f[1]).split('|'), r={ id:id, liga:t[0], datum:t[1], heimKey:t[2], gastKey:t[3] }, idTag=(String(id).match(/(\d{8})/)||[])[1];

@@ -65,7 +65,7 @@ u.pruef('Voraussetzung: Testwelt nutzt die echten Daten der Lernfreigabe ('+VREA
 function sp(prod){ return SP.pruefen({ produktion:{ mengen:[prod] }, archiv:archiv }).filter(function(x){ return x.gruppe==='versiegelung' || /Gewichten/.test(x.frage); }); }
 function kopie(o){ return JSON.parse(JSON.stringify(o)); }
 var r0=sp(p0);
-u.pruef('ordnungsgemaess freigegebene Spiele werden NICHT beanstandet ('+p0.freigegebene.length+' Spiel-IDs, letztes Spiel '+p0.bis+')', r0.length===3 && r0.every(function(x){ return x.ok; }) && p0.bis>'2026-12-21');
+u.pruef('ordnungsgemaess freigegebene Spiele werden NICHT beanstandet ('+p0.freigegebene.length+' Spiel-IDs, letztes Spiel '+p0.bis+')', r0.length===4 && r0.every(function(x){ return x.ok; }) && p0.bis>'2026-12-21');
 var zV=Z.filter(function(z){ return z.r.datum==='2026-12-10'; })[0], bV=kopie(p0); bV.freigegebene.push([zV.r.id, LF.archivSchluessel(zV.r)]); bV.freigegebeneSpiele++; bV.trainingsspiele++;
 u.pruef('Gegenprobe: eine Spiel-ID aus dem versiegelten Block (10.12.) -> FEHL, obwohl die Zahlen zusammenpassen', sp(bV).some(function(x){ return !x.ok && /versiegelt/.test(x.beleg); }));
 var zG=Z.filter(function(z){ return z.r.datum==='2026-12-28'; })[0], bG=kopie(p0); bG.freigegebene.push([zG.r.id, LF.archivSchluessel(zG.r)]); bG.freigegebeneSpiele++; bG.trainingsspiele++;
@@ -140,6 +140,9 @@ var sp4=JSON.parse(JSON.stringify(prog)); sp4.ab='2027-01-11'; PA.aufnehmen(arL,
 u.pruef('nach der Auswertung bleibt alles fest; Verlust fuer den letzten Stand gerechnet', eL.letzter.erstelltAm==='2027-01-10' && typeof eL.ergebnis.verlustLetzter==='number' && typeof eL.ergebnis.verlustAlternativenLetzter.A==='number');
 var VL={ eintraege:{ 't.1|2027-01-12|hx|gx':eL } }, qL=H.strom(VL, VERS, LF.archivIndex(VL), 'core');
 u.pruef('Vergleich nimmt Tipp und Alternativen aus demselben (letzten) Stand', qL.length===1 && qL[0].s.stand==='letzter' && qL[0].s.p[0]===0.5);
+var alV={ A:[0.6,0.2,0.2], F:[0.6,0.2,0.2], Absd:[0.6,0.2,0.2], basis:'core' }, eV=function(gepl, gespielt, l){ return { liga:'t.1', datum:gepl, erstelltAm:'2026-12-14', p:[0.4,0.3,0.3], alternativen:alV, letzter:l?{ erstelltAm:l, p:[0.5,0.25,0.25], alternativen:alV }:undefined, ergebnisDatum:gespielt, ergebnis:{ ausgang:'Heimsieg' } }; };
+var arW={ eintraege:{ 't.1|2026-12-20|a1|a2':eV('2026-12-20','2026-12-21'), 't.1|2026-12-21|b1|b2':eV('2026-12-21','2026-12-20'), 't.1|2026-12-25|c1|c2':eV('2026-12-25','2026-12-24','2026-12-24') } }, sW=H.strom(arW, VERS, LF.archivIndex(arW), 'core');
+u.pruef('verlegte Spiele im Vergleich: tatsaechlicher Spieltag zaehlt (auf 21.12. verlegt frei, auf 20.12. vorgezogen versiegelt), Tipp vom Spieltag selbst nie benutzt', sW.map(function(q){ return q.r.heimKey+'@'+q.r.datum+':'+q.s.stand; }).join(',')==='a1@2026-12-21:erster,c1@2026-12-24:erster');
 u.block('Auftrag 1.3: fortlaufende Verfahrenswechsel, Rueckkehr und Verschlechterung');
 /* Tag-fuer-Tag-Simulation: je Tag 40 Spiele, Tipp und Alternativen am Vortag archiviert (mit der dann geltenden Basis), Ergebnis nach dem Spiel.
    Welt (nur vom Datum abhaengig): A besser als der Core; F ab Tag 30 deutlich besser als A; F ab Tag 160 schaedlich. */

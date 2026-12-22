@@ -24,12 +24,19 @@ function pruefen(vers){
   return { gueltig:true };
 }
 
-/* Index der archivierten und ausgewerteten Vorhersagen: Schluessel -> true. Nur Eintraege, die vor dem Spieltag erstellt wurden. */
+/* Spiel zu einem Archiveintrag. Der Archivschluessel traegt das bei der Vorhersage GEPLANTE Datum. Wurde das Spiel verlegt, steht der tatsaechliche
+   Spieltag in ergebnisDatum. Fuer Versiegelung und Freigabe zaehlt immer der tatsaechliche Spieltag (Befund 22.12.2026: verlegte Spiele blieben
+   sonst dauerhaft gesperrt, und ein auf den 20.12. vorgezogenes Spiel haette als frei gegolten). */
+function archivZeile(k, a){ var t=k.split('|'); return { liga:t[0], datum:(a&&a.ergebnisDatum)||t[1], heimKey:t[2], gastKey:t[3] }; }
+/* Letzter Stand vor dem Spiel, nur wenn er strikt vor dem tatsaechlichen Spieltag entstand (sonst null) */
+function letzterVorab(k, a){ var L=a&&a.letzter; return L && L.erstelltAm && L.erstelltAm<archivZeile(k, a).datum ? L : null; }
+
+/* Index der archivierten und ausgewerteten Vorhersagen: Schluessel (mit tatsaechlichem Spieltag) -> true. Nur Eintraege, die vor dem Spieltag erstellt wurden. */
 function archivIndex(archiv){
   var idx={}, e=(archiv&&archiv.eintraege)||{};
   Object.keys(e).forEach(function(k){
     var a=e[k], tag=a.ergebnisDatum||a.datum;
-    if(a && a.ergebnis && a.erstelltAm && a.erstelltAm<a.datum && a.erstelltAm<tag) idx[k]=true;
+    if(a && a.ergebnis && a.erstelltAm && a.erstelltAm<a.datum && a.erstelltAm<tag) idx[archivSchluessel(archivZeile(k, a))]=true;
   });
   return idx;
 }
@@ -71,4 +78,4 @@ function freiBlock(zeilen, vers, idx, schritt){
   var bis=(neu[voll-1].r||neu[voll-1]).datum, drin=neu.filter(function(z){ return (z.r||z).datum<=bis; }), t=new Date(bis+'T00:00:00Z'); t.setUTCDate(t.getUTCDate()+1);
   return { zeilen:drin, n:drin.length, bis:bis, unbekanntAb:t.toISOString().slice(0,10) };
 }
-module.exports={ freiBlock:freiBlock, pruefen:pruefen, archivIndex:archivIndex, archivSchluessel:archivSchluessel, zustand:zustand, frei:frei, sperre:sperre, zaehlen:zaehlen };
+module.exports={ archivZeile:archivZeile, letzterVorab:letzterVorab, freiBlock:freiBlock, pruefen:pruefen, archivIndex:archivIndex, archivSchluessel:archivSchluessel, zustand:zustand, frei:frei, sperre:sperre, zaehlen:zaehlen };

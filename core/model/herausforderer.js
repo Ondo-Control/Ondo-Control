@@ -103,8 +103,8 @@ function anhaengen(prog, m, stand, bsdKommend){
 /* Vergleichsstrom: freigegebene, ausgewertete Archiv-Eintraege mit Alternativen derselben Basis, nach Datum */
 function strom(archiv, vers, idx, basis, seit){
   var e=(archiv&&archiv.eintraege)||{};
-  return Object.keys(e).map(function(k){ var a=e[k], t=k.split('|'); return { k:k, a:a, r:{ liga:t[0], datum:t[1], heimKey:t[2], gastKey:t[3] } }; })
-    .map(function(q){ var L=q.a.letzter; q.s=(L && L.alternativen)?{ p:L.p, alternativen:L.alternativen, stand:'letzter' }:{ p:q.a.p, alternativen:q.a.alternativen, stand:'erster' }; return q; })   /* Tipp und Alternativen immer vom selben Tag */
+  return Object.keys(e).map(function(k){ var a=e[k]; return { k:k, a:a, r:LF.archivZeile(k, a) }; })
+    .map(function(q){ var L=LF.letzterVorab(q.k, q.a); q.s=(L && L.alternativen)?{ p:L.p, alternativen:L.alternativen, stand:'letzter' }:{ p:q.a.p, alternativen:q.a.alternativen, stand:'erster' }; return q; })   /* Tipp und Alternativen immer vom selben Tag */
     .filter(function(q){ return q.a.ergebnis && q.s.alternativen && (q.s.alternativen.basis||'core')===basis && (!seit || q.r.datum>seit) && LF.frei(q.r, vers, idx); })   /* seit: nur Spiele nach dem Wechsel auf diese Basis */
     .sort(function(x,y){ return x.r.datum<y.r.datum?-1:x.r.datum>y.r.datum?1:(x.k<y.k?-1:1); });
 }
@@ -222,7 +222,7 @@ if(require.main===module){
   var zeilen=FM.faelleBauen(bestand, par, fs.existsSync(af)?lies(af):null), heute=bestand.heute;
   /* freigegebene Spiele: Bzzoiro-Werte aus dem Archiv (x), historische aus dem privaten Zwischenspeicher */
   var werte={}, cache=arg('--bsd-cache'), bsdKommend={}, BM=require('./bsd_merkmale.js');
-  Object.keys(archiv.eintraege).forEach(function(k){ var a=archiv.eintraege[k], t=k.split('|'), w=(a.letzter&&a.letzter.bsd)||(a.bsdVorab&&a.x)||null; if(w && (typeof w.dq_bsd_stamm==='number' || typeof w.dq_bsd_fehlt==='number')) werte[t[1]+'|'+t[2]+'|'+t[3]]={ dq_bsd_stamm:w.dq_bsd_stamm||0, dq_bsd_fehlt:w.dq_bsd_fehlt||0 }; });   /* letzter Stand vor dem Spiel */
+  Object.keys(archiv.eintraege).forEach(function(k){ var a=archiv.eintraege[k], Lb=LF.letzterVorab(k, a), w=(Lb&&Lb.bsd)||(a.bsdVorab&&a.x)||null; if(w && (typeof w.dq_bsd_stamm==='number' || typeof w.dq_bsd_fehlt==='number')) werte[schluessel(LF.archivZeile(k, a))]={ dq_bsd_stamm:w.dq_bsd_stamm||0, dq_bsd_fehlt:w.dq_bsd_fehlt||0 }; });   /* letzter Stand vor dem Spiel */
   if(cache && fs.existsSync(cache)){ var sp=[]; fs.readdirSync(cache).filter(function(f){ return /^spiele_\d{4}-\d{2}\.json$/.test(f); }).forEach(function(f){ var M=lies(path.join(cache,f))||{}; Object.keys(M).forEach(function(k){ sp.push(M[k]); }); });
     var bau=BM.bauen(sp, (prog&&prog.ab)||heute); Object.keys(bau.jeSpiel).forEach(function(k){ if(!werte[k]) werte[k]=bau.jeSpiel[k]; }); bsdKommend=bau.kommend; }
   var lern=lernbestand(zeilen, heute, vers, idx);

@@ -83,9 +83,25 @@ u.block('Bzzoiro-Sammler');
   EU.uebergeben(lvT, bu, '2026-12-19');
   u.pruef('Gegenprobe: gleicher Stand -> Wiederholung, kein zweiter Versuch im Pruefbuch', bu.versuche.length===1);
   var SP=require('../core/model/selbstpruefung.js'), G2=path.join(__dirname,'..','core','model','generated'), L2=function(n){ return JSON.parse(fs.readFileSync(path.join(G2,n),'utf8')); };
-  var prod=L2('lagen_produktion.json'), bad=JSON.parse(JSON.stringify(prod)); bad.mengen[0].bis='2026-09-01';
-  var r1=SP.pruefen({ lagen:L2('lagen.json'), produktion:prod }), r2=SP.pruefen({ lagen:L2('lagen.json'), produktion:bad });
-  u.pruef('Selbstpruefung: Versiegelung ok am echten Produktionsmodell, FEHL bei Training nach dem Stichtag (Gegenprobe)', r1.filter(function(x){ return x.gruppe==='versiegelung'; }).every(function(x){ return x.ok; }) && r2.some(function(x){ return x.gruppe==='versiegelung' && !x.ok; }));
+  /* Befund Tageslauf 50987631931 (22.12.2026): die Produktionsdatei wird taeglich neu geschrieben. Beide Formate (mit und ohne Einzelbelege) und ein
+     Stand mit freigegebenen Spielen werden deshalb hier selbst gebaut; das Ergebnis haengt nicht davon ab, welcher Stand gerade im Repository liegt. */
+  var kop=function(o){ return JSON.parse(JSON.stringify(o)); }, vsp=function(d){ return SP.pruefen(d).filter(function(x){ return x.gruppe==='versiegelung'; }); }, lagenE=L2('lagen.json');
+  var alleOk=function(r){ return r.length>0 && r.every(function(x){ return x.ok; }); }, einFehl=function(r){ return r.some(function(x){ return !x.ok; }); };
+  var prod=L2('lagen_produktion.json'), archE=L2('prognose_archiv.json');
+  u.pruef('Selbstpruefung: Versiegelung ok am echten Produktionsmodell (mit echtem Archiv)', alleOk(vsp({ lagen:lagenE, produktion:prod, archiv:archE })));
+  var stTag=JSON.parse(fs.readFileSync(path.join(__dirname,'..','core','model','versiegelt.json'),'utf8')).stichtag;
+  var altF=kop(prod); altF.mengen.forEach(function(m){ ['freigegebene','freigegebeneSpiele','vorStichtagSpiele','vorStichtagBis'].forEach(function(k){ delete m[k]; }); m.bis='2026-05-24'; m.stichtag=stTag; });
+  var neuF=kop(altF); neuF.mengen.forEach(function(m){ m.freigegebene=[]; m.freigegebeneSpiele=0; m.vorStichtagSpiele=m.trainingsspiele; m.vorStichtagBis=m.bis; });
+  [['altes Format', altF], ['neues Format', neuF]].forEach(function(f){
+    var b=kop(f[1]); b.mengen[0].bis='2026-09-01';
+    u.pruef('Selbstpruefung ('+f[0]+'): Versiegelung ok, FEHL bei Training nach dem Stichtag (Gegenprobe)', alleOk(vsp({ lagen:lagenE, produktion:f[1] })) && einFehl(vsp({ lagen:lagenE, produktion:b }))); });
+  var b3=kop(neuF); b3.mengen[0].bis=b3.mengen[0].vorStichtagBis='2026-09-01';
+  u.pruef('Selbstpruefung: FEHL, wenn die Spiele vor dem Stichtag nach ihm enden (Gegenprobe)', einFehl(vsp({ lagen:lagenE, produktion:b3 })));
+  var frF=kop(neuF), kF='en.1|2026-12-22|a|b', arF={ eintraege:{} }; arF.eintraege[kF]={ datum:'2026-12-22', erstelltAm:'2026-12-20', ergebnis:{ tore:[1,0] } };
+  frF.mengen.forEach(function(m){ m.freigegebene=[['fx20261222_a_b', kF]]; m.freigegebeneSpiele=1; m.trainingsspiele++; m.gewichtsspiele++; m.bis='2026-12-22'; });
+  var arO=kop(arF); delete arO.eintraege[kF].ergebnis; var frB=kop(frF); frB.mengen[0].bis='2026-12-23';
+  u.pruef('Selbstpruefung: freigegebenes neues Spiel im Training ist ok; FEHL ohne ausgewerteten Archiveintrag und bei unbelegtem letztem Spiel (Gegenproben)',
+    alleOk(vsp({ lagen:lagenE, produktion:frF, archiv:arF })) && einFehl(vsp({ lagen:lagenE, produktion:frF, archiv:arO })) && einFehl(vsp({ lagen:lagenE, produktion:frB, archiv:arF })));
   var bad2=JSON.parse(JSON.stringify(prod)); bad2.mengen[0].gruppen=[]; 
   u.pruef('Selbstpruefung: FEHL, wenn die Produktion die Gruppen des Champions nicht nutzt (Gegenprobe)', SP.pruefen({ lagen:L2('lagen.json'), produktion:bad2 }).some(function(x){ return x.gruppe==='eingebunden' && !x.ok; }));
   var pbBad={ versuche:[{ nr:1, alpha:0.05, alphaJeTest:0.05, huerde:1.64, art:'x' },{ nr:2, alpha:0.05, alphaJeTest:0.05, huerde:1.64, art:'x' }] };
