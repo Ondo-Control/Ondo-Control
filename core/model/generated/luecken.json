@@ -2,8 +2,8 @@
  "schema": 1,
  "spielePruef": 5677,
  "halbierung": "2025-05-04",
- "geprueft": 681,
- "huerdeZweiseitig": 3.97,
+ "geprueft": 630,
+ "huerdeZweiseitig": 3.95,
  "funde": [],
  "auffaelligsteNichtBestaetigt": [
   {
@@ -67,42 +67,6 @@
    "kandidaten": "unbekannt"
   },
   {
-   "dimension": "dLnStart",
-   "schnitt": "dLnStart Stufe 2/2 (hoechste)",
-   "ergebnis": "Remis",
-   "n": 5677,
-   "abweichungProzentpunkte": -1.962,
-   "z": -3.362,
-   "zHaelfteA": 0.357,
-   "zHaelfteB": -5.185,
-   "bestaetigt": false,
-   "kandidaten": "Aufstellung"
-  },
-  {
-   "dimension": "dLnBest",
-   "schnitt": "dLnBest Stufe 2/2 (hoechste)",
-   "ergebnis": "Remis",
-   "n": 5677,
-   "abweichungProzentpunkte": -1.962,
-   "z": -3.362,
-   "zHaelfteA": 0.357,
-   "zHaelfteB": -5.185,
-   "bestaetigt": false,
-   "kandidaten": "Aufstellung"
-  },
-  {
-   "dimension": "dFehlt",
-   "schnitt": "dFehlt Stufe 2/2 (hoechste)",
-   "ergebnis": "Remis",
-   "n": 5677,
-   "abweichungProzentpunkte": -1.962,
-   "z": -3.362,
-   "zHaelfteA": 0.357,
-   "zHaelfteB": -5.185,
-   "bestaetigt": false,
-   "kandidaten": "Ausfaelle"
-  },
-  {
    "dimension": "dNaUnruhe",
    "schnitt": "dNaUnruhe Stufe 2/2 (hoechste)",
    "ergebnis": "Remis",
@@ -125,8 +89,46 @@
    "zHaelfteB": -5.171,
    "bestaetigt": false,
    "kandidaten": "unbekannt"
+  },
+  {
+   "dimension": "dTrNeu",
+   "schnitt": "dTrNeu Stufe 2/2 (hoechste)",
+   "ergebnis": "Remis",
+   "n": 5373,
+   "abweichungProzentpunkte": -2.005,
+   "z": -3.342,
+   "zHaelfteA": 0.388,
+   "zHaelfteB": -5.199,
+   "bestaetigt": false,
+   "kandidaten": "unbekannt"
+  },
+  {
+   "dimension": "dPo7",
+   "schnitt": "dPo7 Stufe 2/2 (hoechste)",
+   "ergebnis": "Remis",
+   "n": 5669,
+   "abweichungProzentpunkte": -1.949,
+   "z": -3.337,
+   "zHaelfteA": 0.357,
+   "zHaelfteB": -5.154,
+   "bestaetigt": false,
+   "kandidaten": "unbekannt"
+  },
+  {
+   "dimension": "dNaSpitze",
+   "schnitt": "dNaSpitze Stufe 2/2 (hoechste)",
+   "ergebnis": "Remis",
+   "n": 5673,
+   "abweichungProzentpunkte": -1.943,
+   "z": -3.329,
+   "zHaelfteA": 0.393,
+   "zHaelfteB": -5.174,
+   "bestaetigt": false,
+   "kandidaten": "unbekannt"
   }
  ],
  "hinweis": "Fund = in dieser Lage weicht die tatsaechliche Haeufigkeit systematisch von der vorhergesagten ab (beide Haelften, Bonferroni ueber alle geprueften Schnitte). Es nennt die Lage, nicht die fehlende Information; die Kandidatenliste ist ein Vorschlag aus dem Katalog.",
+ "freigegebeneSpiele": 0,
+ "freigegebenBis": null,
  "modell": "Menge alle, Lernstand 01af6d8f (Gruppen: staerke)"
 }

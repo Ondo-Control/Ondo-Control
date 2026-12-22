@@ -41,8 +41,8 @@
   "hinweis": "vorsprung positiv = der zweitgenannte (Kombination) ist besser; Standardfehler nach Spieltag"
  },
  "kommend": {
-  "spieleGesamt": 31,
-  "mitPinnacle": 22,
+  "spieleGesamt": 46,
+  "mitPinnacle": 0,
   "hinweis": "Die Kombi-Tipps je Spiel liegen nur im privaten Actions-Artefakt markt-prognose (AGB der Odds API); hier nur die Anzahl."
  },
  "laufend": {

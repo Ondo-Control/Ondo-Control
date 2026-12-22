@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "stand": "2026-12-20",
+ "stand": "2026-12-21",
  "kandidat": "K2",
  "parameter": {
   "startNiveau": 0.18,
@@ -622,9 +622,9 @@
   "en": {
    "ligen": {
     "en.1": {
-     "niveau": 0.2044,
-     "heim": 0.1758,
-     "spiele": 6208
+     "niveau": 0.2025,
+     "heim": 0.1737,
+     "spiele": 6209
     },
     "en.2": {
      "niveau": 0.1618,
@@ -709,11 +709,11 @@
     },
     "astonvilla": {
      "name": "Aston Villa FC",
-     "a": 0.3669,
-     "d": 0.0156,
+     "a": 0.3713,
+     "d": 0.0751,
      "liga": "en.1",
-     "spiele": 551,
-     "zuletzt": "2026-12-13"
+     "spiele": 552,
+     "zuletzt": "2026-12-21"
     },
     "athleticcharlton": {
      "name": "Charlton Athletic FC",
@@ -885,11 +885,11 @@
     },
     "chelsea": {
      "name": "Chelsea FC",
-     "a": 0.3195,
-     "d": -0.0457,
+     "a": 0.2601,
+     "d": -0.0501,
      "liga": "en.1",
-     "spiele": 621,
-     "zuletzt": "2026-12-12"
+     "spiele": 622,
+     "zuletzt": "2026-12-21"
     },
     "cheltenhamtown": {
      "name": "Cheltenham Town",
@@ -1505,8 +1505,8 @@
    "ligen": {
     "es.1": {
      "niveau": 0.1641,
-     "heim": 0.2437,
-     "spiele": 5472
+     "heim": 0.2444,
+     "spiele": 5473
     },
     "es.2": {
      "niveau": 0.0798,
@@ -1557,11 +1557,11 @@
     },
     "athletic": {
      "name": "Athletic Club",
-     "a": 0.0969,
-     "d": 0.1152,
+     "a": 0.1081,
+     "d": 0.1247,
      "liga": "es.1",
-     "spiele": 547,
-     "zuletzt": "2026-12-13"
+     "spiele": 548,
+     "zuletzt": "2026-12-21"
     },
     "athleticb": {
      "name": "Athletic Club B",
@@ -1589,11 +1589,11 @@
     },
     "balompiebetisreal": {
      "name": "Real Betis Balompié",
-     "a": 0.2263,
-     "d": 0.018,
+     "a": 0.2168,
+     "d": 0.0068,
      "liga": "es.1",
-     "spiele": 550,
-     "zuletzt": "2026-12-12"
+     "spiele": 551,
+     "zuletzt": "2026-12-21"
     },
     "barcelona": {
      "name": "FC Barcelona",
@@ -3307,9 +3307,9 @@
   "pt": {
    "ligen": {
     "pt.1": {
-     "niveau": 0.1555,
-     "heim": 0.1767,
-     "spiele": 2556
+     "niveau": 0.1628,
+     "heim": 0.1758,
+     "spiele": 2558
     }
    },
    "teams": {
@@ -3347,11 +3347,11 @@
     },
     "averio": {
      "name": "Rio Ave FC",
-     "a": -0.2145,
-     "d": -0.3122,
+     "a": -0.1784,
+     "d": -0.3676,
      "liga": "pt.1",
-     "spiele": 249,
-     "zuletzt": "2026-12-12"
+     "spiele": 250,
+     "zuletzt": "2026-12-21"
     },
     "aves": {
      "name": "CD Aves",
@@ -3379,11 +3379,11 @@
     },
     "benficaelisboasport": {
      "name": "Sport Lisboa e Benfica",
-     "a": 0.6808,
-     "d": 0.3442,
+     "a": 0.7362,
+     "d": 0.3082,
      "liga": "pt.1",
-     "spiele": 284,
-     "zuletzt": "2026-12-14"
+     "spiele": 285,
+     "zuletzt": "2026-12-21"
     },
     "boavista": {
      "name": "Boavista FC",
@@ -3459,11 +3459,11 @@
     },
     "famalicao": {
      "name": "FC Famalicão",
-     "a": 0.0944,
-     "d": 0.0464,
+     "a": 0.1566,
+     "d": -0.0214,
      "liga": "pt.1",
-     "spiele": 247,
-     "zuletzt": "2026-12-13"
+     "spiele": 248,
+     "zuletzt": "2026-12-21"
     },
     "farense": {
      "name": "SC Farense",
@@ -3523,11 +3523,11 @@
     },
     "porto": {
      "name": "FC Porto",
-     "a": 0.4418,
-     "d": 0.5069,
+     "a": 0.5096,
+     "d": 0.4446,
      "liga": "pt.1",
-     "spiele": 285,
-     "zuletzt": "2026-12-13"
+     "spiele": 286,
+     "zuletzt": "2026-12-21"
     },
     "setubalvitoria": {
      "name": "Vitória Setúbal",

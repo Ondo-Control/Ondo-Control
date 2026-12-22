@@ -12129,6 +12129,13 @@
    "erwTore": {
     "heim": 1.968,
     "gast": 1.843
+   },
+   "ergebnisDatum": "2026-12-21",
+   "ergebnis": {
+    "tore": "0:2",
+    "ausgang": "Auswaertssieg",
+    "verlust": 1.0079,
+    "treffer": false
    }
   },
   "en.1|2026-12-19|leedsunited|fulham": {
@@ -13605,6 +13612,13 @@
    "erwTore": {
     "heim": 1.636,
     "gast": 1.321
+   },
+   "ergebnisDatum": "2026-12-21",
+   "ergebnis": {
+    "tore": "2:1",
+    "ausgang": "Heimsieg",
+    "verlust": 0.8164,
+    "treffer": true
    }
   },
   "es.1|2026-12-20|osasuna|villarreal": {
@@ -15830,6 +15844,13 @@
    "erwTore": {
     "heim": 0.928,
     "gast": 1.738
+   },
+   "ergebnisDatum": "2026-12-21",
+   "ergebnis": {
+    "tore": "3:4",
+    "ausgang": "Auswaertssieg",
+    "verlust": 0.5834,
+    "treffer": true
    }
   },
   "pt.1|2026-12-20|averio|benficaelisboasport": {
@@ -15898,6 +15919,13 @@
    "erwTore": {
     "heim": 0.776,
     "gast": 3.095
+   },
+   "ergebnisDatum": "2026-12-21",
+   "ergebnis": {
+    "tore": "2:5",
+    "ausgang": "Auswaertssieg",
+    "verlust": 0.1924,
+    "treffer": true
    }
   },
   "pt.1|2026-12-20|bragaclubedesporting|academicodeviseu": {
@@ -16103,7 +16131,38 @@
     "heim": 1.506,
     "gast": 1.377
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.435,
+     0.27,
+     0.295
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.471,
+      0.2556,
+      0.2734
+     ],
+     "F": [
+      0.4721,
+      0.2563,
+      0.2715
+     ],
+     "Absd": [
+      0.471,
+      0.2556,
+      0.2734
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 1,
+     "dq_bsd_fehlt": 1
+    }
+   }
   },
   "en.1|2026-12-26|everton|sunderland": {
    "liga": "en.1",
@@ -16172,7 +16231,38 @@
     "heim": 1.414,
     "gast": 0.958
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.488,
+     0.28,
+     0.233
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.5112,
+      0.2787,
+      0.2101
+     ],
+     "F": [
+      0.5097,
+      0.282,
+      0.2083
+     ],
+     "Absd": [
+      0.5112,
+      0.2787,
+      0.2101
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 2,
+     "dq_bsd_fehlt": 0
+    }
+   }
   },
   "en.1|2026-12-26|fulham|albionbrightonhove": {
    "liga": "en.1",
@@ -16241,7 +16331,38 @@
     "heim": 0.885,
     "gast": 1.52
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.241,
+     0.272,
+     0.487
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.2272,
+      0.2816,
+      0.4912
+     ],
+     "F": [
+      0.2277,
+      0.2802,
+      0.4921
+     ],
+     "Absd": [
+      0.2272,
+      0.2816,
+      0.4912
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -2,
+     "dq_bsd_fehlt": 3
+    }
+   }
   },
   "en.1|2026-12-26|cityhull|liverpool": {
    "liga": "en.1",
@@ -16310,7 +16431,38 @@
     "heim": 1.191,
     "gast": 1.476
    },
-   "vertrauen": "mittel"
+   "vertrauen": "mittel",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.258,
+     0.269,
+     0.473
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.2496,
+      0.258,
+      0.4924
+     ],
+     "F": [
+      0.252,
+      0.2559,
+      0.4921
+     ],
+     "Absd": [
+      0.2496,
+      0.258,
+      0.4924
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -1,
+     "dq_bsd_fehlt": 2
+    }
+   }
   },
   "en.1|2026-12-26|ipswichtown|brentford": {
    "liga": "en.1",
@@ -16379,7 +16531,38 @@
     "heim": 1.142,
     "gast": 2.297
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.179,
+     0.214,
+     0.607
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.1654,
+      0.2173,
+      0.6173
+     ],
+     "F": [
+      0.1681,
+      0.2135,
+      0.6184
+     ],
+     "Absd": [
+      0.1654,
+      0.2173,
+      0.6173
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -1,
+     "dq_bsd_fehlt": 1
+    }
+   }
   },
   "en.1|2026-12-26|newcastleunited|citymanchester": {
    "liga": "en.1",
@@ -16448,7 +16631,38 @@
     "heim": 1.375,
     "gast": 1.656
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.287,
+     0.26,
+     0.454
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.2434,
+      0.2379,
+      0.5187
+     ],
+     "F": [
+      0.2409,
+      0.2385,
+      0.5206
+     ],
+     "Absd": [
+      0.2434,
+      0.2379,
+      0.5187
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -2,
+     "dq_bsd_fehlt": 1
+    }
+   }
   },
   "en.1|2026-12-26|hotspurtottenham|bournemouth": {
    "liga": "en.1",
@@ -16517,7 +16731,38 @@
     "heim": 1.287,
     "gast": 1.315
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.338,
+     0.281,
+     0.381
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.3314,
+      0.2749,
+      0.3936
+     ],
+     "F": [
+      0.3313,
+      0.2764,
+      0.3923
+     ],
+     "Absd": [
+      0.3314,
+      0.2749,
+      0.3936
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 1,
+     "dq_bsd_fehlt": 0
+    }
+   }
   },
   "en.2|2026-12-26|blackburnrovers|birminghamcity": {
    "liga": "en.2",
@@ -16586,7 +16831,38 @@
     "heim": 1.27,
     "gast": 1.415
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.336,
+     0.276,
+     0.389
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.3518,
+      0.2721,
+      0.3761
+     ],
+     "F": [
+      0.3517,
+      0.2741,
+      0.3742
+     ],
+     "Absd": [
+      0.3518,
+      0.2721,
+      0.3761
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -2,
+     "dq_bsd_fehlt": 1
+    }
+   }
   },
   "en.2|2026-12-26|boltonwanderers|burnley": {
    "liga": "en.2",
@@ -16655,7 +16931,38 @@
     "heim": 1.921,
     "gast": 1.604
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.433,
+     0.251,
+     0.317
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.4267,
+      0.2394,
+      0.3339
+     ],
+     "F": [
+      0.4242,
+      0.2403,
+      0.3355
+     ],
+     "Absd": [
+      0.4267,
+      0.2394,
+      0.3339
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 1,
+     "dq_bsd_fehlt": -1
+    }
+   }
   },
   "en.2|2026-12-26|cardiffcity|millwall": {
    "liga": "en.2",
@@ -16724,7 +17031,38 @@
     "heim": 2.005,
     "gast": 1.409
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.481,
+     0.249,
+     0.27
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.4657,
+      0.2555,
+      0.2788
+     ],
+     "F": [
+      0.4652,
+      0.2572,
+      0.2776
+     ],
+     "Absd": [
+      0.4657,
+      0.2555,
+      0.2788
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 2,
+     "dq_bsd_fehlt": 2
+    }
+   }
   },
   "en.2|2026-12-26|athleticcharlton|southampton": {
    "liga": "en.2",
@@ -16793,7 +17131,38 @@
     "heim": 1.085,
     "gast": 1.55
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.25,
+     0.266,
+     0.483
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.2656,
+      0.2614,
+      0.473
+     ],
+     "F": [
+      0.2679,
+      0.259,
+      0.473
+     ],
+     "Absd": [
+      0.2656,
+      0.2614,
+      0.473
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 0,
+     "dq_bsd_fehlt": 2
+    }
+   }
   },
   "en.2|2026-12-26|citylincoln|albionbromwichwest": {
    "liga": "en.2",
@@ -16862,7 +17231,38 @@
     "heim": 0.884,
     "gast": 1.481
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.229,
+     0.272,
+     0.499
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.2488,
+      0.2814,
+      0.4698
+     ],
+     "F": [
+      0.2496,
+      0.2811,
+      0.4692
+     ],
+     "Absd": [
+      0.2488,
+      0.2814,
+      0.4698
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 0,
+     "dq_bsd_fehlt": -1
+    }
+   }
   },
   "en.2|2026-12-26|portsmouth|watford": {
    "liga": "en.2",
@@ -16931,7 +17331,38 @@
     "heim": 1.555,
     "gast": 0.822
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.544,
+     0.268,
+     0.188
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.5505,
+      0.2677,
+      0.1818
+     ],
+     "F": [
+      0.5464,
+      0.2689,
+      0.1846
+     ],
+     "Absd": [
+      0.5505,
+      0.2677,
+      0.1818
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 0,
+     "dq_bsd_fehlt": 0
+    }
+   }
   },
   "en.2|2026-12-26|endnorthpreston|countyderby": {
    "liga": "en.2",
@@ -17000,7 +17431,38 @@
     "heim": 1.313,
     "gast": 1.081
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.399,
+     0.29,
+     0.311
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.3924,
+      0.2912,
+      0.3165
+     ],
+     "F": [
+      0.3923,
+      0.2934,
+      0.3143
+     ],
+     "Absd": [
+      0.3924,
+      0.2912,
+      0.3165
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 2,
+     "dq_bsd_fehlt": -1
+    }
+   }
   },
   "en.2|2026-12-26|parkqueensrangers|bristolcity": {
    "liga": "en.2",
@@ -17069,7 +17531,38 @@
     "heim": 2.127,
     "gast": 0.975
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.603,
+     0.231,
+     0.166
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.5999,
+      0.2241,
+      0.1759
+     ],
+     "F": [
+      0.5935,
+      0.2275,
+      0.179
+     ],
+     "Absd": [
+      0.5999,
+      0.2241,
+      0.1759
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 2,
+     "dq_bsd_fehlt": -1
+    }
+   }
   },
   "en.2|2026-12-26|sheffieldunited|middlesbrough": {
    "liga": "en.2",
@@ -17138,7 +17631,38 @@
     "heim": 1.376,
     "gast": 1.457
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.337,
+     0.271,
+     0.392
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.3502,
+      0.2562,
+      0.3935
+     ],
+     "F": [
+      0.3456,
+      0.2589,
+      0.3955
+     ],
+     "Absd": [
+      0.3502,
+      0.2562,
+      0.3935
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 2,
+     "dq_bsd_fehlt": -1
+    }
+   }
   },
   "en.2|2026-12-26|citystoke|wrexham": {
    "liga": "en.2",
@@ -17207,7 +17731,38 @@
     "heim": 1.264,
     "gast": 1.071
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.396,
+     0.292,
+     0.311
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.4301,
+      0.286,
+      0.2839
+     ],
+     "F": [
+      0.4275,
+      0.2878,
+      0.2847
+     ],
+     "Absd": [
+      0.4301,
+      0.286,
+      0.2839
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 1,
+     "dq_bsd_fehlt": 0
+    }
+   }
   },
   "en.2|2026-12-26|hamunitedwest|citynorwich": {
    "liga": "en.2",
@@ -17276,7 +17831,38 @@
     "heim": 1.963,
     "gast": 1.337
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.515,
+     0.246,
+     0.239
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.5254,
+      0.2391,
+      0.2355
+     ],
+     "F": [
+      0.5244,
+      0.2394,
+      0.2362
+     ],
+     "Absd": [
+      0.5254,
+      0.2391,
+      0.2355
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -2,
+     "dq_bsd_fehlt": -2
+    }
+   }
   },
   "en.2|2026-12-26|wandererswolverhampton|cityswansea": {
    "liga": "en.2",
@@ -17345,7 +17931,38 @@
     "heim": 1.685,
     "gast": 1.087
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.515,
+     0.26,
+     0.225
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.4916,
+      0.2689,
+      0.2395
+     ],
+     "F": [
+      0.4893,
+      0.2697,
+      0.2409
+     ],
+     "Absd": [
+      0.4916,
+      0.2689,
+      0.2395
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 0,
+     "dq_bsd_fehlt": 0
+    }
+   }
   },
   "en.1|2026-12-27|citycoventry|chelsea": {
    "liga": "en.1",
@@ -17414,7 +18031,38 @@
     "heim": 1.565,
     "gast": 2.234
    },
-   "vertrauen": "mittel"
+   "vertrauen": "mittel",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.28,
+     0.238,
+     0.481
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.2659,
+      0.2421,
+      0.492
+     ],
+     "F": [
+      0.2676,
+      0.2418,
+      0.4906
+     ],
+     "Absd": [
+      0.2659,
+      0.2421,
+      0.492
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 1,
+     "dq_bsd_fehlt": -1
+    }
+   }
   },
   "en.1|2026-12-27|crystalpalace|arsenal": {
    "liga": "en.1",
@@ -17483,7 +18131,38 @@
     "heim": 0.933,
     "gast": 2.296
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.13,
+     0.196,
+     0.674
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.1013,
+      0.1915,
+      0.7072
+     ],
+     "F": [
+      0.1021,
+      0.1898,
+      0.708
+     ],
+     "Absd": [
+      0.1013,
+      0.1915,
+      0.7072
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -2,
+     "dq_bsd_fehlt": 2
+    }
+   }
   },
   "en.1|2026-12-27|manchesterunited|forestnottingham": {
    "liga": "en.1",
@@ -17552,7 +18231,38 @@
     "heim": 1.541,
     "gast": 1.538
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.391,
+     0.263,
+     0.346
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.3808,
+      0.2755,
+      0.3437
+     ],
+     "F": [
+      0.378,
+      0.279,
+      0.343
+     ],
+     "Absd": [
+      0.3808,
+      0.2755,
+      0.3437
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -2,
+     "dq_bsd_fehlt": 1
+    }
+   }
   },
   "pt.1|2026-12-27|clarasanta|amadoradaestrela": {
    "liga": "pt.1",
@@ -17621,7 +18331,38 @@
     "heim": 1.641,
     "gast": 0.94
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.553,
+     0.257,
+     0.19
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.5435,
+      0.2586,
+      0.1979
+     ],
+     "F": [
+      0.541,
+      0.259,
+      0.2
+     ],
+     "Absd": [
+      0.5435,
+      0.2586,
+      0.1979
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 1,
+     "dq_bsd_fehlt": -1
+    }
+   }
   },
   "pt.1|2026-12-27|csmaritimo|bragaclubedesporting": {
    "liga": "pt.1",
@@ -17690,7 +18431,38 @@
     "heim": 0.978,
     "gast": 1.962
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.167,
+     0.225,
+     0.608
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.1929,
+      0.2277,
+      0.5794
+     ],
+     "F": [
+      0.1943,
+      0.2256,
+      0.58
+     ],
+     "Absd": [
+      0.1929,
+      0.2277,
+      0.5794
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 1,
+     "dq_bsd_fehlt": -2
+    }
+   }
   },
   "pt.1|2026-12-27|casapia|famalicao": {
    "liga": "pt.1",
@@ -17759,7 +18531,34 @@
     "heim": 0.996,
     "gast": 1.555
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.245,
+     0.26,
+     0.496
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.2637,
+      0.2348,
+      0.5015
+     ],
+     "F": [
+      0.2621,
+      0.235,
+      0.5029
+     ],
+     "Absd": [
+      0.2637,
+      0.2348,
+      0.5015
+     ],
+     "basis": "core"
+    }
+   }
   },
   "pt.1|2026-12-27|porto|nacional": {
    "liga": "pt.1",
@@ -17828,7 +18627,38 @@
     "heim": 2.389,
     "gast": 0.55
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.817,
+     0.138,
+     0.045
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.8286,
+      0.1312,
+      0.0402
+     ],
+     "F": [
+      0.8321,
+      0.1274,
+      0.0405
+     ],
+     "Absd": [
+      0.8286,
+      0.1312,
+      0.0402
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -1,
+     "dq_bsd_fehlt": 0
+    }
+   }
   },
   "pt.1|2026-12-27|estorilgdpraia|alverca": {
    "liga": "pt.1",
@@ -17897,7 +18727,34 @@
     "heim": 1.334,
     "gast": 1.441
    },
-   "vertrauen": "mittel"
+   "vertrauen": "mittel",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.345,
+     0.272,
+     0.383
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.3253,
+      0.3018,
+      0.3728
+     ],
+     "F": [
+      0.3257,
+      0.3031,
+      0.3712
+     ],
+     "Absd": [
+      0.3253,
+      0.3018,
+      0.3728
+     ],
+     "basis": "core"
+    }
+   }
   },
   "pt.1|2026-12-27|gilvicente|arouca": {
    "liga": "pt.1",
@@ -17966,7 +18823,38 @@
     "heim": 1.203,
     "gast": 1.026
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.415,
+     0.294,
+     0.291
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.3833,
+      0.2999,
+      0.3167
+     ],
+     "F": [
+      0.3843,
+      0.3016,
+      0.3142
+     ],
+     "Absd": [
+      0.3833,
+      0.2999,
+      0.3167
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -2,
+     "dq_bsd_fehlt": 0
+    }
+   }
   },
   "pt.1|2026-12-27|moreirense|academicodeviseu": {
    "liga": "pt.1",
@@ -18035,7 +18923,34 @@
     "heim": 1.319,
     "gast": 1.274
    },
-   "vertrauen": "niedrig"
+   "vertrauen": "niedrig",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.379,
+     0.28,
+     0.341
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.3841,
+      0.2741,
+      0.3418
+     ],
+     "F": [
+      0.381,
+      0.2795,
+      0.3395
+     ],
+     "Absd": [
+      0.3841,
+      0.2741,
+      0.3418
+     ],
+     "basis": "core"
+    }
+   }
   },
   "pt.1|2026-12-27|benficaelisboasport|clubedeportugalsporting": {
    "liga": "pt.1",
@@ -18104,7 +19019,34 @@
     "heim": 2.029,
     "gast": 1.346
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.505,
+     0.242,
+     0.253
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.5276,
+      0.227,
+      0.2454
+     ],
+     "F": [
+      0.5254,
+      0.2295,
+      0.2452
+     ],
+     "Absd": [
+      0.5276,
+      0.227,
+      0.2454
+     ],
+     "basis": "core"
+    }
+   }
   },
   "pt.1|2026-12-27|guimaraesvitoria|averio": {
    "liga": "pt.1",
@@ -18173,15 +19115,1347 @@
     "heim": 1.701,
     "gast": 0.873
    },
-   "vertrauen": "hoch"
+   "vertrauen": "hoch",
+   "letzter": {
+    "erstelltAm": "2026-12-22",
+    "p": [
+     0.564,
+     0.252,
+     0.185
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.5569,
+      0.2552,
+      0.1879
+     ],
+     "F": [
+      0.556,
+      0.2537,
+      0.1903
+     ],
+     "Absd": [
+      0.5569,
+      0.2552,
+      0.1879
+     ],
+     "basis": "core"
+    }
+   }
+  },
+  "en.1|2026-12-29|everton|citymanchester": {
+   "liga": "en.1",
+   "datum": "2026-12-29",
+   "heim": "Everton FC",
+   "gast": "Manchester City FC",
+   "erstelltAm": "2026-12-22",
+   "modellStand": "2026-12-21",
+   "lagenStand": "Produktion alle fb73eb14 (64897 Spiele bis 2026-05-24), Merkmalsgewinn",
+   "p": [
+    0.213,
+    0.248,
+    0.539
+   ],
+   "tipp": "Auswaertssieg",
+   "x": {
+    "lnH": -1.451,
+    "lnD": -1.45,
+    "lnA": -0.633,
+    "piErw": -0.352,
+    "dPiAlle": -0.145,
+    "dPpg3": -0.667,
+    "dPpg5": -0.875,
+    "dPpg10": -0.385,
+    "dGd5": -0.75,
+    "dGd10": -0.615,
+    "dOrt": 0.375,
+    "dRuhe": -0.143,
+    "dSaisonPpg": -0.675,
+    "dSaisonGd": -0.857,
+    "dElo": -0.446,
+    "tempo10": 0.3,
+    "dSerieU": -0.6,
+    "dSerieS": 0.6,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": -0.462,
+    "dGa10": 0.154,
+    "dDuell": -0.625,
+    "saisonFortschritt": 0.517,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": -0.143,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": -0.383,
+    "dFormSchrumpf": -0.25,
+    "dTrNeu": 0,
+    "dTrDauer": 0.195,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": -0.199,
+    "dEuropa": -0.025,
+    "dAbstieg": 0.215,
+    "reiseKm": 0.054,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.091,
+    "gast": 1.763
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.1854,
+     0.2462,
+     0.5684
+    ],
+    "F": [
+     0.1864,
+     0.2439,
+     0.5697
+    ],
+    "Absd": [
+     0.1854,
+     0.2462,
+     0.5684
+    ],
+    "basis": "core"
+   }
+  },
+  "en.1|2026-12-29|cityhull|leedsunited": {
+   "liga": "en.1",
+   "datum": "2026-12-29",
+   "heim": "Hull City AFC",
+   "gast": "Leeds United FC",
+   "erstelltAm": "2026-12-22",
+   "modellStand": "2026-12-21",
+   "lagenStand": "Produktion alle fb73eb14 (64897 Spiele bis 2026-05-24), Merkmalsgewinn",
+   "p": [
+    0.282,
+    0.286,
+    0.432
+   ],
+   "tipp": "Auswaertssieg",
+   "x": {
+    "lnH": -1.211,
+    "lnD": -1.283,
+    "lnA": -0.856,
+    "piErw": -0.165,
+    "dPiAlle": -0.124,
+    "dPpg3": -0.167,
+    "dPpg5": 0,
+    "dPpg10": -0.231,
+    "dGd5": -0.125,
+    "dGd10": -0.231,
+    "dOrt": 0.5,
+    "dRuhe": 0,
+    "dSaisonPpg": -0.131,
+    "dSaisonGd": -0.193,
+    "dElo": -0.245,
+    "tempo10": -0.45,
+    "dSerieU": -0.3,
+    "dSerieS": 0.1,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 0,
+    "dGa10": 0.231,
+    "dDuell": -0.625,
+    "saisonFortschritt": 0.517,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0,
+    "dFormSchrumpf": -0.15,
+    "dTrNeu": 0,
+    "dTrDauer": -0.113,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": -0.051,
+    "dEuropa": 0.001,
+    "dAbstieg": 0.068,
+    "reiseKm": 0.079,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.042,
+    "gast": 1.305
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.2683,
+     0.2861,
+     0.4455
+    ],
+    "F": [
+     0.2708,
+     0.2826,
+     0.4466
+    ],
+    "Absd": [
+     0.2683,
+     0.2861,
+     0.4455
+    ],
+    "basis": "core"
+   }
+  },
+  "en.1|2026-12-29|hotspurtottenham|albionbrightonhove": {
+   "liga": "en.1",
+   "datum": "2026-12-29",
+   "heim": "Tottenham Hotspur FC",
+   "gast": "Brighton & Hove Albion FC",
+   "erstelltAm": "2026-12-22",
+   "modellStand": "2026-12-21",
+   "lagenStand": "Produktion alle fb73eb14 (64897 Spiele bis 2026-05-24), Merkmalsgewinn",
+   "p": [
+    0.259,
+    0.277,
+    0.464
+   ],
+   "tipp": "Auswaertssieg",
+   "x": {
+    "lnH": -1.401,
+    "lnD": -1.324,
+    "lnA": -0.718,
+    "piErw": -0.357,
+    "dPiAlle": -0.152,
+    "dPpg3": -1,
+    "dPpg5": -0.375,
+    "dPpg10": 0,
+    "dGd5": -0.625,
+    "dGd10": -0.154,
+    "dOrt": 0.75,
+    "dRuhe": 0.143,
+    "dSaisonPpg": -0.494,
+    "dSaisonGd": -1.105,
+    "dElo": -0.189,
+    "tempo10": -0.6,
+    "dSerieU": -0.4,
+    "dSerieS": 0.4,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 0,
+    "dGa10": 0.154,
+    "dDuell": -0.25,
+    "saisonFortschritt": 0.5,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0.143,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": -0.07,
+    "dFormSchrumpf": 0,
+    "dTrNeu": 0,
+    "dTrDauer": -0.172,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": -0.158,
+    "dEuropa": -0.021,
+    "dAbstieg": 0.189,
+    "reiseKm": 0.083,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 0.947,
+    "gast": 1.449
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.2308,
+     0.2826,
+     0.4865
+    ],
+    "F": [
+     0.2357,
+     0.2765,
+     0.4878
+    ],
+    "Absd": [
+     0.2308,
+     0.2826,
+     0.4865
+    ],
+    "basis": "core"
+   }
+  },
+  "en.2|2026-12-29|birminghamcity|cardiffcity": {
+   "liga": "en.2",
+   "datum": "2026-12-29",
+   "heim": "Birmingham City FC",
+   "gast": "Cardiff City FC",
+   "erstelltAm": "2026-12-22",
+   "modellStand": "2026-12-21",
+   "lagenStand": "Produktion alle fb73eb14 (64897 Spiele bis 2026-05-24), Merkmalsgewinn",
+   "p": [
+    0.483,
+    0.249,
+    0.268
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -0.688,
+    "lnD": -1.518,
+    "lnA": -1.28,
+    "piErw": 0.279,
+    "dPiAlle": 0.023,
+    "dPpg3": -0.5,
+    "dPpg5": -0.75,
+    "dPpg10": 0.154,
+    "dGd5": -1,
+    "dGd10": 0.462,
+    "dOrt": 0.375,
+    "dRuhe": 0,
+    "dSaisonPpg": 0.345,
+    "dSaisonGd": 0.498,
+    "dElo": 0.235,
+    "tempo10": 1.1,
+    "dSerieU": -0.4,
+    "dSerieS": 0.1,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": -0.308,
+    "dGa10": -0.769,
+    "dDuell": -0.5,
+    "saisonFortschritt": 0.717,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": -0.281,
+    "dFormSchrumpf": 0.1,
+    "dTrNeu": 0,
+    "dTrDauer": 0.059,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.103,
+    "dEuropa": 0.097,
+    "dAbstieg": -0.088,
+    "reiseKm": 0.144,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.961,
+    "gast": 1.414
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.4764,
+     0.2498,
+     0.2738
+    ],
+    "F": [
+     0.4722,
+     0.2516,
+     0.2761
+    ],
+    "Absd": [
+     0.4764,
+     0.2498,
+     0.2738
+    ],
+    "basis": "core"
+   }
+  },
+  "en.2|2026-12-29|bristolcity|citystoke": {
+   "liga": "en.2",
+   "datum": "2026-12-29",
+   "heim": "Bristol City FC",
+   "gast": "Stoke City FC",
+   "erstelltAm": "2026-12-22",
+   "modellStand": "2026-12-21",
+   "lagenStand": "Produktion alle fb73eb14 (64897 Spiele bis 2026-05-24), Merkmalsgewinn",
+   "p": [
+    0.279,
+    0.274,
+    0.447
+   ],
+   "tipp": "Auswaertssieg",
+   "x": {
+    "lnH": -1.306,
+    "lnD": -1.35,
+    "lnA": -0.755,
+    "piErw": -0.116,
+    "dPiAlle": -0.182,
+    "dPpg3": -0.667,
+    "dPpg5": -0.875,
+    "dPpg10": -1.385,
+    "dGd5": -1.25,
+    "dGd10": -1.769,
+    "dOrt": -0.75,
+    "dRuhe": 0,
+    "dSaisonPpg": -0.92,
+    "dSaisonGd": -1.12,
+    "dElo": -0.143,
+    "tempo10": 0.15,
+    "dSerieU": -0.2,
+    "dSerieS": 0.8,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": -0.462,
+    "dGa10": 1.308,
+    "dDuell": 0.125,
+    "saisonFortschritt": 0.733,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": -0.383,
+    "dFormSchrumpf": -0.9,
+    "dTrNeu": 0,
+    "dTrDauer": 0,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": -0.319,
+    "dEuropa": -0.125,
+    "dAbstieg": 0.319,
+    "reiseKm": 0.175,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.067,
+    "gast": 1.493
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.3005,
+     0.2867,
+     0.4128
+    ],
+    "F": [
+     0.3028,
+     0.2854,
+     0.4118
+    ],
+    "Absd": [
+     0.3005,
+     0.2867,
+     0.4128
+    ],
+    "basis": "core"
+   }
+  },
+  "en.2|2026-12-29|burnley|citylincoln": {
+   "liga": "en.2",
+   "datum": "2026-12-29",
+   "heim": "Burnley FC",
+   "gast": "Lincoln City FC",
+   "erstelltAm": "2026-12-22",
+   "modellStand": "2026-12-21",
+   "lagenStand": "Produktion alle fb73eb14 (64897 Spiele bis 2026-05-24), Merkmalsgewinn",
+   "p": [
+    0.548,
+    0.248,
+    0.205
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -0.58,
+    "lnD": -1.499,
+    "lnA": -1.53,
+    "piErw": 0.214,
+    "dPiAlle": 0.142,
+    "dPpg3": -0.5,
+    "dPpg5": 0,
+    "dPpg10": 0.231,
+    "dGd5": -0.375,
+    "dGd10": 0.231,
+    "dOrt": 0.375,
+    "dRuhe": 0,
+    "dSaisonPpg": -0.16,
+    "dSaisonGd": 0.105,
+    "dElo": 0.384,
+    "tempo10": 0.15,
+    "dSerieU": -0.2,
+    "dSerieS": 0.2,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 0.308,
+    "dGa10": 0.077,
+    "dDuell": -0.35,
+    "saisonFortschritt": 0.717,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0,
+    "dFormSchrumpf": 0.15,
+    "dTrNeu": 0,
+    "dTrDauer": 0,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": -0.056,
+    "dEuropa": -0.05,
+    "dAbstieg": -0.014,
+    "reiseKm": 0.128,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.896,
+    "gast": 1.088
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.5073,
+     0.2695,
+     0.2232
+    ],
+    "F": [
+     0.5072,
+     0.2706,
+     0.2222
+    ],
+    "Absd": [
+     0.5073,
+     0.2695,
+     0.2232
+    ],
+    "basis": "core"
+   }
+  },
+  "en.2|2026-12-29|countyderby|sheffieldunited": {
+   "liga": "en.2",
+   "datum": "2026-12-29",
+   "heim": "Derby County FC",
+   "gast": "Sheffield United FC",
+   "erstelltAm": "2026-12-22",
+   "modellStand": "2026-12-21",
+   "lagenStand": "Produktion alle fb73eb14 (64897 Spiele bis 2026-05-24), Merkmalsgewinn",
+   "p": [
+    0.322,
+    0.275,
+    0.402
+   ],
+   "tipp": "Auswaertssieg",
+   "x": {
+    "lnH": -1.154,
+    "lnD": -1.354,
+    "lnA": -0.853,
+    "piErw": -0.119,
+    "dPiAlle": -0.179,
+    "dPpg3": 0.5,
+    "dPpg5": 0.375,
+    "dPpg10": -0.308,
+    "dGd5": 0.375,
+    "dGd10": -0.923,
+    "dOrt": 0.375,
+    "dRuhe": -0.143,
+    "dSaisonPpg": -0.559,
+    "dSaisonGd": -0.984,
+    "dElo": -0.042,
+    "tempo10": 0,
+    "dSerieU": 0.5,
+    "dSerieS": 0,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": -0.538,
+    "dGa10": 0.385,
+    "dDuell": -0.375,
+    "saisonFortschritt": 0.7,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": -0.143,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.07,
+    "dFormSchrumpf": -0.2,
+    "dTrNeu": 0,
+    "dTrDauer": 0.054,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": -0.169,
+    "dEuropa": -0.158,
+    "dAbstieg": 0.141,
+    "reiseKm": 0.051,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.21,
+    "gast": 1.449
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.3254,
+     0.2724,
+     0.4021
+    ],
+    "F": [
+     0.3234,
+     0.2739,
+     0.4027
+    ],
+    "Absd": [
+     0.3254,
+     0.2724,
+     0.4021
+    ],
+    "basis": "core"
+   }
+  },
+  "en.2|2026-12-29|middlesbrough|boltonwanderers": {
+   "liga": "en.2",
+   "datum": "2026-12-29",
+   "heim": "Middlesbrough FC",
+   "gast": "Bolton Wanderers FC",
+   "erstelltAm": "2026-12-22",
+   "modellStand": "2026-12-21",
+   "lagenStand": "Produktion alle fb73eb14 (64897 Spiele bis 2026-05-24), Merkmalsgewinn",
+   "p": [
+    0.64,
+    0.214,
+    0.147
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -0.411,
+    "lnD": -1.691,
+    "lnA": -1.881,
+    "piErw": 0.526,
+    "dPiAlle": 0.244,
+    "dPpg3": 0.5,
+    "dPpg5": -0.25,
+    "dPpg10": 0.308,
+    "dGd5": -0.25,
+    "dGd10": 0.462,
+    "dOrt": 0.5,
+    "dRuhe": 0,
+    "dSaisonPpg": 0.585,
+    "dSaisonGd": 0.93,
+    "dElo": 0.541,
+    "tempo10": 0.1,
+    "dSerieU": 0.4,
+    "dSerieS": -0.1,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": -0.308,
+    "dGa10": -0.769,
+    "dDuell": 1,
+    "saisonFortschritt": 0.717,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": -0.031,
+    "dFormSchrumpf": 0.2,
+    "dTrNeu": 0,
+    "dTrDauer": -0.08,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.172,
+    "dEuropa": -0.059,
+    "dAbstieg": -0.228,
+    "reiseKm": 0.14,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 2.323,
+    "gast": 1.021
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.6646,
+     0.2035,
+     0.1319
+    ],
+    "F": [
+     0.6651,
+     0.2027,
+     0.1322
+    ],
+    "Absd": [
+     0.6646,
+     0.2035,
+     0.1319
+    ],
+    "basis": "core"
+   }
+  },
+  "en.2|2026-12-29|millwall|portsmouth": {
+   "liga": "en.2",
+   "datum": "2026-12-29",
+   "heim": "Millwall FC",
+   "gast": "Portsmouth FC",
+   "erstelltAm": "2026-12-22",
+   "modellStand": "2026-12-21",
+   "lagenStand": "Produktion alle fb73eb14 (64897 Spiele bis 2026-05-24), Merkmalsgewinn",
+   "p": [
+    0.431,
+    0.291,
+    0.278
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -0.856,
+    "lnD": -1.271,
+    "lnA": -1.222,
+    "piErw": 0.18,
+    "dPiAlle": 0.045,
+    "dPpg3": 0,
+    "dPpg5": 0.375,
+    "dPpg10": -0.154,
+    "dGd5": 0.5,
+    "dGd10": -0.231,
+    "dOrt": 0,
+    "dRuhe": 0,
+    "dSaisonPpg": -0.214,
+    "dSaisonGd": -0.198,
+    "dElo": 0.179,
+    "tempo10": -0.55,
+    "dSerieU": 0.4,
+    "dSerieS": 0.1,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 0.308,
+    "dGa10": 0.538,
+    "dDuell": -0.125,
+    "saisonFortschritt": 0.717,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.07,
+    "dFormSchrumpf": -0.1,
+    "dTrNeu": 0,
+    "dTrDauer": -0.097,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": -0.065,
+    "dEuropa": -0.059,
+    "dAbstieg": 0.051,
+    "reiseKm": 0.104,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.282,
+    "gast": 1.017
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.4268,
+     0.2932,
+     0.28
+    ],
+    "F": [
+     0.4261,
+     0.2955,
+     0.2784
+    ],
+    "Absd": [
+     0.4268,
+     0.2932,
+     0.28
+    ],
+    "basis": "core"
+   }
+  },
+  "en.2|2026-12-29|citynorwich|athleticcharlton": {
+   "liga": "en.2",
+   "datum": "2026-12-29",
+   "heim": "Norwich City FC",
+   "gast": "Charlton Athletic FC",
+   "erstelltAm": "2026-12-22",
+   "modellStand": "2026-12-21",
+   "lagenStand": "Produktion alle fb73eb14 (64897 Spiele bis 2026-05-24), Merkmalsgewinn",
+   "p": [
+    0.618,
+    0.227,
+    0.155
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -0.445,
+    "lnD": -1.611,
+    "lnA": -1.836,
+    "piErw": 0.386,
+    "dPiAlle": 0.192,
+    "dPpg3": 0.5,
+    "dPpg5": 0.25,
+    "dPpg10": 0.692,
+    "dGd5": 0.5,
+    "dGd10": 1.154,
+    "dOrt": 1.25,
+    "dRuhe": 0,
+    "dSaisonPpg": 0.265,
+    "dSaisonGd": 0.831,
+    "dElo": 0.49,
+    "tempo10": 0.25,
+    "dSerieU": 0.8,
+    "dSerieS": -0.3,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 1,
+    "dGa10": -0.154,
+    "dDuell": 0.625,
+    "saisonFortschritt": 0.7,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.031,
+    "dFormSchrumpf": 0.45,
+    "dTrNeu": 0,
+    "dTrDauer": -0.137,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.101,
+    "dEuropa": 0.112,
+    "dAbstieg": -0.129,
+    "reiseKm": 0.153,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 2.113,
+    "gast": 0.948
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.6164,
+     0.2321,
+     0.1515
+    ],
+    "F": [
+     0.6143,
+     0.2321,
+     0.1535
+    ],
+    "Absd": [
+     0.6164,
+     0.2321,
+     0.1515
+    ],
+    "basis": "core"
+   }
+  },
+  "en.2|2026-12-29|southampton|hamunitedwest": {
+   "liga": "en.2",
+   "datum": "2026-12-29",
+   "heim": "Southampton FC",
+   "gast": "West Ham United FC",
+   "erstelltAm": "2026-12-22",
+   "modellStand": "2026-12-21",
+   "lagenStand": "Produktion alle fb73eb14 (64897 Spiele bis 2026-05-24), Merkmalsgewinn",
+   "p": [
+    0.394,
+    0.267,
+    0.339
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -0.909,
+    "lnD": -1.411,
+    "lnA": -1.041,
+    "piErw": 0.126,
+    "dPiAlle": -0.041,
+    "dPpg3": -0.333,
+    "dPpg5": -0.375,
+    "dPpg10": 0.231,
+    "dGd5": -0.75,
+    "dGd10": 0.154,
+    "dOrt": 1,
+    "dRuhe": 0,
+    "dSaisonPpg": 0.2,
+    "dSaisonGd": -0.12,
+    "dElo": 0.074,
+    "tempo10": 0.1,
+    "dSerieU": -0.1,
+    "dSerieS": 0,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 0.308,
+    "dGa10": 0.154,
+    "dDuell": -0.25,
+    "saisonFortschritt": 0.733,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": -0.07,
+    "dFormSchrumpf": 0.15,
+    "dTrNeu": 0,
+    "dTrDauer": 0.289,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.069,
+    "dEuropa": -0.042,
+    "dAbstieg": -0.069,
+    "reiseKm": 0.119,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.541,
+    "gast": 1.429
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.3955,
+     0.2695,
+     0.335
+    ],
+    "F": [
+     0.395,
+     0.2716,
+     0.3334
+    ],
+    "Absd": [
+     0.3955,
+     0.2695,
+     0.335
+    ],
+    "basis": "core"
+   }
+  },
+  "en.2|2026-12-29|cityswansea|parkqueensrangers": {
+   "liga": "en.2",
+   "datum": "2026-12-29",
+   "heim": "Swansea City AFC",
+   "gast": "Queens Park Rangers FC",
+   "erstelltAm": "2026-12-22",
+   "modellStand": "2026-12-21",
+   "lagenStand": "Produktion alle fb73eb14 (64897 Spiele bis 2026-05-24), Merkmalsgewinn",
+   "p": [
+    0.483,
+    0.256,
+    0.261
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -0.703,
+    "lnD": -1.469,
+    "lnA": -1.292,
+    "piErw": 0.294,
+    "dPiAlle": 0.095,
+    "dPpg3": -0.167,
+    "dPpg5": 0.5,
+    "dPpg10": 0,
+    "dGd5": 0.75,
+    "dGd10": 0.538,
+    "dOrt": 0.5,
+    "dRuhe": 0,
+    "dSaisonPpg": 0.13,
+    "dSaisonGd": 0.087,
+    "dElo": 0.253,
+    "tempo10": 0.25,
+    "dSerieU": 0.2,
+    "dSerieS": 0.2,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 0.615,
+    "dGa10": 0.077,
+    "dDuell": 0.25,
+    "saisonFortschritt": 0.667,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.125,
+    "dFormSchrumpf": 0,
+    "dTrNeu": 1,
+    "dTrDauer": -0.421,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.038,
+    "dEuropa": 0.038,
+    "dAbstieg": -0.038,
+    "reiseKm": 0.256,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.808,
+    "gast": 1.294
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.4822,
+     0.2523,
+     0.2655
+    ],
+    "F": [
+     0.4819,
+     0.253,
+     0.2651
+    ],
+    "Absd": [
+     0.4822,
+     0.2523,
+     0.2655
+    ],
+    "basis": "core"
+   }
+  },
+  "en.2|2026-12-29|watford|wandererswolverhampton": {
+   "liga": "en.2",
+   "datum": "2026-12-29",
+   "heim": "Watford FC",
+   "gast": "Wolverhampton Wanderers FC",
+   "erstelltAm": "2026-12-22",
+   "modellStand": "2026-12-21",
+   "lagenStand": "Produktion alle fb73eb14 (64897 Spiele bis 2026-05-24), Merkmalsgewinn",
+   "p": [
+    0.202,
+    0.251,
+    0.547
+   ],
+   "tipp": "Auswaertssieg",
+   "x": {
+    "lnH": -1.575,
+    "lnD": -1.43,
+    "lnA": -0.591,
+    "piErw": -0.324,
+    "dPiAlle": -0.346,
+    "dPpg3": 0,
+    "dPpg5": -0.375,
+    "dPpg10": -0.923,
+    "dGd5": -0.375,
+    "dGd10": -1.231,
+    "dOrt": -0.125,
+    "dRuhe": 0,
+    "dSaisonPpg": -0.88,
+    "dSaisonGd": -1.2,
+    "dElo": -0.418,
+    "tempo10": 0.1,
+    "dSerieU": 0.1,
+    "dSerieS": -0.2,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": -0.462,
+    "dGa10": 0.769,
+    "dDuell": -0.5,
+    "saisonFortschritt": 0.733,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": -0.07,
+    "dFormSchrumpf": -0.6,
+    "dTrNeu": 1,
+    "dTrDauer": -0.248,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": -0.306,
+    "dEuropa": -0.111,
+    "dAbstieg": 0.306,
+    "reiseKm": 0.158,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 0.94,
+    "gast": 1.706
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.2135,
+     0.2508,
+     0.5357
+    ],
+    "F": [
+     0.2147,
+     0.2479,
+     0.5374
+    ],
+    "Absd": [
+     0.2135,
+     0.2508,
+     0.5357
+    ],
+    "basis": "core"
+   }
+  },
+  "en.2|2026-12-29|albionbromwichwest|endnorthpreston": {
+   "liga": "en.2",
+   "datum": "2026-12-29",
+   "heim": "West Bromwich Albion FC",
+   "gast": "Preston North End FC",
+   "erstelltAm": "2026-12-22",
+   "modellStand": "2026-12-21",
+   "lagenStand": "Produktion alle fb73eb14 (64897 Spiele bis 2026-05-24), Merkmalsgewinn",
+   "p": [
+    0.613,
+    0.243,
+    0.144
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -0.506,
+    "lnD": -1.455,
+    "lnA": -1.812,
+    "piErw": 0.563,
+    "dPiAlle": 0.274,
+    "dPpg3": 0.5,
+    "dPpg5": 0.875,
+    "dPpg10": 0.846,
+    "dGd5": 0.875,
+    "dGd10": 0.923,
+    "dOrt": 0.625,
+    "dRuhe": 0.143,
+    "dSaisonPpg": 1.08,
+    "dSaisonGd": 1.2,
+    "dElo": 0.595,
+    "tempo10": -0.2,
+    "dSerieU": 0,
+    "dSerieS": -0.5,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 0.462,
+    "dGa10": -0.462,
+    "dDuell": 0.5,
+    "saisonFortschritt": 0.733,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0.143,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.383,
+    "dFormSchrumpf": 0.55,
+    "dTrNeu": 0,
+    "dTrDauer": 0.261,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.375,
+    "dEuropa": 0.181,
+    "dAbstieg": -0.264,
+    "reiseKm": 0.149,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.733,
+    "gast": 0.772
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.6093,
+     0.2429,
+     0.1478
+    ],
+    "F": [
+     0.6078,
+     0.2423,
+     0.1499
+    ],
+    "Absd": [
+     0.6093,
+     0.2429,
+     0.1478
+    ],
+    "basis": "core"
+   }
+  },
+  "en.2|2026-12-29|wrexham|blackburnrovers": {
+   "liga": "en.2",
+   "datum": "2026-12-29",
+   "heim": "Wrexham AFC",
+   "gast": "Blackburn Rovers FC",
+   "erstelltAm": "2026-12-22",
+   "modellStand": "2026-12-21",
+   "lagenStand": "Produktion alle fb73eb14 (64897 Spiele bis 2026-05-24), Merkmalsgewinn",
+   "p": [
+    0.518,
+    0.267,
+    0.215
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -0.664,
+    "lnD": -1.378,
+    "lnA": -1.456,
+    "piErw": 0.322,
+    "dPiAlle": 0.13,
+    "dPpg3": 0.833,
+    "dPpg5": 0.75,
+    "dPpg10": 0.538,
+    "dGd5": 0.75,
+    "dGd10": 0.846,
+    "dOrt": 1.125,
+    "dRuhe": 0,
+    "dSaisonPpg": 0.125,
+    "dSaisonGd": 0.208,
+    "dElo": 0.363,
+    "tempo10": -0.35,
+    "dSerieU": 0.1,
+    "dSerieS": -0.4,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": -0.077,
+    "dGa10": -0.923,
+    "dDuell": -0.033,
+    "saisonFortschritt": 0.7,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.281,
+    "dFormSchrumpf": 0.35,
+    "dTrNeu": 0,
+    "dTrDauer": 0,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.04,
+    "dEuropa": 0.04,
+    "dAbstieg": -0.04,
+    "reiseKm": 0.083,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.581,
+    "gast": 0.975
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.4872,
+     0.2698,
+     0.243
+    ],
+    "F": [
+     0.484,
+     0.2721,
+     0.2438
+    ],
+    "Absd": [
+     0.4872,
+     0.2698,
+     0.243
+    ],
+    "basis": "core"
+   }
   }
  },
  "zusammenfassung": {
-  "abgelegt": 436,
-  "bewertet": 398,
-  "offen": 38,
-  "logLoss": 1.0281,
-  "trefferquote": 0.495,
+  "abgelegt": 451,
+  "bewertet": 402,
+  "offen": 49,
+  "logLoss": 1.0243,
+  "trefferquote": 0.498,
   "vergleichZufall": 1.0986,
   "hinweis": "Nur vorab abgelegte Tipps. Ohne Quote kein Vergleich mit dem Markt; die Zahl ist erst mit vielen Spielen aussagekraeftig."
  }

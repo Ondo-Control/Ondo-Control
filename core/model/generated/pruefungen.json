@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "ideenGesamt": 192,
- "huerde": 3.47,
+ "huerde": 4.61,
  "aufnahmeVersuche": 26,
  "aufgenommen": 0,
  "kriterien": {
-  "geprueft": 20,
+  "geprueft": 19,
   "aktiv": 2,
-  "offen": 8,
+  "offen": 9,
   "ohne_quelle": 3
  },
  "gewaehlteGruppen": [
@@ -22,5 +22,5 @@
   "ausreichend": false,
   "funde": 0
  },
- "text": "Ich habe bisher 192 Ideen geprueft (dazu 26 Versuche mit gefundenen Daten); darum liegt meine Huerde bei z = 3,47. Kriterien: 20 geprueft, 2 aktiv, 8 offen, 3 ohne_quelle. Gewicht gegen den Markt: bleibt bei den festen 5 % nach 0 Spielen. Uneinigkeit mit dem Markt: noch zu wenige Spiele."
+ "text": "Ich habe bisher 192 Ideen geprueft (dazu 26 Versuche mit gefundenen Daten). Alle Entscheidungen teilen sich ein Fehlerbudget von 5 % (Pruefbuch); jeder Versuch hat seine eigene Huerde, die der letzten Merkmalswahl liegt bei z = 4,61. Pruefbuch: 12 Versuche, verbraucht 4,615 % von 5 %. Kriterien: 19 geprueft, 2 aktiv, 9 offen, 3 ohne_quelle. Gewicht gegen den Markt: bleibt bei den festen 5 % nach 0 Spielen. Uneinigkeit mit dem Markt: noch zu wenige Spiele."
 }

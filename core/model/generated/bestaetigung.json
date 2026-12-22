@@ -1,0 +1,19 @@
+{
+ "schema": 2,
+ "plan": {
+  "schritt": 500,
+  "blicke": 8,
+  "abbruchAb": 4
+ },
+ "lernfreigabe": {
+  "gueltig": true
+ },
+ "quellen": [],
+ "neuBestaetigt": 0,
+ "kandidaten": 0,
+ "wirkungskontrolle": [],
+ "wirkungskontrolleGegen": "Produktion",
+ "verworfenWirkung": 0,
+ "produktionNeu": false,
+ "text": "keine Kandidaten des Tageslaufs"
+}

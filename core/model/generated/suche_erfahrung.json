@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "hinweis": "Gedaechtnis der Quellensuche je Spur (Zaehlwerte, keine Rohdaten).",
+ "laeufe": 1,
+ "spuren": {
+  "spiel-luecke": {
+   "auftraege": 2,
+   "erfolge": 2,
+   "zuletzt": 1
+  },
+  "gesamt": {
+   "auftraege": 1,
+   "erfolge": 1,
+   "zuletzt": 1
+  }
+ },
+ "quellen": {
+  "https://zenodo.org/records/18437829": "spiel-luecke",
+  "https://zenodo.org/records/19018240": "spiel-luecke",
+  "https://zenodo.org/records/19204978": "spiel-luecke",
+  "https://zenodo.org/records/3256432": "spiel-luecke",
+  "https://zenodo.org/records/18752291": "spiel-luecke",
+  "https://zenodo.org/records/24985346": "spiel-luecke",
+  "https://zenodo.org/records/22943281": "spiel-luecke",
+  "https://zenodo.org/records/20103388": "spiel-luecke",
+  "https://zenodo.org/records/21337969": "spiel-luecke",
+  "https://zenodo.org/records/21382969": "spiel-luecke",
+  "https://zenodo.org/records/21351131": "spiel-luecke",
+  "https://zenodo.org/records/4939212": "spiel-luecke",
+  "https://zenodo.org/records/24136733": "spiel-luecke",
+  "https://zenodo.org/records/7703245": "spiel-luecke",
+  "https://zenodo.org/records/24136293": "spiel-luecke",
+  "https://zenodo.org/records/20287457": "spiel-luecke",
+  "https://zenodo.org/records/4051056": "spiel-luecke",
+  "https://zenodo.org/records/5158253": "spiel-luecke",
+  "https://github.com/serayd61/football-predictions-open-data": "gesamt",
+  "https://github.com/jgib645/MUFC-Historical-Dataset": "gesamt",
+  "https://github.com/talben1975-bot/punditrival-ai-vs-bookmakers": "gesamt",
+  "https://zenodo.org/records/21385495": "gesamt",
+  "https://zenodo.org/records/7838607": "gesamt",
+  "https://zenodo.org/records/14041931": "gesamt",
+  "https://zenodo.org/records/5636156": "gesamt",
+  "https://zenodo.org/records/24392944": "gesamt",
+  "https://zenodo.org/records/25103077": "gesamt"
+ },
+ "gutgeschrieben": {}
+}

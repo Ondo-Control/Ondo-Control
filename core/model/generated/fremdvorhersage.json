@@ -3,16 +3,17 @@
  "quelle": "Football Analytics (serayd61/football-predictions-open-data, CC BY 4.0)",
  "namensnennung": "Daten: Football Analytics, https://github.com/serayd61/football-predictions-open-data (CC BY 4.0)",
  "bericht": {
-  "spiele": 279,
-  "coreVerlust": 1.0182,
-  "fremdVerlust": 1.0316,
-  "zCoreBesser": 0.93,
+  "spiele": 298,
+  "coreVerlust": 1.0141,
+  "fremdVerlust": 1.0256,
+  "zCoreBesser": 0.85,
   "mischGewichtZuletzt": 0.2,
   "zMischungBesser": -0.6,
-  "huerde": 3.47,
+  "huerde": 4.61,
   "mischungHilft": false,
   "fremdBesserIn": [],
-  "mehrdeutig": 0
+  "mehrdeutig": 0,
+  "art": "Messung, keine Entscheidung"
  },
- "text": "Football Analytics gegen mich auf 279 gemeinsamen Spielen: ich 1.0182, fremd 1.0316 (kleiner ist besser; ich besser, z 0.93). Vorwaerts gelernte Mischung (zuletzt 20 % fremd): nicht nachweislich besser (z -0.6, Huerde 3.47). Fuer kommende Spiele liefert die Quelle keine Wahrscheinlichkeiten - in Tipps wirken kann sie erst mit einer Quelle, die das tut."
+ "text": "Football Analytics gegen mich auf 298 gemeinsamen Spielen: ich 1.0141, fremd 1.0256 (kleiner ist besser; ich besser, z 0.85). Vorwaerts gelernte Mischung (zuletzt 20 % fremd): z -0.6 gegen die Messlatte z 4.61 (Huerde der letzten Merkmalswahl). Das ist nur eine Messung an versiegelten Spielen und aendert keinen Tipp. Fuer kommende Spiele liefert die Quelle keine Wahrscheinlichkeiten - in Tipps wirken kann sie erst mit einer Quelle, die das tut."
 }

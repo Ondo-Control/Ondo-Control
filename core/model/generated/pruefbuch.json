@@ -557,7 +557,7 @@
      "nachgezaehlt": "Ondo E3, 20.12.2026: nur aus der committeten Ausgabe des Laufs"
     }
    },
-   "wiederholt": 2,
+   "wiederholt": 3,
    "zuletzt": "2026-12-21"
   },
   {
@@ -882,10 +882,83 @@
      }
     ]
    }
+  },
+  {
+   "nr": 11,
+   "kennung": "merkmalswahl|64897-629019bf|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "art": "merkmalswahl",
+   "am": "2026-12-21",
+   "n": 64897,
+   "letzte": "2026-05-24",
+   "summe": "629019bf",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "tests": 192,
+   "alpha": 0.0003787878787878788,
+   "alphaJeTest": 0.0000019728535353535354,
+   "huerde": 4.61,
+   "ergebnis": {
+    "bestanden": [
+     "alle:staerke z 5.37",
+     "mitAufstellung:staerke z 5.11",
+     "mitAufstellung:aufst z 6.1"
+    ],
+    "testsTatsaechlich": 78,
+    "testsAusgelassen": 0,
+    "fpGruppen": {
+     "spiele": "5b20c026",
+     "basis": "d6a6c0a6",
+     "form": "ce7dbae5",
+     "ort": "d65f15b7",
+     "ruhe": "d9a9873e",
+     "saison": "ec7e9364",
+     "staerke": "3b231792",
+     "tempo": "fbf8a541",
+     "serie": "30377727",
+     "last": "56ec155b",
+     "angriff": "adbe938d",
+     "duell": "7e168227",
+     "kalender": "b33b3e4f",
+     "termin": "1d3f4e4c",
+     "motiv": "c98922b0",
+     "reise": "1b8c5b3f",
+     "pokal": "eccd38cf",
+     "trainer": "25634958",
+     "nachrichten": "329f2bf5",
+     "mitte": "a023e814",
+     "pi": "b458ccfe",
+     "aufst": "b52d0898"
+    },
+    "geaendertSeit": null
+   },
+   "wiederholt": 0
+  },
+  {
+   "nr": 12,
+   "kennung": "hypothesen|64897-208e4d20-b1e9a945|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "art": "hypothesen",
+   "am": "2026-12-22",
+   "n": 64897,
+   "letzte": "2026-05-24",
+   "summe": "208e4d20-b1e9a945",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "tests": 3,
+   "alpha": 0.0003205128205128205,
+   "alphaJeTest": 0.00010683760683760684,
+   "huerde": 3.7,
+   "ergebnis": {
+    "hypothesen": [
+     "dTrNeu|dTrNeu Stufe 2/2 (hoechste)|Remis",
+     "dPo7|dPo7 Stufe 2/2 (hoechste)|Remis",
+     "dNaSpitze|dNaSpitze Stufe 2/2 (hoechste)|Remis"
+    ],
+    "bestanden": [],
+    "testsTatsaechlich": 3
+   },
+   "wiederholt": 0
   }
  ],
  "hinweis": "Anfangsstand 18.12.2026, nachgetragen aus der Git-Geschichte (jede gespeicherte Fassung der Ergebnisdateien = ein Stand mit seinen Tests; ein Lauf mit gleichem Ergebnis ist eine Wiederholung). Versuch 1 fasst alle 825 Einzeltests vom 14.11. bis 17.12. zusammen, Versuch 2 ist die Merkmalswahl vom 18.12. (192 Ideen), Versuch 3 die 28 uebrigen Tests des Tageslaufs vom 18.12. Je Versuch steht in \"aufschluesselung\", welcher Lauf wie viele Tests hatte und welche damals angenommene Entscheidung unter dem Pruefbuch gilt. Drei Positionen, weil das Budget je Versuch vergeben wird, nicht je Einzeltest: die Einzeltests teilen sich den Anteil ihres Versuchs. Gueltigkeit: siehe Feld \"gueltigkeit\" je Versuch. Nachgetragene Versuche verbrauchen Budget, werden aber nicht als gueltige Tests gezaehlt.",
- "verbraucht": 0.0454545,
+ "verbraucht": 0.0461538,
  "nichtGezaehlt": {
   "fehleranalyseDiagnose": 5193,
   "grund": "Die Fehleranalyse (luecken.json) prueft Lage-Zellen nur als Suche nach Auffaelligkeiten; aus ihr folgt keine Entscheidung ueber Tipps. Was daraus entsteht (Hypothesen), wird als eigener Test gezaehlt. Wuerde man die 5193 Diagnose-Tests in Versuch 1 mitzaehlen, laege dessen Huerde bei 4.46; alle heute geltenden Entscheidungen (kleinstes z 4,79) laegen weiter darueber.",
@@ -970,7 +1043,8 @@
    "letzte": "2026-05-24",
    "versiegeltBenutzt": false,
    "stichtag": "2026-08-01",
-   "fingerabdruck": "grundmodell|1115901e"
+   "fingerabdruck": "grundmodell|1115901e",
+   "zuletzt": "2026-12-21"
   }
  ],
  "budget": {

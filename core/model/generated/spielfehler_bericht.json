@@ -6,8 +6,8 @@
  "poolPruefspiele": 5677,
  "neu": {
   "meldungen": [],
-  "fehler": 0,
-  "einzel": 0,
+  "fehler": 2,
+  "einzel": 2,
   "neueLehren": 0,
   "muster": 0,
   "gegen": 0
@@ -49,7 +49,7 @@
    "urteil": null
   },
   "spiel-tore-daneben": {
-   "anzahl": 8,
+   "anzahl": 10,
    "status": "kandidat",
    "rueckfaelle": 0,
    "geprueft": 0,

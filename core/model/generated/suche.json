@@ -6,13 +6,15 @@
    "schnitt": "Spiel-Luecke: Bzzoiro Sports Data (Aufstellung)",
    "wert": "Bzzoiro Sports Data (Aufstellung)",
    "klasse": "alle",
-   "spiele": 31,
+   "spiele": 5,
    "suchwoerter": [
     "football",
     "bzzoiro",
     "sports",
     "data"
-   ]
+   ],
+   "gewicht": 1,
+   "platz": "Reihenfolge"
   },
   {
    "spur": "spiel-luecke",
@@ -25,7 +27,9 @@
     "wikipedia",
     "aufrufe",
     "data"
-   ]
+   ],
+   "gewicht": 1,
+   "platz": "Reihenfolge"
   },
   {
    "spur": "gesamt",
@@ -33,7 +37,9 @@
    "wert": "alle Spiele",
    "klasse": "alle",
    "spiele": 0,
-   "suchwoerter": null
+   "suchwoerter": null,
+   "gewicht": 1,
+   "platz": "Reihenfolge"
   }
  ],
  "hinweise": 39,
@@ -42,6 +48,7 @@
  "fehler": [],
  "kandidaten": [
   {
+   "spur": "spiel-luecke",
    "name": "O'ZBEKISTON SPORT ILMIDA RAQAMLI TEXNOLOGIYALARNI RIVOJLANTIRISH ISTIQBOLLARI",
    "quelle": "https://zenodo.org/records/18437829",
    "lizenz": "cc-by-4.0",
@@ -53,6 +60,7 @@
    "felder": []
   },
   {
+   "spur": "spiel-luecke",
    "name": "INDIVIDUAL SELECTION OF THE POSITION OF A YOUNG FOOTBALL PLAYER BASED ON A SYSTEMIC ASSESSMENT OF MORPHOMETRY, PSYCHOTYPE AND FUNCTIONAL -METABOLIC INDICATORS",
    "quelle": "https://zenodo.org/records/19018240",
    "lizenz": "cc-by-4.0",
@@ -64,6 +72,7 @@
    "felder": []
   },
   {
+   "spur": "spiel-luecke",
    "name": "COMPARATIVE ANALYSIS OF THE ANTHROPOMETRIC PROFILE OF ADOLESCENT ATHLETES",
    "quelle": "https://zenodo.org/records/19204978",
    "lizenz": "cc-by-4.0",
@@ -75,6 +84,7 @@
    "felder": []
   },
   {
+   "spur": "spiel-luecke",
    "name": "SLD: Sports Leagues Dataset",
    "quelle": "https://zenodo.org/records/3256432",
    "lizenz": "cc-by-4.0",
@@ -86,28 +96,7 @@
    "felder": []
   },
   {
-   "name": "IMPROVING THE METHODOLOGY OF APPLYING MODERN TRAINING METHODS TO ENHANCE FOOTBALL PLAYERS' SPECIFIC PHYSICAL PREPARATION",
-   "quelle": "https://zenodo.org/records/24985346",
-   "lizenz": "cc-by-4.0",
-   "lizenzSeite": "auf der Seite bestaetigt",
-   "genanntVon": [
-    "zenodo"
-   ],
-   "mehrfach": false,
-   "felder": []
-  },
-  {
-   "name": "SEMANTIC-FUNCTIONAL FIELDS, STYLISTIC-SEMANTIC DEVICES AND DISCURSIVE DYNAMICS IN ENGLISH AND UZBEK FOOTBALL COMMENTARY: A CONTRASTIVE STUDY",
-   "quelle": "https://zenodo.org/records/22943281",
-   "lizenz": "cc-by-4.0",
-   "lizenzSeite": "auf der Seite bestaetigt",
-   "genanntVon": [
-    "zenodo"
-   ],
-   "mehrfach": false,
-   "felder": []
-  },
-  {
+   "spur": "spiel-luecke",
    "name": "DISTRIBUTION OF TRAINING LOADS IN THE ANNUAL CYCLE OF FOOTBALL PLAYERS",
    "quelle": "https://zenodo.org/records/18752291",
    "lizenz": "cc-by-4.0",
@@ -119,6 +108,31 @@
    "felder": []
   },
   {
+   "spur": "spiel-luecke",
+   "name": "IMPROVING THE METHODOLOGY OF APPLYING MODERN TRAINING METHODS TO ENHANCE FOOTBALL PLAYERS' SPECIFIC PHYSICAL PREPARATION",
+   "quelle": "https://zenodo.org/records/24985346",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "spur": "spiel-luecke",
+   "name": "SEMANTIC-FUNCTIONAL FIELDS, STYLISTIC-SEMANTIC DEVICES AND DISCURSIVE DYNAMICS IN ENGLISH AND UZBEK FOOTBALL COMMENTARY: A CONTRASTIVE STUDY",
+   "quelle": "https://zenodo.org/records/22943281",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "spur": "spiel-luecke",
    "name": "PEDAGOGICAL DIAGNOSTIC CRITERIA FOR ASSESSING THE TECHNICAL PREPAREDNESS OF FIRST LEAGUE FOOTBALL PLAYERS THROUGH TRAINING EQUIPMENT",
    "quelle": "https://zenodo.org/records/20103388",
    "lizenz": "cc-by-4.0",
@@ -130,6 +144,7 @@
    "felder": []
   },
   {
+   "spur": "spiel-luecke",
    "name": "ANALYSIS OF THE TECHNICAL, TACTICAL AND PHYSICAL PERFORMANCE CHARACTERISTICS OF THE FRANCE NATIONAL FOOTBALL TEAM",
    "quelle": "https://zenodo.org/records/21337969",
    "lizenz": "cc-by-4.0",
@@ -141,10 +156,11 @@
    "felder": []
   },
   {
+   "spur": "spiel-luecke",
    "name": "THE EFFECTIVENESS OF MODERN TRAINING METHODS IN DEVELOPING THE PHYSICAL FITNESS OF YOUNG FOOTBALLERS",
    "quelle": "https://zenodo.org/records/21382969",
    "lizenz": "cc-by-4.0",
-   "lizenzSeite": "Seite nicht lesbar: HTTP 504",
+   "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
     "zenodo"
    ],
@@ -152,10 +168,11 @@
    "felder": []
   },
   {
+   "spur": "spiel-luecke",
    "name": "THE STORY OF THE BALLON D'OR: THE HISTORY, EVOLUTION, AND PRESTIGE OF FOOTBALL'S ULTIMATE INDIVIDUAL PRIZE",
    "quelle": "https://zenodo.org/records/21351131",
    "lizenz": "cc-by-4.0",
-   "lizenzSeite": "Seite nicht lesbar: HTTP 504",
+   "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
     "zenodo"
    ],
@@ -163,6 +180,7 @@
    "felder": []
   },
   {
+   "spur": "spiel-luecke",
    "name": "Data from: Robust clustering of languages across Wikipedia growth",
    "quelle": "https://zenodo.org/records/4939212",
    "lizenz": "cc-zero",
@@ -174,10 +192,11 @@
    "felder": []
   },
   {
+   "spur": "spiel-luecke",
    "name": "Where Football Clubs Come From: Founding Years of Association Football Clubs in Wikidata, from Sheffield FC in 1857 to Today",
    "quelle": "https://zenodo.org/records/24136733",
    "lizenz": "cc-by-4.0",
-   "lizenzSeite": "Seite nicht lesbar: HTTP 504",
+   "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
     "zenodo"
    ],
@@ -185,6 +204,7 @@
    "felder": []
   },
   {
+   "spur": "spiel-luecke",
    "name": "Wikipedia Academic Disciplines Network",
    "quelle": "https://zenodo.org/records/7703245",
    "lizenz": "cc-by-4.0",
@@ -196,6 +216,7 @@
    "felder": []
   },
   {
+   "spur": "spiel-luecke",
    "name": "Could Your Town Fit in Its Stadium? Sports Venues Bigger than the Towns They Stand In",
    "quelle": "https://zenodo.org/records/24136293",
    "lizenz": "cc-by-4.0",
@@ -207,6 +228,7 @@
    "felder": []
   },
   {
+   "spur": "spiel-luecke",
    "name": "Carbon ledgers and the metrics of just transition in South Asia, 1990–2024",
    "quelle": "https://zenodo.org/records/20287457",
    "lizenz": "cc-by-4.0",
@@ -218,6 +240,7 @@
    "felder": []
   },
   {
+   "spur": "spiel-luecke",
    "name": "Number of scholarly articles by country",
    "quelle": "https://zenodo.org/records/4051056",
    "lizenz": "cc-by-4.0",
@@ -229,6 +252,7 @@
    "felder": []
   },
   {
+   "spur": "spiel-luecke",
    "name": "French indirectly named entities",
    "quelle": "https://zenodo.org/records/5158253",
    "lizenz": "cc-by-4.0",
@@ -240,6 +264,7 @@
    "felder": []
   },
   {
+   "spur": "gesamt",
    "name": "serayd61/football-predictions-open-data",
    "quelle": "https://github.com/serayd61/football-predictions-open-data",
    "lizenz": "CC-BY-4.0",
@@ -251,6 +276,7 @@
    "felder": []
   },
   {
+   "spur": "gesamt",
    "name": "jgib645/MUFC-Historical-Dataset",
    "quelle": "https://github.com/jgib645/MUFC-Historical-Dataset",
    "lizenz": "CC-BY-4.0",
@@ -262,6 +288,7 @@
    "felder": []
   },
   {
+   "spur": "gesamt",
    "name": "talben1975-bot/punditrival-ai-vs-bookmakers",
    "quelle": "https://github.com/talben1975-bot/punditrival-ai-vs-bookmakers",
    "lizenz": "CC-BY-4.0",
@@ -273,6 +300,7 @@
    "felder": []
   },
   {
+   "spur": "gesamt",
    "name": "SCIENTIFIC AND METHODOLOGICAL FOUNDATIONS FOR DEVELOPING SPEED AND AGILITY IN FOOTBALLERS",
    "quelle": "https://zenodo.org/records/21385495",
    "lizenz": "cc-by-4.0",
@@ -284,6 +312,7 @@
    "felder": []
   },
   {
+   "spur": "gesamt",
    "name": "Statistics for different european teams",
    "quelle": "https://zenodo.org/records/7838607",
    "lizenz": "cc-by-4.0",
@@ -295,6 +324,7 @@
    "felder": []
   },
   {
+   "spur": "gesamt",
    "name": "Soccer match events",
    "quelle": "https://zenodo.org/records/14041931",
    "lizenz": "cc-by-4.0",
@@ -306,6 +336,7 @@
    "felder": []
   },
   {
+   "spur": "gesamt",
    "name": "La Liga Stats 2021",
    "quelle": "https://zenodo.org/records/5636156",
    "lizenz": "cc-by-4.0",
@@ -317,8 +348,9 @@
    "felder": []
   },
   {
-   "name": "DIGITAL MONITORING AND VIDEO-BASED FEEDBACK IN THE INDIVIDUALIZATION OF FOOTBALL TRAINING",
-   "quelle": "https://zenodo.org/records/25102475",
+   "spur": "gesamt",
+   "name": "YOSH FUTBOLCHILARNING HARAKAT KOORDINATSIYASINI MAXSUS MASHQLAR YORDAMIDA RIVOJLANTIRISH SAMARADORLIGI",
+   "quelle": "https://zenodo.org/records/24392944",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -328,6 +360,7 @@
    "felder": []
   },
   {
+   "spur": "gesamt",
    "name": "ENHANCING INDIVIDUAL TACTICAL PERFORMANCE IN YOUNG FOOTBALL PLAYERS THROUGH GAME-BASED TRAINING METHODS",
    "quelle": "https://zenodo.org/records/25103077",
    "lizenz": "cc-by-4.0",
@@ -382,5 +415,26 @@
   }
  ],
  "hinweis": "Alles hier ist ein Hinweis, kein Beleg. Ein Datensatz wird erst Merkmal, wenn seine Lizenz auf der Seite steht, er ins Repo aufgenommen ist und das Merkmal die Zeit- und Huerdenpruefung besteht.",
- "text": "Ich habe 3 Suchauftraege gestellt (Spuren: spiel-luecke, gesamt) und 39 Hinweise gefunden, davon 27 mit passender Lizenz. Kandidaten: O'ZBEKISTON SPORT ILMIDA RAQAMLI TEXNOLOGIYALARNI RIVOJLANTIRISH ISTIQBOLLARI; INDIVIDUAL SELECTION OF THE POSITION OF A YOUNG FOOTBALL PLAYER BASED ON A SYSTEMIC ASSESSMENT OF MORPHOMETRY, PSYCHOTYPE AND FUNCTIONAL -METABOLIC INDICATORS; COMPARATIVE ANALYSIS OF THE ANTHROPOMETRIC PROFILE OF ADOLESCENT ATHLETES. Aufnahme und Pruefung als Merkmal sind der naechste Schritt."
+ "text": "Ich habe 3 Suchauftraege gestellt (Spuren: spiel-luecke, gesamt) und 39 Hinweise gefunden, davon 27 mit passender Lizenz. Kandidaten: O'ZBEKISTON SPORT ILMIDA RAQAMLI TEXNOLOGIYALARNI RIVOJLANTIRISH ISTIQBOLLARI; INDIVIDUAL SELECTION OF THE POSITION OF A YOUNG FOOTBALL PLAYER BASED ON A SYSTEMIC ASSESSMENT OF MORPHOMETRY, PSYCHOTYPE AND FUNCTIONAL -METABOLIC INDICATORS; COMPARATIVE ANALYSIS OF THE ANTHROPOMETRIC PROFILE OF ADOLESCENT ATHLETES. Aufnahme und Pruefung als Merkmal sind der naechste Schritt.",
+ "gewichte": {
+  "spiel-luecke": 1.5,
+  "gesamt": 1.333
+ },
+ "auswahl": [
+  {
+   "spur": "spiel-luecke",
+   "gewicht": 1,
+   "platz": "Reihenfolge"
+  },
+  {
+   "spur": "spiel-luecke",
+   "gewicht": 1,
+   "platz": "Reihenfolge"
+  },
+  {
+   "spur": "gesamt",
+   "gewicht": 1,
+   "platz": "Reihenfolge"
+  }
+ ]
 }

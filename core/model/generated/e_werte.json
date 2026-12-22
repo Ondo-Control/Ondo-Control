@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "status": "ok",
- "versuche": 80,
+ "versuche": 76,
  "ideen": 192,
  "alpha": 0.05,
  "ebhAnnahmen": 2,
@@ -29,5 +29,5 @@
    "e": 1244.71
   }
  ],
- "text": "Zur Gegenprobe der Huerde: Bei 80 Versuchen und 192 Ideen nimmt das e-Wert-Verfahren (e-BH, FDR 5 %) 2 an, meine Huerde (z 3.47) 3. Das ist nur ein zweiter Bericht; entscheidend bleibt die Huerde."
+ "text": "Nur Bericht, keine Entscheidung: Bei 76 Versuchen der letzten Merkmalswahl nimmt das e-Wert-Verfahren (e-BH, FDR 5 %) 2 an, die Huerde dieses Pruefbuch-Versuchs (z 4.61) 3. Entschieden wird nur mit der Pruefbuch-Huerde."
 }

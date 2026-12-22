@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "hinweis": "Produktionspfad: trainiert nur mit Spielen vor dem Stichtag (versiegelt.json); merkmalsgewinn nur bei Wirkung im Modell; Qualitaet an neuen Spielen nur am Vorab-Archiv.",
+ "hinweis": "Produktionspfad: trainiert mit Spielen vor dem Stichtag und mit freigegebenen neuen Spielen (Lernfreigabe ab 2026-12-21, nur vorab archiviert und ausgewertet); der versiegelte Block bleibt draussen; merkmalsgewinn nur bei Wirkung im Modell; Qualitaet an neuen Spielen nur am Vorab-Archiv.",
  "mengen": [
   {
    "nichtlinear": null,
@@ -9,9 +9,21 @@
     "staerke"
    ],
    "trainingsspiele": 64897,
+   "gewichtsspiele": 64897,
+   "rundenwahl": {
+    "runde": 400,
+    "training": 55141,
+    "stopp": 9756,
+    "stoppAb": "2024-01-14",
+    "gewichtsspiele": 64897
+   },
+   "freigegebeneSpiele": 0,
+   "freigegebene": [],
+   "vorStichtagSpiele": 64897,
+   "vorStichtagBis": "2026-05-24",
    "bis": "2026-05-24",
    "stichtag": "2026-08-01",
-   "pruefsumme": "7f76686f",
+   "pruefsumme": "fb73eb14",
    "runde": 400,
    "wirkung": {
     "gewinn": true,
@@ -24,6 +36,8 @@
     "grund": null
    },
    "erkenntnisse": [],
+   "quellenAusErkenntnissen": [],
+   "uebernahmeNachweis": [],
    "merkmalsgewinn": true,
    "hinweis": "Gruppen gewaehlt und im Modell wirksam (Stoppblock besser als ohne Gruppe; kein unabhaengiger Nachweis)",
    "namen": [
@@ -34,22 +48,22 @@
    ],
    "gewichte": [
     [
-     0.71145,
-     0.17652,
-     0.01816,
-     0.12087
+     0.67594,
+     0.17669,
+     0.04006,
+     0.1478
     ],
     [
-     0.1276,
-     0.77484,
-     0.10998,
-     0.00103
+     0.14571,
+     0.77168,
+     0.10435,
+     -0.00473
     ],
     [
-     0.16095,
-     0.04864,
-     0.87186,
-     -0.1219
+     0.17835,
+     0.05163,
+     0.85559,
+     -0.14307
     ]
    ],
    "standardisierung": {
@@ -57,13 +71,13 @@
      "lnH": 0,
      "lnD": 0,
      "lnA": 0,
-     "dElo": 0.1498894679102459
+     "dElo": 0.15008596119390377
     },
     "streuung": {
      "lnH": 1,
      "lnD": 1,
      "lnA": 1,
-     "dElo": 0.305015143299656
+     "dElo": 0.3205056606062249
     }
    }
   },
@@ -74,9 +88,21 @@
     "aufst"
    ],
    "trainingsspiele": 25103,
+   "gewichtsspiele": 25103,
+   "rundenwahl": {
+    "runde": 262,
+    "training": 21326,
+    "stopp": 3777,
+    "stoppAb": "2024-10-20",
+    "gewichtsspiele": 25103
+   },
+   "freigegebeneSpiele": 0,
+   "freigegebene": [],
+   "vorStichtagSpiele": 25103,
+   "vorStichtagBis": "2026-05-24",
    "bis": "2026-05-24",
    "stichtag": "2026-08-01",
-   "pruefsumme": "b148363f",
+   "pruefsumme": "00aa9330",
    "runde": 262,
    "wirkung": {
     "gewinn": true,
@@ -89,6 +115,8 @@
     "grund": null
    },
    "erkenntnisse": [],
+   "quellenAusErkenntnissen": [],
+   "uebernahmeNachweis": [],
    "merkmalsgewinn": true,
    "hinweis": "Gruppen gewaehlt und im Modell wirksam (Stoppblock besser als ohne Gruppe; kein unabhaengiger Nachweis)",
    "namen": [
@@ -101,28 +129,28 @@
    ],
    "gewichte": [
     [
-     0.68118,
-     0.13254,
-     0.07945,
-     0.15957,
-     0.11062,
-     -0.05116
+     0.68179,
+     0.11041,
+     0.10053,
+     0.16347,
+     0.11025,
+     -0.04993
     ],
     [
-     0.13043,
-     0.75997,
-     0.12598,
-     0.00208,
-     0.00897,
-     -0.0179
+     0.15073,
+     0.76458,
+     0.11628,
+     -0.01514,
+     0.01211,
+     -0.01496
     ],
     [
-     0.1884,
-     0.10749,
-     0.79457,
-     -0.16166,
-     -0.11959,
-     0.06906
+     0.16748,
+     0.12501,
+     0.7832,
+     -0.14833,
+     -0.12236,
+     0.06489
     ]
    ],
    "standardisierung": {
@@ -130,17 +158,17 @@
      "lnH": 0,
      "lnD": 0,
      "lnA": 0,
-     "dLnStart": 0.010176437212791916,
-     "dLnBest": -0.0003479227234361818,
-     "dFehlt": -0.007279850886242155
+     "dLnStart": 0.010678181890610745,
+     "dLnBest": 0.000531589849818743,
+     "dFehlt": -0.006995793331474303
     },
     "streuung": {
      "lnH": 1,
      "lnD": 1,
      "lnA": 1,
-     "dLnStart": 1.1878753626933687,
-     "dLnBest": 1.1649402673605191,
-     "dFehlt": 0.15887459920080005
+     "dLnStart": 1.180871956001056,
+     "dLnBest": 1.1601094238433571,
+     "dFehlt": 0.15887210513358757
     }
    }
   }

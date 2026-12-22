@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "stand": "2026-12-21",
+ "stand": "2026-12-22",
  "ok": true,
  "pruefungen": [
   {
@@ -28,34 +28,76 @@
    "beleg": "lnH,lnD,lnA,dLnStart,dLnBest,dFehlt"
   },
   {
-   "gruppe": "versiegelung",
-   "frage": "Produktion alle trainiert nur vor dem Stichtag 2026-08-01",
+   "gruppe": "uebernahme",
+   "frage": "Kein unbestaetigter Kandidat des Tageslaufs in aktiv oder in einem Produktionsmodell",
    "ok": true,
-   "beleg": "letztes Spiel 2026-05-24, 64897 Spiele"
+   "beleg": "0 Kandidat(en)"
   },
   {
    "gruppe": "versiegelung",
-   "frage": "Produktion mitAufstellung trainiert nur vor dem Stichtag 2026-08-01",
+   "frage": "Produktion alle: Spiele vor dem Stichtag enden vor 2026-08-01",
    "ok": true,
-   "beleg": "letztes Spiel 2026-05-24, 25103 Spiele"
+   "beleg": "letztes Spiel davor 2026-05-24, 64897 Spiele"
+  },
+  {
+   "gruppe": "versiegelung",
+   "frage": "Produktion alle: gemeldetes letztes Lernspiel ist durch die Einzelbelege gedeckt",
+   "ok": true,
+   "beleg": "gemeldet 2026-05-24, belegt 2026-05-24"
+  },
+  {
+   "gruppe": "versiegelung",
+   "frage": "Produktion alle: jede Spiel-ID ab dem Stichtag ist freigegeben (vorab archiviert, ausgewertet, nicht versiegelt)",
+   "ok": true,
+   "beleg": "0 Spiel-IDs einzeln geprueft"
+  },
+  {
+   "gruppe": "eingebunden",
+   "frage": "Produktion alle: alle Lernspiele tragen zu den Gewichten bei (zweistufiges Training)",
+   "ok": true,
+   "beleg": "Gewichte auf 64897 von 64897 Spielen, Rundenzahl 400 aus getrennten Daten"
+  },
+  {
+   "gruppe": "versiegelung",
+   "frage": "Produktion mitAufstellung: Spiele vor dem Stichtag enden vor 2026-08-01",
+   "ok": true,
+   "beleg": "letztes Spiel davor 2026-05-24, 25103 Spiele"
+  },
+  {
+   "gruppe": "versiegelung",
+   "frage": "Produktion mitAufstellung: gemeldetes letztes Lernspiel ist durch die Einzelbelege gedeckt",
+   "ok": true,
+   "beleg": "gemeldet 2026-05-24, belegt 2026-05-24"
+  },
+  {
+   "gruppe": "versiegelung",
+   "frage": "Produktion mitAufstellung: jede Spiel-ID ab dem Stichtag ist freigegeben (vorab archiviert, ausgewertet, nicht versiegelt)",
+   "ok": true,
+   "beleg": "0 Spiel-IDs einzeln geprueft"
+  },
+  {
+   "gruppe": "eingebunden",
+   "frage": "Produktion mitAufstellung: alle Lernspiele tragen zu den Gewichten bei (zweistufiges Training)",
+   "ok": true,
+   "beleg": "Gewichte auf 25103 von 25103 Spielen, Rundenzahl 262 aus getrennten Daten"
   },
   {
    "gruppe": "wirkung",
-   "frage": "Tipps stammen aus dem Produktionsmodell (nachgerechnet an 31 Spielen, groesste Abweichung 0.0006)",
+   "frage": "Tipps stammen aus dem Produktionsmodell (nachgerechnet an 46 Spielen, groesste Abweichung 0.0006)",
    "ok": true,
    "beleg": "Toleranz 0,012 wegen gerundeter Merkmale in prognose.json"
   },
   {
    "gruppe": "wirkung",
-   "frage": "Merkmalsgewinn und Tippwirkung passen zusammen (mittlere Aenderung gegen das alte Modell 0.0158)",
+   "frage": "Merkmalsgewinn und Tippwirkung passen zusammen (mittlere Aenderung gegen das alte Modell 0.0157)",
    "ok": true,
    "beleg": "Gewinn gemeldet"
   },
   {
    "gruppe": "statistik",
-   "frage": "Pruefbuch: verbraucht 4.500 % von 5 %",
+   "frage": "Pruefbuch: verbraucht 4.615 % von 5 %",
    "ok": true,
-   "beleg": "9 Versuche"
+   "beleg": "12 Versuche"
   },
   {
    "gruppe": "statistik",
@@ -64,16 +106,76 @@
    "beleg": ""
   },
   {
+   "gruppe": "statistik",
+   "frage": "Pruefbuch: jeder Versuch gehoert zu einer im Gesamtkonzept erklaerten Entscheidung (oder ist als nachgetragen vermerkt)",
+   "ok": true,
+   "beleg": "1:vorlauf (alte Regeln, zusammengefasst), 3:tageslauf 18.12. uebrige Tests (alte Regeln, zusammengefasst)"
+  },
+  {
+   "gruppe": "statistik",
+   "frage": "Pruefbuch: jeder geltende Versuch hat eine gezaehlte Testzahl",
+   "ok": true,
+   "beleg": "alle gezaehlt"
+  },
+  {
+   "gruppe": "statistik",
+   "frage": "Pruefbuch: kein Versuch hat mehr Tests ausgefuehrt als angemeldet",
+   "ok": true,
+   "beleg": "2: 82/192, 4: 2/2, 5: 2/2, 6: 25/26, 7: 2/2, 8: 2/2, 9: 2/2, 10: 1/1, 11: 78/192, 12: 3/3"
+  },
+  {
+   "gruppe": "wirkung",
+   "frage": "Prognose tippt mit dem aktiven Verfahren (core)",
+   "ok": true,
+   "beleg": "46 Spiele mit Alternativen"
+  },
+  {
+   "gruppe": "statistik",
+   "frage": "Geltende Merkmalswahl stuetzt sich auf einen gueltigen (vorab geplanten) Versuch",
+   "ok": true,
+   "beleg": "Versuch 11"
+  },
+  {
+   "gruppe": "statistik",
+   "frage": "Merkmalswahl steht als Versuch 11 im Pruefbuch mit gleicher Huerde",
+   "ok": true,
+   "beleg": "Huerde 4.61"
+  },
+  {
+   "gruppe": "statistik",
+   "frage": "Grundmodell: Wahl mit Fingerabdruck, ohne versiegelte Spiele",
+   "ok": true,
+   "beleg": "Wahl K2 aus K1,K2,K3,K4,K5,K6,K7,K8, 5677 Spiele bis 2026-05-24"
+  },
+  {
+   "gruppe": "statistik",
+   "frage": "Grundmodell: gewaehlt nur unter den vorab festgelegten Kandidaten",
+   "ok": true,
+   "beleg": "kandidaten.json: K1,K2,K3,K4,K5,K6,K7,K8"
+  },
+  {
+   "gruppe": "statistik",
+   "frage": "Grundmodell: Wahl steht im Pruefbuch (auswahlen)",
+   "ok": true,
+   "beleg": "grundmodell|1115901e"
+  },
+  {
+   "gruppe": "statistik",
+   "frage": "Grundmodell: modell.json rechnet mit der gewaehlten Einstellung",
+   "ok": true,
+   "beleg": "modell.json K2"
+  },
+  {
    "gruppe": "berichte",
    "frage": "Sprech-Seite \"besser geworden\" passt zum Produktionsmodell",
    "ok": true,
-   "beleg": "Ich habe verstanden: Ist das Modell besser geworden? Ja, auf Pruefspielen ist das Modell mit den gelernten Merkmalen besser als ohne: Vorspr"
+   "beleg": "Ich habe verstanden: Ist das Modell besser geworden? Ja, auf Pruefspielen bin ich mit den gelernten Merkmalen besser als ohne: Vorsprung 0,0"
   },
   {
    "gruppe": "berichte",
    "frage": "Lernverlauf-Text nennt die Zahlen aus gesamt",
    "ok": true,
-   "beleg": "neu gegen kalibriert 0.00012"
+   "beleg": "neu gegen kalibriert 0.00018"
   }
  ]
 }
