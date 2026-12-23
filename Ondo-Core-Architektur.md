@@ -1,6 +1,6 @@
 # ONDO CORE v1 — Architektur-Entwurf
 *Antwort auf die Architektur-Anfrage von ChatGPT (5.7.2026). Autor: Claude. Status: Entwurf zur gemeinsamen Prüfung.*
-*Fassung 0.21 — 15.12.2026: Hinweis zum Stand. Der Core in `core/` hat inzwischen einen Lernkreis (Fehlerlogik, Fehlerkarte, Durchgänge, Spielprüfung je Tipp, Suche, Aufnahme, Bzzoiro); Stand und Messwerte: `STAND.md`, Abschnitt „Versionen", offene Punkte: Backlog-Punkt 94. Abschnitte 0 bis 10 sonst unverändert.*
+*Fassung 0.22 — 23.12.2026: Abschnitt 1f ergänzt (Lernkreis des Core im täglichen Betrieb). Stand und Messwerte: `STAND.md`, Abschnitt „Versionen", offene Punkte: Backlog-Punkt 94. Die übrigen Abschnitte unverändert.*
 *Fassung 0.20 — 3.12.2026: Hinweis ergänzt, sonst nichts geändert. Die Abschnitte 0 bis 3 und 6 bis 10 beschreiben das Modell „Gehirn = Sprachmodell hinter `askBrain`“ für die App (`beta.html`). Der Core in `core/` folgt Ondos heutigem Ziel: Er denkt selbst (Prüfstand, Merkmalsbau, Lernen, Lücken, Unsicherheit, Wissen holen); Sprachmodelle sind nur Vorschlagsgeber (Stufe 6) und Übersetzer (Sprache Stufe 2). Massgeblich dafür: `core/PLAN.md`, `core/ORIENTIERUNG.md`, `core/FINANZEN.md` und `STAND.md`, Abschnitt „Versionen“. Eine Zusammenführung beider Beschreibungen steht aus.*
 *Fassung 0.19 — 15.11.2026: Abschnitt 5 berichtigt — `maxEinsatz` wird nur an einer Stelle durchgesetzt, nicht an zweien. Nichts sonst geändert.*
 *Fassung 0.18 — 26.9.2026: Abschnitt 1e präzisiert die gebaute ISO-3166-1-/`Intl.DisplayNames`-Normalisierung für Nationalmannschaften (Backlog-Punkt 87, `beta.html` v19.20.0). Vereinsresolver und Stufe 3 unverändert.*
@@ -394,6 +394,36 @@ Ist ein Spiel angepfiffen, wird es an kein noch nicht gestartetes Gehirn mehr ge
 entsteht keine Vorhersage mehr dafür. Eine Antwort, die **vor** dem Anpfiff eingegangen und
 gesichert wurde, bleibt dagegen erhalten — sie war rechtzeitig, nur ihr Aufschreiben verzögerte
 sich. Beide Gehirne laufen dabei unverändert **parallel**.
+
+---
+
+## 1f. Lernkreis des Core im täglichen Betrieb (Backlog-Punkt 94, Freigabe Ondo 23.12.2026)
+
+Dieser Abschnitt beschreibt den Core in `core/`, nicht die App. Ein Tageslauf (`core-daten.yml`)
+durchläuft den Kreis; gespeichert wird nur, wenn alle Tests bestehen.
+
+1. **Lernen:** Das Hauptmodell und das Aufstellungsmodell werden neu trainiert (`lagen_produktion.js`).
+   Dazu gehören die alten Spiele vor dem Stichtag und die freigegebenen neuen Spiele.
+2. **Tippen und archivieren:** Der Tipp wird vor dem Spiel unveränderlich abgelegt (`prognose_archiv.js`).
+   Daneben tippen alternative Verfahren mit (`herausforderer.js`).
+3. **Auswerten:** Das Ergebnis wird beim archivierten Tipp eingetragen.
+4. **Freigeben:** `lernfreigabe.js` gibt ein Spiel nur frei, wenn der Tipp vor dem tatsächlichen
+   Spieltag vorlag und das Ergebnis feststeht. Versiegelte Spiele bleiben gesperrt.
+5. **Fehler untersuchen, Vermutungen und Quellen finden:** Fehlerlogik, Hypothesen und Quellensuche
+   liefern Kandidaten, kein Wissen. Quellen brauchen eine belegte Lizenz.
+6. **Bestätigen:** Ein Kandidat wird an anderen Spielen geprüft als an denen, aus denen er entstand
+   (`bestaetigung.js`). Alle Tests teilen sich ein festes Fehlerbudget (`pruefbuch.js`).
+7. **Anwenden und kontrollieren:** Nur Bestätigtes geht in die Tipps (`erkenntnisse.js`,
+   `quellen_kreis.js`). Verschlechtert es die Tipps, wird es zurückgenommen.
+8. **Selbstprüfung und Speichern:** `selbstpruefung.js` prüft an den einzelnen Spielen, ob das Modell
+   nur mit erlaubten Daten gelernt hat. Der Schritt schreibt einen Bericht und hält den Lauf selbst
+   nicht an; das Speichern verhindert erst ein gescheiterter Test.
+
+**Zeitversatz:** Das Training läuft vor der Auswertung. Ein heute ausgewertetes Spiel steht deshalb
+erst im nächsten Lauf im Hauptmodell; die alternativen Verfahren lernen schon im selben Lauf damit.
+
+**Lücke:** Das Aufstellungsmodell stützt sich auf einen festen historischen Bestand, der nicht wächst.
+Es durchläuft Schritt 1 deshalb nur mit alten Spielen.
 
 ---
 

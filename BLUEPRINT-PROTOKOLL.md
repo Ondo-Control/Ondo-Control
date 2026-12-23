@@ -799,3 +799,5 @@
 > **Nachtrag zu Fassung 0.194 (3.12.2026, 16:22):** Ondo: „Es ist aber mein Geld, ich gebe die Erlaubnis wenn ich will. Einzahlen und Auszahlen mache ich selber.“ Blueprint Abschnitt 10: der Satz zur möglichen Erlaubnispflicht bei fremdem Geld ersetzt durch: nur Ondos eigenes Geld, Einzahlen und Auszahlen macht Ondo selbst. Wortgleich der ersetzte Satz: Tatsachen bleiben Tatsachen: Entscheidet der Core über fremdes Geld, ist das möglicherweise erlaubnispflichtig (Rechtsfrage, kein Verbot durch dieses Dokument).
 
 > **Was Fassung 0.195 ändert (15.12.2026):** Version auf 0.195 gehoben, reine Synchronisierung nach Arbeitsregel M (STAND und Backlog auf Fassung 196: Core-Stand 15.12.2026). Blueprint inhaltlich nicht geändert.
+
+> **Was Fassung 0.196 ändert (23.12.2026):** Version auf 0.196 gehoben (STAND und Backlog auf Fassung 197). Eine Entscheidung Ondos eingetragen: Abschnitt 10, „Täglicher Lernbetrieb des Core" (Freigabe des technischen Stands nach unabhängiger Prüfung durch ChatGPT; Priorität ist jetzt die messbare Verbesserung der Leistungsfähigkeit). Kein bestehender Absatz geändert.

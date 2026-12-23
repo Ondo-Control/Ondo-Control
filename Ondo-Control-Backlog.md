@@ -1,5 +1,5 @@
 # ONDO CONTROL — Rückstand-Verzeichnis (Backlog)
-**Nur offene Punkte. Gepflegt von Claude · Stand 15.12.2026, Fassung 196 · jede Idee mit Datum, Urheber und Status**
+**Nur offene Punkte. Gepflegt von Claude · Stand 23.12.2026, Fassung 197 · jede Idee mit Datum, Urheber und Status**
 *Erledigtes, alte Fassungsnotizen und Prueflaeufe stehen in `BACKLOG-ARCHIV.md` — nur auf Zuruf zu lesen.*
 
 **Beschlossen und nicht gebaut: eins** — **92** *(Punkt 92 bleibt wegen des separaten Schritt 2 offen.)*
@@ -612,9 +612,9 @@ Der Foto-Import übernimmt jede Anzahl erkannter Einträge ohne Vorschau und ohn
 
 ---
 
-**94. Ondo Core: Daten, Rechenmodell, Regeln, Trainingsraum, Denk-Bauplan, Sprache, Lernkreis** · *Ondos Ja zum Plan 3.11.2026, Aufträge 14.11.–15.12.2026 · von Claude geliefert* · **Status: 🔴 GEBAUT, aber NICHT nachweislich besser — Gesamtprüfung durch Claude Code beauftragt (15.12.2026)**
+**94. Ondo Core: Daten, Rechenmodell, Regeln, Trainingsraum, Denk-Bauplan, Sprache, Lernkreis** · *Ondos Ja zum Plan 3.11.2026, Aufträge 14.11.–23.12.2026 · von Claude geliefert* · **Status: 🔴 GEBAUT und im täglichen Lernbetrieb (Freigabe Ondo 23.12.2026) — Verbesserung der Prognosen NICHT nachgewiesen**
 
-Was gebaut ist und der Messstand: `STAND.md`, Abschnitt „Versionen". **Offen:** Gesamtprüfung von Kopf bis Fuß (geplant/gewünscht → gebaut → richtig → eingebunden → wirkt im Tipp) · kein Zusatzmerkmal besteht die Hürde, Ursache prüfen · Bzzoiro: nur 40 von 5.528 Spielen mit Werten, Ursache offen · Sprech-Seite „besser geworden" liest eine Kalibrier-Zahl statt Lernfortschritt · Suche findet nur unbrauchbare Treffer, Aufnahme 0 Merkmale · Aufstellungsdaten nach Juli 2026 · Handytests (Menü, Lehren, Vertrauen je Tipp, Freigabe Nein) · App-Anbindung erst nach Training · Finanzen/Handeln/Sync nur vorbereitet · Dokumente nachführen nach Ondos Erklärung „Bau fertig". Alter Wortlaut: `BACKLOG-ARCHIV.md`.
+Stand und Zahlen: `STAND.md`, „Versionen". **Nächste Priorität (Ondo):** messbar bessere Prognosen, nicht mehr Technik. **Offen:** (1) Aufstellungsmodell lernt nicht mit neuen Spielen · (2) keine eigenständig gewonnene, bestätigte Erkenntnis · (3) Verbesserung der Prognosequalität nicht nachgewiesen · tägliche Überwachung: neue Spiele in den Gewichten, Erkenntnisse gespeichert, Lernkreis vollständig · Suche: noch keine Quelle aufgenommen · Bzzoiro: Vorab-Werte sammeln sich erst · Lernverlauf-Workflow aus, bis Ondo ihn freigibt · Handytests (Menü, Lehren, Vertrauen je Tipp, Freigabe Nein) · App-Anbindung · Finanzen/Handeln/Sync nur vorbereitet. Alter Wortlaut: `BACKLOG-ARCHIV.md`.
 
 **95. Sonde: Selbsttest der App mit Bericht ans ONDO-Relay** · *Ondos Idee und Ja 16.11.2026 · von Claude geliefert* · **Status: 🔴 GEBAUT 16.11.2026 (`beta.html` v19.24.3, Vollsonde) — Berichte vom iPhone kamen an, Layout-Labor lief; Wirkung der Datumsfeld-Regel (v19.24.2) noch nicht am iPhone gemessen**
 
