@@ -1,36 +1,36 @@
 {
  "fpGruppen": {
-  "spiele": "5b20c026",
-  "basis": "d6a6c0a6",
-  "form": "ce7dbae5",
-  "ort": "d65f15b7",
-  "ruhe": "d9a9873e",
-  "saison": "ec7e9364",
-  "staerke": "3b231792",
-  "tempo": "fbf8a541",
-  "serie": "30377727",
-  "last": "56ec155b",
-  "angriff": "adbe938d",
-  "duell": "7e168227",
-  "kalender": "b33b3e4f",
-  "termin": "1d3f4e4c",
-  "motiv": "c98922b0",
-  "reise": "1b8c5b3f",
-  "pokal": "eccd38cf",
-  "trainer": "25634958",
-  "nachrichten": "329f2bf5",
-  "mitte": "a023e814",
-  "pi": "b458ccfe",
-  "aufst": "b52d0898"
+  "spiele": "032dff72",
+  "basis": "0054aac5",
+  "form": "fcd05c95",
+  "ort": "b571e39f",
+  "ruhe": "6feaab9e",
+  "saison": "c86a0e65",
+  "staerke": "2c72125d",
+  "tempo": "6aeea592",
+  "serie": "33212ca7",
+  "last": "71ef226f",
+  "angriff": "7f082332",
+  "duell": "aaca0c75",
+  "kalender": "e3c23b1b",
+  "termin": "1ba4c9e4",
+  "motiv": "3cb9516e",
+  "reise": "fb8d3c6f",
+  "pokal": "b584b657",
+  "trainer": "2e6e7d3b",
+  "nachrichten": "344289c1",
+  "mitte": "2f1d3084",
+  "pi": "3e9c10fe",
+  "aufst": "82baa286"
  },
  "schema": 2,
  "stichtag": "2026-08-01",
- "huerde": 4.61,
- "betrachtung": 11,
+ "huerde": 4.68,
+ "betrachtung": 13,
  "pruefbuch": {
-  "versuch": 11,
-  "alpha": 0.0003787878787878788,
-  "alphaJeTest": 0.0000019728535353535354,
+  "versuch": 13,
+  "alpha": 0.0002747252747252747,
+  "alphaJeTest": 0.0000014308608058608059,
   "tests": 192,
   "testsTatsaechlich": 78,
   "testsAusgelassen": 0
@@ -38,7 +38,7 @@
  "fingerabdruck": {
   "n": 64897,
   "letzte": "2026-05-24",
-  "summe": "629019bf"
+  "summe": "24e3d94d"
  },
  "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
  "zaehlerVersuche": 76,
@@ -85,8 +85,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2741,
-       "vorsprung": 0.00009,
-       "z": 0.19
+       "vorsprung": 0.00012,
+       "z": 0.24
       },
       {
        "ab": "2024-08-01",
@@ -103,9 +103,9 @@
        "z": 1.79
       }
      ],
-     "vorsprung": 0.00001,
+     "vorsprung": 0.00002,
      "standardfehler": 0.00023,
-     "z": 0.05,
+     "z": 0.07,
      "stabil": false,
      "besteHuerde": false
     },
@@ -121,7 +121,7 @@
        "bis": "2026-08-01",
        "spiele": 2741,
        "vorsprung": 0.00005,
-       "z": 0.31
+       "z": 0.28
       },
       {
        "ab": "2024-08-01",
@@ -135,12 +135,12 @@
        "bis": "2024-08-01",
        "spiele": 3213,
        "vorsprung": -0.00003,
-       "z": -0.17
+       "z": -0.18
       }
      ],
      "vorsprung": -0.00016,
      "standardfehler": 0.00009,
-     "z": -1.77,
+     "z": -1.79,
      "stabil": false,
      "besteHuerde": false
     },
@@ -156,7 +156,7 @@
        "bis": "2026-08-01",
        "spiele": 2741,
        "vorsprung": -0.00003,
-       "z": -0.36
+       "z": -0.37
       },
       {
        "ab": "2024-08-01",
@@ -190,7 +190,7 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2741,
-       "vorsprung": -0.00005,
+       "vorsprung": -0.00006,
        "z": -0.21
       },
       {
@@ -204,13 +204,13 @@
        "ab": "2023-08-01",
        "bis": "2024-08-01",
        "spiele": 3213,
-       "vorsprung": 0.0003,
-       "z": 0.98
+       "vorsprung": 0.00029,
+       "z": 0.96
       }
      ],
-     "vorsprung": 0.00026,
+     "vorsprung": 0.00025,
      "standardfehler": 0.00014,
-     "z": 1.78,
+     "z": 1.76,
      "stabil": false,
      "besteHuerde": false
     },
@@ -225,15 +225,15 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2741,
-       "vorsprung": 0.00174,
-       "z": 2.66
+       "vorsprung": 0.00176,
+       "z": 2.69
       },
       {
        "ab": "2024-08-01",
        "bis": "2025-08-01",
        "spiele": 5462,
        "vorsprung": 0.0009,
-       "z": 2.96
+       "z": 2.97
       },
       {
        "ab": "2023-08-01",
@@ -245,7 +245,7 @@
      ],
      "vorsprung": 0.00128,
      "standardfehler": 0.00024,
-     "z": 5.37,
+     "z": 5.4,
      "stabil": true,
      "besteHuerde": true
     },
@@ -260,8 +260,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2741,
-       "vorsprung": -0.00032,
-       "z": -1.8
+       "vorsprung": -0.00033,
+       "z": -1.83
       },
       {
        "ab": "2024-08-01",
@@ -279,8 +279,8 @@
       }
      ],
      "vorsprung": -0.00017,
-     "standardfehler": 0.00016,
-     "z": -1.03,
+     "standardfehler": 0.00017,
+     "z": -1.04,
      "stabil": false,
      "besteHuerde": false
     },
@@ -295,8 +295,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2741,
-       "vorsprung": -0.00051,
-       "z": -1.53
+       "vorsprung": -0.0005,
+       "z": -1.49
       },
       {
        "ab": "2024-08-01",
@@ -309,13 +309,13 @@
        "ab": "2023-08-01",
        "bis": "2024-08-01",
        "spiele": 3213,
-       "vorsprung": 0.00044,
+       "vorsprung": 0.00043,
        "z": 1.31
       }
      ],
-     "vorsprung": 0.0001,
+     "vorsprung": 0.00011,
      "standardfehler": 0.00017,
-     "z": 0.62,
+     "z": 0.63,
      "stabil": false,
      "besteHuerde": false
     },
@@ -330,8 +330,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2741,
-       "vorsprung": -0.00033,
-       "z": -1.34
+       "vorsprung": -0.00034,
+       "z": -1.38
       },
       {
        "ab": "2024-08-01",
@@ -350,7 +350,7 @@
      ],
      "vorsprung": -0.00008,
      "standardfehler": 0.00012,
-     "z": -0.66,
+     "z": -0.67,
      "stabil": false,
      "besteHuerde": false
     },
@@ -365,8 +365,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2741,
-       "vorsprung": -0.00008,
-       "z": -0.2
+       "vorsprung": -0.00005,
+       "z": -0.13
       },
       {
        "ab": "2024-08-01",
@@ -383,9 +383,9 @@
        "z": 1.53
       }
      ],
-     "vorsprung": -0.00001,
+     "vorsprung": 0,
      "standardfehler": 0.00021,
-     "z": -0.05,
+     "z": -0.02,
      "stabil": false,
      "besteHuerde": false
     },
@@ -400,8 +400,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2741,
-       "vorsprung": 0.0008,
-       "z": 1.89
+       "vorsprung": 0.00082,
+       "z": 1.93
       },
       {
        "ab": "2024-08-01",
@@ -418,9 +418,9 @@
        "z": 1.56
       }
      ],
-     "vorsprung": 0.00043,
+     "vorsprung": 0.00044,
      "standardfehler": 0.00018,
-     "z": 2.46,
+     "z": 2.49,
      "stabil": true,
      "besteHuerde": false
     },
@@ -435,8 +435,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2741,
-       "vorsprung": -0.00049,
-       "z": -2.4
+       "vorsprung": -0.00051,
+       "z": -2.48
       },
       {
        "ab": "2024-08-01",
@@ -455,7 +455,7 @@
      ],
      "vorsprung": -0.00023,
      "standardfehler": 0.00012,
-     "z": -1.92,
+     "z": -1.96,
      "stabil": false,
      "besteHuerde": false
     },
@@ -470,8 +470,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2741,
-       "vorsprung": -0.0006,
-       "z": -0.78
+       "vorsprung": -0.00062,
+       "z": -0.8
       },
       {
        "ab": "2024-08-01",
@@ -484,13 +484,13 @@
        "ab": "2023-08-01",
        "bis": "2024-08-01",
        "spiele": 3213,
-       "vorsprung": 0.00003,
+       "vorsprung": 0.00002,
        "z": 0.03
       }
      ],
-     "vorsprung": -0.00037,
+     "vorsprung": -0.00038,
      "standardfehler": 0.00038,
-     "z": -0.99,
+     "z": -1,
      "stabil": false,
      "besteHuerde": false
     },
@@ -505,8 +505,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2741,
-       "vorsprung": 0.00101,
-       "z": 1.52
+       "vorsprung": 0.00097,
+       "z": 1.46
       },
       {
        "ab": "2024-08-01",
@@ -523,9 +523,9 @@
        "z": 1.56
       }
      ],
-     "vorsprung": 0.00072,
+     "vorsprung": 0.00071,
      "standardfehler": 0.00031,
-     "z": 2.28,
+     "z": 2.25,
      "stabil": true,
      "besteHuerde": false
     },
@@ -540,15 +540,15 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2741,
-       "vorsprung": 0.00013,
-       "z": 0.43
+       "vorsprung": 0.00011,
+       "z": 0.36
       },
       {
        "ab": "2024-08-01",
        "bis": "2025-08-01",
        "spiele": 5462,
        "vorsprung": -0.00008,
-       "z": -0.3
+       "z": -0.31
       },
       {
        "ab": "2023-08-01",
@@ -558,9 +558,9 @@
        "z": 0.02
       }
      ],
-     "vorsprung": 0,
+     "vorsprung": -0.00001,
      "standardfehler": 0.00016,
-     "z": -0.03,
+     "z": -0.06,
      "stabil": false,
      "besteHuerde": false
     },
@@ -575,8 +575,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2741,
-       "vorsprung": 0.00064,
-       "z": 1.12
+       "vorsprung": 0.00062,
+       "z": 1.07
       },
       {
        "ab": "2024-08-01",
@@ -590,12 +590,12 @@
        "bis": "2024-08-01",
        "spiele": 3213,
        "vorsprung": -0.00094,
-       "z": -1.44
+       "z": -1.45
       }
      ],
-     "vorsprung": -0.00044,
+     "vorsprung": -0.00045,
      "standardfehler": 0.0003,
-     "z": -1.47,
+     "z": -1.49,
      "stabil": false,
      "besteHuerde": false
     },
@@ -611,14 +611,14 @@
        "bis": "2026-08-01",
        "spiele": 2741,
        "vorsprung": 0.0006,
-       "z": 1.26
+       "z": 1.27
       },
       {
        "ab": "2024-08-01",
        "bis": "2025-08-01",
        "spiele": 5462,
        "vorsprung": -0.00172,
-       "z": -2.45
+       "z": -2.44
       },
       {
        "ab": "2023-08-01",
@@ -680,8 +680,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2741,
-       "vorsprung": -0.0003,
-       "z": -0.94
+       "vorsprung": -0.00029,
+       "z": -0.91
       },
       {
        "ab": "2024-08-01",
@@ -695,7 +695,7 @@
        "bis": "2024-08-01",
        "spiele": 3213,
        "vorsprung": 0.00033,
-       "z": 1.08
+       "z": 1.06
       }
      ],
      "vorsprung": -0.00016,
@@ -715,8 +715,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2741,
-       "vorsprung": 0.00025,
-       "z": 0.47
+       "vorsprung": 0.00026,
+       "z": 0.48
       },
       {
        "ab": "2024-08-01",
@@ -733,9 +733,9 @@
        "z": 1.69
       }
      ],
-     "vorsprung": 0.00047,
+     "vorsprung": 0.00048,
      "standardfehler": 0.00023,
-     "z": 2.05,
+     "z": 2.06,
      "stabil": true,
      "besteHuerde": false
     },
@@ -752,14 +752,14 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2741,
-       "vorsprung": 0.00021,
-       "z": 0.39
+       "vorsprung": 0.00023,
+       "z": 0.43
       },
       {
        "ab": "2024-08-01",
        "bis": "2025-08-01",
        "spiele": 5462,
-       "vorsprung": -0.00052,
+       "vorsprung": -0.00051,
        "z": -1.4
       },
       {
@@ -767,12 +767,12 @@
        "bis": "2024-08-01",
        "spiele": 3213,
        "vorsprung": 0.00105,
-       "z": 2.16
+       "z": 2.15
       }
      ],
      "vorsprung": 0.0001,
      "standardfehler": 0.00026,
-     "z": 0.39,
+     "z": 0.4,
      "stabil": false,
      "besteHuerde": false
     },
@@ -790,7 +790,7 @@
        "bis": "2026-08-01",
        "spiele": 2741,
        "vorsprung": 0.00005,
-       "z": 0.26
+       "z": 0.24
       },
       {
        "ab": "2024-08-01",
@@ -804,12 +804,12 @@
        "bis": "2024-08-01",
        "spiele": 3213,
        "vorsprung": 0.00002,
-       "z": 0.13
+       "z": 0.12
       }
      ],
-     "vorsprung": -0.00016,
+     "vorsprung": -0.00017,
      "standardfehler": 0.0001,
-     "z": -1.59,
+     "z": -1.61,
      "stabil": false,
      "besteHuerde": false
     },
@@ -864,7 +864,7 @@
        "bis": "2026-08-01",
        "spiele": 2741,
        "vorsprung": 0.00034,
-       "z": 1.07
+       "z": 1.06
       },
       {
        "ab": "2024-08-01",
@@ -877,13 +877,13 @@
        "ab": "2023-08-01",
        "bis": "2024-08-01",
        "spiele": 3213,
-       "vorsprung": 0.00042,
-       "z": 1.35
+       "vorsprung": 0.00041,
+       "z": 1.31
       }
      ],
      "vorsprung": 0.0004,
      "standardfehler": 0.00016,
-     "z": 2.55,
+     "z": 2.52,
      "stabil": true,
      "besteHuerde": false
     },
@@ -901,7 +901,7 @@
        "bis": "2026-08-01",
        "spiele": 2741,
        "vorsprung": -0.00027,
-       "z": -1.6
+       "z": -1.63
       },
       {
        "ab": "2024-08-01",
@@ -914,13 +914,13 @@
        "ab": "2023-08-01",
        "bis": "2024-08-01",
        "spiele": 3213,
-       "vorsprung": -0.00025,
-       "z": -1.41
+       "vorsprung": -0.00024,
+       "z": -1.4
       }
      ],
      "vorsprung": -0.0001,
      "standardfehler": 0.00009,
-     "z": -1.15,
+     "z": -1.16,
      "stabil": false,
      "besteHuerde": false
     },
@@ -937,8 +937,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2741,
-       "vorsprung": -0.00052,
-       "z": -1.41
+       "vorsprung": -0.0005,
+       "z": -1.36
       },
       {
        "ab": "2024-08-01",
@@ -955,9 +955,9 @@
        "z": 1.42
       }
      ],
-     "vorsprung": 0.0001,
+     "vorsprung": 0.00011,
      "standardfehler": 0.00018,
-     "z": 0.59,
+     "z": 0.61,
      "stabil": false,
      "besteHuerde": false
     },
@@ -974,8 +974,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2741,
-       "vorsprung": -0.00033,
-       "z": -1.31
+       "vorsprung": -0.00034,
+       "z": -1.35
       },
       {
        "ab": "2024-08-01",
@@ -992,9 +992,9 @@
        "z": 0.01
       }
      ],
-     "vorsprung": -0.00007,
+     "vorsprung": -0.00008,
      "standardfehler": 0.00012,
-     "z": -0.64,
+     "z": -0.66,
      "stabil": false,
      "besteHuerde": false
     },
@@ -1011,8 +1011,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2741,
-       "vorsprung": -0.00029,
-       "z": -0.75
+       "vorsprung": -0.00026,
+       "z": -0.69
       },
       {
        "ab": "2024-08-01",
@@ -1029,9 +1029,9 @@
        "z": 1.13
       }
      ],
-     "vorsprung": -0.00015,
+     "vorsprung": -0.00014,
      "standardfehler": 0.00019,
-     "z": -0.76,
+     "z": -0.72,
      "stabil": false,
      "besteHuerde": false
     },
@@ -1048,8 +1048,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2741,
-       "vorsprung": 0.00029,
-       "z": 0.95
+       "vorsprung": 0.0003,
+       "z": 0.98
       },
       {
        "ab": "2024-08-01",
@@ -1062,13 +1062,13 @@
        "ab": "2023-08-01",
        "bis": "2024-08-01",
        "spiele": 3213,
-       "vorsprung": 0.00009,
+       "vorsprung": 0.0001,
        "z": 0.46
       }
      ],
      "vorsprung": 0.00011,
      "standardfehler": 0.00013,
-     "z": 0.84,
+     "z": 0.86,
      "stabil": true,
      "besteHuerde": false
     },
@@ -1085,8 +1085,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2741,
-       "vorsprung": -0.0005,
-       "z": -2.49
+       "vorsprung": -0.00051,
+       "z": -2.58
       },
       {
        "ab": "2024-08-01",
@@ -1105,7 +1105,7 @@
      ],
      "vorsprung": -0.00024,
      "standardfehler": 0.00011,
-     "z": -2.06,
+     "z": -2.1,
      "stabil": false,
      "besteHuerde": false
     },
@@ -1122,8 +1122,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2741,
-       "vorsprung": -0.00083,
-       "z": -1.25
+       "vorsprung": -0.00084,
+       "z": -1.27
       },
       {
        "ab": "2024-08-01",
@@ -1142,7 +1142,7 @@
      ],
      "vorsprung": -0.00039,
      "standardfehler": 0.00036,
-     "z": -1.07,
+     "z": -1.08,
      "stabil": false,
      "besteHuerde": false
     },
@@ -1159,8 +1159,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2741,
-       "vorsprung": 0.00119,
-       "z": 1.75
+       "vorsprung": 0.00114,
+       "z": 1.7
       },
       {
        "ab": "2024-08-01",
@@ -1173,13 +1173,13 @@
        "ab": "2023-08-01",
        "bis": "2024-08-01",
        "spiele": 3213,
-       "vorsprung": 0.0011,
+       "vorsprung": 0.00109,
        "z": 1.7
       }
      ],
-     "vorsprung": 0.00077,
+     "vorsprung": 0.00076,
      "standardfehler": 0.00031,
-     "z": 2.46,
+     "z": 2.43,
      "stabil": true,
      "besteHuerde": false
     },
@@ -1196,8 +1196,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2741,
-       "vorsprung": 0.00016,
-       "z": 0.48
+       "vorsprung": 0.00014,
+       "z": 0.42
       },
       {
        "ab": "2024-08-01",
@@ -1216,7 +1216,7 @@
      ],
      "vorsprung": 0.00005,
      "standardfehler": 0.00018,
-     "z": 0.31,
+     "z": 0.28,
      "stabil": false,
      "besteHuerde": false
     },
@@ -1284,8 +1284,8 @@
        "ab": "2023-08-01",
        "bis": "2024-08-01",
        "spiele": 3213,
-       "vorsprung": -0.00091,
-       "z": -1.6
+       "vorsprung": -0.00092,
+       "z": -1.61
       }
      ],
      "vorsprung": -0.00027,
@@ -1344,27 +1344,27 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2741,
-       "vorsprung": -0.00017,
-       "z": -0.37
+       "vorsprung": -0.00015,
+       "z": -0.34
       },
       {
        "ab": "2024-08-01",
        "bis": "2025-08-01",
        "spiele": 5462,
-       "vorsprung": -0.00035,
+       "vorsprung": -0.00034,
        "z": -1.08
       },
       {
        "ab": "2023-08-01",
        "bis": "2024-08-01",
        "spiele": 3213,
-       "vorsprung": 0.00071,
-       "z": 1.76
+       "vorsprung": 0.0007,
+       "z": 1.74
       }
      ],
-     "vorsprung": -0.00001,
+     "vorsprung": 0,
      "standardfehler": 0.00022,
-     "z": -0.03,
+     "z": -0.01,
      "stabil": false,
      "besteHuerde": false
     },
@@ -1382,7 +1382,7 @@
        "bis": "2026-08-01",
        "spiele": 2741,
        "vorsprung": 0,
-       "z": 0
+       "z": 0.01
       },
       {
        "ab": "2024-08-01",
@@ -1401,7 +1401,7 @@
      ],
      "vorsprung": 0.00058,
      "standardfehler": 0.00034,
-     "z": 1.67,
+     "z": 1.68,
      "stabil": false,
      "besteHuerde": false
     }
@@ -1425,8 +1425,8 @@
    "pruefen": {
     "altesModellK6": 1.0221,
     "nurBasisKalibriert": 1.0221,
-    "ende": 1.0211,
-    "vorsprungGegenK6": 0.00092,
+    "ende": 1.0212,
+    "vorsprungGegenK6": 0.00097,
     "standardfehler": 0.00077,
     "spiele": 5677,
     "spieltage": 1660
@@ -1487,9 +1487,99 @@
      "pruefsumme": "0e4d8ebc"
     },
     {
+     "lernstand": "L25",
+     "verlustLernen": 1.0298,
+     "verlustPruefen": 0.9877,
+     "pruefsumme": "13735dca"
+    },
+    {
+     "lernstand": "L50",
+     "verlustLernen": 1.0297,
+     "verlustPruefen": 0.9873,
+     "pruefsumme": "8a7d27a9"
+    },
+    {
+     "lernstand": "L75",
+     "verlustLernen": 1.0296,
+     "verlustPruefen": 0.9871,
+     "pruefsumme": "8f221644"
+    },
+    {
+     "lernstand": "L100",
+     "verlustLernen": 1.0295,
+     "verlustPruefen": 0.9869,
+     "pruefsumme": "93a12138"
+    },
+    {
+     "lernstand": "L125",
+     "verlustLernen": 1.0295,
+     "verlustPruefen": 0.9868,
+     "pruefsumme": "554f4fc5"
+    },
+    {
+     "lernstand": "L150",
+     "verlustLernen": 1.0295,
+     "verlustPruefen": 0.9867,
+     "pruefsumme": "e0b441b1"
+    },
+    {
+     "lernstand": "L175",
+     "verlustLernen": 1.0294,
+     "verlustPruefen": 0.9866,
+     "pruefsumme": "50c50d82"
+    },
+    {
+     "lernstand": "L200",
+     "verlustLernen": 1.0294,
+     "verlustPruefen": 0.9865,
+     "pruefsumme": "f33f8af1"
+    },
+    {
+     "lernstand": "L225",
+     "verlustLernen": 1.0294,
+     "verlustPruefen": 0.9865,
+     "pruefsumme": "223447de"
+    },
+    {
+     "lernstand": "L250",
+     "verlustLernen": 1.0294,
+     "verlustPruefen": 0.9864,
+     "pruefsumme": "fd7af7e3"
+    },
+    {
+     "lernstand": "L275",
+     "verlustLernen": 1.0294,
+     "verlustPruefen": 0.9864,
+     "pruefsumme": "55a5384d"
+    },
+    {
+     "lernstand": "L300",
+     "verlustLernen": 1.0294,
+     "verlustPruefen": 0.9864,
+     "pruefsumme": "1dcd0d81"
+    },
+    {
+     "lernstand": "L325",
+     "verlustLernen": 1.0294,
+     "verlustPruefen": 0.9864,
+     "pruefsumme": "1d196930"
+    },
+    {
+     "lernstand": "L350",
+     "verlustLernen": 1.0294,
+     "verlustPruefen": 0.9864,
+     "pruefsumme": "fe94647c"
+    },
+    {
+     "lernstand": "L375",
+     "verlustLernen": 1.0294,
+     "verlustPruefen": 0.9864,
+     "pruefsumme": "cd2c62d2"
+    },
+    {
      "lernstand": "L400",
      "verlustLernen": 1.0294,
-     "verlustPruefen": 0.9863,
+     "verlustPruefen": 0.9864,
      "pruefsumme": "01af6d8f"
     }
    ],
@@ -1516,11 +1606,11 @@
      "mitte",
      "pi"
     ],
-    "verlustPruefenLinear": 1.0211,
+    "verlustPruefenLinear": 1.0212,
     "verlustPruefenNichtlinear": 1.0221,
-    "vorsprung": -0.00092,
+    "vorsprung": -0.00097,
     "standardfehler": 0.00077,
-    "z": -1.2,
+    "z": -1.27,
     "besteHuerde": false,
     "runde": 0,
     "spiele": 5677,
@@ -1569,8 +1659,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": 0.00008,
-       "z": 0.11
+       "vorsprung": 0.0001,
+       "z": 0.13
       },
       {
        "ab": "2024-08-01",
@@ -1587,9 +1677,9 @@
        "z": 0
       }
      ],
-     "vorsprung": 0,
+     "vorsprung": 0.00001,
      "standardfehler": 0.00036,
-     "z": 0,
+     "z": 0.02,
      "stabil": false,
      "besteHuerde": false
     },
@@ -1604,8 +1694,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": -0.00067,
-       "z": -1.66
+       "vorsprung": -0.00068,
+       "z": -1.69
       },
       {
        "ab": "2024-08-01",
@@ -1624,7 +1714,7 @@
      ],
      "vorsprung": -0.00031,
      "standardfehler": 0.00018,
-     "z": -1.68,
+     "z": -1.69,
      "stabil": false,
      "besteHuerde": false
     },
@@ -1639,8 +1729,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": 0.00013,
-       "z": 0.8
+       "vorsprung": 0.00012,
+       "z": 0.78
       },
       {
        "ab": "2024-08-01",
@@ -1659,7 +1749,7 @@
      ],
      "vorsprung": 0.00001,
      "standardfehler": 0.00006,
-     "z": 0.1,
+     "z": 0.09,
      "stabil": false,
      "besteHuerde": false
     },
@@ -1674,8 +1764,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": -0.00006,
-       "z": -0.3
+       "vorsprung": -0.00005,
+       "z": -0.27
       },
       {
        "ab": "2024-08-01",
@@ -1694,7 +1784,7 @@
      ],
      "vorsprung": 0.00004,
      "standardfehler": 0.00011,
-     "z": 0.39,
+     "z": 0.41,
      "stabil": false,
      "besteHuerde": false
     },
@@ -1709,8 +1799,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": 0.00212,
-       "z": 2.26
+       "vorsprung": 0.00215,
+       "z": 2.3
       },
       {
        "ab": "2024-08-01",
@@ -1724,12 +1814,12 @@
        "bis": "2024-08-01",
        "spiele": 2168,
        "vorsprung": 0.00545,
-       "z": 4.35
+       "z": 4.36
       }
      ],
-     "vorsprung": 0.00299,
+     "vorsprung": 0.00301,
      "standardfehler": 0.00059,
-     "z": 5.11,
+     "z": 5.13,
      "stabil": true,
      "besteHuerde": true
     },
@@ -1744,8 +1834,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": -0.00076,
-       "z": -1.21
+       "vorsprung": -0.00078,
+       "z": -1.24
       },
       {
        "ab": "2024-08-01",
@@ -1758,8 +1848,8 @@
        "ab": "2023-08-01",
        "bis": "2024-08-01",
        "spiele": 2168,
-       "vorsprung": 0.00277,
-       "z": 2.86
+       "vorsprung": 0.00278,
+       "z": 2.87
       }
      ],
      "vorsprung": 0.00068,
@@ -1779,8 +1869,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": -0.00038,
-       "z": -1.21
+       "vorsprung": -0.00035,
+       "z": -1.13
       },
       {
        "ab": "2024-08-01",
@@ -1797,9 +1887,9 @@
        "z": 0
       }
      ],
-     "vorsprung": 0.00004,
+     "vorsprung": 0.00005,
      "standardfehler": 0.00017,
-     "z": 0.24,
+     "z": 0.29,
      "stabil": false,
      "besteHuerde": false
     },
@@ -1814,8 +1904,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": -0.00185,
-       "z": -2.78
+       "vorsprung": -0.00189,
+       "z": -2.84
       },
       {
        "ab": "2024-08-01",
@@ -1832,9 +1922,9 @@
        "z": 1.88
       }
      ],
-     "vorsprung": -0.00004,
+     "vorsprung": -0.00005,
      "standardfehler": 0.00041,
-     "z": -0.1,
+     "z": -0.13,
      "stabil": false,
      "besteHuerde": false
     },
@@ -1849,8 +1939,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": -0.00003,
-       "z": -0.04
+       "vorsprung": -0.00001,
+       "z": -0.01
       },
       {
        "ab": "2024-08-01",
@@ -1864,12 +1954,12 @@
        "bis": "2024-08-01",
        "spiele": 2168,
        "vorsprung": 0.00312,
-       "z": 4.99
+       "z": 5
       }
      ],
-     "vorsprung": 0.00082,
+     "vorsprung": 0.00083,
      "standardfehler": 0.00039,
-     "z": 2.12,
+     "z": 2.14,
      "stabil": false,
      "besteHuerde": false
     },
@@ -1884,14 +1974,14 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": -0.00037,
-       "z": -0.65
+       "vorsprung": -0.00034,
+       "z": -0.6
       },
       {
        "ab": "2024-08-01",
        "bis": "2025-08-01",
        "spiele": 2210,
-       "vorsprung": 0.0006,
+       "vorsprung": 0.00059,
        "z": 1.19
       },
       {
@@ -1902,9 +1992,9 @@
        "z": 3.82
       }
      ],
-     "vorsprung": 0.00108,
+     "vorsprung": 0.00109,
      "standardfehler": 0.00036,
-     "z": 3,
+     "z": 3.03,
      "stabil": false,
      "besteHuerde": false
     },
@@ -1919,8 +2009,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": -0.00093,
-       "z": -1.94
+       "vorsprung": -0.00097,
+       "z": -2.04
       },
       {
        "ab": "2024-08-01",
@@ -1937,9 +2027,9 @@
        "z": 1.96
       }
      ],
-     "vorsprung": 0.00011,
+     "vorsprung": 0.0001,
      "standardfehler": 0.00031,
-     "z": 0.36,
+     "z": 0.32,
      "stabil": false,
      "besteHuerde": false
     },
@@ -1954,8 +2044,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": -0.00169,
-       "z": -2.47
+       "vorsprung": -0.00173,
+       "z": -2.5
       },
       {
        "ab": "2024-08-01",
@@ -1972,9 +2062,9 @@
        "z": 0
       }
      ],
-     "vorsprung": -0.00026,
+     "vorsprung": -0.00027,
      "standardfehler": 0.00037,
-     "z": -0.71,
+     "z": -0.74,
      "stabil": false,
      "besteHuerde": false
     },
@@ -1989,8 +2079,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": -0.00045,
-       "z": -0.59
+       "vorsprung": -0.00049,
+       "z": -0.64
       },
       {
        "ab": "2024-08-01",
@@ -2003,13 +2093,13 @@
        "ab": "2023-08-01",
        "bis": "2024-08-01",
        "spiele": 2168,
-       "vorsprung": 0.00562,
-       "z": 4.16
+       "vorsprung": 0.00563,
+       "z": 4.17
       }
      ],
-     "vorsprung": 0.00126,
+     "vorsprung": 0.00125,
      "standardfehler": 0.00061,
-     "z": 2.08,
+     "z": 2.06,
      "stabil": false,
      "besteHuerde": false
     },
@@ -2024,8 +2114,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": 0.00005,
-       "z": 0.25
+       "vorsprung": 0.00004,
+       "z": 0.19
       },
       {
        "ab": "2024-08-01",
@@ -2039,12 +2129,12 @@
        "bis": "2024-08-01",
        "spiele": 2168,
        "vorsprung": 0.00231,
-       "z": 4.17
+       "z": 4.16
       }
      ],
      "vorsprung": 0.00071,
      "standardfehler": 0.00021,
-     "z": 3.42,
+     "z": 3.4,
      "stabil": false,
      "besteHuerde": false
     },
@@ -2059,8 +2149,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": -0.00037,
-       "z": -0.68
+       "vorsprung": -0.00039,
+       "z": -0.71
       },
       {
        "ab": "2024-08-01",
@@ -2077,9 +2167,9 @@
        "z": 1.29
       }
      ],
-     "vorsprung": 0.00019,
+     "vorsprung": 0.00018,
      "standardfehler": 0.00043,
-     "z": 0.44,
+     "z": 0.43,
      "stabil": false,
      "besteHuerde": false
     },
@@ -2094,8 +2184,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": 0.00052,
-       "z": 0.75
+       "vorsprung": 0.00051,
+       "z": 0.74
       },
       {
        "ab": "2024-08-01",
@@ -2112,7 +2202,7 @@
        "z": 1.91
       }
      ],
-     "vorsprung": 0.00079,
+     "vorsprung": 0.00078,
      "standardfehler": 0.00046,
      "z": 1.72,
      "stabil": true,
@@ -2129,8 +2219,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": -0.00133,
-       "z": -1.32
+       "vorsprung": -0.00135,
+       "z": -1.34
       },
       {
        "ab": "2024-08-01",
@@ -2149,7 +2239,7 @@
      ],
      "vorsprung": -0.00043,
      "standardfehler": 0.00032,
-     "z": -1.32,
+     "z": -1.34,
      "stabil": false,
      "besteHuerde": false
     },
@@ -2164,15 +2254,15 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": -0.00013,
-       "z": -0.21
+       "vorsprung": -0.00015,
+       "z": -0.23
       },
       {
        "ab": "2024-08-01",
        "bis": "2025-08-01",
        "spiele": 2210,
        "vorsprung": 0.00008,
-       "z": 0.14
+       "z": 0.15
       },
       {
        "ab": "2023-08-01",
@@ -2182,9 +2272,9 @@
        "z": 0
       }
      ],
-     "vorsprung": -0.00001,
+     "vorsprung": -0.00002,
      "standardfehler": 0.00028,
-     "z": -0.05,
+     "z": -0.06,
      "stabil": false,
      "besteHuerde": false
     },
@@ -2199,8 +2289,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": 0.00035,
-       "z": 0.76
+       "vorsprung": 0.00037,
+       "z": 0.81
       },
       {
        "ab": "2024-08-01",
@@ -2217,9 +2307,9 @@
        "z": 0
       }
      ],
-     "vorsprung": 0.00033,
+     "vorsprung": 0.00034,
      "standardfehler": 0.00022,
-     "z": 1.51,
+     "z": 1.55,
      "stabil": false,
      "besteHuerde": false
     },
@@ -2234,27 +2324,27 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": 0.00459,
+       "vorsprung": 0.0046,
        "z": 2.01
       },
       {
        "ab": "2024-08-01",
        "bis": "2025-08-01",
        "spiele": 2210,
-       "vorsprung": 0.00845,
-       "z": 3.42
+       "vorsprung": 0.00844,
+       "z": 3.41
       },
       {
        "ab": "2023-08-01",
        "bis": "2024-08-01",
        "spiele": 2168,
        "vorsprung": 0.0115,
-       "z": 5.16
+       "z": 5.17
       }
      ],
-     "vorsprung": 0.00824,
+     "vorsprung": 0.00825,
      "standardfehler": 0.00135,
-     "z": 6.1,
+     "z": 6.11,
      "stabil": true,
      "besteHuerde": true
     },
@@ -2285,8 +2375,8 @@
        "ab": "2023-08-01",
        "bis": "2024-08-01",
        "spiele": 2168,
-       "vorsprung": 0.00148,
-       "z": 1.51
+       "vorsprung": 0.00149,
+       "z": 1.52
       }
      ],
      "vorsprung": 0.00061,
@@ -2308,8 +2398,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": 0.00112,
-       "z": 2.72
+       "vorsprung": 0.00111,
+       "z": 2.68
       },
       {
        "ab": "2024-08-01",
@@ -2322,13 +2412,13 @@
        "ab": "2023-08-01",
        "bis": "2024-08-01",
        "spiele": 2168,
-       "vorsprung": 0.00114,
-       "z": 1.38
+       "vorsprung": 0.00115,
+       "z": 1.39
       }
      ],
      "vorsprung": 0.00078,
      "standardfehler": 0.00031,
-     "z": 2.5,
+     "z": 2.49,
      "stabil": true,
      "besteHuerde": false
     },
@@ -2346,7 +2436,7 @@
        "bis": "2026-08-01",
        "spiele": 2056,
        "vorsprung": -0.00007,
-       "z": -0.55
+       "z": -0.57
       },
       {
        "ab": "2024-08-01",
@@ -2365,7 +2455,7 @@
      ],
      "vorsprung": -0.00001,
      "standardfehler": 0.00008,
-     "z": -0.13,
+     "z": -0.14,
      "stabil": false,
      "besteHuerde": false
     },
@@ -2419,8 +2509,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": 0.00113,
-       "z": 2.6
+       "vorsprung": 0.00112,
+       "z": 2.59
       },
       {
        "ab": "2024-08-01",
@@ -2439,7 +2529,7 @@
      ],
      "vorsprung": -0.0001,
      "standardfehler": 0.00022,
-     "z": -0.45,
+     "z": -0.46,
      "stabil": false,
      "besteHuerde": false
     },
@@ -2456,8 +2546,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": 0.00035,
-       "z": 0.59
+       "vorsprung": -0.00001,
+       "z": -0.02
       },
       {
        "ab": "2024-08-01",
@@ -2470,13 +2560,13 @@
        "ab": "2023-08-01",
        "bis": "2024-08-01",
        "spiele": 2168,
-       "vorsprung": 0.00079,
-       "z": 0.99
+       "vorsprung": 0.0008,
+       "z": 1.01
       }
      ],
-     "vorsprung": 0.00036,
+     "vorsprung": 0.00025,
      "standardfehler": 0.00036,
-     "z": 1.02,
+     "z": 0.7,
      "stabil": false,
      "besteHuerde": false
     },
@@ -2493,8 +2583,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": -0.00014,
-       "z": -0.48
+       "vorsprung": -0.00013,
+       "z": -0.45
       },
       {
        "ab": "2024-08-01",
@@ -2507,13 +2597,13 @@
        "ab": "2023-08-01",
        "bis": "2024-08-01",
        "spiele": 2168,
-       "vorsprung": 0.00083,
-       "z": 0.96
+       "vorsprung": 0.00084,
+       "z": 0.97
       }
      ],
-     "vorsprung": 0.00044,
+     "vorsprung": 0.00045,
      "standardfehler": 0.00033,
-     "z": 1.35,
+     "z": 1.37,
      "stabil": false,
      "besteHuerde": false
     },
@@ -2530,8 +2620,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": -0.00126,
-       "z": -1.76
+       "vorsprung": -0.0013,
+       "z": -1.81
       },
       {
        "ab": "2024-08-01",
@@ -2548,9 +2638,9 @@
        "z": -1.86
       }
      ],
-     "vorsprung": -0.00084,
+     "vorsprung": -0.00085,
      "standardfehler": 0.00041,
-     "z": -2.06,
+     "z": -2.09,
      "stabil": false,
      "besteHuerde": false
     },
@@ -2567,8 +2657,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": 0.00076,
-       "z": 1.63
+       "vorsprung": 0.00077,
+       "z": 1.66
       },
       {
        "ab": "2024-08-01",
@@ -2581,13 +2671,13 @@
        "ab": "2023-08-01",
        "bis": "2024-08-01",
        "spiele": 2168,
-       "vorsprung": 0.00135,
-       "z": 1.59
+       "vorsprung": 0.00136,
+       "z": 1.6
       }
      ],
-     "vorsprung": 0.00049,
+     "vorsprung": 0.0005,
      "standardfehler": 0.00034,
-     "z": 1.46,
+     "z": 1.49,
      "stabil": false,
      "besteHuerde": false
     },
@@ -2604,8 +2694,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": 0,
-       "z": 0.01
+       "vorsprung": 0.00001,
+       "z": 0.11
       },
       {
        "ab": "2024-08-01",
@@ -2618,14 +2708,14 @@
        "ab": "2023-08-01",
        "bis": "2024-08-01",
        "spiele": 2168,
-       "vorsprung": 0.00124,
-       "z": 1.5
+       "vorsprung": 0.00125,
+       "z": 1.52
       }
      ],
      "vorsprung": 0.00044,
      "standardfehler": 0.00028,
-     "z": 1.55,
-     "stabil": false,
+     "z": 1.57,
+     "stabil": true,
      "besteHuerde": false
     },
     {
@@ -2641,8 +2731,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": -0.00108,
-       "z": -2.21
+       "vorsprung": -0.00114,
+       "z": -2.33
       },
       {
        "ab": "2024-08-01",
@@ -2656,12 +2746,12 @@
        "bis": "2024-08-01",
        "spiele": 2168,
        "vorsprung": -0.0005,
-       "z": -0.92
+       "z": -0.91
       }
      ],
-     "vorsprung": -0.00051,
+     "vorsprung": -0.00053,
      "standardfehler": 0.00028,
-     "z": -1.81,
+     "z": -1.87,
      "stabil": false,
      "besteHuerde": false
     },
@@ -2678,8 +2768,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": -0.00144,
-       "z": -1.71
+       "vorsprung": -0.00148,
+       "z": -1.74
       },
       {
        "ab": "2024-08-01",
@@ -2696,9 +2786,9 @@
        "z": -1.8
       }
      ],
-     "vorsprung": -0.00087,
-     "standardfehler": 0.00047,
-     "z": -1.83,
+     "vorsprung": -0.00088,
+     "standardfehler": 0.00048,
+     "z": -1.85,
      "stabil": false,
      "besteHuerde": false
     },
@@ -2715,8 +2805,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": 0.00188,
-       "z": 1.83
+       "vorsprung": 0.0018,
+       "z": 1.75
       },
       {
        "ab": "2024-08-01",
@@ -2729,13 +2819,13 @@
        "ab": "2023-08-01",
        "bis": "2024-08-01",
        "spiele": 2168,
-       "vorsprung": 0.00293,
-       "z": 2.5
+       "vorsprung": 0.00294,
+       "z": 2.51
       }
      ],
-     "vorsprung": 0.00108,
+     "vorsprung": 0.00106,
      "standardfehler": 0.0006,
-     "z": 1.8,
+     "z": 1.77,
      "stabil": false,
      "besteHuerde": false
     },
@@ -2752,8 +2842,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": 0.00007,
-       "z": 0.35
+       "vorsprung": 0.00006,
+       "z": 0.31
       },
       {
        "ab": "2024-08-01",
@@ -2772,7 +2862,7 @@
      ],
      "vorsprung": -0.00004,
      "standardfehler": 0.00009,
-     "z": -0.44,
+     "z": -0.47,
      "stabil": false,
      "besteHuerde": false
     },
@@ -2790,7 +2880,7 @@
        "bis": "2026-08-01",
        "spiele": 2056,
        "vorsprung": -0.00013,
-       "z": -0.48
+       "z": -0.49
       },
       {
        "ab": "2024-08-01",
@@ -2827,7 +2917,7 @@
        "bis": "2026-08-01",
        "spiele": 2056,
        "vorsprung": 0,
-       "z": 0
+       "z": -0.01
       },
       {
        "ab": "2024-08-01",
@@ -2841,12 +2931,12 @@
        "bis": "2024-08-01",
        "spiele": 2168,
        "vorsprung": 0.00071,
-       "z": 0.7
+       "z": 0.71
       }
      ],
-     "vorsprung": 0.00006,
+     "vorsprung": 0.00007,
      "standardfehler": 0.00039,
-     "z": 0.16,
+     "z": 0.17,
      "stabil": false,
      "besteHuerde": false
     },
@@ -2900,8 +2990,8 @@
        "ab": "2025-08-01",
        "bis": "2026-08-01",
        "spiele": 2056,
-       "vorsprung": 0.00061,
-       "z": 1.1
+       "vorsprung": 0.00059,
+       "z": 1.07
       },
       {
        "ab": "2024-08-01",
@@ -2914,13 +3004,13 @@
        "ab": "2023-08-01",
        "bis": "2024-08-01",
        "spiele": 2168,
-       "vorsprung": -0.00173,
-       "z": -2.14
+       "vorsprung": -0.00174,
+       "z": -2.15
       }
      ],
      "vorsprung": -0.00026,
      "standardfehler": 0.00034,
-     "z": -0.75,
+     "z": -0.78,
      "stabil": false,
      "besteHuerde": false
     },
@@ -2951,13 +3041,13 @@
        "ab": "2023-08-01",
        "bis": "2024-08-01",
        "spiele": 2168,
-       "vorsprung": -0.00249,
+       "vorsprung": -0.0025,
        "z": -3.25
       }
      ],
      "vorsprung": -0.00039,
      "standardfehler": 0.00037,
-     "z": -1.06,
+     "z": -1.07,
      "stabil": false,
      "besteHuerde": false
     }
@@ -2979,10 +3069,10 @@
     "grund": "Wahl unveraendert"
    },
    "pruefen": {
-    "altesModellK6": 0.9802,
-    "nurBasisKalibriert": 0.9812,
-    "ende": 0.9766,
-    "vorsprungGegenK6": 0.00356,
+    "altesModellK6": 0.9804,
+    "nurBasisKalibriert": 0.9813,
+    "ende": 0.9767,
+    "vorsprungGegenK6": 0.00365,
     "standardfehler": 0.00242,
     "spiele": 2056,
     "spieltage": 766
@@ -2990,7 +3080,7 @@
    "lernstand": {
     "name": "L29",
     "runde": 29,
-    "pruefsumme": "3fa2fb4b",
+    "pruefsumme": "137f0278",
     "gruppen": [
      "aufst"
     ],
@@ -3022,27 +3112,27 @@
     },
     "gewichte": [
      [
-      0.81387,
-      0.0194,
-      0.12231,
-      0.12034,
-      0.10365,
+      0.81381,
+      0.01946,
+      0.12232,
+      0.12035,
+      0.10366,
       -0.05984
      ],
      [
-      0.01665,
-      0.93189,
-      0.01296,
+      0.01667,
+      0.93183,
+      0.01299,
       0.00444,
-      0.0034,
+      0.00341,
       -0.0134
      ],
      [
-      0.16948,
+      0.16952,
       0.04871,
-      0.86473,
-      -0.12478,
-      -0.10705,
+      0.86469,
+      -0.12479,
+      -0.10707,
       0.07324
      ]
     ]
@@ -3055,10 +3145,40 @@
      "pruefsumme": "ae572dbc"
     },
     {
+     "lernstand": "L25",
+     "verlustLernen": 0.9801,
+     "verlustPruefen": 0.9834,
+     "pruefsumme": "5385f579"
+    },
+    {
+     "lernstand": "L50",
+     "verlustLernen": 0.9798,
+     "verlustPruefen": 0.9837,
+     "pruefsumme": "e392ba0f"
+    },
+    {
+     "lernstand": "L75",
+     "verlustLernen": 0.9797,
+     "verlustPruefen": 0.9834,
+     "pruefsumme": "2fbced84"
+    },
+    {
+     "lernstand": "L100",
+     "verlustLernen": 0.9796,
+     "verlustPruefen": 0.9835,
+     "pruefsumme": "19e4776b"
+    },
+    {
+     "lernstand": "L125",
+     "verlustLernen": 0.9796,
+     "verlustPruefen": 0.9834,
+     "pruefsumme": "f2eceaef"
+    },
+    {
      "lernstand": "L129",
      "verlustLernen": 0.9796,
      "verlustPruefen": 0.9834,
-     "pruefsumme": "5667c8a9"
+     "pruefsumme": "eca5429c"
     }
    ],
    "nichtlinear": {
@@ -3085,11 +3205,11 @@
      "pi",
      "aufst"
     ],
-    "verlustPruefenLinear": 0.9766,
-    "verlustPruefenNichtlinear": 0.9802,
-    "vorsprung": -0.00356,
+    "verlustPruefenLinear": 0.9767,
+    "verlustPruefenNichtlinear": 0.9804,
+    "vorsprung": -0.00365,
     "standardfehler": 0.00242,
-    "z": -1.47,
+    "z": -1.51,
     "besteHuerde": false,
     "runde": 0,
     "spiele": 2056,

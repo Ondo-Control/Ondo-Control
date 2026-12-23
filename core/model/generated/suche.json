@@ -6,14 +6,14 @@
    "schnitt": "Spiel-Luecke: Bzzoiro Sports Data (Aufstellung)",
    "wert": "Bzzoiro Sports Data (Aufstellung)",
    "klasse": "alle",
-   "spiele": 20,
+   "spiele": 5,
    "suchwoerter": [
     "football",
     "bzzoiro",
     "sports",
     "data"
    ],
-   "gewicht": 1.5,
+   "gewicht": 1.714,
    "platz": "Gewicht"
   },
   {
@@ -28,7 +28,7 @@
     "aufrufe",
     "data"
    ],
-   "gewicht": 1.5,
+   "gewicht": 1.714,
    "platz": "Gewicht"
   },
   {
@@ -42,7 +42,7 @@
     "results",
     "data"
    ],
-   "gewicht": 1.5,
+   "gewicht": 1.714,
    "platz": "Gewicht"
   },
   {
@@ -52,12 +52,12 @@
    "klasse": "alle",
    "spiele": 0,
    "suchwoerter": null,
-   "gewicht": 1.333,
+   "gewicht": 1.5,
    "platz": "Gewicht"
   }
  ],
- "hinweise": 55,
- "brauchbar": 33,
+ "hinweise": 56,
+ "brauchbar": 34,
  "abgelehnt": 2,
  "fehler": [],
  "kandidaten": [
@@ -255,8 +255,8 @@
   },
   {
    "spur": "spiel-luecke",
-   "name": "Number of scholarly articles by country",
-   "quelle": "https://zenodo.org/records/4051056",
+   "name": "French indirectly named entities",
+   "quelle": "https://zenodo.org/records/5158253",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -267,8 +267,8 @@
   },
   {
    "spur": "spiel-luecke",
-   "name": "French indirectly named entities",
-   "quelle": "https://zenodo.org/records/5158253",
+   "name": "Number of scholarly articles by country",
+   "quelle": "https://zenodo.org/records/4051056",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -291,8 +291,32 @@
   },
   {
    "spur": "spiel-luecke",
+   "name": "ddevetak/football-results-dataset",
+   "quelle": "https://github.com/ddevetak/football-results-dataset",
+   "lizenz": "CC-BY-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "github"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "spur": "spiel-luecke",
    "name": "EFFECTIVE METHODS OF DEVELOPING PHYSICAL FITNESS IN THE PROCESS OF FOOTBALL TRAINING",
    "quelle": "https://zenodo.org/records/19441890",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "spur": "spiel-luecke",
+   "name": "Estadísticas fútbol",
+   "quelle": "https://zenodo.org/records/7604034",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -306,18 +330,6 @@
    "name": "Towards a Comprehensive Ontology and Dataset for Football Players",
    "quelle": "https://zenodo.org/records/11202585",
    "lizenz": "cc-zero",
-   "lizenzSeite": "auf der Seite bestaetigt",
-   "genanntVon": [
-    "zenodo"
-   ],
-   "mehrfach": false,
-   "felder": []
-  },
-  {
-   "spur": "spiel-luecke",
-   "name": "Estadísticas fútbol",
-   "quelle": "https://zenodo.org/records/7604034",
-   "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
     "zenodo"
@@ -501,30 +513,30 @@
   }
  ],
  "hinweis": "Alles hier ist ein Hinweis, kein Beleg. Ein Datensatz wird erst Merkmal, wenn seine Lizenz auf der Seite steht, er ins Repo aufgenommen ist und das Merkmal die Zeit- und Huerdenpruefung besteht.",
- "text": "Ich habe 4 Suchauftraege gestellt (Spuren: spiel-luecke, gesamt) und 55 Hinweise gefunden, davon 33 mit passender Lizenz. Kandidaten: O'ZBEKISTON SPORT ILMIDA RAQAMLI TEXNOLOGIYALARNI RIVOJLANTIRISH ISTIQBOLLARI; INDIVIDUAL SELECTION OF THE POSITION OF A YOUNG FOOTBALL PLAYER BASED ON A SYSTEMIC ASSESSMENT OF MORPHOMETRY, PSYCHOTYPE AND FUNCTIONAL -METABOLIC INDICATORS; COMPARATIVE ANALYSIS OF THE ANTHROPOMETRIC PROFILE OF ADOLESCENT ATHLETES. Aufnahme und Pruefung als Merkmal sind der naechste Schritt.",
+ "text": "Ich habe 4 Suchauftraege gestellt (Spuren: spiel-luecke, gesamt) und 56 Hinweise gefunden, davon 34 mit passender Lizenz. Kandidaten: O'ZBEKISTON SPORT ILMIDA RAQAMLI TEXNOLOGIYALARNI RIVOJLANTIRISH ISTIQBOLLARI; INDIVIDUAL SELECTION OF THE POSITION OF A YOUNG FOOTBALL PLAYER BASED ON A SYSTEMIC ASSESSMENT OF MORPHOMETRY, PSYCHOTYPE AND FUNCTIONAL -METABOLIC INDICATORS; COMPARATIVE ANALYSIS OF THE ANTHROPOMETRIC PROFILE OF ADOLESCENT ATHLETES. Aufnahme und Pruefung als Merkmal sind der naechste Schritt.",
  "gewichte": {
-  "spiel-luecke": 1.714,
-  "gesamt": 1.5
+  "spiel-luecke": 1.8,
+  "gesamt": 1.6
  },
  "auswahl": [
   {
    "spur": "spiel-luecke",
-   "gewicht": 1.5,
+   "gewicht": 1.714,
    "platz": "Gewicht"
   },
   {
    "spur": "spiel-luecke",
-   "gewicht": 1.5,
+   "gewicht": 1.714,
    "platz": "Gewicht"
   },
   {
    "spur": "spiel-luecke",
-   "gewicht": 1.5,
+   "gewicht": 1.714,
    "platz": "Gewicht"
   },
   {
    "spur": "gesamt",
-   "gewicht": 1.333,
+   "gewicht": 1.5,
    "platz": "Gewicht"
   }
  ]

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "stand": "2026-12-22",
+ "stand": "2026-12-23",
  "ok": true,
  "pruefungen": [
   {
@@ -83,21 +83,21 @@
   },
   {
    "gruppe": "wirkung",
-   "frage": "Tipps stammen aus dem Produktionsmodell (nachgerechnet an 46 Spielen, groesste Abweichung 0.0007)",
+   "frage": "Tipps stammen aus dem Produktionsmodell (nachgerechnet an 53 Spielen, groesste Abweichung 0.0006)",
    "ok": true,
    "beleg": "Toleranz 0,012 wegen gerundeter Merkmale in prognose.json"
   },
   {
    "gruppe": "wirkung",
-   "frage": "Merkmalsgewinn und Tippwirkung passen zusammen (mittlere Aenderung gegen das alte Modell 0.0157)",
+   "frage": "Merkmalsgewinn und Tippwirkung passen zusammen (mittlere Aenderung gegen das alte Modell 0.0160)",
    "ok": true,
    "beleg": "Gewinn gemeldet"
   },
   {
    "gruppe": "statistik",
-   "frage": "Pruefbuch: verbraucht 4.615 % von 5 %",
+   "frage": "Pruefbuch: verbraucht 4.706 % von 5 %",
    "ok": true,
-   "beleg": "12 Versuche"
+   "beleg": "16 Versuche"
   },
   {
    "gruppe": "statistik",
@@ -121,25 +121,25 @@
    "gruppe": "statistik",
    "frage": "Pruefbuch: kein Versuch hat mehr Tests ausgefuehrt als angemeldet",
    "ok": true,
-   "beleg": "2: 82/192, 4: 2/2, 5: 2/2, 6: 25/26, 7: 2/2, 8: 2/2, 9: 2/2, 10: 1/1, 11: 78/192, 12: 3/3"
+   "beleg": "2: 82/192, 4: 2/2, 5: 2/2, 6: 25/26, 7: 2/2, 8: 2/2, 9: 2/2, 10: 1/1, 11: 78/192, 12: 3/3, 13: 78/192, 14: 2/2, 15: 25/26, 16: 3/3"
   },
   {
    "gruppe": "wirkung",
    "frage": "Prognose tippt mit dem aktiven Verfahren (core)",
    "ok": true,
-   "beleg": "46 Spiele mit Alternativen"
+   "beleg": "53 Spiele mit Alternativen"
   },
   {
    "gruppe": "statistik",
    "frage": "Geltende Merkmalswahl stuetzt sich auf einen gueltigen (vorab geplanten) Versuch",
    "ok": true,
-   "beleg": "Versuch 11"
+   "beleg": "Versuch 13"
   },
   {
    "gruppe": "statistik",
-   "frage": "Merkmalswahl steht als Versuch 11 im Pruefbuch mit gleicher Huerde",
+   "frage": "Merkmalswahl steht als Versuch 13 im Pruefbuch mit gleicher Huerde",
    "ok": true,
-   "beleg": "Huerde 4.61"
+   "beleg": "Huerde 4.68"
   },
   {
    "gruppe": "statistik",
@@ -157,7 +157,7 @@
    "gruppe": "statistik",
    "frage": "Grundmodell: Wahl steht im Pruefbuch (auswahlen)",
    "ok": true,
-   "beleg": "grundmodell|1115901e"
+   "beleg": "grundmodell|02fe6128"
   },
   {
    "gruppe": "statistik",

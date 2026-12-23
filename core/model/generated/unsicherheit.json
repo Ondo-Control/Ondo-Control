@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "ziel": 0.9,
- "bewertet": 402,
- "kalibriert": 201,
- "getestet": 201,
+ "bewertet": 404,
+ "kalibriert": 202,
+ "getestet": 202,
  "schwelle": 0.797,
- "abdeckung": 0.915,
- "mittlereMenge": 2.45,
+ "abdeckung": 0.916,
+ "mittlereMenge": 2.44,
  "warnung": false,
  "status": "ok",
- "text": "Meine Ergebnismenge soll das Ergebnis zu 90 % enthalten. An 201 Spielen, die ich vorher nicht gesehen hatte, enthielt sie es in 91,5 % der Faelle, im Mittel mit 2,45 von 3 Ausgaengen. Datenbasis ist klein (402 bewertete Tipps)."
+ "text": "Meine Ergebnismenge soll das Ergebnis zu 90 % enthalten. An 202 Spielen, die ich vorher nicht gesehen hatte, enthielt sie es in 91,6 % der Faelle, im Mittel mit 2,44 von 3 Ausgaengen. Datenbasis ist klein (404 bewertete Tipps)."
 }

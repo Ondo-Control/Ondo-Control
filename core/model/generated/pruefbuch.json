@@ -956,10 +956,148 @@
     "testsTatsaechlich": 3
    },
    "wiederholt": 0
+  },
+  {
+   "nr": 13,
+   "kennung": "merkmalswahl|64897-24e3d94d|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "art": "merkmalswahl",
+   "am": "2026-12-22",
+   "n": 64897,
+   "letzte": "2026-05-24",
+   "summe": "24e3d94d",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "tests": 192,
+   "alpha": 0.0002747252747252747,
+   "alphaJeTest": 0.0000014308608058608059,
+   "huerde": 4.68,
+   "ergebnis": {
+    "bestanden": [
+     "alle:staerke z 5.4",
+     "mitAufstellung:staerke z 5.13",
+     "mitAufstellung:aufst z 6.11"
+    ],
+    "testsTatsaechlich": 78,
+    "testsAusgelassen": 0,
+    "fpGruppen": {
+     "spiele": "032dff72",
+     "basis": "0054aac5",
+     "form": "fcd05c95",
+     "ort": "b571e39f",
+     "ruhe": "6feaab9e",
+     "saison": "c86a0e65",
+     "staerke": "2c72125d",
+     "tempo": "6aeea592",
+     "serie": "33212ca7",
+     "last": "71ef226f",
+     "angriff": "7f082332",
+     "duell": "aaca0c75",
+     "kalender": "e3c23b1b",
+     "termin": "1ba4c9e4",
+     "motiv": "3cb9516e",
+     "reise": "fb8d3c6f",
+     "pokal": "b584b657",
+     "trainer": "2e6e7d3b",
+     "nachrichten": "344289c1",
+     "mitte": "2f1d3084",
+     "pi": "3e9c10fe",
+     "aufst": "82baa286"
+    },
+    "geaendertSeit": {
+     "versuch": 11,
+     "gruppen": [
+      "spiele",
+      "basis",
+      "form",
+      "ort",
+      "ruhe",
+      "saison",
+      "staerke",
+      "tempo",
+      "serie",
+      "last",
+      "angriff",
+      "duell",
+      "kalender",
+      "termin",
+      "motiv",
+      "reise",
+      "pokal",
+      "trainer",
+      "nachrichten",
+      "mitte",
+      "pi",
+      "aufst"
+     ]
+    }
+   },
+   "wiederholt": 0
+  },
+  {
+   "nr": 14,
+   "kennung": "aufnahme:wikipedia|38996-c5ad6e46|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "art": "aufnahme:wikipedia",
+   "am": "2026-12-23",
+   "n": 38996,
+   "letzte": "2026-05-24",
+   "summe": "c5ad6e46",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "tests": 2,
+   "alpha": 0.0002380952380952381,
+   "alphaJeTest": 0.00011904761904761905,
+   "huerde": 3.67,
+   "ergebnis": {
+    "bestanden": [],
+    "testsTatsaechlich": 2
+   },
+   "wiederholt": 0
+  },
+  {
+   "nr": 15,
+   "kennung": "fehlerlogik|5677-b3c43619|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "art": "fehlerlogik",
+   "am": "2026-12-22",
+   "n": 5677,
+   "letzte": "2026-05-24",
+   "summe": "b3c43619",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "tests": 26,
+   "alpha": 0.00020833333333333335,
+   "alphaJeTest": 0.000008012820512820513,
+   "huerde": 4.31,
+   "ergebnis": {
+    "korrekturGilt": false,
+    "lehrenGilt": [],
+    "testsTatsaechlich": 25
+   },
+   "wiederholt": 0
+  },
+  {
+   "nr": 16,
+   "kennung": "hypothesen|64897-5a29972e-b1e9a945|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "art": "hypothesen",
+   "am": "2026-12-23",
+   "n": 64897,
+   "letzte": "2026-05-24",
+   "summe": "5a29972e-b1e9a945",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "tests": 3,
+   "alpha": 0.0001838235294117647,
+   "alphaJeTest": 0.00006127450980392157,
+   "huerde": 3.84,
+   "ergebnis": {
+    "hypothesen": [
+     "dTrNeu|dTrNeu Stufe 2/2 (hoechste)|Remis",
+     "dPo7|dPo7 Stufe 2/2 (hoechste)|Remis",
+     "dNaSpitze|dNaSpitze Stufe 2/2 (hoechste)|Remis"
+    ],
+    "bestanden": [],
+    "testsTatsaechlich": 3
+   },
+   "wiederholt": 0
   }
  ],
  "hinweis": "Anfangsstand 18.12.2026, nachgetragen aus der Git-Geschichte (jede gespeicherte Fassung der Ergebnisdateien = ein Stand mit seinen Tests; ein Lauf mit gleichem Ergebnis ist eine Wiederholung). Versuch 1 fasst alle 825 Einzeltests vom 14.11. bis 17.12. zusammen, Versuch 2 ist die Merkmalswahl vom 18.12. (192 Ideen), Versuch 3 die 28 uebrigen Tests des Tageslaufs vom 18.12. Je Versuch steht in \"aufschluesselung\", welcher Lauf wie viele Tests hatte und welche damals angenommene Entscheidung unter dem Pruefbuch gilt. Drei Positionen, weil das Budget je Versuch vergeben wird, nicht je Einzeltest: die Einzeltests teilen sich den Anteil ihres Versuchs. Gueltigkeit: siehe Feld \"gueltigkeit\" je Versuch. Nachgetragene Versuche verbrauchen Budget, werden aber nicht als gueltige Tests gezaehlt.",
- "verbraucht": 0.0461538,
+ "verbraucht": 0.0470588,
  "nichtGezaehlt": {
   "fehleranalyseDiagnose": 5193,
   "grund": "Die Fehleranalyse (luecken.json) prueft Lage-Zellen nur als Suche nach Auffaelligkeiten; aus ihr folgt keine Entscheidung ueber Tipps. Was daraus entsteht (Hypothesen), wird als eigener Test gezaehlt. Wuerde man die 5193 Diagnose-Tests in Versuch 1 mitzaehlen, laege dessen Huerde bei 4.46; alle heute geltenden Entscheidungen (kleinstes z 4,79) laegen weiter darueber.",
@@ -1046,6 +1184,26 @@
    "stichtag": "2026-08-01",
    "fingerabdruck": "grundmodell|1115901e",
    "zuletzt": "2026-12-21"
+  },
+  {
+   "am": "2026-12-22",
+   "art": "grundmodell",
+   "kandidaten": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6",
+    "K7",
+    "K8"
+   ],
+   "gewaehlt": "K2",
+   "spiele": 5677,
+   "letzte": "2026-05-24",
+   "versiegeltBenutzt": false,
+   "stichtag": "2026-08-01",
+   "fingerabdruck": "grundmodell|02fe6128"
   }
  ],
  "budget": {

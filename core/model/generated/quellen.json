@@ -175,8 +175,8 @@
   "public domain"
  ],
  "suche": {
-  "hinweise": 55,
-  "brauchbar": 33,
+  "hinweise": 56,
+  "brauchbar": 34,
   "kandidaten": [
    {
     "name": "O'ZBEKISTON SPORT ILMIDA RAQAMLI TEXNOLOGIYALARNI RIVOJLANTIRISH ISTIQBOLLARI",
@@ -275,14 +275,14 @@
     "lizenzSeite": "auf der Seite bestaetigt"
    },
    {
-    "name": "Number of scholarly articles by country",
-    "quelle": "https://zenodo.org/records/4051056",
+    "name": "French indirectly named entities",
+    "quelle": "https://zenodo.org/records/5158253",
     "lizenz": "cc-by-4.0",
     "lizenzSeite": "auf der Seite bestaetigt"
    },
    {
-    "name": "French indirectly named entities",
-    "quelle": "https://zenodo.org/records/5158253",
+    "name": "Number of scholarly articles by country",
+    "quelle": "https://zenodo.org/records/4051056",
     "lizenz": "cc-by-4.0",
     "lizenzSeite": "auf der Seite bestaetigt"
    },
@@ -293,8 +293,20 @@
     "lizenzSeite": "auf der Seite bestaetigt"
    },
    {
+    "name": "ddevetak/football-results-dataset",
+    "quelle": "https://github.com/ddevetak/football-results-dataset",
+    "lizenz": "CC-BY-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
     "name": "EFFECTIVE METHODS OF DEVELOPING PHYSICAL FITNESS IN THE PROCESS OF FOOTBALL TRAINING",
     "quelle": "https://zenodo.org/records/19441890",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "Estadísticas fútbol",
+    "quelle": "https://zenodo.org/records/7604034",
     "lizenz": "cc-by-4.0",
     "lizenzSeite": "auf der Seite bestaetigt"
    },
@@ -302,12 +314,6 @@
     "name": "Towards a Comprehensive Ontology and Dataset for Football Players",
     "quelle": "https://zenodo.org/records/11202585",
     "lizenz": "cc-zero",
-    "lizenzSeite": "auf der Seite bestaetigt"
-   },
-   {
-    "name": "Estadísticas fútbol",
-    "quelle": "https://zenodo.org/records/7604034",
-    "lizenz": "cc-by-4.0",
     "lizenzSeite": "auf der Seite bestaetigt"
    },
    {
@@ -379,5 +385,5 @@
   ]
  },
  "aufgenommen": [],
- "text": "Meine 33 Kriterien stuetzen sich auf 22 verschiedene Quellenangaben; 3 haben keine freie erlaubte Quelle, 9 sind noch offen. Die Suche hat 55 Hinweise gefunden (33 mit passender Lizenz); 0 Merkmal(e) aus gefundenen Daten sind aufgenommen. Erlaubt sind nur Lizenzen: cc0, cc by 4 0, odc by, pddl, public domain."
+ "text": "Meine 33 Kriterien stuetzen sich auf 22 verschiedene Quellenangaben; 3 haben keine freie erlaubte Quelle, 9 sind noch offen. Die Suche hat 56 Hinweise gefunden (34 mit passender Lizenz); 0 Merkmal(e) aus gefundenen Daten sind aufgenommen. Erlaubt sind nur Lizenzen: cc0, cc by 4 0, odc by, pddl, public domain."
 }

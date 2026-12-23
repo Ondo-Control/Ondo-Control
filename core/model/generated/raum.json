@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "stand": "2026-12-21",
+ "stand": "2026-12-22",
  "kandidat": "K2",
  "regel": {
   "mindestSpieleRunde": 300,
@@ -10,37 +10,37 @@
  "gepruefteIdeen": 192,
  "lernstand": {
   "name": "L136",
-  "pruefsumme": "8cb1516c",
+  "pruefsumme": "0df37952",
   "giltAb": "2026-12"
  },
  "zusammenfassung": {
   "hinweis": "Markt 1X2, alle Runden nach der Einlaufzeit. Differenz positiv = der erstgenannte ist besser.",
-  "spiele": 64049,
+  "spiele": 64051,
   "lernenHilft": {
    "frage": "Tippt der aktuelle Lernstand besser als der eine Runde aeltere?",
-   "spiele": 64049,
+   "spiele": 64051,
    "differenz": 0.0031,
-   "unten": 0.0024,
+   "unten": 0.0023,
    "oben": 0.0039,
    "urteil": "belegt"
   },
   "gegenGrundquote": {
    "m1x2": {
-    "spiele": 64049,
+    "spiele": 64051,
     "differenz": 0.0489,
-    "unten": 0.0465,
-    "oben": 0.0513,
+    "unten": 0.0463,
+    "oben": 0.0514,
     "urteil": "belegt"
    },
    "tore": {
-    "spiele": 64049,
+    "spiele": 64051,
     "differenz": 0.0017,
     "unten": 0.0001,
     "oben": 0.0033,
     "urteil": "belegt"
    },
    "btts": {
-    "spiele": 64049,
+    "spiele": 64051,
     "differenz": -0.0014,
     "unten": -0.0026,
     "oben": -0.0002,
@@ -49,7 +49,7 @@
   },
   "laufendGegenEingefroren": {
    "frage": "Was bringt Lernen nach jedem einzelnen Spiel gegenueber Lernen je Runde?",
-   "spiele": 64049,
+   "spiele": 64051,
    "differenz": 0.0021,
    "unten": 0.0015,
    "oben": 0.0026,
@@ -1597,56 +1597,56 @@
    "logLoss1x2": {
     "lernstand": 0.9482,
     "voriger": 0.9671,
-    "laufend": 0.9442,
+    "laufend": 0.9444,
     "grundquote": 1.0599
    }
   },
   {
    "nr": 111,
    "lernstand": "L110",
-   "pruefsumme": "82aaeceb",
+   "pruefsumme": "1ec2980f",
    "von": "2023-11",
    "bis": "2023-12",
    "spiele": 672,
    "logLoss1x2": {
-    "lernstand": 1.0014,
+    "lernstand": 1.0017,
     "voriger": 1.0069,
-    "laufend": 0.9968,
+    "laufend": 0.997,
     "grundquote": 1.0637
    }
   },
   {
    "nr": 112,
    "lernstand": "L111",
-   "pruefsumme": "631de74e",
+   "pruefsumme": "171438f9",
    "von": "2024-01",
    "bis": "2024-02",
    "spiele": 634,
    "logLoss1x2": {
-    "lernstand": 0.9961,
-    "voriger": 1.0097,
-    "laufend": 0.9959,
+    "lernstand": 0.9962,
+    "voriger": 1.0101,
+    "laufend": 0.9961,
     "grundquote": 1.0879
    }
   },
   {
    "nr": 113,
    "lernstand": "L112",
-   "pruefsumme": "71cc281d",
+   "pruefsumme": "b35d6726",
    "von": "2024-03",
    "bis": "2024-03",
    "spiele": 345,
    "logLoss1x2": {
-    "lernstand": 0.9695,
-    "voriger": 0.9732,
-    "laufend": 0.9687,
+    "lernstand": 0.9697,
+    "voriger": 0.9734,
+    "laufend": 0.9688,
     "grundquote": 1.0815
    }
   },
   {
    "nr": 114,
    "lernstand": "L113",
-   "pruefsumme": "c426d29d",
+   "pruefsumme": "30effb64",
    "von": "2024-04",
    "bis": "2024-04",
    "spiele": 387,
@@ -1660,21 +1660,21 @@
   {
    "nr": 115,
    "lernstand": "L114",
-   "pruefsumme": "89f3455e",
+   "pruefsumme": "142cd4c0",
    "von": "2024-05",
    "bis": "2024-08",
    "spiele": 723,
    "logLoss1x2": {
     "lernstand": 0.9977,
-    "voriger": 0.9986,
-    "laufend": 0.9927,
+    "voriger": 0.9985,
+    "laufend": 0.9926,
     "grundquote": 1.0753
    }
   },
   {
    "nr": 116,
    "lernstand": "L115",
-   "pruefsumme": "9f48e2e7",
+   "pruefsumme": "1d662465",
    "von": "2024-09",
    "bis": "2024-09",
    "spiele": 512,
@@ -1688,21 +1688,21 @@
   {
    "nr": 117,
    "lernstand": "L116",
-   "pruefsumme": "5daf30a6",
+   "pruefsumme": "005f40c8",
    "von": "2024-10",
    "bis": "2024-10",
    "spiele": 550,
    "logLoss1x2": {
-    "lernstand": 1.0381,
+    "lernstand": 1.038,
     "voriger": 1.0369,
-    "laufend": 1.0306,
+    "laufend": 1.0305,
     "grundquote": 1.0706
    }
   },
   {
    "nr": 118,
    "lernstand": "L117",
-   "pruefsumme": "23d08725",
+   "pruefsumme": "ea840e38",
    "von": "2024-11",
    "bis": "2024-11",
    "spiele": 511,
@@ -1716,7 +1716,7 @@
   {
    "nr": 119,
    "lernstand": "L118",
-   "pruefsumme": "0f49ba88",
+   "pruefsumme": "4e83b9bd",
    "von": "2024-12",
    "bis": "2024-12",
    "spiele": 630,
@@ -1730,7 +1730,7 @@
   {
    "nr": 120,
    "lernstand": "L119",
-   "pruefsumme": "fb3f4d13",
+   "pruefsumme": "19bf9728",
    "von": "2025-01",
    "bis": "2025-01",
    "spiele": 554,
@@ -1744,7 +1744,7 @@
   {
    "nr": 121,
    "lernstand": "L120",
-   "pruefsumme": "046babc2",
+   "pruefsumme": "f6b68303",
    "von": "2025-02",
    "bis": "2025-02",
    "spiele": 600,
@@ -1758,7 +1758,7 @@
   {
    "nr": 122,
    "lernstand": "L121",
-   "pruefsumme": "068dbedb",
+   "pruefsumme": "3aa66b4f",
    "von": "2025-03",
    "bis": "2025-03",
    "spiele": 599,
@@ -1772,7 +1772,7 @@
   {
    "nr": 123,
    "lernstand": "L122",
-   "pruefsumme": "a8d1f071",
+   "pruefsumme": "be1c9094",
    "von": "2025-04",
    "bis": "2025-04",
    "spiele": 645,
@@ -1786,7 +1786,7 @@
   {
    "nr": 124,
    "lernstand": "L123",
-   "pruefsumme": "e2376f28",
+   "pruefsumme": "91e7054a",
    "von": "2025-05",
    "bis": "2025-05",
    "spiele": 410,
@@ -1800,7 +1800,7 @@
   {
    "nr": 125,
    "lernstand": "L124",
-   "pruefsumme": "1d2e31a5",
+   "pruefsumme": "827c0aab",
    "von": "2025-08",
    "bis": "2025-08",
    "spiele": 476,
@@ -1814,7 +1814,7 @@
   {
    "nr": 126,
    "lernstand": "L125",
-   "pruefsumme": "436f105e",
+   "pruefsumme": "70e6fc3f",
    "von": "2025-09",
    "bis": "2025-09",
    "spiele": 468,
@@ -1828,7 +1828,7 @@
   {
    "nr": 127,
    "lernstand": "L126",
-   "pruefsumme": "efc66948",
+   "pruefsumme": "b8d35c32",
    "von": "2025-10",
    "bis": "2025-10",
    "spiele": 480,
@@ -1842,12 +1842,12 @@
   {
    "nr": 128,
    "lernstand": "L127",
-   "pruefsumme": "b430b47e",
+   "pruefsumme": "1d2ce1fe",
    "von": "2025-11",
    "bis": "2025-11",
    "spiele": 445,
    "logLoss1x2": {
-    "lernstand": 0.9851,
+    "lernstand": 0.9852,
     "voriger": 0.9823,
     "laufend": 0.975,
     "grundquote": 1.0448
@@ -1856,7 +1856,7 @@
   {
    "nr": 129,
    "lernstand": "L128",
-   "pruefsumme": "34138ad5",
+   "pruefsumme": "79a79a59",
    "von": "2025-12",
    "bis": "2025-12",
    "spiele": 437,
@@ -1870,7 +1870,7 @@
   {
    "nr": 130,
    "lernstand": "L129",
-   "pruefsumme": "749957ac",
+   "pruefsumme": "37990713",
    "von": "2026-01",
    "bis": "2026-01",
    "spiele": 370,
@@ -1884,7 +1884,7 @@
   {
    "nr": 131,
    "lernstand": "L130",
-   "pruefsumme": "081c70fc",
+   "pruefsumme": "5f817b28",
    "von": "2026-02",
    "bis": "2026-02",
    "spiele": 355,
@@ -1898,7 +1898,7 @@
   {
    "nr": 132,
    "lernstand": "L131",
-   "pruefsumme": "b74fe062",
+   "pruefsumme": "04cb946a",
    "von": "2026-03",
    "bis": "2026-04",
    "spiele": 587,
@@ -1912,35 +1912,35 @@
   {
    "nr": 133,
    "lernstand": "L132",
-   "pruefsumme": "9918cdfb",
+   "pruefsumme": "1b74fbe9",
    "von": "2026-05",
    "bis": "2026-08",
    "spiele": 434,
    "logLoss1x2": {
-    "lernstand": 0.9994,
-    "voriger": 0.9999,
-    "laufend": 1.0008,
-    "grundquote": 1.0609
+    "lernstand": 0.9999,
+    "voriger": 1.0009,
+    "laufend": 1.0017,
+    "grundquote": 1.0631
    }
   },
   {
    "nr": 134,
    "lernstand": "L133",
-   "pruefsumme": "310acfd5",
+   "pruefsumme": "a3871522",
    "von": "2026-09",
    "bis": "2026-09",
    "spiele": 302,
    "logLoss1x2": {
-    "lernstand": 1.0223,
+    "lernstand": 1.0225,
     "voriger": 1.0233,
-    "laufend": 1.021,
+    "laufend": 1.0212,
     "grundquote": 1.0865
    }
   },
   {
    "nr": 135,
    "lernstand": "L134",
-   "pruefsumme": "0ecc5e87",
+   "pruefsumme": "56c1d938",
    "von": "2026-10",
    "bis": "2026-10",
    "spiele": 447,
@@ -1948,35 +1948,35 @@
     "lernstand": 1.0118,
     "voriger": 1.022,
     "laufend": 1.0093,
-    "grundquote": 1.0616
+    "grundquote": 1.0617
    }
   },
   {
    "nr": 136,
    "lernstand": "L135",
-   "pruefsumme": "fd73a1a1",
+   "pruefsumme": "7413f907",
    "von": "2026-11",
    "bis": "2026-11",
    "spiele": 413,
    "logLoss1x2": {
-    "lernstand": 0.9953,
-    "voriger": 1.006,
-    "laufend": 0.9865,
+    "lernstand": 0.9954,
+    "voriger": 1.0061,
+    "laufend": 0.9866,
     "grundquote": 1.0644
    }
   },
   {
    "nr": 137,
    "lernstand": "L136",
-   "pruefsumme": "8cb1516c",
+   "pruefsumme": "0df37952",
    "von": "2026-12",
    "bis": "2026-12",
-   "spiele": 360,
+   "spiele": 362,
    "logLoss1x2": {
-    "lernstand": 1.037,
-    "voriger": 1.0366,
-    "laufend": 1.0342,
-    "grundquote": 1.0721
+    "lernstand": 1.0335,
+    "voriger": 1.0333,
+    "laufend": 1.0305,
+    "grundquote": 1.0707
    },
    "laeuftNoch": true
   }

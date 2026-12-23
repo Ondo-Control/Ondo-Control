@@ -15994,6 +15994,13 @@
    "erwTore": {
     "heim": 1.701,
     "gast": 0.896
+   },
+   "ergebnisDatum": "2026-12-22",
+   "ergebnis": {
+    "tore": "3:2",
+    "ausgang": "Heimsieg",
+    "verlust": 0.5852,
+    "treffer": true
    }
   },
   "pt.1|2026-12-20|clubedeportugalsporting|estorilgdpraia": {
@@ -16062,6 +16069,13 @@
    "erwTore": {
     "heim": 2.963,
     "gast": 0.791
+   },
+   "ergebnisDatum": "2026-12-22",
+   "ergebnis": {
+    "tore": "3:1",
+    "ausgang": "Heimsieg",
+    "verlust": 0.2144,
+    "treffer": true
    }
   },
   "en.1|2026-12-26|astonvilla|leedsunited": {
@@ -16133,7 +16147,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
      0.435,
      0.27,
@@ -16142,19 +16156,19 @@
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.471,
-      0.2556,
-      0.2734
+      0.4711,
+      0.2555,
+      0.2735
      ],
      "F": [
-      0.4721,
-      0.2563,
-      0.2715
+      0.466,
+      0.2588,
+      0.2753
      ],
      "Absd": [
-      0.471,
-      0.2556,
-      0.2734
+      0.4711,
+      0.2555,
+      0.2735
      ],
      "basis": "core"
     },
@@ -16233,7 +16247,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
      0.488,
      0.28,
@@ -16244,22 +16258,22 @@
      "A": [
       0.5112,
       0.2787,
-      0.2101
+      0.21
      ],
      "F": [
-      0.5097,
-      0.282,
-      0.2083
+      0.5066,
+      0.2844,
+      0.209
      ],
      "Absd": [
       0.5112,
       0.2787,
-      0.2101
+      0.21
      ],
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": 2,
+     "dq_bsd_stamm": 1,
      "dq_bsd_fehlt": 0
     }
    }
@@ -16333,27 +16347,27 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
-     0.241,
+     0.24,
      0.272,
      0.487
     ],
     "tipp": "Auswaertssieg",
     "alternativen": {
      "A": [
-      0.2272,
-      0.2816,
+      0.2273,
+      0.2815,
       0.4912
      ],
      "F": [
-      0.2277,
-      0.2802,
-      0.4921
+      0.2276,
+      0.2812,
+      0.4912
      ],
      "Absd": [
-      0.2272,
-      0.2816,
+      0.2273,
+      0.2815,
       0.4912
      ],
      "basis": "core"
@@ -16433,7 +16447,7 @@
    },
    "vertrauen": "mittel",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
      0.258,
      0.269,
@@ -16443,23 +16457,23 @@
     "alternativen": {
      "A": [
       0.2496,
-      0.258,
-      0.4924
+      0.2581,
+      0.4923
      ],
      "F": [
-      0.252,
-      0.2559,
-      0.4921
+      0.251,
+      0.2582,
+      0.4908
      ],
      "Absd": [
       0.2496,
-      0.258,
-      0.4924
+      0.2581,
+      0.4923
      ],
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": -1,
+     "dq_bsd_stamm": 0,
      "dq_bsd_fehlt": 2
     }
    }
@@ -16533,7 +16547,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
      0.179,
      0.214,
@@ -16547,9 +16561,9 @@
       0.6173
      ],
      "F": [
-      0.1681,
-      0.2135,
-      0.6184
+      0.1772,
+      0.2128,
+      0.6099
      ],
      "Absd": [
       0.1654,
@@ -16559,7 +16573,7 @@
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": -1,
+     "dq_bsd_stamm": -3,
      "dq_bsd_fehlt": 1
     }
    }
@@ -16633,7 +16647,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
      0.287,
      0.26,
@@ -16647,9 +16661,9 @@
       0.5187
      ],
      "F": [
-      0.2409,
-      0.2385,
-      0.5206
+      0.2441,
+      0.2401,
+      0.5158
      ],
      "Absd": [
       0.2434,
@@ -16659,7 +16673,7 @@
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": -2,
+     "dq_bsd_stamm": 0,
      "dq_bsd_fehlt": 1
     }
    }
@@ -16733,7 +16747,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
      0.338,
      0.281,
@@ -16743,23 +16757,23 @@
     "alternativen": {
      "A": [
       0.3314,
-      0.2749,
+      0.275,
       0.3936
      ],
      "F": [
-      0.3313,
-      0.2764,
-      0.3923
+      0.3322,
+      0.2751,
+      0.3927
      ],
      "Absd": [
       0.3314,
-      0.2749,
+      0.275,
       0.3936
      ],
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": 1,
+     "dq_bsd_stamm": 0,
      "dq_bsd_fehlt": 0
     }
    }
@@ -16833,7 +16847,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
      0.336,
      0.276,
@@ -16847,9 +16861,9 @@
       0.3761
      ],
      "F": [
-      0.3517,
-      0.2741,
-      0.3742
+      0.3522,
+      0.2763,
+      0.3715
      ],
      "Absd": [
       0.3518,
@@ -16933,7 +16947,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
      0.433,
      0.251,
@@ -16942,24 +16956,24 @@
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.4267,
-      0.2394,
-      0.3339
+      0.4268,
+      0.2393,
+      0.334
      ],
      "F": [
-      0.4242,
-      0.2403,
-      0.3355
+      0.4253,
+      0.2402,
+      0.3345
      ],
      "Absd": [
-      0.4267,
-      0.2394,
-      0.3339
+      0.4268,
+      0.2393,
+      0.334
      ],
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": 1,
+     "dq_bsd_stamm": 3,
      "dq_bsd_fehlt": -1
     }
    }
@@ -17033,7 +17047,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
      0.481,
      0.249,
@@ -17047,9 +17061,9 @@
       0.2788
      ],
      "F": [
-      0.4652,
-      0.2572,
-      0.2776
+      0.46,
+      0.2607,
+      0.2792
      ],
      "Absd": [
       0.4657,
@@ -17059,7 +17073,7 @@
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": 2,
+     "dq_bsd_stamm": 0,
      "dq_bsd_fehlt": 2
     }
    }
@@ -17133,7 +17147,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
      0.25,
      0.266,
@@ -17143,18 +17157,18 @@
     "alternativen": {
      "A": [
       0.2656,
-      0.2614,
-      0.473
+      0.2613,
+      0.4731
      ],
      "F": [
-      0.2679,
-      0.259,
-      0.473
+      0.2661,
+      0.2583,
+      0.4756
      ],
      "Absd": [
       0.2656,
-      0.2614,
-      0.473
+      0.2613,
+      0.4731
      ],
      "basis": "core"
     },
@@ -17233,7 +17247,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
      0.229,
      0.272,
@@ -17243,18 +17257,18 @@
     "alternativen": {
      "A": [
       0.2488,
-      0.2814,
-      0.4698
+      0.2813,
+      0.4699
      ],
      "F": [
-      0.2496,
-      0.2811,
-      0.4692
+      0.2511,
+      0.2782,
+      0.4707
      ],
      "Absd": [
       0.2488,
-      0.2814,
-      0.4698
+      0.2813,
+      0.4699
      ],
      "basis": "core"
     },
@@ -17333,7 +17347,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
      0.544,
      0.268,
@@ -17343,18 +17357,18 @@
     "alternativen": {
      "A": [
       0.5505,
-      0.2677,
-      0.1818
+      0.2678,
+      0.1817
      ],
      "F": [
-      0.5464,
-      0.2689,
-      0.1846
+      0.5453,
+      0.2707,
+      0.184
      ],
      "Absd": [
       0.5505,
-      0.2677,
-      0.1818
+      0.2678,
+      0.1817
      ],
      "basis": "core"
     },
@@ -17433,33 +17447,33 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
      0.399,
      0.29,
-     0.311
+     0.312
     ],
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
       0.3924,
       0.2912,
-      0.3165
+      0.3164
      ],
      "F": [
-      0.3923,
-      0.2934,
-      0.3143
+      0.3948,
+      0.2944,
+      0.3108
      ],
      "Absd": [
       0.3924,
       0.2912,
-      0.3165
+      0.3164
      ],
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": 2,
+     "dq_bsd_stamm": 4,
      "dq_bsd_fehlt": -1
     }
    }
@@ -17533,7 +17547,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
      0.603,
      0.231,
@@ -17542,24 +17556,24 @@
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.5999,
-      0.2241,
+      0.5998,
+      0.2242,
       0.1759
      ],
      "F": [
-      0.5935,
-      0.2275,
-      0.179
+      0.5891,
+      0.2277,
+      0.1831
      ],
      "Absd": [
-      0.5999,
-      0.2241,
+      0.5998,
+      0.2242,
       0.1759
      ],
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": 2,
+     "dq_bsd_stamm": 3,
      "dq_bsd_fehlt": -1
     }
    }
@@ -17633,7 +17647,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
      0.337,
      0.271,
@@ -17647,9 +17661,9 @@
       0.3935
      ],
      "F": [
-      0.3456,
-      0.2589,
-      0.3955
+      0.3462,
+      0.2568,
+      0.3969
      ],
      "Absd": [
       0.3502,
@@ -17733,7 +17747,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
      0.396,
      0.292,
@@ -17747,9 +17761,9 @@
       0.2839
      ],
      "F": [
-      0.4275,
-      0.2878,
-      0.2847
+      0.4282,
+      0.288,
+      0.2839
      ],
      "Absd": [
       0.4301,
@@ -17759,7 +17773,7 @@
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": 1,
+     "dq_bsd_stamm": 0,
      "dq_bsd_fehlt": 0
     }
    }
@@ -17833,7 +17847,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
      0.515,
      0.246,
@@ -17842,24 +17856,24 @@
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.5254,
-      0.2391,
-      0.2355
+      0.5256,
+      0.2392,
+      0.2352
      ],
      "F": [
-      0.5244,
-      0.2394,
-      0.2362
+      0.5228,
+      0.2386,
+      0.2385
      ],
      "Absd": [
-      0.5254,
-      0.2391,
-      0.2355
+      0.5256,
+      0.2392,
+      0.2352
      ],
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": -2,
+     "dq_bsd_stamm": -3,
      "dq_bsd_fehlt": -2
     }
    }
@@ -17933,7 +17947,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
      0.515,
      0.26,
@@ -17947,9 +17961,9 @@
       0.2395
      ],
      "F": [
-      0.4893,
-      0.2697,
-      0.2409
+      0.4889,
+      0.2722,
+      0.2389
      ],
      "Absd": [
       0.4916,
@@ -18033,7 +18047,7 @@
    },
    "vertrauen": "mittel",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
      0.28,
      0.238,
@@ -18043,18 +18057,18 @@
     "alternativen": {
      "A": [
       0.2659,
-      0.2421,
-      0.492
+      0.2422,
+      0.4919
      ],
      "F": [
-      0.2676,
-      0.2418,
-      0.4906
+      0.2664,
+      0.2449,
+      0.4888
      ],
      "Absd": [
       0.2659,
-      0.2421,
-      0.492
+      0.2422,
+      0.4919
      ],
      "basis": "core"
     },
@@ -18133,7 +18147,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
      0.13,
      0.196,
@@ -18143,23 +18157,23 @@
     "alternativen": {
      "A": [
       0.1013,
-      0.1915,
-      0.7072
+      0.1916,
+      0.7071
      ],
      "F": [
-      0.1021,
-      0.1898,
-      0.708
+      0.1063,
+      0.1842,
+      0.7095
      ],
      "Absd": [
       0.1013,
-      0.1915,
-      0.7072
+      0.1916,
+      0.7071
      ],
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": -2,
+     "dq_bsd_stamm": -3,
      "dq_bsd_fehlt": 2
     }
    }
@@ -18233,7 +18247,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
      0.391,
      0.263,
@@ -18244,17 +18258,17 @@
      "A": [
       0.3808,
       0.2755,
-      0.3437
+      0.3436
      ],
      "F": [
-      0.378,
-      0.279,
-      0.343
+      0.3797,
+      0.2795,
+      0.3408
      ],
      "Absd": [
       0.3808,
       0.2755,
-      0.3437
+      0.3436
      ],
      "basis": "core"
     },
@@ -18333,7 +18347,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
      0.553,
      0.257,
@@ -18342,24 +18356,24 @@
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.5435,
-      0.2586,
-      0.1979
+      0.5439,
+      0.2581,
+      0.198
      ],
      "F": [
-      0.541,
-      0.259,
-      0.2
+      0.5385,
+      0.2597,
+      0.2018
      ],
      "Absd": [
-      0.5435,
-      0.2586,
-      0.1979
+      0.5439,
+      0.2581,
+      0.198
      ],
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": 1,
+     "dq_bsd_stamm": 0,
      "dq_bsd_fehlt": -1
     }
    }
@@ -18433,33 +18447,33 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
-     0.167,
-     0.225,
-     0.608
+     0.163,
+     0.22,
+     0.617
     ],
     "tipp": "Auswaertssieg",
     "alternativen": {
      "A": [
-      0.1929,
-      0.2277,
-      0.5794
+      0.1838,
+      0.2245,
+      0.5918
      ],
      "F": [
-      0.1943,
-      0.2256,
-      0.58
+      0.1855,
+      0.2224,
+      0.5921
      ],
      "Absd": [
-      0.1929,
-      0.2277,
-      0.5794
+      0.1838,
+      0.2245,
+      0.5918
      ],
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": 1,
+     "dq_bsd_stamm": 0,
      "dq_bsd_fehlt": -2
     }
    }
@@ -18533,28 +18547,28 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
-     0.245,
-     0.26,
-     0.496
+     0.24,
+     0.259,
+     0.502
     ],
     "tipp": "Auswaertssieg",
     "alternativen": {
      "A": [
-      0.2637,
-      0.2348,
-      0.5015
+      0.2588,
+      0.2338,
+      0.5074
      ],
      "F": [
-      0.2621,
-      0.235,
-      0.5029
+      0.2594,
+      0.2319,
+      0.5087
      ],
      "Absd": [
-      0.2637,
-      0.2348,
-      0.5015
+      0.2588,
+      0.2338,
+      0.5074
      ],
      "basis": "core"
     }
@@ -18629,28 +18643,28 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
-     0.817,
-     0.138,
+     0.818,
+     0.137,
      0.045
     ],
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.8286,
-      0.1312,
-      0.0402
+      0.8291,
+      0.1307,
+      0.0401
      ],
      "F": [
-      0.8321,
-      0.1274,
-      0.0405
+      0.837,
+      0.1226,
+      0.0404
      ],
      "Absd": [
-      0.8286,
-      0.1312,
-      0.0402
+      0.8291,
+      0.1307,
+      0.0401
      ],
      "basis": "core"
     },
@@ -18729,28 +18743,28 @@
    },
    "vertrauen": "mittel",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
-     0.345,
+     0.346,
      0.272,
      0.383
     ],
     "tipp": "Auswaertssieg",
     "alternativen": {
      "A": [
-      0.3253,
-      0.3018,
-      0.3728
+      0.3366,
+      0.2928,
+      0.3706
      ],
      "F": [
-      0.3257,
-      0.3031,
-      0.3712
+      0.3335,
+      0.2969,
+      0.3696
      ],
      "Absd": [
-      0.3253,
-      0.3018,
-      0.3728
+      0.3366,
+      0.2928,
+      0.3706
      ],
      "basis": "core"
     }
@@ -18825,7 +18839,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
      0.415,
      0.294,
@@ -18834,19 +18848,19 @@
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.3833,
-      0.2999,
-      0.3167
+      0.3831,
+      0.2993,
+      0.3176
      ],
      "F": [
-      0.3843,
-      0.3016,
-      0.3142
+      0.3817,
+      0.3015,
+      0.3168
      ],
      "Absd": [
-      0.3833,
-      0.2999,
-      0.3167
+      0.3831,
+      0.2993,
+      0.3176
      ],
      "basis": "core"
     },
@@ -18925,28 +18939,28 @@
    },
    "vertrauen": "niedrig",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
-     0.379,
-     0.28,
-     0.341
+     0.387,
+     0.277,
+     0.336
     ],
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.3841,
-      0.2741,
-      0.3418
+      0.3646,
+      0.2826,
+      0.3528
      ],
      "F": [
-      0.381,
-      0.2795,
-      0.3395
+      0.3629,
+      0.2883,
+      0.3488
      ],
      "Absd": [
-      0.3841,
-      0.2741,
-      0.3418
+      0.3646,
+      0.2826,
+      0.3528
      ],
      "basis": "core"
     }
@@ -19021,28 +19035,28 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
-     0.505,
-     0.242,
+     0.506,
+     0.241,
      0.253
     ],
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.5276,
-      0.227,
-      0.2454
+      0.5101,
+      0.2383,
+      0.2517
      ],
      "F": [
-      0.5254,
-      0.2295,
-      0.2452
+      0.5079,
+      0.2403,
+      0.2518
      ],
      "Absd": [
-      0.5276,
-      0.227,
-      0.2454
+      0.5101,
+      0.2383,
+      0.2517
      ],
      "basis": "core"
     }
@@ -19117,28 +19131,28 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-22",
+    "erstelltAm": "2026-12-23",
     "p": [
-     0.564,
-     0.252,
-     0.185
+     0.559,
+     0.253,
+     0.188
     ],
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.5569,
-      0.2552,
-      0.1879
+      0.5526,
+      0.2568,
+      0.1906
      ],
      "F": [
-      0.556,
-      0.2537,
-      0.1903
+      0.5492,
+      0.2579,
+      0.193
      ],
      "Absd": [
-      0.5569,
-      0.2552,
-      0.1879
+      0.5526,
+      0.2568,
+      0.1906
      ],
      "basis": "core"
     }
@@ -19229,6 +19243,37 @@
      0.5684
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-23",
+    "p": [
+     0.213,
+     0.247,
+     0.54
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.1854,
+      0.2463,
+      0.5683
+     ],
+     "F": [
+      0.1833,
+      0.2462,
+      0.5706
+     ],
+     "Absd": [
+      0.1854,
+      0.2463,
+      0.5683
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -1,
+     "dq_bsd_fehlt": 1
+    }
    }
   },
   "en.1|2026-12-29|cityhull|leedsunited": {
@@ -19316,6 +19361,37 @@
      0.4455
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-23",
+    "p": [
+     0.282,
+     0.286,
+     0.432
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.2684,
+      0.2862,
+      0.4455
+     ],
+     "F": [
+      0.2708,
+      0.285,
+      0.4443
+     ],
+     "Absd": [
+      0.2684,
+      0.2862,
+      0.4455
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 0,
+     "dq_bsd_fehlt": 1
+    }
    }
   },
   "en.1|2026-12-29|hotspurtottenham|albionbrightonhove": {
@@ -19403,6 +19479,37 @@
      0.4865
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-23",
+    "p": [
+     0.259,
+     0.277,
+     0.464
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.2309,
+      0.2826,
+      0.4865
+     ],
+     "F": [
+      0.232,
+      0.282,
+      0.486
+     ],
+     "Absd": [
+      0.2309,
+      0.2826,
+      0.4865
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 1,
+     "dq_bsd_fehlt": 0
+    }
    }
   },
   "en.2|2026-12-29|birminghamcity|cardiffcity": {
@@ -19490,6 +19597,37 @@
      0.2738
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-23",
+    "p": [
+     0.483,
+     0.249,
+     0.268
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.4763,
+      0.2499,
+      0.2737
+     ],
+     "F": [
+      0.4711,
+      0.2531,
+      0.2758
+     ],
+     "Absd": [
+      0.4763,
+      0.2499,
+      0.2737
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 1,
+     "dq_bsd_fehlt": -2
+    }
    }
   },
   "en.2|2026-12-29|bristolcity|citystoke": {
@@ -19577,6 +19715,37 @@
      0.4128
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-23",
+    "p": [
+     0.279,
+     0.274,
+     0.447
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.3006,
+      0.2867,
+      0.4127
+     ],
+     "F": [
+      0.3059,
+      0.2848,
+      0.4093
+     ],
+     "Absd": [
+      0.3006,
+      0.2867,
+      0.4127
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -4,
+     "dq_bsd_fehlt": 1
+    }
    }
   },
   "en.2|2026-12-29|burnley|citylincoln": {
@@ -19664,6 +19833,37 @@
      0.2232
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-23",
+    "p": [
+     0.548,
+     0.248,
+     0.205
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.5073,
+      0.2696,
+      0.2231
+     ],
+     "F": [
+      0.5058,
+      0.2722,
+      0.222
+     ],
+     "Absd": [
+      0.5073,
+      0.2696,
+      0.2231
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -3,
+     "dq_bsd_fehlt": 2
+    }
    }
   },
   "en.2|2026-12-29|countyderby|sheffieldunited": {
@@ -19751,6 +19951,37 @@
      0.4021
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-23",
+    "p": [
+     0.322,
+     0.275,
+     0.402
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.3255,
+      0.2723,
+      0.4023
+     ],
+     "F": [
+      0.3275,
+      0.2753,
+      0.3972
+     ],
+     "Absd": [
+      0.3255,
+      0.2723,
+      0.4023
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -4,
+     "dq_bsd_fehlt": 1
+    }
    }
   },
   "en.2|2026-12-29|middlesbrough|boltonwanderers": {
@@ -19838,6 +20069,37 @@
      0.1319
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-23",
+    "p": [
+     0.64,
+     0.214,
+     0.147
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.6645,
+      0.2036,
+      0.1319
+     ],
+     "F": [
+      0.6663,
+      0.2014,
+      0.1323
+     ],
+     "Absd": [
+      0.6645,
+      0.2036,
+      0.1319
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -1,
+     "dq_bsd_fehlt": 0
+    }
    }
   },
   "en.2|2026-12-29|millwall|portsmouth": {
@@ -19925,6 +20187,37 @@
      0.28
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-23",
+    "p": [
+     0.431,
+     0.291,
+     0.278
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.4268,
+      0.2932,
+      0.28
+     ],
+     "F": [
+      0.4249,
+      0.2984,
+      0.2767
+     ],
+     "Absd": [
+      0.4268,
+      0.2932,
+      0.28
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 0,
+     "dq_bsd_fehlt": 0
+    }
    }
   },
   "en.2|2026-12-29|citynorwich|athleticcharlton": {
@@ -20012,6 +20305,37 @@
      0.1515
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-23",
+    "p": [
+     0.618,
+     0.227,
+     0.155
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.6163,
+      0.2321,
+      0.1516
+     ],
+     "F": [
+      0.6114,
+      0.2332,
+      0.1553
+     ],
+     "Absd": [
+      0.6163,
+      0.2321,
+      0.1516
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 1,
+     "dq_bsd_fehlt": 1
+    }
    }
   },
   "en.2|2026-12-29|southampton|hamunitedwest": {
@@ -20099,6 +20423,37 @@
      0.335
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-23",
+    "p": [
+     0.394,
+     0.267,
+     0.339
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.3956,
+      0.2695,
+      0.3349
+     ],
+     "F": [
+      0.3961,
+      0.2707,
+      0.3332
+     ],
+     "Absd": [
+      0.3956,
+      0.2695,
+      0.3349
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 2,
+     "dq_bsd_fehlt": -1
+    }
    }
   },
   "en.2|2026-12-29|cityswansea|parkqueensrangers": {
@@ -20186,6 +20541,37 @@
      0.2655
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-23",
+    "p": [
+     0.483,
+     0.256,
+     0.261
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.4824,
+      0.2522,
+      0.2654
+     ],
+     "F": [
+      0.4788,
+      0.2533,
+      0.2679
+     ],
+     "Absd": [
+      0.4824,
+      0.2522,
+      0.2654
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -1,
+     "dq_bsd_fehlt": 1
+    }
    }
   },
   "en.2|2026-12-29|watford|wandererswolverhampton": {
@@ -20273,6 +20659,37 @@
      0.5357
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-23",
+    "p": [
+     0.202,
+     0.251,
+     0.547
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.2135,
+      0.2507,
+      0.5358
+     ],
+     "F": [
+      0.2145,
+      0.2478,
+      0.5377
+     ],
+     "Absd": [
+      0.2135,
+      0.2507,
+      0.5358
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 0,
+     "dq_bsd_fehlt": -1
+    }
    }
   },
   "en.2|2026-12-29|albionbromwichwest|endnorthpreston": {
@@ -20360,6 +20777,37 @@
      0.1478
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-23",
+    "p": [
+     0.613,
+     0.243,
+     0.144
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.6092,
+      0.2431,
+      0.1477
+     ],
+     "F": [
+      0.6118,
+      0.2401,
+      0.1481
+     ],
+     "Absd": [
+      0.6092,
+      0.2431,
+      0.1477
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -1,
+     "dq_bsd_fehlt": 1
+    }
    }
   },
   "en.2|2026-12-29|wrexham|blackburnrovers": {
@@ -20447,15 +20895,655 @@
      0.243
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-23",
+    "p": [
+     0.518,
+     0.267,
+     0.215
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.4872,
+      0.2698,
+      0.243
+     ],
+     "F": [
+      0.4786,
+      0.2719,
+      0.2495
+     ],
+     "Absd": [
+      0.4872,
+      0.2698,
+      0.243
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 3,
+     "dq_bsd_fehlt": -1
+    }
+   }
+  },
+  "en.1|2026-12-30|astonvilla|liverpool": {
+   "liga": "en.1",
+   "datum": "2026-12-30",
+   "heim": "Aston Villa FC",
+   "gast": "Liverpool FC",
+   "erstelltAm": "2026-12-23",
+   "modellStand": "2026-12-22",
+   "lagenStand": "Produktion alle 4417da76 (64901 Spiele bis 2026-12-21), Merkmalsgewinn",
+   "p": [
+    0.411,
+    0.261,
+    0.328
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -0.827,
+    "lnD": -1.456,
+    "lnA": -1.111,
+    "piErw": 0.167,
+    "dPiAlle": -0.008,
+    "dPpg3": 0.5,
+    "dPpg5": 0.375,
+    "dPpg10": 0,
+    "dGd5": 1.25,
+    "dGd10": 0.308,
+    "dOrt": -0.125,
+    "dRuhe": -0.286,
+    "dSaisonPpg": -0.222,
+    "dSaisonGd": -0.056,
+    "dElo": 0.054,
+    "tempo10": 0.3,
+    "dSerieU": 0.8,
+    "dSerieS": 0,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 0.538,
+    "dGa10": 0.231,
+    "dDuell": -0.25,
+    "saisonFortschritt": 0.5,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": -0.286,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.07,
+    "dFormSchrumpf": 0,
+    "dTrNeu": 0,
+    "dTrDauer": 0.283,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": -0.058,
+    "dEuropa": 0.029,
+    "dAbstieg": 0.058,
+    "reiseKm": 0.125,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.715,
+    "gast": 1.463
+   },
+   "vertrauen": "mittel",
+   "alternativen": {
+    "A": [
+     0.4277,
+     0.2431,
+     0.3292
+    ],
+    "F": [
+     0.427,
+     0.2467,
+     0.3262
+    ],
+    "Absd": [
+     0.4277,
+     0.2431,
+     0.3292
+    ],
+    "basis": "core"
+   }
+  },
+  "en.1|2026-12-30|citycoventry|brentford": {
+   "liga": "en.1",
+   "datum": "2026-12-30",
+   "heim": "Coventry City FC",
+   "gast": "Brentford FC",
+   "erstelltAm": "2026-12-23",
+   "modellStand": "2026-12-22",
+   "lagenStand": "Produktion alle 4417da76 (64901 Spiele bis 2026-12-21), Merkmalsgewinn",
+   "p": [
+    0.209,
+    0.223,
+    0.568
+   ],
+   "tipp": "Auswaertssieg",
+   "x": {
+    "lnH": -1.617,
+    "lnD": -1.634,
+    "lnA": -0.501,
+    "piErw": -0.36,
+    "dPiAlle": -0.207,
+    "dPpg3": -0.5,
+    "dPpg5": -0.5,
+    "dPpg10": -0.385,
+    "dGd5": -1.5,
+    "dGd10": -1.308,
+    "dOrt": 0.125,
+    "dRuhe": 0,
+    "dSaisonPpg": -0.474,
+    "dSaisonGd": -1.526,
+    "dElo": -0.29,
+    "tempo10": 0.45,
+    "dSerieU": 0.1,
+    "dSerieS": 0.2,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": -0.385,
+    "dGa10": 0.923,
+    "dDuell": -0.375,
+    "saisonFortschritt": 0.533,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": -0.125,
+    "dFormSchrumpf": -0.25,
+    "dTrNeu": 0,
+    "dTrDauer": 0.046,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": -0.136,
+    "dEuropa": -0.136,
+    "dAbstieg": 0.136,
+    "reiseKm": 0.134,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.238,
+    "gast": 2.275
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.1873,
+     0.2311,
+     0.5816
+    ],
+    "F": [
+     0.1909,
+     0.2282,
+     0.5809
+    ],
+    "Absd": [
+     0.1873,
+     0.2311,
+     0.5816
+    ],
+    "basis": "core"
+   }
+  },
+  "en.1|2026-12-30|crystalpalace|bournemouth": {
+   "liga": "en.1",
+   "datum": "2026-12-30",
+   "heim": "Crystal Palace FC",
+   "gast": "AFC Bournemouth",
+   "erstelltAm": "2026-12-23",
+   "modellStand": "2026-12-22",
+   "lagenStand": "Produktion alle 4417da76 (64901 Spiele bis 2026-12-21), Merkmalsgewinn",
+   "p": [
+    0.274,
+    0.247,
+    0.479
+   ],
+   "tipp": "Auswaertssieg",
+   "x": {
+    "lnH": -1.26,
+    "lnD": -1.502,
+    "lnA": -0.706,
+    "piErw": -0.387,
+    "dPiAlle": -0.154,
+    "dPpg3": 0.667,
+    "dPpg5": 0,
+    "dPpg10": -1.154,
+    "dGd5": 0.375,
+    "dGd10": -1.462,
+    "dOrt": -0.375,
+    "dRuhe": -0.143,
+    "dSaisonPpg": -0.579,
+    "dSaisonGd": -0.842,
+    "dElo": -0.2,
+    "tempo10": 0.45,
+    "dSerieU": 0.2,
+    "dSerieS": -0.3,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": -0.154,
+    "dGa10": 1.308,
+    "dDuell": -0.5,
+    "saisonFortschritt": 0.533,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": -0.143,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0,
+    "dFormSchrumpf": -0.75,
+    "dTrNeu": 1,
+    "dTrDauer": -0.221,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": -0.167,
+    "dEuropa": -0.167,
+    "dAbstieg": 0.167,
+    "reiseKm": 0.143,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.402,
+    "gast": 1.905
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.2681,
+     0.2472,
+     0.4846
+    ],
+    "F": [
+     0.273,
+     0.2488,
+     0.4782
+    ],
+    "Absd": [
+     0.2681,
+     0.2472,
+     0.4846
+    ],
+    "basis": "core"
+   }
+  },
+  "en.1|2026-12-30|fulham|arsenal": {
+   "liga": "en.1",
+   "datum": "2026-12-30",
+   "heim": "Fulham FC",
+   "gast": "Arsenal FC",
+   "erstelltAm": "2026-12-23",
+   "modellStand": "2026-12-22",
+   "lagenStand": "Produktion alle 4417da76 (64901 Spiele bis 2026-12-21), Merkmalsgewinn",
+   "p": [
+    0.164,
+    0.245,
+    0.591
+   ],
+   "tipp": "Auswaertssieg",
+   "x": {
+    "lnH": -1.728,
+    "lnD": -1.413,
+    "lnA": -0.546,
+    "piErw": -0.495,
+    "dPiAlle": -0.199,
+    "dPpg3": -1,
+    "dPpg5": -0.875,
+    "dPpg10": -0.846,
+    "dGd5": -1.25,
+    "dGd10": -1,
+    "dOrt": -0.5,
+    "dRuhe": 0.143,
+    "dSaisonPpg": -1.268,
+    "dSaisonGd": -1.181,
+    "dElo": -0.615,
+    "tempo10": -0.25,
+    "dSerieU": -1,
+    "dSerieS": 0.8,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": -0.692,
+    "dGa10": 0.308,
+    "dDuell": -0.375,
+    "saisonFortschritt": 0.517,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0.143,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": -0.383,
+    "dFormSchrumpf": -0.55,
+    "dTrNeu": 0,
+    "dTrDauer": -0.383,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": -0.271,
+    "dEuropa": -0.007,
+    "dAbstieg": 0.379,
+    "reiseKm": 0.012,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 0.791,
+    "gast": 1.652
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.1346,
+     0.2447,
+     0.6207
+    ],
+    "F": [
+     0.1343,
+     0.2405,
+     0.6251
+    ],
+    "Absd": [
+     0.1346,
+     0.2447,
+     0.6207
+    ],
+    "basis": "core"
+   }
+  },
+  "en.1|2026-12-30|ipswichtown|chelsea": {
+   "liga": "en.1",
+   "datum": "2026-12-30",
+   "heim": "Ipswich Town FC",
+   "gast": "Chelsea FC",
+   "erstelltAm": "2026-12-23",
+   "modellStand": "2026-12-22",
+   "lagenStand": "Produktion alle 4417da76 (64901 Spiele bis 2026-12-21), Merkmalsgewinn",
+   "p": [
+    0.243,
+    0.234,
+    0.523
+   ],
+   "tipp": "Auswaertssieg",
+   "x": {
+    "lnH": -1.348,
+    "lnD": -1.565,
+    "lnA": -0.633,
+    "piErw": -0.334,
+    "dPiAlle": -0.168,
+    "dPpg3": -0.667,
+    "dPpg5": -0.75,
+    "dPpg10": -0.769,
+    "dGd5": -1.375,
+    "dGd10": -1,
+    "dOrt": 0.125,
+    "dRuhe": 0.143,
+    "dSaisonPpg": -0.579,
+    "dSaisonGd": -0.947,
+    "dElo": -0.309,
+    "tempo10": 0.45,
+    "dSerieU": 0,
+    "dSerieS": 0.8,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": -0.462,
+    "dGa10": 0.538,
+    "dDuell": 0.24,
+    "saisonFortschritt": 0.533,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0.143,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": -0.281,
+    "dFormSchrumpf": -0.5,
+    "dTrNeu": 0,
+    "dTrDauer": 0,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": -0.167,
+    "dEuropa": -0.167,
+    "dAbstieg": 0.167,
+    "reiseKm": 0,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.437,
+    "gast": 2.118
+   },
+   "vertrauen": "mittel",
+   "alternativen": {
+    "A": [
+     0.242,
+     0.2465,
+     0.5115
+    ],
+    "F": [
+     0.2456,
+     0.2485,
+     0.5059
+    ],
+    "Absd": [
+     0.242,
+     0.2465,
+     0.5115
+    ],
+    "basis": "core"
+   }
+  },
+  "en.1|2026-12-30|manchesterunited|sunderland": {
+   "liga": "en.1",
+   "datum": "2026-12-30",
+   "heim": "Manchester United FC",
+   "gast": "Sunderland AFC",
+   "erstelltAm": "2026-12-23",
+   "modellStand": "2026-12-22",
+   "lagenStand": "Produktion alle 4417da76 (64901 Spiele bis 2026-12-21), Merkmalsgewinn",
+   "p": [
+    0.507,
+    0.259,
+    0.234
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -0.706,
+    "lnD": -1.424,
+    "lnA": -1.326,
+    "piErw": 0.155,
+    "dPiAlle": 0.024,
+    "dPpg3": -0.333,
+    "dPpg5": -0.25,
+    "dPpg10": -0.385,
+    "dGd5": -0.375,
+    "dGd10": -0.692,
+    "dOrt": 0.125,
+    "dRuhe": 0,
+    "dSaisonPpg": -0.158,
+    "dSaisonGd": -0.158,
+    "dElo": 0.393,
+    "tempo10": 0.25,
+    "dSerieU": -0.3,
+    "dSerieS": 0,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 0.308,
+    "dGa10": 1,
+    "dDuell": 0.625,
+    "saisonFortschritt": 0.533,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": -0.031,
+    "dFormSchrumpf": -0.25,
+    "dTrNeu": 1,
+    "dTrDauer": -0.437,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": -0.045,
+    "dEuropa": -0.045,
+    "dAbstieg": 0.015,
+    "reiseKm": 0.172,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.686,
+    "gast": 1.172
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.5257,
+     0.2632,
+     0.2111
+    ],
+    "F": [
+     0.5228,
+     0.2691,
+     0.2081
+    ],
+    "Absd": [
+     0.5257,
+     0.2632,
+     0.2111
+    ],
+    "basis": "core"
+   }
+  },
+  "en.1|2026-12-30|newcastleunited|forestnottingham": {
+   "liga": "en.1",
+   "datum": "2026-12-30",
+   "heim": "Newcastle United FC",
+   "gast": "Nottingham Forest FC",
+   "erstelltAm": "2026-12-23",
+   "modellStand": "2026-12-22",
+   "lagenStand": "Produktion alle 4417da76 (64901 Spiele bis 2026-12-21), Merkmalsgewinn",
+   "p": [
+    0.473,
+    0.267,
+    0.26
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -0.745,
+    "lnD": -1.399,
+    "lnA": -1.278,
+    "piErw": 0.273,
+    "dPiAlle": 0.047,
+    "dPpg3": 0.167,
+    "dPpg5": 0.375,
+    "dPpg10": 0.308,
+    "dGd5": 0.625,
+    "dGd10": 0.615,
+    "dOrt": 0.125,
+    "dRuhe": 0.143,
+    "dSaisonPpg": 0.359,
+    "dSaisonGd": 0.433,
+    "dElo": 0.261,
+    "tempo10": -0.3,
+    "dSerieU": -0.3,
+    "dSerieS": 0,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 0.231,
+    "dGa10": -0.385,
+    "dDuell": 0.75,
+    "saisonFortschritt": 0.517,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0.143,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.07,
+    "dFormSchrumpf": 0.2,
+    "dTrNeu": 0,
+    "dTrDauer": -0.026,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.108,
+    "dEuropa": 0.116,
+    "dAbstieg": -0.125,
+    "reiseKm": 0.229,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.609,
+    "gast": 1.175
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.491,
+     0.2472,
+     0.2618
+    ],
+    "F": [
+     0.4844,
+     0.2532,
+     0.2624
+    ],
+    "Absd": [
+     0.491,
+     0.2472,
+     0.2618
+    ],
+    "basis": "core"
    }
   }
  },
  "zusammenfassung": {
-  "abgelegt": 451,
-  "bewertet": 402,
-  "offen": 49,
-  "logLoss": 1.0243,
-  "trefferquote": 0.498,
+  "abgelegt": 458,
+  "bewertet": 404,
+  "offen": 54,
+  "logLoss": 1.0212,
+  "trefferquote": 0.5,
   "vergleichZufall": 1.0986,
   "hinweis": "Nur vorab abgelegte Tipps. Ohne Quote kein Vergleich mit dem Markt; die Zahl ist erst mit vielen Spielen aussagekraeftig."
  }

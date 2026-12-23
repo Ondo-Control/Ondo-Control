@@ -4,30 +4,30 @@
  "versuche": 76,
  "ideen": 192,
  "alpha": 0.05,
- "ebhAnnahmen": 2,
+ "ebhAnnahmen": 3,
  "bonferroniAnnahmen": 3,
  "staerksteE": [
   {
    "menge": "mitAufstellung",
    "gruppe": "aufst",
    "schritt": 1,
-   "z": 6.1,
-   "e": 21670.11
+   "z": 6.11,
+   "e": 22358.94
   },
   {
    "menge": "alle",
    "gruppe": "staerke",
    "schritt": 1,
-   "z": 5.37,
-   "e": 2517.19
+   "z": 5.4,
+   "e": 2736.04
   },
   {
    "menge": "mitAufstellung",
    "gruppe": "staerke",
    "schritt": 1,
-   "z": 5.11,
-   "e": 1244.71
+   "z": 5.13,
+   "e": 1312.47
   }
  ],
- "text": "Nur Bericht, keine Entscheidung: Bei 76 Versuchen der letzten Merkmalswahl nimmt das e-Wert-Verfahren (e-BH, FDR 5 %) 2 an, die Huerde dieses Pruefbuch-Versuchs (z 4.61) 3. Entschieden wird nur mit der Pruefbuch-Huerde."
+ "text": "Nur Bericht, keine Entscheidung: Bei 76 Versuchen der letzten Merkmalswahl nimmt das e-Wert-Verfahren (e-BH, FDR 5 %) 3 an, die Huerde dieses Pruefbuch-Versuchs (z 4.68) 3. Entschieden wird nur mit der Pruefbuch-Huerde."
 }
