@@ -2652,6 +2652,30 @@
    "torGast": 5,
    "quelle": "football-data.org",
    "halbzeit": "1:2"
+  },
+  {
+   "datum": "2026-12-22",
+   "anpfiff": "18:45",
+   "wettbewerb": "Primeira Liga",
+   "heim": "Sporting Clube de Braga",
+   "gast": "Académico de Viseu FC",
+   "status": "FT",
+   "torHeim": 3,
+   "torGast": 2,
+   "quelle": "football-data.org",
+   "halbzeit": "1:0"
+  },
+  {
+   "datum": "2026-12-22",
+   "anpfiff": "20:45",
+   "wettbewerb": "Primeira Liga",
+   "heim": "Sporting Clube de Portugal",
+   "gast": "GD Estoril Praia",
+   "status": "FT",
+   "torHeim": 3,
+   "torGast": 1,
+   "quelle": "football-data.org",
+   "halbzeit": "0:1"
   }
  ]
 }
