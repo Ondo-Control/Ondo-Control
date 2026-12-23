@@ -18803,6 +18803,46 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401885358",
+   "providerCompetitionSlug": "por.1",
+   "providerCompetitionName": "Portuguese Primeira Liga",
+   "datum": "2026-12-22",
+   "kickoffUtc": "2026-12-22T20:45Z",
+   "heim": "Sporting CP",
+   "gast": "Estoril",
+   "torHeim": 3,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "2250",
+      "teamDisplayName": "Sporting CP",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "3"
+      ]
+     },
+     {
+      "teamId": "12216",
+      "teamDisplayName": "Estoril",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:1",
+   "fetchedAt": "2026-12-23T03:41:06.251Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401885359",
    "providerCompetitionSlug": "por.1",
    "providerCompetitionName": "Portuguese Primeira Liga",
@@ -18960,6 +19000,46 @@
    },
    "halbzeit": "1:3",
    "fetchedAt": "2026-12-22T04:22:46.296Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401885363",
+   "providerCompetitionSlug": "por.1",
+   "providerCompetitionName": "Portuguese Primeira Liga",
+   "datum": "2026-12-22",
+   "kickoffUtc": "2026-12-22T18:45Z",
+   "heim": "Braga",
+   "gast": "Académico de Viseu",
+   "torHeim": 3,
+   "torGast": 2,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "2994",
+      "teamDisplayName": "Braga",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "2"
+      ]
+     },
+     {
+      "teamId": "21607",
+      "teamDisplayName": "Académico de Viseu",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "2"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:0",
+   "fetchedAt": "2026-12-23T03:41:06.058Z"
   },
   {
    "provider": "espn",
@@ -32626,6 +32706,46 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401939382",
+   "providerCompetitionSlug": "club.friendly",
+   "providerCompetitionName": "Club Friendly",
+   "datum": "2026-12-23",
+   "kickoffUtc": "2026-12-23T05:00Z",
+   "heim": "Uberlândia",
+   "gast": "URT",
+   "torHeim": 1,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "9460",
+      "teamDisplayName": "Uberlândia",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "18399",
+      "teamDisplayName": "URT",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-23T03:41:21.512Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401940856",
    "providerCompetitionSlug": "club.friendly",
    "providerCompetitionName": "Club Friendly",
@@ -32823,6 +32943,46 @@
    },
    "halbzeit": "0:0",
    "fetchedAt": "2026-12-19T02:44:18.514Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401945609",
+   "providerCompetitionSlug": "club.friendly",
+   "providerCompetitionName": "Club Friendly",
+   "datum": "2026-12-22",
+   "kickoffUtc": "2026-12-22T14:00Z",
+   "heim": "Tigres UANL",
+   "gast": "FC Juárez",
+   "torHeim": 3,
+   "torGast": 2,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "232",
+      "teamDisplayName": "Tigres UANL",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "3"
+      ]
+     },
+     {
+      "teamId": "17851",
+      "teamDisplayName": "FC Juárez",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "2"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-23T03:41:21.134Z"
   },
   {
    "provider": "espn",
