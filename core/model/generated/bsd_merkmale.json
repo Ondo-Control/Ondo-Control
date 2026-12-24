@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "stand": "2026-12-23",
- "gesammelt": 31425,
- "ohneWert": 31316,
+ "stand": "2026-12-24",
+ "gesammelt": 34232,
+ "ohneWert": 34116,
  "monate": [
   {
    "monat": "2010-08",
@@ -966,8 +966,8 @@
   },
   {
    "monat": "2018-12",
-   "gesammelt": 0,
-   "elfVoll": 0,
+   "gesammelt": 377,
+   "elfVoll": 332,
    "mitWert": 0,
    "coreSpiele": 708,
    "zugeordnet": 0,
@@ -976,8 +976,8 @@
   },
   {
    "monat": "2019-01",
-   "gesammelt": 0,
-   "elfVoll": 0,
+   "gesammelt": 463,
+   "elfVoll": 433,
    "mitWert": 0,
    "coreSpiele": 488,
    "zugeordnet": 0,
@@ -986,8 +986,8 @@
   },
   {
    "monat": "2019-02",
-   "gesammelt": 0,
-   "elfVoll": 0,
+   "gesammelt": 585,
+   "elfVoll": 501,
    "mitWert": 0,
    "coreSpiele": 641,
    "zugeordnet": 0,
@@ -996,8 +996,8 @@
   },
   {
    "monat": "2019-03",
-   "gesammelt": 0,
-   "elfVoll": 0,
+   "gesammelt": 601,
+   "elfVoll": 526,
    "mitWert": 0,
    "coreSpiele": 676,
    "zugeordnet": 0,
@@ -1006,8 +1006,8 @@
   },
   {
    "monat": "2019-04",
-   "gesammelt": 0,
-   "elfVoll": 0,
+   "gesammelt": 688,
+   "elfVoll": 599,
    "mitWert": 0,
    "coreSpiele": 747,
    "zugeordnet": 0,
@@ -1016,8 +1016,8 @@
   },
   {
    "monat": "2019-05",
-   "gesammelt": 271,
-   "elfVoll": 232,
+   "gesammelt": 357,
+   "elfVoll": 299,
    "mitWert": 0,
    "coreSpiele": 399,
    "zugeordnet": 0,
@@ -1846,9 +1846,9 @@
   },
   {
    "monat": "2026-12",
-   "gesammelt": 469,
-   "elfVoll": 468,
-   "mitWert": 153,
+   "gesammelt": 476,
+   "elfVoll": 475,
+   "mitWert": 160,
    "coreSpiele": 362,
    "zugeordnet": 44,
    "davonVersiegelt": 44,
@@ -1896,12 +1896,19 @@
   "2026-12-29|bristolcity|citystoke",
   "2026-12-29|hotspurtottenham|albionbrightonhove",
   "2026-12-29|cityhull|leedsunited",
-  "2026-12-29|wrexham|blackburnrovers"
+  "2026-12-29|wrexham|blackburnrovers",
+  "2026-12-30|ipswichtown|chelsea",
+  "2026-12-30|astonvilla|liverpool",
+  "2026-12-30|newcastleunited|forestnottingham",
+  "2026-12-30|manchesterunited|sunderland",
+  "2026-12-30|fulham|arsenal",
+  "2026-12-30|crystalpalace|bournemouth",
+  "2026-12-30|citycoventry|brentford"
  ],
  "bericht": {
   "zugeordnet": 0,
   "abdeckung": 0,
-  "kommend": 41,
+  "kommend": 48,
   "versuche": [],
   "gewaehlt": [],
   "grund": "sammle noch: 0 Spiele mit Werten (0 % im gesammelten Zeitraum); verlangt 1500 und 60 %"

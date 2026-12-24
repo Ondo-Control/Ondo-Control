@@ -6,14 +6,14 @@
    "schnitt": "Spiel-Luecke: Bzzoiro Sports Data (Aufstellung)",
    "wert": "Bzzoiro Sports Data (Aufstellung)",
    "klasse": "alle",
-   "spiele": 5,
+   "spiele": 12,
    "suchwoerter": [
     "football",
     "bzzoiro",
     "sports",
     "data"
    ],
-   "gewicht": 1.714,
+   "gewicht": 1.8,
    "platz": "Gewicht"
   },
   {
@@ -21,14 +21,14 @@
    "schnitt": "Spiel-Luecke: Wikipedia-Aufrufe",
    "wert": "Wikipedia-Aufrufe",
    "klasse": "alle",
-   "spiele": 4,
+   "spiele": 6,
    "suchwoerter": [
     "football",
     "wikipedia",
     "aufrufe",
     "data"
    ],
-   "gewicht": 1.714,
+   "gewicht": 1.8,
    "platz": "Gewicht"
   },
   {
@@ -42,7 +42,7 @@
     "results",
     "data"
    ],
-   "gewicht": 1.714,
+   "gewicht": 1.8,
    "platz": "Gewicht"
   },
   {
@@ -52,13 +52,13 @@
    "klasse": "alle",
    "spiele": 0,
    "suchwoerter": null,
-   "gewicht": 1.5,
+   "gewicht": 1.6,
    "platz": "Gewicht"
   }
  ],
  "hinweise": 56,
  "brauchbar": 34,
- "abgelehnt": 2,
+ "abgelehnt": 3,
  "fehler": [],
  "kandidaten": [
   {
@@ -123,8 +123,8 @@
   },
   {
    "spur": "spiel-luecke",
-   "name": "DISTRIBUTION OF TRAINING LOADS IN THE ANNUAL CYCLE OF FOOTBALL PLAYERS",
-   "quelle": "https://zenodo.org/records/18752291",
+   "name": "SEMANTIC-FUNCTIONAL FIELDS, STYLISTIC-SEMANTIC DEVICES AND DISCURSIVE DYNAMICS IN ENGLISH AND UZBEK FOOTBALL COMMENTARY: A CONTRASTIVE STUDY",
+   "quelle": "https://zenodo.org/records/22943281",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -135,8 +135,8 @@
   },
   {
    "spur": "spiel-luecke",
-   "name": "SEMANTIC-FUNCTIONAL FIELDS, STYLISTIC-SEMANTIC DEVICES AND DISCURSIVE DYNAMICS IN ENGLISH AND UZBEK FOOTBALL COMMENTARY: A CONTRASTIVE STUDY",
-   "quelle": "https://zenodo.org/records/22943281",
+   "name": "DISTRIBUTION OF TRAINING LOADS IN THE ANNUAL CYCLE OF FOOTBALL PLAYERS",
+   "quelle": "https://zenodo.org/records/18752291",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -159,8 +159,8 @@
   },
   {
    "spur": "spiel-luecke",
-   "name": "ANALYSIS OF THE TECHNICAL, TACTICAL AND PHYSICAL PERFORMANCE CHARACTERISTICS OF THE FRANCE NATIONAL FOOTBALL TEAM",
-   "quelle": "https://zenodo.org/records/21337969",
+   "name": "THE EFFECTIVENESS OF MODERN TRAINING METHODS IN DEVELOPING THE PHYSICAL FITNESS OF YOUNG FOOTBALLERS",
+   "quelle": "https://zenodo.org/records/21382969",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -171,8 +171,8 @@
   },
   {
    "spur": "spiel-luecke",
-   "name": "THE EFFECTIVENESS OF MODERN TRAINING METHODS IN DEVELOPING THE PHYSICAL FITNESS OF YOUNG FOOTBALLERS",
-   "quelle": "https://zenodo.org/records/21382969",
+   "name": "ANALYSIS OF THE TECHNICAL, TACTICAL AND PHYSICAL PERFORMANCE CHARACTERISTICS OF THE FRANCE NATIONAL FOOTBALL TEAM",
+   "quelle": "https://zenodo.org/records/21337969",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -255,8 +255,8 @@
   },
   {
    "spur": "spiel-luecke",
-   "name": "French indirectly named entities",
-   "quelle": "https://zenodo.org/records/5158253",
+   "name": "Number of scholarly articles by country",
+   "quelle": "https://zenodo.org/records/4051056",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -267,8 +267,8 @@
   },
   {
    "spur": "spiel-luecke",
-   "name": "Number of scholarly articles by country",
-   "quelle": "https://zenodo.org/records/4051056",
+   "name": "French indirectly named entities",
+   "quelle": "https://zenodo.org/records/5158253",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -315,9 +315,9 @@
   },
   {
    "spur": "spiel-luecke",
-   "name": "Estadísticas fútbol",
-   "quelle": "https://zenodo.org/records/7604034",
-   "lizenz": "cc-by-4.0",
+   "name": "Towards a Comprehensive Ontology and Dataset for Football Players",
+   "quelle": "https://zenodo.org/records/11202585",
+   "lizenz": "cc-zero",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
     "zenodo"
@@ -327,9 +327,9 @@
   },
   {
    "spur": "spiel-luecke",
-   "name": "Towards a Comprehensive Ontology and Dataset for Football Players",
-   "quelle": "https://zenodo.org/records/11202585",
-   "lizenz": "cc-zero",
+   "name": "Estadísticas fútbol",
+   "quelle": "https://zenodo.org/records/7604034",
+   "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
     "zenodo"
@@ -515,28 +515,28 @@
  "hinweis": "Alles hier ist ein Hinweis, kein Beleg. Ein Datensatz wird erst Merkmal, wenn seine Lizenz auf der Seite steht, er ins Repo aufgenommen ist und das Merkmal die Zeit- und Huerdenpruefung besteht.",
  "text": "Ich habe 4 Suchauftraege gestellt (Spuren: spiel-luecke, gesamt) und 56 Hinweise gefunden, davon 34 mit passender Lizenz. Kandidaten: O'ZBEKISTON SPORT ILMIDA RAQAMLI TEXNOLOGIYALARNI RIVOJLANTIRISH ISTIQBOLLARI; INDIVIDUAL SELECTION OF THE POSITION OF A YOUNG FOOTBALL PLAYER BASED ON A SYSTEMIC ASSESSMENT OF MORPHOMETRY, PSYCHOTYPE AND FUNCTIONAL -METABOLIC INDICATORS; COMPARATIVE ANALYSIS OF THE ANTHROPOMETRIC PROFILE OF ADOLESCENT ATHLETES. Aufnahme und Pruefung als Merkmal sind der naechste Schritt.",
  "gewichte": {
-  "spiel-luecke": 1.8,
-  "gesamt": 1.6
+  "spiel-luecke": 1.846,
+  "gesamt": 1.667
  },
  "auswahl": [
   {
    "spur": "spiel-luecke",
-   "gewicht": 1.714,
+   "gewicht": 1.8,
    "platz": "Gewicht"
   },
   {
    "spur": "spiel-luecke",
-   "gewicht": 1.714,
+   "gewicht": 1.8,
    "platz": "Gewicht"
   },
   {
    "spur": "spiel-luecke",
-   "gewicht": 1.714,
+   "gewicht": 1.8,
    "platz": "Gewicht"
   },
   {
    "spur": "gesamt",
-   "gewicht": 1.5,
+   "gewicht": 1.6,
    "platz": "Gewicht"
   }
  ]

@@ -16147,7 +16147,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.435,
      0.27,
@@ -16173,8 +16173,8 @@
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": 1,
-     "dq_bsd_fehlt": 1
+     "dq_bsd_stamm": 2,
+     "dq_bsd_fehlt": 0
     }
    }
   },
@@ -16247,7 +16247,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.488,
      0.28,
@@ -16273,7 +16273,7 @@
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": 1,
+     "dq_bsd_stamm": 2,
      "dq_bsd_fehlt": 0
     }
    }
@@ -16347,7 +16347,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.24,
      0.272,
@@ -16373,7 +16373,7 @@
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": -2,
+     "dq_bsd_stamm": -1,
      "dq_bsd_fehlt": 3
     }
    }
@@ -16447,7 +16447,7 @@
    },
    "vertrauen": "mittel",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.258,
      0.269,
@@ -16473,8 +16473,8 @@
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": 0,
-     "dq_bsd_fehlt": 2
+     "dq_bsd_stamm": -1,
+     "dq_bsd_fehlt": 3
     }
    }
   },
@@ -16547,7 +16547,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.179,
      0.214,
@@ -16573,7 +16573,7 @@
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": -3,
+     "dq_bsd_stamm": -2,
      "dq_bsd_fehlt": 1
     }
    }
@@ -16647,9 +16647,9 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
-     0.287,
+     0.286,
      0.26,
      0.454
     ],
@@ -16673,8 +16673,8 @@
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": 0,
-     "dq_bsd_fehlt": 1
+     "dq_bsd_stamm": 1,
+     "dq_bsd_fehlt": 0
     }
    }
   },
@@ -16747,7 +16747,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.338,
      0.281,
@@ -16847,9 +16847,9 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
-     0.336,
+     0.335,
      0.276,
      0.389
     ],
@@ -16947,7 +16947,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.433,
      0.251,
@@ -17047,7 +17047,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.481,
      0.249,
@@ -17147,7 +17147,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.25,
      0.266,
@@ -17247,7 +17247,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.229,
      0.272,
@@ -17347,7 +17347,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.544,
      0.268,
@@ -17447,7 +17447,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.399,
      0.29,
@@ -17547,7 +17547,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.603,
      0.231,
@@ -17647,7 +17647,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.337,
      0.271,
@@ -17747,7 +17747,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.396,
      0.292,
@@ -17847,7 +17847,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.515,
      0.246,
@@ -17947,7 +17947,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.515,
      0.26,
@@ -18047,7 +18047,7 @@
    },
    "vertrauen": "mittel",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.28,
      0.238,
@@ -18147,7 +18147,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.13,
      0.196,
@@ -18173,7 +18173,7 @@
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": -3,
+     "dq_bsd_stamm": -2,
      "dq_bsd_fehlt": 2
     }
    }
@@ -18247,7 +18247,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.391,
      0.263,
@@ -18347,7 +18347,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.553,
      0.257,
@@ -18447,7 +18447,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.163,
      0.22,
@@ -18547,7 +18547,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.24,
      0.259,
@@ -18643,7 +18643,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.818,
      0.137,
@@ -18669,7 +18669,7 @@
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": -1,
+     "dq_bsd_stamm": -2,
      "dq_bsd_fehlt": 0
     }
    }
@@ -18743,7 +18743,7 @@
    },
    "vertrauen": "mittel",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.346,
      0.272,
@@ -18839,7 +18839,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.415,
      0.294,
@@ -18939,7 +18939,7 @@
    },
    "vertrauen": "niedrig",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.387,
      0.277,
@@ -19035,7 +19035,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.506,
      0.241,
@@ -19131,7 +19131,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.559,
      0.253,
@@ -19245,7 +19245,7 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.213,
      0.247,
@@ -19271,7 +19271,7 @@
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": -1,
+     "dq_bsd_stamm": 0,
      "dq_bsd_fehlt": 1
     }
    }
@@ -19363,7 +19363,7 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.282,
      0.286,
@@ -19389,7 +19389,7 @@
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": 0,
+     "dq_bsd_stamm": 1,
      "dq_bsd_fehlt": 1
     }
    }
@@ -19481,7 +19481,7 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.259,
      0.277,
@@ -19507,7 +19507,7 @@
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": 1,
+     "dq_bsd_stamm": 2,
      "dq_bsd_fehlt": 0
     }
    }
@@ -19599,7 +19599,7 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.483,
      0.249,
@@ -19717,7 +19717,7 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.279,
      0.274,
@@ -19835,7 +19835,7 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.548,
      0.248,
@@ -19953,7 +19953,7 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.322,
      0.275,
@@ -20071,7 +20071,7 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.64,
      0.214,
@@ -20189,7 +20189,7 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.431,
      0.291,
@@ -20307,7 +20307,7 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.618,
      0.227,
@@ -20425,7 +20425,7 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.394,
      0.267,
@@ -20543,7 +20543,7 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.483,
      0.256,
@@ -20661,7 +20661,7 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.202,
      0.251,
@@ -20779,7 +20779,7 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.613,
      0.243,
@@ -20897,7 +20897,7 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-23",
+    "erstelltAm": "2026-12-24",
     "p": [
      0.518,
      0.267,
@@ -21013,6 +21013,37 @@
      0.3292
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-24",
+    "p": [
+     0.411,
+     0.261,
+     0.328
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.4277,
+      0.2431,
+      0.3292
+     ],
+     "F": [
+      0.427,
+      0.2467,
+      0.3262
+     ],
+     "Absd": [
+      0.4277,
+      0.2431,
+      0.3292
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 0,
+     "dq_bsd_fehlt": 2
+    }
    }
   },
   "en.1|2026-12-30|citycoventry|brentford": {
@@ -21100,6 +21131,37 @@
      0.5816
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-24",
+    "p": [
+     0.209,
+     0.222,
+     0.568
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.1873,
+      0.2311,
+      0.5816
+     ],
+     "F": [
+      0.1909,
+      0.2282,
+      0.5809
+     ],
+     "Absd": [
+      0.1873,
+      0.2311,
+      0.5816
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -1,
+     "dq_bsd_fehlt": -1
+    }
    }
   },
   "en.1|2026-12-30|crystalpalace|bournemouth": {
@@ -21187,6 +21249,37 @@
      0.4846
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-24",
+    "p": [
+     0.274,
+     0.247,
+     0.479
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.2681,
+      0.2472,
+      0.4846
+     ],
+     "F": [
+      0.273,
+      0.2488,
+      0.4782
+     ],
+     "Absd": [
+      0.2681,
+      0.2472,
+      0.4846
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -3,
+     "dq_bsd_fehlt": 2
+    }
    }
   },
   "en.1|2026-12-30|fulham|arsenal": {
@@ -21274,6 +21367,37 @@
      0.6207
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-24",
+    "p": [
+     0.163,
+     0.245,
+     0.591
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.1346,
+      0.2447,
+      0.6207
+     ],
+     "F": [
+      0.1343,
+      0.2405,
+      0.6251
+     ],
+     "Absd": [
+      0.1346,
+      0.2447,
+      0.6207
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -2,
+     "dq_bsd_fehlt": 3
+    }
    }
   },
   "en.1|2026-12-30|ipswichtown|chelsea": {
@@ -21361,6 +21485,37 @@
      0.5115
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-24",
+    "p": [
+     0.243,
+     0.234,
+     0.524
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.242,
+      0.2465,
+      0.5115
+     ],
+     "F": [
+      0.2456,
+      0.2485,
+      0.5059
+     ],
+     "Absd": [
+      0.242,
+      0.2465,
+      0.5115
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 0,
+     "dq_bsd_fehlt": 1
+    }
    }
   },
   "en.1|2026-12-30|manchesterunited|sunderland": {
@@ -21448,6 +21603,37 @@
      0.2111
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-24",
+    "p": [
+     0.507,
+     0.259,
+     0.234
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.5257,
+      0.2632,
+      0.2111
+     ],
+     "F": [
+      0.5228,
+      0.2691,
+      0.2081
+     ],
+     "Absd": [
+      0.5257,
+      0.2632,
+      0.2111
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 0,
+     "dq_bsd_fehlt": 0
+    }
    }
   },
   "en.1|2026-12-30|newcastleunited|forestnottingham": {
@@ -21535,6 +21721,37 @@
      0.2618
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-24",
+    "p": [
+     0.473,
+     0.267,
+     0.26
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.491,
+      0.2472,
+      0.2618
+     ],
+     "F": [
+      0.4844,
+      0.2532,
+      0.2624
+     ],
+     "Absd": [
+      0.491,
+      0.2472,
+      0.2618
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 1,
+     "dq_bsd_fehlt": 0
+    }
    }
   }
  },
