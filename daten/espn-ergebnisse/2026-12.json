@@ -8483,6 +8483,86 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401878500",
+   "providerCompetitionSlug": "sco.2",
+   "providerCompetitionName": "Scottish Championship",
+   "datum": "2026-12-23",
+   "kickoffUtc": "2026-12-23T19:45Z",
+   "heim": "Ayr United",
+   "gast": "Greenock Morton",
+   "torHeim": 1,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "248",
+      "teamDisplayName": "Ayr United",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "411",
+      "teamDisplayName": "Greenock Morton",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-24T03:44:17.994Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401878501",
+   "providerCompetitionSlug": "sco.2",
+   "providerCompetitionName": "Scottish Championship",
+   "datum": "2026-12-23",
+   "kickoffUtc": "2026-12-23T19:30Z",
+   "heim": "Arbroath",
+   "gast": "Inverness Caledonian Thistle",
+   "torHeim": 0,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "252",
+      "teamDisplayName": "Arbroath",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     },
+     {
+      "teamId": "253",
+      "teamDisplayName": "Inverness Caledonian Thistle",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-24T03:44:17.763Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401878502",
    "providerCompetitionSlug": "sco.2",
    "providerCompetitionName": "Scottish Championship",
@@ -21483,6 +21563,46 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401896717",
+   "providerCompetitionSlug": "gre.1",
+   "providerCompetitionName": "Greek Super League",
+   "datum": "2026-12-23",
+   "kickoffUtc": "2026-12-23T18:00Z",
+   "heim": "Olympiacos",
+   "gast": "AEK Athens",
+   "torHeim": 1,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "435",
+      "teamDisplayName": "Olympiacos",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     },
+     {
+      "teamId": "887",
+      "teamDisplayName": "AEK Athens",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:0",
+   "fetchedAt": "2026-12-24T03:44:19.343Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401896718",
    "providerCompetitionSlug": "gre.1",
    "providerCompetitionName": "Greek Super League",
@@ -32666,6 +32786,46 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401939380",
+   "providerCompetitionSlug": "club.friendly",
+   "providerCompetitionName": "Club Friendly",
+   "datum": "2026-12-23",
+   "kickoffUtc": "2026-12-23T18:30Z",
+   "heim": "Botafogo PB",
+   "gast": "Quinho FC",
+   "torHeim": 1,
+   "torGast": 2,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "17317",
+      "teamDisplayName": "Botafogo PB",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "134207",
+      "teamDisplayName": "Quinho FC",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "2"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-24T03:44:32.579Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401939381",
    "providerCompetitionSlug": "club.friendly",
    "providerCompetitionName": "Club Friendly",
@@ -32786,6 +32946,46 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401942555",
+   "providerCompetitionSlug": "club.friendly",
+   "providerCompetitionName": "Club Friendly",
+   "datum": "2026-12-23",
+   "kickoffUtc": "2026-12-23T21:30Z",
+   "heim": "Puebla",
+   "gast": "Necaxa",
+   "torHeim": 4,
+   "torGast": 5,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "231",
+      "teamDisplayName": "Puebla",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "4"
+      ]
+     },
+     {
+      "teamId": "229",
+      "teamDisplayName": "Necaxa",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "5"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-24T03:44:33.158Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401942556",
    "providerCompetitionSlug": "club.friendly",
    "providerCompetitionName": "Club Friendly",
@@ -32866,6 +33066,126 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401942560",
+   "providerCompetitionSlug": "club.friendly",
+   "providerCompetitionName": "Club Friendly",
+   "datum": "2026-12-23",
+   "kickoffUtc": "2026-12-23T21:00Z",
+   "heim": "Atlético de San Luis",
+   "gast": "Club Jaiba Brava",
+   "torHeim": 1,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "15720",
+      "teamDisplayName": "Atlético de San Luis",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "10131",
+      "teamDisplayName": "Club Jaiba Brava",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-24T03:44:32.964Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401942563",
+   "providerCompetitionSlug": "club.friendly",
+   "providerCompetitionName": "Club Friendly",
+   "datum": "2026-12-24",
+   "kickoffUtc": "2026-12-24T01:00Z",
+   "heim": "Venados FC",
+   "gast": "América",
+   "torHeim": 1,
+   "torGast": 2,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "10124",
+      "teamDisplayName": "Venados FC",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "227",
+      "teamDisplayName": "América",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "2"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-24T03:44:33.350Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401944366",
+   "providerCompetitionSlug": "club.friendly",
+   "providerCompetitionName": "Club Friendly",
+   "datum": "2026-12-23",
+   "kickoffUtc": "2026-12-23T18:30Z",
+   "heim": "Santos",
+   "gast": "Cruz Azul Hidalgo",
+   "torHeim": 2,
+   "torGast": 2,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "225",
+      "teamDisplayName": "Santos",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "2"
+      ]
+     },
+     {
+      "teamId": "9371",
+      "teamDisplayName": "Cruz Azul Hidalgo",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "2"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-24T03:44:32.772Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401945252",
    "providerCompetitionSlug": "club.friendly",
    "providerCompetitionName": "Club Friendly",
@@ -32943,6 +33263,46 @@
    },
    "halbzeit": "0:0",
    "fetchedAt": "2026-12-19T02:44:18.514Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401945375",
+   "providerCompetitionSlug": "club.friendly",
+   "providerCompetitionName": "Club Friendly",
+   "datum": "2026-12-23",
+   "kickoffUtc": "2026-12-23T13:00Z",
+   "heim": "Maringá",
+   "gast": "Gremio Prudente",
+   "torHeim": 2,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "17715",
+      "teamDisplayName": "Maringá",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "2"
+      ]
+     },
+     {
+      "teamId": "134303",
+      "teamDisplayName": "Gremio Prudente",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-24T03:44:32.386Z"
   },
   {
    "provider": "espn",
