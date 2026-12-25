@@ -5,29 +5,29 @@
   "aufst"
  ],
  "lernstand": "L29",
- "pruefsumme": "3fa2fb4b",
+ "pruefsumme": "137f0278",
  "versuchteIdeen": 192,
- "huerdeAuswahl": 4.61,
+ "huerdeAuswahl": 4.68,
  "huerdeHerkunft": "Pruefbuch-Versuch der letzten Merkmalswahl (lagen.json)",
  "A_entwicklung": {
   "was": "Pruefsaisons, Spiele mit Aufstellungsdaten; nach Sichtung gewaehlt, Auswahl-Optimismus moeglich",
   "spiele": 2056,
-  "vorsprung": 0.00356,
+  "vorsprung": 0.00365,
   "standardfehlerSpieltag": 0.00242,
   "blockbootstrap": {
-   "mittel": 0.00356,
+   "mittel": 0.00365,
    "bereich95": [
-    -0.00029,
-    0.00758
+    -0.00023,
+    0.00771
    ],
-   "pEinseitig": 0.0365,
+   "pEinseitig": 0.034,
    "wochenBloecke": 39,
    "ziehungen": 2000
   }
  },
  "B_retrospektiv": {
   "was": "Holdout NICHT neu gerechnet",
-  "stand": "Lernstand hat sich seit dem protokollierten Blick geaendert (Pruefsumme 3fa2fb4b statt af6fa60d). Es gilt der protokollierte Blick in versiegelt.json; ein neuer Blick waere ein weiterer Test auf schon gesehenen Spielen."
+  "stand": "Lernstand hat sich seit dem protokollierten Blick geaendert (Pruefsumme 137f0278 statt af6fa60d). Es gilt der protokollierte Blick in versiegelt.json; ein neuer Blick waere ein weiterer Test auf schon gesehenen Spielen."
  },
  "C_prospektiv": {
   "was": "handelbare Vorab-Validierung",

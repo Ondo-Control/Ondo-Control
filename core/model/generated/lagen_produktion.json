@@ -8,16 +8,16 @@
    "gruppen": [
     "staerke"
    ],
-   "trainingsspiele": 64901,
-   "gewichtsspiele": 64901,
+   "trainingsspiele": 64903,
+   "gewichtsspiele": 64903,
    "rundenwahl": {
-    "runde": 400,
-    "training": 55141,
-    "stopp": 9760,
-    "stoppAb": "2024-01-14",
-    "gewichtsspiele": 64901
+    "runde": 396,
+    "training": 55166,
+    "stopp": 9737,
+    "stoppAb": "2024-01-15",
+    "gewichtsspiele": 64903
    },
-   "freigegebeneSpiele": 4,
+   "freigegebeneSpiele": 6,
    "freigegebene": [
     [
      "fx20261221_chelsea_astonvilla",
@@ -34,22 +34,30 @@
     [
      "fx20261221_famalicao_porto",
      "pt.1|2026-12-21|famalicao|porto"
+    ],
+    [
+     "fx20261222_bragaclubedesporting_academicodeviseu",
+     "pt.1|2026-12-22|bragaclubedesporting|academicodeviseu"
+    ],
+    [
+     "fx20261222_clubedeportugalsporting_estorilgdpraia",
+     "pt.1|2026-12-22|clubedeportugalsporting|estorilgdpraia"
     ]
    ],
    "vorStichtagSpiele": 64897,
    "vorStichtagBis": "2026-05-24",
-   "bis": "2026-12-21",
+   "bis": "2026-12-22",
    "stichtag": "2026-08-01",
-   "pruefsumme": "da0f7ae2",
-   "runde": 400,
+   "pruefsumme": "dd0ef45e",
+   "runde": 396,
    "wirkung": {
     "gewinn": true,
-    "groesstesGewicht": 0.1219,
-    "stoppOhne": 1.00341,
-    "stoppMit": 1.00204,
-    "vorsprungStopp": 0.00136,
-    "rundeMit": 400,
-    "rundeOhne": 366,
+    "groesstesGewicht": 0.12285,
+    "stoppOhne": 1.00311,
+    "stoppMit": 1.00176,
+    "vorsprungStopp": 0.00135,
+    "rundeMit": 396,
+    "rundeOhne": 392,
     "grund": null
    },
    "erkenntnisse": [],
@@ -65,22 +73,22 @@
    ],
    "gewichte": [
     [
-     0.6763,
-     0.1767,
-     0.03982,
-     0.1476
+     0.6765,
+     0.17627,
+     0.04031,
+     0.14777
     ],
     [
-     0.14524,
-     0.77223,
-     0.10409,
-     -0.00458
+     0.14499,
+     0.77266,
+     0.10361,
+     -0.00462
     ],
     [
-     0.17845,
+     0.1785,
      0.05107,
-     0.85609,
-     -0.14303
+     0.85608,
+     -0.14315
     ]
    ],
    "standardisierung": {
@@ -88,13 +96,13 @@
      "lnH": 0,
      "lnD": 0,
      "lnA": 0,
-     "dElo": 0.15005281960932285
+     "dElo": 0.1500756213151853
     },
     "streuung": {
      "lnH": 1,
      "lnD": 1,
      "lnA": 1,
-     "dElo": 0.32054088145442633
+     "dElo": 0.32056297118267796
     }
    }
   },
@@ -119,14 +127,14 @@
    "vorStichtagBis": "2026-05-24",
    "bis": "2026-05-24",
    "stichtag": "2026-08-01",
-   "pruefsumme": "00aa9330",
+   "pruefsumme": "4a407950",
    "runde": 262,
    "wirkung": {
     "gewinn": true,
     "groesstesGewicht": 0.16166,
-    "stoppOhne": 0.9888,
-    "stoppMit": 0.9834,
-    "vorsprungStopp": 0.0054,
+    "stoppOhne": 0.98891,
+    "stoppMit": 0.98346,
+    "vorsprungStopp": 0.00546,
     "rundeMit": 262,
     "rundeOhne": 0,
     "grund": null
@@ -146,28 +154,28 @@
    ],
    "gewichte": [
     [
-     0.68179,
-     0.11041,
-     0.10053,
-     0.16347,
-     0.11025,
-     -0.04993
+     0.68163,
+     0.11071,
+     0.10034,
+     0.16352,
+     0.11028,
+     -0.04986
     ],
     [
-     0.15073,
-     0.76458,
-     0.11628,
-     -0.01514,
-     0.01211,
-     -0.01496
+     0.1508,
+     0.76424,
+     0.11637,
+     -0.01543,
+     0.01253,
+     -0.01499
     ],
     [
-     0.16748,
-     0.12501,
-     0.7832,
-     -0.14833,
-     -0.12236,
-     0.06489
+     0.16757,
+     0.12504,
+     0.78329,
+     -0.14809,
+     -0.1228,
+     0.06484
     ]
    ],
    "standardisierung": {
@@ -421,6 +429,13 @@
    "trainingsspiele": 64901,
    "zuwachs": -2748,
    "pruefsumme": "da0f7ae2"
+  },
+  {
+   "menge": "alle",
+   "bis": "2026-12-22",
+   "trainingsspiele": 64903,
+   "zuwachs": 2,
+   "pruefsumme": "dd0ef45e"
   }
  ]
 }

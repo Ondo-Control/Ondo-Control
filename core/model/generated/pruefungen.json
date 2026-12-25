@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "ideenGesamt": 192,
- "huerde": 4.61,
- "aufnahmeVersuche": 26,
+ "huerde": 4.68,
+ "aufnahmeVersuche": 28,
  "aufgenommen": 0,
  "kriterien": {
   "geprueft": 19,
@@ -22,5 +22,5 @@
   "ausreichend": false,
   "funde": 0
  },
- "text": "Ich habe bisher 192 Ideen geprueft (dazu 26 Versuche mit gefundenen Daten). Alle Entscheidungen teilen sich ein Fehlerbudget von 5 % (Pruefbuch); jeder Versuch hat seine eigene Huerde, die der letzten Merkmalswahl liegt bei z = 4,61. Pruefbuch: 12 Versuche, verbraucht 4,615 % von 5 %. Kriterien: 19 geprueft, 2 aktiv, 9 offen, 3 ohne_quelle. Gewicht gegen den Markt: bleibt bei den festen 5 % nach 0 Spielen. Uneinigkeit mit dem Markt: noch zu wenige Spiele."
+ "text": "Ich habe bisher 192 Ideen geprueft (dazu 28 Versuche mit gefundenen Daten). Alle Entscheidungen teilen sich ein Fehlerbudget von 5 % (Pruefbuch); jeder Versuch hat seine eigene Huerde, die der letzten Merkmalswahl liegt bei z = 4,68. Pruefbuch: 16 Versuche, verbraucht 4,706 % von 5 %. Kriterien: 19 geprueft, 2 aktiv, 9 offen, 3 ohne_quelle. Gewicht gegen den Markt: bleibt bei den festen 5 % nach 0 Spielen. Uneinigkeit mit dem Markt: noch zu wenige Spiele."
 }

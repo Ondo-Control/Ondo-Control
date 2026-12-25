@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "huerde": 4.61,
+ "huerde": 4.68,
  "zaehlerVersuche": 76,
  "anzahl": {
   "geprueft": 19,
@@ -17,13 +17,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": 0.05,
-     "vorsprung": 0.00001,
+     "z": 0.07,
+     "vorsprung": 0.00002,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": 0,
-     "vorsprung": 0,
+     "z": 0.02,
+     "vorsprung": 0.00001,
      "besteHuerde": false
     }
    },
@@ -34,7 +34,7 @@
     "dGd5",
     "dGd10"
    ],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Heim-/Auswaertsform",
@@ -43,12 +43,12 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -1.77,
+     "z": -1.79,
      "vorsprung": -0.00016,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -1.68,
+     "z": -1.69,
      "vorsprung": -0.00031,
      "besteHuerde": false
     }
@@ -56,7 +56,7 @@
    "merkmale": [
     "dOrt"
    ],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Ruhetage seit letztem Spiel (nur Liga)",
@@ -70,7 +70,7 @@
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": 0.1,
+     "z": 0.09,
      "vorsprung": 0.00001,
      "besteHuerde": false
     }
@@ -78,7 +78,7 @@
    "merkmale": [
     "dRuhe"
    ],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Saisonstand (Punkte, Tordifferenz)",
@@ -87,12 +87,12 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": 1.78,
-     "vorsprung": 0.00026,
+     "z": 1.76,
+     "vorsprung": 0.00025,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": 0.39,
+     "z": 0.41,
      "vorsprung": 0.00004,
      "besteHuerde": false
     }
@@ -101,7 +101,7 @@
     "dSaisonPpg",
     "dSaisonGd"
    ],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Staerke (Elo)",
@@ -110,20 +110,20 @@
    "status": "aktiv",
    "messung": {
     "alle": {
-     "z": 5.37,
+     "z": 5.4,
      "vorsprung": 0.00128,
      "besteHuerde": true
     },
     "mitAufstellung": {
-     "z": 5.11,
-     "vorsprung": 0.00299,
+     "z": 5.13,
+     "vorsprung": 0.00301,
      "besteHuerde": true
     }
    },
    "merkmale": [
     "dElo"
    ],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Torniveau der letzten Spiele",
@@ -132,7 +132,7 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -1.03,
+     "z": -1.04,
      "vorsprung": -0.00017,
      "besteHuerde": false
     },
@@ -145,7 +145,7 @@
    "merkmale": [
     "tempo10"
    ],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Serien (ohne Niederlage / ohne Sieg)",
@@ -154,13 +154,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": 0.62,
-     "vorsprung": 0.0001,
+     "z": 0.63,
+     "vorsprung": 0.00011,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": 0.24,
-     "vorsprung": 0.00004,
+     "z": 0.29,
+     "vorsprung": 0.00005,
      "besteHuerde": false
     }
    },
@@ -168,7 +168,7 @@
     "dSerieU",
     "dSerieS"
    ],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Spiele in 7/14/21 Tagen",
@@ -177,13 +177,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -0.66,
+     "z": -0.67,
      "vorsprung": -0.00008,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -0.1,
-     "vorsprung": -0.00004,
+     "z": -0.13,
+     "vorsprung": -0.00005,
      "besteHuerde": false
     }
    },
@@ -192,7 +192,7 @@
     "dLast14",
     "dLast21"
    ],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Tore und Gegentore getrennt",
@@ -201,13 +201,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -0.05,
-     "vorsprung": -0.00001,
+     "z": -0.02,
+     "vorsprung": 0,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": 2.12,
-     "vorsprung": 0.00082,
+     "z": 2.14,
+     "vorsprung": 0.00083,
      "besteHuerde": false
     }
    },
@@ -215,7 +215,7 @@
     "dGf10",
     "dGa10"
    ],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Direkte Duelle (letzte 5)",
@@ -224,20 +224,20 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": 2.46,
-     "vorsprung": 0.00043,
+     "z": 2.49,
+     "vorsprung": 0.00044,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": 3,
-     "vorsprung": 0.00108,
+     "z": 3.03,
+     "vorsprung": 0.00109,
      "besteHuerde": false
     }
    },
    "merkmale": [
     "dDuell"
    ],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Saisonfortschritt",
@@ -246,20 +246,20 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -1.92,
+     "z": -1.96,
      "vorsprung": -0.00023,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": 0.36,
-     "vorsprung": 0.00011,
+     "z": 0.32,
+     "vorsprung": 0.0001,
      "besteHuerde": false
     }
    },
    "merkmale": [
     "saisonFortschritt"
    ],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Terminlast mit Europapokal",
@@ -268,13 +268,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -0.99,
-     "vorsprung": -0.00037,
+     "z": -1,
+     "vorsprung": -0.00038,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -0.71,
-     "vorsprung": -0.00026,
+     "z": -0.74,
+     "vorsprung": -0.00027,
      "besteHuerde": false
     }
    },
@@ -285,7 +285,7 @@
     "dEuRuhe",
     "dEu14"
    ],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Motivation: Naehe zu Titel, Europa-Rang, Abstieg aus der Tabelle",
@@ -294,13 +294,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": 2.28,
-     "vorsprung": 0.00072,
+     "z": 2.25,
+     "vorsprung": 0.00071,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": 2.08,
-     "vorsprung": 0.00126,
+     "z": 2.06,
+     "vorsprung": 0.00125,
      "besteHuerde": false
     }
    },
@@ -309,7 +309,7 @@
     "dEuropa",
     "dAbstieg"
    ],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Reise der Gastmannschaft (Entfernung)",
@@ -318,12 +318,12 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -0.03,
-     "vorsprung": 0,
+     "z": -0.06,
+     "vorsprung": -0.00001,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": 3.42,
+     "z": 3.4,
      "vorsprung": 0.00071,
      "besteHuerde": false
     }
@@ -331,7 +331,7 @@
    "merkmale": [
     "reiseKm"
    ],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Wetter am Spieltag (Regen, Wind, Temperatur)",
@@ -344,7 +344,7 @@
     "wind",
     "temp"
    ],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Nationale Pokalspiele (DFB-Pokal, FA Cup, EFL Cup, Copa del Rey, Coppa Italia)",
@@ -353,13 +353,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": -1.47,
-     "vorsprung": -0.00044,
+     "z": -1.49,
+     "vorsprung": -0.00045,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": 0.44,
-     "vorsprung": 0.00019,
+     "z": 0.43,
+     "vorsprung": 0.00018,
      "besteHuerde": false
     }
    },
@@ -368,7 +368,7 @@
     "dPo14",
     "dPoRuhe"
    ],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Trainerwechsel (neuer Trainer, Amtsdauer)",
@@ -383,7 +383,7 @@
     },
     "mitAufstellung": {
      "z": 1.72,
-     "vorsprung": 0.00079,
+     "vorsprung": 0.00078,
      "besteHuerde": false
     }
    },
@@ -391,7 +391,7 @@
     "dTrNeu",
     "dTrDauer"
    ],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Nachrichtenlage je Verein (Ton, Menge, Unruhe-Themen)",
@@ -405,7 +405,7 @@
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -1.32,
+     "z": -1.34,
      "vorsprung": -0.00043,
      "besteHuerde": false
     }
@@ -415,7 +415,7 @@
     "dNaSpitze",
     "dNaUnruhe"
    ],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Rueckkehr zur Mitte (extreme Serien, stark zum Mittelwert gezogene Form)",
@@ -429,8 +429,8 @@
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": -0.05,
-     "vorsprung": -0.00001,
+     "z": -0.06,
+     "vorsprung": -0.00002,
      "besteHuerde": false
     }
    },
@@ -438,7 +438,7 @@
     "dFormExtrem",
     "dFormSchrumpf"
    ],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "pi-Ratings (Heim- und Auswaertsstaerke in Toren, nach jedem Spiel nachgestellt)",
@@ -447,13 +447,13 @@
    "status": "geprueft",
    "messung": {
     "alle": {
-     "z": 2.05,
-     "vorsprung": 0.00047,
+     "z": 2.06,
+     "vorsprung": 0.00048,
      "besteHuerde": false
     },
     "mitAufstellung": {
-     "z": 1.51,
-     "vorsprung": 0.00033,
+     "z": 1.55,
+     "vorsprung": 0.00034,
      "besteHuerde": false
     }
    },
@@ -461,7 +461,7 @@
     "piErw",
     "dPiAlle"
    ],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Aufstellung und Marktwert der Startelf, Ausfaelle",
@@ -470,8 +470,8 @@
    "status": "aktiv",
    "messung": {
     "mitAufstellung": {
-     "z": 6.1,
-     "vorsprung": 0.00824,
+     "z": 6.11,
+     "vorsprung": 0.00825,
      "besteHuerde": true
     }
    },
@@ -480,7 +480,7 @@
     "dLnBest",
     "dFehlt"
    ],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "xG / Schussqualitaet",
@@ -489,7 +489,7 @@
    "status": "offen",
    "messung": {},
    "merkmale": [],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Schiedsrichter (Strenge, Heimneigung)",
@@ -498,7 +498,7 @@
    "status": "offen",
    "messung": {},
    "merkmale": [],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Verletzte und Sperren ueber die ganze Geschichte",
@@ -507,7 +507,7 @@
    "status": "ohne_quelle",
    "messung": {},
    "merkmale": [],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Aufstellung vor Anstoss fuer kommende Spiele",
@@ -516,7 +516,7 @@
    "status": "offen",
    "messung": {},
    "merkmale": [],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Quoten als Merkmal",
@@ -525,7 +525,7 @@
    "status": "offen",
    "messung": {},
    "merkmale": [],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Sharp Money / Wettvolumen",
@@ -534,7 +534,7 @@
    "status": "ohne_quelle",
    "messung": {},
    "merkmale": [],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Wettervorhersage fuer kommende Spiele",
@@ -543,7 +543,7 @@
    "status": "offen",
    "messung": {},
    "merkmale": [],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Hoehe des Stadions",
@@ -552,7 +552,7 @@
    "status": "ohne_quelle",
    "messung": {},
    "merkmale": [],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Laenderspiel-Pausen je Mannschaft",
@@ -561,7 +561,7 @@
    "status": "offen",
    "messung": {},
    "merkmale": [],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Trainerwechsel",
@@ -570,7 +570,7 @@
    "status": "offen",
    "messung": {},
    "merkmale": [],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Derby / Rivalitaet",
@@ -579,7 +579,7 @@
    "status": "offen",
    "messung": {},
    "merkmale": [],
-   "huerde": 4.61
+   "huerde": 4.68
   },
   {
    "name": "Anstosszeit und Wochentag",
@@ -588,7 +588,7 @@
    "status": "geprueft",
    "messung": {},
    "merkmale": [],
-   "huerde": 4.61
+   "huerde": 4.68
   }
  ]
 }
