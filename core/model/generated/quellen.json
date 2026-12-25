@@ -179,9 +179,57 @@
   "brauchbar": 34,
   "kandidaten": [
    {
+    "name": "THE STORY OF THE BALLON D'OR: THE HISTORY, EVOLUTION, AND PRESTIGE OF FOOTBALL'S ULTIMATE INDIVIDUAL PRIZE",
+    "quelle": "https://zenodo.org/records/21351131",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "Data from: Robust clustering of languages across Wikipedia growth",
+    "quelle": "https://zenodo.org/records/4939212",
+    "lizenz": "cc-zero",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "Where Football Clubs Come From: Founding Years of Association Football Clubs in Wikidata, from Sheffield FC in 1857 to Today",
+    "quelle": "https://zenodo.org/records/24136733",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "Wikipedia Academic Disciplines Network",
+    "quelle": "https://zenodo.org/records/7703245",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
     "name": "O'ZBEKISTON SPORT ILMIDA RAQAMLI TEXNOLOGIYALARNI RIVOJLANTIRISH ISTIQBOLLARI",
     "quelle": "https://zenodo.org/records/18437829",
     "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "Could Your Town Fit in Its Stadium? Sports Venues Bigger than the Towns They Stand In",
+    "quelle": "https://zenodo.org/records/24136293",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "Number of scholarly articles by country",
+    "quelle": "https://zenodo.org/records/4051056",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "Carbon ledgers and the metrics of just transition in South Asia, 1990–2024",
+    "quelle": "https://zenodo.org/records/20287457",
+    "lizenz": "cc-by-4.0",
+    "lizenzSeite": "auf der Seite bestaetigt"
+   },
+   {
+    "name": "TopiOCQA raw Wikipedia data",
+    "quelle": "https://zenodo.org/records/6173228",
+    "lizenz": "cc-zero",
     "lizenzSeite": "auf der Seite bestaetigt"
    },
    {
@@ -209,14 +257,14 @@
     "lizenzSeite": "auf der Seite bestaetigt"
    },
    {
-    "name": "SEMANTIC-FUNCTIONAL FIELDS, STYLISTIC-SEMANTIC DEVICES AND DISCURSIVE DYNAMICS IN ENGLISH AND UZBEK FOOTBALL COMMENTARY: A CONTRASTIVE STUDY",
-    "quelle": "https://zenodo.org/records/22943281",
+    "name": "DISTRIBUTION OF TRAINING LOADS IN THE ANNUAL CYCLE OF FOOTBALL PLAYERS",
+    "quelle": "https://zenodo.org/records/18752291",
     "lizenz": "cc-by-4.0",
     "lizenzSeite": "auf der Seite bestaetigt"
    },
    {
-    "name": "DISTRIBUTION OF TRAINING LOADS IN THE ANNUAL CYCLE OF FOOTBALL PLAYERS",
-    "quelle": "https://zenodo.org/records/18752291",
+    "name": "SEMANTIC-FUNCTIONAL FIELDS, STYLISTIC-SEMANTIC DEVICES AND DISCURSIVE DYNAMICS IN ENGLISH AND UZBEK FOOTBALL COMMENTARY: A CONTRASTIVE STUDY",
+    "quelle": "https://zenodo.org/records/22943281",
     "lizenz": "cc-by-4.0",
     "lizenzSeite": "auf der Seite bestaetigt"
    },
@@ -227,62 +275,14 @@
     "lizenzSeite": "auf der Seite bestaetigt"
    },
    {
-    "name": "THE EFFECTIVENESS OF MODERN TRAINING METHODS IN DEVELOPING THE PHYSICAL FITNESS OF YOUNG FOOTBALLERS",
-    "quelle": "https://zenodo.org/records/21382969",
-    "lizenz": "cc-by-4.0",
-    "lizenzSeite": "auf der Seite bestaetigt"
-   },
-   {
     "name": "ANALYSIS OF THE TECHNICAL, TACTICAL AND PHYSICAL PERFORMANCE CHARACTERISTICS OF THE FRANCE NATIONAL FOOTBALL TEAM",
     "quelle": "https://zenodo.org/records/21337969",
     "lizenz": "cc-by-4.0",
     "lizenzSeite": "auf der Seite bestaetigt"
    },
    {
-    "name": "THE STORY OF THE BALLON D'OR: THE HISTORY, EVOLUTION, AND PRESTIGE OF FOOTBALL'S ULTIMATE INDIVIDUAL PRIZE",
-    "quelle": "https://zenodo.org/records/21351131",
-    "lizenz": "cc-by-4.0",
-    "lizenzSeite": "auf der Seite bestaetigt"
-   },
-   {
-    "name": "Data from: Robust clustering of languages across Wikipedia growth",
-    "quelle": "https://zenodo.org/records/4939212",
-    "lizenz": "cc-zero",
-    "lizenzSeite": "auf der Seite bestaetigt"
-   },
-   {
-    "name": "Where Football Clubs Come From: Founding Years of Association Football Clubs in Wikidata, from Sheffield FC in 1857 to Today",
-    "quelle": "https://zenodo.org/records/24136733",
-    "lizenz": "cc-by-4.0",
-    "lizenzSeite": "auf der Seite bestaetigt"
-   },
-   {
-    "name": "Wikipedia Academic Disciplines Network",
-    "quelle": "https://zenodo.org/records/7703245",
-    "lizenz": "cc-by-4.0",
-    "lizenzSeite": "auf der Seite bestaetigt"
-   },
-   {
-    "name": "Could Your Town Fit in Its Stadium? Sports Venues Bigger than the Towns They Stand In",
-    "quelle": "https://zenodo.org/records/24136293",
-    "lizenz": "cc-by-4.0",
-    "lizenzSeite": "auf der Seite bestaetigt"
-   },
-   {
-    "name": "Carbon ledgers and the metrics of just transition in South Asia, 1990–2024",
-    "quelle": "https://zenodo.org/records/20287457",
-    "lizenz": "cc-by-4.0",
-    "lizenzSeite": "auf der Seite bestaetigt"
-   },
-   {
-    "name": "Number of scholarly articles by country",
-    "quelle": "https://zenodo.org/records/4051056",
-    "lizenz": "cc-by-4.0",
-    "lizenzSeite": "auf der Seite bestaetigt"
-   },
-   {
-    "name": "French indirectly named entities",
-    "quelle": "https://zenodo.org/records/5158253",
+    "name": "THE EFFECTIVENESS OF MODERN TRAINING METHODS IN DEVELOPING THE PHYSICAL FITNESS OF YOUNG FOOTBALLERS",
+    "quelle": "https://zenodo.org/records/21382969",
     "lizenz": "cc-by-4.0",
     "lizenzSeite": "auf der Seite bestaetigt"
    },

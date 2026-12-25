@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "ab": "2026-12-24",
- "bis": "2026-12-31",
- "anzahl": 53,
+ "ab": "2026-12-25",
+ "bis": "2027-01-01",
+ "anzahl": 66,
  "ohnePrognose": 0,
  "hinweis": "Prozentzahlen sind die Rechnung des Modells, keine Garantie. Das Modell ist auf Pruefspielen schlechter als die Pinnacle-Quote (STAND). Position: keine Wette, solange keine Quote mit Quelle und Zeitstempel und kein belegter Vorteil vorliegen.",
  "spiele": [
@@ -99,7 +99,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-26T12:30:00Z",
     "anbieterSpielId": "9b2b8f1670af8c1e03edf1e9f5e2e2f7"
    },
@@ -216,7 +216,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-26T15:00:00Z",
     "anbieterSpielId": "7064340b123ba9c9621fc6e531258efa"
    },
@@ -458,7 +458,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-26T17:30:00Z",
     "anbieterSpielId": "680ffa7384c1137e4ff2049506e55af2"
    },
@@ -549,8 +549,8 @@
     "regen": 0,
     "wind": 0,
     "temp": 0,
-    "dq_bsd_stamm": -2,
-    "dq_bsd_fehlt": 1
+    "dq_bsd_stamm": -1,
+    "dq_bsd_fehlt": 0
    },
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
@@ -575,7 +575,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-26T15:00:00Z",
     "anbieterSpielId": "a9308d139486c3c9767c76add61aada4"
    },
@@ -692,7 +692,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-26T20:00:00Z",
     "anbieterSpielId": "ea74062cacb8d0c5b9267b578f2c63db"
    },
@@ -809,7 +809,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-26T15:00:00Z",
     "anbieterSpielId": "0b8ecdf8f5e3a8d2aed9fb8c890c0f25"
    },
@@ -926,7 +926,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-26T15:00:00Z",
     "anbieterSpielId": "328eadc860cab9e8fb910ea92bc52281"
    },
@@ -1043,7 +1043,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-26T12:30:00Z",
     "anbieterSpielId": "a85c893b7b5227423127b9fdfaa08c8c"
    },
@@ -1160,7 +1160,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-26T15:00:00Z",
     "anbieterSpielId": "314e3c225a7fd237280c9630b2cec9f2"
    },
@@ -1277,7 +1277,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-26T15:00:00Z",
     "anbieterSpielId": "8e5dc78d8cc905482fadfab96edc31c3"
    },
@@ -1369,7 +1369,7 @@
     "wind": 0,
     "temp": 0,
     "dq_bsd_stamm": 0,
-    "dq_bsd_fehlt": -1
+    "dq_bsd_fehlt": 0
    },
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
@@ -1394,7 +1394,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-26T15:00:00Z",
     "anbieterSpielId": "b5e0cc7b85ce8076bc34ed6def01a063"
    },
@@ -1511,7 +1511,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-26T15:00:00Z",
     "anbieterSpielId": "d922f07d0e54f5fa9b184e49187b4d6d"
    },
@@ -1628,7 +1628,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-26T15:00:00Z",
     "anbieterSpielId": "79dcbbbd67ed17ef1ca23339107867dc"
    },
@@ -1745,7 +1745,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-26T15:00:00Z",
     "anbieterSpielId": "1ce889191716c2463b6fc13c224fcdab"
    },
@@ -1862,7 +1862,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-26T12:30:00Z",
     "anbieterSpielId": "4ef09d78018f0bcc1c0d7365760e00a8"
    },
@@ -1979,7 +1979,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-26T15:00:00Z",
     "anbieterSpielId": "3b30b37910c1a84cb509453cb81d898d"
    },
@@ -2096,7 +2096,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-26T15:00:00Z",
     "anbieterSpielId": "61bf45ee8c5c3d4adbe8352cdab1a3fc"
    },
@@ -2213,7 +2213,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-26T15:00:00Z",
     "anbieterSpielId": "9f478edaec4fc063be0265735992857e"
    },
@@ -2343,7 +2343,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-27T14:00:00Z",
     "anbieterSpielId": "35e5fdddd98872b3c4efe4a58ce46563"
    },
@@ -2460,7 +2460,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-27T19:00:00Z",
     "anbieterSpielId": "66cb0f1b125af7ca4659af3183762b24"
    },
@@ -2577,7 +2577,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-27T16:30:00Z",
     "anbieterSpielId": "5b74cd66d034e40568553b0e702b69f1"
    },
@@ -2694,7 +2694,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:17Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-27T15:30:00Z",
     "anbieterSpielId": "054964c59ca26de663dc123ca3d6f0c5"
    },
@@ -3789,7 +3789,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-29T20:15:00Z",
     "anbieterSpielId": "bcbe960e6a5b39536305f784e72be6c9"
    },
@@ -3906,7 +3906,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-29T19:30:00Z",
     "anbieterSpielId": "11f8dde7b5944d106be79aee8c88f4db"
    },
@@ -4135,7 +4135,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/unibet_se",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-29T20:00:00Z",
     "anbieterSpielId": "da614c397d7e606863247ea98b998b13"
    },
@@ -4252,7 +4252,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/unibet_se",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-29T19:45:00Z",
     "anbieterSpielId": "d81204c5ccbb5c398f828485430bd212"
    },
@@ -4344,7 +4344,7 @@
     "wind": 0,
     "temp": 0,
     "dq_bsd_stamm": -3,
-    "dq_bsd_fehlt": 2
+    "dq_bsd_fehlt": 1
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
@@ -4369,7 +4369,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/unibet_se",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-29T19:45:00Z",
     "anbieterSpielId": "99af2e7079e930122d2be1d425da4bb7"
    },
@@ -4486,7 +4486,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/unibet_se",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-29T19:45:00Z",
     "anbieterSpielId": "052cf565c951029b5c3a3fb75ba31b62"
    },
@@ -4603,7 +4603,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/unibet_se",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-29T19:45:00Z",
     "anbieterSpielId": "1464e5b2d666925ef7cf20fdc9540e0e"
    },
@@ -4720,7 +4720,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/unibet_se",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-29T19:45:00Z",
     "anbieterSpielId": "4ab02caf3f250a3f93f2bef187c94082"
    },
@@ -4837,7 +4837,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/unibet_se",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-29T19:45:00Z",
     "anbieterSpielId": "329f6584171248cf65e86ad42b7934fb"
    },
@@ -4954,7 +4954,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/unibet_se",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-29T20:15:00Z",
     "anbieterSpielId": "3cbc4bf7f4501bec1088b15aa1fd19e7"
    },
@@ -5071,7 +5071,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/unibet_se",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-29T19:45:00Z",
     "anbieterSpielId": "4e17fad141a9395cd652d186d98607ea"
    },
@@ -5188,7 +5188,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/unibet_se",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-29T19:45:00Z",
     "anbieterSpielId": "dd1720cb77d181b17fd0b9da9685f471"
    },
@@ -5305,7 +5305,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/unibet_se",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-29T19:45:00Z",
     "anbieterSpielId": "9ff1eae910f9d622906b6d019f1a6569"
    },
@@ -5422,7 +5422,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/leovegas_se",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-29T18:00:00Z",
     "anbieterSpielId": "e071b095b2c65b9f2657cef50f475b7b"
    },
@@ -5552,7 +5552,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-30T20:15:00Z",
     "anbieterSpielId": "3a22512dccf13c475e6592e80fc898e3"
    },
@@ -5669,7 +5669,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-30T19:30:00Z",
     "anbieterSpielId": "59173e89b34c91bdb63264dfe7bc8d44"
    },
@@ -5786,7 +5786,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-30T19:30:00Z",
     "anbieterSpielId": "614e16c3fea8e90c03ccb61f5f66eea7"
    },
@@ -5903,7 +5903,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-30T19:30:00Z",
     "anbieterSpielId": "dd26c58d8d16d61459d2f466db206ed5"
    },
@@ -5994,8 +5994,8 @@
     "regen": 0,
     "wind": 0,
     "temp": 0,
-    "dq_bsd_stamm": 0,
-    "dq_bsd_fehlt": 1
+    "dq_bsd_stamm": 1,
+    "dq_bsd_fehlt": 0
    },
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
@@ -6033,7 +6033,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-30T20:15:00Z",
     "anbieterSpielId": "9c2249676e25040a6e28e430b8067ed3"
    },
@@ -6150,7 +6150,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-30T19:30:00Z",
     "anbieterSpielId": "f75d58e41afc77de7f5e1fbf892a579d"
    },
@@ -6267,7 +6267,7 @@
     "grund": "Vorteil gegen die Quote nicht belegt",
     "quoteGeprueft": true,
     "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-24T17:27:16Z",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
     "anstossUtc": "2026-12-30T19:30:00Z",
     "anbieterSpielId": "7173e037440dfe4d2677523af25d7a9c"
    },
@@ -6290,11 +6290,1652 @@
     ],
     "basis": "core"
    }
+  },
+  {
+   "liga": "en.1",
+   "ligaName": "Premier League",
+   "datum": "2027-01-01",
+   "heim": "Leeds United FC",
+   "gast": "Everton FC",
+   "schluessel": {
+    "heim": "leedsunited",
+    "gast": "everton"
+   },
+   "aufstellung": {
+    "verwendet": false,
+    "grund": "Aufstellung nicht verwendbar: keine Aufstellung vorhanden"
+   },
+   "prognose": {
+    "heimsieg": 0.53,
+    "remis": 0.269,
+    "auswaertssieg": 0.201
+   },
+   "x": {
+    "lnH": -0.628,
+    "lnD": -1.367,
+    "lnA": -1.554,
+    "piErw": 0.667,
+    "dPiAlle": 0.116,
+    "dPpg3": 1,
+    "dPpg5": 1,
+    "dPpg10": 0.769,
+    "dGd5": 1,
+    "dGd10": 1.154,
+    "dOrt": 1.25,
+    "dRuhe": 0.143,
+    "dSaisonPpg": 0.464,
+    "dSaisonGd": 0.804,
+    "dElo": 0.352,
+    "tempo10": -0.25,
+    "dSerieU": 0.3,
+    "dSerieS": -0.6,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 0.308,
+    "dGa10": -0.846,
+    "dDuell": -0.25,
+    "saisonFortschritt": 0.517,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0.143,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.5,
+    "dFormSchrumpf": 0.5,
+    "dTrNeu": 0,
+    "dTrDauer": 0.082,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.138,
+    "dEuropa": 0.086,
+    "dAbstieg": -0.155,
+    "reiseKm": 0.102,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 1.559,
+    "gast": 0.877
+   },
+   "haeufigsteTorfolge": "1:0",
+   "modell": {
+    "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "pruefung": {
+    "vertrauen": "hoch",
+    "fehlt": [
+     {
+      "art": "quelle",
+      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "suchwoerter": [
+       "football",
+       "bzzoiro",
+       "sports",
+       "data"
+      ]
+     }
+    ],
+    "gruende": [
+     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+    ]
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Quote nicht pruefbar: keine Quote"
+   },
+   "alternativen": {
+    "A": [
+     0.5251,
+     0.2648,
+     0.2101
+    ],
+    "F": [
+     0.5215,
+     0.2688,
+     0.2097
+    ],
+    "Absd": [
+     0.5251,
+     0.2648,
+     0.2101
+    ],
+    "basis": "core"
+   }
+  },
+  {
+   "liga": "en.2",
+   "ligaName": "Championship",
+   "datum": "2027-01-01",
+   "heim": "Birmingham City FC",
+   "gast": "Portsmouth FC",
+   "schluessel": {
+    "heim": "birminghamcity",
+    "gast": "portsmouth"
+   },
+   "aufstellung": {
+    "verwendet": false,
+    "grund": "Aufstellung nicht verwendbar: keine Aufstellung vorhanden"
+   },
+   "prognose": {
+    "heimsieg": 0.494,
+    "remis": 0.281,
+    "auswaertssieg": 0.225
+   },
+   "x": {
+    "lnH": -0.708,
+    "lnD": -1.31,
+    "lnA": -1.437,
+    "piErw": 0.384,
+    "dPiAlle": 0.106,
+    "dPpg3": 0.167,
+    "dPpg5": 0.125,
+    "dPpg10": 0.385,
+    "dGd5": 0,
+    "dGd10": 0.385,
+    "dOrt": 0.25,
+    "dRuhe": 0,
+    "dSaisonPpg": 0.292,
+    "dSaisonGd": 0.5,
+    "dElo": 0.295,
+    "tempo10": -0.35,
+    "dSerieU": 0,
+    "dSerieS": -0.1,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 0.769,
+    "dGa10": 0.385,
+    "dDuell": 0.375,
+    "saisonFortschritt": 0.7,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.008,
+    "dFormSchrumpf": 0.25,
+    "dTrNeu": 0,
+    "dTrDauer": -0.061,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.093,
+    "dEuropa": 0.093,
+    "dAbstieg": -0.093,
+    "reiseKm": 0.195,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 1.423,
+    "gast": 0.9
+   },
+   "haeufigsteTorfolge": "1:0",
+   "modell": {
+    "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "pruefung": {
+    "vertrauen": "hoch",
+    "fehlt": [
+     {
+      "art": "quelle",
+      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "suchwoerter": [
+       "football",
+       "bzzoiro",
+       "sports",
+       "data"
+      ]
+     }
+    ],
+    "gruende": [
+     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+    ]
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pmu_fr",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
+    "anstossUtc": "2027-01-01T15:00:00Z",
+    "anbieterSpielId": "0fa2c3a662fc40fbde07bccb020dac70"
+   },
+   "alternativen": {
+    "A": [
+     0.498,
+     0.2807,
+     0.2213
+    ],
+    "F": [
+     0.4922,
+     0.2836,
+     0.2241
+    ],
+    "Absd": [
+     0.498,
+     0.2807,
+     0.2213
+    ],
+    "basis": "core"
+   }
+  },
+  {
+   "liga": "en.2",
+   "ligaName": "Championship",
+   "datum": "2027-01-01",
+   "heim": "Bristol City FC",
+   "gast": "West Ham United FC",
+   "schluessel": {
+    "heim": "bristolcity",
+    "gast": "hamunitedwest"
+   },
+   "aufstellung": {
+    "verwendet": false,
+    "grund": "Aufstellung nicht verwendbar: keine Aufstellung vorhanden"
+   },
+   "prognose": {
+    "heimsieg": 0.169,
+    "remis": 0.223,
+    "auswaertssieg": 0.608
+   },
+   "x": {
+    "lnH": -1.782,
+    "lnD": -1.584,
+    "lnA": -0.468,
+    "piErw": -0.514,
+    "dPiAlle": -0.377,
+    "dPpg3": -1,
+    "dPpg5": -1.25,
+    "dPpg10": -0.615,
+    "dGd5": -1.75,
+    "dGd10": -1.308,
+    "dOrt": -0.5,
+    "dRuhe": 0,
+    "dSaisonPpg": -0.6,
+    "dSaisonGd": -1.48,
+    "dElo": -0.483,
+    "tempo10": 0.25,
+    "dSerieU": -0.2,
+    "dSerieS": 0.9,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": -0.308,
+    "dGa10": 1,
+    "dDuell": -0.367,
+    "saisonFortschritt": 0.733,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": -0.781,
+    "dFormSchrumpf": -0.4,
+    "dTrNeu": 0,
+    "dTrDauer": 0,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": -0.208,
+    "dEuropa": -0.208,
+    "dAbstieg": 0.208,
+    "reiseKm": 0.181,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "tipp": "Auswaertssieg",
+   "erwarteteTore": {
+    "heim": 0.963,
+    "gast": 2.06
+   },
+   "haeufigsteTorfolge": "0:2",
+   "modell": {
+    "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "pruefung": {
+    "vertrauen": "hoch",
+    "fehlt": [
+     {
+      "art": "quelle",
+      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "suchwoerter": [
+       "football",
+       "bzzoiro",
+       "sports",
+       "data"
+      ]
+     }
+    ],
+    "gruende": [
+     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+    ]
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/unibet_nl",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
+    "anstossUtc": "2027-01-01T15:00:00Z",
+    "anbieterSpielId": "8cc0bbc69d1a1b718352a3202ab8fee9"
+   },
+   "alternativen": {
+    "A": [
+     0.1733,
+     0.2218,
+     0.605
+    ],
+    "F": [
+     0.1752,
+     0.2204,
+     0.6045
+    ],
+    "Absd": [
+     0.1733,
+     0.2218,
+     0.605
+    ],
+    "basis": "core"
+   }
+  },
+  {
+   "liga": "en.2",
+   "ligaName": "Championship",
+   "datum": "2027-01-01",
+   "heim": "Burnley FC",
+   "gast": "Sheffield United FC",
+   "schluessel": {
+    "heim": "burnley",
+    "gast": "sheffieldunited"
+   },
+   "aufstellung": {
+    "verwendet": false,
+    "grund": "Aufstellung nicht verwendbar: keine Aufstellung vorhanden"
+   },
+   "prognose": {
+    "heimsieg": 0.365,
+    "remis": 0.259,
+    "auswaertssieg": 0.376
+   },
+   "x": {
+    "lnH": -0.997,
+    "lnD": -1.457,
+    "lnA": -0.921,
+    "piErw": -0.091,
+    "dPiAlle": -0.098,
+    "dPpg3": -0.333,
+    "dPpg5": 0,
+    "dPpg10": -0.538,
+    "dGd5": -0.375,
+    "dGd10": -0.846,
+    "dOrt": -0.125,
+    "dRuhe": -0.143,
+    "dSaisonPpg": -0.639,
+    "dSaisonGd": -0.824,
+    "dElo": 0.037,
+    "tempo10": 0.25,
+    "dSerieU": 0.1,
+    "dSerieS": 0.3,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": -0.308,
+    "dGa10": 0.538,
+    "dDuell": 0.625,
+    "saisonFortschritt": 0.7,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": -0.143,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0,
+    "dFormSchrumpf": -0.35,
+    "dTrNeu": 0,
+    "dTrDauer": -0.282,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": -0.197,
+    "dEuropa": -0.186,
+    "dAbstieg": 0.113,
+    "reiseKm": 0.068,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "tipp": "Auswaertssieg",
+   "erwarteteTore": {
+    "heim": 1.581,
+    "gast": 1.648
+   },
+   "haeufigsteTorfolge": "1:1",
+   "modell": {
+    "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "pruefung": {
+    "vertrauen": "hoch",
+    "fehlt": [
+     {
+      "art": "quelle",
+      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "suchwoerter": [
+       "football",
+       "bzzoiro",
+       "sports",
+       "data"
+      ]
+     }
+    ],
+    "gruende": [
+     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+    ]
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Quote nicht pruefbar: keine Quote"
+   },
+   "alternativen": {
+    "A": [
+     0.3768,
+     0.2603,
+     0.3629
+    ],
+    "F": [
+     0.3743,
+     0.2667,
+     0.3591
+    ],
+    "Absd": [
+     0.3768,
+     0.2603,
+     0.3629
+    ],
+    "basis": "core"
+   }
+  },
+  {
+   "liga": "en.2",
+   "ligaName": "Championship",
+   "datum": "2027-01-01",
+   "heim": "Derby County FC",
+   "gast": "Blackburn Rovers FC",
+   "schluessel": {
+    "heim": "countyderby",
+    "gast": "blackburnrovers"
+   },
+   "aufstellung": {
+    "verwendet": false,
+    "grund": "Aufstellung nicht verwendbar: keine Aufstellung vorhanden"
+   },
+   "prognose": {
+    "heimsieg": 0.406,
+    "remis": 0.284,
+    "auswaertssieg": 0.31
+   },
+   "x": {
+    "lnH": -0.903,
+    "lnD": -1.313,
+    "lnA": -1.122,
+    "piErw": 0.068,
+    "dPiAlle": -0.043,
+    "dPpg3": 1,
+    "dPpg5": 0.625,
+    "dPpg10": 0.077,
+    "dGd5": 0.875,
+    "dGd10": 0,
+    "dOrt": 0.5,
+    "dRuhe": 0,
+    "dSaisonPpg": -0.414,
+    "dSaisonGd": -0.555,
+    "dElo": 0.114,
+    "tempo10": 0.1,
+    "dSerieU": 0.5,
+    "dSerieS": -0.3,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": -0.154,
+    "dGa10": -0.154,
+    "dDuell": 0.625,
+    "saisonFortschritt": 0.717,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.195,
+    "dFormSchrumpf": 0.05,
+    "dTrNeu": 0,
+    "dTrDauer": 0,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": -0.134,
+    "dEuropa": -0.129,
+    "dAbstieg": 0.12,
+    "reiseKm": 0.114,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 1.333,
+    "gast": 1.165
+   },
+   "haeufigsteTorfolge": "1:1",
+   "modell": {
+    "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "pruefung": {
+    "vertrauen": "hoch",
+    "fehlt": [
+     {
+      "art": "quelle",
+      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "suchwoerter": [
+       "football",
+       "bzzoiro",
+       "sports",
+       "data"
+      ]
+     }
+    ],
+    "gruende": [
+     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+    ]
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/unibet_fr",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
+    "anstossUtc": "2027-01-01T15:00:00Z",
+    "anbieterSpielId": "9db614aa2f2d00917bc7e7b8f09b820c"
+   },
+   "alternativen": {
+    "A": [
+     0.4024,
+     0.2809,
+     0.3167
+    ],
+    "F": [
+     0.3992,
+     0.2823,
+     0.3185
+    ],
+    "Absd": [
+     0.4024,
+     0.2809,
+     0.3167
+    ],
+    "basis": "core"
+   }
+  },
+  {
+   "liga": "en.2",
+   "ligaName": "Championship",
+   "datum": "2027-01-01",
+   "heim": "Middlesbrough FC",
+   "gast": "Preston North End FC",
+   "schluessel": {
+    "heim": "middlesbrough",
+    "gast": "endnorthpreston"
+   },
+   "aufstellung": {
+    "verwendet": false,
+    "grund": "Aufstellung nicht verwendbar: keine Aufstellung vorhanden"
+   },
+   "prognose": {
+    "heimsieg": 0.67,
+    "remis": 0.213,
+    "auswaertssieg": 0.116
+   },
+   "x": {
+    "lnH": -0.408,
+    "lnD": -1.611,
+    "lnA": -2.001,
+    "piErw": 0.624,
+    "dPiAlle": 0.351,
+    "dPpg3": 1.333,
+    "dPpg5": 0.875,
+    "dPpg10": 0.769,
+    "dGd5": 0.75,
+    "dGd10": 0.615,
+    "dOrt": 0.875,
+    "dRuhe": 0,
+    "dSaisonPpg": 1.2,
+    "dSaisonGd": 1.32,
+    "dElo": 0.725,
+    "tempo10": -0.4,
+    "dSerieU": 0.3,
+    "dSerieS": -0.5,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 0.154,
+    "dGa10": -0.462,
+    "dDuell": 0.125,
+    "saisonFortschritt": 0.733,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.383,
+    "dFormSchrumpf": 0.5,
+    "dTrNeu": 0,
+    "dTrDauer": 0.205,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.375,
+    "dEuropa": 0.139,
+    "dAbstieg": -0.306,
+    "reiseKm": 0.131,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 2.044,
+    "gast": 0.793
+   },
+   "haeufigsteTorfolge": "2:0",
+   "modell": {
+    "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "pruefung": {
+    "vertrauen": "hoch",
+    "fehlt": [
+     {
+      "art": "quelle",
+      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "suchwoerter": [
+       "football",
+       "bzzoiro",
+       "sports",
+       "data"
+      ]
+     }
+    ],
+    "gruende": [
+     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+    ]
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/betclic_fr",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
+    "anstossUtc": "2027-01-01T15:00:00Z",
+    "anbieterSpielId": "f94ca803c14a81b25a10017e849d67d4"
+   },
+   "alternativen": {
+    "A": [
+     0.6643,
+     0.2146,
+     0.1211
+    ],
+    "F": [
+     0.6651,
+     0.2142,
+     0.1207
+    ],
+    "Absd": [
+     0.6643,
+     0.2146,
+     0.1211
+    ],
+    "basis": "core"
+   }
+  },
+  {
+   "liga": "en.2",
+   "ligaName": "Championship",
+   "datum": "2027-01-01",
+   "heim": "Millwall FC",
+   "gast": "Wolverhampton Wanderers FC",
+   "schluessel": {
+    "heim": "millwall",
+    "gast": "wandererswolverhampton"
+   },
+   "aufstellung": {
+    "verwendet": false,
+    "grund": "Aufstellung nicht verwendbar: keine Aufstellung vorhanden"
+   },
+   "prognose": {
+    "heimsieg": 0.304,
+    "remis": 0.278,
+    "auswaertssieg": 0.417
+   },
+   "x": {
+    "lnH": -1.156,
+    "lnD": -1.333,
+    "lnA": -0.864,
+    "piErw": -0.131,
+    "dPiAlle": -0.143,
+    "dPpg3": -0.167,
+    "dPpg5": -0.25,
+    "dPpg10": -0.923,
+    "dGd5": -0.25,
+    "dGd10": -1.154,
+    "dOrt": -0.375,
+    "dRuhe": 0,
+    "dSaisonPpg": -0.72,
+    "dSaisonGd": -0.8,
+    "dElo": -0.157,
+    "tempo10": -0.05,
+    "dSerieU": 0.4,
+    "dSerieS": 0.1,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": -0.538,
+    "dGa10": 0.615,
+    "dDuell": -0.25,
+    "saisonFortschritt": 0.733,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": -0.031,
+    "dFormSchrumpf": -0.6,
+    "dTrNeu": 0,
+    "dTrDauer": 0.185,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": -0.25,
+    "dEuropa": -0.056,
+    "dAbstieg": 0.25,
+    "reiseKm": 0.188,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "tipp": "Auswaertssieg",
+   "erwarteteTore": {
+    "heim": 1.17,
+    "gast": 1.399
+   },
+   "haeufigsteTorfolge": "1:1",
+   "modell": {
+    "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "pruefung": {
+    "vertrauen": "hoch",
+    "fehlt": [
+     {
+      "art": "quelle",
+      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "suchwoerter": [
+       "football",
+       "bzzoiro",
+       "sports",
+       "data"
+      ]
+     }
+    ],
+    "gruende": [
+     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+    ]
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/unibet_se",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
+    "anstossUtc": "2027-01-01T12:30:00Z",
+    "anbieterSpielId": "3db4d9ab526996b32653b5a59ab623f0"
+   },
+   "alternativen": {
+    "A": [
+     0.3148,
+     0.2848,
+     0.4003
+    ],
+    "F": [
+     0.3147,
+     0.2863,
+     0.399
+    ],
+    "Absd": [
+     0.3148,
+     0.2848,
+     0.4003
+    ],
+    "basis": "core"
+   }
+  },
+  {
+   "liga": "en.2",
+   "ligaName": "Championship",
+   "datum": "2027-01-01",
+   "heim": "Norwich City FC",
+   "gast": "Lincoln City FC",
+   "schluessel": {
+    "heim": "citynorwich",
+    "gast": "citylincoln"
+   },
+   "aufstellung": {
+    "verwendet": false,
+    "grund": "Aufstellung nicht verwendbar: keine Aufstellung vorhanden"
+   },
+   "prognose": {
+    "heimsieg": 0.671,
+    "remis": 0.204,
+    "auswaertssieg": 0.125
+   },
+   "x": {
+    "lnH": -0.356,
+    "lnD": -1.75,
+    "lnA": -2.074,
+    "piErw": 0.413,
+    "dPiAlle": 0.248,
+    "dPpg3": 0,
+    "dPpg5": 0.125,
+    "dPpg10": 1.077,
+    "dGd5": 0.125,
+    "dGd10": 1.615,
+    "dOrt": 1.25,
+    "dRuhe": 0,
+    "dSaisonPpg": 0.44,
+    "dSaisonGd": 1.065,
+    "dElo": 0.578,
+    "tempo10": 0.35,
+    "dSerieU": 0.7,
+    "dSerieS": -0.2,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 1.154,
+    "dGa10": -0.462,
+    "dDuell": -0.1,
+    "saisonFortschritt": 0.717,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.008,
+    "dFormSchrumpf": 0.7,
+    "dTrNeu": 0,
+    "dTrDauer": 0,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.153,
+    "dEuropa": 0.158,
+    "dAbstieg": -0.167,
+    "reiseKm": 0.141,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 2.38,
+    "gast": 0.902
+   },
+   "haeufigsteTorfolge": "2:0",
+   "modell": {
+    "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "pruefung": {
+    "vertrauen": "hoch",
+    "fehlt": [
+     {
+      "art": "quelle",
+      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "suchwoerter": [
+       "football",
+       "bzzoiro",
+       "sports",
+       "data"
+      ]
+     }
+    ],
+    "gruende": [
+     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+    ]
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/unibet_nl",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
+    "anstossUtc": "2027-01-01T15:00:00Z",
+    "anbieterSpielId": "464abd87432358deb60b0523b305bb33"
+   },
+   "alternativen": {
+    "A": [
+     0.6472,
+     0.2207,
+     0.1321
+    ],
+    "F": [
+     0.6443,
+     0.2213,
+     0.1344
+    ],
+    "Absd": [
+     0.6472,
+     0.2207,
+     0.1321
+    ],
+    "basis": "core"
+   }
+  },
+  {
+   "liga": "en.2",
+   "ligaName": "Championship",
+   "datum": "2027-01-01",
+   "heim": "Southampton FC",
+   "gast": "Cardiff City FC",
+   "schluessel": {
+    "heim": "southampton",
+    "gast": "cardiffcity"
+   },
+   "aufstellung": {
+    "verwendet": false,
+    "grund": "Aufstellung nicht verwendbar: keine Aufstellung vorhanden"
+   },
+   "prognose": {
+    "heimsieg": 0.549,
+    "remis": 0.232,
+    "auswaertssieg": 0.219
+   },
+   "x": {
+    "lnH": -0.578,
+    "lnD": -1.6,
+    "lnA": -1.439,
+    "piErw": 0.431,
+    "dPiAlle": 0.102,
+    "dPpg3": -0.5,
+    "dPpg5": -0.375,
+    "dPpg10": 0.077,
+    "dGd5": -0.875,
+    "dGd10": 0.308,
+    "dOrt": 1.125,
+    "dRuhe": 0,
+    "dSaisonPpg": 0.44,
+    "dSaisonGd": 0.56,
+    "dElo": 0.409,
+    "tempo10": 1.1,
+    "dSerieU": -0.3,
+    "dSerieS": 0,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": -0.385,
+    "dGa10": -0.692,
+    "dDuell": -0.5,
+    "saisonFortschritt": 0.733,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": -0.07,
+    "dFormSchrumpf": 0.05,
+    "dTrNeu": 0,
+    "dTrDauer": -0.055,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.153,
+    "dEuropa": 0.042,
+    "dAbstieg": -0.153,
+    "reiseKm": 0.141,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 2.223,
+    "gast": 1.398
+   },
+   "haeufigsteTorfolge": "2:1",
+   "modell": {
+    "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "pruefung": {
+    "vertrauen": "hoch",
+    "fehlt": [
+     {
+      "art": "quelle",
+      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "suchwoerter": [
+       "football",
+       "bzzoiro",
+       "sports",
+       "data"
+      ]
+     }
+    ],
+    "gruende": [
+     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+    ]
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/betclic_fr",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
+    "anstossUtc": "2027-01-01T15:00:00Z",
+    "anbieterSpielId": "5b81cd2df3e19c274d7ffdd0519c5c16"
+   },
+   "alternativen": {
+    "A": [
+     0.5389,
+     0.2413,
+     0.2197
+    ],
+    "F": [
+     0.5332,
+     0.2459,
+     0.221
+    ],
+    "Absd": [
+     0.5389,
+     0.2413,
+     0.2197
+    ],
+    "basis": "core"
+   }
+  },
+  {
+   "liga": "en.2",
+   "ligaName": "Championship",
+   "datum": "2027-01-01",
+   "heim": "Swansea City AFC",
+   "gast": "Charlton Athletic FC",
+   "schluessel": {
+    "heim": "cityswansea",
+    "gast": "athleticcharlton"
+   },
+   "aufstellung": {
+    "verwendet": false,
+    "grund": "Aufstellung nicht verwendbar: keine Aufstellung vorhanden"
+   },
+   "prognose": {
+    "heimsieg": 0.564,
+    "remis": 0.25,
+    "auswaertssieg": 0.186
+   },
+   "x": {
+    "lnH": -0.558,
+    "lnD": -1.469,
+    "lnA": -1.623,
+    "piErw": 0.444,
+    "dPiAlle": 0.181,
+    "dPpg3": 0,
+    "dPpg5": 0.375,
+    "dPpg10": 0.077,
+    "dGd5": 0.75,
+    "dGd10": 0.462,
+    "dOrt": 0.875,
+    "dRuhe": 0,
+    "dSaisonPpg": 0.435,
+    "dSaisonGd": 0.696,
+    "dElo": 0.425,
+    "tempo10": 0.2,
+    "dSerieU": 0,
+    "dSerieS": 0,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 0.615,
+    "dGa10": 0.154,
+    "dDuell": 0.5,
+    "saisonFortschritt": 0.667,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.07,
+    "dFormSchrumpf": 0.05,
+    "dTrNeu": 1,
+    "dTrDauer": -0.5,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.128,
+    "dEuropa": 0.128,
+    "dAbstieg": -0.128,
+    "reiseKm": 0.275,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 1.797,
+    "gast": 0.951
+   },
+   "haeufigsteTorfolge": "1:0",
+   "modell": {
+    "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "pruefung": {
+    "vertrauen": "hoch",
+    "fehlt": [
+     {
+      "art": "quelle",
+      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "suchwoerter": [
+       "football",
+       "bzzoiro",
+       "sports",
+       "data"
+      ]
+     }
+    ],
+    "gruende": [
+     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+    ]
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/unibet_nl",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
+    "anstossUtc": "2027-01-01T15:00:00Z",
+    "anbieterSpielId": "5fb2429c81f14e98a729e6f7f5019f53"
+   },
+   "alternativen": {
+    "A": [
+     0.5708,
+     0.2502,
+     0.179
+    ],
+    "F": [
+     0.566,
+     0.25,
+     0.1841
+    ],
+    "Absd": [
+     0.5708,
+     0.2502,
+     0.179
+    ],
+    "basis": "core"
+   }
+  },
+  {
+   "liga": "en.2",
+   "ligaName": "Championship",
+   "datum": "2027-01-01",
+   "heim": "Watford FC",
+   "gast": "Queens Park Rangers FC",
+   "schluessel": {
+    "heim": "watford",
+    "gast": "parkqueensrangers"
+   },
+   "aufstellung": {
+    "verwendet": false,
+    "grund": "Aufstellung nicht verwendbar: keine Aufstellung vorhanden"
+   },
+   "prognose": {
+    "heimsieg": 0.296,
+    "remis": 0.263,
+    "auswaertssieg": 0.441
+   },
+   "x": {
+    "lnH": -1.235,
+    "lnD": -1.415,
+    "lnA": -0.763,
+    "piErw": -0.048,
+    "dPiAlle": -0.161,
+    "dPpg3": 0.167,
+    "dPpg5": 0.125,
+    "dPpg10": -0.231,
+    "dGd5": 0.125,
+    "dGd10": -0.231,
+    "dOrt": 0.375,
+    "dRuhe": 0,
+    "dSaisonPpg": -0.519,
+    "dSaisonGd": -0.857,
+    "dElo": -0.104,
+    "tempo10": 0.05,
+    "dSerieU": 0.1,
+    "dSerieS": -0.1,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 0.077,
+    "dGa10": 0.308,
+    "dDuell": -0.375,
+    "saisonFortschritt": 0.7,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.008,
+    "dFormSchrumpf": -0.15,
+    "dTrNeu": 1,
+    "dTrDauer": -0.383,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": -0.155,
+    "dEuropa": -0.144,
+    "dAbstieg": 0.127,
+    "reiseKm": 0.02,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "tipp": "Auswaertssieg",
+   "erwarteteTore": {
+    "heim": 1.247,
+    "gast": 1.643
+   },
+   "haeufigsteTorfolge": "1:1",
+   "modell": {
+    "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "pruefung": {
+    "vertrauen": "hoch",
+    "fehlt": [
+     {
+      "art": "quelle",
+      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "suchwoerter": [
+       "football",
+       "bzzoiro",
+       "sports",
+       "data"
+      ]
+     }
+    ],
+    "gruende": [
+     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+    ]
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pmu_fr",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
+    "anstossUtc": "2027-01-01T15:00:00Z",
+    "anbieterSpielId": "876fa4d62384387aca6823494816dd84"
+   },
+   "alternativen": {
+    "A": [
+     0.2855,
+     0.2542,
+     0.4603
+    ],
+    "F": [
+     0.2899,
+     0.2526,
+     0.4574
+    ],
+    "Absd": [
+     0.2855,
+     0.2542,
+     0.4603
+    ],
+    "basis": "core"
+   }
+  },
+  {
+   "liga": "en.2",
+   "ligaName": "Championship",
+   "datum": "2027-01-01",
+   "heim": "West Bromwich Albion FC",
+   "gast": "Stoke City FC",
+   "schluessel": {
+    "heim": "albionbromwichwest",
+    "gast": "citystoke"
+   },
+   "aufstellung": {
+    "verwendet": false,
+    "grund": "Aufstellung nicht verwendbar: keine Aufstellung vorhanden"
+   },
+   "prognose": {
+    "heimsieg": 0.505,
+    "remis": 0.278,
+    "auswaertssieg": 0.217
+   },
+   "x": {
+    "lnH": -0.689,
+    "lnD": -1.32,
+    "lnA": -1.466,
+    "piErw": 0.428,
+    "dPiAlle": 0.107,
+    "dPpg3": 0,
+    "dPpg5": 0.375,
+    "dPpg10": -0.077,
+    "dGd5": 0.625,
+    "dGd10": 0.462,
+    "dOrt": 0.5,
+    "dRuhe": 0.143,
+    "dSaisonPpg": 0,
+    "dSaisonGd": 0.28,
+    "dElo": 0.322,
+    "tempo10": -0.3,
+    "dSerieU": -0.1,
+    "dSerieS": -0.1,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 0.308,
+    "dGa10": -0.154,
+    "dDuell": 0.125,
+    "saisonFortschritt": 0.733,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0.143,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.07,
+    "dFormSchrumpf": -0.05,
+    "dTrNeu": 0,
+    "dTrDauer": -0.033,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0,
+    "dEuropa": 0,
+    "dAbstieg": 0,
+    "reiseKm": 0.055,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 1.448,
+    "gast": 0.888
+   },
+   "haeufigsteTorfolge": "1:0",
+   "modell": {
+    "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "pruefung": {
+    "vertrauen": "hoch",
+    "fehlt": [
+     {
+      "art": "quelle",
+      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "suchwoerter": [
+       "football",
+       "bzzoiro",
+       "sports",
+       "data"
+      ]
+     }
+    ],
+    "gruende": [
+     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+    ]
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/unibet_fr",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
+    "anstossUtc": "2027-01-01T15:00:00Z",
+    "anbieterSpielId": "1bc2adecf74f1d68e8e32c5d96fdba5b"
+   },
+   "alternativen": {
+    "A": [
+     0.5014,
+     0.2775,
+     0.2211
+    ],
+    "F": [
+     0.4998,
+     0.2808,
+     0.2194
+    ],
+    "Absd": [
+     0.5014,
+     0.2775,
+     0.2211
+    ],
+    "basis": "core"
+   }
+  },
+  {
+   "liga": "en.2",
+   "ligaName": "Championship",
+   "datum": "2027-01-01",
+   "heim": "Wrexham AFC",
+   "gast": "Bolton Wanderers FC",
+   "schluessel": {
+    "heim": "wrexham",
+    "gast": "boltonwanderers"
+   },
+   "aufstellung": {
+    "verwendet": false,
+    "grund": "Aufstellung nicht verwendbar: keine Aufstellung vorhanden"
+   },
+   "prognose": {
+    "heimsieg": 0.526,
+    "remis": 0.253,
+    "auswaertssieg": 0.221
+   },
+   "x": {
+    "lnH": -0.625,
+    "lnD": -1.471,
+    "lnA": -1.448,
+    "piErw": 0.323,
+    "dPiAlle": 0.124,
+    "dPpg3": 0,
+    "dPpg5": -0.25,
+    "dPpg10": 0.154,
+    "dGd5": -0.25,
+    "dGd10": 0.308,
+    "dOrt": 0.5,
+    "dRuhe": 0,
+    "dSaisonPpg": 0.083,
+    "dSaisonGd": 0.333,
+    "dElo": 0.35,
+    "tempo10": -0.1,
+    "dSerieU": 0.1,
+    "dSerieS": -0.1,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": -0.538,
+    "dGa10": -0.846,
+    "dDuell": -0.367,
+    "saisonFortschritt": 0.7,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": -0.031,
+    "dFormSchrumpf": 0.1,
+    "dTrNeu": 0,
+    "dTrDauer": 0.15,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.027,
+    "dEuropa": 0.027,
+    "dAbstieg": -0.027,
+    "reiseKm": 0.067,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "tipp": "Heimsieg",
+   "erwarteteTore": {
+    "heim": 1.825,
+    "gast": 1.129
+   },
+   "haeufigsteTorfolge": "1:1",
+   "modell": {
+    "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "pruefung": {
+    "vertrauen": "hoch",
+    "fehlt": [
+     {
+      "art": "quelle",
+      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "suchwoerter": [
+       "football",
+       "bzzoiro",
+       "sports",
+       "data"
+      ]
+     }
+    ],
+    "gruende": [
+     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+    ]
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "Vorteil gegen die Quote nicht belegt",
+    "quoteGeprueft": true,
+    "quelle": "the-odds-api/pmu_fr",
+    "abgerufenUtc": "2026-12-25T17:29:32Z",
+    "anstossUtc": "2027-01-01T15:00:00Z",
+    "anbieterSpielId": "f965485de2969e890fa437e73a1855f3"
+   },
+   "alternativen": {
+    "A": [
+     0.5181,
+     0.2533,
+     0.2286
+    ],
+    "F": [
+     0.52,
+     0.2532,
+     0.2268
+    ],
+    "Absd": [
+     0.5181,
+     0.2533,
+     0.2286
+    ],
+    "basis": "core"
+   }
   }
  ],
  "quoten": {
-  "spieleMitGeprueftQuote": 43,
-  "spieleGesamt": 53,
+  "spieleMitGeprueftQuote": 54,
+  "spieleGesamt": 66,
   "fehler": [],
   "hinweis": "Rohquoten liegen nur im privaten Actions-Artefakt (90 Tage), nicht im Repo (AGB der Odds API). Vorteil gegen die Quote ist nicht belegt."
  }

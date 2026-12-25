@@ -1,17 +1,17 @@
 {
  "schema": 1,
  "hinweis": "Gedaechtnis der Quellensuche je Spur (Zaehlwerte, keine Rohdaten).",
- "laeufe": 4,
+ "laeufe": 5,
  "spuren": {
   "spiel-luecke": {
-   "auftraege": 11,
-   "erfolge": 11,
-   "zuletzt": 4
+   "auftraege": 14,
+   "erfolge": 14,
+   "zuletzt": 5
   },
   "gesamt": {
-   "auftraege": 4,
-   "erfolge": 4,
-   "zuletzt": 4
+   "auftraege": 5,
+   "erfolge": 5,
+   "zuletzt": 5
   }
  },
  "quellen": {
@@ -49,7 +49,8 @@
   "https://zenodo.org/records/14518979": "spiel-luecke",
   "https://zenodo.org/records/19994838": "spiel-luecke",
   "https://zenodo.org/records/20108711": "gesamt",
-  "https://github.com/ddevetak/football-results-dataset": "spiel-luecke"
+  "https://github.com/ddevetak/football-results-dataset": "spiel-luecke",
+  "https://zenodo.org/records/6173228": "spiel-luecke"
  },
  "gutgeschrieben": {}
 }
