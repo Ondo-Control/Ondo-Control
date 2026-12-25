@@ -800,4 +800,4 @@
 
 > **Was Fassung 0.195 ändert (15.12.2026):** Version auf 0.195 gehoben, reine Synchronisierung nach Arbeitsregel M (STAND und Backlog auf Fassung 196: Core-Stand 15.12.2026). Blueprint inhaltlich nicht geändert.
 
-> **Was Fassung 0.196 ändert (23.12.2026):** Version auf 0.196 gehoben (STAND und Backlog auf Fassung 197). Eine Entscheidung Ondos eingetragen: Abschnitt 10, „Täglicher Lernbetrieb des Core" (Freigabe des technischen Stands nach unabhängiger Prüfung durch ChatGPT; Priorität ist jetzt die messbare Verbesserung der Leistungsfähigkeit). Kein bestehender Absatz geändert.
+> **Was Fassung 0.196 ändert (25.12.2026):** Version auf 0.196 gehoben (STAND und Backlog auf Fassung 197). Eine Entscheidung Ondos eingetragen: Abschnitt 10, „Täglicher Lernbetrieb des Core" (Freigabe des technischen Stands nach unabhängiger Prüfung durch ChatGPT; Priorität ist jetzt die messbare Verbesserung der Leistungsfähigkeit). Kein bestehender Absatz geändert.

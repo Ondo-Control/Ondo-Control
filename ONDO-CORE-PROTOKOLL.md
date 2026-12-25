@@ -39,4 +39,4 @@ Verfassungsartikel geändert, keine neue Arbeitsregel.*
 *Fassung 0.19 — 15.11.2026: Abschnitt 5 „Rule Engine" berichtigt. Dort stand, `maxEinsatz` sei „bereits an beiden Stellen durchgesetzt". Der Code (`beta.html` v19.22.2) begrenzt nur in `addBet`; im Auftragstext von `vorhersageGehirn()` kommt die Regel nicht vor, der Foto-Import begrenzt nicht. Fund der Bestandsaufnahme vom 14.11.2026. Kein Verfassungsartikel geändert, keine neue Arbeitsregel.*
 
 *Fassung 0.21 — 15.12.2026: Hinweis zum Stand. Der Core in `core/` hat inzwischen einen Lernkreis (Fehlerlogik, Fehlerkarte, Durchgänge, Spielprüfung je Tipp, Suche, Aufnahme, Bzzoiro); Stand und Messwerte: `STAND.md`, Abschnitt „Versionen", offene Punkte: Backlog-Punkt 94. Abschnitte 0 bis 10 sonst unverändert.*
-*Fassung 0.22 — 23.12.2026: Abschnitt 1f ergänzt (Lernkreis des Core im täglichen Betrieb, Backlog-Punkt 94). Die Kopfzeile zu Fassung 0.21 steht wortgleich darüber.*
+*Fassung 0.22 — 25.12.2026: Abschnitt 1f ergänzt (Lernkreis des Core im täglichen Betrieb, Backlog-Punkt 94). Die Kopfzeile zu Fassung 0.21 steht wortgleich darüber.*

@@ -4,7 +4,7 @@
 *Jede wichtige Entscheidung wird hier festgehalten, damit nichts in verstreuten Chats verloren geht.*
 
 **Version:** 0.196
-**Stand:** 23. Dezember 2026
+**Stand:** 25. Dezember 2026
 **Arbeitstitel:** Ondo Control *(vom Besitzer bestätigt am 4.7.2026; ChatGPT schlug "ORION" vor — Entscheidung liegt allein beim Besitzer)*
 
 

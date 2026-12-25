@@ -6846,7 +6846,7 @@ Nachtrag 15.12.2026 (Fassung 196), alter Wortlaut von Punkt 94 im Backlog, wortg
 
 `beta.html` unverändert. Was gebaut ist und mit welchen Zahlen: `STAND.md`, Abschnitt „Versionen" (Punkt 45, hier nicht wiederholt). **Offen:** Anbindung an die App (Ondo: erst nach abgeschlossenem Training) · legale Aufstellungsquelle mit Zeitstempel (API-Football gesperrt, ESPN nicht erlaubt) — Ondo entscheidet: Lizenz oder Verzicht · Quoten-Gatter vor jeder Wettposition · Kalendertag-Korrektur für `lauf.js` (K6, Wirkung unter 0,0002) · Nachrichten-Aufbau (GDELT) braucht einen anderen Weg · echter Test von Groq und OpenRouter (Google seit 3.12. live belegt) und der KIs der App für die Sprache · Finanzen: Datenquelle mit Lizenz, Ausbau erst nach den Fußball-Erkenntnissen · **Stufe 9 (Handeln mit festem Betrag): von Ondo am 3.12. als Option freigegeben, er entscheidet selbst wann (Blueprint 7 geändert), nichts gebaut**, Bauvorschläge in `core/FINANZEN.md` · echtes Geld: Ondo entscheidet selbst. Baugeschichte: `BACKLOG-ARCHIV.md`.
 
-Nachtrag 23.12.2026 (Fassung 197), alter Wortlaut von Punkt 94 im Backlog, wortgleich verschoben (Kopfzeile als Zitat, damit der Punkt nicht doppelt zählt):
+Nachtrag 25.12.2026 (Fassung 197), alter Wortlaut von Punkt 94 im Backlog, wortgleich verschoben (Kopfzeile als Zitat, damit der Punkt nicht doppelt zählt):
 
 > **94. Ondo Core: Daten, Rechenmodell, Regeln, Trainingsraum, Denk-Bauplan, Sprache, Lernkreis** · *Ondos Ja zum Plan 3.11.2026, Aufträge 14.11.–15.12.2026 · von Claude geliefert* · **Status: 🔴 GEBAUT, aber NICHT nachweislich besser — Gesamtprüfung durch Claude Code beauftragt (15.12.2026)**
 
