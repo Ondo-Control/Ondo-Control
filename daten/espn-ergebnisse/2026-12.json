@@ -9243,6 +9243,46 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401878737",
+   "providerCompetitionSlug": "eng.1",
+   "providerCompetitionName": "English Premier League",
+   "datum": "2026-12-26",
+   "kickoffUtc": "2026-12-26T12:30Z",
+   "heim": "Aston Villa",
+   "gast": "Leeds United",
+   "torHeim": 2,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "362",
+      "teamDisplayName": "Aston Villa",
+      "homeAway": "home",
+      "linescores": [
+       "2",
+       "0"
+      ]
+     },
+     {
+      "teamId": "357",
+      "teamDisplayName": "Leeds United",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "2:0",
+   "fetchedAt": "2026-12-26T14:58:56.692Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401878738",
    "providerCompetitionSlug": "eng.1",
    "providerCompetitionName": "English Premier League",
@@ -9800,6 +9840,46 @@
    },
    "halbzeit": "0:1",
    "fetchedAt": "2026-12-03T10:39:53.297Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401878906",
+   "providerCompetitionSlug": "bel.1",
+   "providerCompetitionName": "Belgian Pro League",
+   "datum": "2026-12-26",
+   "kickoffUtc": "2026-12-26T12:30Z",
+   "heim": "Club Brugge",
+   "gast": "Royal Charleroi SC",
+   "torHeim": 2,
+   "torGast": 2,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "570",
+      "teamDisplayName": "Club Brugge",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "1"
+      ]
+     },
+     {
+      "teamId": "3616",
+      "teamDisplayName": "Royal Charleroi SC",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "2"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:0",
+   "fetchedAt": "2026-12-26T14:59:03.043Z"
   },
   {
    "provider": "espn",
@@ -11560,6 +11640,86 @@
    },
    "halbzeit": "0:0",
    "fetchedAt": "2026-12-03T10:39:53.124Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401879681",
+   "providerCompetitionSlug": "eng.2",
+   "providerCompetitionName": "English League Championship",
+   "datum": "2026-12-26",
+   "kickoffUtc": "2026-12-26T12:30Z",
+   "heim": "Sheffield United",
+   "gast": "Middlesbrough",
+   "torHeim": 1,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "398",
+      "teamDisplayName": "Sheffield United",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     },
+     {
+      "teamId": "369",
+      "teamDisplayName": "Middlesbrough",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:0",
+   "fetchedAt": "2026-12-26T14:58:57.324Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401880075",
+   "providerCompetitionSlug": "eng.2",
+   "providerCompetitionName": "English League Championship",
+   "datum": "2026-12-26",
+   "kickoffUtc": "2026-12-26T12:30Z",
+   "heim": "Bolton Wanderers",
+   "gast": "Burnley",
+   "torHeim": 2,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "358",
+      "teamDisplayName": "Bolton Wanderers",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "2"
+      ]
+     },
+     {
+      "teamId": "379",
+      "teamDisplayName": "Burnley",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-26T14:58:57.166Z"
   },
   {
    "provider": "espn",
