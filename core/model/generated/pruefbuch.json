@@ -1030,8 +1030,8 @@
      ]
     }
    },
-   "wiederholt": 2,
-   "zuletzt": "2026-12-22"
+   "wiederholt": 3,
+   "zuletzt": "2026-12-26"
   },
   {
    "nr": 14,
@@ -1070,8 +1070,8 @@
     "lehrenGilt": [],
     "testsTatsaechlich": 25
    },
-   "wiederholt": 2,
-   "zuletzt": "2026-12-24"
+   "wiederholt": 3,
+   "zuletzt": "2026-12-25"
   },
   {
    "nr": 16,
@@ -1206,7 +1206,7 @@
    "versiegeltBenutzt": false,
    "stichtag": "2026-08-01",
    "fingerabdruck": "grundmodell|02fe6128",
-   "zuletzt": "2026-12-22"
+   "zuletzt": "2026-12-26"
   }
  ],
  "budget": {

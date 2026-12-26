@@ -41,23 +41,23 @@
   "hinweis": "vorsprung positiv = der zweitgenannte (Kombination) ist besser; Standardfehler nach Spieltag"
  },
  "kommend": {
-  "spieleGesamt": 66,
+  "spieleGesamt": 81,
   "mitPinnacle": 31,
   "hinweis": "Die Kombi-Tipps je Spiel liegen nur im privaten Actions-Artefakt markt-prognose (AGB der Odds API); hier nur die Anzahl."
  },
  "laufend": {
   "konsens": {
-   "spiele": 260,
+   "spiele": 263,
    "vorsprungGegenPinnacle": 0.0006,
    "standardfehler": 0.0013,
-   "z": 0.43,
+   "z": 0.45,
    "hinweis": "positiv = Durchschnitt aller Buchmacher ist genauer als Pinnacle"
   },
   "wertBesteQuote": {
    "alle": {
     "1": {
-     "wetten": 241,
-     "gewinnJeEinsatz": -0.1168,
+     "wetten": 244,
+     "gewinnJeEinsatz": -0.1036,
      "aussage": "noch keine Aussage"
     },
     "1.03": {
@@ -90,21 +90,21 @@
    }
   },
   "quelle": "eigenes privates Quoten-Archiv (Odds API, Pinnacle letzter Abruf vor Anstoss) und vorab abgelegte Core-Tipps",
-  "spiele": 311,
+  "spiele": 314,
   "logLoss": {
-   "coreAllein": 1.0192,
-   "pinnacle": 1.0075,
-   "kombi": 1.0075
+   "coreAllein": 1.0184,
+   "pinnacle": 1.0071,
+   "kombi": 1.0071
   },
   "kombiGegenCore": {
-   "vorsprung": 0.0117,
-   "standardfehler": 0.0085,
-   "z": 1.39
+   "vorsprung": 0.0114,
+   "standardfehler": 0.0084,
+   "z": 1.35
   },
   "kombiGegenPinnacle": {
    "vorsprung": 0,
    "standardfehler": 0.0004,
-   "z": -0.01
+   "z": 0.03
   },
   "hinweis": "Prospektiv: Tipps und Regel standen vor dem Spiel fest. Aussage erst mit vielen Spielen."
  }

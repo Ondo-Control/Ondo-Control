@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "stand": "2026-12-25",
- "gesammelt": 36749,
- "ohneWert": 36633,
+ "stand": "2026-12-26",
+ "gesammelt": 38279,
+ "ohneWert": 38150,
  "monate": [
   {
    "monat": "2010-08",
@@ -856,8 +856,8 @@
   },
   {
    "monat": "2018-01",
-   "gesammelt": 0,
-   "elfVoll": 0,
+   "gesammelt": 284,
+   "elfVoll": 242,
    "mitWert": 0,
    "coreSpiele": 325,
    "zugeordnet": 0,
@@ -866,8 +866,8 @@
   },
   {
    "monat": "2018-02",
-   "gesammelt": 0,
-   "elfVoll": 0,
+   "gesammelt": 356,
+   "elfVoll": 266,
    "mitWert": 0,
    "coreSpiele": 404,
    "zugeordnet": 0,
@@ -876,8 +876,8 @@
   },
   {
    "monat": "2018-03",
-   "gesammelt": 0,
-   "elfVoll": 0,
+   "gesammelt": 332,
+   "elfVoll": 249,
    "mitWert": 0,
    "coreSpiele": 396,
    "zugeordnet": 0,
@@ -886,8 +886,8 @@
   },
   {
    "monat": "2018-04",
-   "gesammelt": 0,
-   "elfVoll": 0,
+   "gesammelt": 436,
+   "elfVoll": 326,
    "mitWert": 0,
    "coreSpiele": 491,
    "zugeordnet": 0,
@@ -896,8 +896,8 @@
   },
   {
    "monat": "2018-05",
-   "gesammelt": 150,
-   "elfVoll": 101,
+   "gesammelt": 256,
+   "elfVoll": 175,
    "mitWert": 0,
    "coreSpiele": 281,
    "zugeordnet": 0,
@@ -1846,12 +1846,22 @@
   },
   {
    "monat": "2026-12",
-   "gesammelt": 476,
-   "elfVoll": 475,
-   "mitWert": 160,
-   "coreSpiele": 362,
+   "gesammelt": 479,
+   "elfVoll": 478,
+   "mitWert": 163,
+   "coreSpiele": 365,
    "zugeordnet": 44,
    "davonVersiegelt": 44,
+   "davonFrei": 0
+  },
+  {
+   "monat": "2027-01",
+   "gesammelt": 13,
+   "elfVoll": 13,
+   "mitWert": 13,
+   "coreSpiele": 0,
+   "zugeordnet": 0,
+   "davonVersiegelt": 0,
    "davonFrei": 0
   }
  ],
@@ -1903,12 +1913,25 @@
   "2026-12-30|manchesterunited|sunderland",
   "2026-12-30|fulham|arsenal",
   "2026-12-30|crystalpalace|bournemouth",
-  "2026-12-30|citycoventry|brentford"
+  "2026-12-30|citycoventry|brentford",
+  "2027-01-01|leedsunited|everton",
+  "2027-01-01|burnley|sheffieldunited",
+  "2027-01-01|wrexham|boltonwanderers",
+  "2027-01-01|albionbromwichwest|citystoke",
+  "2027-01-01|watford|parkqueensrangers",
+  "2027-01-01|cityswansea|athleticcharlton",
+  "2027-01-01|southampton|cardiffcity",
+  "2027-01-01|citynorwich|citylincoln",
+  "2027-01-01|middlesbrough|endnorthpreston",
+  "2027-01-01|countyderby|blackburnrovers",
+  "2027-01-01|bristolcity|hamunitedwest",
+  "2027-01-01|birminghamcity|portsmouth",
+  "2027-01-01|millwall|wandererswolverhampton"
  ],
  "bericht": {
   "zugeordnet": 0,
   "abdeckung": 0,
-  "kommend": 48,
+  "kommend": 61,
   "versuche": [],
   "gewaehlt": [],
   "grund": "sammle noch: 0 Spiele mit Werten (0 % im gesammelten Zeitraum); verlangt 1500 und 60 %"

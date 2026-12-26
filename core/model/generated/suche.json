@@ -3,6 +3,21 @@
  "auftraege": [
   {
    "spur": "spiel-luecke",
+   "schnitt": "Spiel-Luecke: Bzzoiro Sports Data (Aufstellung)",
+   "wert": "Bzzoiro Sports Data (Aufstellung)",
+   "klasse": "alle",
+   "spiele": 18,
+   "suchwoerter": [
+    "football",
+    "bzzoiro",
+    "sports",
+    "data"
+   ],
+   "gewicht": 1.875,
+   "platz": "Gewicht"
+  },
+  {
+   "spur": "spiel-luecke",
    "schnitt": "Spiel-Luecke: Wikipedia-Aufrufe",
    "wert": "Wikipedia-Aufrufe",
    "klasse": "alle",
@@ -13,22 +28,7 @@
     "aufrufe",
     "data"
    ],
-   "gewicht": 1.846,
-   "platz": "Gewicht"
-  },
-  {
-   "spur": "spiel-luecke",
-   "schnitt": "Spiel-Luecke: Bzzoiro Sports Data (Aufstellung)",
-   "wert": "Bzzoiro Sports Data (Aufstellung)",
-   "klasse": "alle",
-   "spiele": 5,
-   "suchwoerter": [
-    "football",
-    "bzzoiro",
-    "sports",
-    "data"
-   ],
-   "gewicht": 1.846,
+   "gewicht": 1.875,
    "platz": "Gewicht"
   },
   {
@@ -42,7 +42,7 @@
     "results",
     "data"
    ],
-   "gewicht": 1.846,
+   "gewicht": 1.875,
    "platz": "Gewicht"
   },
   {
@@ -52,116 +52,20 @@
    "klasse": "alle",
    "spiele": 0,
    "suchwoerter": null,
-   "gewicht": 1.667,
+   "gewicht": 1.714,
    "platz": "Gewicht"
   }
  ],
- "hinweise": 56,
- "brauchbar": 34,
+ "hinweise": 57,
+ "brauchbar": 35,
  "abgelehnt": 2,
  "fehler": [],
  "kandidaten": [
   {
    "spur": "spiel-luecke",
-   "name": "THE STORY OF THE BALLON D'OR: THE HISTORY, EVOLUTION, AND PRESTIGE OF FOOTBALL'S ULTIMATE INDIVIDUAL PRIZE",
-   "quelle": "https://zenodo.org/records/21351131",
-   "lizenz": "cc-by-4.0",
-   "lizenzSeite": "auf der Seite bestaetigt",
-   "genanntVon": [
-    "zenodo"
-   ],
-   "mehrfach": false,
-   "felder": []
-  },
-  {
-   "spur": "spiel-luecke",
-   "name": "Data from: Robust clustering of languages across Wikipedia growth",
-   "quelle": "https://zenodo.org/records/4939212",
-   "lizenz": "cc-zero",
-   "lizenzSeite": "auf der Seite bestaetigt",
-   "genanntVon": [
-    "zenodo"
-   ],
-   "mehrfach": false,
-   "felder": []
-  },
-  {
-   "spur": "spiel-luecke",
-   "name": "Where Football Clubs Come From: Founding Years of Association Football Clubs in Wikidata, from Sheffield FC in 1857 to Today",
-   "quelle": "https://zenodo.org/records/24136733",
-   "lizenz": "cc-by-4.0",
-   "lizenzSeite": "auf der Seite bestaetigt",
-   "genanntVon": [
-    "zenodo"
-   ],
-   "mehrfach": false,
-   "felder": []
-  },
-  {
-   "spur": "spiel-luecke",
-   "name": "Wikipedia Academic Disciplines Network",
-   "quelle": "https://zenodo.org/records/7703245",
-   "lizenz": "cc-by-4.0",
-   "lizenzSeite": "auf der Seite bestaetigt",
-   "genanntVon": [
-    "zenodo"
-   ],
-   "mehrfach": false,
-   "felder": []
-  },
-  {
-   "spur": "spiel-luecke",
    "name": "O'ZBEKISTON SPORT ILMIDA RAQAMLI TEXNOLOGIYALARNI RIVOJLANTIRISH ISTIQBOLLARI",
    "quelle": "https://zenodo.org/records/18437829",
    "lizenz": "cc-by-4.0",
-   "lizenzSeite": "auf der Seite bestaetigt",
-   "genanntVon": [
-    "zenodo"
-   ],
-   "mehrfach": false,
-   "felder": []
-  },
-  {
-   "spur": "spiel-luecke",
-   "name": "Could Your Town Fit in Its Stadium? Sports Venues Bigger than the Towns They Stand In",
-   "quelle": "https://zenodo.org/records/24136293",
-   "lizenz": "cc-by-4.0",
-   "lizenzSeite": "auf der Seite bestaetigt",
-   "genanntVon": [
-    "zenodo"
-   ],
-   "mehrfach": false,
-   "felder": []
-  },
-  {
-   "spur": "spiel-luecke",
-   "name": "Number of scholarly articles by country",
-   "quelle": "https://zenodo.org/records/4051056",
-   "lizenz": "cc-by-4.0",
-   "lizenzSeite": "auf der Seite bestaetigt",
-   "genanntVon": [
-    "zenodo"
-   ],
-   "mehrfach": false,
-   "felder": []
-  },
-  {
-   "spur": "spiel-luecke",
-   "name": "Carbon ledgers and the metrics of just transition in South Asia, 1990–2024",
-   "quelle": "https://zenodo.org/records/20287457",
-   "lizenz": "cc-by-4.0",
-   "lizenzSeite": "auf der Seite bestaetigt",
-   "genanntVon": [
-    "zenodo"
-   ],
-   "mehrfach": false,
-   "felder": []
-  },
-  {
-   "spur": "spiel-luecke",
-   "name": "TopiOCQA raw Wikipedia data",
-   "quelle": "https://zenodo.org/records/6173228",
-   "lizenz": "cc-zero",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
     "zenodo"
@@ -219,8 +123,8 @@
   },
   {
    "spur": "spiel-luecke",
-   "name": "DISTRIBUTION OF TRAINING LOADS IN THE ANNUAL CYCLE OF FOOTBALL PLAYERS",
-   "quelle": "https://zenodo.org/records/18752291",
+   "name": "SEMANTIC-FUNCTIONAL FIELDS, STYLISTIC-SEMANTIC DEVICES AND DISCURSIVE DYNAMICS IN ENGLISH AND UZBEK FOOTBALL COMMENTARY: A CONTRASTIVE STUDY",
+   "quelle": "https://zenodo.org/records/22943281",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -231,8 +135,8 @@
   },
   {
    "spur": "spiel-luecke",
-   "name": "SEMANTIC-FUNCTIONAL FIELDS, STYLISTIC-SEMANTIC DEVICES AND DISCURSIVE DYNAMICS IN ENGLISH AND UZBEK FOOTBALL COMMENTARY: A CONTRASTIVE STUDY",
-   "quelle": "https://zenodo.org/records/22943281",
+   "name": "DISTRIBUTION OF TRAINING LOADS IN THE ANNUAL CYCLE OF FOOTBALL PLAYERS",
+   "quelle": "https://zenodo.org/records/18752291",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -255,8 +159,8 @@
   },
   {
    "spur": "spiel-luecke",
-   "name": "ANALYSIS OF THE TECHNICAL, TACTICAL AND PHYSICAL PERFORMANCE CHARACTERISTICS OF THE FRANCE NATIONAL FOOTBALL TEAM",
-   "quelle": "https://zenodo.org/records/21337969",
+   "name": "THE EFFECTIVENESS OF MODERN TRAINING METHODS IN DEVELOPING THE PHYSICAL FITNESS OF YOUNG FOOTBALLERS",
+   "quelle": "https://zenodo.org/records/21382969",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -267,8 +171,104 @@
   },
   {
    "spur": "spiel-luecke",
-   "name": "THE EFFECTIVENESS OF MODERN TRAINING METHODS IN DEVELOPING THE PHYSICAL FITNESS OF YOUNG FOOTBALLERS",
-   "quelle": "https://zenodo.org/records/21382969",
+   "name": "Appendix for: Light chain neurofilament revealing brain tissue damage in physical contact sport athletes, a systematic review",
+   "quelle": "https://zenodo.org/records/5661086",
+   "lizenz": "cc-zero",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "spur": "spiel-luecke",
+   "name": "THE STORY OF THE BALLON D'OR: THE HISTORY, EVOLUTION, AND PRESTIGE OF FOOTBALL'S ULTIMATE INDIVIDUAL PRIZE",
+   "quelle": "https://zenodo.org/records/21351131",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "spur": "spiel-luecke",
+   "name": "Data from: Robust clustering of languages across Wikipedia growth",
+   "quelle": "https://zenodo.org/records/4939212",
+   "lizenz": "cc-zero",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "spur": "spiel-luecke",
+   "name": "Where Football Clubs Come From: Founding Years of Association Football Clubs in Wikidata, from Sheffield FC in 1857 to Today",
+   "quelle": "https://zenodo.org/records/24136733",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "spur": "spiel-luecke",
+   "name": "Wikipedia Academic Disciplines Network",
+   "quelle": "https://zenodo.org/records/7703245",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "spur": "spiel-luecke",
+   "name": "Could Your Town Fit in Its Stadium? Sports Venues Bigger than the Towns They Stand In",
+   "quelle": "https://zenodo.org/records/24136293",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "spur": "spiel-luecke",
+   "name": "Number of scholarly articles by country",
+   "quelle": "https://zenodo.org/records/4051056",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "spur": "spiel-luecke",
+   "name": "French indirectly named entities",
+   "quelle": "https://zenodo.org/records/5158253",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "spur": "spiel-luecke",
+   "name": "Carbon ledgers and the metrics of just transition in South Asia, 1990–2024",
+   "quelle": "https://zenodo.org/records/20287457",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -399,6 +399,18 @@
   },
   {
    "spur": "gesamt",
+   "name": "ANALYSIS OF THE TECHNICAL, TACTICAL AND PHYSICAL PERFORMANCE CHARACTERISTICS OF THE FRANCE NATIONAL FOOTBALL TEAM",
+   "quelle": "https://zenodo.org/records/21337969",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "spur": "gesamt",
    "name": "SCIENTIFIC AND METHODOLOGICAL FOUNDATIONS FOR DEVELOPING SPEED AND AGILITY IN FOOTBALLERS",
    "quelle": "https://zenodo.org/records/21385495",
    "lizenz": "cc-by-4.0",
@@ -447,8 +459,8 @@
   },
   {
    "spur": "gesamt",
-   "name": "YOSH FUTBOLCHILARNING HARAKAT KOORDINATSIYASINI MAXSUS MASHQLAR YORDAMIDA RIVOJLANTIRISH SAMARADORLIGI",
-   "quelle": "https://zenodo.org/records/24392944",
+   "name": "ENHANCING INDIVIDUAL TACTICAL PERFORMANCE IN YOUNG FOOTBALL PLAYERS THROUGH GAME-BASED TRAINING METHODS",
+   "quelle": "https://zenodo.org/records/25103077",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -459,8 +471,8 @@
   },
   {
    "spur": "gesamt",
-   "name": "TECHNOLOGY FOR DEVELOPING THE ACCURACY AND SPEED OF TECHNICAL ACTIONS IN FIRST LEAGUE FOOTBALL PLAYERS THROUGH SIMULATOR-BASED EXERCISES",
-   "quelle": "https://zenodo.org/records/20108711",
+   "name": "DIGITAL MONITORING AND VIDEO-BASED FEEDBACK IN THE INDIVIDUALIZATION OF FOOTBALL TRAINING",
+   "quelle": "https://zenodo.org/records/25102475",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -513,30 +525,30 @@
   }
  ],
  "hinweis": "Alles hier ist ein Hinweis, kein Beleg. Ein Datensatz wird erst Merkmal, wenn seine Lizenz auf der Seite steht, er ins Repo aufgenommen ist und das Merkmal die Zeit- und Huerdenpruefung besteht.",
- "text": "Ich habe 4 Suchauftraege gestellt (Spuren: spiel-luecke, gesamt) und 56 Hinweise gefunden, davon 34 mit passender Lizenz. Kandidaten: THE STORY OF THE BALLON D'OR: THE HISTORY, EVOLUTION, AND PRESTIGE OF FOOTBALL'S ULTIMATE INDIVIDUAL PRIZE; Data from: Robust clustering of languages across Wikipedia growth; Where Football Clubs Come From: Founding Years of Association Football Clubs in Wikidata, from Sheffield FC in 1857 to Today. Aufnahme und Pruefung als Merkmal sind der naechste Schritt.",
+ "text": "Ich habe 4 Suchauftraege gestellt (Spuren: spiel-luecke, gesamt) und 57 Hinweise gefunden, davon 35 mit passender Lizenz. Kandidaten: O'ZBEKISTON SPORT ILMIDA RAQAMLI TEXNOLOGIYALARNI RIVOJLANTIRISH ISTIQBOLLARI; INDIVIDUAL SELECTION OF THE POSITION OF A YOUNG FOOTBALL PLAYER BASED ON A SYSTEMIC ASSESSMENT OF MORPHOMETRY, PSYCHOTYPE AND FUNCTIONAL -METABOLIC INDICATORS; COMPARATIVE ANALYSIS OF THE ANTHROPOMETRIC PROFILE OF ADOLESCENT ATHLETES. Aufnahme und Pruefung als Merkmal sind der naechste Schritt.",
  "gewichte": {
-  "spiel-luecke": 1.875,
-  "gesamt": 1.714
+  "spiel-luecke": 1.895,
+  "gesamt": 1.75
  },
  "auswahl": [
   {
    "spur": "spiel-luecke",
-   "gewicht": 1.846,
+   "gewicht": 1.875,
    "platz": "Gewicht"
   },
   {
    "spur": "spiel-luecke",
-   "gewicht": 1.846,
+   "gewicht": 1.875,
    "platz": "Gewicht"
   },
   {
    "spur": "spiel-luecke",
-   "gewicht": 1.846,
+   "gewicht": 1.875,
    "platz": "Gewicht"
   },
   {
    "spur": "gesamt",
-   "gewicht": 1.667,
+   "gewicht": 1.714,
    "platz": "Gewicht"
   }
  ]

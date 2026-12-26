@@ -16176,6 +16176,18 @@
      "dq_bsd_stamm": 2,
      "dq_bsd_fehlt": 0
     }
+   },
+   "ergebnis": {
+    "tore": "2:0",
+    "ausgang": "Heimsieg",
+    "verlust": 0.8867,
+    "treffer": true,
+    "verlustLetzter": 0.8324,
+    "verlustAlternativenLetzter": {
+     "A": 0.7527,
+     "F": 0.7636,
+     "Absd": 0.7527
+    }
    }
   },
   "en.1|2026-12-26|everton|sunderland": {
@@ -16976,6 +16988,18 @@
      "dq_bsd_stamm": 3,
      "dq_bsd_fehlt": -1
     }
+   },
+   "ergebnis": {
+    "tore": "2:1",
+    "ausgang": "Heimsieg",
+    "verlust": 0.837,
+    "treffer": true,
+    "verlustLetzter": 0.837,
+    "verlustAlternativenLetzter": {
+     "A": 0.8514,
+     "F": 0.855,
+     "Absd": 0.8514
+    }
    }
   },
   "en.2|2026-12-26|cardiffcity|millwall": {
@@ -17676,6 +17700,18 @@
      "dq_bsd_stamm": 2,
      "dq_bsd_fehlt": -1
     }
+   },
+   "ergebnis": {
+    "tore": "1:0",
+    "ausgang": "Heimsieg",
+    "verlust": 1.0877,
+    "treffer": false,
+    "verlustLetzter": 1.0877,
+    "verlustAlternativenLetzter": {
+     "A": 1.0493,
+     "F": 1.0607,
+     "Absd": 1.0493
+    }
    }
   },
   "en.2|2026-12-26|citystoke|wrexham": {
@@ -18047,33 +18083,33 @@
    },
    "vertrauen": "mittel",
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
-     0.28,
+     0.281,
      0.238,
      0.481
     ],
     "tipp": "Auswaertssieg",
     "alternativen": {
      "A": [
-      0.2659,
-      0.2422,
-      0.4919
+      0.2666,
+      0.2421,
+      0.4912
      ],
      "F": [
-      0.2664,
-      0.2449,
-      0.4888
+      0.2609,
+      0.2405,
+      0.4986
      ],
      "Absd": [
-      0.2659,
-      0.2422,
-      0.4919
+      0.8502,
+      0.0512,
+      0.0986
      ],
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": 1,
+     "dq_bsd_stamm": 0,
      "dq_bsd_fehlt": -1
     }
    }
@@ -18147,28 +18183,28 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
      0.13,
      0.196,
-     0.674
+     0.673
     ],
     "tipp": "Auswaertssieg",
     "alternativen": {
      "A": [
-      0.1013,
-      0.1916,
-      0.7071
+      0.1023,
+      0.192,
+      0.7057
      ],
      "F": [
-      0.1063,
-      0.1842,
-      0.7095
+      0.1066,
+      0.1862,
+      0.7071
      ],
      "Absd": [
-      0.1013,
-      0.1916,
-      0.7071
+      0,
+      0.1957,
+      0.8043
      ],
      "basis": "core"
     },
@@ -18247,7 +18283,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
      0.391,
      0.263,
@@ -18256,19 +18292,19 @@
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.3808,
-      0.2755,
-      0.3436
+      0.3819,
+      0.2754,
+      0.3427
      ],
      "F": [
-      0.3797,
-      0.2795,
-      0.3408
+      0.378,
+      0.2798,
+      0.3422
      ],
      "Absd": [
-      0.3808,
-      0.2755,
-      0.3436
+      0.0004,
+      0.4306,
+      0.569
      ],
      "basis": "core"
     },
@@ -18347,7 +18383,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
      0.553,
      0.257,
@@ -18356,25 +18392,25 @@
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.5439,
-      0.2581,
-      0.198
+      0.5436,
+      0.2583,
+      0.1981
      ],
      "F": [
-      0.5385,
-      0.2597,
-      0.2018
+      0.5366,
+      0.2582,
+      0.2052
      ],
      "Absd": [
-      0.5439,
-      0.2581,
-      0.198
+      0.1018,
+      0.5075,
+      0.3907
      ],
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": 0,
-     "dq_bsd_fehlt": -1
+     "dq_bsd_stamm": -1,
+     "dq_bsd_fehlt": 0
     }
    }
   },
@@ -18447,7 +18483,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
      0.163,
      0.22,
@@ -18456,19 +18492,19 @@
     "tipp": "Auswaertssieg",
     "alternativen": {
      "A": [
-      0.1838,
-      0.2245,
-      0.5918
+      0.1844,
+      0.2243,
+      0.5914
      ],
      "F": [
-      0.1855,
-      0.2224,
-      0.5921
+      0.193,
+      0.2188,
+      0.5881
      ],
      "Absd": [
-      0.1838,
-      0.2245,
-      0.5918
+      0.9823,
+      0.0053,
+      0.0125
      ],
      "basis": "core"
     },
@@ -18547,7 +18583,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
      0.24,
      0.259,
@@ -18556,19 +18592,19 @@
     "tipp": "Auswaertssieg",
     "alternativen": {
      "A": [
-      0.2588,
-      0.2338,
-      0.5074
+      0.2592,
+      0.2337,
+      0.5071
      ],
      "F": [
-      0.2594,
-      0.2319,
-      0.5087
+      0.2604,
+      0.2302,
+      0.5095
      ],
      "Absd": [
-      0.2588,
-      0.2338,
-      0.5074
+      0.2591,
+      0.2337,
+      0.5072
      ],
      "basis": "core"
     }
@@ -18643,7 +18679,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
      0.818,
      0.137,
@@ -18652,19 +18688,19 @@
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.8291,
-      0.1307,
-      0.0401
+      0.8285,
+      0.1312,
+      0.0403
      ],
      "F": [
-      0.837,
-      0.1226,
-      0.0404
+      0.8387,
+      0.1214,
+      0.0399
      ],
      "Absd": [
-      0.8291,
-      0.1307,
-      0.0401
+      0.042,
+      0.7317,
+      0.2263
      ],
      "basis": "core"
     },
@@ -18743,7 +18779,7 @@
    },
    "vertrauen": "mittel",
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
      0.346,
      0.272,
@@ -18752,19 +18788,19 @@
     "tipp": "Auswaertssieg",
     "alternativen": {
      "A": [
-      0.3366,
-      0.2928,
-      0.3706
+      0.337,
+      0.2926,
+      0.3705
      ],
      "F": [
-      0.3335,
-      0.2969,
-      0.3696
+      0.3374,
+      0.2926,
+      0.37
      ],
      "Absd": [
-      0.3366,
-      0.2928,
-      0.3706
+      0.337,
+      0.2926,
+      0.3704
      ],
      "basis": "core"
     }
@@ -18839,7 +18875,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
      0.415,
      0.294,
@@ -18848,19 +18884,19 @@
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.3831,
-      0.2993,
-      0.3176
+      0.3829,
+      0.2994,
+      0.3177
      ],
      "F": [
-      0.3817,
-      0.3015,
-      0.3168
+      0.3816,
+      0.2993,
+      0.3191
      ],
      "Absd": [
-      0.3831,
-      0.2993,
-      0.3176
+      0.0056,
+      0.4805,
+      0.5139
      ],
      "basis": "core"
     },
@@ -18939,7 +18975,7 @@
    },
    "vertrauen": "niedrig",
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
      0.387,
      0.277,
@@ -18953,12 +18989,12 @@
       0.3528
      ],
      "F": [
-      0.3629,
-      0.2883,
-      0.3488
+      0.3578,
+      0.2931,
+      0.349
      ],
      "Absd": [
-      0.3646,
+      0.3647,
       0.2826,
       0.3528
      ],
@@ -19035,7 +19071,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
      0.506,
      0.241,
@@ -19044,19 +19080,19 @@
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.5101,
-      0.2383,
-      0.2517
-     ],
-     "F": [
-      0.5079,
-      0.2403,
+      0.5097,
+      0.2385,
       0.2518
      ],
+     "F": [
+      0.503,
+      0.2429,
+      0.2541
+     ],
      "Absd": [
-      0.5101,
-      0.2383,
-      0.2517
+      0.5096,
+      0.2385,
+      0.2519
      ],
      "basis": "core"
     }
@@ -19131,7 +19167,7 @@
    },
    "vertrauen": "hoch",
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
      0.559,
      0.253,
@@ -19140,19 +19176,19 @@
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.5526,
-      0.2568,
-      0.1906
+      0.5521,
+      0.2571,
+      0.1908
      ],
      "F": [
-      0.5492,
-      0.2579,
-      0.193
+      0.5461,
+      0.258,
+      0.1958
      ],
      "Absd": [
-      0.5526,
-      0.2568,
-      0.1906
+      0.5522,
+      0.257,
+      0.1908
      ],
      "basis": "core"
     }
@@ -19245,28 +19281,28 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
      0.213,
-     0.247,
-     0.54
+     0.248,
+     0.539
     ],
     "tipp": "Auswaertssieg",
     "alternativen": {
      "A": [
-      0.1854,
-      0.2463,
-      0.5683
+      0.1866,
+      0.2464,
+      0.5669
      ],
      "F": [
-      0.1833,
-      0.2462,
-      0.5706
+      0.1865,
+      0.2495,
+      0.5641
      ],
      "Absd": [
-      0.1854,
-      0.2463,
-      0.5683
+      0.0144,
+      0.2879,
+      0.6977
      ],
      "basis": "core"
     },
@@ -19363,28 +19399,28 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
-     0.282,
-     0.286,
-     0.432
+     0.296,
+     0.29,
+     0.415
     ],
     "tipp": "Auswaertssieg",
     "alternativen": {
      "A": [
-      0.2684,
-      0.2862,
-      0.4455
+      0.2758,
+      0.289,
+      0.4352
      ],
      "F": [
-      0.2708,
-      0.285,
-      0.4443
+      0.284,
+      0.2776,
+      0.4384
      ],
      "Absd": [
-      0.2684,
-      0.2862,
-      0.4455
+      0.2045,
+      0.3083,
+      0.4872
      ],
      "basis": "core"
     },
@@ -19481,28 +19517,28 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
      0.259,
-     0.277,
+     0.278,
      0.464
     ],
     "tipp": "Auswaertssieg",
     "alternativen": {
      "A": [
-      0.2309,
-      0.2826,
-      0.4865
+      0.2323,
+      0.2828,
+      0.4849
      ],
      "F": [
-      0.232,
-      0.282,
-      0.486
+      0.2319,
+      0.283,
+      0.4851
      ],
      "Absd": [
-      0.2309,
-      0.2826,
-      0.4865
+      0.9709,
+      0.0108,
+      0.0183
      ],
      "basis": "core"
     },
@@ -19599,7 +19635,7 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
      0.483,
      0.249,
@@ -19608,19 +19644,19 @@
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.4763,
-      0.2499,
-      0.2737
+      0.4767,
+      0.25,
+      0.2733
      ],
      "F": [
-      0.4711,
-      0.2531,
-      0.2758
+      0.473,
+      0.2508,
+      0.2762
      ],
      "Absd": [
-      0.4763,
-      0.2499,
-      0.2737
+      0.9996,
+      0.0002,
+      0.0002
      ],
      "basis": "core"
     },
@@ -19717,28 +19753,28 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
-     0.279,
+     0.28,
      0.274,
-     0.447
+     0.446
     ],
     "tipp": "Auswaertssieg",
     "alternativen": {
      "A": [
-      0.3006,
-      0.2867,
-      0.4127
+      0.3016,
+      0.2868,
+      0.4117
      ],
      "F": [
-      0.3059,
-      0.2848,
-      0.4093
+      0.3037,
+      0.2838,
+      0.4125
      ],
      "Absd": [
-      0.3006,
-      0.2867,
-      0.4127
+      0,
+      0.3943,
+      0.6057
      ],
      "basis": "core"
     },
@@ -19835,33 +19871,33 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
-     0.548,
-     0.248,
-     0.205
+     0.539,
+     0.25,
+     0.21
     ],
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.5073,
-      0.2696,
-      0.2231
+      0.5162,
+      0.2667,
+      0.2171
      ],
      "F": [
-      0.5058,
-      0.2722,
-      0.222
+      0.5233,
+      0.2658,
+      0.2109
      ],
      "Absd": [
-      0.5073,
-      0.2696,
-      0.2231
+      0.0006,
+      0.5361,
+      0.4633
      ],
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": -3,
+     "dq_bsd_stamm": -2,
      "dq_bsd_fehlt": 1
     }
    }
@@ -19953,33 +19989,33 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
-     0.322,
-     0.275,
-     0.402
+     0.312,
+     0.277,
+     0.411
     ],
     "tipp": "Auswaertssieg",
     "alternativen": {
      "A": [
-      0.3255,
-      0.2723,
-      0.4023
+      0.3101,
+      0.2809,
+      0.409
      ],
      "F": [
-      0.3275,
-      0.2753,
-      0.3972
+      0.3144,
+      0.2809,
+      0.4047
      ],
      "Absd": [
-      0.3255,
-      0.2723,
-      0.4023
+      0,
+      0.3918,
+      0.6081
      ],
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": -4,
+     "dq_bsd_stamm": -3,
      "dq_bsd_fehlt": 1
     }
    }
@@ -20071,28 +20107,28 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
-     0.64,
-     0.214,
-     0.147
+     0.617,
+     0.224,
+     0.159
     ],
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.6645,
-      0.2036,
-      0.1319
+      0.6547,
+      0.2083,
+      0.137
      ],
      "F": [
-      0.6663,
-      0.2014,
-      0.1323
+      0.6547,
+      0.2046,
+      0.1407
      ],
      "Absd": [
-      0.6645,
-      0.2036,
-      0.1319
+      0.153,
+      0.5102,
+      0.3368
      ],
      "basis": "core"
     },
@@ -20189,7 +20225,7 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
      0.431,
      0.291,
@@ -20198,19 +20234,19 @@
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.4268,
-      0.2932,
-      0.28
+      0.4271,
+      0.2935,
+      0.2794
      ],
      "F": [
-      0.4249,
-      0.2984,
-      0.2767
+      0.4163,
+      0.3056,
+      0.2781
      ],
      "Absd": [
-      0.4268,
-      0.2932,
-      0.28
+      0.427,
+      0.2935,
+      0.2795
      ],
      "basis": "core"
     },
@@ -20307,7 +20343,7 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
      0.618,
      0.227,
@@ -20316,19 +20352,19 @@
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.6163,
-      0.2321,
-      0.1516
+      0.616,
+      0.2325,
+      0.1515
      ],
      "F": [
-      0.6114,
-      0.2332,
-      0.1553
+      0.6071,
+      0.2322,
+      0.1608
      ],
      "Absd": [
-      0.6163,
-      0.2321,
-      0.1516
+      0.5223,
+      0.2837,
+      0.194
      ],
      "basis": "core"
     },
@@ -20425,28 +20461,28 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
      0.394,
      0.267,
-     0.339
+     0.338
     ],
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.3956,
-      0.2695,
-      0.3349
+      0.3961,
+      0.2697,
+      0.3342
      ],
      "F": [
-      0.3961,
-      0.2707,
-      0.3332
+      0.398,
+      0.2715,
+      0.3305
      ],
      "Absd": [
-      0.3956,
-      0.2695,
-      0.3349
+      0.9991,
+      0.0004,
+      0.0005
      ],
      "basis": "core"
     },
@@ -20543,7 +20579,7 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
      0.483,
      0.256,
@@ -20552,19 +20588,19 @@
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.4824,
-      0.2522,
-      0.2654
+      0.4825,
+      0.2525,
+      0.265
      ],
      "F": [
-      0.4788,
-      0.2533,
-      0.2679
+      0.4739,
+      0.2554,
+      0.2708
      ],
      "Absd": [
-      0.4824,
-      0.2522,
-      0.2654
+      0.0057,
+      0.4713,
+      0.523
      ],
      "basis": "core"
     },
@@ -20661,7 +20697,7 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
      0.202,
      0.251,
@@ -20670,19 +20706,19 @@
     "tipp": "Auswaertssieg",
     "alternativen": {
      "A": [
-      0.2135,
-      0.2507,
-      0.5358
+      0.2143,
+      0.2511,
+      0.5346
      ],
      "F": [
-      0.2145,
-      0.2478,
-      0.5377
+      0.2169,
+      0.2513,
+      0.5318
      ],
      "Absd": [
-      0.2135,
-      0.2507,
-      0.5358
+      0.8099,
+      0.0629,
+      0.1272
      ],
      "basis": "core"
     },
@@ -20779,7 +20815,7 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
      0.613,
      0.243,
@@ -20788,19 +20824,19 @@
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.6092,
-      0.2431,
-      0.1477
+      0.6086,
+      0.2436,
+      0.1478
      ],
      "F": [
-      0.6118,
-      0.2401,
-      0.1481
+      0.6113,
+      0.2397,
+      0.1491
      ],
      "Absd": [
-      0.6092,
-      0.2431,
-      0.1477
+      0.0095,
+      0.6033,
+      0.3872
      ],
      "basis": "core"
     },
@@ -20897,7 +20933,7 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
      0.518,
      0.267,
@@ -20906,19 +20942,19 @@
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.4872,
-      0.2698,
-      0.243
+      0.487,
+      0.2702,
+      0.2428
      ],
      "F": [
-      0.4786,
-      0.2719,
-      0.2495
+      0.4757,
+      0.2741,
+      0.2501
      ],
      "Absd": [
-      0.4872,
-      0.2698,
-      0.243
+      0.9999,
+      0,
+      0
      ],
      "basis": "core"
     },
@@ -21015,33 +21051,33 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
-     0.411,
+     0.427,
      0.261,
-     0.328
+     0.312
     ],
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.4277,
-      0.2431,
-      0.3292
+      0.4488,
+      0.2409,
+      0.3103
      ],
      "F": [
-      0.427,
-      0.2467,
-      0.3262
+      0.4551,
+      0.2366,
+      0.3083
      ],
      "Absd": [
-      0.4277,
-      0.2431,
-      0.3292
+      0.0003,
+      0.4106,
+      0.5891
      ],
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": 0,
+     "dq_bsd_stamm": -1,
      "dq_bsd_fehlt": 2
     }
    }
@@ -21133,33 +21169,33 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
      0.209,
-     0.222,
+     0.223,
      0.568
     ],
     "tipp": "Auswaertssieg",
     "alternativen": {
      "A": [
-      0.1873,
-      0.2311,
-      0.5816
+      0.1881,
+      0.2312,
+      0.5807
      ],
      "F": [
       0.1909,
-      0.2282,
-      0.5809
+      0.2262,
+      0.5829
      ],
      "Absd": [
-      0.1873,
-      0.2311,
-      0.5816
+      0.0317,
+      0.2845,
+      0.6838
      ],
      "basis": "core"
     },
     "bsd": {
-     "dq_bsd_stamm": -1,
+     "dq_bsd_stamm": -2,
      "dq_bsd_fehlt": -1
     }
    }
@@ -21251,28 +21287,28 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
-     0.274,
+     0.275,
      0.247,
-     0.479
+     0.478
     ],
     "tipp": "Auswaertssieg",
     "alternativen": {
      "A": [
-      0.2681,
-      0.2472,
-      0.4846
+      0.269,
+      0.2474,
+      0.4836
      ],
      "F": [
-      0.273,
-      0.2488,
-      0.4782
+      0.2778,
+      0.2542,
+      0.468
      ],
      "Absd": [
-      0.2681,
-      0.2472,
-      0.4846
+      0,
+      0.313,
+      0.687
      ],
      "basis": "core"
     },
@@ -21369,28 +21405,28 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
-     0.163,
+     0.164,
      0.245,
      0.591
     ],
     "tipp": "Auswaertssieg",
     "alternativen": {
      "A": [
-      0.1346,
-      0.2447,
-      0.6207
+      0.1355,
+      0.2451,
+      0.6194
      ],
      "F": [
-      0.1343,
-      0.2405,
-      0.6251
+      0.1406,
+      0.2428,
+      0.6166
      ],
      "Absd": [
-      0.1346,
-      0.2447,
-      0.6207
+      0,
+      0.2515,
+      0.7485
      ],
      "basis": "core"
     },
@@ -21487,28 +21523,28 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
      0.243,
      0.234,
-     0.524
+     0.523
     ],
     "tipp": "Auswaertssieg",
     "alternativen": {
      "A": [
-      0.242,
+      0.2427,
       0.2465,
-      0.5115
+      0.5108
      ],
      "F": [
-      0.2456,
-      0.2485,
-      0.5059
+      0.2427,
+      0.2482,
+      0.5091
      ],
      "Absd": [
-      0.242,
-      0.2465,
-      0.5115
+      0.7712,
+      0.0747,
+      0.1541
      ],
      "basis": "core"
     },
@@ -21605,28 +21641,28 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
-     0.507,
-     0.259,
+     0.508,
+     0.258,
      0.234
     ],
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.5257,
-      0.2632,
-      0.2111
+      0.5265,
+      0.2629,
+      0.2106
      ],
      "F": [
-      0.5228,
-      0.2691,
-      0.2081
+      0.5187,
+      0.2701,
+      0.2112
      ],
      "Absd": [
-      0.5257,
-      0.2632,
-      0.2111
+      0.5265,
+      0.2629,
+      0.2106
      ],
      "basis": "core"
     },
@@ -21723,7 +21759,7 @@
     "basis": "core"
    },
    "letzter": {
-    "erstelltAm": "2026-12-25",
+    "erstelltAm": "2026-12-26",
     "p": [
      0.473,
      0.267,
@@ -21732,19 +21768,19 @@
     "tipp": "Heimsieg",
     "alternativen": {
      "A": [
-      0.491,
-      0.2472,
-      0.2618
+      0.4911,
+      0.2474,
+      0.2615
      ],
      "F": [
-      0.4844,
-      0.2532,
-      0.2624
+      0.482,
+      0.2546,
+      0.2634
      ],
      "Absd": [
-      0.491,
-      0.2472,
-      0.2618
+      0.9102,
+      0.0437,
+      0.046
      ],
      "basis": "core"
     },
@@ -21839,6 +21875,37 @@
      0.2101
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-26",
+    "p": [
+     0.514,
+     0.274,
+     0.212
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.5056,
+      0.2715,
+      0.2229
+     ],
+     "F": [
+      0.5049,
+      0.2665,
+      0.2286
+     ],
+     "Absd": [
+      0.0063,
+      0.5319,
+      0.4619
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -1,
+     "dq_bsd_fehlt": 1
+    }
    }
   },
   "en.2|2027-01-01|birminghamcity|portsmouth": {
@@ -21926,6 +21993,37 @@
      0.2213
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-26",
+    "p": [
+     0.494,
+     0.281,
+     0.225
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.4978,
+      0.281,
+      0.2212
+     ],
+     "F": [
+      0.495,
+      0.2792,
+      0.2258
+     ],
+     "Absd": [
+      0.9124,
+      0.0491,
+      0.0385
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 1,
+     "dq_bsd_fehlt": 0
+    }
    }
   },
   "en.2|2027-01-01|bristolcity|hamunitedwest": {
@@ -22013,6 +22111,37 @@
      0.605
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-26",
+    "p": [
+     0.17,
+     0.223,
+     0.607
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.1742,
+      0.222,
+      0.6038
+     ],
+     "F": [
+      0.1834,
+      0.2212,
+      0.5955
+     ],
+     "Absd": [
+      0.6892,
+      0.0838,
+      0.2271
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 1,
+     "dq_bsd_fehlt": 0
+    }
    }
   },
   "en.2|2027-01-01|burnley|sheffieldunited": {
@@ -22100,6 +22229,37 @@
      0.3629
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-26",
+    "p": [
+     0.345,
+     0.261,
+     0.393
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.366,
+      0.2673,
+      0.3666
+     ],
+     "F": [
+      0.3669,
+      0.2703,
+      0.3628
+     ],
+     "Absd": [
+      0,
+      0.3947,
+      0.6053
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -2,
+     "dq_bsd_fehlt": 2
+    }
    }
   },
   "en.2|2027-01-01|countyderby|blackburnrovers": {
@@ -22187,6 +22347,37 @@
      0.3167
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-26",
+    "p": [
+     0.406,
+     0.284,
+     0.31
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.4025,
+      0.2813,
+      0.3162
+     ],
+     "F": [
+      0.394,
+      0.2946,
+      0.3114
+     ],
+     "Absd": [
+      0.0061,
+      0.4659,
+      0.528
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -2,
+     "dq_bsd_fehlt": 0
+    }
    }
   },
   "en.2|2027-01-01|middlesbrough|endnorthpreston": {
@@ -22274,6 +22465,37 @@
      0.1211
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-26",
+    "p": [
+     0.657,
+     0.221,
+     0.122
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.6631,
+      0.2148,
+      0.122
+     ],
+     "F": [
+      0.6805,
+      0.1979,
+      0.1216
+     ],
+     "Absd": [
+      0.0012,
+      0.6231,
+      0.3757
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -2,
+     "dq_bsd_fehlt": 1
+    }
    }
   },
   "en.2|2027-01-01|millwall|wandererswolverhampton": {
@@ -22361,6 +22583,37 @@
      0.4003
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-26",
+    "p": [
+     0.305,
+     0.278,
+     0.417
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.3157,
+      0.2849,
+      0.3994
+     ],
+     "F": [
+      0.314,
+      0.2892,
+      0.3968
+     ],
+     "Absd": [
+      0.8776,
+      0.0525,
+      0.0699
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 0,
+     "dq_bsd_fehlt": -1
+    }
    }
   },
   "en.2|2027-01-01|citynorwich|citylincoln": {
@@ -22448,6 +22701,37 @@
      0.1321
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-26",
+    "p": [
+     0.671,
+     0.204,
+     0.124
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.6467,
+      0.2212,
+      0.1321
+     ],
+     "F": [
+      0.6373,
+      0.2226,
+      0.1402
+     ],
+     "Absd": [
+      0.0077,
+      0.5968,
+      0.3956
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 0,
+     "dq_bsd_fehlt": 2
+    }
    }
   },
   "en.2|2027-01-01|southampton|cardiffcity": {
@@ -22535,6 +22819,37 @@
      0.2197
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-26",
+    "p": [
+     0.549,
+     0.232,
+     0.218
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.5391,
+      0.2415,
+      0.2194
+     ],
+     "F": [
+      0.5378,
+      0.2416,
+      0.2206
+     ],
+     "Absd": [
+      0.9638,
+      0.0199,
+      0.0164
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -1,
+     "dq_bsd_fehlt": -2
+    }
    }
   },
   "en.2|2027-01-01|cityswansea|athleticcharlton": {
@@ -22622,6 +22937,37 @@
      0.179
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-26",
+    "p": [
+     0.564,
+     0.25,
+     0.185
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.5707,
+      0.2505,
+      0.1787
+     ],
+     "F": [
+      0.564,
+      0.2506,
+      0.1854
+     ],
+     "Absd": [
+      0.9954,
+      0.0028,
+      0.0019
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 1,
+     "dq_bsd_fehlt": -1
+    }
    }
   },
   "en.2|2027-01-01|watford|parkqueensrangers": {
@@ -22709,6 +23055,37 @@
      0.4603
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-26",
+    "p": [
+     0.296,
+     0.264,
+     0.44
+    ],
+    "tipp": "Auswaertssieg",
+    "alternativen": {
+     "A": [
+      0.286,
+      0.2544,
+      0.4597
+     ],
+     "F": [
+      0.2907,
+      0.2497,
+      0.4597
+     ],
+     "Absd": [
+      0.0367,
+      0.3423,
+      0.621
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -1,
+     "dq_bsd_fehlt": 0
+    }
    }
   },
   "en.2|2027-01-01|albionbromwichwest|citystoke": {
@@ -22796,6 +23173,37 @@
      0.2211
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-26",
+    "p": [
+     0.505,
+     0.278,
+     0.217
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.5012,
+      0.278,
+      0.2208
+     ],
+     "F": [
+      0.4989,
+      0.2796,
+      0.2215
+     ],
+     "Absd": [
+      0.0006,
+      0.5421,
+      0.4573
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": -2,
+     "dq_bsd_fehlt": 1
+    }
    }
   },
   "en.2|2027-01-01|wrexham|boltonwanderers": {
@@ -22883,15 +23291,1351 @@
      0.2286
     ],
     "basis": "core"
+   },
+   "letzter": {
+    "erstelltAm": "2026-12-26",
+    "p": [
+     0.518,
+     0.256,
+     0.227
+    ],
+    "tipp": "Heimsieg",
+    "alternativen": {
+     "A": [
+      0.5091,
+      0.2577,
+      0.2332
+     ],
+     "F": [
+      0.5268,
+      0.2466,
+      0.2267
+     ],
+     "Absd": [
+      0.9994,
+      0.0003,
+      0.0003
+     ],
+     "basis": "core"
+    },
+    "bsd": {
+     "dq_bsd_stamm": 2,
+     "dq_bsd_fehlt": -1
+    }
+   }
+  },
+  "en.1|2027-01-02|bournemouth|astonvilla": {
+   "liga": "en.1",
+   "datum": "2027-01-02",
+   "heim": "AFC Bournemouth",
+   "gast": "Aston Villa FC",
+   "erstelltAm": "2026-12-26",
+   "modellStand": "2026-12-26",
+   "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+   "p": [
+    0.37,
+    0.261,
+    0.368
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -0.992,
+    "lnD": -1.441,
+    "lnA": -0.935,
+    "piErw": -0.019,
+    "dPiAlle": -0.043,
+    "dPpg3": -1.333,
+    "dPpg5": -1,
+    "dPpg10": 0,
+    "dGd5": -1.875,
+    "dGd10": -0.462,
+    "dOrt": -0.375,
+    "dRuhe": 1,
+    "dSaisonPpg": -0.211,
+    "dSaisonGd": -0.421,
+    "dElo": 0.059,
+    "tempo10": 0.3,
+    "dSerieU": -0.9,
+    "dSerieS": 0.4,
+    "dLast7": -1,
+    "dLast14": -1,
+    "dLast21": -1,
+    "dGf10": -0.692,
+    "dGa10": -0.231,
+    "dDuell": -0.625,
+    "saisonFortschritt": 0.533,
+    "dEuLast7": -1,
+    "dEuLast14": -1,
+    "dEuLast21": -1,
+    "dEuRuhe": 1,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": -0.5,
+    "dFormSchrumpf": 0,
+    "dTrNeu": 0,
+    "dTrDauer": -0.28,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": -0.061,
+    "dEuropa": -0.061,
+    "dAbstieg": 0.061,
+    "reiseKm": 0.197,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.545,
+    "gast": 1.596
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.3248,
+     0.2726,
+     0.4026
+    ],
+    "F": [
+     0.3343,
+     0.2667,
+     0.399
+    ],
+    "Absd": [
+     0.3248,
+     0.2726,
+     0.4026
+    ],
+    "basis": "core"
+   }
+  },
+  "en.1|2027-01-02|arsenal|ipswichtown": {
+   "liga": "en.1",
+   "datum": "2027-01-02",
+   "heim": "Arsenal FC",
+   "gast": "Ipswich Town FC",
+   "erstelltAm": "2026-12-26",
+   "modellStand": "2026-12-26",
+   "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+   "p": [
+    0.817,
+    0.135,
+    0.048
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -0.211,
+    "lnD": -2.074,
+    "lnA": -2.735,
+    "piErw": 1.021,
+    "dPiAlle": 0.308,
+    "dPpg3": 1.167,
+    "dPpg5": 1,
+    "dPpg10": 1.462,
+    "dGd5": 1.75,
+    "dGd10": 1.769,
+    "dOrt": 1.5,
+    "dRuhe": 0,
+    "dSaisonPpg": 1.316,
+    "dSaisonGd": 1.632,
+    "dElo": 1.209,
+    "tempo10": 0.25,
+    "dSerieU": 1,
+    "dSerieS": -1,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 0.692,
+    "dGa10": -1.077,
+    "dDuell": 0.64,
+    "saisonFortschritt": 0.533,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.5,
+    "dFormSchrumpf": 0.95,
+    "dTrNeu": 0,
+    "dTrDauer": 0.369,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.288,
+    "dEuropa": 0.076,
+    "dAbstieg": -0.379,
+    "reiseKm": 0.103,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 2.777,
+    "gast": 0.675
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.8456,
+     0.1141,
+     0.0403
+    ],
+    "F": [
+     0.8483,
+     0.108,
+     0.0437
+    ],
+    "Absd": [
+     0.8456,
+     0.1141,
+     0.0404
+    ],
+    "basis": "core"
+   }
+  },
+  "en.1|2027-01-02|brentford|crystalpalace": {
+   "liga": "en.1",
+   "datum": "2027-01-02",
+   "heim": "Brentford FC",
+   "gast": "Crystal Palace FC",
+   "erstelltAm": "2026-12-26",
+   "modellStand": "2026-12-26",
+   "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+   "p": [
+    0.664,
+    0.198,
+    0.138
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -0.345,
+    "lnD": -1.837,
+    "lnA": -2.02,
+    "piErw": 0.689,
+    "dPiAlle": 0.211,
+    "dPpg3": -0.167,
+    "dPpg5": 0.375,
+    "dPpg10": 0.769,
+    "dGd5": 0.5,
+    "dGd10": 1.462,
+    "dOrt": 0.75,
+    "dRuhe": 0.143,
+    "dSaisonPpg": 0.684,
+    "dSaisonGd": 1.474,
+    "dElo": 0.509,
+    "tempo10": 0.65,
+    "dSerieU": -0.3,
+    "dSerieS": 0,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 0.308,
+    "dGa10": -1.154,
+    "dDuell": 0,
+    "saisonFortschritt": 0.533,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0.143,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.07,
+    "dFormSchrumpf": 0.5,
+    "dTrNeu": 0,
+    "dTrDauer": 0.35,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.197,
+    "dEuropa": 0.197,
+    "dAbstieg": -0.197,
+    "reiseKm": 0.018,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 2.683,
+    "gast": 1.105
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.6696,
+     0.1907,
+     0.1396
+    ],
+    "F": [
+     0.6505,
+     0.2014,
+     0.148
+    ],
+    "Absd": [
+     0.6697,
+     0.1907,
+     0.1396
+    ],
+    "basis": "core"
+   }
+  },
+  "en.1|2027-01-02|albionbrightonhove|manchesterunited": {
+   "liga": "en.1",
+   "datum": "2027-01-02",
+   "heim": "Brighton & Hove Albion FC",
+   "gast": "Manchester United FC",
+   "erstelltAm": "2026-12-26",
+   "modellStand": "2026-12-26",
+   "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+   "p": [
+    0.609,
+    0.228,
+    0.163
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -0.424,
+    "lnD": -1.649,
+    "lnA": -1.877,
+    "piErw": 0.776,
+    "dPiAlle": 0.166,
+    "dPpg3": 0.667,
+    "dPpg5": 0.625,
+    "dPpg10": 0.923,
+    "dGd5": 1.125,
+    "dGd10": 1.692,
+    "dOrt": 1.5,
+    "dRuhe": 0,
+    "dSaisonPpg": 1,
+    "dSaisonGd": 1.842,
+    "dElo": 0.377,
+    "tempo10": 0.2,
+    "dSerieU": 0.4,
+    "dSerieS": -0.2,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 0.154,
+    "dGa10": -1.538,
+    "dDuell": -0.125,
+    "saisonFortschritt": 0.533,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.195,
+    "dFormSchrumpf": 0.6,
+    "dTrNeu": -1,
+    "dTrDauer": 0.427,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.288,
+    "dEuropa": 0.197,
+    "dAbstieg": -0.258,
+    "reiseKm": 0.326,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 2.199,
+    "gast": 0.963
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.6456,
+     0.2029,
+     0.1515
+    ],
+    "F": [
+     0.6235,
+     0.2143,
+     0.1623
+    ],
+    "Absd": [
+     0.6456,
+     0.2029,
+     0.1515
+    ],
+    "basis": "core"
+   }
+  },
+  "en.1|2027-01-02|liverpool|citycoventry": {
+   "liga": "en.1",
+   "datum": "2027-01-02",
+   "heim": "Liverpool FC",
+   "gast": "Coventry City FC",
+   "erstelltAm": "2026-12-26",
+   "modellStand": "2026-12-26",
+   "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+   "p": [
+    0.688,
+    0.194,
+    0.118
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -0.366,
+    "lnD": -1.769,
+    "lnA": -1.997,
+    "piErw": 0.735,
+    "dPiAlle": 0.181,
+    "dPpg3": 0.5,
+    "dPpg5": 0.5,
+    "dPpg10": 0.769,
+    "dGd5": 1,
+    "dGd10": 1.385,
+    "dOrt": 1.125,
+    "dRuhe": 0,
+    "dSaisonPpg": 0.726,
+    "dSaisonGd": 1.284,
+    "dElo": 0.74,
+    "tempo10": 0.3,
+    "dSerieU": 0.1,
+    "dSerieS": -0.3,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 0.308,
+    "dGa10": -1.077,
+    "dDuell": 0,
+    "saisonFortschritt": 0.517,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.125,
+    "dFormSchrumpf": 0.5,
+    "dTrNeu": 0,
+    "dTrDauer": -0.183,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.188,
+    "dEuropa": 0.152,
+    "dAbstieg": -0.171,
+    "reiseKm": 0.147,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 2.484,
+    "gast": 1.016
+   },
+   "vertrauen": "mittel",
+   "alternativen": {
+    "A": [
+     0.7157,
+     0.1724,
+     0.1119
+    ],
+    "F": [
+     0.7048,
+     0.1719,
+     0.1233
+    ],
+    "Absd": [
+     0.7157,
+     0.1724,
+     0.1119
+    ],
+    "basis": "core"
+   }
+  },
+  "en.1|2027-01-02|forestnottingham|fulham": {
+   "liga": "en.1",
+   "datum": "2027-01-02",
+   "heim": "Nottingham Forest FC",
+   "gast": "Fulham FC",
+   "erstelltAm": "2026-12-26",
+   "modellStand": "2026-12-26",
+   "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+   "p": [
+    0.488,
+    0.275,
+    0.237
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -0.712,
+    "lnD": -1.348,
+    "lnA": -1.388,
+    "piErw": 0.263,
+    "dPiAlle": 0.064,
+    "dPpg3": 0.667,
+    "dPpg5": 0.875,
+    "dPpg10": 0.154,
+    "dGd5": 1,
+    "dGd10": 0.231,
+    "dOrt": 0.75,
+    "dRuhe": -0.143,
+    "dSaisonPpg": 0.278,
+    "dSaisonGd": 0.222,
+    "dElo": 0.274,
+    "tempo10": -0.35,
+    "dSerieU": 0.5,
+    "dSerieS": -0.8,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 0.231,
+    "dGa10": 0,
+    "dDuell": -0.5,
+    "saisonFortschritt": 0.5,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": -0.143,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.383,
+    "dFormSchrumpf": 0.1,
+    "dTrNeu": 0,
+    "dTrDauer": 0.002,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.072,
+    "dEuropa": 0.072,
+    "dAbstieg": -0.072,
+    "reiseKm": 0.174,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.502,
+    "gast": 0.991
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.4772,
+     0.2766,
+     0.2462
+    ],
+    "F": [
+     0.4724,
+     0.2838,
+     0.2439
+    ],
+    "Absd": [
+     0.4771,
+     0.2767,
+     0.2462
+    ],
+    "basis": "core"
+   }
+  },
+  "en.1|2027-01-02|sunderland|cityhull": {
+   "liga": "en.1",
+   "datum": "2027-01-02",
+   "heim": "Sunderland AFC",
+   "gast": "Hull City AFC",
+   "erstelltAm": "2026-12-26",
+   "modellStand": "2026-12-26",
+   "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+   "p": [
+    0.378,
+    0.292,
+    0.331
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -1.06,
+    "lnD": -1.265,
+    "lnA": -0.991,
+    "piErw": -0.072,
+    "dPiAlle": -0.026,
+    "dPpg3": -0.167,
+    "dPpg5": -0.625,
+    "dPpg10": -0.385,
+    "dGd5": -0.75,
+    "dGd10": -0.692,
+    "dOrt": 0,
+    "dRuhe": -0.143,
+    "dSaisonPpg": -0.553,
+    "dSaisonGd": -0.912,
+    "dElo": 0.163,
+    "tempo10": -0.45,
+    "dSerieU": 0.3,
+    "dSerieS": 0.1,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": -0.462,
+    "dGa10": 0.231,
+    "dDuell": 0,
+    "saisonFortschritt": 0.517,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": -0.143,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": -0.195,
+    "dFormSchrumpf": -0.25,
+    "dTrNeu": 0,
+    "dTrDauer": 0.065,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": -0.146,
+    "dEuropa": -0.139,
+    "dAbstieg": 0.129,
+    "reiseKm": 0.146,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.134,
+    "gast": 1.182
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.3665,
+     0.3008,
+     0.3327
+    ],
+    "F": [
+     0.3532,
+     0.3105,
+     0.3363
+    ],
+    "Absd": [
+     0.3665,
+     0.3008,
+     0.3327
+    ],
+    "basis": "core"
+   }
+  },
+  "fr.1|2027-01-02|monaco|nice": {
+   "liga": "fr.1",
+   "datum": "2027-01-02",
+   "heim": "AS Monaco FC",
+   "gast": "OGC Nice",
+   "erstelltAm": "2026-12-26",
+   "modellStand": "2026-12-26",
+   "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+   "p": [
+    0.505,
+    0.25,
+    0.245
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -0.702,
+    "lnD": -1.482,
+    "lnA": -1.282,
+    "piErw": 0.32,
+    "dPiAlle": 0.058,
+    "dPpg3": 0.5,
+    "dPpg5": 0.25,
+    "dPpg10": -0.385,
+    "dGd5": -0.125,
+    "dGd10": -0.615,
+    "dOrt": 0.375,
+    "dRuhe": 0,
+    "dSaisonPpg": 0.15,
+    "dSaisonGd": -0.011,
+    "dElo": 0.381,
+    "tempo10": 0.6,
+    "dSerieU": 0,
+    "dSerieS": -0.1,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": -0.462,
+    "dGa10": 0.154,
+    "dDuell": 0,
+    "saisonFortschritt": 0.45,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.031,
+    "dFormSchrumpf": -0.25,
+    "dTrNeu": 0,
+    "dTrDauer": 0,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.054,
+    "dEuropa": 0.031,
+    "dAbstieg": -0.071,
+    "reiseKm": 0,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.848,
+    "gast": 1.333
+   },
+   "vertrauen": "mittel",
+   "alternativen": {
+    "A": [
+     0.5003,
+     0.2558,
+     0.2439
+    ],
+    "F": [
+     0.4963,
+     0.2606,
+     0.2431
+    ],
+    "Absd": [
+     0.5004,
+     0.2558,
+     0.2439
+    ],
+    "basis": "core"
+   }
+  },
+  "fr.1|2027-01-02|estroyes|rennaisstade": {
+   "liga": "fr.1",
+   "datum": "2027-01-02",
+   "heim": "ES Troyes AC",
+   "gast": "Stade Rennais FC 1901",
+   "erstelltAm": "2026-12-26",
+   "modellStand": "2026-12-26",
+   "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+   "p": [
+    0.24,
+    0.229,
+    0.531
+   ],
+   "tipp": "Auswaertssieg",
+   "x": {
+    "lnH": -1.317,
+    "lnD": -1.59,
+    "lnA": -0.638,
+    "piErw": -0.135,
+    "dPiAlle": -0.254,
+    "dPpg3": -0.5,
+    "dPpg5": -0.125,
+    "dPpg10": -0.231,
+    "dGd5": -0.375,
+    "dGd10": -0.385,
+    "dOrt": 0.625,
+    "dRuhe": 0,
+    "dSaisonPpg": -0.525,
+    "dSaisonGd": -0.805,
+    "dElo": -0.358,
+    "tempo10": 0.95,
+    "dSerieU": -0.1,
+    "dSerieS": 0,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": -1.154,
+    "dGa10": -0.769,
+    "dDuell": -0.625,
+    "saisonFortschritt": 0.45,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": -0.008,
+    "dFormSchrumpf": -0.15,
+    "dTrNeu": -1,
+    "dTrDauer": 0.454,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": -0.149,
+    "dEuropa": -0.126,
+    "dAbstieg": 0.167,
+    "reiseKm": 0.431,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.539,
+    "gast": 2.208
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.2328,
+     0.2234,
+     0.5438
+    ],
+    "F": [
+     0.2337,
+     0.2211,
+     0.5452
+    ],
+    "Absd": [
+     0.2328,
+     0.2234,
+     0.5438
+    ],
+    "basis": "core"
+   }
+  },
+  "fr.1|2027-01-02|lorient|auxerre": {
+   "liga": "fr.1",
+   "datum": "2027-01-02",
+   "heim": "FC Lorient",
+   "gast": "AJ Auxerre",
+   "erstelltAm": "2026-12-26",
+   "modellStand": "2026-12-26",
+   "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+   "p": [
+    0.539,
+    0.266,
+    0.195
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -0.622,
+    "lnD": -1.372,
+    "lnA": -1.561,
+    "piErw": 0.6,
+    "dPiAlle": 0.102,
+    "dPpg3": 0.667,
+    "dPpg5": 0.875,
+    "dPpg10": 0.538,
+    "dGd5": 0.875,
+    "dGd10": 0.769,
+    "dOrt": 0.625,
+    "dRuhe": 0,
+    "dSaisonPpg": 0.563,
+    "dSaisonGd": 0.952,
+    "dElo": 0.397,
+    "tempo10": -0.4,
+    "dSerieU": 0,
+    "dSerieS": -0.7,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 1,
+    "dGf10": -0.077,
+    "dGa10": -0.846,
+    "dDuell": 0,
+    "saisonFortschritt": 0.45,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 1,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.383,
+    "dFormSchrumpf": 0.35,
+    "dTrNeu": 0,
+    "dTrDauer": 0.002,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.144,
+    "dEuropa": 0.134,
+    "dAbstieg": -0.127,
+    "reiseKm": 0.52,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.57,
+    "gast": 0.877
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.553,
+     0.2531,
+     0.1939
+    ],
+    "F": [
+     0.5522,
+     0.2494,
+     0.1984
+    ],
+    "Absd": [
+     0.5531,
+     0.2531,
+     0.1939
+    ],
+    "basis": "core"
+   }
+  },
+  "fr.1|2027-01-02|lemans|lyonnaisolympique": {
+   "liga": "fr.1",
+   "datum": "2027-01-02",
+   "heim": "Le Mans FC",
+   "gast": "Olympique Lyonnais",
+   "erstelltAm": "2026-12-26",
+   "modellStand": "2026-12-26",
+   "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+   "p": [
+    0.203,
+    0.249,
+    0.548
+   ],
+   "tipp": "Auswaertssieg",
+   "x": {
+    "lnH": -1.473,
+    "lnD": -1.427,
+    "lnA": -0.633,
+    "piErw": -0.45,
+    "dPiAlle": -0.313,
+    "dPpg3": 0.167,
+    "dPpg5": 0.25,
+    "dPpg10": -0.231,
+    "dGd5": 0.375,
+    "dGd10": -0.538,
+    "dOrt": 0.25,
+    "dRuhe": 0,
+    "dSaisonPpg": -0.508,
+    "dSaisonGd": -0.724,
+    "dElo": -0.511,
+    "tempo10": -0.05,
+    "dSerieU": 0,
+    "dSerieS": 0.1,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": -0.308,
+    "dGa10": 0.231,
+    "dDuell": 0,
+    "saisonFortschritt": 0.45,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.031,
+    "dFormSchrumpf": -0.15,
+    "dTrNeu": 0,
+    "dTrDauer": 0.428,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": -0.127,
+    "dEuropa": -0.117,
+    "dAbstieg": 0.11,
+    "reiseKm": 0.436,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.031,
+    "gast": 1.705
+   },
+   "vertrauen": "mittel",
+   "alternativen": {
+    "A": [
+     0.2066,
+     0.2409,
+     0.5525
+    ],
+    "F": [
+     0.2068,
+     0.2373,
+     0.556
+    ],
+    "Absd": [
+     0.2065,
+     0.241,
+     0.5525
+    ],
+    "basis": "core"
+   }
+  },
+  "fr.1|2027-01-02|lilleosc|alsacestrasbourg": {
+   "liga": "fr.1",
+   "datum": "2027-01-02",
+   "heim": "Lille OSC",
+   "gast": "RC Strasbourg Alsace",
+   "erstelltAm": "2026-12-26",
+   "modellStand": "2026-12-26",
+   "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+   "p": [
+    0.512,
+    0.265,
+    0.223
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -0.686,
+    "lnD": -1.385,
+    "lnA": -1.403,
+    "piErw": 0.31,
+    "dPiAlle": 0.079,
+    "dPpg3": -0.333,
+    "dPpg5": 0.125,
+    "dPpg10": 0.462,
+    "dGd5": 0.125,
+    "dGd10": 0.385,
+    "dOrt": 0.625,
+    "dRuhe": 0,
+    "dSaisonPpg": 0.529,
+    "dSaisonGd": 0.529,
+    "dElo": 0.375,
+    "tempo10": -0.15,
+    "dSerieU": 0,
+    "dSerieS": 0.2,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": -0.231,
+    "dGa10": -0.615,
+    "dDuell": -0.375,
+    "saisonFortschritt": 0.467,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.008,
+    "dFormSchrumpf": 0.3,
+    "dTrNeu": -1,
+    "dTrDauer": 0.221,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.15,
+    "dEuropa": 0.15,
+    "dAbstieg": -0.15,
+    "reiseKm": 0.404,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.593,
+    "gast": 1.033
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.5126,
+     0.2624,
+     0.225
+    ],
+    "F": [
+     0.5055,
+     0.2662,
+     0.2283
+    ],
+    "Absd": [
+     0.5126,
+     0.2624,
+     0.225
+    ],
+    "basis": "core"
+   }
+  },
+  "fr.1|2027-01-02|paris|havrele": {
+   "liga": "fr.1",
+   "datum": "2027-01-02",
+   "heim": "Paris FC",
+   "gast": "Le Havre AC",
+   "erstelltAm": "2026-12-26",
+   "modellStand": "2026-12-26",
+   "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+   "p": [
+    0.629,
+    0.226,
+    0.144
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -0.458,
+    "lnD": -1.575,
+    "lnA": -1.831,
+    "piErw": 0.574,
+    "dPiAlle": 0.267,
+    "dPpg3": -0.833,
+    "dPpg5": 0.125,
+    "dPpg10": 0.769,
+    "dGd5": 0.625,
+    "dGd10": 1.231,
+    "dOrt": 1.25,
+    "dRuhe": 0,
+    "dSaisonPpg": 1.047,
+    "dSaisonGd": 1.408,
+    "dElo": 0.594,
+    "tempo10": 0.4,
+    "dSerieU": -0.2,
+    "dSerieS": 0.3,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": 0.231,
+    "dGa10": -1,
+    "dDuell": 0.375,
+    "saisonFortschritt": 0.417,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.008,
+    "dFormSchrumpf": 0.5,
+    "dTrNeu": 0,
+    "dTrDauer": 0.177,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.247,
+    "dEuropa": 0.238,
+    "dAbstieg": -0.041,
+    "reiseKm": 0.175,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 2.016,
+    "gast": 0.903
+   },
+   "vertrauen": "hoch",
+   "alternativen": {
+    "A": [
+     0.645,
+     0.2203,
+     0.1346
+    ],
+    "F": [
+     0.6337,
+     0.227,
+     0.1393
+    ],
+    "Absd": [
+     0.645,
+     0.2204,
+     0.1346
+    ],
+    "basis": "core"
+   }
+  },
+  "fr.1|2027-01-02|brestoisstade|demarseilleolympique": {
+   "liga": "fr.1",
+   "datum": "2027-01-02",
+   "heim": "Stade Brestois 29",
+   "gast": "Olympique de Marseille",
+   "erstelltAm": "2026-12-26",
+   "modellStand": "2026-12-26",
+   "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+   "p": [
+    0.323,
+    0.265,
+    0.412
+   ],
+   "tipp": "Auswaertssieg",
+   "x": {
+    "lnH": -1.065,
+    "lnD": -1.415,
+    "lnA": -0.886,
+    "piErw": -0.039,
+    "dPiAlle": -0.123,
+    "dPpg3": -1,
+    "dPpg5": -0.375,
+    "dPpg10": -0.615,
+    "dGd5": -0.25,
+    "dGd10": -0.385,
+    "dOrt": -0.75,
+    "dRuhe": 0,
+    "dSaisonPpg": -0.353,
+    "dSaisonGd": -0.294,
+    "dElo": -0.133,
+    "tempo10": 0.45,
+    "dSerieU": -0.3,
+    "dSerieS": 0.2,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": -0.462,
+    "dGa10": -0.077,
+    "dDuell": -0.125,
+    "saisonFortschritt": 0.467,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": -0.07,
+    "dFormSchrumpf": -0.4,
+    "dTrNeu": 0,
+    "dTrDauer": 0.003,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": -0.1,
+    "dEuropa": 0.067,
+    "dAbstieg": 0.1,
+    "reiseKm": 0.952,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.415,
+    "gast": 1.569
+   },
+   "vertrauen": "mittel",
+   "alternativen": {
+    "A": [
+     0.3341,
+     0.259,
+     0.4069
+    ],
+    "F": [
+     0.3334,
+     0.2623,
+     0.4043
+    ],
+    "Absd": [
+     0.3341,
+     0.259,
+     0.4069
+    ],
+    "basis": "core"
+   }
+  },
+  "fr.1|2027-01-02|toulouse|angerssco": {
+   "liga": "fr.1",
+   "datum": "2027-01-02",
+   "heim": "Toulouse FC",
+   "gast": "Angers SCO",
+   "erstelltAm": "2026-12-26",
+   "modellStand": "2026-12-26",
+   "lagenStand": "Produktion alle dd0ef45e (64903 Spiele bis 2026-12-22), Merkmalsgewinn",
+   "p": [
+    0.635,
+    0.227,
+    0.138
+   ],
+   "tipp": "Heimsieg",
+   "x": {
+    "lnH": -0.438,
+    "lnD": -1.573,
+    "lnA": -1.913,
+    "piErw": 0.441,
+    "dPiAlle": 0.278,
+    "dPpg3": 0.167,
+    "dPpg5": 0.625,
+    "dPpg10": 0.692,
+    "dGd5": 1.25,
+    "dGd10": 1.462,
+    "dOrt": 0.875,
+    "dRuhe": 0,
+    "dSaisonPpg": 0.418,
+    "dSaisonGd": 1.063,
+    "dElo": 0.571,
+    "tempo10": 0.45,
+    "dSerieU": 0,
+    "dSerieS": 0.2,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": -1,
+    "dGf10": 0.538,
+    "dGa10": -0.923,
+    "dDuell": 0,
+    "saisonFortschritt": 0.45,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": -1,
+    "dEuRuhe": 0,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": 0.195,
+    "dFormSchrumpf": 0.45,
+    "dTrNeu": 0,
+    "dTrDauer": 0.012,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": 0.113,
+    "dEuropa": 0.124,
+    "dAbstieg": -0.036,
+    "reiseKm": 0.457,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "erwTore": {
+    "heim": 1.985,
+    "gast": 0.825
+   },
+   "vertrauen": "mittel",
+   "alternativen": {
+    "A": [
+     0.6076,
+     0.2377,
+     0.1548
+    ],
+    "F": [
+     0.5954,
+     0.2394,
+     0.1651
+    ],
+    "Absd": [
+     0.6076,
+     0.2377,
+     0.1548
+    ],
+    "basis": "core"
    }
   }
  },
  "zusammenfassung": {
-  "abgelegt": 471,
-  "bewertet": 404,
-  "offen": 67,
-  "logLoss": 1.0212,
-  "trefferquote": 0.5,
+  "abgelegt": 486,
+  "bewertet": 407,
+  "offen": 79,
+  "logLoss": 1.0206,
+  "trefferquote": 0.501,
   "vergleichZufall": 1.0986,
   "hinweis": "Nur vorab abgelegte Tipps. Ohne Quote kein Vergleich mit dem Markt; die Zahl ist erst mit vielen Spielen aussagekraeftig."
  }

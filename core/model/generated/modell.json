@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "stand": "2026-12-22",
+ "stand": "2026-12-26",
  "kandidat": "K2",
  "parameter": {
   "startNiveau": 0.18,
@@ -622,14 +622,14 @@
   "en": {
    "ligen": {
     "en.1": {
-     "niveau": 0.2025,
-     "heim": 0.1737,
-     "spiele": 6209
+     "niveau": 0.2017,
+     "heim": 0.1755,
+     "spiele": 6210
     },
     "en.2": {
-     "niveau": 0.1618,
-     "heim": 0.2259,
-     "spiele": 7974
+     "niveau": 0.1595,
+     "heim": 0.2276,
+     "spiele": 7976
     },
     "en.3": {
      "niveau": 0.1722,
@@ -709,11 +709,11 @@
     },
     "astonvilla": {
      "name": "Aston Villa FC",
-     "a": 0.3713,
-     "d": 0.0751,
+     "a": 0.3861,
+     "d": 0.1139,
      "liga": "en.1",
-     "spiele": 552,
-     "zuletzt": "2026-12-21"
+     "spiele": 553,
+     "zuletzt": "2026-12-26"
     },
     "athleticcharlton": {
      "name": "Charlton Athletic FC",
@@ -789,11 +789,11 @@
     },
     "boltonwanderers": {
      "name": "Bolton Wanderers FC",
-     "a": 0.0213,
-     "d": -0.2844,
+     "a": 0.0236,
+     "d": -0.2663,
      "liga": "en.2",
-     "spiele": 475,
-     "zuletzt": "2026-12-19"
+     "spiele": 476,
+     "zuletzt": "2026-12-26"
     },
     "bournemouth": {
      "name": "AFC Bournemouth",
@@ -845,11 +845,11 @@
     },
     "burnley": {
      "name": "Burnley FC",
-     "a": 0.0264,
-     "d": -0.2441,
+     "a": 0.0083,
+     "d": -0.2464,
      "liga": "en.2",
-     "spiele": 684,
-     "zuletzt": "2026-12-19"
+     "spiele": 685,
+     "zuletzt": "2026-12-26"
     },
     "bury": {
      "name": "Bury FC",
@@ -1197,11 +1197,11 @@
     },
     "leedsunited": {
      "name": "Leeds United FC",
-     "a": 0.131,
-     "d": 0.3378,
+     "a": 0.0922,
+     "d": 0.323,
      "liga": "en.1",
-     "spiele": 627,
-     "zuletzt": "2026-12-19"
+     "spiele": 628,
+     "zuletzt": "2026-12-26"
     },
     "leytonorient": {
      "name": "Leyton Orient",
@@ -1253,11 +1253,11 @@
     },
     "middlesbrough": {
      "name": "Middlesbrough FC",
-     "a": 0.1706,
-     "d": 0.1622,
+     "a": 0.1269,
+     "d": 0.1735,
      "liga": "en.2",
-     "spiele": 704,
-     "zuletzt": "2026-12-19"
+     "spiele": 705,
+     "zuletzt": "2026-12-26"
     },
     "millwall": {
      "name": "Millwall FC",
@@ -1373,11 +1373,11 @@
     },
     "sheffieldunited": {
      "name": "Sheffield United FC",
-     "a": 0.0934,
-     "d": -0.0439,
+     "a": 0.0821,
+     "d": -0.0002,
      "liga": "en.2",
-     "spiele": 644,
-     "zuletzt": "2026-12-18"
+     "spiele": 645,
+     "zuletzt": "2026-12-26"
     },
     "sheffieldwednesday": {
      "name": "Sheffield Wednesday FC",

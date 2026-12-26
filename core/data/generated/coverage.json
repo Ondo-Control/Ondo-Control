@@ -1,16 +1,16 @@
 {
  "schema": 1,
- "heute": "2026-12-22",
+ "heute": "2026-12-26",
  "aktuelleSaison": "2026-27",
  "summen": {
   "ligen": 15,
   "saisons": 186,
-  "spiele": 69459,
+  "spiele": 69462,
   "lernbestand": 59316,
   "nachRolle": {
    "lernen": 59316,
    "pruefen": 5677,
-   "spaeter": 2835,
+   "spaeter": 2838,
    "aus": 1631
   },
   "nachStatus": {
@@ -34,7 +34,7 @@
    "jpn.1": 128,
    "sco.1": 75,
    "sco.2": 66,
-   "bel.1": 81,
+   "bel.1": 82,
    "aut.1": 60,
    "fifa.friendly": 117,
    "tur.1": 99,
@@ -55,7 +55,7 @@
   },
   "verarbeitet": {
    "neu": 446,
-   "gefuellt": 827,
+   "gefuellt": 830,
    "bestaetigt": 74,
    "konflikt": 0,
    "doppelt": 0,
@@ -1140,16 +1140,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "156 von 380 Spielen der Doppelrunde",
+     "grund": "157 von 380 Spielen der Doppelrunde",
      "teams": 20,
      "soll": 380,
      "angesetzt": 380,
-     "mitErgebnis": 156,
+     "mitErgebnis": 157,
      "zusatz": 0,
-     "gespeichert": 156,
+     "gespeichert": 157,
      "quellen": {
       "of": 36,
-      "espn": 111,
+      "espn": 112,
       "beide": 9
      },
      "ofDatei": true,
@@ -1433,16 +1433,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "257 von 552 Spielen der Doppelrunde",
+     "grund": "259 von 552 Spielen der Doppelrunde",
      "teams": 24,
      "soll": 552,
      "angesetzt": 552,
-     "mitErgebnis": 257,
+     "mitErgebnis": 259,
      "zusatz": 0,
-     "gespeichert": 257,
+     "gespeichert": 259,
      "quellen": {
       "of": 76,
-      "espn": 169,
+      "espn": 171,
       "beide": 12
      },
      "ofDatei": true,
