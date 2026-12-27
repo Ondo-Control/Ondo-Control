@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "stand": "2026-12-25",
- "archivSpiele": 471,
- "mitZahlen": 211,
+ "stand": "2026-12-26",
+ "archivSpiele": 486,
+ "mitZahlen": 226,
  "poolPruefspiele": 5677,
  "neu": {
   "meldungen": [],
-  "fehler": 0,
-  "einzel": 0,
+  "fehler": 4,
+  "einzel": 4,
   "neueLehren": 0,
   "muster": 0,
   "gegen": 0
@@ -25,7 +25,7 @@
    "urteil": "nicht bestaetigt"
   },
   "spiel-sicher-falsch": {
-   "anzahl": 37,
+   "anzahl": 39,
    "status": "kandidat",
    "rueckfaelle": 0,
    "geprueft": 775,
@@ -49,7 +49,7 @@
    "urteil": null
   },
   "spiel-tore-daneben": {
-   "anzahl": 10,
+   "anzahl": 12,
    "status": "kandidat",
    "rueckfaelle": 0,
    "geprueft": 0,
