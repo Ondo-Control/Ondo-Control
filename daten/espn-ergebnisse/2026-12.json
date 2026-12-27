@@ -7683,6 +7683,46 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401878299",
+   "providerCompetitionSlug": "sco.1",
+   "providerCompetitionName": "Scottish Premiership",
+   "datum": "2026-12-27",
+   "kickoffUtc": "2026-12-27T12:00Z",
+   "heim": "Heart of Midlothian",
+   "gast": "Hibernian",
+   "torHeim": 1,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "262",
+      "teamDisplayName": "Heart of Midlothian",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "258",
+      "teamDisplayName": "Hibernian",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-27T15:27:43.284Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401878300",
    "providerCompetitionSlug": "sco.1",
    "providerCompetitionName": "Scottish Premiership",
@@ -10400,6 +10440,46 @@
    },
    "halbzeit": "0:0",
    "fetchedAt": "2026-12-27T02:54:47.579Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401878901",
+   "providerCompetitionSlug": "bel.1",
+   "providerCompetitionName": "Belgian Pro League",
+   "datum": "2026-12-27",
+   "kickoffUtc": "2026-12-27T12:30Z",
+   "heim": "Anderlecht",
+   "gast": "Sint-Truidense",
+   "torHeim": 2,
+   "torGast": 2,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "441",
+      "teamDisplayName": "Anderlecht",
+      "homeAway": "home",
+      "linescores": [
+       "2",
+       "0"
+      ]
+     },
+     {
+      "teamId": "936",
+      "teamDisplayName": "Sint-Truidense",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "2:1",
+   "fetchedAt": "2026-12-27T15:27:41.813Z"
   },
   {
    "provider": "espn",
@@ -23200,6 +23280,46 @@
    },
    "halbzeit": "1:0",
    "fetchedAt": "2026-12-07T04:42:14.263Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401899473",
+   "providerCompetitionSlug": "ita.2",
+   "providerCompetitionName": "Italian Serie B",
+   "datum": "2026-12-27",
+   "kickoffUtc": "2026-12-27T11:30Z",
+   "heim": "Modena",
+   "gast": "Palermo",
+   "torHeim": 1,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "2573",
+      "teamDisplayName": "Modena",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "2923",
+      "teamDisplayName": "Palermo",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:1",
+   "fetchedAt": "2026-12-27T15:27:37.435Z"
   },
   {
    "provider": "espn",
