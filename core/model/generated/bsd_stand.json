@@ -3,27 +3,27 @@
  "quelle": "Bzzoiro Sports Data (Data licence 4.0: Speichern und KI-Training erlaubt, Rohdaten nicht weitergeben)",
  "hinweis": "Nur Zaehlwerte. Rohdaten liegen ausschliesslich im privaten Zwischenspeicher des Laufs.",
  "lauf": {
-  "tage": 163,
-  "bsdSpiele": 10197,
-  "zugeordnet": 2628,
-  "aufstellungen": 2565,
-  "mitElf": 2222,
-  "mitAusfallFeld": 2245,
-  "kommendGeholt": 48,
+  "tage": 253,
+  "bsdSpiele": 15570,
+  "zugeordnet": 2744,
+  "aufstellungen": 2740,
+  "mitElf": 2071,
+  "mitAusfallFeld": 2115,
+  "kommendGeholt": 57,
   "fehler": [],
-  "abbruch": "Zeitgrenze von 40 Minuten erreicht (sauber beendet, Stand gesichert)",
+  "abbruch": "Budget von 3000 Anfragen erreicht",
   "rateLimitRest": null,
-  "anfragen": 2730,
-  "fertigBis": "2018-05-11",
-  "idsGelernt": 390,
+  "anfragen": 3000,
+  "fertigBis": "2017-03-12",
+  "idsGelernt": 393,
   "variante": 0
  },
  "bestand": {
-  "spiele": 36749,
-  "mitElf": 32317,
-  "bestaetigt": 34584,
-  "mitAusfaellen": 2025,
-  "monate": 96
+  "spiele": 40977,
+  "mitElf": 35519,
+  "bestaetigt": 37832,
+  "mitAusfaellen": 2074,
+  "monate": 111
  },
- "text": "Bzzoiro: 36749 unserer Spiele mit Aufstellung gesammelt (34584 bestaetigt, 2025 mit Ausfaellen). Dieser Lauf: 2730 Anfragen, 2628 Spiele zugeordnet, Stand rueckwaerts bis 2018-05-11. Zeitgrenze von 40 Minuten erreicht (sauber beendet, Stand gesichert)"
+ "text": "Bzzoiro: 40977 unserer Spiele mit Aufstellung gesammelt (37832 bestaetigt, 2074 mit Ausfaellen). Dieser Lauf: 3000 Anfragen, 2744 Spiele zugeordnet, Stand rueckwaerts bis 2017-03-12. Budget von 3000 Anfragen erreicht"
 }
