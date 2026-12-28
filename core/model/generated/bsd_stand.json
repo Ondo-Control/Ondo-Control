@@ -4,26 +4,26 @@
  "hinweis": "Nur Zaehlwerte. Rohdaten liegen ausschliesslich im privaten Zwischenspeicher des Laufs.",
  "lauf": {
   "tage": 253,
-  "bsdSpiele": 15570,
-  "zugeordnet": 2744,
-  "aufstellungen": 2740,
-  "mitElf": 2071,
-  "mitAusfallFeld": 2115,
-  "kommendGeholt": 57,
+  "bsdSpiele": 14947,
+  "zugeordnet": 2777,
+  "aufstellungen": 2744,
+  "mitElf": 2057,
+  "mitAusfallFeld": 2117,
+  "kommendGeholt": 76,
   "fehler": [],
   "abbruch": "Budget von 3000 Anfragen erreicht",
   "rateLimitRest": null,
   "anfragen": 3000,
-  "fertigBis": "2017-03-12",
-  "idsGelernt": 393,
+  "fertigBis": "2016-05-03",
+  "idsGelernt": 402,
   "variante": 0
  },
  "bestand": {
-  "spiele": 40977,
-  "mitElf": 35519,
-  "bestaetigt": 37832,
-  "mitAusfaellen": 2074,
-  "monate": 111
+  "spiele": 43665,
+  "mitElf": 37523,
+  "bestaetigt": 39876,
+  "mitAusfaellen": 2108,
+  "monate": 121
  },
- "text": "Bzzoiro: 40977 unserer Spiele mit Aufstellung gesammelt (37832 bestaetigt, 2074 mit Ausfaellen). Dieser Lauf: 3000 Anfragen, 2744 Spiele zugeordnet, Stand rueckwaerts bis 2017-03-12. Budget von 3000 Anfragen erreicht"
+ "text": "Bzzoiro: 43665 unserer Spiele mit Aufstellung gesammelt (39876 bestaetigt, 2108 mit Ausfaellen). Dieser Lauf: 3000 Anfragen, 2777 Spiele zugeordnet, Stand rueckwaerts bis 2016-05-03. Budget von 3000 Anfragen erreicht"
 }

@@ -1,5 +1,19 @@
 {
  "schema": 1,
  "quelle": "Football Analytics (serayd61/football-predictions-open-data, CC BY 4.0)",
- "text": "Fremde Vorhersager: Datei nicht geholt."
+ "namensnennung": "Daten: Football Analytics, https://github.com/serayd61/football-predictions-open-data (CC BY 4.0)",
+ "bericht": {
+  "spiele": 316,
+  "coreVerlust": 1.0172,
+  "fremdVerlust": 1.0265,
+  "zCoreBesser": 0.72,
+  "mischGewichtZuletzt": 0.3,
+  "zMischungBesser": -0.55,
+  "huerde": 4.68,
+  "mischungHilft": false,
+  "fremdBesserIn": [],
+  "mehrdeutig": 0,
+  "art": "Messung, keine Entscheidung"
+ },
+ "text": "Football Analytics gegen mich auf 316 gemeinsamen Spielen: ich 1.0172, fremd 1.0265 (kleiner ist besser; ich besser, z 0.72). Vorwaerts gelernte Mischung (zuletzt 30 % fremd): z -0.55 gegen die Messlatte z 4.68 (Huerde der letzten Merkmalswahl). Das ist nur eine Messung an versiegelten Spielen und aendert keinen Tipp. Fuer kommende Spiele liefert die Quelle keine Wahrscheinlichkeiten - in Tipps wirken kann sie erst mit einer Quelle, die das tut."
 }

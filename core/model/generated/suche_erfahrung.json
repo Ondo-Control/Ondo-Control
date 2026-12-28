@@ -1,17 +1,17 @@
 {
  "schema": 1,
  "hinweis": "Gedaechtnis der Quellensuche je Spur (Zaehlwerte, keine Rohdaten).",
- "laeufe": 7,
+ "laeufe": 8,
  "spuren": {
   "spiel-luecke": {
-   "auftraege": 20,
-   "erfolge": 20,
-   "zuletzt": 7
+   "auftraege": 23,
+   "erfolge": 23,
+   "zuletzt": 8
   },
   "gesamt": {
-   "auftraege": 7,
-   "erfolge": 7,
-   "zuletzt": 7
+   "auftraege": 8,
+   "erfolge": 8,
+   "zuletzt": 8
   }
  },
  "quellen": {
@@ -53,7 +53,8 @@
   "https://zenodo.org/records/6173228": "spiel-luecke",
   "https://zenodo.org/records/5661086": "spiel-luecke",
   "https://zenodo.org/records/25102475": "gesamt",
-  "https://zenodo.org/records/25687672": "spiel-luecke"
+  "https://zenodo.org/records/25687672": "spiel-luecke",
+  "https://zenodo.org/records/14539": "spiel-luecke"
  },
  "gutgeschrieben": {}
 }

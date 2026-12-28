@@ -6,14 +6,14 @@
    "schnitt": "Spiel-Luecke: Bzzoiro Sports Data (Aufstellung)",
    "wert": "Bzzoiro Sports Data (Aufstellung)",
    "klasse": "alle",
-   "spiele": 20,
+   "spiele": 28,
    "suchwoerter": [
     "football",
     "bzzoiro",
     "sports",
     "data"
    ],
-   "gewicht": 1.895,
+   "gewicht": 1.909,
    "platz": "Gewicht"
   },
   {
@@ -21,14 +21,14 @@
    "schnitt": "Spiel-Luecke: Wikipedia-Aufrufe",
    "wert": "Wikipedia-Aufrufe",
    "klasse": "alle",
-   "spiele": 11,
+   "spiele": 13,
    "suchwoerter": [
     "football",
     "wikipedia",
     "aufrufe",
     "data"
    ],
-   "gewicht": 1.895,
+   "gewicht": 1.909,
    "platz": "Gewicht"
   },
   {
@@ -42,7 +42,7 @@
     "results",
     "data"
    ],
-   "gewicht": 1.895,
+   "gewicht": 1.909,
    "platz": "Gewicht"
   },
   {
@@ -52,14 +52,27 @@
    "klasse": "alle",
    "spiele": 0,
    "suchwoerter": null,
-   "gewicht": 1.75,
+   "gewicht": 1.778,
    "platz": "Gewicht"
   }
  ],
- "hinweise": 57,
+ "hinweise": 35,
  "brauchbar": 35,
  "abgelehnt": 2,
- "fehler": [],
+ "fehler": [
+  {
+   "beschaffer": "openalex",
+   "fehler": "HTTP 429 von https://api.openalex.org/works"
+  },
+  {
+   "beschaffer": "openalex",
+   "fehler": "HTTP 429 von https://api.openalex.org/works"
+  },
+  {
+   "beschaffer": "openalex",
+   "fehler": "HTTP 429 von https://api.openalex.org/works"
+  }
+ ],
  "kandidaten": [
   {
    "spur": "spiel-luecke",
@@ -219,6 +232,18 @@
   },
   {
    "spur": "spiel-luecke",
+   "name": "Could Your Town Fit in Its Stadium? Sports Venues Bigger than the Towns They Stand In",
+   "quelle": "https://zenodo.org/records/24136293",
+   "lizenz": "cc-by-4.0",
+   "lizenzSeite": "auf der Seite bestaetigt",
+   "genanntVon": [
+    "zenodo"
+   ],
+   "mehrfach": false,
+   "felder": []
+  },
+  {
+   "spur": "spiel-luecke",
    "name": "Wikipedia Academic Disciplines Network",
    "quelle": "https://zenodo.org/records/7703245",
    "lizenz": "cc-by-4.0",
@@ -231,9 +256,9 @@
   },
   {
    "spur": "spiel-luecke",
-   "name": "Could Your Town Fit in Its Stadium? Sports Venues Bigger than the Towns They Stand In",
-   "quelle": "https://zenodo.org/records/24136293",
-   "lizenz": "cc-by-4.0",
+   "name": "Google Trends and Wikipedia Page Views",
+   "quelle": "https://zenodo.org/records/14539",
+   "lizenz": "cc-zero",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
     "zenodo"
@@ -257,18 +282,6 @@
    "spur": "spiel-luecke",
    "name": "Carbon ledgers and the metrics of just transition in South Asia, 1990–2024",
    "quelle": "https://zenodo.org/records/20287457",
-   "lizenz": "cc-by-4.0",
-   "lizenzSeite": "auf der Seite bestaetigt",
-   "genanntVon": [
-    "zenodo"
-   ],
-   "mehrfach": false,
-   "felder": []
-  },
-  {
-   "spur": "spiel-luecke",
-   "name": "Number of scholarly articles by country",
-   "quelle": "https://zenodo.org/records/4051056",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -482,73 +495,32 @@
    "felder": []
   }
  ],
- "nurLiteratur": [
-  {
-   "name": "Anatomie eines trending topics: Methoden zur visualisierung von retweet-ketten",
-   "quelle": "https://openalex.org/W1620263757"
-  },
-  {
-   "name": "Sechster Teil: Gesamtergebnis und Ausblick",
-   "quelle": "https://openalex.org/W3202833724"
-  },
-  {
-   "name": "Sports Data Mining: Predicting Results for the College Football Games",
-   "quelle": "https://openalex.org/W2727607080"
-  },
-  {
-   "name": "Results of 2 Decades of Injury Surveillance and Public Release of Data in the Australian Football League",
-   "quelle": "https://openalex.org/W1997186205"
-  },
-  {
-   "name": "Count data - a tale of Poisson and predicting football results",
-   "quelle": "https://openalex.org/W3139171231"
-  },
-  {
-   "name": "Fantasy Football Case Studies: Code, Data and Results",
-   "quelle": "https://openalex.org/W7224951601"
-  },
-  {
-   "name": "Predicting 2-way football results by means of data mining",
-   "quelle": "https://openalex.org/W2788788069"
-  },
-  {
-   "name": "Football Match Result Prediction Using Twitter Statistical/Historical Data",
-   "quelle": "https://openalex.org/W4401684299"
-  },
-  {
-   "name": "Fantasy Football Case Studies: Code, Data and Results",
-   "quelle": "https://openalex.org/W7225132503"
-  },
-  {
-   "name": "Forecasting results of football matches: data analysis and models estimation",
-   "quelle": "https://openalex.org/W7250580419"
-  }
- ],
+ "nurLiteratur": [],
  "hinweis": "Alles hier ist ein Hinweis, kein Beleg. Ein Datensatz wird erst Merkmal, wenn seine Lizenz auf der Seite steht, er ins Repo aufgenommen ist und das Merkmal die Zeit- und Huerdenpruefung besteht.",
- "text": "Ich habe 4 Suchauftraege gestellt (Spuren: spiel-luecke, gesamt) und 57 Hinweise gefunden, davon 35 mit passender Lizenz. Kandidaten: O'ZBEKISTON SPORT ILMIDA RAQAMLI TEXNOLOGIYALARNI RIVOJLANTIRISH ISTIQBOLLARI; INDIVIDUAL SELECTION OF THE POSITION OF A YOUNG FOOTBALL PLAYER BASED ON A SYSTEMIC ASSESSMENT OF MORPHOMETRY, PSYCHOTYPE AND FUNCTIONAL -METABOLIC INDICATORS; COMPARATIVE ANALYSIS OF THE ANTHROPOMETRIC PROFILE OF ADOLESCENT ATHLETES. Aufnahme und Pruefung als Merkmal sind der naechste Schritt.",
+ "text": "Ich habe 4 Suchauftraege gestellt (Spuren: spiel-luecke, gesamt) und 35 Hinweise gefunden, davon 35 mit passender Lizenz. 3 Abruf(e) sind ausgefallen. Kandidaten: O'ZBEKISTON SPORT ILMIDA RAQAMLI TEXNOLOGIYALARNI RIVOJLANTIRISH ISTIQBOLLARI; INDIVIDUAL SELECTION OF THE POSITION OF A YOUNG FOOTBALL PLAYER BASED ON A SYSTEMIC ASSESSMENT OF MORPHOMETRY, PSYCHOTYPE AND FUNCTIONAL -METABOLIC INDICATORS; COMPARATIVE ANALYSIS OF THE ANTHROPOMETRIC PROFILE OF ADOLESCENT ATHLETES. Aufnahme und Pruefung als Merkmal sind der naechste Schritt.",
  "gewichte": {
-  "spiel-luecke": 1.909,
-  "gesamt": 1.778
+  "spiel-luecke": 1.92,
+  "gesamt": 1.8
  },
  "auswahl": [
   {
    "spur": "spiel-luecke",
-   "gewicht": 1.895,
+   "gewicht": 1.909,
    "platz": "Gewicht"
   },
   {
    "spur": "spiel-luecke",
-   "gewicht": 1.895,
+   "gewicht": 1.909,
    "platz": "Gewicht"
   },
   {
    "spur": "spiel-luecke",
-   "gewicht": 1.895,
+   "gewicht": 1.909,
    "platz": "Gewicht"
   },
   {
    "spur": "gesamt",
-   "gewicht": 1.75,
+   "gewicht": 1.778,
    "platz": "Gewicht"
   }
  ]
