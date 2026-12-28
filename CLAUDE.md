@@ -200,8 +200,8 @@ Punkt 73, nicht hier wiederholt (Punkt 45).
 eine Erneuerung, sobald einer abweicht. Er erneuert nichts von selbst.*
 
 - STAND.md — `adb234d3ea8ac94499b0751cf34561608db05d04`
-- Ondo-Control-Backlog.md — `3b4a72d51ef611f18c15f4c3d5cc4be81331e6d7`
+- Ondo-Control-Backlog.md — `b5aeba72639b35c842bbd3911e0ec3e618a7b51b`
 - Blueprint.md — `74a4f8c85e68efe14fb0c27f4262f7969f4edb10`
 - Ondo-Core-Architektur.md — `7cdad3471e7254adfb0eaad91130c865bd619c5d`
 
-*Prüfstand nachgeführt am 25.12.2026 (nur Hashes; Anlass: Ondos Freigabe des täglichen Lernbetriebs, Fassung 197, Blueprint 0.196, Architektur 0.22). Für diese Datei inhaltlich nicht berührt.*
+*Prüfstand nachgeführt am 28.12.2026 (nur Hashes; Anlass: Ondos Freigabe des täglichen Lernbetriebs, Fassung 197, Blueprint 0.196, Architektur 0.22). Für diese Datei inhaltlich nicht berührt.*
