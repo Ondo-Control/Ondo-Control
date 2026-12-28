@@ -35066,6 +35066,46 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401942557",
+   "providerCompetitionSlug": "club.friendly",
+   "providerCompetitionName": "Club Friendly",
+   "datum": "2026-12-28",
+   "kickoffUtc": "2026-12-28T16:00Z",
+   "heim": "Necaxa",
+   "gast": "Club Atlético Morelia",
+   "torHeim": 1,
+   "torGast": 0,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "229",
+      "teamDisplayName": "Necaxa",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "221",
+      "teamDisplayName": "Club Atlético Morelia",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-28T19:14:18.263Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401942558",
    "providerCompetitionSlug": "club.friendly",
    "providerCompetitionName": "Club Friendly",
