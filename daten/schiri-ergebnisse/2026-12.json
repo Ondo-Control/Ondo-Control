@@ -2904,6 +2904,54 @@
    "torGast": 2,
    "quelle": "football-data.org",
    "halbzeit": "1:0"
+  },
+  {
+   "datum": "2026-12-27",
+   "anpfiff": "15:30",
+   "wettbewerb": "Primeira Liga",
+   "heim": "CD Santa Clara",
+   "gast": "CF Estrela da Amadora",
+   "status": "FT",
+   "torHeim": 4,
+   "torGast": 0,
+   "quelle": "football-data.org",
+   "halbzeit": "1:0"
+  },
+  {
+   "datum": "2026-12-27",
+   "anpfiff": "14:00",
+   "wettbewerb": "Premier League",
+   "heim": "Coventry City FC",
+   "gast": "Chelsea FC",
+   "status": "FT",
+   "torHeim": 1,
+   "torGast": 3,
+   "quelle": "football-data.org",
+   "halbzeit": "0:1"
+  },
+  {
+   "datum": "2026-12-27",
+   "anpfiff": "19:00",
+   "wettbewerb": "Premier League",
+   "heim": "Crystal Palace FC",
+   "gast": "Arsenal FC",
+   "status": "FT",
+   "torHeim": 1,
+   "torGast": 1,
+   "quelle": "football-data.org",
+   "halbzeit": "0:0"
+  },
+  {
+   "datum": "2026-12-27",
+   "anpfiff": "16:30",
+   "wettbewerb": "Premier League",
+   "heim": "Manchester United FC",
+   "gast": "Nottingham Forest FC",
+   "status": "FT",
+   "torHeim": 2,
+   "torGast": 0,
+   "quelle": "football-data.org",
+   "halbzeit": "0:0"
   }
  ]
 }
