@@ -103,12 +103,12 @@ if(require.main===module){
   var args=process.argv.slice(2), i=args.indexOf('--cache'), cache=i>=0?args[i+1]:null, g=path.join(__dirname,'generated');
   var lies=function(f){ return fs.existsSync(f)?JSON.parse(fs.readFileSync(f,'utf8')):null; };
   var heute=new Date().toISOString().slice(0,10), spiele=[];
-  if(cache && fs.existsSync(cache)) fs.readdirSync(cache).filter(function(f){ return /^spiele_\d{4}-\d{2}\.json$/.test(f); }).forEach(function(f){ var M=lies(path.join(cache,f))||{}; Object.keys(M).forEach(function(k){ spiele.push(M[k]); }); });
+  if(cache && fs.existsSync(cache)) spiele=require('../data/bsd_speicher.js').lesen(cache);   /* jedes Spiel genau einmal */
   if(!spiele.length){ console.log('Keine Bzzoiro-Daten im Zwischenspeicher.'); fs.writeFileSync(path.join(g,'bsd_merkmale.json'), JSON.stringify({ schema:1, text:'Bzzoiro-Aufstellungen: noch keine Daten gesammelt.' },null,1)+'\n'); process.exit(0); }
   var bau=bauen(spiele, heute), ctx=require('./aufnahme_lauf.js').kontextLaden(); ctx.buch=require('./pruefbuch.js').laden()||require('./pruefbuch.js').leer();
   var a=auswerten(ctx, bau, lies(path.join(g,'aufgenommen.json')), heute);
   if(!a.bericht.grund) fs.writeFileSync(path.join(g,'aufgenommen.json'), JSON.stringify(a.aufgenommen,null,1)+'\n');
   require('./pruefbuch.js').speichern(ctx.buch);
-  var out={ schema:1, stand:heute, gesammelt:spiele.length, ohneWert:bau.ohneWert, monate:monatsZaehlung(spiele, bau, ctx.alleZeilen||ctx.zeilen, ctx.stichtag), kommendKeys:Object.keys(bau.kommend), bericht:a.bericht, text:text(a.bericht) };
+  var out={ schema:1, stand:heute, gesammelt:spiele.length, doppeltZusammengefuehrt:spiele.doppelt||0, ohneWert:bau.ohneWert, monate:monatsZaehlung(spiele, bau, ctx.alleZeilen||ctx.zeilen, ctx.stichtag), kommendKeys:Object.keys(bau.kommend), bericht:a.bericht, text:text(a.bericht) };
   fs.writeFileSync(path.join(g,'bsd_merkmale.json'), JSON.stringify(out,null,1)+'\n'); console.log(out.text);
 }

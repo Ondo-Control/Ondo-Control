@@ -3,7 +3,12 @@
  "nurNachFreigabe": {
   "Kw": {
    "freigabe": null,
-   "grund": "Ondo, 29.12.2026: Der bestaetigte historische Nutzen rechtfertigt den Betrieb von Kw als Herausforderer. Er beweist noch nicht den gleichen Nutzen mit Bzzoiro und vorhergesagten Aufstellungen. Kw darf erst nach meiner Freigabe produktiv uebernommen werden."
+   "grund": "Ondo, 29.12.2026: Der bestaetigte historische Nutzen rechtfertigt den Betrieb von Kw als Herausforderer. Er beweist noch nicht den gleichen Nutzen mit Bzzoiro und vorhergesagten Aufstellungen. Kw darf erst nach meiner Freigabe produktiv uebernommen werden.",
+   "ersetztDurch": "Kw2"
+  },
+  "Kw2": {
+   "freigabe": null,
+   "grund": "Ondo, 29.12.2026: Kw bleibt zunaechst Herausforderer. Trenne die bisherigen Vergleichsergebnisse von denen des korrigierten Verfahrens. Keine automatische Uebernahme in die Produktion ohne meine Freigabe."
   }
  }
 }

@@ -7,7 +7,7 @@ on:
       umfang:
         description: 'neu = Kaderwerte und xG; alles = zusaetzlich Quoten- und Marktwertvergleich'
         type: choice
-        options: [neu, alles]
+        options: [neu, alles, sammelprobe]
         default: neu
 permissions:
   contents: read
@@ -46,4 +46,4 @@ jobs:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
         run: |
           set -o pipefail
-          node core/model/bsd_messung.js --cache bsd_cache --je 12 --teams 40 --spieler 200 --xg 4 ${{ inputs.umfang == 'neu' && '--nur-neu' || '' }} | tee -a "$GITHUB_STEP_SUMMARY"
+          node core/model/bsd_messung.js --cache bsd_cache --je 12 --teams 40 --spieler 200 --xg 4 ${{ inputs.umfang == 'neu' && '--nur-neu' || inputs.umfang == 'sammelprobe' && '--sammelprobe' || '' }} | tee -a "$GITHUB_STEP_SUMMARY"

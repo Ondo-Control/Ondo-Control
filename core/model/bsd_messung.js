@@ -40,6 +40,13 @@ async function xgAbdeckung(hol, spiele, ligaVon, je, bis){
     o[k]=[q.spiele,q.schuesse,q.xg,q.gemessen,q.grosschancen].join('/'); }
   return { spalten:'Stichprobe/mit Schuessen/mit xG/davon gemessen/mit Grosschancen', je:o, anfragen:n, status:st, aufbau:Object.keys(form) };
 }
+/* Gibt es xG auch als Sammelliste (viele Spiele je Anfrage)? Vergleich mit dem Einzelabruf derselben Spiele. Nur Zaehlwerte. */
+async function sammelProbe(hol, spiele, tage){ var jeId={}, o=[]; spiele.forEach(function(s){ jeId[s.bsd]=s; });
+  for(var d of tage) for(var w of ['/api/events/?date_from='+d[0]+'&date_to='+d[1]+'&status=finished&limit=200','/api/v2/events/?date_from='+d[0]+'&date_to='+d[1]+'&status=finished&limit=200&full=true']){
+    var r=await hol(w), l=(r.json&&(r.json.results||r.json.events))||(Array.isArray(r.json)?r.json:[]), q={ abruf:w.split('?')[0]+' '+d[0], status:r.status, spiele:l.length, unsere:0, xgFeld:0, statistikXg:0, geprueft:0, gleich:0, abweichungGross:0, felder:l[0]?Object.keys(l[0]).filter(function(k){ return /xg|stat|shot/i.test(k); }):[] }, k=0;
+    for(var e of l){ if(!jeId[e.id]) continue; q.unsere++; var h=e.home_xg_live, a=e.away_xg_live; if(typeof h==='number' && typeof a==='number'){ q.xgFeld++; if(k<6){ k++; var x=xgVon((await hol('/api/v2/events/'+e.id+'/stats/')).json); if(x){ q.geprueft++; if(Math.abs(x.h-h)<0.02 && Math.abs(x.a-a)<0.02) q.gleich++; else if(Math.abs(x.h-h)>0.3 || Math.abs(x.a-a)>0.3) q.abweichungGross++; } } } if(e.live_stats && e.live_stats.home && (typeof e.live_stats.home.xg==='object' || typeof e.live_stats.home.expected_goals==='number')) q.statistikXg++; }
+    o.push(q); }
+  return o; }
 /* Kw im Betrieb: wie vollstaendig sind Spieltagskader und Marktwerte der Mannschaften mit kommenden Spielen erster Ligen? tmWert(spielerId, key) -> Transfermarkt-Wert oder null */
 function kwAbdeckung(spiele, ligen, markt, ab){
   var MW=require('../data/bsd_marktwerte.js'), erste=MW.ersteLiga(ligen), je=MW.geschichte(spiele,erste), w=MW.werteTabelle(markt), alleK={}, o={ spiele:0, mitKaderwert:0, mannschaften:0, zuWenigVorspiele:0, mitBank:0, elfSpieler:0, elfOhneWert:0, elfNichtInKaderliste:0, kaderSpieler:0, kaderOhneWert:0, kaderNichtInKaderliste:0, fehlendJeElf:{} }, da={};
@@ -92,6 +99,7 @@ if(require.main===module){ (async function(){
   if(key){
     var hol=async function(p){ await new Promise(function(ok){ setTimeout(ok,150); }); try{ var r=await fetch('https://sports.bzzoiro.com'+p,{ headers:{ Authorization:'Token '+key, Accept:'application/json' } }), j=null; try{ j=await r.json(); }catch(e){} return { status:r.status, json:j }; }catch(e){ return { status:0, json:null }; } };
     var mf=path.join(cache,'marktwerte.json'); if(fs.existsSync(mf)) o.kwBetrieb=kwAbdeckung(sp, ligen, lies(mf), heute);
+    if(process.argv.indexOf('--sammelprobe')>=0){ console.log(JSON.stringify({ sammel:await sammelProbe(hol, sp, [['2021-10-23','2021-10-24'],['2023-10-21','2023-10-22'],['2025-10-18','2025-10-19']]) },null,1)); return; }
     o.xg=await xgAbdeckung(hol, sp, function(s){ return ligen[s.datum+'|'+s.hk+'|'+s.gk]; }, Number(arg('--xg','4')), heute);
     if(nurKw){ console.log(JSON.stringify(o,null,1)); return; }
     o.abdeckung=await abdeckung(hol, sp, Number(arg('--je','12')));

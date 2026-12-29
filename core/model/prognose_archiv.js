@@ -25,13 +25,13 @@ function aufnehmen(archiv, prog, stand, jetztUtc){
         alt.letzter={ erstelltAm:prog.ab, erstelltUtc:jetztUtc, p:[s.prognose.heimsieg,s.prognose.remis,s.prognose.auswaertssieg], tipp:s.tipp };
         if(s.alternativen) alt.letzter.alternativen=s.alternativen;
         if(s.bsdVorab && s.x) alt.letzter.bsd={ dq_bsd_stamm:s.x.dq_bsd_stamm, dq_bsd_fehlt:s.x.dq_bsd_fehlt };
-        if(s.kwVorab && s.x) alt.letzter.kw={ kw_best:s.x.kw_best, kw_elf:s.x.kw_elf };
+        if(s.kw2Vorab && s.x) alt.letzter.kw2={ kw_best:s.x.kw_best, kw_elf:s.x.kw_elf };
       }
       return;
     }
     archiv.eintraege[k]={ liga:s.liga, datum:s.datum, heim:s.heim, gast:s.gast, erstelltAm:prog.ab, erstelltUtc:jetztUtc, modellStand:stand, lagenStand:(s.modell&&s.modell.lagenStand)||null,
       p:[s.prognose.heimsieg,s.prognose.remis,s.prognose.auswaertssieg], tipp:s.tipp };
-    var ee=archiv.eintraege[k]; if(s.x) ee.x=s.x; if(s.erwarteteTore) ee.erwTore=s.erwarteteTore; if(s.schwaechen) ee.schwaechen=s.schwaechen; if(s.ohneLehren) ee.pOhneLehren=[s.ohneLehren.heimsieg,s.ohneLehren.remis,s.ohneLehren.auswaertssieg]; if(s.pruefung) ee.vertrauen=s.pruefung.vertrauen; if(s.alternativen) ee.alternativen=s.alternativen; if(s.ohneUebernahme) ee.pOhneUebernahme=[s.ohneUebernahme.heimsieg,s.ohneUebernahme.remis,s.ohneUebernahme.auswaertssieg]; if(s.bsdVorab) ee.bsdVorab=true; if(s.kwVorab) ee.kwVorab=true;   /* Herausforderer (herausforderer.js): gleich alt wie der Tipp, vorab abgelegt */   /* vorwaerts messen: Tipp mit und ohne bestaetigte Lehren */   /* Zahlen der Lage, erwartete Tore, Hinweise auf bestaetigte Schwaechen */ neu++;
+    var ee=archiv.eintraege[k]; if(s.x) ee.x=s.x; if(s.erwarteteTore) ee.erwTore=s.erwarteteTore; if(s.schwaechen) ee.schwaechen=s.schwaechen; if(s.ohneLehren) ee.pOhneLehren=[s.ohneLehren.heimsieg,s.ohneLehren.remis,s.ohneLehren.auswaertssieg]; if(s.pruefung) ee.vertrauen=s.pruefung.vertrauen; if(s.alternativen) ee.alternativen=s.alternativen; if(s.ohneUebernahme) ee.pOhneUebernahme=[s.ohneUebernahme.heimsieg,s.ohneUebernahme.remis,s.ohneUebernahme.auswaertssieg]; if(s.bsdVorab) ee.bsdVorab=true; if(s.kw2Vorab) ee.kw2Vorab=true;   /* Herausforderer (herausforderer.js): gleich alt wie der Tipp, vorab abgelegt */   /* vorwaerts messen: Tipp mit und ohne bestaetigte Lehren */   /* Zahlen der Lage, erwartete Tore, Hinweise auf bestaetigte Schwaechen */ neu++;
   });
   return neu;
 }

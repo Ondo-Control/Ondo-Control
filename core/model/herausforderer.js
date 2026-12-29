@@ -15,7 +15,10 @@
      F     Mittel aus A und Entscheidungsbaeumen auf den Logits von A (baeume.js)
      Bzz   A plus Bzzoiro: Stammspieler in der vorab vorausgesagten Startelf und gemeldete Ausfaelle von Stammspielern (bsd_merkmale.js), als
            Zusatzstufe (zusatz.js). Werte kommender Spiele stehen nach dem Tippen in spiel.x und damit im Archiv (abgeleitete Zahlen, keine Rohdaten).
-     Kw    A plus Marktwerte der Kader (kaderwert.js), ebenfalls als Zusatzstufe.
+     Kw2   A plus Marktwerte der Kader (kaderwert.js), ebenfalls als Zusatzstufe. Werte kommender Spiele genau wie im Nachweis (Versuch 17):
+           Startelf des vorigen Ligaspiels und Spieltagskader der letzten 90 Tage (bsd_marktwerte.js).
+   Ersetzt am 29.12.2026 (Auftrag Ondo): Kw (Fassung 1). Seine Werte kommender Spiele wichen vom Nachweis ab (vorausgesagte Elf, ganzer Kader, doppelte Spiele).
+   Seine Wahrscheinlichkeiten und Werte bleiben unveraendert im Archiv, werden aber nicht mehr verglichen und nicht zum Lernen benutzt.
      Bzz und Kw: Ein Spiel ohne Wert ist "fehlend", nicht 0. Es bekommt genau die Wahrscheinlichkeit von A.
    Ersetzt am 28.12.2026: Absd (Fehler: fehlende Werte wurden als 0 gelernt, dadurch viel zu grosse Ausschlaege bei wenigen Spielen mit Werten). Seine
    alten Wahrscheinlichkeiten bleiben unveraendert im Archiv, werden aber nicht mehr verglichen.
@@ -29,7 +32,7 @@ var VERFAHREN=[
   { id:'A', name:'alle bekannten Merkmale gemeinsam (linear)' },
   { id:'F', name:'Mittel aus A und Entscheidungsbaeumen auf A' },
   { id:'Bzz', name:'A plus Bzzoiro-Aufstellung und -Ausfaelle (Zusatzstufe, fehlend ist nicht 0)' },
-  { id:'Kw', name:'A plus Marktwerte der Kader (Zusatzstufe)' }
+  { id:'Kw2', name:'A plus Marktwerte der Kader, Rechnung wie im Nachweis (Zusatzstufe)' }
 ];
 /* Feste Einheiten und Vorannahmen, vorab festgelegt (28.12.2026): ein Stammspieler mehr oder weniger. Streuung 0,02 je Spieler nach der Groessenordnung,
    die der Transfermarkt-Bestand (CC0, sieben Core-Laender 2017-2025) fuer Stammspieler in der Startelf zeigt (0,01 bis 0,02). */
@@ -74,18 +77,18 @@ function trainieren(zeilen, opt, bsdWerte, einstBaeume, erk, kwWerte){
     iA.forEach(function(i){ A.gewichte.forEach(function(r){ gw=Math.max(gw, Math.abs(r[i])); }); });
     return { id:e.id, art:e.art, inA:iA.length===e.spalten.length, inF:iA.length===e.spalten.length && e.spalten.every(function(n){ return namen.indexOf(n)>=0; }), inZusatz:iA.length===e.spalten.length, groesstesGewichtA:runden(gw,4) };
   });
-  return { A:A, E:mE, namen:namen, Bzz:Bzz, Kw:Kw, defs:w.defs, info:{ lernspiele:zeilen.length, gewichtsspiele:zeilen.length, rundenA:A.runde, baeumeRunden:eW.runden, bsdMitWert:Bzz.spieleMitWert, kwMitWert:Kw.spieleMitWert, zusatz:{ Bzz:kurzZusatz(Bzz), Kw:kurzZusatz(Kw) }, gruppen:gr,
+  return { A:A, E:mE, namen:namen, Bzz:Bzz, Kw2:Kw, defs:w.defs, info:{ lernspiele:zeilen.length, gewichtsspiele:zeilen.length, rundenA:A.runde, baeumeRunden:eW.runden, bsdMitWert:Bzz.spieleMitWert, kwMitWert:Kw.spieleMitWert, zusatz:{ Bzz:kurzZusatz(Bzz), Kw2:kurzZusatz(Kw) }, gruppen:gr,
     erkenntnisse:w.defs.map(function(d){ return d.id||d.name; }), quellenGruppen:w.gruppen.slice(), erkenntnisNachweis:nachweis } };
 }
 function kurzZusatz(m){ var o={}; m.spec.forEach(function(s,i){ o[s.name]={ gewicht:runden(m.gewichte[i],4), unsicherheit:runden(m.unsicherheit[i],4) }; }); return o; }
 /* Gespeicherte Modelle aller Verfahren (fuer die Selbstpruefung: das aktive Modell wird nachgerechnet; zusammen etwa 25 KB) */
 function packen(m){ var lin=function(a){ return { namen:a.namen, standardisierung:a.standardisierung, gewichte:a.gewichte }; };
   var zu=function(a){ return { spec:a.spec, gewichte:a.gewichte }; };
-  return { A:lin(m.A), Bzz:zu(m.Bzz), Kw:zu(m.Kw), E:{ cuts:m.E.cuts, baeume:m.E.baeume }, namen:m.namen, defs:m.defs||[] }; }
+  return { A:lin(m.A), Bzz:zu(m.Bzz), Kw2:zu(m.Kw2), E:{ cuts:m.E.cuts, baeume:m.E.baeume }, namen:m.namen, defs:m.defs||[] }; }
 function vorhersagen(m, x){
   var pA=LA.vorhersage(m.A, x), F0=new Float64Array(K); for(var k=0;k<K;k++) F0[k]=Math.log(Math.max(1e-12,pA[k]));
   var pE=Array.prototype.slice.call(BA.wahrscheinlichkeiten(BA.logits(m.E, matrix([{ x:x }], m.namen), F0, m.namen.length, K), K));
-  return { A:pA.map(function(v){ return runden(v); }), F:pA.map(function(v,i){ return runden((v+pE[i])/2); }), Bzz:ZU.vorhersagen(m.Bzz, pA, x).map(function(v){ return runden(v); }), Kw:KW.vorhersagen(m.Kw, pA, x).map(function(v){ return runden(v); }) };
+  return { A:pA.map(function(v){ return runden(v); }), F:pA.map(function(v,i){ return runden((v+pE[i])/2); }), Bzz:ZU.vorhersagen(m.Bzz, pA, x).map(function(v){ return runden(v); }), Kw2:KW.vorhersagen(m.Kw2, pA, x).map(function(v){ return runden(v); }) };
 }
 function wissenNurImCore(s){ var g=[]; if(s.ohneAufgenommen) g.push('bestaetigte Quelle'); if(s.ohneKorrektur) g.push('Korrektur der Fehler-Logik'); if(s.ohneLehren) g.push('Lehren aus fremden Jahren'); return g.join(', '); }
 function tippVon(p){ return p[0]>=p[1]&&p[0]>=p[2]?'Heimsieg':(p[2]>=p[1]?'Auswaertssieg':'Remis'); }
@@ -94,7 +97,7 @@ function anhaengen(prog, m, stand, bsdKommend, kwKommend){
   var basis=(stand&&stand.uebernommen&&stand.uebernommen.id)||'core', n=0;
   prog.spiele.forEach(function(s){
     if(!s.prognose || !s.x || !s.schluessel) return;
-    [[bsdKommend, BSD, 'bsdVorab'], [kwKommend, KW.NAMEN, 'kwVorab']].forEach(function(q){ var w=q[0]&&q[0][s.datum+'|'+s.schluessel.heim+'|'+s.schluessel.gast]; if(!w) return;
+    [[bsdKommend, BSD, 'bsdVorab'], [kwKommend, KW.NAMEN, 'kw2Vorab']].forEach(function(q){ var w=q[0]&&q[0][s.datum+'|'+s.schluessel.heim+'|'+s.schluessel.gast]; if(!w) return;
       s.x=Object.assign({}, s.x); q[1].forEach(function(nm){ if(ZU.zahl(w[nm])) s.x[nm]=w[nm]; }); s[q[2]]=true; });
     var fehlt=(m.defs||[]).filter(function(d){ return typeof s.x[d.name]!=='number'; });   /* Erkenntnis-Indikator setzt prognose.js; fehlt er (Produktion noch ohne sie), hier wie dort berechnen */
     if(fehlt.length){ var ERK=require('./erkenntnisse.js'); s.x=Object.assign({}, s.x); fehlt.forEach(function(d){ s.x[d.name]=ERK.indikator(d, { x:s.x, r:{ datum:s.datum, liga:s.liga } }); }); }
@@ -154,7 +157,7 @@ function nachbauen(id, stand, buch, bis){
 }
 function kurz(t){ var h=2166136261; for(var i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return ('0000000'+h.toString(16)).slice(-8); }
 function aktivId(stand){ return (stand.uebernommen&&stand.uebernommen.id)||'core'; }
-/* Ondo 29.12.2026: Verfahren aus uebernahme_freigabe.json (Kw) wechseln nie von selbst in die Tipps, auch nicht nach einem bestaetigten Blick. */
+/* Ondo 29.12.2026: Verfahren aus uebernahme_freigabe.json (Kw2) wechseln nie von selbst in die Tipps, auch nicht nach einem bestaetigten Blick. */
 var FREIGABEN=require('./uebernahme_freigabe.json');
 function darfUebernehmen(id, fg){ var q=((fg||FREIGABEN).nurNachFreigabe||{})[id]; return !q || !!(q.freigabe && /^\d{4}-\d{2}-\d{2}$/.test(q.freigabe.am||'') && q.freigabe.wortlaut); }
 function vergleichen(archiv, vers, idx, buch, stand, heute, fg){
@@ -246,10 +249,11 @@ if(require.main===module){
   var af=path.join(hier,'..','data','generated','aufstellung.json'), bestand=L.bestandLaden(path.join(hier,'..','data','generated'), lies(path.join(hier,'..','data','aliases.json')));
   var zeilen=FM.faelleBauen(bestand, par, fs.existsSync(af)?lies(af):null), heute=bestand.heute;
   /* freigegebene Spiele: Bzzoiro-Werte aus dem Archiv (x), historische aus dem verschluesselten Zwischenspeicher */
-  var werte={}, kwWerte={}, cache=arg('--bsd-cache'), bsdKommend={}, kwKommend={}, BM=require('./bsd_merkmale.js');
-  Object.keys(archiv.eintraege).forEach(function(k){ var a=archiv.eintraege[k], Lb=LF.letzterVorab(k, a), w=(Lb&&Lb.bsd)||(a.bsdVorab&&a.x)||null; wk=(Lb&&Lb.kw)||(a.kwVorab&&a.x)||null, sk=schluessel(LF.archivZeile(k, a)); var nur=function(q, namen){ var o={}, da=false; namen.forEach(function(n){ if(q && ZU.zahl(q[n])){ o[n]=q[n]; da=true; } }); return da?o:null; }; w=nur(w, BSD); wk=nur(wk, KW.NAMEN); if(w) werte[sk]=w; if(wk) kwWerte[sk]=wk; });   /* letzter Stand vor dem Spiel; fehlend bleibt fehlend */
-  if(cache && fs.existsSync(cache)){ var sp=[]; fs.readdirSync(cache).filter(function(f){ return /^spiele_\d{4}-\d{2}\.json$/.test(f); }).forEach(function(f){ var M=lies(path.join(cache,f))||{}; Object.keys(M).forEach(function(k){ sp.push(M[k]); }); });
-    var bau=BM.bauen(sp, (prog&&prog.ab)||heute); Object.keys(bau.jeSpiel).forEach(function(k){ if(!werte[k]) werte[k]=bau.jeSpiel[k]; }); bsdKommend=bau.kommend; kwKommend=require('../data/bsd_marktwerte.js').kommend(cache, sp, (prog&&prog.ab)||heute); }
+  var werte={}, kwWerte={}, cache=arg('--bsd-cache'), bsdKommend={}, kwKommend={}, st0={}, BM=require('./bsd_merkmale.js');
+  Object.keys(archiv.eintraege).forEach(function(k){ var a=archiv.eintraege[k], Lb=LF.letzterVorab(k, a), w=(Lb&&Lb.bsd)||(a.bsdVorab&&a.x)||null; wk=(Lb&&Lb.kw2)||(a.kw2Vorab&&a.x)||null, sk=schluessel(LF.archivZeile(k, a)); var nur=function(q, namen){ var o={}, da=false; namen.forEach(function(n){ if(q && ZU.zahl(q[n])){ o[n]=q[n]; da=true; } }); return da?o:null; }; w=nur(w, BSD); wk=nur(wk, KW.NAMEN); if(w) werte[sk]=w; if(wk) kwWerte[sk]=wk; });   /* letzter Stand vor dem Spiel; fehlend bleibt fehlend */
+  if(cache && fs.existsSync(cache)){ var sp=require('../data/bsd_speicher.js').lesen(cache), ligen={}; zeilen.forEach(function(z){ if(!z.r.zusatz) ligen[schluessel(z.r)]=z.r.liga; }); if(prog) prog.spiele.forEach(function(s){ if(s.schluessel) ligen[s.datum+'|'+s.schluessel.heim+'|'+s.schluessel.gast]=s.liga; });
+    var bau=BM.bauen(sp, (prog&&prog.ab)||heute); Object.keys(bau.jeSpiel).forEach(function(k){ werte[k]=bau.jeSpiel[k]; });   /* neu gerechnet (jedes Spiel einmal) vor dem aelteren Archivwert */
+    st0.doppelt=sp.doppelt; bsdKommend=bau.kommend; kwKommend=require('../data/bsd_marktwerte.js').kommend(cache, sp, (prog&&prog.ab)||heute, ligen); }
   /* Kaderwerte der Vergangenheit (CC0, core/data/kaderwert_bauen.js): je Spiel-ID [kw_best, kw_elf] */
   var kf=path.join(hier,'..','data','generated','kaderwert.json'); if(fs.existsSync(kf)){ var kd=lies(kf).werte; zeilen.forEach(function(z){ var q=kd[z.r.id], sk=schluessel(z.r); if(q && !kwWerte[sk]) kwWerte[sk]={ kw_best:q[0], kw_elf:q[1] }; }); }
   var lern=lernbestand(zeilen, heute, vers, idx);
@@ -257,8 +261,8 @@ if(require.main===module){
   var buch=PB.laden()||PB.leer(), alt=opt('herausforderer.json'), st=vergleichen(archiv, vers, idx, buch, alt, heute);
   var n=prog?anhaengen(prog, m, st, bsdKommend, kwKommend):0;
   if(prog) fs.writeFileSync(path.join(hier,'generated','prognose.json'), JSON.stringify(prog,null,1)+'\n');
-  st.modelle=packen(m); st.lernen=m.info; st.lernen.freigegebeneSpiele=lern.filter(function(z){ return z.r.datum>=vers.stichtag; }).length; st.lernen.bsdKommend=Object.keys(bsdKommend).length; st.lernen.kwKommend=Object.keys(kwKommend).length; st.getippt=n; st.text=text(st);
-  st.verfahren=VERFAHREN; st.hinweis='Alternative Verfahren werden mit demselben freien Bestand wie die Produktion trainiert, vorab archiviert und an freigegebenen Spielen gruppensequenziell gegen den Core verglichen (Pruefbuch, keine e-Werte). Ein bestaetigtes Verfahren wird uebernommen; Verfahren aus uebernahme_freigabe.json (Kw) erst nach Ondos Freigabe.';
+  st.modelle=packen(m); st.lernen=m.info; st.lernen.freigegebeneSpiele=lern.filter(function(z){ return z.r.datum>=vers.stichtag; }).length; st.lernen.bsdKommend=Object.keys(bsdKommend).length; st.lernen.kwKommend=Object.keys(kwKommend).length; if(st0.doppelt!==undefined) st.lernen.bsdDoppeltZusammengefuehrt=st0.doppelt; st.getippt=n; st.text=text(st);
+  st.verfahren=VERFAHREN; st.hinweis='Alternative Verfahren werden mit demselben freien Bestand wie die Produktion trainiert, vorab archiviert und an freigegebenen Spielen gruppensequenziell gegen den Core verglichen (Pruefbuch, keine e-Werte). Ein bestaetigtes Verfahren wird uebernommen; Verfahren aus uebernahme_freigabe.json (Kw2) erst nach Ondos Freigabe.';
   fs.writeFileSync(path.join(hier,'generated','herausforderer.json'), JSON.stringify(st,null,1)+'\n'); PB.speichern(buch);
   console.log(st.text+' Gelernt mit '+m.info.lernspiele+' Spielen (davon freigegeben '+st.lernen.freigegebeneSpiele+'), Bzzoiro-Werte '+m.info.bsdMitWert+', Kaderwerte '+m.info.kwMitWert+', getippt '+n+' Spiele ('+Math.round((Date.now()-t0)/1000)+' s).');
 }
