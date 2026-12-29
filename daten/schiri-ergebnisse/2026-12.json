@@ -2952,6 +2952,42 @@
    "torGast": 0,
    "quelle": "football-data.org",
    "halbzeit": "0:0"
+  },
+  {
+   "datum": "2026-12-28",
+   "anpfiff": "18:00",
+   "wettbewerb": "Primeira Liga",
+   "heim": "CS Marítimo",
+   "gast": "Sporting Clube de Braga",
+   "status": "FT",
+   "torHeim": 0,
+   "torGast": 2,
+   "quelle": "football-data.org",
+   "halbzeit": "0:0"
+  },
+  {
+   "datum": "2026-12-28",
+   "anpfiff": "20:45",
+   "wettbewerb": "Primeira Liga",
+   "heim": "FC Porto",
+   "gast": "CD Nacional",
+   "status": "FT",
+   "torHeim": 3,
+   "torGast": 1,
+   "quelle": "football-data.org",
+   "halbzeit": "2:1"
+  },
+  {
+   "datum": "2026-12-28",
+   "anpfiff": "18:45",
+   "wettbewerb": "Primeira Liga",
+   "heim": "Gil Vicente FC",
+   "gast": "FC Arouca",
+   "status": "FT",
+   "torHeim": 1,
+   "torGast": 1,
+   "quelle": "football-data.org",
+   "halbzeit": "1:1"
   }
  ]
 }
