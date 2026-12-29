@@ -1,0 +1,18 @@
+{
+ "schema": 1,
+ "quelle": "Bzzoiro Sports Data (Data licence 4.0)",
+ "hinweis": "Nur Zaehlwerte. Die Marktwerte liegen ausschliesslich im verschluesselten Zwischenspeicher.",
+ "lauf": {
+  "teams": 115,
+  "frisch": 0,
+  "geholt": 115,
+  "spieler": 3444,
+  "mitWert": 2861,
+  "leer": 0,
+  "anfragen": 115,
+  "fehler": [],
+  "abbruch": null,
+  "teamsMitStand": 115,
+  "text": "Marktwerte (Bzzoiro): 115 Mannschaften mit kommenden Spielen, 0 noch frisch, 115 neu geholt (2861 von 3444 Spielern mit Wert), 115 Anfragen."
+ }
+}

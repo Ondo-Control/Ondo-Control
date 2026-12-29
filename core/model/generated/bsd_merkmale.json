@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "stand": "2026-12-28",
- "gesammelt": 43665,
- "ohneWert": 43498,
+ "stand": "2026-12-29",
+ "gesammelt": 46420,
+ "ohneWert": 46253,
  "monate": [
   {
    "monat": "2010-08",
@@ -596,8 +596,8 @@
   },
   {
    "monat": "2015-11",
-   "gesammelt": 0,
-   "elfVoll": 0,
+   "gesammelt": 39,
+   "elfVoll": 33,
    "mitWert": 0,
    "coreSpiele": 501,
    "zugeordnet": 0,
@@ -606,8 +606,8 @@
   },
   {
    "monat": "2015-12",
-   "gesammelt": 0,
-   "elfVoll": 0,
+   "gesammelt": 483,
+   "elfVoll": 303,
    "mitWert": 0,
    "coreSpiele": 526,
    "zugeordnet": 0,
@@ -616,8 +616,8 @@
   },
   {
    "monat": "2016-01",
-   "gesammelt": 0,
-   "elfVoll": 0,
+   "gesammelt": 468,
+   "elfVoll": 375,
    "mitWert": 0,
    "coreSpiele": 503,
    "zugeordnet": 0,
@@ -626,8 +626,8 @@
   },
   {
    "monat": "2016-02",
-   "gesammelt": 0,
-   "elfVoll": 0,
+   "gesammelt": 549,
+   "elfVoll": 403,
    "mitWert": 0,
    "coreSpiele": 608,
    "zugeordnet": 0,
@@ -636,8 +636,8 @@
   },
   {
    "monat": "2016-03",
-   "gesammelt": 0,
-   "elfVoll": 0,
+   "gesammelt": 522,
+   "elfVoll": 430,
    "mitWert": 0,
    "coreSpiele": 576,
    "zugeordnet": 0,
@@ -646,8 +646,8 @@
   },
   {
    "monat": "2016-04",
-   "gesammelt": 0,
-   "elfVoll": 0,
+   "gesammelt": 668,
+   "elfVoll": 548,
    "mitWert": 0,
    "coreSpiele": 738,
    "zugeordnet": 0,
@@ -656,8 +656,8 @@
   },
   {
    "monat": "2016-05",
-   "gesammelt": 265,
-   "elfVoll": 174,
+   "gesammelt": 288,
+   "elfVoll": 196,
    "mitWert": 0,
    "coreSpiele": 319,
    "zugeordnet": 0,
@@ -1846,10 +1846,10 @@
   },
   {
    "monat": "2026-12",
-   "gesammelt": 508,
-   "elfVoll": 507,
+   "gesammelt": 511,
+   "elfVoll": 510,
    "mitWert": 183,
-   "coreSpiele": 394,
+   "coreSpiele": 397,
    "zugeordnet": 67,
    "davonVersiegelt": 67,
    "davonFrei": 0

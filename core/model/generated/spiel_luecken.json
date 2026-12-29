@@ -1,11 +1,13 @@
 {
  "schema": 2,
- "spiele": 73,
+ "spiele": 78,
  "vertrauen": {
-  "hoch": 73
+  "hoch": 77,
+  "mittel": 1
  },
  "fehlend": {
-  "Wikipedia-Aufrufe": 10
+  "Wikipedia-Aufrufe": 11,
+  "Bzzoiro Sports Data (Aufstellung)": 5
  },
  "auftraege": [
   {
@@ -13,8 +15,8 @@
    "wert": "Wikipedia-Aufrufe",
    "klasse": "alle",
    "abweichung": 0,
-   "richtung": "In 10 kommenden Spielen fehlt mir das",
-   "spiele": 10,
+   "richtung": "In 11 kommenden Spielen fehlt mir das",
+   "spiele": 11,
    "spur": "spiel-luecke",
    "art": "quelle",
    "suchwoerter": [
@@ -23,7 +25,23 @@
     "aufrufe",
     "data"
    ]
+  },
+  {
+   "schnitt": "Spiel-Luecke: Bzzoiro Sports Data (Aufstellung)",
+   "wert": "Bzzoiro Sports Data (Aufstellung)",
+   "klasse": "alle",
+   "abweichung": 0,
+   "richtung": "In 5 kommenden Spielen fehlt mir das",
+   "spiele": 5,
+   "spur": "spiel-luecke",
+   "art": "quelle",
+   "suchwoerter": [
+    "football",
+    "bzzoiro",
+    "sports",
+    "data"
+   ]
   }
  ],
- "text": "Pruefung je Spiel (73 kommende Spiele): Vertrauen hoch 73, mittel 0, niedrig 0. Es fehlt: Wikipedia-Aufrufe (10 Spiele). Daraus werden Suchauftraege."
+ "text": "Pruefung je Spiel (78 kommende Spiele): Vertrauen hoch 77, mittel 1, niedrig 0. Es fehlt: Wikipedia-Aufrufe (11 Spiele); Bzzoiro Sports Data (Aufstellung) (5 Spiele). Daraus werden Suchauftraege."
 }

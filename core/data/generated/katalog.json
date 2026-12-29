@@ -1,15 +1,15 @@
 {
  "schema": 1,
- "heute": "2026-12-27",
+ "heute": "2026-12-28",
  "summen": {
   "ligen": 15,
   "saisons": 186,
-  "spiele": 69491,
+  "spiele": 69494,
   "lernbestand": 59316,
   "nachRolle": {
    "lernen": 59316,
    "pruefen": 5677,
-   "spaeter": 2867,
+   "spaeter": 2870,
    "aus": 1631
   },
   "nachStatus": {
@@ -1503,7 +1503,7 @@
    "liga": "pt.1",
    "saison": "2026-27",
    "datei": "spiele/pt.1/2026-27.json",
-   "spiele": 132,
+   "spiele": 135,
    "status": "laufend",
    "rolle": "spaeter"
   }
