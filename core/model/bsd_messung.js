@@ -26,6 +26,29 @@ function stichprobe(spiele, je){ var h={}; spiele.filter(function(s){ return s &
 function hatDrei(o){ if(!o) return false; var v=[o.home,o.draw,o.away]; return v.every(function(x){ return Number(x)>1; }) || [o.HOME,o.DRAW,o.AWAY].every(function(x){ return Number(x)>1; }); }
 function hat1x2(j){ if(!j || !j.odds) return false; var o=j.odds; return hatDrei(o['1x2']) || hatDrei(o.match_winner) || hatDrei(o) || [o.home_win,o.draw,o.away_win].every(function(x){ return Number(x)>1; }) || [o.odds_home,o.odds_draw,o.odds_away].every(function(x){ return Number(x)>1; }); }
 function felder(j){ var o=j&&j.odds; return o&&typeof o==='object'?Object.keys(o).slice(0,25):[]; }   /* nur Feldnamen */
+/* xG eines Spiels (berichtigt 29.12.2026): Die Kennzeichnung xg_estimated steht auch bei ungespielten Spielen auf false. Es zaehlt nur, wenn fuer beide Seiten wirklich
+   ein Wert da ist und Schuesse gezaehlt wurden. gemessen = beide Werte UND die ganze Antwort ausdruecklich nicht geschaetzt. Schnittstelle: stats.<Abschnitt>.home|away.xg.{actual,estimated} */
+function seitenVon(j){ var st=j&&j.stats; if(!st || typeof st!=='object') return null; var b=[st,st.all,st.match,st.full,st.full_time,st.total,st.ALL,st.fulltime].concat(Object.keys(st).map(function(k){ return st[k]; })).filter(function(q){ return q && q.home && q.away && typeof q.home==='object'; })[0]; return b||null; }
+function xgVon(j){ var b=seitenVon(j); if(!b) return null; var z=function(v){ return typeof v==='number' && isFinite(v); }, h=b.home.xg||{}, a=b.away.xg||{}, sh=b.home.total_shots, sa=b.away.total_shots;
+  if(!z(h.actual) || !z(a.actual) || !((z(sh)?sh:0)+(z(sa)?sa:0)>0)) return null; var gc=b.home.big_chances, gg=b.away.big_chances;
+  return { h:h.actual, a:a.actual, sh:sh, sa:sa, th:b.home.shots_on_target, ta:b.away.shots_on_target, gh:z(gc)?gc:null, ga:z(gg)?gg:null, gemessen:h.estimated===false && a.estimated===false && j.xg_estimated===false }; }
+/* xG-Verfuegbarkeit nur an abgeschlossenen Spielen: je Liga und Saison gleichmaessig verteilte Stichprobe */
+async function xgAbdeckung(hol, spiele, ligaVon, je, bis){
+  var g={}; spiele.forEach(function(s){ var l=ligaVon(s); if(!l || !s.bsd || !(s.datum<bis) || !s.aufst || s.aufst.status!=='confirmed') return; var j=Number(s.datum.slice(0,4))-(s.datum.slice(5,7)<'07'?1:0), k=l+' '+j; (g[k]=g[k]||[]).push(s); });
+  var o={}, n=0, form={}, st={}; for(var k of Object.keys(g).sort()){ var l=g[k].sort(function(a,b){ return a.datum<b.datum?-1:1; }), m=Math.min(je,l.length), q={ spiele:0, xg:0, gemessen:0, schuesse:0, grosschancen:0 };
+    for(var i=0;i<m;i++){ var r=await hol('/api/v2/events/'+l[Math.floor((i+0.5)*l.length/m)].bsd+'/stats/'); n++; st[r.status]=(st[r.status]||0)+1; if(r.status===429) return { abbruch:'Anfragegrenze (429)', je:o, anfragen:n }; q.spiele++; if(r.json && r.json.stats) form[Object.keys(r.json.stats).slice(0,8).join(',')]=1; var b=seitenVon(r.json), x=xgVon(r.json); if(b && b.home.total_shots>0) q.schuesse++; if(x){ q.xg++; if(x.gemessen) q.gemessen++; if(x.gh!==null) q.grosschancen++; } }
+    o[k]=[q.spiele,q.schuesse,q.xg,q.gemessen,q.grosschancen].join('/'); }
+  return { spalten:'Stichprobe/mit Schuessen/mit xG/davon gemessen/mit Grosschancen', je:o, anfragen:n, status:st, aufbau:Object.keys(form) };
+}
+/* Kw im Betrieb: wie vollstaendig sind Spieltagskader und Marktwerte der Mannschaften mit kommenden Spielen erster Ligen? tmWert(spielerId, key) -> Transfermarkt-Wert oder null */
+function kwAbdeckung(spiele, ligen, markt, ab){
+  var MW=require('../data/bsd_marktwerte.js'), erste=MW.ersteLiga(ligen), je=MW.geschichte(spiele,erste), w=MW.werteTabelle(markt), alleK={}, o={ spiele:0, mitKaderwert:0, mannschaften:0, zuWenigVorspiele:0, mitBank:0, elfSpieler:0, elfOhneWert:0, elfNichtInKaderliste:0, kaderSpieler:0, kaderOhneWert:0, kaderNichtInKaderliste:0, fehlendJeElf:{} }, da={};
+  Object.keys(markt.teams||{}).forEach(function(t){ Object.keys(markt.teams[t].kader).forEach(function(p){ alleK[p]=1; }); });
+  spiele.forEach(function(s){ if(s.datum<ab || !erste(s) || (s.aufst&&s.aufst.status==='confirmed')) return; o.spiele++; [s.hk,s.gk].forEach(function(k){ if(da[k]) return; da[k]=1; o.mannschaften++; var K=MW.kaderVor(je[k],s.datum); if(!K){ o.zuWenigVorspiele++; return; } if(K.mitBank) o.mitBank++;
+    var f=K.letzte.filter(function(p){ return w(p,s.datum)===null; }).length; o.elfSpieler+=11; o.elfOhneWert+=f; o.fehlendJeElf[f]=(o.fehlendJeElf[f]||0)+1; o.elfNichtInKaderliste+=K.letzte.filter(function(p){ return !alleK[p]; }).length;
+    o.kaderSpieler+=K.kader.length; o.kaderOhneWert+=K.kader.filter(function(p){ return w(p,s.datum)===null; }).length; o.kaderNichtInKaderliste+=K.kader.filter(function(p){ return !alleK[p]; }).length; }); });
+  o.mitKaderwert=Object.keys(MW.kommendRechnen(spiele, erste, w, ab)).length; return o;
+}
 async function abdeckung(hol, spiele, je){
   var p=stichprobe(spiele, je), aus=[], namen={}, anfragen=0;
   for(var k of Object.keys(p)){ var o={ zeitraum:k, spiele:p[k].length, durchschnittsquote:0, schlussquote:0, xg:0, xgGemessen:0, status:{} };
@@ -34,7 +57,7 @@ async function abdeckung(hol, spiele, je){
       [a,b,c].forEach(function(r){ o.status[r.status]=(o.status[r.status]||0)+1; }); if([a,b,c].some(function(r){ return r.status===429; })) return { abbruch:'Anfragegrenze (429)', je:aus, anfragen:anfragen };
       felder(a.json).forEach(function(n){ namen[n]=1; }); if(hat1x2(a.json)) o.durchschnittsquote++;
       var l=(b.json&&(b.json.results||b.json))||[], cl={}; if(Array.isArray(l)) l.forEach(function(q){ if(Number(q.closing_decimal_odds)>1 && q.closing_at) cl[String(q.outcome).toUpperCase()]=1; }); if(cl.HOME && cl.DRAW && cl.AWAY) o.schlussquote++;
-      if(c.json && c.json.xg_estimated!==null && c.json.xg_estimated!==undefined){ o.xg++; if(c.json.xg_estimated===false) o.xgGemessen++; }
+      var q=xgVon(c.json); if(q){ o.xg++; if(q.gemessen) o.xgGemessen++; }
     } aus.push(o); }
   return { je:aus, felderDerQuotenantwort:Object.keys(namen).sort(), anfragen:anfragen };
 }
@@ -58,14 +81,19 @@ async function marktwerte(teams, tm, geschichte, hoechstens){
   return { mannschaften:teams.length, ohneEindeutigeVergleichsmannschaft:ohneTm, mitElfWertenOderMehr:voll, spieler:sp, mitMarktwert:mit, anteil:sp?Math.round(mit/sp*1000)/1000:null, gleicherSpielerGefunden:par.length,
     spielerAmGleichenTag:Object.assign({ stand:tm.stand, gefragt:gefragt, ohneWertZumStand:ohneAlt }, vergleichPaare(x,y)), mannschaftElfTeuerste:Object.assign({ hinweis:'Bzzoiro heute gegen Transfermarkt '+tm.stand }, vergleichPaare(tx,ty)) };
 }
-module.exports={ genauigkeit:genauigkeit, stichprobe:stichprobe, abdeckung:abdeckung, marktwerte:marktwerte, vergleichPaare:vergleichPaare, hat1x2:hat1x2 };
+module.exports={ genauigkeit:genauigkeit, stichprobe:stichprobe, abdeckung:abdeckung, marktwerte:marktwerte, vergleichPaare:vergleichPaare, hat1x2:hat1x2, xgVon:xgVon, xgAbdeckung:xgAbdeckung, kwAbdeckung:kwAbdeckung };
 if(require.main===module){ (async function(){
   var arg=function(n,d){ var i=process.argv.indexOf(n); return i>=0?process.argv[i+1]:d; }, key=process.env.BSD_API_KEY, cache=arg('--cache'), lies=function(f){ return JSON.parse(fs.readFileSync(f,'utf8')); };
   if(!cache || !fs.existsSync(cache)){ console.log('Messlauf: kein Zwischenspeicher.'); return; }
-  var sp=[]; fs.readdirSync(cache).filter(function(f){ return /^spiele_\d{4}-\d{2}\.json$/.test(f); }).forEach(function(f){ var M=lies(path.join(cache,f)); Object.keys(M).forEach(function(k){ sp.push(M[k]); }); });
-  var o={ hinweis:'Nur Zaehlwerte, keine Rohdaten.', spieleImZwischenspeicher:sp.length, genauigkeit:genauigkeit(sp) };
+  var sp=require('../data/bsd_speicher.js').lesen(cache), nurKw=process.argv.indexOf('--nur-neu')>=0, heute=new Date().toISOString().slice(0,10);
+  var ligen={}, b=require('./lauf.js').bestandLaden(path.join(__dirname,'..','data','generated'), lies(path.join(__dirname,'..','data','aliases.json'))), pr=lies(path.join(__dirname,'generated','prognose.json'));
+  Object.keys(b.jeLand).forEach(function(l){ b.jeLand[l].forEach(function(r){ if(!r.zusatz) ligen[r.datum+'|'+r.heimKey+'|'+r.gastKey]=r.liga; }); }); pr.spiele.forEach(function(r){ if(r.schluessel) ligen[r.datum+'|'+r.schluessel.heim+'|'+r.schluessel.gast]=r.liga; });
+  var o={ hinweis:'Nur Zaehlwerte, keine Rohdaten.', spieleImZwischenspeicher:sp.length, doppeltGespeichert:sp.doppelt, genauigkeit:genauigkeit(sp) };
   if(key){
     var hol=async function(p){ await new Promise(function(ok){ setTimeout(ok,150); }); try{ var r=await fetch('https://sports.bzzoiro.com'+p,{ headers:{ Authorization:'Token '+key, Accept:'application/json' } }), j=null; try{ j=await r.json(); }catch(e){} return { status:r.status, json:j }; }catch(e){ return { status:0, json:null }; } };
+    var mf=path.join(cache,'marktwerte.json'); if(fs.existsSync(mf)) o.kwBetrieb=kwAbdeckung(sp, ligen, lies(mf), heute);
+    o.xg=await xgAbdeckung(hol, sp, function(s){ return ligen[s.datum+'|'+s.hk+'|'+s.gk]; }, Number(arg('--xg','4')), heute);
+    if(nurKw){ console.log(JSON.stringify(o,null,1)); return; }
     o.abdeckung=await abdeckung(hol, sp, Number(arg('--je','12')));
     var tm=lies(path.join(__dirname,'..','data','generated','tm_vergleich.json')), zf=path.join(cache,'zustand.json'), ids=fs.existsSync(zf)?lies(zf).ids||{}:{}, keys={}, teams=[], z={ anfragen:0, fehler:0 }; Object.keys(tm.mannschaften).forEach(function(k){ keys[k.split('|')[1]]=1; });
     var tl=Object.keys(ids).filter(function(t){ return keys[ids[t]]; }).sort(function(p,q){ return Number(p)-Number(q); }), nT=Math.min(tl.length, Number(arg('--teams','40')));

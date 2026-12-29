@@ -3,6 +3,12 @@
 name: Core-Messung (nur lesend)
 on:
   workflow_dispatch:
+    inputs:
+      umfang:
+        description: 'neu = Kaderwerte und xG; alles = zusaetzlich Quoten- und Marktwertvergleich'
+        type: choice
+        options: [neu, alles]
+        default: neu
 permissions:
   contents: read
   actions: read
@@ -40,40 +46,4 @@ jobs:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
         run: |
           set -o pipefail
-          node core/model/bsd_messung.js --cache bsd_cache --je 12 --teams 40 --spieler 200 | tee -a "$GITHUB_STEP_SUMMARY"
-  altbestand:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Vorhandene Speicherstaende auflisten (loescht nichts)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          echo "Zwischenspeicher (Name, Zweig, Groesse, angelegt, zuletzt benutzt):"
-          gh api --paginate "repos/${{ github.repository }}/actions/caches?per_page=100" -q '.actions_caches[]|[.key,.ref,.size_in_bytes,.created_at,.last_accessed_at]|@tsv' | sort
-      - name: Alte Quoten-Artefakte laden
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/alt"; fehl=0; n=0
-          while IFS=$'\t' read -r id name; do
-            if gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > "$RUNNER_TEMP/alt/$name-$id.zip"; then n=$((n+1)); else rm -f "$RUNNER_TEMP/alt/$name-$id.zip"; fehl=$((fehl+1)); fi
-          done < <(gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" -q '.artifacts[]|select(.expired==false)|select(.name|test("^(quoten-roh-|markt-prognose-|wert-archiv$)"))|[.id,.name]|@tsv')
-          echo "Alte Quoten-Artefakte geladen: $n, nicht ladbar: $fehl"; [ "$fehl" = 0 ]
-      - name: Altbestand verschluesseln
-        id: zu
-        env:
-          TRESOR_SCHLUESSEL: ${{ secrets.ODDS_API_KEY }}
-        run: node core/data/tresor.js zu --zweck quoten --von "$RUNNER_TEMP/alt" --nach "$RUNNER_TEMP/alt_tresor"
-      - name: Altbestand verschluesselt aufbewahren
-        if: steps.zu.outputs.ok == '1'
-        uses: actions/upload-artifact@v4
-        with:
-          name: quoten-altbestand-tresor
-          path: ${{ runner.temp }}/alt_tresor/*.enc
-          retention-days: 90
-          if-no-files-found: error
+          node core/model/bsd_messung.js --cache bsd_cache --je 12 --teams 40 --spieler 200 --xg 4 ${{ inputs.umfang == 'neu' && '--nur-neu' || '' }} | tee -a "$GITHUB_STEP_SUMMARY"

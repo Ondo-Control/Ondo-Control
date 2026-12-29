@@ -35,22 +35,44 @@ async function lauf(o){
   sp.schreiben('marktwerte.json', st); if(V) sp.schreiben(mon, V);
   b.teamsMitStand=Object.keys(st.teams).length; return b;
 }
-/* Kaderwerte kommender Spiele. Erwartete Elf = bestaetigte Startelf des vorigen Ligaspiels, genau wie im bestaetigten Nachweis (Versuch 17, tm_kaderwert.py; mindestens
-   5 Ligaspiele Vorgeschichte). Bis 29.12.2026 stand hier die von Bzzoiro vorausgesagte Elf; sie trifft im Messlauf vom 29.12.2026 seltener zu (8,1 bis 8,5 statt 9,1 von elf).
-   Es zaehlen nur Spiele, deren Anstoss und Abruf vor dem Anstoss des kommenden Spiels liegen. Fehlt etwas: kein Wert (nicht 0). */
-var MIN_SPIELE=5;
-function kommendRechnen(spiele, ids, markt, ab){
-  var je={}, out={}; Object.keys(ids||{}).forEach(function(t){ if(markt.teams[t]) (je[ids[t]]=je[ids[t]]||[]).push(markt.teams[t]); });
-  function seite(key, elf, anstoss){ var best=null, m=-1; (je[key]||[]).forEach(function(q){ if(!(Date.parse(q.geholt)<anstoss)) return; var n=(elf||[]).filter(function(id){ return q.kader[id]!==undefined; }).length; if(n>m){ m=n; best=q; } }); return best?KW.mannschaft(best.kader, elf):null; }   /* gleicher Schluessel in zwei Laendern: der Kader, der zur Elf passt */
-  var zeit=function(s){ return Date.parse(s.anstoss||(s.datum+'T00:00:00Z')); }, frueher={};
-  spiele.forEach(function(s){ var a=s&&s.aufst; if(!a || a.status!=='confirmed' || !a.geholt) return; [[s.hk,a.elf_h],[s.gk,a.elf_a]].forEach(function(q){ if(q[1] && q[1].length===11) (frueher[q[0]]=frueher[q[0]]||[]).push({ z:zeit(s), geholt:Date.parse(a.geholt), elf:q[1] }); }); });
-  function vorige(key, z){ var l=(frueher[key]||[]).filter(function(q){ return q.z<z && q.geholt<z; }); return l.length<MIN_SPIELE?null:l.reduce(function(a,b){ return b.z>a.z?b:a; }).elf; }
-  spiele.forEach(function(s){ var a=s&&s.aufst; if(!s || !s.hk || !s.gk || !(s.datum>=ab) || (a && a.status==='confirmed')) return; var z=zeit(s), eh=vorige(s.hk,z), ea=vorige(s.gk,z); if(!eh || !ea) return;
-    var w=KW.spiel(seite(s.hk, eh, z), seite(s.gk, ea, z)); if(w) out[s.datum+'|'+s.hk+'|'+s.gk]=w; });
+/* Kaderwerte kommender Spiele, Rechnung wie im bestaetigten Nachweis (tm_kaderwert.py, Pruefbuch-Versuch 17; berichtigt 29.12.2026, Befunde ChatGPT):
+     letzt  Summe der Marktwerte der Startelf des vorigen Ligaspiels (nicht die von Bzzoiro vorausgesagte Elf)
+     best   Summe der elf hoechsten Marktwerte aller Spieler, die in den letzten 90 Tagen im Spieltagskader (Startelf oder Bank) standen, dazu die Startelf des vorigen Ligaspiels
+     nur erste Ligen, nur Ligaspiele STRENG vor dem Spieltag, mindestens 5 Ligaspiele mit voller Startelf; Marktwert = letzter Stand streng vor dem Spieltag
+   spiele: jedes Spiel einmal (bsd_speicher.js); erste(spiel) -> true, wenn beide Seiten in einer ersten Liga spielen; wert(spielerId, datum) -> Euro oder null.
+   Marktwert unbekannt: Bzzoiro kennt deutlich weniger Spieler als der Nachweis-Bestand. Eine 0 dafuer waere eine erfundene Zahl. Darum gilt: Fehlt ein Wert in der
+   vorigen Startelf, gibt es fuer das Spiel KEINEN Kaderwert (Kw tippt dann wie A). */
+var MIN_SPIELE=5, KADER_TAGE=90;
+function tageDazwischen(a, b){ return Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/86400000); }
+function geschichte(spiele, erste){
+  var je={}; spiele.forEach(function(s){ var a=s&&s.aufst; if(!a || a.status!=='confirmed' || !erste(s)) return; [[s.hk,a.elf_h,a.bank_h],[s.gk,a.elf_a,a.bank_a]].forEach(function(q){ (je[q[0]]=je[q[0]]||[]).push({ d:s.datum, geholt:a.geholt||null, elf:q[1]||[], bank:q[2]||[] }); }); });
+  Object.keys(je).forEach(function(k){ je[k].sort(function(x,y){ return x.d<y.d?-1:x.d>y.d?1:0; }); }); return je;
+}
+/* { letzte, kader } einer Mannschaft vor dem Spieltag d, null bei zu wenig Vorgeschichte */
+function kaderVor(liste, d){
+  var vor=(liste||[]).filter(function(q){ return q.d<d; }), volle=vor.filter(function(q){ return q.elf.length===11; }); if(volle.length<MIN_SPIELE) return null;
+  var letzte=volle[volle.length-1].elf, k={}; letzte.forEach(function(p){ k[p]=1; }); vor.forEach(function(q){ if(tageDazwischen(q.d,d)<=KADER_TAGE) q.elf.concat(q.bank).forEach(function(p){ k[p]=1; }); });
+  return { letzte:letzte, kader:Object.keys(k), mitBank:vor.some(function(q){ return q.bank.length>0 && tageDazwischen(q.d,d)<=KADER_TAGE; }) };
+}
+function seite(K, d, wert, fehltIstNull){
+  if(!K) return null; var zahl=function(p){ var v=wert(p,d); return typeof v==='number' && v>0?v:null; }, e=K.letzte.map(zahl); if(!fehltIstNull && e.some(function(v){ return v===null; })) return null;
+  var w=K.kader.map(zahl).filter(function(v){ return v!==null; }).sort(function(a,b){ return b-a; }); if(!fehltIstNull && w.length<11) return null;
+  var s=function(l){ return l.reduce(function(a,b){ return a+(b||0); },0); }; return { best:s(w.slice(0,11)), elf:s(e) };
+}
+/* fehltIstNull: nur fuer den Gleichheitsnachweis mit tm_kaderwert.py (dort zaehlt ein fehlender Wert als 0) */
+function kommendRechnen(spiele, erste, wert, ab, fehltIstNull){
+  var je=geschichte(spiele, erste), out={};
+  spiele.forEach(function(s){ if(!s || s.datum<ab || (s.aufst && s.aufst.status==='confirmed' && !fehltIstNull) || !erste(s)) return;
+    var h=seite(kaderVor(je[s.hk],s.datum),s.datum,wert,fehltIstNull), a=seite(kaderVor(je[s.gk],s.datum),s.datum,wert,fehltIstNull), w=KW.spiel(h,a); if(w) out[s.datum+'|'+s.hk+'|'+s.gk]=w; });
   return out;
 }
-function kommend(cache, spiele, ab){ var l=function(n){ var f=path.join(cache,n); return fs.existsSync(f)?JSON.parse(fs.readFileSync(f,'utf8')):null; }, m=l('marktwerte.json'), z=l('zustand.json'); return m&&z?kommendRechnen(spiele, z.ids, m, ab):{}; }
-module.exports={ mannschaften:mannschaften, lauf:lauf, kommendRechnen:kommendRechnen, kommend:kommend, TAGE:TAGE };
+/* Marktwert je Spieler aus allen gesammelten Kadern: gewechselte Spieler stehen beim neuen Verein, ihr Wert gilt weiter. Es zaehlt der letzte Stand streng vor dem Spieltag. */
+function werteTabelle(markt){ var t={}; Object.keys(markt.teams||{}).forEach(function(i){ var q=markt.teams[i], z=(q.geholt||'').slice(0,10); Object.keys(q.kader||{}).forEach(function(p){ var v=q.kader[p]; if(v>0 && (!t[p] || t[p].z<z)) t[p]={ z:z, v:v }; }); });
+  return function(p, d){ var q=t[p]; return q && q.z<d?q.v:null; }; }
+/* ligen: { 'datum|hk|gk': liga } aus Bestand und Prognose */
+function ersteLiga(ligen){ return function(s){ return /\.1$/.test(ligen[s.datum+'|'+s.hk+'|'+s.gk]||''); }; }
+function kommend(cache, spiele, ab, ligen){ var f=path.join(cache,'marktwerte.json'); return fs.existsSync(f)?kommendRechnen(spiele, ersteLiga(ligen), werteTabelle(JSON.parse(fs.readFileSync(f,'utf8'))), ab):{}; }
+module.exports={ mannschaften:mannschaften, lauf:lauf, geschichte:geschichte, kaderVor:kaderVor, seite:seite, kommendRechnen:kommendRechnen, werteTabelle:werteTabelle, ersteLiga:ersteLiga, kommend:kommend, TAGE:TAGE };
 
 if(require.main===module){
   var args=process.argv.slice(2), arg=function(n,d){ var i=args.indexOf(n); return i>=0?args[i+1]:d; }, key=process.env.BSD_API_KEY, cache=arg('--cache'), hier=__dirname, G=path.join(hier,'..','model','generated');
