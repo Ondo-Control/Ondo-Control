@@ -35354,7 +35354,7 @@
    "heim": "Tijuana",
    "gast": "Puebla",
    "torHeim": 0,
-   "torGast": 1,
+   "torGast": 0,
    "status": "FT",
    "verlaengerungGespielt": false,
    "beleg": {
@@ -35376,7 +35376,7 @@
       "homeAway": "away",
       "linescores": [
        "0",
-       "1"
+       "0"
       ]
      }
     ]
@@ -35623,6 +35623,46 @@
    },
    "halbzeit": "0:0",
    "fetchedAt": "2026-12-20T02:27:10.376Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401950492",
+   "providerCompetitionSlug": "club.friendly",
+   "providerCompetitionName": "Club Friendly",
+   "datum": "2026-12-29",
+   "kickoffUtc": "2026-12-29T13:00Z",
+   "heim": "Londrina",
+   "gast": "Operário MS",
+   "torHeim": 1,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "17333",
+      "teamDisplayName": "Londrina",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "teamId": "19400",
+      "teamDisplayName": "Operário MS",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-29T16:37:59.752Z"
   }
  ]
 }
