@@ -52,6 +52,8 @@ var W1=welt(1,12000,true).map(function(z,i){ return Object.assign(z,{ k:'s'+i, g
 var e499=W.entscheidung(nW(499),null), e500=W.entscheidung(nW(500),e499), e501=W.entscheidung(nW(501),e500), e999=W.entscheidung(nW(999),e501);
 u.pruef('499 Wetten: kein Blick, nur Anzahlen, kein Gewinn und kein z', e499.blicke.length===0 && e499.wetten===499 && e499.naechsterBlickBei===500 && !/gewinnJeEinsatz|"z"/.test(JSON.stringify(e499)));
 u.pruef('500: genau ein Blick; 501 und 999: kein weiterer, der Blick bleibt Zeichen fuer Zeichen gleich', e500.blicke.length===1 && JSON.stringify(e999.blicke)===JSON.stringify(e500.blicke) && e999.wetten===999 && e999.naechsterBlickBei===1000);
+var kor=nW(501).map(function(z,i){ return i<60?Object.assign({},z,{ y:(z.y+1)%3 }):z; }), eK=W.entscheidung(kor,e500), eF=W.entscheidung(kor,null);
+u.pruef('nachtraeglich geaenderte Ergebnisse rechnen einen festgehaltenen Blick nicht neu (Gegenprobe: frisch gerechnet waere er anders)', JSON.stringify(eK.blicke)===JSON.stringify(e500.blicke) && JSON.stringify(eF.blicke[0].hauptregel)!==JSON.stringify(e500.blicke[0].hauptregel));
 var spaet=nW(999); spaet.unshift(Object.assign({},spaet[0],{ k:'nachzuegler', r:{ liga:'l.0', datum:'2026-12-31' } })); var eN=W.entscheidung(spaet,e999);
 u.pruef('spaet ausgewertetes frueheres Spiel verschiebt den alten Blick nicht', eN.pruefdaten.slice(0,500).join()===e500.pruefdaten.join() && JSON.stringify(eN.blicke[0])===JSON.stringify(e500.blicke[0]));
 var weg=W.entscheidung(nW(1100).slice(20),e500); u.pruef('fehlen Spiele eines frueheren Blicks -> kein neuer Blick, Grund genannt', weg.blicke.length===1 && /unvollstaendig/.test(weg.grund));
