@@ -20523,6 +20523,126 @@
   },
   {
    "provider": "espn",
+   "providerEventId": "401885352",
+   "providerCompetitionSlug": "por.1",
+   "providerCompetitionName": "Portuguese Primeira Liga",
+   "datum": "2026-12-28",
+   "kickoffUtc": "2026-12-28T20:45Z",
+   "heim": "FC Porto",
+   "gast": "C.D. Nacional",
+   "torHeim": 3,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "437",
+      "teamDisplayName": "FC Porto",
+      "homeAway": "home",
+      "linescores": [
+       "2",
+       "1"
+      ]
+     },
+     {
+      "teamId": "3472",
+      "teamDisplayName": "C.D. Nacional",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "2:1",
+   "fetchedAt": "2026-12-29T04:59:45.707Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401885354",
+   "providerCompetitionSlug": "por.1",
+   "providerCompetitionName": "Portuguese Primeira Liga",
+   "datum": "2026-12-28",
+   "kickoffUtc": "2026-12-28T18:00Z",
+   "heim": "Maritimo",
+   "gast": "Braga",
+   "torHeim": 0,
+   "torGast": 2,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "552",
+      "teamDisplayName": "Maritimo",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     },
+     {
+      "teamId": "2994",
+      "teamDisplayName": "Braga",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "2"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-29T04:59:45.387Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401885355",
+   "providerCompetitionSlug": "por.1",
+   "providerCompetitionName": "Portuguese Primeira Liga",
+   "datum": "2026-12-28",
+   "kickoffUtc": "2026-12-28T18:45Z",
+   "heim": "Gil Vicente",
+   "gast": "Arouca",
+   "torHeim": 1,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "3699",
+      "teamDisplayName": "Gil Vicente",
+      "homeAway": "home",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     },
+     {
+      "teamId": "15784",
+      "teamDisplayName": "Arouca",
+      "homeAway": "away",
+      "linescores": [
+       "1",
+       "0"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "1:1",
+   "fetchedAt": "2026-12-29T04:59:45.546Z"
+  },
+  {
+   "provider": "espn",
    "providerEventId": "401885358",
    "providerCompetitionSlug": "por.1",
    "providerCompetitionName": "Portuguese Primeira Liga",
@@ -35223,6 +35343,46 @@
    },
    "halbzeit": "0:0",
    "fetchedAt": "2026-12-24T03:44:33.350Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401942565",
+   "providerCompetitionSlug": "club.friendly",
+   "providerCompetitionName": "Club Friendly",
+   "datum": "2026-12-28",
+   "kickoffUtc": "2026-12-28T21:00Z",
+   "heim": "Tijuana",
+   "gast": "Puebla",
+   "torHeim": 0,
+   "torGast": 1,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "10125",
+      "teamDisplayName": "Tijuana",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     },
+     {
+      "teamId": "231",
+      "teamDisplayName": "Puebla",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "1"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-29T04:59:58.094Z"
   },
   {
    "provider": "espn",
