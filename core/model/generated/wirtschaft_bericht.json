@@ -1,0 +1,67 @@
+{
+ "schema": 2,
+ "art": "NUR SIMULIERT, ohne Geldeinsatz, keine Wettempfehlung",
+ "hauptregelFestgelegtAm": "2026-12-28",
+ "zaehlung": {
+  "ereignisse": 537,
+  "ohneTipp": 100,
+  "offen": 57,
+  "ohneQuoteNachTipp": 0,
+  "versiegelt": 353,
+  "uebergang": 27,
+  "entscheidung": 0
+ },
+ "abstandNeueSpiele": {
+  "logLoss": {
+   "core": null,
+   "pinnacleBeimTipp": null,
+   "pinnacleSchluss": null,
+   "kombination": null
+  },
+  "coreGegenMarkt": {
+   "spiele": 0,
+   "abstand": null,
+   "standardfehler": null,
+   "z": null
+  },
+  "coreGegenSchluss": {
+   "spiele": 0,
+   "abstand": null,
+   "standardfehler": null,
+   "z": null
+  },
+  "marktGegenKombination": {
+   "spiele": 0,
+   "abstand": null,
+   "standardfehler": null,
+   "z": null
+  },
+  "jeLiga": [],
+  "jeVorlauf": [],
+  "jeKlarheit": [],
+  "verfahren": {},
+  "hinweis": "abstand positiv = Pinnacle ist genauer; gegenCore positiv = das Verfahren ist genauer als der Core. Teile unter 30 Spielen fehlen. Beschreibend."
+ },
+ "entscheidung": {
+  "plan": {
+   "beginn": "2026-12-30",
+   "schritt": 500,
+   "blicke": 8,
+   "alphaClv": 0.01,
+   "alphaGewinn": 0.05
+  },
+  "blicke": [],
+  "pruefdaten": [],
+  "status": "sammelt",
+  "spiele": 0,
+  "wetten": 0,
+  "naechsterBlickBei": 500
+ },
+ "abnahmeEchtgeld": {
+  "erfuellt": false,
+  "geprueftBeiBlick": null,
+  "hinweis": "Wird nur an den festen Blicken geprueft. Auch dann entscheidet allein Ondo ueber echtes Geld."
+ },
+ "hinweis": "Versiegelte und Uebergangsspiele sind nur gezaehlt. Der Abstand zu Pinnacle ist beschreibend und kein Freigabekriterium. Summenzahlen, keine einzelne Quote.",
+ "text": "Wirtschaftlichkeit (nur simuliert): Ich habe noch keine ausgewerteten neuen Spiele mit Tipp und Quote seit 2026-12-30. Wetten nach meiner festen Regel: 0, naechste Pruefung bei 500. Die Voraussetzungen fuer echtes Geld sind nicht erfuellt."
+}

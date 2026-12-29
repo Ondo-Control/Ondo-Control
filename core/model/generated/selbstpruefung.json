@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "stand": "2026-12-28",
+ "stand": "2026-12-29",
  "ok": true,
  "pruefungen": [
   {
@@ -43,19 +43,19 @@
    "gruppe": "versiegelung",
    "frage": "Produktion alle: gemeldetes letztes Lernspiel ist durch die Einzelbelege gedeckt",
    "ok": true,
-   "beleg": "gemeldet 2026-12-26, belegt 2026-12-26"
+   "beleg": "gemeldet 2026-12-27, belegt 2026-12-27"
   },
   {
    "gruppe": "versiegelung",
    "frage": "Produktion alle: jede Spiel-ID ab dem Stichtag ist freigegeben (vorab archiviert, ausgewertet, nicht versiegelt)",
    "ok": true,
-   "beleg": "25 Spiel-IDs einzeln geprueft"
+   "beleg": "29 Spiel-IDs einzeln geprueft"
   },
   {
    "gruppe": "eingebunden",
    "frage": "Produktion alle: alle Lernspiele tragen zu den Gewichten bei (zweistufiges Training)",
    "ok": true,
-   "beleg": "Gewichte auf 64922 von 64922 Spielen, Rundenzahl 400 aus getrennten Daten"
+   "beleg": "Gewichte auf 64926 von 64926 Spielen, Rundenzahl 400 aus getrennten Daten"
   },
   {
    "gruppe": "versiegelung",
@@ -83,21 +83,21 @@
   },
   {
    "gruppe": "wirkung",
-   "frage": "Tipps stammen aus dem Produktionsmodell (nachgerechnet an 73 Spielen, groesste Abweichung 0.0007)",
+   "frage": "Tipps stammen aus dem Produktionsmodell (nachgerechnet an 78 Spielen, groesste Abweichung 0.0006)",
    "ok": true,
    "beleg": "Toleranz 0,012 wegen gerundeter Merkmale in prognose.json"
   },
   {
    "gruppe": "wirkung",
-   "frage": "Merkmalsgewinn und Tippwirkung passen zusammen (mittlere Aenderung gegen das alte Modell 0.0154)",
+   "frage": "Merkmalsgewinn und Tippwirkung passen zusammen (mittlere Aenderung gegen das alte Modell 0.0158)",
    "ok": true,
    "beleg": "Gewinn gemeldet"
   },
   {
    "gruppe": "statistik",
-   "frage": "Pruefbuch: verbraucht 4.706 % von 5 %",
+   "frage": "Pruefbuch: verbraucht 4.722 % von 5 %",
    "ok": true,
-   "beleg": "16 Versuche"
+   "beleg": "17 Versuche"
   },
   {
    "gruppe": "statistik",
@@ -121,13 +121,19 @@
    "gruppe": "statistik",
    "frage": "Pruefbuch: kein Versuch hat mehr Tests ausgefuehrt als angemeldet",
    "ok": true,
-   "beleg": "2: 82/192, 4: 2/2, 5: 2/2, 6: 25/26, 7: 2/2, 8: 2/2, 9: 2/2, 10: 1/1, 11: 78/192, 12: 3/3, 13: 78/192, 14: 2/2, 15: 25/26, 16: 3/3"
+   "beleg": "2: 82/192, 4: 2/2, 5: 2/2, 6: 25/26, 7: 2/2, 8: 2/2, 9: 2/2, 10: 1/1, 11: 78/192, 12: 3/3, 13: 78/192, 14: 2/2, 15: 25/26, 16: 3/3, 17: 1/1"
+  },
+  {
+   "gruppe": "uebernahme",
+   "frage": "Kein freigabepflichtiges Verfahren ohne Ondos Freigabe in den Tipps",
+   "ok": true,
+   "beleg": "aktiv: core"
   },
   {
    "gruppe": "wirkung",
    "frage": "Prognose tippt mit dem aktiven Verfahren (core)",
    "ok": true,
-   "beleg": "73 Spiele mit Alternativen"
+   "beleg": "78 Spiele mit Alternativen"
   },
   {
    "gruppe": "statistik",

@@ -2,29 +2,37 @@
  "schema": 1,
  "quellen": [
   {
-   "name": "O'ZBEKISTON SPORT ILMIDA RAQAMLI TEXNOLOGIYALARNI RIVOJLANTIRISH ISTIQBOLLARI",
-   "quelle": "https://zenodo.org/records/18437829",
+   "name": "THE STORY OF THE BALLON D'OR: THE HISTORY, EVOLUTION, AND PRESTIGE OF FOOTBALL'S ULTIMATE INDIVIDUAL PRIZE",
+   "quelle": "https://zenodo.org/records/21351131",
    "lizenz": "cc-by-4.0",
    "dateien": [],
    "grund": "keine passende CSV-Datei (bis 25 MB) gefunden"
   },
   {
-   "name": "INDIVIDUAL SELECTION OF THE POSITION OF A YOUNG FOOTBALL PLAYER BASED ON A SYSTEMIC ASSESSMENT OF MORPHOMETRY, PSYCHOTYPE AND FUNCTIONAL -METABOLIC INDICATORS",
-   "quelle": "https://zenodo.org/records/19018240",
-   "lizenz": "cc-by-4.0",
+   "name": "Data from: Robust clustering of languages across Wikipedia growth",
+   "quelle": "https://zenodo.org/records/4939212",
+   "lizenz": "cc-zero",
    "dateien": [],
    "grund": "keine passende CSV-Datei (bis 25 MB) gefunden"
   },
   {
-   "name": "COMPARATIVE ANALYSIS OF THE ANTHROPOMETRIC PROFILE OF ADOLESCENT ATHLETES",
-   "quelle": "https://zenodo.org/records/19204978",
+   "name": "Where Football Clubs Come From: Founding Years of Association Football Clubs in Wikidata, from Sheffield FC in 1857 to Today",
+   "quelle": "https://zenodo.org/records/24136733",
    "lizenz": "cc-by-4.0",
-   "dateien": [],
-   "grund": "keine passende CSV-Datei (bis 25 MB) gefunden"
+   "dateien": [
+    {
+     "datei": "clubs.csv",
+     "grund": "Spalten fuer Datum, Heim und Gast nicht erkannt"
+    },
+    {
+     "datei": "first_clubs.csv",
+     "grund": "Spalten fuer Datum, Heim und Gast nicht erkannt"
+    }
+   ]
   },
   {
-   "name": "SLD: Sports Leagues Dataset",
-   "quelle": "https://zenodo.org/records/3256432",
+   "name": "Wikipedia Academic Disciplines Network",
+   "quelle": "https://zenodo.org/records/7703245",
    "lizenz": "cc-by-4.0",
    "dateien": [],
    "grund": "keine passende CSV-Datei (bis 25 MB) gefunden"
@@ -32,9 +40,9 @@
  ],
  "angenommen": 0,
  "abgelehnt": 0,
- "verworfeneQuellen": 4,
+ "verworfeneQuellen": 5,
  "fehlerSumme": 0,
  "versucheGesamt": 28,
- "text": "Ich habe 4 Datenquelle(n) angesehen: 0 Merkmal(e) uebernommen, 0 geprueft und verworfen, 4 Quelle(n) ohne passende Daten.",
+ "text": "Ich habe 4 Datenquelle(n) angesehen: 0 Merkmal(e) uebernommen, 0 geprueft und verworfen, 5 Quelle(n) ohne passende Daten.",
  "quellenKreis": []
 }
