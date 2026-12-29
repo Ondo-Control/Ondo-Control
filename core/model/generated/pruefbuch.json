@@ -1096,10 +1096,76 @@
     "testsTatsaechlich": 3
    },
    "wiederholt": 0
+  },
+  {
+   "nr": 17,
+   "kennung": "verfahren|18601-324adc45|kaderwert-v1:a06a845ba660",
+   "art": "verfahren",
+   "am": "2026-12-29",
+   "n": 18601,
+   "letzte": "2026-05-24",
+   "summe": "324adc45",
+   "modellversion": "kaderwert-v1:a06a845ba660",
+   "tests": 1,
+   "alpha": 0.00016339869281045753,
+   "alphaJeTest": 0.00016339869281045753,
+   "huerde": 3.59,
+   "ergebnis": {
+    "studie": "kaderwert-bestaetigung",
+    "status": "angemeldet",
+    "plan": {
+     "frage": "Tippt Kw (Grundverfahren A plus Marktwerte: bester Kader, vorige Startelf, Gewicht des Grundverfahrens, Heimvorteil) mit kleinerem Log-Loss 1X2 als das GLEICH AUFGEBAUTE Modell ohne Marktwerte (nur Gewicht des Grundverfahrens und Heimvorteil)?",
+     "laender": [
+      "TR1",
+      "BE1",
+      "SC1",
+      "DK1",
+      "GR1",
+      "RU1",
+      "UKR1"
+     ],
+     "zyklen": [
+      "2014-07-01",
+      "2015-07-01",
+      "2016-07-01",
+      "2017-07-01",
+      "2018-07-01",
+      "2019-07-01",
+      "2020-07-01",
+      "2021-07-01",
+      "2022-07-01",
+      "2023-07-01",
+      "2024-07-01",
+      "2025-07-01"
+     ],
+     "getippt": "erste Ligen der sieben Prueflaender, je Zyklus die zwoelf Monate ab dem Stichtag, alle Spiele mit Kaderwert (mindestens 5 Ligaspiele Vorgeschichte)",
+     "gelernt": "Grundverfahren A und beide Zusatzstufen nur mit Spielen der Core-Laender VOR dem Stichtag; aus den Prueflaendern wird kein Gewicht gelernt. Deren fruehere Ergebnisse gehen nur in laufende Staerken und Form ein, wie bei jedem Tipp.",
+     "test": "einseitig, gepaart ueber alle getippten Spiele, Standardfehler nach Liga und Spieltag (lagen.vergleich); bestanden, wenn z >= Huerde und Vorsprung > 0",
+     "hauptvergleiche": 1,
+     "nebenwerte": "Kw gegen A, Werte je Land und Zyklus: nur Bericht, keine Entscheidung",
+     "folge": "bestanden: Beleg, dass Marktwerte die Tipps verbessern; nicht bestanden: Nutzen bleibt unbelegt. In keinem Fall eine eigenstaendige Uebernahme in die Tipps.",
+     "ehrlich": "(1) Vor diesem Plan hat eine Messung (merkmale.py, 28.12.2026) die Tordifferenzen aller 14 Laender fuer eine laufende Spielerstaerke und deren Lernrate gelesen; diese Spielerstaerke kommt hier nicht vor. Ein Vergleich von Verfahren wurde an den Prueflaendern nie gerechnet. (2) Die Startelf ist die des vorigen Ligaspiels, keine echte Vorhersage. (3) Den Prueflaendern fehlen Pokal, Reise, Wetter, Trainer und Nachrichten; diese Merkmale stehen dort auf 0, fuer beide Vergleichsmodelle gleich. (4) Gemessen wird gegen ein eigenes Modell, nicht gegen Buchmacher.",
+     "codestand": "a06a845ba660",
+     "dateien": [
+      "zusatz.js",
+      "kaderwert.js",
+      "lagen.js",
+      "lagen_lauf.js",
+      "poisson.js",
+      "forschung/kw_bestaetigung.js",
+      "../data/tm_kaderwert.py",
+      "../data/aufstellung_bauen.js"
+     ],
+     "huerde": 3.59,
+     "alphaJeTest": 0.00016339869281045753
+    },
+    "testsTatsaechlich": 1
+   },
+   "wiederholt": 0
   }
  ],
  "hinweis": "Anfangsstand 18.12.2026, nachgetragen aus der Git-Geschichte (jede gespeicherte Fassung der Ergebnisdateien = ein Stand mit seinen Tests; ein Lauf mit gleichem Ergebnis ist eine Wiederholung). Versuch 1 fasst alle 825 Einzeltests vom 14.11. bis 17.12. zusammen, Versuch 2 ist die Merkmalswahl vom 18.12. (192 Ideen), Versuch 3 die 28 uebrigen Tests des Tageslaufs vom 18.12. Je Versuch steht in \"aufschluesselung\", welcher Lauf wie viele Tests hatte und welche damals angenommene Entscheidung unter dem Pruefbuch gilt. Drei Positionen, weil das Budget je Versuch vergeben wird, nicht je Einzeltest: die Einzeltests teilen sich den Anteil ihres Versuchs. Gueltigkeit: siehe Feld \"gueltigkeit\" je Versuch. Nachgetragene Versuche verbrauchen Budget, werden aber nicht als gueltige Tests gezaehlt.",
- "verbraucht": 0.0470588,
+ "verbraucht": 0.0472222,
  "nichtGezaehlt": {
   "fehleranalyseDiagnose": 5193,
   "grund": "Die Fehleranalyse (luecken.json) prueft Lage-Zellen nur als Suche nach Auffaelligkeiten; aus ihr folgt keine Entscheidung ueber Tipps. Was daraus entsteht (Hypothesen), wird als eigener Test gezaehlt. Wuerde man die 5193 Diagnose-Tests in Versuch 1 mitzaehlen, laege dessen Huerde bei 4.46; alle heute geltenden Entscheidungen (kleinstes z 4,79) laegen weiter darueber.",
