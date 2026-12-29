@@ -101,10 +101,14 @@ var MUT=[
   { name:"21.12 Selbstpruefung uebersieht zu kurz festgehaltene Verluste", datei:'core/model/selbstpruefung.js', von:"if(fv && !(fv.ohne.length===fv.mit.length", zu:"if(false && fv && !(fv.ohne.length===fv.mit.length", test:'t122_bestaetigung_fest.js' },
   { name:'Zusatzstufe: Spiel ohne Wert zaehlt wieder wie eine gemessene 0', datei:'core/model/zusatz.js', von:"return da?o:null; }", zu:"return o; }", test:'t124_zusatz_kaderwert.js' },
   { name:'Zusatzstufe: Skala haengt wieder nicht an der festen Einheit', datei:'core/model/zusatz.js', von:"return v[m.name]/m.einheit; })", zu:"return v[m.name]*100/m.einheit; })", test:'t124_zusatz_kaderwert.js' },
-  { name:'Wirtschaftlichkeit: Quote von vor dem Tipp gilt wieder', datei:'core/model/wirtschaft.js', von:"return tagVon(x.abgerufenUtc)>=a.erstelltAm; })", zu:"return true; })", test:'t125_wirtschaft.js' },
-  { name:'Wirtschaftlichkeit: Quote nach dem Anstoss gilt', datei:'core/model/wirtschaft.js', von:"return Date.parse(x.abgerufenUtc)<Date.parse(q.anstossUtc); })", zu:"return true; })", test:'t125_wirtschaft.js' },
+  { name:'Wirtschaftlichkeit: Quote von vor dem Tipp gilt wieder', datei:'core/model/wirtschaft.js', von:"return Date.parse(x.abgerufenUtc)>fest; })", zu:"return tagVon(x.abgerufenUtc)>=a.erstelltAm; })", test:'t125_wirtschaft.js' },
+  { name:'Wirtschaftlichkeit: Quote nach dem Anstoss gilt', datei:'core/model/wirtschaft.js', von:"Date.parse(x.abgerufenUtc)<Date.parse(q.anstossUtc); })", zu:"true; })", test:'t125_wirtschaft.js' },
   { name:'Wirtschaftlichkeit: Wettsteuer vergessen', datei:'core/model/wirtschaft.js', von:"var netto=q[bi]*(1-o.steuer);", zu:"var netto=q[bi];", test:'t125_wirtschaft.js' },
-  { name:'Messlauf: vorhergesagte Elf nach dem Anstoss zaehlt mit', datei:'core/model/bsd_messung.js', von:"if(!(h>0)) return;", zu:"h=Math.abs(h);", test:'t126_messlauf.js' }
+  { name:'Messlauf: vorhergesagte Elf nach dem Anstoss zaehlt mit', datei:'core/model/bsd_messung.js', von:"if(!(h>0)) return;", zu:"h=Math.abs(h);", test:'t126_messlauf.js' },
+  { name:'Wirtschaftlichkeit: versiegelte Spiele zaehlen in die Entscheidung', datei:'core/model/wirtschaft.js', von:"return x.gruppe==='entscheidung'; })", zu:"return true; })", test:'t125_wirtschaft.js' },
+  { name:'Wirtschaftlichkeit: Blick wird jeden Tag neu gerechnet', datei:'core/model/wirtschaft.js', von:"for(var j=e.blicke.length+1;", zu:"e.blicke=[]; for(var j=1;", test:'t125_wirtschaft.js' },
+  { name:'Kw wechselt ohne Ondos Freigabe in die Tipps', datei:'core/model/herausforderer.js', von:"return !q || !!(q.freigabe &&", zu:"return true || !!(q.freigabe &&", test:'t127_tresor.js' },
+  { name:'Tresor prueft Unversehrtheit nicht und schreibt halb', datei:'core/data/tresor.js', von:"var o=l.map(function(f){ var n=path.basename(f).slice(0,-ENDE.length); return [n, oeffnen(fs.readFileSync(f),k,n)]; });", zu:"var o=l.map(function(f){ var n=path.basename(f).slice(0,-ENDE.length); try{ return [n, oeffnen(fs.readFileSync(f),k,n)]; }catch(e){ return [n, Buffer.from('')]; } });", test:'t127_tresor.js' }
 ];
 var gesichert={};
 function zurueck(){ Object.keys(gesichert).forEach(function(f){ fs.writeFileSync(f, gesichert[f]); }); gesichert={}; }

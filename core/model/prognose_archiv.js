@@ -5,14 +5,15 @@
    2. Spaeter, wenn das Ergebnis im Spielbestand steht, wird der Eintrag bewertet. Bewertete Eintraege
       aendern sich nie mehr. Nur vorab abgelegte Tipps zaehlen in die laufende Log-Loss.
    Es ist die Messung des Produkts selbst, ohne Quote. Ein Vergleich mit der Quote folgt erst, wenn geprueft
-   archivierte Quoten vorliegen. Reine Funktionen im Rechenteil, kein Netz, keine Uhr (--ab kommt vom Aufrufer).
+   archivierte Quoten vorliegen. Reine Funktionen im Rechenteil, kein Netz, keine Uhr (Uhrzeit nur im Aufruf unten).
    =================================================================================== */
 var fs=require('fs'), path=require('path');
 function ergebnisIndex(r){ return r.th>r.tg?0:(r.th===r.tg?1:2); }
 function schluessel(e){ return e.liga+'|'+e.datum+'|'+e.schluessel.heim+'|'+e.schluessel.gast; }
 
-/* archiv: { eintraege:{ key:{...} } }; prog: Datei prognose.json; stand: Datenstand-Text */
-function aufnehmen(archiv, prog, stand){
+/* archiv: { eintraege:{ key:{...} } }; prog: Datei prognose.json; stand: Datenstand-Text; jetztUtc: Uhrzeit des Ablegens (ISO, UTC) - ab dann stand der
+   Tipp nachweislich fest (29.12.2026, fuer den Vergleich mit Quoten vom selben Tag). Alte Eintraege bekommen nachtraeglich KEINE Uhrzeit. */
+function aufnehmen(archiv, prog, stand, jetztUtc){
   var neu=0;
   prog.spiele.forEach(function(s){
     if(!s.prognose || !s.schluessel) return;
@@ -21,14 +22,14 @@ function aufnehmen(archiv, prog, stand){
     if(alt){   /* nie ueberschreiben; zusaetzlich der LETZTE Stand vor dem Spiel (Ondo F2/F3, 20.12.2026): Tipp und Alternativen vom selben Tag, strikt vor dem Spieltag.
                   Grund: Aufstellungen und Ausfaelle gibt es erst wenige Tage vor dem Spiel. Der erste Eintrag bleibt unveraendert. */
       if(!alt.ergebnis && prog.ab>((alt.letzter&&alt.letzter.erstelltAm)||alt.erstelltAm)){
-        alt.letzter={ erstelltAm:prog.ab, p:[s.prognose.heimsieg,s.prognose.remis,s.prognose.auswaertssieg], tipp:s.tipp };
+        alt.letzter={ erstelltAm:prog.ab, erstelltUtc:jetztUtc, p:[s.prognose.heimsieg,s.prognose.remis,s.prognose.auswaertssieg], tipp:s.tipp };
         if(s.alternativen) alt.letzter.alternativen=s.alternativen;
         if(s.bsdVorab && s.x) alt.letzter.bsd={ dq_bsd_stamm:s.x.dq_bsd_stamm, dq_bsd_fehlt:s.x.dq_bsd_fehlt };
         if(s.kwVorab && s.x) alt.letzter.kw={ kw_best:s.x.kw_best, kw_elf:s.x.kw_elf };
       }
       return;
     }
-    archiv.eintraege[k]={ liga:s.liga, datum:s.datum, heim:s.heim, gast:s.gast, erstelltAm:prog.ab, modellStand:stand, lagenStand:(s.modell&&s.modell.lagenStand)||null,
+    archiv.eintraege[k]={ liga:s.liga, datum:s.datum, heim:s.heim, gast:s.gast, erstelltAm:prog.ab, erstelltUtc:jetztUtc, modellStand:stand, lagenStand:(s.modell&&s.modell.lagenStand)||null,
       p:[s.prognose.heimsieg,s.prognose.remis,s.prognose.auswaertssieg], tipp:s.tipp };
     var ee=archiv.eintraege[k]; if(s.x) ee.x=s.x; if(s.erwarteteTore) ee.erwTore=s.erwarteteTore; if(s.schwaechen) ee.schwaechen=s.schwaechen; if(s.ohneLehren) ee.pOhneLehren=[s.ohneLehren.heimsieg,s.ohneLehren.remis,s.ohneLehren.auswaertssieg]; if(s.pruefung) ee.vertrauen=s.pruefung.vertrauen; if(s.alternativen) ee.alternativen=s.alternativen; if(s.ohneUebernahme) ee.pOhneUebernahme=[s.ohneUebernahme.heimsieg,s.ohneUebernahme.remis,s.ohneUebernahme.auswaertssieg]; if(s.bsdVorab) ee.bsdVorab=true; if(s.kwVorab) ee.kwVorab=true;   /* Herausforderer (herausforderer.js): gleich alt wie der Tipp, vorab abgelegt */   /* vorwaerts messen: Tipp mit und ohne bestaetigte Lehren */   /* Zahlen der Lage, erwartete Tore, Hinweise auf bestaetigte Schwaechen */ neu++;
   });
@@ -69,7 +70,7 @@ if(require.main===module){
   var prog=lies(path.join(hier,'generated','prognose.json')), mod=lies(path.join(hier,'generated','modell.json'));
   var bestand=L.bestandLaden(path.join(hier,'..','data','generated'), lies(path.join(hier,'..','data','aliases.json')));
   var zeilen=[]; Object.keys(bestand.jeLand).forEach(function(l){ bestand.jeLand[l].forEach(function(r){ zeilen.push(r); }); });
-  var a=aufnehmen(archiv, prog, mod.stand), b=bewerten(archiv, zeilen);
+  var a=aufnehmen(archiv, prog, mod.stand, new Date().toISOString()), b=bewerten(archiv, zeilen);
   archiv.zusammenfassung=zusammenfassung(archiv);
   fs.writeFileSync(af, JSON.stringify(archiv,null,1)+'\n');
   console.log('Archiv: neu '+a+', neu bewertet '+b+', gesamt '+archiv.zusammenfassung.abgelegt+', bewertet '+archiv.zusammenfassung.bewertet+', Log-Loss '+archiv.zusammenfassung.logLoss);

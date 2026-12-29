@@ -1,5 +1,5 @@
 /* ===================================================================================
-   ONDO CORE - Merkmale aus den Bzzoiro-Aufstellungen (Rohdaten nur im privaten Zwischenspeicher, siehe
+   ONDO CORE - Merkmale aus den Bzzoiro-Aufstellungen (Rohdaten nur im verschluesselten Zwischenspeicher, siehe
    core/data/bsd_sammeln.js) und Pruefung mit derselben Huerde wie jedes andere Merkmal.
 
    Stammspieler einer Mannschaft = hat in mindestens 6 ihrer letzten 10 Spiele VOR diesem Spiel in der Startelf

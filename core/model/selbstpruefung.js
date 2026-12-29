@@ -117,6 +117,7 @@ function pruefen(d){
     var hf=d.herausforderer;
     /* Auftrag 2.1: aktives Verfahren, letzter Wechsel, Vorgeschichte und Prognose stimmen ueberein */
     if(hf){ var akt=(hf.uebernommen&&hf.uebernommen.id)||'core', lw=(hf.verlauf||[]).slice(-1)[0];
+      p('uebernahme', 'Kein freigabepflichtiges Verfahren ohne Ondos Freigabe in den Tipps', require('./herausforderer.js').darfUebernehmen(akt), 'aktiv: '+akt);
       if(lw) p('statistik', 'Herausforderer: letzter Wechsel ('+lw.von+' -> '+lw.zu+') und aktives Verfahren ('+akt+') stimmen ueberein', lw.zu===akt && (lw.aktiv===undefined || lw.aktiv===akt), lw.am);
       var kette=[], u0=hf.uebernommen, okK=true; while(u0){ kette.push(u0.id); var vs=u0.vorherStand||null; if((u0.vorher||'core')!==(vs?vs.id:'core')) okK=false; u0=vs; if(kette.length>50) break; }
       if(hf.uebernommen) p('statistik', 'Herausforderer: Vorgeschichte vollstaendig (Ruecknahmen landen beim gemeldeten Verfahren)', okK, kette.concat(['core']).join(' <- '));

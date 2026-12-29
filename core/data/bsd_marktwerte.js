@@ -1,7 +1,7 @@
 /* ===================================================================================
    ONDO CORE - Marktwerte der Spieler von Bzzoiro sammeln, hoechstens einmal je Woche und Mannschaft (28.12.2026).
    Lizenz wie bsd_sammeln.js (Data licence 4.0): Speichern fuer eigene Zwecke und KI-Training erlaubt, Rohdaten nicht weitergeben. Darum liegen die
-   Werte NUR im privaten Zwischenspeicher des Laufs: marktwerte.json (letzter Stand je Mannschaft) und marktwerte_JJJJ-MM.json (jeder Wochenstand
+   Werte nur verschluesselt im Zwischenspeicher des Laufs (tresor.js), nie im Klartext und nie im Repo: marktwerte.json (letzter Stand je Mannschaft) und marktwerte_JJJJ-MM.json (jeder Wochenstand
    mit Abrufzeit, damit spaeter zeitpunkt-treu gelernt werden kann). Ins Repo kommt nur generated/bsd_marktwerte_stand.json mit Zaehlwerten.
    Schnittstelle: /api/v2/players/?team_id=..&limit=200 (Feld market_value_eur). Ohne Marktwert wird der Spieler als null gemerkt, nie als 0.
    Aufruf: node core/data/bsd_marktwerte.js --cache <ordner> [--budget 400] [--minuten 5]   (Schluessel: Umgebung BSD_API_KEY)
@@ -54,6 +54,6 @@ if(require.main===module){
   var hol=async function(p){ await new Promise(function(ok){ setTimeout(ok,150); }); var r=await fetch('https://sports.bzzoiro.com'+p,{ headers:{ Authorization:'Token '+key, Accept:'application/json' } }), j=null; try{ j=await r.json(); }catch(e){} return { status:r.status, json:j }; };
   lauf({ hol:hol, speicher:sp, teams:mannschaften(sp.lesen('zustand.json').ids, ks), jetzt:new Date().toISOString(), budget:Number(arg('--budget',400)), zeitGrenzeMs:Number(arg('--minuten',5))*60000 }).then(function(b){
     b.text='Marktwerte (Bzzoiro): '+b.teams+' Mannschaften mit kommenden Spielen, '+b.frisch+' noch frisch, '+b.geholt+' neu geholt ('+b.mitWert+' von '+b.spieler+' Spielern mit Wert), '+b.anfragen+' Anfragen.'+(b.abbruch?' '+b.abbruch+'.':'');
-    fs.writeFileSync(path.join(G,'bsd_marktwerte_stand.json'), JSON.stringify({ schema:1, quelle:'Bzzoiro Sports Data (Data licence 4.0)', hinweis:'Nur Zaehlwerte. Die Marktwerte liegen ausschliesslich im privaten Zwischenspeicher.', lauf:b },null,1)+'\n'); console.log(b.text);
+    fs.writeFileSync(path.join(G,'bsd_marktwerte_stand.json'), JSON.stringify({ schema:1, quelle:'Bzzoiro Sports Data (Data licence 4.0)', hinweis:'Nur Zaehlwerte. Die Marktwerte liegen ausschliesslich im verschluesselten Zwischenspeicher.', lauf:b },null,1)+'\n'); console.log(b.text);
   }).catch(function(e){ console.error('bsd_marktwerte: '+e.message); process.exit(0); });
 }

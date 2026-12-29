@@ -2,7 +2,7 @@
    ONDO CORE - Bzzoiro Sports Data (BSD) sammeln: Aufstellungen und Ausfaelle je Spiel.
    Lizenz (Data licence 4.0, gueltig ab 1.10.2026, Wortlaut am 13.12.2026 gelesen: Abschnitt 2 Speichern, Forschung, Modellbau, KI-Training erlaubt; Abschnitt 3 eigene Ergebnisse frei, solange die Rohdaten daraus nicht rekonstruierbar sind; Abschnitt 4 Rohdaten nicht weitergeben, Anfragegrenzen nicht umgehen): Speichern fuer
    den eigenen Gebrauch, Forschung und Training von KI-Modellen erlaubt; verboten ist, die Rohdaten weiterzugeben.
-   Darum: Rohdaten NUR im privaten Zwischenspeicher des Laufs (actions/cache, Ordner --cache), NIE im Repo.
+   Darum: Rohdaten NUR im verschluesselten Zwischenspeicher des Laufs (actions/cache, Ordner --cache), NIE im Repo.
    Ins Repo kommt nur generated/bsd_stand.json mit Zaehlwerten.
 
    Ablauf je Lauf (Budget an Anfragen, faengt beim letzten Stand wieder an):
@@ -165,7 +165,7 @@ if(require.main===module){
     return { status:r.status, json:j, rest:r.headers.get('ratelimit-remaining')||r.headers.get('x-ratelimit-remaining') }; };
   lauf({ hol:hol, speicher:speicher, bestand:bestand, kommend:kommend, heute:new Date().toISOString().slice(0,10), budget:budget, zeitGrenzeMs:minuten>0?minuten*60000:Infinity }).then(function(b){
     var bestandZahl=zaehlen(speicher, fs.readdirSync(cache));
-    var aus={ schema:1, quelle:'Bzzoiro Sports Data (Data licence 4.0: Speichern und KI-Training erlaubt, Rohdaten nicht weitergeben)', hinweis:'Nur Zaehlwerte. Rohdaten liegen ausschliesslich im privaten Zwischenspeicher des Laufs.', lauf:b, bestand:bestandZahl,
+    var aus={ schema:1, quelle:'Bzzoiro Sports Data (Data licence 4.0: Speichern und KI-Training erlaubt, Rohdaten nicht weitergeben)', hinweis:'Nur Zaehlwerte. Rohdaten liegen ausschliesslich im verschluesselten Zwischenspeicher des Laufs.', lauf:b, bestand:bestandZahl,
       text:'Bzzoiro: '+bestandZahl.spiele+' unserer Spiele mit Aufstellung gesammelt ('+bestandZahl.bestaetigt+' bestaetigt, '+bestandZahl.mitAusfaellen+' mit Ausfaellen). Dieser Lauf: '+b.anfragen+' Anfragen, '+b.zugeordnet+' Spiele zugeordnet, Stand rueckwaerts bis '+(b.fertigBis||'-')+'. '+(b.abbruch||'') };
     fs.writeFileSync(ziel, JSON.stringify(aus,null,1)+'\n'); console.log(aus.text);
   }).catch(function(e){ console.error('bsd_sammeln: '+e.message); process.exit(0); });

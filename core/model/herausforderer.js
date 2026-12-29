@@ -154,7 +154,10 @@ function nachbauen(id, stand, buch, bis){
 }
 function kurz(t){ var h=2166136261; for(var i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return ('0000000'+h.toString(16)).slice(-8); }
 function aktivId(stand){ return (stand.uebernommen&&stand.uebernommen.id)||'core'; }
-function vergleichen(archiv, vers, idx, buch, stand, heute){
+/* Ondo 29.12.2026: Verfahren aus uebernahme_freigabe.json (Kw) wechseln nie von selbst in die Tipps, auch nicht nach einem bestaetigten Blick. */
+var FREIGABEN=require('./uebernahme_freigabe.json');
+function darfUebernehmen(id, fg){ var q=((fg||FREIGABEN).nurNachFreigabe||{})[id]; return !q || !!(q.freigabe && /^\d{4}-\d{2}-\d{2}$/.test(q.freigabe.am||'') && q.freigabe.wortlaut); }
+function vergleichen(archiv, vers, idx, buch, stand, heute, fg){
   stand=JSON.parse(JSON.stringify(stand||{ schema:2, uebernommen:null, gruppen:[] })); stand.verlauf=stand.verlauf||[];
   var basis=(stand.uebernommen&&stand.uebernommen.id)||'core', seit=stand.basisSeit!==undefined?stand.basisSeit:((stand.uebernommen&&stand.uebernommen.am)||''), ids=idsFuer(basis);
   /* Andere Liste von Verfahren (28.12.2026): Der alte Vergleich wird geschlossen und bleibt mit allen Angaben stehen. Hatte er schon einen Blick, zaehlen
@@ -207,13 +210,14 @@ function vergleichen(archiv, vers, idx, buch, stand, heute){
     }
   });
   g.blicke=bl.slice();
-  var best=bl.filter(function(b){ return b.entscheidung==='bestaetigt'; }).sort(function(a,b){ return b.vorsprung-a.vorsprung; })[0];
+  var gut=bl.filter(function(b){ return b.entscheidung==='bestaetigt'; }).sort(function(a,b){ return b.vorsprung-a.vorsprung; }), best=gut.filter(function(b){ return darfUebernehmen(b.id, fg); })[0], wartet=gut.filter(function(b){ return !darfUebernehmen(b.id, fg); });
+  delete stand.wartetAufFreigabe; if(wartet.length) stand.wartetAufFreigabe=wartet.map(function(b){ return { id:b.id, versuch:v.nr, blick:b.blick, z:b.z, vorsprung:b.vorsprung, spiele:b.spiele }; });
   if(best){   /* Wechsel - auch nach frueheren Wechseln; danach neue Gruppe mit neuem Versuch ab heute */
     var alter=stand.uebernommen;
     stand.uebernommen=best.id==='core'?null:{ id:best.id, name:nameVon(best.id), am:heute, versuch:v.nr, z:best.z, vorsprung:best.vorsprung, spiele:best.spiele, vorher:basis, vorherStand:alter||null };
     stand.basisSeit=heute;
     stand.verlauf.push({ am:heute, von:basis, zu:best.id, aktiv:aktivId(stand), versuch:v.nr, z:best.z, vorsprung:best.vorsprung, spiele:best.spiele, grund:'bestaetigt im Pruefbuch-Versuch '+v.nr+' (Blick '+best.blick+', '+best.spiele+' Spiele seit '+(seit||'Beginn')+', z '+best.z+')' });
-  } else if(ids.every(function(id){ var f=bl.filter(function(b){ return b.id===id; }); return f.length && f[f.length-1].entscheidung!=='laufend'; })){
+  } else if(!wartet.length && ids.every(function(id){ var f=bl.filter(function(b){ return b.id===id; }); return f.length && f[f.length-1].entscheidung!=='laufend'; })){
     /* Auftrag 21.12.2026: alle Verfahren dieser Gruppe abgelehnt -> der Vergleich hoert nicht auf. Die Verfahren lernen taeglich weiter; ab heute
        beginnt eine neue Runde mit eigenem Pruefbuch-Versuch (Regel unveraendert: Alpha des Versuchs aus dem Pruefbuch, Blicke je 500 Spiele) und
        NUR mit Spielen nach heute. Die Basis bleibt; eine laufende Wirkungskontrolle geht in der neuen Gruppe mit neuen Spielen weiter. */
@@ -227,10 +231,11 @@ function text(st){
   var g=(st.gruppen||[]).filter(function(x){ return x.basis===((st.uebernommen&&st.uebernommen.id)||'core') && (x.seit||'')===(st.basisSeit||'') && !x.ersetzt; })[0], t='Herausforderer ('+VERFAHREN.map(function(v){ return v.id; }).join(', ')+') werden taeglich mitgetippt und archiviert. ';
   var w=(st.verlauf||[]).slice(-1)[0]; if(w) t+='Letzter Wechsel am '+w.am+': '+w.von+' -> '+w.zu+' ('+w.grund+'). ';
   if(st.uebernommen) t+='Uebernommen: '+st.uebernommen.id+' ('+st.uebernommen.name+'), bestaetigt am '+st.uebernommen.am+' mit z '+st.uebernommen.z+'. ';
+  if(st.wartetAufFreigabe) t+='Bestaetigt, aber noch nicht in den Tipps: '+st.wartetAufFreigabe.map(function(w){ return w.id; }).join(', ')+'. Dafuer brauche ich Ondos Freigabe. ';
   if(g && g.grund) t+=g.grund+'.'; else if(g){ var je={}; (g.blicke||[]).forEach(function(b){ je[b.id]=b; }); t+=Object.keys(je).map(function(id){ var b=je[id]; return id+': Blick '+b.blick+', '+b.spiele+' Spiele, z '+b.z+' (Grenze '+b.grenze+'), '+b.entscheidung; }).join('; ')+'.'; }
   return t;
 }
-module.exports={ packen:packen, wissenNurImCore:wissenNurImCore, kontrollGruppen:kontrollGruppen, wissen:wissen, aktivId:aktivId, idsFuer:idsFuer, VERFAHREN:VERFAHREN, BSD:BSD, MODELL:MODELL, bekannteGruppen:bekannteGruppen, lernbestand:lernbestand, werteVon:werteVon, SPEC_BSD:SPEC_BSD, trainieren:trainieren, vorhersagen:vorhersagen, anhaengen:anhaengen, strom:strom, vergleichen:vergleichen, text:text };
+module.exports={ packen:packen, wissenNurImCore:wissenNurImCore, kontrollGruppen:kontrollGruppen, wissen:wissen, aktivId:aktivId, darfUebernehmen:darfUebernehmen, idsFuer:idsFuer, VERFAHREN:VERFAHREN, BSD:BSD, MODELL:MODELL, bekannteGruppen:bekannteGruppen, lernbestand:lernbestand, werteVon:werteVon, SPEC_BSD:SPEC_BSD, trainieren:trainieren, vorhersagen:vorhersagen, anhaengen:anhaengen, strom:strom, vergleichen:vergleichen, text:text };
 
 if(require.main===module){
   var hier=__dirname, lies=function(p){ return JSON.parse(fs.readFileSync(p,'utf8')); }, opt=function(n){ var f=path.join(hier,'generated',n); return fs.existsSync(f)?lies(f):null; };
@@ -240,7 +245,7 @@ if(require.main===module){
   var L=require('./lauf.js'), FM=require('./fachmodul.js').aktiv(), par=lies(path.join(hier,'generated','modell.json')).parameter;
   var af=path.join(hier,'..','data','generated','aufstellung.json'), bestand=L.bestandLaden(path.join(hier,'..','data','generated'), lies(path.join(hier,'..','data','aliases.json')));
   var zeilen=FM.faelleBauen(bestand, par, fs.existsSync(af)?lies(af):null), heute=bestand.heute;
-  /* freigegebene Spiele: Bzzoiro-Werte aus dem Archiv (x), historische aus dem privaten Zwischenspeicher */
+  /* freigegebene Spiele: Bzzoiro-Werte aus dem Archiv (x), historische aus dem verschluesselten Zwischenspeicher */
   var werte={}, kwWerte={}, cache=arg('--bsd-cache'), bsdKommend={}, kwKommend={}, BM=require('./bsd_merkmale.js');
   Object.keys(archiv.eintraege).forEach(function(k){ var a=archiv.eintraege[k], Lb=LF.letzterVorab(k, a), w=(Lb&&Lb.bsd)||(a.bsdVorab&&a.x)||null; wk=(Lb&&Lb.kw)||(a.kwVorab&&a.x)||null, sk=schluessel(LF.archivZeile(k, a)); var nur=function(q, namen){ var o={}, da=false; namen.forEach(function(n){ if(q && ZU.zahl(q[n])){ o[n]=q[n]; da=true; } }); return da?o:null; }; w=nur(w, BSD); wk=nur(wk, KW.NAMEN); if(w) werte[sk]=w; if(wk) kwWerte[sk]=wk; });   /* letzter Stand vor dem Spiel; fehlend bleibt fehlend */
   if(cache && fs.existsSync(cache)){ var sp=[]; fs.readdirSync(cache).filter(function(f){ return /^spiele_\d{4}-\d{2}\.json$/.test(f); }).forEach(function(f){ var M=lies(path.join(cache,f))||{}; Object.keys(M).forEach(function(k){ sp.push(M[k]); }); });
@@ -253,7 +258,7 @@ if(require.main===module){
   var n=prog?anhaengen(prog, m, st, bsdKommend, kwKommend):0;
   if(prog) fs.writeFileSync(path.join(hier,'generated','prognose.json'), JSON.stringify(prog,null,1)+'\n');
   st.modelle=packen(m); st.lernen=m.info; st.lernen.freigegebeneSpiele=lern.filter(function(z){ return z.r.datum>=vers.stichtag; }).length; st.lernen.bsdKommend=Object.keys(bsdKommend).length; st.lernen.kwKommend=Object.keys(kwKommend).length; st.getippt=n; st.text=text(st);
-  st.verfahren=VERFAHREN; st.hinweis='Alternative Verfahren werden mit demselben freien Bestand wie die Produktion trainiert, vorab archiviert und an freigegebenen Spielen gruppensequenziell gegen den Core verglichen (Pruefbuch, keine e-Werte). Ein bestaetigtes Verfahren wird uebernommen.';
+  st.verfahren=VERFAHREN; st.hinweis='Alternative Verfahren werden mit demselben freien Bestand wie die Produktion trainiert, vorab archiviert und an freigegebenen Spielen gruppensequenziell gegen den Core verglichen (Pruefbuch, keine e-Werte). Ein bestaetigtes Verfahren wird uebernommen; Verfahren aus uebernahme_freigabe.json (Kw) erst nach Ondos Freigabe.';
   fs.writeFileSync(path.join(hier,'generated','herausforderer.json'), JSON.stringify(st,null,1)+'\n'); PB.speichern(buch);
   console.log(st.text+' Gelernt mit '+m.info.lernspiele+' Spielen (davon freigegeben '+st.lernen.freigegebeneSpiele+'), Bzzoiro-Werte '+m.info.bsdMitWert+', Kaderwerte '+m.info.kwMitWert+', getippt '+n+' Spiele ('+Math.round((Date.now()-t0)/1000)+' s).');
 }

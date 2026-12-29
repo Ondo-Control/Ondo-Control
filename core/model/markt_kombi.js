@@ -66,7 +66,7 @@ function messen(paare, regel){
     hinweis:'vorsprung positiv = der zweitgenannte (Kombination) ist besser; Standardfehler nach Spieltag' };
 }
 
-/* Laufende Messung im taeglichen Lauf: privates Quoten-Archiv (wert_messung.js) mit den VORAB abgelegten Core-Tipps
+/* Laufende Messung im taeglichen Lauf: Quoten-Archiv (wert_messung.js) mit den VORAB abgelegten Core-Tipps
    (prognose_archiv.json). Nur Spiele mit Ergebnis; Quote = letzter Pinnacle-Abruf vor Anstoss. Nur Summenzahlen. */
 function laufendMessen(wertArchiv, progArchiv, ergebnisVon, regel){
   var idx=progArchiv&&progArchiv.eintraege||{}, paare=[];
@@ -91,7 +91,7 @@ function laufendMessen(wertArchiv, progArchiv, ergebnisVon, regel){
   var kv=kp.length?LA.vergleich(kp, kp.map(function(x){ return ll(x.pin,x.y); }), kp.map(function(x){ return ll(x.kon,x.y); })):null;
   Object.keys(wert).forEach(function(g){ Object.keys(wert[g]).forEach(function(sw){ var o=wert[g][sw]; o.gewinnJeEinsatz=o.wetten?Math.round(o.gewinn/o.wetten*10000)/10000:null; o.aussage=o.wetten>=300?'belastbar genug zu pruefen':'noch keine Aussage'; delete o.gewinn; }); });
   var konsens={ spiele:kp.length, vorsprungGegenPinnacle:kv?Math.round(kv.differenz*10000)/10000:null, standardfehler:kv?Math.round(kv.standardfehler*10000)/10000:null, z:kv&&kv.standardfehler>0?Math.round(kv.differenz/kv.standardfehler*100)/100:null, hinweis:'positiv = Durchschnitt aller Buchmacher ist genauer als Pinnacle' };
-  return { konsens:konsens, wertBesteQuote:wert, quelle:'eigenes privates Quoten-Archiv (Odds API, Pinnacle letzter Abruf vor Anstoss) und vorab abgelegte Core-Tipps', spiele:m.spiele,
+  return { konsens:konsens, wertBesteQuote:wert, quelle:'eigenes Quoten-Archiv (Odds API, Pinnacle letzter Abruf vor Anstoss) und vorab abgelegte Core-Tipps', spiele:m.spiele,
     logLoss:{ coreAllein:m.logLoss.coreAllein, pinnacle:m.logLoss.pinnacleEroeffnung, kombi:m.logLoss.kombiMitEroeffnung }, kombiGegenCore:m.kombiGegenCore, kombiGegenPinnacle:m.kombiGegenPinnacleEroeffnung,
     hinweis:'Prospektiv: Tipps und Regel standen vor dem Spiel fest. Aussage erst mit vielen Spielen.' };
 }
@@ -120,7 +120,7 @@ if(require.main===module && process.argv.indexOf('--kommend')>=0){
   if(gl && gl.gilt) regel0=Object.assign({}, regel0, require('./gewicht_lernen.js').regel(gl));   /* gelerntes Gewicht, nur wenn es vorwaerts nicht schlechter war */
   var k=kommend(lies0(path.join(hier0,'generated','prognose.json')), rp&&fs.existsSync(rp)?lies0(rp):null, regel0);
   if(ziel0) fs.writeFileSync(ziel0, JSON.stringify(k,null,1));
-  b0.kommend={ spieleGesamt:k.gesamt, mitPinnacle:k.mitQuote, hinweis:'Die Kombi-Tipps je Spiel liegen nur im privaten Actions-Artefakt markt-prognose (AGB der Odds API); hier nur die Anzahl.' };
+  b0.kommend={ spieleGesamt:k.gesamt, mitPinnacle:k.mitQuote, hinweis:'Die Kombi-Tipps je Spiel liegen nur im verschluesselten Actions-Artefakt (AGB der Odds API); hier nur die Anzahl.' };
   fs.writeFileSync(bf, JSON.stringify(b0,null,1)+'\n');
   console.log('Kombi-Tipps: '+k.gesamt+' Spiele, davon '+k.mitQuote+' mit Pinnacle');
 }

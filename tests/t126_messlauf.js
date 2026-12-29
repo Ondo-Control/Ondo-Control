@@ -21,8 +21,17 @@ u.pruef('zaehlt Durchschnitts- und Schlussquote nur vollstaendig (Heim, Remis, G
 u.pruef('Ausgabe enthaelt keine Quote und keine Spielnummer (Rohdaten bleiben privat)', JSON.stringify(a).indexOf('2.123')<0 && !/"?10[0-9]{2}"?/.test(JSON.stringify(a.je)));
 u.pruef('Anfragegrenze 429 beendet sauber', /429/.test((await B.abdeckung(async function(){ return { status:429 }; },sp,5)).abbruch));
 u.block('Marktwerte und Ablaufplan');
-var teams=[]; for(i=0;i<10;i++){ var k={}; for(var j=0;j<14;j++) k[i*100+j]=j<12?(i+1)*1e6:null; teams.push({ key:'t'+i, kader:k }); } var elo={}; teams.forEach(function(t,n){ elo[t.key]=n; });
-var m=B.marktwerte(teams,elo); u.pruef('Anteil mit Marktwert 12 von 14, Rangfolge passt genau', m.anteil===0.857 && m.rangkorrelationMitCoreStaerke===1 && m.mitElfWertenOderMehr===10);
+var KU=require('../core/data/tm_vergleich_bauen.js'), tm={ stand:'2026-06-08', mannschaften:{} }, teams=[];
+for(i=0;i<10;i++){ var sl=[], T={}; for(var j=0;j<14;j++){ var na='Spieler'+i+' Näme'+j, w=(i+1)*1e6*(1+j/10); sl.push({ id:i*100+j, name:na, wert:j<12?w*2:null }); if(j<13) T[KU.kurz('Name'+j+' Spieler'+i)]=w; } teams.push({ key:'t'+i, spieler:sl }); tm.mannschaften['de|t'+i]=T; }
+teams.push({ key:'unbekannt', spieler:[{ id:9999, name:'Xaver', wert:7 }] });
+var gef=[], gesch=async function(id){ gef.push(id); var T=(Math.floor(id/100)+1)*1e6*(1+(id%100)/10); return id%100===0?[{ date:'2026-07-01', value_eur:5 }]:[{ date:'2026-01-01', value_eur:1 },{ date:'2026-06-01', value_eur:T },{ date:'2026-09-01', value_eur:T*2 }]; };
+var m=await B.marktwerte(teams,tm,gesch,500), ga=m.spielerAmGleichenTag;
+u.pruef('derselbe Spieler am selben Tag: Wert vom 1.6. zaehlt, spaetere und fruehere nicht; Verhaeltnis 1, Korrelation 1', ga.verglichen===120 && ga.ohneWertZumStand===10 && ga.verhaeltnisMedian===1 && ga.korrelationLog===1 && ga.hoechstens25ProzentAuseinander===1);
+u.pruef('je Mannschaft elf teuerste, heute doppelt so hoch: Verhaeltnis 2, Rangfolge gleich; unbekannte Mannschaft nur gezaehlt', m.mannschaftElfTeuerste.verglichen===10 && m.mannschaftElfTeuerste.verhaeltnisMedian>1.8 && m.mannschaftElfTeuerste.rangkorrelation===1 && m.ohneEindeutigeVergleichsmannschaft===1);
+var misch=teams.map(function(t,n){ return { key:teams[(n*3)%10].key, spieler:t.spieler }; }).slice(0,10), mm=await B.marktwerte(misch,tm,gesch,500); u.pruef('Gegenprobe: vertauschte Mannschaften -> Rangfolge stimmt nicht mehr, Spieler werden nicht verwechselt', mm.mannschaftElfTeuerste.rangkorrelation<0.9 && mm.gleicherSpielerGefunden<m.gleicherSpielerGefunden);
+u.pruef('Namen: Akzente und Reihenfolge egal, anderer Name nicht', KU.kurz('Milan Škriniar')===KU.kurz('Skriniar, Milan') && KU.kurz('Milan Skriniar')!==KU.kurz('Milan Skrinjar'));
+gef=[]; await B.marktwerte(teams,tm,gesch,20); u.pruef('Obergrenze der Anfragen wird eingehalten; Ausgabe ohne Namen und einzelne Werte', gef.length===20 && !/Spieler\d|Name\d|1000000/.test(JSON.stringify(m)));
+u.pruef('Tipp-Wahrscheinlichkeiten kommen im Marktwertvergleich nicht mehr vor', !/lnH|prognose\.json/.test(fs.readFileSync(__dirname+'/../core/model/bsd_messung.js','utf8')));
 var y=fs.readFileSync(__dirname+'/../.github/workflows/core-messung.yml','utf8');
 u.pruef('Messlauf: nur von Hand, nur Leserecht, speichert keinen Zwischenspeicher und macht keinen Commit', /workflow_dispatch/.test(y) && /contents: read/.test(y) && !/cache\/save|git commit|git push|schedule|contents: write/.test(y));
 process.exit(u.bilanz());

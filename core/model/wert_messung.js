@@ -2,7 +2,7 @@
    ONDO CORE - Messung "Tipico gegen Pinnacle" (kostenlos). Frage: Gibt es dauerhaft Quoten bei einem weicheren Buchmacher (tipico_de),
    die ueber dem fairen Wert der Pinnacle-Quote liegen? Pinnacle gilt als beste oeffentliche Schaetzung (Profigeld fliesst ein).
    Der Core braucht dafuer KEINE eigene bessere Vorhersage.
-   Daten: Rohquoten aus quoten_holen.js (nur im Lauf, Artefakt). Das PRIVATE Archiv (mit Quoten) liegt nur als Actions-Artefakt (AGB der Odds API:
+   Daten: Rohquoten aus quoten_holen.js (nur im Lauf, Artefakt). Das Archiv (mit Quoten) liegt nur verschluesselt (tresor.js) als Actions-Artefakt (AGB der Odds API:
    keine Weitergabe als Datei); ins Repo kommen nur Summenzahlen (wert_bericht.json), keine einzelne Quote.
    Wertmass = fairerPinnacleAnteil x Tipico-Quote (faire Anteile durch proportionale Margenbereinigung). Wert > 1 heisst: Tipico zahlt mehr als fair.
    Auswertung nur an abgeschlossenen Spielen: Gewinn bei Einsatz 1 auf das Ergebnis mit dem hoechsten Wert, wenn der Wert >= Schwelle ist
@@ -11,7 +11,7 @@
    =================================================================================== */
 var fs=require('fs'), path=require('path');
 var ident=require('../data/identity.js'), Q=require('./quoten.js');
-var SCHWELLEN=[1.00,1.03,1.05], MIN_WETTEN=300, MAX_ABRUFE=8;
+var SCHWELLEN=[1.00,1.03,1.05], MIN_WETTEN=300, MAX_ABRUFE=60;   /* 29.12.2026: vorher 8. Sonst faellt spaeter genau die Quote weg, mit der die Wirtschaftlichkeitsmessung entschieden hat. */
 function r4(x){ return Math.round(x*10000)/10000; }
 
 function dreiWege(ev, bmKey){
