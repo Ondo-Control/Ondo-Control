@@ -5,7 +5,7 @@
    Stammspieler einer Mannschaft = hat in mindestens 6 ihrer letzten 10 Spiele VOR diesem Spiel in der Startelf
    gestanden (nur bestaetigte Aufstellungen zaehlen als Geschichte; mindestens 5 Vorspiele, sonst kein Wert).
      dq_bsd_stamm = Stammspieler in der Startelf (Heim) minus (Gast)
-     dq_bsd_fehlt = als nicht verfuegbar gemeldete Stammspieler (Heim) minus (Gast); fehlt die Meldung: 0
+     dq_bsd_fehlt = als nicht verfuegbar gemeldete Stammspieler (Heim) minus (Gast); fehlt die Meldung einer Seite: kein Wert (nicht 0)
    Zeitpunkt-Treue: Fuer das Spiel selbst gilt nur eine vorab vorausgesagte Elf (laut Test 64-90 Stunden vor Anstoss), fuer vergangene Spiele
    die letzte vorausgesagte aus dem Verlauf. Bestaetigte Aufstellungen gehen nur in die Stammspieler-Geschichte spaeterer Spiele ein.
    Aufruf: node core/model/bsd_merkmale.js --cache <ordner>
@@ -34,7 +34,7 @@ function bauen(spiele, heute){
     function imElf(st, elf){ return (elf||[]).filter(function(id){ return st[id]; }).length; }
     function fehlt(st, f){ return Array.isArray(f) ? f.filter(function(u){ return u && st[u.id]; }).length : null; }
     var fh=fehlt(sh, s.aufst.fehlt_h), fa=fehlt(sa, s.aufst.fehlt_a);
-    var o={ dq_bsd_stamm:imElf(sh, s.aufst.elf_h)-imElf(sa, s.aufst.elf_a), dq_bsd_fehlt:(fh===null||fa===null)?0:fh-fa };
+    var o={ dq_bsd_stamm:imElf(sh, s.aufst.elf_h)-imElf(sa, s.aufst.elf_a) }; if(fh!==null && fa!==null) o.dq_bsd_fehlt=fh-fa;   /* gemessene 0 = Meldung da, gleich viele Ausfaelle */
     return (s.aufst.elf_h||[]).length===11 && (s.aufst.elf_a||[]).length===11 ? o : null;
   }
   liste.forEach(function(s){
@@ -83,7 +83,7 @@ function auswerten(ctx, bau, vorher, heute, opt){
     var lern=zu.zeilen.filter(function(z){ return z.r.rolle==='lernen' && !z.r.zusatz && z.r.datum<ctx.stichtag; }), sp=LL.teile(lern), M=Object.assign({}, LA.MERKMALE);
     b.gewaehlt.forEach(function(n){ M[n]=[n]; });
     var mm=LA.trainieren(sp.training, sp.stopp, ctx.basis.concat(b.gewaehlt), Object.assign({ merkmale:M }, opt));
-    var sw={}; Object.keys(bau.kommend).forEach(function(k){ sw[k]={}; b.gewaehlt.forEach(function(n){ sw[k][n]=bau.kommend[k][n]; }); });
+    var sw={}; Object.keys(bau.kommend).forEach(function(k){ sw[k]={}; b.gewaehlt.forEach(function(n){ sw[k][n]=bau.kommend[k][n]===undefined?0:bau.kommend[k][n]; }); });
     b.gewaehlt.forEach(function(n){ aufg.merkmale.push({ name:n, quelle:QUELLE, datei:DATEI, lizenz:'Bzzoiro Data licence 4.0', stand:heute, zugeordnet:zu.zugeordnet, z:(b.versuche.filter(function(v){ return v.name===n; })[0]||{}).z }); });
     aufg.modelle.push({ status:'kandidat', unbekanntAb:ctx.stichtag, quelle:QUELLE, datei:DATEI, lizenz:'Bzzoiro Data licence 4.0', stand:heute, merkmale:b.gewaehlt.slice(), spielWerte:sw,
       modell:{ namen:mm.namen, standardisierung:mm.standardisierung, gewichte:mm.gewichte.map(function(r){ return r.map(function(v){ return Math.round(v*1e5)/1e5; }); }), trainingsspiele:lern.length, pruefsumme:mm.pruefsumme } });

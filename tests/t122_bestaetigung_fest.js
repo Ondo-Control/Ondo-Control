@@ -98,13 +98,13 @@ function simuliere(tage, start, welt, seed){
     st=H.vergleichen(ar, VERS, LF.archivIndex(ar), pb, st, heute); st=kopie(st); pb=kopie(pb); log.push({ heute:heute, basis:H.aktivId(st), seit:st.basisSeit });
     var basis=H.aktivId(st), d=tag(heute,1), q=welt(t+1);
     for(var i=0;i<40;i++){ var h=0.25+0.5*R(), wahr=[h,0.24,0.76-h], z=R(), mix=function(m){ return m>=0?wahr.map(function(x,j){ return m*x+(1-m)*[0.45,0.27,0.28][j]; }):[wahr[2],wahr[1],wahr[0]].map(function(x,j){ return -m*x+(1+m)*[0.45,0.27,0.28][j]; }); };
-      var al={ core:mix(q.core), A:mix(q.A), F:mix(q.F), Absd:mix(q.Absd) }, alt={ A:al.A, F:al.F, Absd:al.Absd, basis:basis }; if(basis!=='core') alt.core=al.core;
+      var al={ core:mix(q.core), A:mix(q.A), F:mix(q.F), Bzz:mix(q.Bzz), Kw:mix(q.Kw===undefined?q.Bzz:q.Kw) }, alt={ A:al.A, F:al.F, Bzz:al.Bzz, Kw:al.Kw, basis:basis }; if(basis!=='core') alt.core=al.core;
       ar.eintraege['t.1|'+d+'|h'+t+'_'+i+'|g'+t+'_'+i]={ liga:'t.1', datum:d, erstelltAm:heute, p:al[basis], alternativen:alt, wahr:wahr, zufall:z, spaet:(i<3 && t%9===0)?tag(d,20):null }; }
   }
   return { st:st, pb:pb, log:log };
 }
 var tagDiff=function(a,b){ return (Date.parse(b)-Date.parse(a))/86400000; };
-var WR=function(t){ return { core:0.5, A:t<200?0.15:0.95, F:0.15, Absd:0.15 }; };
+var WR=function(t){ return { core:0.5, A:t<200?0.15:0.95, F:0.15, Bzz:0.15 }; };
 var SR=simuliere(420, '2027-01-01', WR, 31), RU=SR.st.runden||[], VH=SR.st.verlauf||[], hv=SR.pb.versuche.filter(function(v){ return v.art==='herausforderer'; });
 u.pruef('alle Verfahren abgelehnt -> neue Runde ('+RU.map(function(r){ return r.am+' Versuch '+r.versuch; }).join(', ')+')', RU.length>=1 && /alle Verfahren abgelehnt/.test(RU[0].ergebnis));
 var vRunde=function(r){ return hv.filter(function(v){ return v.ergebnis.seit===r.am && v.ergebnis.basis===r.basis; }); };
@@ -114,7 +114,7 @@ var gH=SR.st.gruppen.filter(function(g){ return g.pruefdaten && g.pruefdaten.len
 u.pruef('Vergleichsspiele je Gruppe in fester Reihenfolge gespeichert (spaet ausgewertete Spiele hinten)', gH.length>=2 && gH.every(function(g){ return g.pruefdaten.length>=(g.blicke||[]).reduce(function(m,b){ return Math.max(m,b.spiele); },0); }));
 var spH=SP.pruefen({ pruefbuch:SR.pb, herausforderer:SR.st }).filter(function(x){ return /Herausforderer/.test(x.frage); });
 u.pruef('Selbstpruefung nach Runden und Uebernahme ohne Befund', spH.length>0 && spH.every(function(x){ return x.ok; }));
-var S0=simuliere(420, '2027-01-01', function(){ return { core:0.5, A:0.15, F:0.15, Absd:0.15 }; }, 31);
+var S0=simuliere(420, '2027-01-01', function(){ return { core:0.5, A:0.15, F:0.15, Bzz:0.15 }; }, 31);
 u.pruef('Gegenprobe: bleibt alles schlechter, wird nichts uebernommen (nur weitere Runden)', !(S0.st.verlauf||[]).length && (S0.st.runden||[]).length>=1);
 
 u.block('(e) Selbstpruefung nach einer Uebernahme: Produktionsmodell an seinem eigenen Tipp, Tipp am aktiven Verfahren');

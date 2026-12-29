@@ -55,7 +55,7 @@ sp2.push({ datum:'2030-01-01', hk:'a', gk:'b', aufst:{ status:'predicted', elf_h
 var bau=bauM(sp2, '2026-12-13');
 u.pruef('Erste 5 Spiele ohne Wert (zu wenige Vorspiele), danach Werte', !bau.jeSpiel['2020-01-01|a|b'] && !bau.jeSpiel['2020-01-05|a|b'] && bau.jeSpiel['2020-01-06|a|b'] && bau.jeSpiel['2020-01-06|a|b'].dq_bsd_stamm===0);
 u.pruef('Drei Stammspieler fehlen bei a: stamm -3, gemeldete Ausfaelle -> fehlt 2', bau.jeSpiel['2020-01-20|a|b'].dq_bsd_stamm===-3 && bau.jeSpiel['2020-01-20|a|b'].dq_bsd_fehlt===2);
-u.pruef('Kommendes Spiel mit vorausgesagter Elf: Wert je Spiel, ohne Meldung fehlt = 0', bau.kommend['2030-01-01|a|b'] && bau.kommend['2030-01-01|a|b'].dq_bsd_stamm===1 && bau.kommend['2030-01-01|a|b'].dq_bsd_fehlt===0);
+u.pruef('Kommendes Spiel mit vorausgesagter Elf: Wert je Spiel; ohne Meldung gibt es KEINEN Ausfallwert (nicht 0)', bau.kommend['2030-01-01|a|b'] && bau.kommend['2030-01-01|a|b'].dq_bsd_stamm===1 && bau.kommend['2030-01-01|a|b'].dq_bsd_fehlt===undefined && bau.jeSpiel['2020-01-06|a|b'].dq_bsd_fehlt===0);
 u.pruef('Zeitpunkt-Treue: nur bestaetigte Elf ohne vorab vorausgesagte -> kein Wert fuer das Spiel selbst (Gegenprobe)', !bau.jeSpiel['2020-01-25|a|b']);
 var spZ=sp2.slice(0,6), aZ={ status:'predicted', elf_h:elf(tA,3), elf_a:elf(tB,0), fehlt_h:[], fehlt_a:[] };
 var spSpaet=spZ.concat([{ datum:'2020-01-20', hk:'a', gk:'b', anstoss:'2020-01-20T15:00:00Z', aufst:Object.assign({ geholt:'2020-01-20T15:30:00Z' }, aZ) }]);

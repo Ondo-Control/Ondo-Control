@@ -21,20 +21,26 @@ function nameSim(x,y){ var A=ident.fxTokens(x), B=ident.fxTokens(y); if(!A.lengt
 function tag(d,n){ var x=new Date(d+'T12:00:00Z'); x.setUTCDate(x.getUTCDate()+n); return x.toISOString().slice(0,10); }
 function r4(x){ return Math.round(x*10000)/10000; }
 
-function zuordnen(coreSpiele, tm){
-  var idx={}, benutzt={}, out={}, gef=0, tot=0;
+/* Zuordnung allein (auch fuer den Kaderwert, 28.12.2026): fn(Core-Spiel, TM-Spiel) je Treffer; Rueckgabe { tm, zugeordnet } */
+function zuordnenMit(coreSpiele, tm, fn){
+  var idx={}, benutzt={}, gef=0, tot=0;
   coreSpiele.forEach(function(r){ var k=r.liga+'|'+r.datum; (idx[k]=idx[k]||[]).push(r); });
   tm.forEach(function(t){ var liga=LIGA[t.comp]; if(!liga) return; tot++;
     var best=null, bs=0;
     [0,-1,1].forEach(function(dd){ (idx[liga+'|'+tag(t.date,dd)]||[]).forEach(function(r){
       var s=Math.min(nameSim(t.home,r.heim), nameSim(t.away,r.gast)); if(s>bs){ bs=s; best=r; } }); });
-    if(best && bs>=0.7 && !benutzt[best.id]){ benutzt[best.id]=1; gef++;
-      var f=function(a,b){ return Math.log(a+1e6)-Math.log(b+1e6); };
-      out[best.id]=[ r4(f(t.startH,t.startA)), r4(f(t.bestH,t.bestA)),
-        r4((1-Math.min(1,t.startH/Math.max(1,t.bestH)))-(1-Math.min(1,t.startA/Math.max(1,t.bestA)))) ]; } });
-  return { werte:out, tm:tot, zugeordnet:gef };
+    if(best && bs>=0.7 && !benutzt[best.id]){ benutzt[best.id]=1; gef++; fn(best, t); } });
+  return { tm:tot, zugeordnet:gef };
 }
-module.exports={ zuordnen:zuordnen, LIGA:LIGA };
+function paare(coreSpiele, tm){ var l=[]; zuordnenMit(coreSpiele, tm, function(r,t){ l.push({ spiel:r, tm:t }); }); return l; }
+function zuordnen(coreSpiele, tm){
+  var out={}, f=function(a,b){ return Math.log(a+1e6)-Math.log(b+1e6); };
+  var z=zuordnenMit(coreSpiele, tm, function(best, t){
+      out[best.id]=[ r4(f(t.startH,t.startA)), r4(f(t.bestH,t.bestA)),
+        r4((1-Math.min(1,t.startH/Math.max(1,t.bestH)))-(1-Math.min(1,t.startA/Math.max(1,t.bestA)))) ]; });
+  return { werte:out, tm:z.tm, zugeordnet:z.zugeordnet };
+}
+module.exports={ zuordnen:zuordnen, paare:paare, LIGA:LIGA };
 
 if(require.main===module){
   var hier=__dirname, eingabe=process.argv[2];

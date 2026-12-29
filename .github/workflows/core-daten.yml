@@ -133,6 +133,13 @@ jobs:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
         run: node core/data/bsd_sammeln.js --cache bsd_cache --budget 3000 --minuten 40
 
+      - name: Marktwerte der Kader sammeln (Bzzoiro; je Mannschaft hoechstens einmal je Woche; nur privat, Bericht nur Zaehlwerte)
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
+        run: node core/data/bsd_marktwerte.js --cache bsd_cache --budget 400 --minuten 5
+
       - name: Bzzoiro-Zwischenspeicher sichern (auch wenn spaeter etwas scheitert)
         if: always()
         uses: actions/cache/save@v4
@@ -285,6 +292,12 @@ jobs:
           if [ -n "$alt" ]; then gh run download "$alt" -n wert-archiv -D "$RUNNER_TEMP/wert_alt" || true; fi
           node core/model/wert_messung.js
 
+      - name: Wirtschaftlichkeit (NUR SIMULIERT, ohne Geldeinsatz; Bericht nur mit Summenzahlen)
+        continue-on-error: true
+        env:
+          WERT_ARCHIV_NEU: ${{ runner.temp }}/wert_neu/wert_archiv.json
+        run: node core/model/wirtschaft.js
+
       - name: Wert-Archiv privat aufbewahren (Artefakt, 90 Tage, nicht im Repo)
         uses: actions/upload-artifact@v4
         with:
@@ -376,6 +389,9 @@ jobs:
           node tests/t120_lernkreis_neu.js
           node tests/t122_bestaetigung_fest.js
           node tests/t123_suche_lernt.js
+          node tests/t124_zusatz_kaderwert.js
+          node tests/t125_wirtschaft.js
+          node tests/t126_messlauf.js
           node tests/t90_vorbereitung.js
           node tests/t95_versiegelung_gewicht.js
           node tests/t96_lauf_reihenfolge.js
