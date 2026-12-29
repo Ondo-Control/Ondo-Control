@@ -35,12 +35,18 @@ async function lauf(o){
   sp.schreiben('marktwerte.json', st); if(V) sp.schreiben(mon, V);
   b.teamsMitStand=Object.keys(st.teams).length; return b;
 }
-/* Kaderwerte kommender Spiele: nur vorab vorausgesagte Elf, vor dem Anstoss abgerufen, und Marktwerte beider Mannschaften. Sonst kein Wert (nicht 0). */
+/* Kaderwerte kommender Spiele. Erwartete Elf = bestaetigte Startelf des vorigen Ligaspiels, genau wie im bestaetigten Nachweis (Versuch 17, tm_kaderwert.py; mindestens
+   5 Ligaspiele Vorgeschichte). Bis 29.12.2026 stand hier die von Bzzoiro vorausgesagte Elf; sie trifft im Messlauf vom 29.12.2026 seltener zu (8,1 bis 8,5 statt 9,1 von elf).
+   Es zaehlen nur Spiele, deren Anstoss und Abruf vor dem Anstoss des kommenden Spiels liegen. Fehlt etwas: kein Wert (nicht 0). */
+var MIN_SPIELE=5;
 function kommendRechnen(spiele, ids, markt, ab){
   var je={}, out={}; Object.keys(ids||{}).forEach(function(t){ if(markt.teams[t]) (je[ids[t]]=je[ids[t]]||[]).push(markt.teams[t]); });
   function seite(key, elf, anstoss){ var best=null, m=-1; (je[key]||[]).forEach(function(q){ if(!(Date.parse(q.geholt)<anstoss)) return; var n=(elf||[]).filter(function(id){ return q.kader[id]!==undefined; }).length; if(n>m){ m=n; best=q; } }); return best?KW.mannschaft(best.kader, elf):null; }   /* gleicher Schluessel in zwei Laendern: der Kader, der zur Elf passt */
-  spiele.forEach(function(s){ var a=s&&s.aufst; if(!a || s.datum<ab || a.status==='confirmed' || !a.geholt) return; var z=Date.parse(s.anstoss||(s.datum+'T00:00:00Z')); if(!(Date.parse(a.geholt)<z)) return;
-    var w=KW.spiel(seite(s.hk, a.elf_h, z), seite(s.gk, a.elf_a, z)); if(w) out[s.datum+'|'+s.hk+'|'+s.gk]=w; });
+  var zeit=function(s){ return Date.parse(s.anstoss||(s.datum+'T00:00:00Z')); }, frueher={};
+  spiele.forEach(function(s){ var a=s&&s.aufst; if(!a || a.status!=='confirmed' || !a.geholt) return; [[s.hk,a.elf_h],[s.gk,a.elf_a]].forEach(function(q){ if(q[1] && q[1].length===11) (frueher[q[0]]=frueher[q[0]]||[]).push({ z:zeit(s), geholt:Date.parse(a.geholt), elf:q[1] }); }); });
+  function vorige(key, z){ var l=(frueher[key]||[]).filter(function(q){ return q.z<z && q.geholt<z; }); return l.length<MIN_SPIELE?null:l.reduce(function(a,b){ return b.z>a.z?b:a; }).elf; }
+  spiele.forEach(function(s){ var a=s&&s.aufst; if(!s || !s.hk || !s.gk || !(s.datum>=ab) || (a && a.status==='confirmed')) return; var z=zeit(s), eh=vorige(s.hk,z), ea=vorige(s.gk,z); if(!eh || !ea) return;
+    var w=KW.spiel(seite(s.hk, eh, z), seite(s.gk, ea, z)); if(w) out[s.datum+'|'+s.hk+'|'+s.gk]=w; });
   return out;
 }
 function kommend(cache, spiele, ab){ var l=function(n){ var f=path.join(cache,n); return fs.existsSync(f)?JSON.parse(fs.readFileSync(f,'utf8')):null; }, m=l('marktwerte.json'), z=l('zustand.json'); return m&&z?kommendRechnen(spiele, z.ids, m, ab):{}; }

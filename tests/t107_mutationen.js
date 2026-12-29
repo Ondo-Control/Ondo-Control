@@ -108,6 +108,8 @@ var MUT=[
   { name:'Wirtschaftlichkeit: versiegelte Spiele zaehlen in die Entscheidung', datei:'core/model/wirtschaft.js', von:"return x.gruppe==='entscheidung'; })", zu:"return true; })", test:'t125_wirtschaft.js' },
   { name:'Wirtschaftlichkeit: Blick wird jeden Tag neu gerechnet', datei:'core/model/wirtschaft.js', von:"for(var j=e.blicke.length+1;", zu:"e.blicke=[]; for(var j=1;", test:'t125_wirtschaft.js' },
   { name:'Kw wechselt ohne Ondos Freigabe in die Tipps', datei:'core/model/herausforderer.js', von:"return !q || !!(q.freigabe &&", zu:"return true || !!(q.freigabe &&", test:'t127_tresor.js' },
+  { name:'Kw nimmt die aelteste statt der vorigen Elf', datei:'core/data/bsd_marktwerte.js', von:"return b.z>a.z?b:a; }).elf", zu:"return b.z<a.z?b:a; }).elf", test:'t124_zusatz_kaderwert.js' },
+  { name:'Kw nimmt eine Elf, die erst nach dem Anstoss abgerufen wurde', datei:'core/data/bsd_marktwerte.js', von:"return q.z<z && q.geholt<z; })", zu:"return q.z<z; })", test:'t124_zusatz_kaderwert.js' },
   { name:'Tresor prueft Unversehrtheit nicht und schreibt halb', datei:'core/data/tresor.js', von:"var o=l.map(function(f){ var n=path.basename(f).slice(0,-ENDE.length); return [n, oeffnen(fs.readFileSync(f),k,n)]; });", zu:"var o=l.map(function(f){ var n=path.basename(f).slice(0,-ENDE.length); try{ return [n, oeffnen(fs.readFileSync(f),k,n)]; }catch(e){ return [n, Buffer.from('')]; } });", test:'t127_tresor.js' }
 ];
 var gesichert={};
