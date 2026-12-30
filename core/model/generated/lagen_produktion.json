@@ -8,16 +8,16 @@
    "gruppen": [
     "staerke"
    ],
-   "trainingsspiele": 64929,
-   "gewichtsspiele": 64929,
+   "trainingsspiele": 64946,
+   "gewichtsspiele": 64946,
    "rundenwahl": {
     "runde": 400,
     "training": 55177,
-    "stopp": 9752,
+    "stopp": 9769,
     "stoppAb": "2024-01-20",
-    "gewichtsspiele": 64929
+    "gewichtsspiele": 64946
    },
-   "freigegebeneSpiele": 32,
+   "freigegebeneSpiele": 49,
    "freigegebene": [
     [
      "fx20261221_chelsea_astonvilla",
@@ -112,6 +112,66 @@
      "en.1|2026-12-27|manchesterunited|forestnottingham"
     ],
     [
+     "fx20261229_albionbromwichwest_endnorthpreston",
+     "en.2|2026-12-29|albionbromwichwest|endnorthpreston"
+    ],
+    [
+     "fx20261229_birminghamcity_cardiffcity",
+     "en.2|2026-12-29|birminghamcity|cardiffcity"
+    ],
+    [
+     "fx20261229_bristolcity_citystoke",
+     "en.2|2026-12-29|bristolcity|citystoke"
+    ],
+    [
+     "fx20261229_burnley_citylincoln",
+     "en.2|2026-12-29|burnley|citylincoln"
+    ],
+    [
+     "fx20261229_cityhull_leedsunited",
+     "en.1|2026-12-29|cityhull|leedsunited"
+    ],
+    [
+     "fx20261229_citynorwich_athleticcharlton",
+     "en.2|2026-12-29|citynorwich|athleticcharlton"
+    ],
+    [
+     "fx20261229_cityswansea_parkqueensrangers",
+     "en.2|2026-12-29|cityswansea|parkqueensrangers"
+    ],
+    [
+     "fx20261229_countyderby_sheffieldunited",
+     "en.2|2026-12-29|countyderby|sheffieldunited"
+    ],
+    [
+     "fx20261229_everton_citymanchester",
+     "en.1|2026-12-29|everton|citymanchester"
+    ],
+    [
+     "fx20261229_hotspurtottenham_albionbrightonhove",
+     "en.1|2026-12-29|hotspurtottenham|albionbrightonhove"
+    ],
+    [
+     "fx20261229_middlesbrough_boltonwanderers",
+     "en.2|2026-12-29|middlesbrough|boltonwanderers"
+    ],
+    [
+     "fx20261229_millwall_portsmouth",
+     "en.2|2026-12-29|millwall|portsmouth"
+    ],
+    [
+     "fx20261229_southampton_hamunitedwest",
+     "en.2|2026-12-29|southampton|hamunitedwest"
+    ],
+    [
+     "fx20261229_watford_wandererswolverhampton",
+     "en.2|2026-12-29|watford|wandererswolverhampton"
+    ],
+    [
+     "fx20261229_wrexham_blackburnrovers",
+     "en.2|2026-12-29|wrexham|blackburnrovers"
+    ],
+    [
      "fx20261221_athletic_balompiebetisreal",
      "es.1|2026-12-21|athletic|balompiebetisreal"
     ],
@@ -146,20 +206,28 @@
     [
      "fx20261228_porto_nacional",
      "pt.1|2026-12-28|porto|nacional"
+    ],
+    [
+     "fx20261229_benficaelisboasport_clubedeportugalsporting",
+     "pt.1|2026-12-29|benficaelisboasport|clubedeportugalsporting"
+    ],
+    [
+     "fx20261229_casapia_famalicao",
+     "pt.1|2026-12-29|casapia|famalicao"
     ]
    ],
    "vorStichtagSpiele": 64897,
    "vorStichtagBis": "2026-05-24",
-   "bis": "2026-12-28",
+   "bis": "2026-12-29",
    "stichtag": "2026-08-01",
-   "pruefsumme": "27498ff5",
+   "pruefsumme": "eb539aad",
    "runde": 400,
    "wirkung": {
     "gewinn": true,
     "groesstesGewicht": 0.12305,
-    "stoppOhne": 1.00362,
-    "stoppMit": 1.00227,
-    "vorsprungStopp": 0.00135,
+    "stoppOhne": 1.0038,
+    "stoppMit": 1.00247,
+    "vorsprungStopp": 0.00133,
     "rundeMit": 400,
     "rundeOhne": 380,
     "grund": null
@@ -177,22 +245,22 @@
    ],
    "gewichte": [
     [
-     0.67566,
+     0.67643,
      0.17661,
-     0.04047,
-     0.14825
+     0.04006,
+     0.14792
     ],
     [
-     0.14592,
-     0.77192,
-     0.10374,
-     -0.0051
+     0.14553,
+     0.77161,
+     0.1043,
+     -0.00512
     ],
     [
-     0.17842,
-     0.05147,
-     0.85579,
-     -0.14315
+     0.17804,
+     0.05178,
+     0.85564,
+     -0.14281
     ]
    ],
    "standardisierung": {
@@ -200,13 +268,13 @@
      "lnH": 0,
      "lnD": 0,
      "lnA": 0,
-     "dElo": 0.150028190729572
+     "dElo": 0.15001353282787286
     },
     "streuung": {
      "lnH": 1,
      "lnD": 1,
      "lnA": 1,
-     "dElo": 0.3206082618402568
+     "dElo": 0.3206111187826477
     }
    }
   },
@@ -561,6 +629,13 @@
    "trainingsspiele": 64929,
    "zuwachs": 3,
    "pruefsumme": "27498ff5"
+  },
+  {
+   "menge": "alle",
+   "bis": "2026-12-29",
+   "trainingsspiele": 64946,
+   "zuwachs": 17,
+   "pruefsumme": "eb539aad"
   }
  ]
 }

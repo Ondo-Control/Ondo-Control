@@ -43,19 +43,19 @@
    "gruppe": "versiegelung",
    "frage": "Produktion alle: gemeldetes letztes Lernspiel ist durch die Einzelbelege gedeckt",
    "ok": true,
-   "beleg": "gemeldet 2026-12-28, belegt 2026-12-28"
+   "beleg": "gemeldet 2026-12-29, belegt 2026-12-29"
   },
   {
    "gruppe": "versiegelung",
    "frage": "Produktion alle: jede Spiel-ID ab dem Stichtag ist freigegeben (vorab archiviert, ausgewertet, nicht versiegelt)",
    "ok": true,
-   "beleg": "32 Spiel-IDs einzeln geprueft"
+   "beleg": "49 Spiel-IDs einzeln geprueft"
   },
   {
    "gruppe": "eingebunden",
    "frage": "Produktion alle: alle Lernspiele tragen zu den Gewichten bei (zweistufiges Training)",
    "ok": true,
-   "beleg": "Gewichte auf 64929 von 64929 Spielen, Rundenzahl 400 aus getrennten Daten"
+   "beleg": "Gewichte auf 64946 von 64946 Spielen, Rundenzahl 400 aus getrennten Daten"
   },
   {
    "gruppe": "versiegelung",
