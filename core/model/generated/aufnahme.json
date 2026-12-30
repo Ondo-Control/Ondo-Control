@@ -31,11 +31,15 @@
    ]
   },
   {
-   "name": "Wikipedia Academic Disciplines Network",
-   "quelle": "https://zenodo.org/records/7703245",
+   "name": "Could Your Town Fit in Its Stadium? Sports Venues Bigger than the Towns They Stand In",
+   "quelle": "https://zenodo.org/records/24136293",
    "lizenz": "cc-by-4.0",
-   "dateien": [],
-   "grund": "keine passende CSV-Datei (bis 25 MB) gefunden"
+   "dateien": [
+    {
+     "datei": "venues.csv",
+     "grund": "Spalten fuer Datum, Heim und Gast nicht erkannt"
+    }
+   ]
   }
  ],
  "angenommen": 0,

@@ -3,27 +3,29 @@
  "quelle": "Bzzoiro Sports Data (Data licence 4.0: Speichern und KI-Training erlaubt, Rohdaten nicht weitergeben)",
  "hinweis": "Nur Zaehlwerte. Rohdaten liegen ausschliesslich im verschluesselten Zwischenspeicher des Laufs.",
  "lauf": {
-  "tage": 167,
-  "bsdSpiele": 9274,
-  "zugeordnet": 2872,
-  "aufstellungen": 2830,
-  "mitElf": 2190,
-  "mitAusfallFeld": 2332,
-  "kommendGeholt": 73,
-  "fehler": [],
-  "abbruch": "Budget von 3000 Anfragen erreicht",
+  "tage": 47,
+  "bsdSpiele": 2724,
+  "zugeordnet": 774,
+  "aufstellungen": 752,
+  "mitElf": 434,
+  "mitAusfallFeld": 437,
+  "kommendGeholt": 62,
+  "fehler": [
+   "lineups 502"
+  ],
+  "abbruch": "Budget von 800 Anfragen erreicht",
   "rateLimitRest": null,
-  "anfragen": 3000,
-  "fertigBis": "2015-11-29",
+  "anfragen": 800,
+  "fertigBis": "2015-10-21",
   "idsGelernt": 402,
   "variante": 0
  },
  "bestand": {
-  "spiele": 46420,
-  "mitElf": 39640,
-  "bestaetigt": 42136,
-  "mitAusfaellen": 2110,
-  "monate": 127
+  "spiele": 47115,
+  "mitElf": 40017,
+  "bestaetigt": 42511,
+  "mitAusfaellen": 2131,
+  "monate": 128
  },
- "text": "Bzzoiro: 46420 unserer Spiele mit Aufstellung gesammelt (42136 bestaetigt, 2110 mit Ausfaellen). Dieser Lauf: 3000 Anfragen, 2872 Spiele zugeordnet, Stand rueckwaerts bis 2015-11-29. Budget von 3000 Anfragen erreicht"
+ "text": "Bzzoiro: 47115 unserer Spiele mit Aufstellung gesammelt (42511 bestaetigt, 2131 mit Ausfaellen). Dieser Lauf: 800 Anfragen, 774 Spiele zugeordnet, Stand rueckwaerts bis 2015-10-21. Budget von 800 Anfragen erreicht"
 }

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "stand": "2026-12-29",
+ "stand": "2026-12-30",
  "ok": true,
  "pruefungen": [
   {
@@ -43,19 +43,19 @@
    "gruppe": "versiegelung",
    "frage": "Produktion alle: gemeldetes letztes Lernspiel ist durch die Einzelbelege gedeckt",
    "ok": true,
-   "beleg": "gemeldet 2026-12-27, belegt 2026-12-27"
+   "beleg": "gemeldet 2026-12-28, belegt 2026-12-28"
   },
   {
    "gruppe": "versiegelung",
    "frage": "Produktion alle: jede Spiel-ID ab dem Stichtag ist freigegeben (vorab archiviert, ausgewertet, nicht versiegelt)",
    "ok": true,
-   "beleg": "29 Spiel-IDs einzeln geprueft"
+   "beleg": "32 Spiel-IDs einzeln geprueft"
   },
   {
    "gruppe": "eingebunden",
    "frage": "Produktion alle: alle Lernspiele tragen zu den Gewichten bei (zweistufiges Training)",
    "ok": true,
-   "beleg": "Gewichte auf 64926 von 64926 Spielen, Rundenzahl 400 aus getrennten Daten"
+   "beleg": "Gewichte auf 64929 von 64929 Spielen, Rundenzahl 400 aus getrennten Daten"
   },
   {
    "gruppe": "versiegelung",
@@ -83,13 +83,13 @@
   },
   {
    "gruppe": "wirkung",
-   "frage": "Tipps stammen aus dem Produktionsmodell (nachgerechnet an 78 Spielen, groesste Abweichung 0.0006)",
+   "frage": "Tipps stammen aus dem Produktionsmodell (nachgerechnet an 77 Spielen, groesste Abweichung 0.0006)",
    "ok": true,
    "beleg": "Toleranz 0,012 wegen gerundeter Merkmale in prognose.json"
   },
   {
    "gruppe": "wirkung",
-   "frage": "Merkmalsgewinn und Tippwirkung passen zusammen (mittlere Aenderung gegen das alte Modell 0.0158)",
+   "frage": "Merkmalsgewinn und Tippwirkung passen zusammen (mittlere Aenderung gegen das alte Modell 0.0171)",
    "ok": true,
    "beleg": "Gewinn gemeldet"
   },
@@ -133,7 +133,7 @@
    "gruppe": "wirkung",
    "frage": "Prognose tippt mit dem aktiven Verfahren (core)",
    "ok": true,
-   "beleg": "78 Spiele mit Alternativen"
+   "beleg": "77 Spiele mit Alternativen"
   },
   {
    "gruppe": "statistik",

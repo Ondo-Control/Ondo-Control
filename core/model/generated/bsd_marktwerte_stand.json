@@ -4,15 +4,15 @@
  "hinweis": "Nur Zaehlwerte. Die Marktwerte liegen ausschliesslich im verschluesselten Zwischenspeicher.",
  "lauf": {
   "teams": 115,
-  "frisch": 0,
-  "geholt": 115,
-  "spieler": 3444,
-  "mitWert": 2861,
+  "frisch": 115,
+  "geholt": 0,
+  "spieler": 0,
+  "mitWert": 0,
   "leer": 0,
-  "anfragen": 115,
+  "anfragen": 0,
   "fehler": [],
   "abbruch": null,
   "teamsMitStand": 115,
-  "text": "Marktwerte (Bzzoiro): 115 Mannschaften mit kommenden Spielen, 0 noch frisch, 115 neu geholt (2861 von 3444 Spielern mit Wert), 115 Anfragen."
+  "text": "Marktwerte (Bzzoiro): 115 Mannschaften mit kommenden Spielen, 115 noch frisch, 0 neu geholt (0 von 0 Spielern mit Wert), 0 Anfragen."
  }
 }
