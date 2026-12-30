@@ -36383,6 +36383,46 @@
    },
    "halbzeit": "0:0",
    "fetchedAt": "2026-12-30T03:48:23.602Z"
+  },
+  {
+   "provider": "espn",
+   "providerEventId": "401953992",
+   "providerCompetitionSlug": "club.friendly",
+   "providerCompetitionName": "Club Friendly",
+   "datum": "2026-12-30",
+   "kickoffUtc": "2026-12-30T13:00Z",
+   "heim": "Juventude",
+   "gast": "Hercílio Luz",
+   "torHeim": 0,
+   "torGast": 2,
+   "status": "FT",
+   "verlaengerungGespielt": false,
+   "beleg": {
+    "completed": true,
+    "statusTyp": "STATUS_FULL_TIME",
+    "competitors": [
+     {
+      "teamId": "6270",
+      "teamDisplayName": "Juventude",
+      "homeAway": "home",
+      "linescores": [
+       "0",
+       "0"
+      ]
+     },
+     {
+      "teamId": "134330",
+      "teamDisplayName": "Hercílio Luz",
+      "homeAway": "away",
+      "linescores": [
+       "0",
+       "2"
+      ]
+     }
+    ]
+   },
+   "halbzeit": "0:0",
+   "fetchedAt": "2026-12-30T16:17:32.829Z"
   }
  ]
 }
