@@ -116,6 +116,8 @@ var MUT=[
   { name:'xG: Kennzeichnung ohne Wert zaehlt als gemessen', datei:'core/model/bsd_messung.js', von:"if(!z(h.actual) || !z(a.actual) || !(", zu:"if(!(", test:'t126_messlauf.js' },
   { name:'xG: geschaetzter Wert geht ins Aufnahmeverfahren', datei:'core/data/bsd_xg.js', von:"q[5]?q[3]:''", zu:"q[3]", test:'t129_xg_ablage.js' },
   { name:'xG: Pruefung schon bei unvollstaendiger Sammlung', datei:'core/data/bsd_xg.js', von:"return st.vollstaendig?{ name", zu:"return true?{ name", test:'t129_xg_ablage.js' },
+  { name:'Tageslauf: Name der dauerhaften Sicherung wird leer', datei:'.github/workflows/core-daten.yml', von:"ablage/${m}${{ github.run_id }}", zu:"ablage/$m${{ github.run_id }}", test:'t129_xg_ablage.js' },
+  { name:'Tageslauf: gescheiterte Sicherung bleibt unbemerkt', datei:'.github/workflows/core-daten.yml', von:"steps.bsd_ablage.outcome == 'failure' || ", zu:"", test:'t129_xg_ablage.js' },
   { name:'Ablage entfernt alte Sicherung ohne Rueckvergleich', datei:'core/data/ablage.js', von:"if(!(await laden(a)).equals(datei)) throw", zu:"if(false) throw", test:'t129_xg_ablage.js' },
   { name:'Tresor-Paket mit nur einem Schluessel', datei:'core/data/tresor.js', von:"if(zweiPflicht && k.length<2)", zu:"if(false)", test:'t127_tresor.js' },
   { name:'Tresor prueft Unversehrtheit nicht und schreibt halb', datei:'core/data/tresor.js', von:"var o=l.map(function(f){ var n=path.basename(f).slice(0,-ENDE.length); return [n, oeffnen(fs.readFileSync(f),k,n)]; });", zu:"var o=l.map(function(f){ var n=path.basename(f).slice(0,-ENDE.length); try{ return [n, oeffnen(fs.readFileSync(f),k,n)]; }catch(e){ return [n, Buffer.from('')]; } });", test:'t127_tresor.js' }

@@ -180,6 +180,7 @@ jobs:
           key: bsdt-${{ github.run_id }}
 
       - name: Bzzoiro-Tresor dauerhaft ablegen (verschluesselt, ohne Ablaufdatum; der letzte Stand jedes Monats bleibt)
+        id: bsd_ablage
         if: always() && steps.bsd_zu.outputs.ok == '1' && steps.bsd_zu.outputs.anzahl != '0'
         continue-on-error: true
         env:
@@ -187,7 +188,7 @@ jobs:
           TRESOR_SCHLUESSEL_2: ${{ secrets.ODDS_API_KEY }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          m="bsd-stand-$(date -u +%Y-%m)-"; f="$RUNNER_TEMP/ablage/$m${{ github.run_id }}.enc"
+          m="bsd-stand-$(date -u +%Y-%m)-"; f="$RUNNER_TEMP/ablage/${m}${{ github.run_id }}.enc"
           node core/data/tresor.js paket --streng --zweck bsd --von bsd_cache --nach "$f"
           node core/data/ablage.js legen --streng --datei "$f" --gruppe "$m"
 
@@ -373,6 +374,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Wert-Archiv dauerhaft ablegen (verschluesselt, ohne Ablaufdatum; der letzte Stand jedes Monats bleibt)
+        id: wert_ablage
         if: steps.wert_zu.outputs.ok == '1' && steps.wert_zu.outputs.anzahl != '0'
         continue-on-error: true
         env:
@@ -380,7 +382,7 @@ jobs:
           TRESOR_SCHLUESSEL_2: ${{ secrets.BSD_API_KEY }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          m="wert-archiv-$(date -u +%Y-%m)-"; f="$RUNNER_TEMP/ablage/$m${{ github.run_id }}.enc"
+          m="wert-archiv-$(date -u +%Y-%m)-"; f="$RUNNER_TEMP/ablage/${m}${{ github.run_id }}.enc"
           node core/data/tresor.js paket --streng --zweck quoten --von "$RUNNER_TEMP/wert_neu" --nach "$f"
           node core/data/ablage.js legen --streng --datei "$f" --gruppe "$m"
 
@@ -521,3 +523,9 @@ jobs:
             git commit -m "Core: automatischer Bau (Daten und Modell)"
             git push
           fi
+
+      - name: Dauerhafte Sicherung gelungen? (steht nach dem Commit, damit die Tagesdaten trotzdem gespeichert sind)
+        if: always() && (steps.bsd_ablage.outcome == 'failure' || steps.wert_ablage.outcome == 'failure')
+        run: |
+          echo "::error::Die dauerhafte verschluesselte Sicherung ist heute fehlgeschlagen. Die Tagesdaten sind gespeichert, die Sicherung muss geprueft werden."
+          exit 1
