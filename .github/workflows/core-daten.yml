@@ -128,19 +128,17 @@ jobs:
           key: bsdt-${{ github.run_id }}
           restore-keys: bsdt-
 
-      - name: Einmaliger Umzug aus dem alten, unverschluesselten Zwischenspeicher (nur wenn es noch keinen Tresor gibt)
-        if: steps.bsd_neu.outputs.cache-matched-key == ''
-        uses: actions/cache/restore@v4
-        with:
-          path: bsd_cache
-          key: bsd-umzug-${{ github.run_id }}
-          restore-keys: bsd-
-
       - name: Bzzoiro-Tresor oeffnen
         id: bsd_auf
         env:
           TRESOR_SCHLUESSEL: ${{ secrets.BSD_API_KEY }}
-        run: mkdir -p bsd_cache && node core/data/tresor.js auf --zweck bsd --von bsd_tresor --nach bsd_cache
+          TRESOR_SCHLUESSEL_2: ${{ secrets.ODDS_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        # Ohne Zwischenspeicher zuerst die dauerhafte Ablage (ablage.js). Ist sie nicht erreichbar oder nicht lesbar, wird heute nichts gesammelt und nichts neu begonnen.
+        run: |
+          mkdir -p bsd_cache
+          if ls bsd_tresor/*.enc >/dev/null 2>&1; then node core/data/tresor.js auf --zweck bsd --von bsd_tresor --nach bsd_cache
+          else node core/data/ablage.js holen --vorsilbe bsd-stand- --neueste --nach bsd_ablage; for f in bsd_ablage/*.enc; do if [ -f "$f" ]; then node core/data/tresor.js auspacken --zweck bsd --von "$f" --nach bsd_cache; fi; done; fi
 
       - name: Bzzoiro-Aufstellungen sammeln (Data licence 4.0; nur mit Secret BSD_API_KEY; Bericht nur Zaehlwerte)
         if: steps.bsd_auf.outputs.ok == '1'
@@ -148,7 +146,7 @@ jobs:
         timeout-minutes: 45
         env:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
-        run: node core/data/bsd_sammeln.js --cache bsd_cache --budget 3000 --minuten 40
+        run: node core/data/bsd_sammeln.js --cache bsd_cache --budget 800 --minuten 40  # 29.12.2026: Rest des Tageskontingents fuer gemessene Torchancen
 
       - name: Marktwerte der Kader sammeln (Bzzoiro; je Mannschaft hoechstens einmal je Woche; nur verschluesselt gespeichert, Bericht nur Zaehlwerte)
         if: steps.bsd_auf.outputs.ok == '1'
@@ -158,11 +156,20 @@ jobs:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
         run: node core/data/bsd_marktwerte.js --cache bsd_cache --budget 400 --minuten 5
 
+      - name: Gemessene Torchancen abgeschlossener Spiele sammeln (Bzzoiro xG; nur verschluesselt gespeichert, Bericht nur Zaehlwerte)
+        if: steps.bsd_auf.outputs.ok == '1'
+        continue-on-error: true
+        timeout-minutes: 28
+        env:
+          BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
+        run: node core/data/bsd_xg.js --cache bsd_cache --kontingent 6300 --minuten 25
+
       - name: Bzzoiro-Rohdaten verschluesseln
         id: bsd_zu
         if: always() && steps.bsd_auf.outputs.ok == '1'
         env:
           TRESOR_SCHLUESSEL: ${{ secrets.BSD_API_KEY }}
+          TRESOR_SCHLUESSEL_2: ${{ secrets.ODDS_API_KEY }}
         run: rm -rf bsd_tresor && node core/data/tresor.js zu --zweck bsd --von bsd_cache --nach bsd_tresor
 
       - name: Bzzoiro-Tresor sichern (auch wenn spaeter etwas scheitert; nur verschluesselt)
@@ -171,6 +178,18 @@ jobs:
         with:
           path: bsd_tresor
           key: bsdt-${{ github.run_id }}
+
+      - name: Bzzoiro-Tresor dauerhaft ablegen (verschluesselt, ohne Ablaufdatum; der letzte Stand jedes Monats bleibt)
+        if: always() && steps.bsd_zu.outputs.ok == '1' && steps.bsd_zu.outputs.anzahl != '0'
+        continue-on-error: true
+        env:
+          TRESOR_SCHLUESSEL: ${{ secrets.BSD_API_KEY }}
+          TRESOR_SCHLUESSEL_2: ${{ secrets.ODDS_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          m="bsd-stand-$(date -u +%Y-%m)-"; f="$RUNNER_TEMP/ablage/$m${{ github.run_id }}.enc"
+          node core/data/tresor.js paket --streng --zweck bsd --von bsd_cache --nach "$f"
+          node core/data/ablage.js legen --streng --datei "$f" --gruppe "$m"
 
       - name: Bzzoiro-Merkmale bauen und pruefen (Stammspieler in der Startelf, Huerde wie jedes Merkmal)
         continue-on-error: true
@@ -235,7 +254,7 @@ jobs:
         timeout-minutes: 40
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node core/model/aufnahme_lauf.js
+        run: node core/model/aufnahme_lauf.js --bsd-cache bsd_cache
 
       - name: Hypothesen aus eigenen Fehlern (alle gemeldeten Auffaelligkeiten, ein Versuch im Pruefbuch, Ergebnis im Experimentregister)
         env:
@@ -293,6 +312,7 @@ jobs:
         id: quoten_zu
         env:
           TRESOR_SCHLUESSEL: ${{ secrets.ODDS_API_KEY }}
+          TRESOR_SCHLUESSEL_2: ${{ secrets.BSD_API_KEY }}
         run: |
           mkdir -p "$RUNNER_TEMP/quoten_klar"
           for f in markt_prognose.json quoten_roh.json; do if [ -f "$RUNNER_TEMP/$f" ]; then cp "$RUNNER_TEMP/$f" "$RUNNER_TEMP/quoten_klar/"; fi; done
@@ -311,6 +331,7 @@ jobs:
         id: wert
         env:
           TRESOR_SCHLUESSEL: ${{ secrets.ODDS_API_KEY }}
+          TRESOR_SCHLUESSEL_2: ${{ secrets.BSD_API_KEY }}
           GH_TOKEN: ${{ github.token }}
           QUOTEN_ROH_PFAD: ${{ runner.temp }}/quoten_roh.json
           WERT_ARCHIV_ALT: ${{ runner.temp }}/wert_alt/wert_archiv.json
@@ -323,6 +344,9 @@ jobs:
             gh run download "$alt" -n wert-archiv -D "$RUNNER_TEMP/wert_lad" || { echo "::warning::Wert-Archiv nicht ladbar - Messung heute ausgelassen."; exit 0; }
             if ls "$RUNNER_TEMP/wert_lad"/*.enc >/dev/null 2>&1; then node core/data/tresor.js auf --zweck quoten --von "$RUNNER_TEMP/wert_lad" --nach "$RUNNER_TEMP/wert_alt"; else cp "$RUNNER_TEMP/wert_lad/wert_archiv.json" "$RUNNER_TEMP/wert_alt/"; fi
             [ -f "$WERT_ARCHIV_ALT" ] || { echo "::warning::Wert-Archiv nicht lesbar - Messung heute ausgelassen."; exit 0; }
+          else
+            node core/data/ablage.js holen --streng --vorsilbe wert-archiv- --neueste --nach "$RUNNER_TEMP/wert_ablage" || { echo "::warning::Wert-Archiv: Ablage nicht erreichbar - Messung heute ausgelassen."; exit 0; }
+            for f in "$RUNNER_TEMP"/wert_ablage/*.enc; do if [ -f "$f" ]; then node core/data/tresor.js auspacken --streng --zweck quoten --von "$f" --nach "$RUNNER_TEMP/wert_alt" || exit 0; fi; done
           fi
           node core/model/wert_messung.js
 
@@ -336,6 +360,7 @@ jobs:
         id: wert_zu
         env:
           TRESOR_SCHLUESSEL: ${{ secrets.ODDS_API_KEY }}
+          TRESOR_SCHLUESSEL_2: ${{ secrets.BSD_API_KEY }}
         run: node core/data/tresor.js zu --zweck quoten --von "$RUNNER_TEMP/wert_neu" --nach "$RUNNER_TEMP/wert_tresor"
 
       - name: Wert-Archiv aufbewahren (verschluesselt, Artefakt, 90 Tage, nicht im Repo)
@@ -346,6 +371,18 @@ jobs:
           path: ${{ runner.temp }}/wert_tresor/*.enc
           retention-days: 90
           if-no-files-found: ignore
+
+      - name: Wert-Archiv dauerhaft ablegen (verschluesselt, ohne Ablaufdatum; der letzte Stand jedes Monats bleibt)
+        if: steps.wert_zu.outputs.ok == '1' && steps.wert_zu.outputs.anzahl != '0'
+        continue-on-error: true
+        env:
+          TRESOR_SCHLUESSEL: ${{ secrets.ODDS_API_KEY }}
+          TRESOR_SCHLUESSEL_2: ${{ secrets.BSD_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          m="wert-archiv-$(date -u +%Y-%m)-"; f="$RUNNER_TEMP/ablage/$m${{ github.run_id }}.enc"
+          node core/data/tresor.js paket --streng --zweck quoten --von "$RUNNER_TEMP/wert_neu" --nach "$f"
+          node core/data/ablage.js legen --streng --datei "$f" --gruppe "$m"
 
       - name: Test Prognose, Quote-Gatter, Archiv
         run: |
@@ -434,6 +471,8 @@ jobs:
           node tests/t125_wirtschaft.js
           node tests/t126_messlauf.js
           node tests/t127_tresor.js
+          node tests/t128_kaderwert_nachweis.js
+          node tests/t129_xg_ablage.js
           node tests/t90_vorbereitung.js
           node tests/t95_versiegelung_gewicht.js
           node tests/t96_lauf_reihenfolge.js

@@ -106,7 +106,7 @@ u.block('F2: sequenzieller Vergleich und Uebernahme');
 function vergleichsArchiv(seed, n, von, aBesser){ var R=rnd(seed), R2=rnd(seed+100), a={ eintraege:{} };
   for(var i=0;i<n;i++){ var d=tag(von, Math.floor(i/12)), q=0.3+0.4*R(), yW=R(), y=yW<q?0:(yW<q+0.25?1:2), pt=[q,0.25,0.75-q];
     var core=[0.4,0.27,0.33], A=aBesser?[pt[0]*0.8+0.2*core[0], pt[1]*0.8+0.2*core[1], pt[2]*0.8+0.2*core[2]]:core.slice(), mF=R2()<0.5?0.10:-0.08, Fp=[core[0]+mF*(pt[0]-core[0]), core[1]+mF*(pt[1]-core[1]), core[2]+mF*(pt[2]-core[2])], Ab=[0.15,0.7,0.15];
-    a.eintraege['t.1|'+d+'|h'+i+'|g'+i]={ liga:'t.1', datum:d, erstelltAm:tag(d,-1), p:core, alternativen:{ A:A, F:Fp, Bzz:Ab, Kw:Ab, basis:'core' }, ergebnis:{ ausgang:['Heimsieg','Remis','Auswaertssieg'][y], verlust:-Math.log(core[y]) } }; }
+    a.eintraege['t.1|'+d+'|h'+i+'|g'+i]={ liga:'t.1', datum:d, erstelltAm:tag(d,-1), p:core, alternativen:{ A:A, F:Fp, Bzz:Ab, Kw2:Ab, basis:'core' }, ergebnis:{ ausgang:['Heimsieg','Remis','Auswaertssieg'][y], verlust:-Math.log(core[y]) } }; }
   return a; }
 var VA=vergleichsArchiv(3, 2600, '2026-12-01', true), idxV=LF.archivIndex(VA), freiN=H.strom(VA, VERS, idxV, 'core').length;
 u.pruef('Vergleich nimmt nur freigegebene Spiele (ab 21.12.), nicht den versiegelten Block ('+freiN+')', freiN===Object.keys(VA.eintraege).filter(function(k){ return k.split('|')[1]>='2026-12-21'; }).length);
@@ -140,7 +140,7 @@ var sp4=JSON.parse(JSON.stringify(prog)); sp4.ab='2027-01-11'; PA.aufnehmen(arL,
 u.pruef('nach der Auswertung bleibt alles fest; Verlust fuer den letzten Stand gerechnet', eL.letzter.erstelltAm==='2027-01-10' && typeof eL.ergebnis.verlustLetzter==='number' && typeof eL.ergebnis.verlustAlternativenLetzter.A==='number');
 var VL={ eintraege:{ 't.1|2027-01-12|hx|gx':eL } }, qL=H.strom(VL, VERS, LF.archivIndex(VL), 'core');
 u.pruef('Vergleich nimmt Tipp und Alternativen aus demselben (letzten) Stand', qL.length===1 && qL[0].s.stand==='letzter' && qL[0].s.p[0]===0.5);
-var alV={ A:[0.6,0.2,0.2], F:[0.6,0.2,0.2], Bzz:[0.6,0.2,0.2], Kw:[0.6,0.2,0.2], basis:'core' }, eV=function(gepl, gespielt, l){ return { liga:'t.1', datum:gepl, erstelltAm:'2026-12-14', p:[0.4,0.3,0.3], alternativen:alV, letzter:l?{ erstelltAm:l, p:[0.5,0.25,0.25], alternativen:alV }:undefined, ergebnisDatum:gespielt, ergebnis:{ ausgang:'Heimsieg' } }; };
+var alV={ A:[0.6,0.2,0.2], F:[0.6,0.2,0.2], Bzz:[0.6,0.2,0.2], Kw2:[0.6,0.2,0.2], basis:'core' }, eV=function(gepl, gespielt, l){ return { liga:'t.1', datum:gepl, erstelltAm:'2026-12-14', p:[0.4,0.3,0.3], alternativen:alV, letzter:l?{ erstelltAm:l, p:[0.5,0.25,0.25], alternativen:alV }:undefined, ergebnisDatum:gespielt, ergebnis:{ ausgang:'Heimsieg' } }; };
 var arW={ eintraege:{ 't.1|2026-12-20|a1|a2':eV('2026-12-20','2026-12-21'), 't.1|2026-12-21|b1|b2':eV('2026-12-21','2026-12-20'), 't.1|2026-12-25|c1|c2':eV('2026-12-25','2026-12-24','2026-12-24') } }, sW=H.strom(arW, VERS, LF.archivIndex(arW), 'core');
 u.pruef('verlegte Spiele im Vergleich: tatsaechlicher Spieltag zaehlt (auf 21.12. verlegt frei, auf 20.12. vorgezogen versiegelt), Tipp vom Spieltag selbst nie benutzt', sW.map(function(q){ return q.r.heimKey+'@'+q.r.datum+':'+q.s.stand; }).join(',')==='a1@2026-12-21:erster,c1@2026-12-24:erster');
 u.block('Auftrag 1.3: fortlaufende Verfahrenswechsel, Rueckkehr und Verschlechterung');
@@ -156,7 +156,7 @@ function simuliere(tage, start, welt, seed, nachVergleich){
     if(nachVergleich) nachVergleich(st, heute, pb);
     var basis=(st.uebernommen&&st.uebernommen.id)||'core', d=tag(heute,1), q=welt(t+1, st);
     for(var i=0;i<40;i++){ var h=0.25+0.5*R(), wahr=[h,0.24,0.76-h], z=R(), mix=function(m){ return m>=0?wahr.map(function(x,j){ return m*x+(1-m)*[0.45,0.27,0.28][j]; }):[wahr[2],wahr[1],wahr[0]].map(function(x,j){ return -m*x+(1+m)*[0.45,0.27,0.28][j]; }); };
-      var al={ core:mix(q.core), A:mix(q.A), F:mix(q.F), Bzz:mix(q.Bzz), Kw:mix(q.Kw===undefined?q.Bzz:q.Kw) }, alt={ A:al.A, F:al.F, Bzz:al.Bzz, Kw:al.Kw, basis:basis }; if(basis!=='core') alt.core=al.core;
+      var al={ core:mix(q.core), A:mix(q.A), F:mix(q.F), Bzz:mix(q.Bzz), Kw2:mix(q.Kw2===undefined?q.Bzz:q.Kw2) }, alt={ A:al.A, F:al.F, Bzz:al.Bzz, Kw2:al.Kw2, basis:basis }; if(basis!=='core') alt.core=al.core;
       ar.eintraege['t.1|'+d+'|h'+t+'_'+i+'|g'+t+'_'+i]={ liga:'t.1', datum:d, erstelltAm:heute, p:al[basis], alternativen:alt, wahr:wahr, zufall:z }; }
   }
   return { st:st, pb:pb, log:log, archiv:ar };

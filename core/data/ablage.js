@@ -21,14 +21,16 @@ function neu(o){ var f=o.fetch||fetch, R=o.repo, kopf={ Authorization:'Bearer '+
     var e=await entwurf(true), vorher=await liste(), gleich=vorher.filter(function(q){ return q.name===name; })[0]; if(gleich){ if((await laden(gleich)).equals(datei)) return { name:name, schonDa:true, entfernt:0 }; throw new Error('Ablage: '+name+' gibt es schon mit anderem Inhalt'); }
     var a=await (await ruf('https://uploads.github.com/repos/'+R+'/releases/'+e.id+'/assets?name='+encodeURIComponent(name),{ method:'POST', headers:{ 'Content-Type':'application/octet-stream' }, body:datei },'Hochladen')).json();
     if(!(await laden(a)).equals(datei)) throw new Error('Ablage: Rueckvergleich fehlgeschlagen');
-    var n=0; if(gruppe) for(var q of vorher.filter(function(x){ return x.name.indexOf(gruppe)===0; })){ await ruf(api+'/releases/assets/'+q.id,{ method:'DELETE' },'Entfernen'); n++; }
+    var alt=gruppe?vorher.filter(function(x){ return x.name.indexOf(gruppe)===0; }):[], n=0;
+    if(alt.some(function(x){ return datei.length<x.size*0.5; })) return { name:name, entfernt:0, geschrumpft:true };   /* neuer Stand viel kleiner: nichts Aelteres entfernen */
+    for(var q of alt){ await ruf(api+'/releases/assets/'+q.id,{ method:'DELETE' },'Entfernen'); n++; }
     return { name:name, entfernt:n }; }
   async function holen(vorsilbe, nach, neueste){ var l=(await liste()).filter(function(q){ return q.name.indexOf(vorsilbe)===0; }).sort(function(x,y){ return x.created_at<y.created_at?-1:x.created_at>y.created_at?1:0; }); if(neueste) l=l.slice(-1); if(l.length) fs.mkdirSync(nach,{ recursive:true }); for(var a of l) fs.writeFileSync(path.join(nach,a.name), await laden(a)); return l.map(function(a){ return a.name; }); }
   return { entwurf:entwurf, liste:liste, legen:legen, holen:holen }; }
 module.exports={ neu:neu, MARKE:MARKE };
 if(require.main===module){ (async function(){
   var arg=function(n){ var i=process.argv.indexOf(n); return i>=0?process.argv[i+1]:null; }, A=neu({ token:process.env.GH_TOKEN, repo:process.env.GITHUB_REPOSITORY }), was=process.argv[2], n=0, ok=1;
-  try{ if(was==='legen'){ var d=arg('--datei'), r=await A.legen(fs.readFileSync(d), arg('--name')||path.basename(d), arg('--gruppe')); n=1; console.log('Ablage: '+r.name+(r.schonDa?' war schon da.':' abgelegt und geprueft, '+r.entfernt+' aeltere entfernt.')); }
+  try{ if(was==='legen'){ var d=arg('--datei'), r=await A.legen(fs.readFileSync(d), arg('--name')||path.basename(d), arg('--gruppe')); n=1; console.log('Ablage: '+r.name+(r.schonDa?' war schon da.':' abgelegt und geprueft, '+r.entfernt+' aeltere entfernt.')); if(r.geschrumpft) console.log('::warning::Neuer Stand ist viel kleiner als der vorige - die aeltere Sicherung bleibt deshalb erhalten.'); }
     else if(was==='holen'){ var l=await A.holen(arg('--vorsilbe'), arg('--nach'), process.argv.indexOf('--neueste')>=0); n=l.length; console.log('Ablage: '+n+' Datei(en) geholt.'); }
     else if(was==='anlegen'){ await A.entwurf(true); console.log('Ablage: Entwurf vorhanden.'); }
     else if(was==='liste'){ var a=await A.liste(); n=a.length; a.forEach(function(q){ console.log(q.name+'\t'+q.size+'\t'+q.created_at); }); } else throw new Error('Ablage: legen, holen, anlegen oder liste'); }

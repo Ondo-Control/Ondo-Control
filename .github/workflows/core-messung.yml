@@ -1,5 +1,5 @@
 # Messlauf Bzzoiro (28.12.2026): nur lesend, nur von Hand. Schreibt nichts ins Repository; Ausgabe nur Zaehlwerte. Loescht nichts.
-# 29.12.2026: listet zusaetzlich die vorhandenen Speicherstaende auf und sichert die alten, unverschluesselten Quoten-Artefakte einmal verschluesselt.
+# Sicherung und Loeschung der alten, unverschluesselten Bestaende: core-tresor.yml.
 name: Core-Messung (nur lesend)
 on:
   workflow_dispatch:
@@ -30,16 +30,10 @@ jobs:
           path: bsd_tresor
           key: bsdt-messung-gibt-es-nicht
           restore-keys: bsdt-
-      - name: Sonst alter Zwischenspeicher
-        if: steps.neu.outputs.cache-matched-key == ''
-        uses: actions/cache/restore@v4
-        with:
-          path: bsd_cache
-          key: bsd-messung-gibt-es-nicht
-          restore-keys: bsd-
       - name: Tresor oeffnen
         env:
           TRESOR_SCHLUESSEL: ${{ secrets.BSD_API_KEY }}
+          TRESOR_SCHLUESSEL_2: ${{ secrets.ODDS_API_KEY }}
         run: mkdir -p bsd_cache && node core/data/tresor.js auf --zweck bsd --von bsd_tresor --nach bsd_cache
       - name: Messen (nur Zaehlwerte)
         env:

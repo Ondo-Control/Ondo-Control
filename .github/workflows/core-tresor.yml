@@ -1,0 +1,130 @@
+# Alte, unverschluesselte Bestaende dauerhaft sichern, Wiederherstellung pruefen, dann loeschen (Auftrag Ondo 29.12.2026, Punkt 3). Nur von Hand.
+# Umfang, fest: Quoten-Artefakte (quoten-roh-*, markt-prognose-*, wert-archiv) von VOR der Verschluesselung (29.12.2026 14:24 UTC) und Zwischenspeicher bsd-*.
+# Ablauf: 1. verschluesselt in die dauerhafte Ablage (ablage.js: Release-Entwurf ohne Ablaufdatum, zwei Schluessel). 2. In einem GETRENNTEN Auftrag aus der Ablage
+# zurueckholen, oeffnen und Datei fuer Datei (SHA-256) mit dem frisch geladenen Original vergleichen. 3. Nur bei Auswahl "sichern-und-loeschen" und nur, wenn ALLE
+# Vergleiche gleich waren: genau die geprueften Nummern loeschen. Schlaegt ein Vergleich fehl, wird nichts geloescht.
+name: Core-Tresor (alte Bestaende sichern, pruefen, loeschen)
+on:
+  workflow_dispatch:
+    inputs:
+      aktion:
+        description: 'sichern = nur sichern und pruefen; sichern-und-loeschen = danach die geprueften unverschluesselten Originale loeschen'
+        type: choice
+        options: [sichern, sichern-und-loeschen]
+        default: sichern
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: core-tresor
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      caches: ${{ steps.l.outputs.caches }}
+      quoten: ${{ steps.l.outputs.quoten }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: |
+          set -eo pipefail
+          c=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/caches?per_page=100&key=bsd-" -q '.actions_caches[]|select(.key|startswith("bsd-"))|{id,key}' | jq -sc .)
+          q=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" -q '.artifacts[]|select(.expired==false and .created_at<"2026-12-29T14:24:00Z")|select(.name|test("^(quoten-roh-.*|markt-prognose-.*|wert-archiv)$"))|{id,name}' | jq -sc .)
+          echo "caches=$c" >> "$GITHUB_OUTPUT"; echo "quoten=$q" >> "$GITHUB_OUTPUT"
+          echo "Zwischenspeicher: $(jq length <<<"$c"), Quoten-Artefakte: $(jq length <<<"$q")" | tee -a "$GITHUB_STEP_SUMMARY"
+          node core/data/ablage.js anlegen --streng
+  quoten_sichern:
+    needs: liste
+    if: needs.liste.outputs.quoten != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: &quoten
+      TRESOR_SCHLUESSEL: ${{ secrets.ODDS_API_KEY }}
+      TRESOR_SCHLUESSEL_2: ${{ secrets.BSD_API_KEY }}
+      LISTE: ${{ needs.liste.outputs.quoten }}
+      NAME: quoten-altbestand-${{ github.run_id }}.enc
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash core/data/altbestand_laden.sh "$RUNNER_TEMP/original"
+      - run: |
+          node core/data/tresor.js paket --streng --zweck quoten --von "$RUNNER_TEMP/original" --nach "$RUNNER_TEMP/aus/$NAME"
+          node core/data/ablage.js legen --streng --datei "$RUNNER_TEMP/aus/$NAME"
+  quoten_pruefen:
+    needs: [liste, quoten_sichern]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: *quoten
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash core/data/altbestand_laden.sh "$RUNNER_TEMP/original"
+      - run: |
+          node core/data/ablage.js holen --streng --vorsilbe "$NAME" --nach "$RUNNER_TEMP/ablage"
+          node core/data/tresor.js auspacken --streng --zweck quoten --von "$RUNNER_TEMP/ablage/$NAME" --nach "$RUNNER_TEMP/zurueck"
+          node core/data/tresor.js vergleich --streng --zweck quoten --von "$RUNNER_TEMP/original" --nach "$RUNNER_TEMP/zurueck"
+          TRESOR_SCHLUESSEL="$TRESOR_SCHLUESSEL_2" TRESOR_SCHLUESSEL_2= node core/data/tresor.js auspacken --streng --zweck quoten --von "$RUNNER_TEMP/ablage/$NAME" --nach "$RUNNER_TEMP/zurueck2"
+          node core/data/tresor.js vergleich --streng --zweck quoten --von "$RUNNER_TEMP/original" --nach "$RUNNER_TEMP/zurueck2"
+  cache_sichern:
+    needs: liste
+    if: needs.liste.outputs.caches != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        c: ${{ fromJSON(needs.liste.outputs.caches) }}
+    env: &cache
+      TRESOR_SCHLUESSEL: ${{ secrets.BSD_API_KEY }}
+      TRESOR_SCHLUESSEL_2: ${{ secrets.ODDS_API_KEY }}
+      NAME: altcache-${{ matrix.c.key }}-${{ github.run_id }}.enc
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: &laden
+          path: bsd_cache
+          key: ${{ matrix.c.key }}
+          fail-on-cache-miss: true
+      - run: |
+          node core/data/tresor.js paket --streng --zweck bsd --von bsd_cache --nach "$RUNNER_TEMP/aus/$NAME"
+          node core/data/ablage.js legen --streng --datei "$RUNNER_TEMP/aus/$NAME"
+  cache_pruefen:
+    needs: [liste, cache_sichern]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        c: ${{ fromJSON(needs.liste.outputs.caches) }}
+    env: *cache
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: *laden
+      - run: |
+          node core/data/ablage.js holen --streng --vorsilbe "$NAME" --nach "$RUNNER_TEMP/ablage"
+          node core/data/tresor.js auspacken --streng --zweck bsd --von "$RUNNER_TEMP/ablage/$NAME" --nach "$RUNNER_TEMP/zurueck"
+          node core/data/tresor.js vergleich --streng --zweck bsd --von bsd_cache --nach "$RUNNER_TEMP/zurueck"
+          TRESOR_SCHLUESSEL="$TRESOR_SCHLUESSEL_2" TRESOR_SCHLUESSEL_2= node core/data/tresor.js auspacken --streng --zweck bsd --von "$RUNNER_TEMP/ablage/$NAME" --nach "$RUNNER_TEMP/zurueck2"
+          node core/data/tresor.js vergleich --streng --zweck bsd --von bsd_cache --nach "$RUNNER_TEMP/zurueck2"
+  loeschen:
+    needs: [liste, quoten_pruefen, cache_pruefen]
+    if: inputs.aktion == 'sichern-und-loeschen'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: write
+    env:
+      CACHES: ${{ needs.liste.outputs.caches }}
+      QUOTEN: ${{ needs.liste.outputs.quoten }}
+    steps:
+      - name: Genau die geprueften Nummern loeschen
+        run: |
+          set -eo pipefail; n=0; m=0
+          for id in $(jq -r '.[].id' <<<"$QUOTEN"); do gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"; n=$((n+1)); done
+          for id in $(jq -r '.[].id' <<<"$CACHES"); do gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/caches/$id" >/dev/null; m=$((m+1)); done
+          echo "Geloescht: $n Quoten-Artefakte, $m Zwischenspeicher (alle vorher gesichert und verglichen)." | tee -a "$GITHUB_STEP_SUMMARY"

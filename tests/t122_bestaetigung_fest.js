@@ -98,7 +98,7 @@ function simuliere(tage, start, welt, seed){
     st=H.vergleichen(ar, VERS, LF.archivIndex(ar), pb, st, heute); st=kopie(st); pb=kopie(pb); log.push({ heute:heute, basis:H.aktivId(st), seit:st.basisSeit });
     var basis=H.aktivId(st), d=tag(heute,1), q=welt(t+1);
     for(var i=0;i<40;i++){ var h=0.25+0.5*R(), wahr=[h,0.24,0.76-h], z=R(), mix=function(m){ return m>=0?wahr.map(function(x,j){ return m*x+(1-m)*[0.45,0.27,0.28][j]; }):[wahr[2],wahr[1],wahr[0]].map(function(x,j){ return -m*x+(1+m)*[0.45,0.27,0.28][j]; }); };
-      var al={ core:mix(q.core), A:mix(q.A), F:mix(q.F), Bzz:mix(q.Bzz), Kw:mix(q.Kw===undefined?q.Bzz:q.Kw) }, alt={ A:al.A, F:al.F, Bzz:al.Bzz, Kw:al.Kw, basis:basis }; if(basis!=='core') alt.core=al.core;
+      var al={ core:mix(q.core), A:mix(q.A), F:mix(q.F), Bzz:mix(q.Bzz), Kw2:mix(q.Kw2===undefined?q.Bzz:q.Kw2) }, alt={ A:al.A, F:al.F, Bzz:al.Bzz, Kw2:al.Kw2, basis:basis }; if(basis!=='core') alt.core=al.core;
       ar.eintraege['t.1|'+d+'|h'+t+'_'+i+'|g'+t+'_'+i]={ liga:'t.1', datum:d, erstelltAm:heute, p:al[basis], alternativen:alt, wahr:wahr, zufall:z, spaet:(i<3 && t%9===0)?tag(d,20):null }; }
   }
   return { st:st, pb:pb, log:log };
