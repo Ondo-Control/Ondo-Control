@@ -19083,6 +19083,19 @@
      ],
      "basis": "core"
     }
+   },
+   "ergebnisDatum": "2026-12-30",
+   "ergebnis": {
+    "tore": "1:1",
+    "ausgang": "Remis",
+    "verlust": 1.291,
+    "treffer": false,
+    "verlustLetzter": 1.302,
+    "verlustAlternativenLetzter": {
+     "A": 1.2289,
+     "F": 1.2289,
+     "Absd": 1.2289
+    }
    }
   },
   "pt.1|2026-12-27|gilvicente|arouca": {
@@ -21650,6 +21663,24 @@
      "kw_best": -0.68,
      "kw_elf": 0.26
     }
+   },
+   "ergebnis": {
+    "tore": "2:5",
+    "ausgang": "Auswaertssieg",
+    "verlust": 1.1147,
+    "treffer": false,
+    "verlustLetzter": 1.1777,
+    "verlustAlternativenLetzter": {
+     "A": 1.1625,
+     "F": 1.166,
+     "Bzz": 1.1628,
+     "Kw": 1.1075
+    },
+    "verlustAlternativen": {
+     "A": 1.1111,
+     "F": 1.1202,
+     "Absd": 1.1111
+    }
    }
   },
   "en.1|2026-12-30|citycoventry|brentford": {
@@ -21777,6 +21808,24 @@
     "kw": {
      "kw_best": -0.69,
      "kw_elf": -0.28
+    }
+   },
+   "ergebnis": {
+    "tore": "1:3",
+    "ausgang": "Auswaertssieg",
+    "verlust": 0.5656,
+    "treffer": true,
+    "verlustLetzter": 0.5692,
+    "verlustAlternativenLetzter": {
+     "A": 0.5475,
+     "F": 0.5408,
+     "Bzz": 0.5473,
+     "Kw": 0.5938
+    },
+    "verlustAlternativen": {
+     "A": 0.542,
+     "F": 0.5432,
+     "Absd": 0.542
     }
    }
   },
@@ -21906,6 +21955,24 @@
      "kw_best": -0.12,
      "kw_elf": -0.08
     }
+   },
+   "ergebnis": {
+    "tore": "0:2",
+    "ausgang": "Auswaertssieg",
+    "verlust": 0.7361,
+    "treffer": true,
+    "verlustLetzter": 0.8007,
+    "verlustAlternativenLetzter": {
+     "A": 0.7468,
+     "F": 0.7474,
+     "Bzz": 0.7465,
+     "Kw": 0.8576
+    },
+    "verlustAlternativen": {
+     "A": 0.7244,
+     "F": 0.7377,
+     "Absd": 0.7244
+    }
    }
   },
   "en.1|2026-12-30|fulham|arsenal": {
@@ -22033,6 +22100,24 @@
     "kw": {
      "kw_best": -1.09,
      "kw_elf": 0.02
+    }
+   },
+   "ergebnis": {
+    "tore": "1:2",
+    "ausgang": "Auswaertssieg",
+    "verlust": 0.5259,
+    "treffer": true,
+    "verlustLetzter": 0.5009,
+    "verlustAlternativenLetzter": {
+     "A": 0.4598,
+     "F": 0.4579,
+     "Bzz": 0.4598,
+     "Kw": 0.5409
+    },
+    "verlustAlternativen": {
+     "A": 0.4769,
+     "F": 0.4698,
+     "Absd": 0.4769
     }
    }
   },
@@ -22162,6 +22247,24 @@
      "kw_best": -1.23,
      "kw_elf": 0.2
     }
+   },
+   "ergebnis": {
+    "tore": "0:4",
+    "ausgang": "Auswaertssieg",
+    "verlust": 0.6482,
+    "treffer": true,
+    "verlustLetzter": 0.6482,
+    "verlustAlternativenLetzter": {
+     "A": 0.6404,
+     "F": 0.637,
+     "Bzz": 0.6404,
+     "Kw": 0.6607
+    },
+    "verlustAlternativen": {
+     "A": 0.6704,
+     "F": 0.6814,
+     "Absd": 0.6704
+    }
    }
   },
   "en.1|2026-12-30|manchesterunited|sunderland": {
@@ -22290,6 +22393,24 @@
      "kw_best": 0.61,
      "kw_elf": 0.24
     }
+   },
+   "ergebnis": {
+    "tore": "2:0",
+    "ausgang": "Heimsieg",
+    "verlust": 0.6792,
+    "treffer": true,
+    "verlustLetzter": 0.6951,
+    "verlustAlternativenLetzter": {
+     "A": 0.6345,
+     "F": 0.6381,
+     "Bzz": 0.6347,
+     "Kw": 0.5734
+    },
+    "verlustAlternativen": {
+     "A": 0.643,
+     "F": 0.6486,
+     "Absd": 0.643
+    }
    }
   },
   "en.1|2026-12-30|newcastleunited|forestnottingham": {
@@ -22417,6 +22538,24 @@
     "kw": {
      "kw_best": 0.19,
      "kw_elf": -0.07
+    }
+   },
+   "ergebnis": {
+    "tore": "2:2",
+    "ausgang": "Remis",
+    "verlust": 1.3205,
+    "treffer": false,
+    "verlustLetzter": 1.3168,
+    "verlustAlternativenLetzter": {
+     "A": 1.3867,
+     "F": 1.3835,
+     "Bzz": 1.3867,
+     "Kw": 1.3827
+    },
+    "verlustAlternativen": {
+     "A": 1.3976,
+     "F": 1.3736,
+     "Absd": 1.3976
     }
    }
   },
@@ -31518,10 +31657,10 @@
  },
  "zusammenfassung": {
   "abgelegt": 529,
-  "bewertet": 447,
-  "offen": 82,
-  "logLoss": 1.028,
-  "trefferquote": 0.49,
+  "bewertet": 455,
+  "offen": 74,
+  "logLoss": 1.0251,
+  "trefferquote": 0.492,
   "vergleichZufall": 1.0986,
   "hinweis": "Nur vorab abgelegte Tipps. Ohne Quote kein Vergleich mit dem Markt; die Zahl ist erst mit vielen Spielen aussagekraeftig."
  }

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "abgerufenUtc": "2026-12-31T00:40:39Z",
+ "abgerufenUtc": "2026-12-31T17:14:52Z",
  "hinweis": "Nur Zaehlwerte und Feldnamen, keine Rohdaten.",
  "fehler": [],
  "statusEvents": {
@@ -159,12 +159,13 @@
   "keineElf": 0,
   "ausfaelleHeimMin1": 23,
   "ausfaelleGastMin1": 23,
-  "stundenBisAnstossMin": 84.3,
-  "stundenBisAnstossMax": 91.8,
+  "stundenBisAnstossMin": 67.7,
+  "stundenBisAnstossMax": 75.3,
   "ausfallGruende": {
    "injured/Cruciate Ligament Injury": 21,
    "suspended/yellow_card_accumulation_suspension": 4,
    "injured/Unknown": 7,
+   "suspended/yellow_or_red_card_suspension": 1,
    "injured/Appendicitis": 2,
    "injured/Muscle Injury": 32,
    "injured/Hamstring Injury": 15,
@@ -173,22 +174,21 @@
    "injured/Physical Discomfort": 6,
    "injured/Ligament Injury": 3,
    "injured/Groin Injury": 5,
-   "injured/Back Injury": 4,
    "injured/Finger Injury": 1,
    "injured/coach_decision": 2,
-   "injured/club_decision": 3,
+   "injured/club_decision": 2,
    "injured/Illness": 1,
    "injured/Knee Surgery": 1,
    "injured/Meniscus Injury": 7,
    "injured/Leg Injury": 4,
-   "injured/Ankle Injury": 8,
+   "injured/Ankle Injury": 7,
    "injured/Knee Injury": 8,
    "injured/Calf Injury": 4,
    "injured/Broken Nose": 1,
    "injured/fa_charge_of_improper_conduct": 1,
+   "injured/Back Injury": 3,
    "injured/Achilles Tendon Injury": 4,
    "injured/Hand Injury": 1,
-   "suspended/yellow_or_red_card_suspension": 1,
    "injured/Broken Foot": 1,
    "injured/Foot Injury": 3,
    "injured/Knock Injury": 2
@@ -202,7 +202,7 @@
  },
  "proben": [
   {
-   "gesehenUtc": "2026-12-31T00:40:40Z",
+   "gesehenUtc": "2026-12-31T17:14:52Z",
    "strukturLineups": {
     "/beta": "boolean",
     "/event_id": "number",
@@ -249,7 +249,7 @@
    }
   },
   {
-   "gesehenUtc": "2026-12-31T00:40:41Z",
+   "gesehenUtc": "2026-12-31T17:14:53Z",
    "strukturLineups": {
     "/beta": "boolean",
     "/event_id": "number",

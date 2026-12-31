@@ -3,27 +3,27 @@
  "quelle": "Bzzoiro Sports Data (Data licence 4.0: Speichern und KI-Training erlaubt, Rohdaten nicht weitergeben)",
  "hinweis": "Nur Zaehlwerte. Rohdaten liegen ausschliesslich im verschluesselten Zwischenspeicher des Laufs.",
  "lauf": {
-  "tage": 51,
-  "bsdSpiele": 3018,
-  "zugeordnet": 662,
-  "aufstellungen": 638,
-  "mitElf": 374,
-  "mitAusfallFeld": 375,
-  "kommendGeholt": 77,
+  "tage": 11,
+  "bsdSpiele": 354,
+  "zugeordnet": 98,
+  "aufstellungen": 79,
+  "mitElf": 79,
+  "mitAusfallFeld": 79,
+  "kommendGeholt": 71,
   "fehler": [],
   "abbruch": "alle Tage bis 2015-08-01 fertig",
   "rateLimitRest": null,
-  "anfragen": 689,
+  "anfragen": 90,
   "fertigBis": "2015-08-01",
   "idsGelernt": 402,
   "variante": 0
  },
  "bestand": {
-  "spiele": 48348,
-  "mitElf": 40689,
-  "bestaetigt": 43179,
-  "mitAusfaellen": 2145,
+  "spiele": 48357,
+  "mitElf": 40698,
+  "bestaetigt": 43187,
+  "mitAusfaellen": 2154,
   "monate": 130
  },
- "text": "Bzzoiro: 48348 unserer Spiele mit Aufstellung gesammelt (43179 bestaetigt, 2145 mit Ausfaellen). Dieser Lauf: 689 Anfragen, 662 Spiele zugeordnet, Stand rueckwaerts bis 2015-08-01. alle Tage bis 2015-08-01 fertig"
+ "text": "Bzzoiro: 48357 unserer Spiele mit Aufstellung gesammelt (43187 bestaetigt, 2154 mit Ausfaellen). Dieser Lauf: 90 Anfragen, 98 Spiele zugeordnet, Stand rueckwaerts bis 2015-08-01. alle Tage bis 2015-08-01 fertig"
 }

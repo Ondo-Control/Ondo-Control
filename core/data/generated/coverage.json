@@ -1,16 +1,16 @@
 {
  "schema": 1,
- "heute": "2026-12-29",
+ "heute": "2026-12-30",
  "aktuelleSaison": "2026-27",
  "summen": {
   "ligen": 15,
   "saisons": 186,
-  "spiele": 69511,
+  "spiele": 69519,
   "lernbestand": 59316,
   "nachRolle": {
    "lernen": 59316,
    "pruefen": 5677,
-   "spaeter": 2887,
+   "spaeter": 2895,
    "aus": 1631
   },
   "nachStatus": {
@@ -32,7 +32,7 @@
    "den.1": 54,
    "ned.2": 136,
    "jpn.1": 128,
-   "sco.1": 81,
+   "sco.1": 87,
    "sco.2": 69,
    "bel.1": 90,
    "aut.1": 60,
@@ -40,7 +40,7 @@
    "tur.1": 99,
    "gre.1": 77,
    "concacaf.nations.league": 106,
-   "club.friendly": 355,
+   "club.friendly": 368,
    "ned.cup": 62,
    "esp.copa_del_rey": 120,
    "caf.nations_qual": 96,
@@ -55,7 +55,7 @@
   },
   "verarbeitet": {
    "neu": 455,
-   "gefuellt": 870,
+   "gefuellt": 878,
    "bestaetigt": 74,
    "konflikt": 0,
    "doppelt": 0,
@@ -1140,16 +1140,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "169 von 380 Spielen der Doppelrunde",
+     "grund": "176 von 380 Spielen der Doppelrunde",
      "teams": 20,
      "soll": 380,
      "angesetzt": 380,
-     "mitErgebnis": 169,
+     "mitErgebnis": 176,
      "zusatz": 0,
-     "gespeichert": 169,
+     "gespeichert": 176,
      "quellen": {
       "of": 36,
-      "espn": 124,
+      "espn": 131,
       "beide": 9
      },
      "ofDatei": true,
@@ -3702,16 +3702,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "137 von 306 Spielen der Doppelrunde",
+     "grund": "138 von 306 Spielen der Doppelrunde",
      "teams": 18,
      "soll": 306,
      "angesetzt": 306,
-     "mitErgebnis": 137,
+     "mitErgebnis": 138,
      "zusatz": 0,
-     "gespeichert": 137,
+     "gespeichert": 138,
      "quellen": {
       "of": 50,
-      "espn": 79,
+      "espn": 80,
       "beide": 8
      },
      "ofDatei": true,

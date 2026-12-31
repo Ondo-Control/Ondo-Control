@@ -6,14 +6,14 @@
    "schnitt": "Spiel-Luecke: Wikipedia-Aufrufe",
    "wert": "Wikipedia-Aufrufe",
    "klasse": "alle",
-   "spiele": 12,
+   "spiele": 10,
    "suchwoerter": [
     "football",
     "wikipedia",
     "aufrufe",
     "data"
    ],
-   "gewicht": 1.933,
+   "gewicht": 1.938,
    "platz": "Gewicht"
   },
   {
@@ -21,14 +21,14 @@
    "schnitt": "Spiel-Luecke: Bzzoiro Sports Data (Aufstellung)",
    "wert": "Bzzoiro Sports Data (Aufstellung)",
    "klasse": "alle",
-   "spiele": 2,
+   "spiele": 1,
    "suchwoerter": [
     "football",
     "bzzoiro",
     "sports",
     "data"
    ],
-   "gewicht": 1.933,
+   "gewicht": 1.938,
    "platz": "Gewicht"
   },
   {
@@ -38,27 +38,14 @@
    "klasse": "alle",
    "spiele": 0,
    "suchwoerter": null,
-   "gewicht": 1.846,
+   "gewicht": 1.857,
    "platz": "Gewicht"
   }
  ],
- "hinweise": 28,
+ "hinweise": 40,
  "brauchbar": 28,
  "abgelehnt": 1,
- "fehler": [
-  {
-   "beschaffer": "openalex",
-   "fehler": "HTTP 429 von https://api.openalex.org/works"
-  },
-  {
-   "beschaffer": "openalex",
-   "fehler": "HTTP 429 von https://api.openalex.org/works"
-  },
-  {
-   "beschaffer": "openalex",
-   "fehler": "HTTP 429 von https://api.openalex.org/works"
-  }
- ],
+ "fehler": [],
  "kandidaten": [
   {
    "spur": "spiel-luecke",
@@ -98,8 +85,8 @@
   },
   {
    "spur": "spiel-luecke",
-   "name": "Could Your Town Fit in Its Stadium? Sports Venues Bigger than the Towns They Stand In",
-   "quelle": "https://zenodo.org/records/24136293",
+   "name": "Wikipedia Academic Disciplines Network",
+   "quelle": "https://zenodo.org/records/7703245",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -110,8 +97,8 @@
   },
   {
    "spur": "spiel-luecke",
-   "name": "Wikipedia Academic Disciplines Network",
-   "quelle": "https://zenodo.org/records/7703245",
+   "name": "Could Your Town Fit in Its Stadium? Sports Venues Bigger than the Towns They Stand In",
+   "quelle": "https://zenodo.org/records/24136293",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -146,9 +133,9 @@
   },
   {
    "spur": "spiel-luecke",
-   "name": "French indirectly named entities",
-   "quelle": "https://zenodo.org/records/5158253",
-   "lizenz": "cc-by-4.0",
+   "name": "TopiOCQA raw Wikipedia data",
+   "quelle": "https://zenodo.org/records/6173228",
+   "lizenz": "cc-zero",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
     "zenodo"
@@ -158,9 +145,9 @@
   },
   {
    "spur": "spiel-luecke",
-   "name": "TopiOCQA raw Wikipedia data",
-   "quelle": "https://zenodo.org/records/6173228",
-   "lizenz": "cc-zero",
+   "name": "Number of scholarly articles by country",
+   "quelle": "https://zenodo.org/records/4051056",
+   "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
     "zenodo"
@@ -206,8 +193,8 @@
   },
   {
    "spur": "spiel-luecke",
-   "name": "DISTRIBUTION OF TRAINING LOADS IN THE ANNUAL CYCLE OF FOOTBALL PLAYERS",
-   "quelle": "https://zenodo.org/records/18752291",
+   "name": "IMPROVING THE METHODOLOGY OF APPLYING MODERN TRAINING METHODS TO ENHANCE FOOTBALL PLAYERS' SPECIFIC PHYSICAL PREPARATION",
+   "quelle": "https://zenodo.org/records/24985346",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -218,8 +205,8 @@
   },
   {
    "spur": "spiel-luecke",
-   "name": "IMPROVING THE METHODOLOGY OF APPLYING MODERN TRAINING METHODS TO ENHANCE FOOTBALL PLAYERS' SPECIFIC PHYSICAL PREPARATION",
-   "quelle": "https://zenodo.org/records/24985346",
+   "name": "DISTRIBUTION OF TRAINING LOADS IN THE ANNUAL CYCLE OF FOOTBALL PLAYERS",
+   "quelle": "https://zenodo.org/records/18752291",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -242,8 +229,8 @@
   },
   {
    "spur": "spiel-luecke",
-   "name": "PEDAGOGICAL DIAGNOSTIC CRITERIA FOR ASSESSING THE TECHNICAL PREPAREDNESS OF FIRST LEAGUE FOOTBALL PLAYERS THROUGH TRAINING EQUIPMENT",
-   "quelle": "https://zenodo.org/records/20103388",
+   "name": "THE EFFECTIVENESS OF MODERN TRAINING METHODS IN DEVELOPING THE PHYSICAL FITNESS OF YOUNG FOOTBALLERS",
+   "quelle": "https://zenodo.org/records/21382969",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -254,8 +241,8 @@
   },
   {
    "spur": "spiel-luecke",
-   "name": "THE EFFECTIVENESS OF MODERN TRAINING METHODS IN DEVELOPING THE PHYSICAL FITNESS OF YOUNG FOOTBALLERS",
-   "quelle": "https://zenodo.org/records/21382969",
+   "name": "PEDAGOGICAL DIAGNOSTIC CRITERIA FOR ASSESSING THE TECHNICAL PREPAREDNESS OF FIRST LEAGUE FOOTBALL PLAYERS THROUGH TRAINING EQUIPMENT",
+   "quelle": "https://zenodo.org/records/20103388",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -386,8 +373,8 @@
   },
   {
    "spur": "gesamt",
-   "name": "TECHNOLOGY FOR DEVELOPING THE ACCURACY AND SPEED OF TECHNICAL ACTIONS IN FIRST LEAGUE FOOTBALL PLAYERS THROUGH SIMULATOR-BASED EXERCISES",
-   "quelle": "https://zenodo.org/records/20108711",
+   "name": "DIGITAL MONITORING AND VIDEO-BASED FEEDBACK IN THE INDIVIDUALIZATION OF FOOTBALL TRAINING",
+   "quelle": "https://zenodo.org/records/25102475",
    "lizenz": "cc-by-4.0",
    "lizenzSeite": "auf der Seite bestaetigt",
    "genanntVon": [
@@ -397,27 +384,68 @@
    "felder": []
   }
  ],
- "nurLiteratur": [],
+ "nurLiteratur": [
+  {
+   "name": "Anatomie eines trending topics: Methoden zur visualisierung von retweet-ketten",
+   "quelle": "https://openalex.org/W1620263757"
+  },
+  {
+   "name": "Sechster Teil: Gesamtergebnis und Ausblick",
+   "quelle": "https://openalex.org/W3202833724"
+  },
+  {
+   "name": "Associations between Hamstring Fatigue and Sprint Kinematics during a Simulated Football (Soccer) Match",
+   "quelle": "https://openalex.org/W3179195868"
+  },
+  {
+   "name": "Neophyte experiences of football (soccer) match analysis: a multiple case study approach",
+   "quelle": "https://openalex.org/W2789714181"
+  },
+  {
+   "name": "Hamstrings on focus: Are 72 hours sufficient for recovery after a football (soccer) match? A multidisciplinary approach based on hamstring injury risk factors and histology",
+   "quelle": "https://openalex.org/W4401220272"
+  },
+  {
+   "name": "Psychological stress in referees during a football (soccer) match: a potential cause of burnout and cardiac risk",
+   "quelle": "https://openalex.org/W7172533791"
+  },
+  {
+   "name": "Activity profiles of professional soccer, rugby league and Australian football match play",
+   "quelle": "https://openalex.org/W2027760398"
+  },
+  {
+   "name": "Football (soccer) match-derived hamstring muscles residual fatigue can be monitored using early rate of torque development",
+   "quelle": "https://openalex.org/W4405852580"
+  },
+  {
+   "name": "Total Distance Covered During Football (Soccer) Matches Predict Performance in the FIFA World Cup Brazil 2014",
+   "quelle": "https://openalex.org/W2468403816"
+  },
+  {
+   "name": "Biomarkers of post-match recovery in semi-professional and professional football (soccer)",
+   "quelle": "https://openalex.org/W4364376815"
+  }
+ ],
  "hinweis": "Alles hier ist ein Hinweis, kein Beleg. Ein Datensatz wird erst Merkmal, wenn seine Lizenz auf der Seite steht, er ins Repo aufgenommen ist und das Merkmal die Zeit- und Huerdenpruefung besteht.",
- "text": "Ich habe 3 Suchauftraege gestellt (Spuren: spiel-luecke, gesamt) und 28 Hinweise gefunden, davon 28 mit passender Lizenz. 3 Abruf(e) sind ausgefallen. Kandidaten: THE STORY OF THE BALLON D'OR: THE HISTORY, EVOLUTION, AND PRESTIGE OF FOOTBALL'S ULTIMATE INDIVIDUAL PRIZE; Data from: Robust clustering of languages across Wikipedia growth; Where Football Clubs Come From: Founding Years of Association Football Clubs in Wikidata, from Sheffield FC in 1857 to Today. Aufnahme und Pruefung als Merkmal sind der naechste Schritt.",
+ "text": "Ich habe 3 Suchauftraege gestellt (Spuren: spiel-luecke, gesamt) und 40 Hinweise gefunden, davon 28 mit passender Lizenz. Kandidaten: THE STORY OF THE BALLON D'OR: THE HISTORY, EVOLUTION, AND PRESTIGE OF FOOTBALL'S ULTIMATE INDIVIDUAL PRIZE; Data from: Robust clustering of languages across Wikipedia growth; Where Football Clubs Come From: Founding Years of Association Football Clubs in Wikidata, from Sheffield FC in 1857 to Today. Aufnahme und Pruefung als Merkmal sind der naechste Schritt.",
  "gewichte": {
-  "spiel-luecke": 1.938,
-  "gesamt": 1.857
+  "spiel-luecke": 1.941,
+  "gesamt": 1.867
  },
  "auswahl": [
   {
    "spur": "spiel-luecke",
-   "gewicht": 1.933,
+   "gewicht": 1.938,
    "platz": "Gewicht"
   },
   {
    "spur": "spiel-luecke",
-   "gewicht": 1.933,
+   "gewicht": 1.938,
    "platz": "Gewicht"
   },
   {
    "spur": "gesamt",
-   "gewicht": 1.846,
+   "gewicht": 1.857,
    "platz": "Gewicht"
   }
  ]

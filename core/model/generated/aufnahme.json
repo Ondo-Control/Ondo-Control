@@ -31,15 +31,11 @@
    ]
   },
   {
-   "name": "Could Your Town Fit in Its Stadium? Sports Venues Bigger than the Towns They Stand In",
-   "quelle": "https://zenodo.org/records/24136293",
+   "name": "Wikipedia Academic Disciplines Network",
+   "quelle": "https://zenodo.org/records/7703245",
    "lizenz": "cc-by-4.0",
-   "dateien": [
-    {
-     "datei": "venues.csv",
-     "grund": "Spalten fuer Datum, Heim und Gast nicht erkannt"
-    }
-   ]
+   "dateien": [],
+   "grund": "keine passende CSV-Datei (bis 25 MB) gefunden"
   },
   {
    "name": "Bzzoiro gemessene Torchancen",
@@ -48,40 +44,16 @@
    "dateien": [
     {
      "datei": "bzzoiro-xg",
-     "zugeordnet": 9236,
-     "abdeckung": 0.99,
-     "stand": "2026-12-29",
-     "versuche": [
-      {
-       "entscheidung": "abgelehnt",
-       "z": -0.44,
-       "vorsprung": -0.001033,
-       "standardfehler": 0.0023373,
-       "huerde": 3.8,
-       "spiele": 2186,
-       "name": "dq_xg_eigen"
-      },
-      {
-       "entscheidung": "abgelehnt",
-       "z": -0.54,
-       "vorsprung": -0.001236,
-       "standardfehler": 0.00228881,
-       "huerde": 3.8,
-       "spiele": 2186,
-       "name": "dq_xg_gegen"
-      }
-     ],
-     "gewaehlt": []
+     "grund": "Wiederholung von Pruefbuch-Versuch 18 (gleicher Stand), keine neue Entscheidung"
     }
-   ],
-   "gewaehlt": []
+   ]
   }
  ],
  "angenommen": 0,
- "abgelehnt": 2,
+ "abgelehnt": 0,
  "verworfeneQuellen": 5,
  "fehlerSumme": 0,
  "versucheGesamt": 30,
- "text": "Ich habe 5 Datenquelle(n) angesehen: 0 Merkmal(e) uebernommen, 2 geprueft und verworfen, 5 Quelle(n) ohne passende Daten.",
+ "text": "Ich habe 5 Datenquelle(n) angesehen: 0 Merkmal(e) uebernommen, 0 geprueft und verworfen, 5 Quelle(n) ohne passende Daten.",
  "quellenKreis": []
 }

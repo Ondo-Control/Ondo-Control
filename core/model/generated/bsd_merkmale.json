@@ -1,9 +1,9 @@
 {
  "schema": 1,
  "stand": "2026-12-31",
- "gesammelt": 48238,
- "doppeltZusammengefuehrt": 110,
- "ohneWert": 48051,
+ "gesammelt": 48240,
+ "doppeltZusammengefuehrt": 117,
+ "ohneWert": 48052,
  "monate": [
   {
    "monat": "2010-08",
@@ -1847,19 +1847,19 @@
   },
   {
    "monat": "2026-12",
-   "gesammelt": 417,
-   "elfVoll": 416,
+   "gesammelt": 418,
+   "elfVoll": 417,
    "mitWert": 117,
-   "coreSpiele": 414,
-   "zugeordnet": 110,
-   "davonVersiegelt": 110,
+   "coreSpiele": 422,
+   "zugeordnet": 117,
+   "davonVersiegelt": 117,
    "davonFrei": 0
   },
   {
    "monat": "2027-01",
-   "gesammelt": 70,
-   "elfVoll": 70,
-   "mitWert": 70,
+   "gesammelt": 71,
+   "elfVoll": 71,
+   "mitWert": 71,
    "coreSpiele": 0,
    "zugeordnet": 0,
    "davonVersiegelt": 0,
@@ -1936,12 +1936,13 @@
   "2027-01-06|venezia|roma",
   "2027-01-06|genoa|monza",
   "2027-01-06|napoli|cagliari",
-  "2027-01-06|sassuolo|udinese"
+  "2027-01-06|sassuolo|udinese",
+  "2027-01-07|manchesterunited|newcastleunited"
  ],
  "bericht": {
   "zugeordnet": 0,
   "abdeckung": 0,
-  "kommend": 70,
+  "kommend": 71,
   "versuche": [],
   "gewaehlt": [],
   "grund": "sammle noch: 0 Spiele mit Werten (0 % im gesammelten Zeitraum); verlangt 1500 und 60 %"
