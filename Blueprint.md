@@ -3,8 +3,8 @@
 *Das zentrale Fundament-Dokument. Unsere "einzige Quelle der Wahrheit".*
 *Jede wichtige Entscheidung wird hier festgehalten, damit nichts in verstreuten Chats verloren geht.*
 
-**Version:** 0.196
-**Stand:** 25. Dezember 2026
+**Version:** 0.197
+**Stand:** 31. Dezember 2026
 **Arbeitstitel:** Ondo Control *(vom Besitzer bestätigt am 4.7.2026; ChatGPT schlug "ORION" vor — Entscheidung liegt allein beim Besitzer)*
 
 
@@ -357,6 +357,8 @@ Oder soll er nur verifizierte Fakten bewerten? Die neunte Fehlerart vom 31.7. ve
 **✅ Geschlossen — Finanzen und automatisches Handeln** *(entschieden Ondo, 3.12.2026, ergänzt 16:19)*: Ondo gibt das automatische Handeln des Core mit einem festen Betrag (Stufe 9, `core/FINANZEN.md`) als **Option** frei. **Ondo entscheidet selbst, ob und wann er sie nutzt.** Es ist keine Voreinstellung; nichts davon ist gebaut oder eingeschaltet, und Stufe 7 (Finanzen) bleibt bis dahin Analyse und Tipp. Die Freigabe ist nicht auf Finanzen beschränkt und nicht an Vorbedingungen gebunden, die andere setzen: auch Ondos frühere Regel „kein echtes Geld ohne belegten Vorteil“ bindet ihn nicht mehr, er entscheidet das selbst. Der Core zeigt ihm weiter, was gemessen ist (Vorteil ja/nein, mit Zahlen), damit er in Kenntnis entscheidet. Die Sicherheitsvorschläge in `core/FINANZEN.md` (Betragsgrenze im Code, Bestätigung je Aktion, Protokoll, Notaus) sind Vorschläge zum Bau, keine Vorbedingung. Es geht nur um Ondos eigenes Geld. Einzahlen und Auszahlen macht Ondo selbst, nie der Core (so auch Abschnitt 7, „Einzahlungen — nein“).
 
 **✅ Geschlossen — Täglicher Lernbetrieb des Core** *(entschieden Ondo, 23.12.2026, nach unabhängiger Prüfung durch ChatGPT)*: Der Core lernt ab jetzt selbstständig im täglichen, zeitgesteuerten Lauf weiter (`core-daten.yml`). Das ist wie bei der Ergebnis-Automatik eine ausdrücklich beauftragte Ausnahme von Grenze 1. Drei Regeln gelten dabei: Der Core lernt nur aus neuen Spielen, die er vorher getippt hat und deren Ergebnis feststeht. Er übernimmt Erkenntnisse und andere Verfahren nur nach statistisch gültiger Bestätigung; diese Anforderungen werden nicht nachträglich gesenkt. Laufende Kosten: 0 €. Priorität ist jetzt die messbare Verbesserung der Leistungsfähigkeit, nicht mehr die Inbetriebnahme. Ein funktionierender Lernbetrieb ist kein Beleg für bessere Prognosen; dieser Nachweis steht aus (Backlog-Punkt 94).
+
+**✅ Geschlossen — Technische Abnahme des Core** *(entschieden Ondo, 31.12.2026, nach unabhängiger Prüfung durch ChatGPT)*: Ondo erteilte die Abnahme unter zwei Bedingungen, beide sind seit dem Lauf vom 31.12.2026 belegt: Das Quoten-Archiv wird dauerhaft gesichert, und eine gescheiterte oder übersprungene Pflichtsicherung macht den Lauf rot, während die Tagesdaten gespeichert bleiben. Damit ist die bisherige Entwicklungsphase abgeschlossen. Der Core arbeitet, lernt und misst selbstständig weiter, ohne grundlegende Umbauten, ohne Änderung der statistischen Anforderungen und ohne zusätzliche Kosten. **Die Abnahme ist keine Freigabe für echte Geldeinsätze:** Diese bleiben ausgeschlossen, bis ein wirtschaftlicher Nutzen belegt ist (Ondo, 29.12.2026); das geht der Aussage dazu im Eintrag „Finanzen und automatisches Handeln“ vor. Die Anbindung an die App ist ein separater Auftrag.
 
 **✅ Geschlossen — Rollenmodell** *(ChatGPT, 23.7.; Einwände Claude · entschieden Ondo, 7.9.2026: „wenn du das für richtig hältst, dann ja nach deiner Empfehlung")*: Eingetragen als **Abschnitt 2e**, bewusst minimal — die schon in `STAND.md` stehenden Rollen plus die eine noch wirksame Konfliktregel, keine neue Hierarchie und keine weiteren Unterregeln (Ondos ausdrückliche Sorge vor zu vielen Regeln, die die Arbeit erschweren).
 

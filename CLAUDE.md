@@ -199,9 +199,9 @@ Punkt 73, nicht hier wiederholt (Punkt 45).
 `.claude/hooks/claude_md_frisch.py` vergleicht sie bei jedem Sitzungsstart und erinnert an
 eine Erneuerung, sobald einer abweicht. Er erneuert nichts von selbst.*
 
-- STAND.md — `adb234d3ea8ac94499b0751cf34561608db05d04`
-- Ondo-Control-Backlog.md — `b5aeba72639b35c842bbd3911e0ec3e618a7b51b`
-- Blueprint.md — `74a4f8c85e68efe14fb0c27f4262f7969f4edb10`
-- Ondo-Core-Architektur.md — `7cdad3471e7254adfb0eaad91130c865bd619c5d`
+- STAND.md — `9e9e7e5215f174ec105859c7e3661493962765f8`
+- Ondo-Control-Backlog.md — `144b1b0cc3c5d52bb4385c4b0d6bdaec0c7b686a`
+- Blueprint.md — `cf367c9bbf479d8114ac9b034cf2c14c8112c8d0`
+- Ondo-Core-Architektur.md — `4b8d978324c6ffa28059155b70b787fde6029b2a`
 
-*Prüfstand nachgeführt am 28.12.2026 (nur Hashes; Anlass: Ondos Freigabe des täglichen Lernbetriebs, Fassung 197, Blueprint 0.196, Architektur 0.22). Für diese Datei inhaltlich nicht berührt.*
+*Prüfstand nachgeführt am 31.12.2026 (nur Hashes; Anlass: Ondos technische Abnahme des Core, Fassung 198, Blueprint 0.197, Architektur 0.23). Für diese Datei inhaltlich nicht berührt.*

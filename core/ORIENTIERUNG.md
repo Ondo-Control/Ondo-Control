@@ -1,10 +1,10 @@
-# Ondo Core — Orientierung (16.11.2026, ergänzt 3.12. und 15.12.2026)
+# Ondo Core — Orientierung (16.11.2026, Stand 31.12.2026)
 
 Diese Datei ist eine Orientierung, keine Regel. Sie sagt, in welcher Reihenfolge am Core
 weitergearbeitet wird und was dafür schon klar ist. Gebaut wird erst nach Ondos Ja (Artikel 8).
 Zahlen stehen nicht hier, sondern in `core/model/generated/bericht.json`. Status: Backlog-Punkt 94.
 
-**Stand 15.12.2026:** Der Lernkreis (Fehler → Logik → Suche → Aufnahme → Prüfung → Tipp) ist gebaut und läuft täglich, bringt aber noch keinen nachweisbaren Gewinn: keine Merkmalsgruppe besteht die Hürde, keine Lehre aus Durchgängen hält, Bzzoiro liefert erst 40 nutzbare Spiele, die Suche nur unbrauchbare Treffer. Die Gesamtprüfung durch Claude Code ist beauftragt. Messstand: `STAND.md`, „Versionen"; offen: Backlog-Punkt 94.
+**Stand 31.12.2026:** Der Core ist technisch abgenommen (Ondo, 31.12.2026). Er arbeitet täglich selbstständig: Er tippt, wertet aus, lernt aus freigegebenen neuen Spielen, prüft neue Erkenntnisse und misst seine Prognosen und die simulierte Wirtschaftlichkeit. Die bisherige Entwicklungsphase ist abgeschlossen, grundlegende Umbauten sind nicht vorgesehen. Die Abnahme ist keine Freigabe für echte Geldeinsätze. Ein wirtschaftlicher Nutzen ist nicht belegt. Messstand: `STAND.md`, „Versionen"; offen: Backlog-Punkt 94.
 
 > **Ergänzt 3.12.2026:** Der Abschnitt „Was heute steht“, die Reihenfolge und „Nicht vor dem jeweiligen Schritt“ sind unten nachgeführt. Die Tabelle K1–K5 und die Forderungen vom 14.11. bleiben als Geschichte stehen; Forderung 3 (Beförderung) ist seit 16.11. erledigt. Maßgeblich für den Stand: `STAND.md` (Abschnitt „Versionen“), Backlog-Punkt 94, `core/model/generated/bericht.json`.
 
@@ -23,9 +23,9 @@ Zahlen stehen nicht hier, sondern in `core/model/generated/bericht.json`. Status
 
 ## Was heute steht
 - `core/data/`: geprüfter Spielbestand, täglicher Bau.
-- `core/model/`: Rechenmodell mit Angriff und Abwehr je Mannschaft, Rücktest, Selbstprüfung.
-  Es lernt Mannschaften. Es bleibt deshalb nur die Messlatte, die das neue Gehirn schlagen muss.
-- Die App speichert keine Quote je Spiel. Gegen den Markt ist der Core darum nicht prüfbar.
+- `core/model/`: Hauptmodell (Spielstärke) und Aufstellungsmodell, dazu Alternativen, die nur mittippen. Das Grundmodell mit Angriff und Abwehr je Mannschaft bleibt die Messlatte.
+- Der Lernkreis läuft täglich (`core-daten.yml`). Aufbau: `Ondo-Core-Architektur.md`, Abschnitt 1f.
+- Der Abstand zu den Buchmachern wird mit Quoten gemessen, die nur verschlüsselt gespeichert werden. Wetten werden nur simuliert.
 - Der Core ist nicht an die App angebunden. Seine Regeln stehen in `core/REGELN.md`, sein Trainingsraum in `raum.json`.
 
 ## Klar und ohne neue Entscheidung umsetzbar
@@ -69,12 +69,14 @@ Zahlen stehen in `STAND.md` und in den Berichtsdateien, nicht hier. Alle Tests t
 - **Nicht belegt:** echter Aufruf von Groq und OpenRouter (Google seit 3.12. live belegt, Browser-Zugriff aller drei bestätigt), Anbindung der KIs der App, Google-Abruf (nur Attrappen), Finanzdaten.
 
 ## Reihenfolge heute (ersetzt die Reihenfolge von oben)
-1. Stufe 7 Finanzen ausbauen, sobald eine Datenquelle mit belegter Lizenz da ist (nach den Fußball-Erkenntnissen).
-2. Stufe 8: Anbindung des Core an die App, erst nach abgeschlossenem Training (Ondos Entscheidung).
-3. Stufe 9: Handeln mit festem Betrag, wenn und wann Ondo es einschaltet.
-4. Offen daneben: Quotenbasis und Test gegen den Markt, Nachrichten-Aufbau (anderer Weg als GDELT-DOC), echte Tests der Sprach-Kette.
+1. Der Core sammelt selbstständig neue Spiele. Der erste Vergleich der Verfahren kommt bei 500 Spielen, die erste Prüfung der Wirtschaftlichkeit bei 500 simulierten Wetten. Die Anforderungen werden nicht gesenkt.
+2. Stufe 8: Anbindung des Core an die App, als separater nächster Auftrag (Ondo, 31.12.2026).
+3. Stufe 7 Finanzen ausbauen, sobald eine Datenquelle mit belegter Lizenz da ist.
+4. Stufe 9: Handeln mit festem Betrag, nur mit Ondos eigener Freigabe.
+5. Offen daneben: Aufstellungsmodell mit neuen Spielen, Nachrichten-Aufbau (anderer Weg als GDELT-DOC), echte Tests der Sprach-Kette.
 
 ## Weiterhin nicht vor dem jeweiligen Schritt
-- Keine Anbindung an die App vor abgeschlossenem Training.
-- Echtes Geld: Ondo entscheidet selbst, ob und wann (Stufe 9). Der Core zeigt vorher, was gemessen ist.
+- Keine Anbindung an die App ohne eigenen Auftrag von Ondo.
+- Kein Wechsel eines Verfahrens mit Kaderwerten in die Tipps ohne Ondos Freigabe.
+- Echtes Geld: ausgeschlossen, bis ein wirtschaftlicher Nutzen belegt ist (Ondo, 29.12.2026). Danach entscheidet allein Ondo.
 - Fremde Quoten-Rohdaten nie ins öffentliche Repo.

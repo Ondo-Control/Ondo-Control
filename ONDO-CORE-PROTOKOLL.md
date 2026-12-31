@@ -40,3 +40,6 @@ Verfassungsartikel geändert, keine neue Arbeitsregel.*
 
 *Fassung 0.21 — 15.12.2026: Hinweis zum Stand. Der Core in `core/` hat inzwischen einen Lernkreis (Fehlerlogik, Fehlerkarte, Durchgänge, Spielprüfung je Tipp, Suche, Aufnahme, Bzzoiro); Stand und Messwerte: `STAND.md`, Abschnitt „Versionen", offene Punkte: Backlog-Punkt 94. Abschnitte 0 bis 10 sonst unverändert.*
 *Fassung 0.22 — 25.12.2026: Abschnitt 1f ergänzt (Lernkreis des Core im täglichen Betrieb, Backlog-Punkt 94). Die Kopfzeile zu Fassung 0.21 steht wortgleich darüber.*
+
+*Fassung 0.22 — 25.12.2026: Abschnitt 1f ergänzt (Lernkreis des Core im täglichen Betrieb). Stand und Messwerte: `STAND.md`, Abschnitt „Versionen", offene Punkte: Backlog-Punkt 94. Die übrigen Abschnitte unverändert.*
+*Fassung 0.23 — 31.12.2026: Abschnitt 1f ergänzt (Schritt 7 Freigabepflicht für Verfahren mit Kaderwerten, neuer Schritt 9 Pflichtsicherung; Backlog-Punkt 94). Die Kopfzeile zu Fassung 0.22 steht wortgleich darüber.*

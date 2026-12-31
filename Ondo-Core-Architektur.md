@@ -1,6 +1,6 @@
 # ONDO CORE v1 — Architektur-Entwurf
 *Antwort auf die Architektur-Anfrage von ChatGPT (5.7.2026). Autor: Claude. Status: Entwurf zur gemeinsamen Prüfung.*
-*Fassung 0.22 — 25.12.2026: Abschnitt 1f ergänzt (Lernkreis des Core im täglichen Betrieb). Stand und Messwerte: `STAND.md`, Abschnitt „Versionen", offene Punkte: Backlog-Punkt 94. Die übrigen Abschnitte unverändert.*
+*Fassung 0.23 — 31.12.2026: Abschnitt 1f ergänzt (Freigabepflicht für Verfahren mit Kaderwerten, Pflichtsicherung am Ende des Laufs). Stand und Messwerte: `STAND.md`, Abschnitt „Versionen", offene Punkte: Backlog-Punkt 94. Die übrigen Abschnitte unverändert.*
 *Fassung 0.20 — 3.12.2026: Hinweis ergänzt, sonst nichts geändert. Die Abschnitte 0 bis 3 und 6 bis 10 beschreiben das Modell „Gehirn = Sprachmodell hinter `askBrain`“ für die App (`beta.html`). Der Core in `core/` folgt Ondos heutigem Ziel: Er denkt selbst (Prüfstand, Merkmalsbau, Lernen, Lücken, Unsicherheit, Wissen holen); Sprachmodelle sind nur Vorschlagsgeber (Stufe 6) und Übersetzer (Sprache Stufe 2). Massgeblich dafür: `core/PLAN.md`, `core/ORIENTIERUNG.md`, `core/FINANZEN.md` und `STAND.md`, Abschnitt „Versionen“. Eine Zusammenführung beider Beschreibungen steht aus.*
 *Fassung 0.19 — 15.11.2026: Abschnitt 5 berichtigt — `maxEinsatz` wird nur an einer Stelle durchgesetzt, nicht an zweien. Nichts sonst geändert.*
 *Fassung 0.18 — 26.9.2026: Abschnitt 1e präzisiert die gebaute ISO-3166-1-/`Intl.DisplayNames`-Normalisierung für Nationalmannschaften (Backlog-Punkt 87, `beta.html` v19.20.0). Vereinsresolver und Stufe 3 unverändert.*
@@ -414,10 +414,15 @@ durchläuft den Kreis; gespeichert wird nur, wenn alle Tests bestehen.
 6. **Bestätigen:** Ein Kandidat wird an anderen Spielen geprüft als an denen, aus denen er entstand
    (`bestaetigung.js`). Alle Tests teilen sich ein festes Fehlerbudget (`pruefbuch.js`).
 7. **Anwenden und kontrollieren:** Nur Bestätigtes geht in die Tipps (`erkenntnisse.js`,
-   `quellen_kreis.js`). Verschlechtert es die Tipps, wird es zurückgenommen.
+   `quellen_kreis.js`). Verschlechtert es die Tipps, wird es zurückgenommen. Verfahren mit Kaderwerten
+   tippen nur mit; in die Tipps kommen sie erst mit Ondos Freigabe.
 8. **Selbstprüfung und Speichern:** `selbstpruefung.js` prüft an den einzelnen Spielen, ob das Modell
    nur mit erlaubten Daten gelernt hat. Der Schritt schreibt einen Bericht und hält den Lauf selbst
    nicht an; das Speichern verhindert erst ein gescheiterter Test.
+9. **Dauerhaft sichern:** Bzzoiro-Daten und Quoten-Archiv werden verschlüsselt in einem
+   unveröffentlichten Release-Entwurf abgelegt (`core-tresor`), der letzte Stand jedes Monats bleibt.
+   Der letzte Schritt des Laufs steht nach dem Speichern: Ist eine Pflichtsicherung gescheitert oder
+   übersprungen, wird der Lauf rot, die Tagesdaten bleiben erhalten.
 
 **Zeitversatz:** Das Training läuft vor der Auswertung. Ein heute ausgewertetes Spiel steht deshalb
 erst im nächsten Lauf im Hauptmodell; die alternativen Verfahren lernen schon im selben Lauf damit.

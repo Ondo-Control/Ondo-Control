@@ -1,5 +1,5 @@
 # ONDO CONTROL — Rückstand-Verzeichnis (Backlog)
-**Nur offene Punkte. Gepflegt von Claude · Stand 28.12.2026, Fassung 197 · jede Idee mit Datum, Urheber und Status**
+**Nur offene Punkte. Gepflegt von Claude · Stand 31.12.2026, Fassung 198 · jede Idee mit Datum, Urheber und Status**
 *Erledigtes, alte Fassungsnotizen und Prueflaeufe stehen in `BACKLOG-ARCHIV.md` — nur auf Zuruf zu lesen.*
 
 **Beschlossen und nicht gebaut: eins** — **92** *(Punkt 92 bleibt wegen des separaten Schritt 2 offen.)*
@@ -612,9 +612,9 @@ Der Foto-Import übernimmt jede Anzahl erkannter Einträge ohne Vorschau und ohn
 
 ---
 
-**94. Ondo Core: Daten, Rechenmodell, Regeln, Trainingsraum, Denk-Bauplan, Sprache, Lernkreis** · *Ondos Ja zum Plan 3.11.2026, Aufträge 14.11.–23.12.2026 · von Claude geliefert* · **Status: 🔴 GEBAUT und im täglichen Lernbetrieb (Freigabe Ondo 23.12.2026) — Verbesserung der Prognosen NICHT nachgewiesen**
+**94. Ondo Core: Daten, Rechenmodell, Regeln, Trainingsraum, Denk-Bauplan, Sprache, Lernkreis** · *Ondos Ja zum Plan 3.11.2026, Aufträge 14.11.–31.12.2026 · von Claude geliefert* · **Status: 🔴 GEBAUT und technisch abgenommen (Ondo, 31.12.2026) — wirtschaftlicher Nutzen NICHT belegt, keine Freigabe für echtes Geld**
 
-Stand und Zahlen: `STAND.md`, „Versionen". **Nächste Priorität (Ondo):** messbar bessere Prognosen, nicht mehr Technik. **Offen:** (1) Aufstellungsmodell lernt nicht mit neuen Spielen (Untersuchung mit Bzzoiro beauftragt, hohe Priorität; Umbau nur mit Ondos Freigabe) · (2) keine eigenständig gewonnene, bestätigte Erkenntnis · (3) Verbesserung der Prognosequalität nicht nachgewiesen · Überwachung: Wochenbericht und Meldung nur bei Fehlern (Ondo, 28.12.) · Suche: noch keine Quelle aufgenommen · Bzzoiro: Vorab-Werte sammeln sich erst · Lernverlauf-Workflow aus, bis Ondo ihn freigibt · Handytests (Menü, Lehren, Vertrauen je Tipp, Freigabe Nein) · App-Anbindung · Finanzen/Handeln/Sync nur vorbereitet. Alter Wortlaut: `BACKLOG-ARCHIV.md`.
+Stand und Zahlen: `STAND.md`, „Versionen". Der Core arbeitet und lernt selbstständig; keine weiteren grundlegenden Umbauten. **Nächster separater Auftrag:** App-Anbindung. **Offen:** (1) Vergleich der Verfahren und Wirtschaftlichkeit: je 0 von 500 · (2) Kaderwert-Verfahren Kw2 nur Herausforderer, Übernahme nur mit Ondos Freigabe · (3) Aufstellungsmodell lernt nicht mit neuen Spielen · (4) keine selbst gewonnene, bestätigte Erkenntnis, keine selbst gefundene Quelle übernommen · Überwachung: Wochenbericht · Lernverlauf-Workflow aus, bis Ondo ihn freigibt · Handytests (Menü, Lehren, Vertrauen je Tipp, Freigabe Nein) · Finanzen/Handeln/Sync nur vorbereitet. Alter Wortlaut: `BACKLOG-ARCHIV.md`.
 
 **95. Sonde: Selbsttest der App mit Bericht ans ONDO-Relay** · *Ondos Idee und Ja 16.11.2026 · von Claude geliefert* · **Status: 🔴 GEBAUT 16.11.2026 (`beta.html` v19.24.3, Vollsonde) — Berichte vom iPhone kamen an, Layout-Labor lief; Wirkung der Datumsfeld-Regel (v19.24.2) noch nicht am iPhone gemessen**
 
