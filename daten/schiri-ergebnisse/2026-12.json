@@ -3192,6 +3192,102 @@
    "torGast": 1,
    "quelle": "football-data.org",
    "halbzeit": "0:0"
+  },
+  {
+   "datum": "2026-12-30",
+   "anpfiff": "20:15",
+   "wettbewerb": "Premier League",
+   "heim": "Aston Villa FC",
+   "gast": "Liverpool FC",
+   "status": "FT",
+   "torHeim": 2,
+   "torGast": 5,
+   "quelle": "football-data.org",
+   "halbzeit": "2:1"
+  },
+  {
+   "datum": "2026-12-30",
+   "anpfiff": "19:30",
+   "wettbewerb": "Premier League",
+   "heim": "Coventry City FC",
+   "gast": "Brentford FC",
+   "status": "FT",
+   "torHeim": 1,
+   "torGast": 3,
+   "quelle": "football-data.org",
+   "halbzeit": "1:2"
+  },
+  {
+   "datum": "2026-12-30",
+   "anpfiff": "19:30",
+   "wettbewerb": "Premier League",
+   "heim": "Crystal Palace FC",
+   "gast": "AFC Bournemouth",
+   "status": "FT",
+   "torHeim": 0,
+   "torGast": 2,
+   "quelle": "football-data.org",
+   "halbzeit": "0:0"
+  },
+  {
+   "datum": "2026-12-30",
+   "anpfiff": "19:30",
+   "wettbewerb": "Premier League",
+   "heim": "Fulham FC",
+   "gast": "Arsenal FC",
+   "status": "FT",
+   "torHeim": 1,
+   "torGast": 2,
+   "quelle": "football-data.org",
+   "halbzeit": "1:2"
+  },
+  {
+   "datum": "2026-12-30",
+   "anpfiff": "20:15",
+   "wettbewerb": "Primeira Liga",
+   "heim": "GD Estoril Praia",
+   "gast": "FC Alverca",
+   "status": "FT",
+   "torHeim": 1,
+   "torGast": 1,
+   "quelle": "football-data.org",
+   "halbzeit": "1:0"
+  },
+  {
+   "datum": "2026-12-30",
+   "anpfiff": "20:15",
+   "wettbewerb": "Premier League",
+   "heim": "Ipswich Town FC",
+   "gast": "Chelsea FC",
+   "status": "FT",
+   "torHeim": 0,
+   "torGast": 4,
+   "quelle": "football-data.org",
+   "halbzeit": "0:1"
+  },
+  {
+   "datum": "2026-12-30",
+   "anpfiff": "19:30",
+   "wettbewerb": "Premier League",
+   "heim": "Manchester United FC",
+   "gast": "Sunderland AFC",
+   "status": "FT",
+   "torHeim": 2,
+   "torGast": 0,
+   "quelle": "football-data.org",
+   "halbzeit": "1:0"
+  },
+  {
+   "datum": "2026-12-30",
+   "anpfiff": "19:30",
+   "wettbewerb": "Premier League",
+   "heim": "Newcastle United FC",
+   "gast": "Nottingham Forest FC",
+   "status": "FT",
+   "torHeim": 2,
+   "torGast": 2,
+   "quelle": "football-data.org",
+   "halbzeit": "2:0"
   }
  ]
 }
