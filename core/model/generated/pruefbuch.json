@@ -1030,7 +1030,7 @@
      ]
     }
    },
-   "wiederholt": 8,
+   "wiederholt": 9,
    "zuletzt": "2026-12-29"
   },
   {
@@ -1070,7 +1070,7 @@
     "lehrenGilt": [],
     "testsTatsaechlich": 25
    },
-   "wiederholt": 8,
+   "wiederholt": 9,
    "zuletzt": "2026-12-30"
   },
   {
@@ -1524,10 +1524,29 @@
     ]
    },
    "wiederholt": 0
+  },
+  {
+   "nr": 18,
+   "kennung": "aufnahme:Bzzoiro gemessene Torchancen/bzzoiro-xg|9236-e00ba242|2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "art": "aufnahme:Bzzoiro gemessene Torchancen/bzzoiro-xg",
+   "am": "2026-12-29",
+   "n": 9236,
+   "letzte": "2026-05-24",
+   "summe": "e00ba242",
+   "modellversion": "2026-12-18-voll|{\"maxRunden\":400,\"geduld\":100,\"lernrate\":1,\"bremse\":0.0001}|F3x300",
+   "tests": 2,
+   "alpha": 0.00014619883040935673,
+   "alphaJeTest": 0.00007309941520467836,
+   "huerde": 3.8,
+   "ergebnis": {
+    "bestanden": [],
+    "testsTatsaechlich": 2
+   },
+   "wiederholt": 0
   }
  ],
  "hinweis": "Anfangsstand 18.12.2026, nachgetragen aus der Git-Geschichte (jede gespeicherte Fassung der Ergebnisdateien = ein Stand mit seinen Tests; ein Lauf mit gleichem Ergebnis ist eine Wiederholung). Versuch 1 fasst alle 825 Einzeltests vom 14.11. bis 17.12. zusammen, Versuch 2 ist die Merkmalswahl vom 18.12. (192 Ideen), Versuch 3 die 28 uebrigen Tests des Tageslaufs vom 18.12. Je Versuch steht in \"aufschluesselung\", welcher Lauf wie viele Tests hatte und welche damals angenommene Entscheidung unter dem Pruefbuch gilt. Drei Positionen, weil das Budget je Versuch vergeben wird, nicht je Einzeltest: die Einzeltests teilen sich den Anteil ihres Versuchs. Gueltigkeit: siehe Feld \"gueltigkeit\" je Versuch. Nachgetragene Versuche verbrauchen Budget, werden aber nicht als gueltige Tests gezaehlt.",
- "verbraucht": 0.0472222,
+ "verbraucht": 0.0473684,
  "nichtGezaehlt": {
   "fehleranalyseDiagnose": 5193,
   "grund": "Die Fehleranalyse (luecken.json) prueft Lage-Zellen nur als Suche nach Auffaelligkeiten; aus ihr folgt keine Entscheidung ueber Tipps. Was daraus entsteht (Hypothesen), wird als eigener Test gezaehlt. Wuerde man die 5193 Diagnose-Tests in Versuch 1 mitzaehlen, laege dessen Huerde bei 4.46; alle heute geltenden Entscheidungen (kleinstes z 4,79) laegen weiter darueber.",

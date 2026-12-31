@@ -1,909 +1,11 @@
 {
  "schema": 1,
- "ab": "2026-12-30",
- "bis": "2027-01-06",
- "anzahl": 77,
+ "ab": "2026-12-31",
+ "bis": "2027-01-07",
+ "anzahl": 71,
  "ohnePrognose": 0,
  "hinweis": "Prozentzahlen sind die Rechnung des Modells, keine Garantie. Das Modell ist auf Pruefspielen schlechter als die Pinnacle-Quote (STAND). Position: keine Wette, solange keine Quote mit Quelle und Zeitstempel und kein belegter Vorteil vorliegen.",
  "spiele": [
-  {
-   "liga": "en.1",
-   "ligaName": "Premier League",
-   "datum": "2026-12-30",
-   "heim": "Aston Villa FC",
-   "gast": "Liverpool FC",
-   "schluessel": {
-    "heim": "astonvilla",
-    "gast": "liverpool"
-   },
-   "aufstellung": {
-    "verwendet": false,
-    "grund": "Aufstellung nicht verwendbar: keine Aufstellung vorhanden"
-   },
-   "prognose": {
-    "heimsieg": 0.429,
-    "remis": 0.263,
-    "auswaertssieg": 0.308
-   },
-   "x": {
-    "lnH": -0.788,
-    "lnD": -1.446,
-    "lnA": -1.172,
-    "piErw": 0.285,
-    "dPiAlle": 0.02,
-    "dPpg3": 0.667,
-    "dPpg5": 0.625,
-    "dPpg10": 0.154,
-    "dGd5": 1.5,
-    "dGd10": 0.462,
-    "dOrt": 0.125,
-    "dRuhe": 0,
-    "dSaisonPpg": -0.105,
-    "dSaisonGd": 0.053,
-    "dElo": 0.093,
-    "tempo10": 0.3,
-    "dSerieU": 0.7,
-    "dSerieS": -0.1,
-    "dLast7": 0,
-    "dLast14": 0,
-    "dLast21": 0,
-    "dGf10": 0.692,
-    "dGa10": 0.231,
-    "dDuell": -0.25,
-    "saisonFortschritt": 0.533,
-    "dEuLast7": 0,
-    "dEuLast14": 0,
-    "dEuLast21": 0,
-    "dEuRuhe": 0,
-    "dEu14": 0,
-    "dPo7": 0,
-    "dPo14": 0,
-    "dPoRuhe": 0,
-    "dFormExtrem": 0.195,
-    "dFormSchrumpf": 0.1,
-    "dTrNeu": 0,
-    "dTrDauer": 0.283,
-    "dNaTon": 0,
-    "dNaSpitze": 0,
-    "dNaUnruhe": 0,
-    "dTitel": -0.03,
-    "dEuropa": 0.03,
-    "dAbstieg": 0.03,
-    "reiseKm": 0.125,
-    "regen": 0,
-    "wind": 0,
-    "temp": 0,
-    "dq_bsd_stamm": 4,
-    "dq_bsd_fehlt": -1,
-    "kw_best": -0.67,
-    "kw_elf": 0.09
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.711,
-    "gast": 1.377
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle eb539aad (64946 Spiele bis 2026-12-29), Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "pruefung": {
-    "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Wikipedia-Aufrufe",
-      "suchwoerter": [
-       "football",
-       "wikipedia",
-       "aufrufe",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Wikipedia-Aufrufe"
-    ]
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2026-12-30T20:15:00Z",
-    "anbieterSpielId": "3a22512dccf13c475e6592e80fc898e3"
-   },
-   "bsdVorab": true,
-   "kw2Vorab": true,
-   "alternativen": {
-    "A": [
-     0.4382,
-     0.2487,
-     0.3132
-    ],
-    "F": [
-     0.4393,
-     0.2505,
-     0.3102
-    ],
-    "Bzz": [
-     0.44,
-     0.2485,
-     0.3115
-    ],
-    "Kw2": [
-     0.4058,
-     0.2507,
-     0.3436
-    ],
-    "basis": "core"
-   }
-  },
-  {
-   "liga": "en.1",
-   "ligaName": "Premier League",
-   "datum": "2026-12-30",
-   "heim": "Coventry City FC",
-   "gast": "Brentford FC",
-   "schluessel": {
-    "heim": "citycoventry",
-    "gast": "brentford"
-   },
-   "aufstellung": {
-    "verwendet": false,
-    "grund": "Aufstellung nicht verwendbar: keine Aufstellung vorhanden"
-   },
-   "prognose": {
-    "heimsieg": 0.206,
-    "remis": 0.227,
-    "auswaertssieg": 0.567
-   },
-   "x": {
-    "lnH": -1.625,
-    "lnD": -1.601,
-    "lnA": -0.509,
-    "piErw": -0.36,
-    "dPiAlle": -0.212,
-    "dPpg3": -0.5,
-    "dPpg5": -0.25,
-    "dPpg10": -0.462,
-    "dGd5": -0.875,
-    "dGd10": -1.385,
-    "dOrt": 0.125,
-    "dRuhe": -0.143,
-    "dSaisonPpg": -0.5,
-    "dSaisonGd": -1.55,
-    "dElo": -0.308,
-    "tempo10": 0.3,
-    "dSerieU": -0.1,
-    "dSerieS": 0.2,
-    "dLast7": 0,
-    "dLast14": 0,
-    "dLast21": 0,
-    "dGf10": -0.308,
-    "dGa10": 1.077,
-    "dDuell": -0.375,
-    "saisonFortschritt": 0.567,
-    "dEuLast7": 0,
-    "dEuLast14": 0,
-    "dEuLast21": 0,
-    "dEuRuhe": -0.143,
-    "dEu14": 0,
-    "dPo7": 0,
-    "dPo14": 0,
-    "dPoRuhe": 0,
-    "dFormExtrem": -0.031,
-    "dFormSchrumpf": -0.3,
-    "dTrNeu": 0,
-    "dTrDauer": 0.046,
-    "dNaTon": 0,
-    "dNaSpitze": 0,
-    "dNaUnruhe": 0,
-    "dTitel": -0.159,
-    "dEuropa": -0.159,
-    "dAbstieg": 0.159,
-    "reiseKm": 0.134,
-    "regen": 0,
-    "wind": 0,
-    "temp": 0,
-    "dq_bsd_stamm": -3,
-    "dq_bsd_fehlt": 0,
-    "kw_best": -0.7,
-    "kw_elf": -0.08
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 1.164,
-    "gast": 2.166
-   },
-   "haeufigsteTorfolge": "1:2",
-   "modell": {
-    "lagenStand": "Produktion alle eb539aad (64946 Spiele bis 2026-12-29), Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "pruefung": {
-    "vertrauen": "hoch",
-    "fehlt": [],
-    "gruende": []
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2026-12-30T19:30:00Z",
-    "anbieterSpielId": "59173e89b34c91bdb63264dfe7bc8d44"
-   },
-   "bsdVorab": true,
-   "kw2Vorab": true,
-   "alternativen": {
-    "A": [
-     0.1905,
-     0.2305,
-     0.5789
-    ],
-    "F": [
-     0.1913,
-     0.2297,
-     0.5789
-    ],
-    "Bzz": [
-     0.1899,
-     0.2303,
-     0.5798
-    ],
-    "Kw2": [
-     0.2229,
-     0.2401,
-     0.537
-    ],
-    "basis": "core"
-   }
-  },
-  {
-   "liga": "en.1",
-   "ligaName": "Premier League",
-   "datum": "2026-12-30",
-   "heim": "Crystal Palace FC",
-   "gast": "AFC Bournemouth",
-   "schluessel": {
-    "heim": "crystalpalace",
-    "gast": "bournemouth"
-   },
-   "aufstellung": {
-    "verwendet": false,
-    "grund": "Aufstellung nicht verwendbar: keine Aufstellung vorhanden"
-   },
-   "prognose": {
-    "heimsieg": 0.294,
-    "remis": 0.256,
-    "auswaertssieg": 0.45
-   },
-   "x": {
-    "lnH": -1.191,
-    "lnD": -1.456,
-    "lnA": -0.77,
-    "piErw": -0.269,
-    "dPiAlle": -0.118,
-    "dPpg3": 0.667,
-    "dPpg5": 0.5,
-    "dPpg10": -0.846,
-    "dGd5": 0.75,
-    "dGd10": -0.846,
-    "dOrt": -0.625,
-    "dRuhe": -0.143,
-    "dSaisonPpg": -0.5,
-    "dSaisonGd": -0.75,
-    "dElo": -0.155,
-    "tempo10": 0.25,
-    "dSerieU": 0.4,
-    "dSerieS": -0.3,
-    "dLast7": 0,
-    "dLast14": 0,
-    "dLast21": 0,
-    "dGf10": 0.077,
-    "dGa10": 0.923,
-    "dDuell": -0.5,
-    "saisonFortschritt": 0.567,
-    "dEuLast7": 0,
-    "dEuLast14": 0,
-    "dEuLast21": 0,
-    "dEuRuhe": -0.143,
-    "dEu14": 0,
-    "dPo7": 0,
-    "dPo14": 0,
-    "dPoRuhe": 0,
-    "dFormExtrem": 0.125,
-    "dFormSchrumpf": -0.55,
-    "dTrNeu": 1,
-    "dTrDauer": -0.221,
-    "dNaTon": 0,
-    "dNaSpitze": 0,
-    "dNaUnruhe": 0,
-    "dTitel": -0.159,
-    "dEuropa": -0.159,
-    "dAbstieg": 0.127,
-    "reiseKm": 0.143,
-    "regen": 0,
-    "wind": 0,
-    "temp": 0,
-    "dq_bsd_stamm": -2,
-    "dq_bsd_fehlt": 0,
-    "kw_best": -0.12,
-    "kw_elf": -0.2
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 1.378,
-    "gast": 1.749
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle eb539aad (64946 Spiele bis 2026-12-29), Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "pruefung": {
-    "vertrauen": "hoch",
-    "fehlt": [],
-    "gruende": []
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2026-12-30T19:30:00Z",
-    "anbieterSpielId": "614e16c3fea8e90c03ccb61f5f66eea7"
-   },
-   "bsdVorab": true,
-   "kw2Vorab": true,
-   "alternativen": {
-    "A": [
-     0.2764,
-     0.2492,
-     0.4743
-    ],
-    "F": [
-     0.279,
-     0.2498,
-     0.4712
-    ],
-    "Bzz": [
-     0.2759,
-     0.2491,
-     0.4749
-    ],
-    "Kw2": [
-     0.312,
-     0.2534,
-     0.4345
-    ],
-    "basis": "core"
-   }
-  },
-  {
-   "liga": "en.1",
-   "ligaName": "Premier League",
-   "datum": "2026-12-30",
-   "heim": "Fulham FC",
-   "gast": "Arsenal FC",
-   "schluessel": {
-    "heim": "fulham",
-    "gast": "arsenal"
-   },
-   "aufstellung": {
-    "verwendet": false,
-    "grund": "Aufstellung nicht verwendbar: keine Aufstellung vorhanden"
-   },
-   "prognose": {
-    "heimsieg": 0.154,
-    "remis": 0.24,
-    "auswaertssieg": 0.606
-   },
-   "x": {
-    "lnH": -1.801,
-    "lnD": -1.439,
-    "lnA": -0.515,
-    "piErw": -0.507,
-    "dPiAlle": -0.211,
-    "dPpg3": -1.167,
-    "dPpg5": -0.875,
-    "dPpg10": -0.923,
-    "dGd5": -1.625,
-    "dGd10": -1.308,
-    "dOrt": -0.375,
-    "dRuhe": 0.143,
-    "dSaisonPpg": -1.257,
-    "dSaisonGd": -1.332,
-    "dElo": -0.632,
-    "tempo10": -0.05,
-    "dSerieU": -1,
-    "dSerieS": 0.8,
-    "dLast7": 0,
-    "dLast14": 0,
-    "dLast21": 0,
-    "dGf10": -0.769,
-    "dGa10": 0.538,
-    "dDuell": -0.375,
-    "saisonFortschritt": 0.55,
-    "dEuLast7": 0,
-    "dEuLast14": 0,
-    "dEuLast21": 0,
-    "dEuRuhe": 0.143,
-    "dEu14": 0,
-    "dPo7": 0,
-    "dPo14": 0,
-    "dPoRuhe": 0,
-    "dFormExtrem": -0.383,
-    "dFormSchrumpf": -0.6,
-    "dTrNeu": 0,
-    "dTrDauer": -0.383,
-    "dNaTon": 0,
-    "dNaSpitze": 0,
-    "dNaUnruhe": 0,
-    "dTitel": -0.346,
-    "dEuropa": -0.053,
-    "dAbstieg": 0.351,
-    "reiseKm": 0.012,
-    "regen": 0,
-    "wind": 0,
-    "temp": 0,
-    "dq_bsd_stamm": 1,
-    "dq_bsd_fehlt": 1
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 0.763,
-    "gast": 1.7
-   },
-   "haeufigsteTorfolge": "0:1",
-   "modell": {
-    "lagenStand": "Produktion alle eb539aad (64946 Spiele bis 2026-12-29), Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "pruefung": {
-    "vertrauen": "hoch",
-    "fehlt": [],
-    "gruende": []
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2026-12-30T19:30:00Z",
-    "anbieterSpielId": "dd26c58d8d16d61459d2f466db206ed5"
-   },
-   "bsdVorab": true,
-   "alternativen": {
-    "A": [
-     0.1211,
-     0.2464,
-     0.6325
-    ],
-    "F": [
-     0.1221,
-     0.2424,
-     0.6355
-    ],
-    "Bzz": [
-     0.1209,
-     0.2462,
-     0.6328
-    ],
-    "Kw2": [
-     0.1211,
-     0.2464,
-     0.6325
-    ],
-    "basis": "core"
-   }
-  },
-  {
-   "liga": "en.1",
-   "ligaName": "Premier League",
-   "datum": "2026-12-30",
-   "heim": "Ipswich Town FC",
-   "gast": "Chelsea FC",
-   "schluessel": {
-    "heim": "ipswichtown",
-    "gast": "chelsea"
-   },
-   "aufstellung": {
-    "verwendet": false,
-    "grund": "Aufstellung nicht verwendbar: keine Aufstellung vorhanden"
-   },
-   "prognose": {
-    "heimsieg": 0.239,
-    "remis": 0.238,
-    "auswaertssieg": 0.523
-   },
-   "x": {
-    "lnH": -1.362,
-    "lnD": -1.535,
-    "lnA": -0.638,
-    "piErw": -0.369,
-    "dPiAlle": -0.173,
-    "dPpg3": -0.5,
-    "dPpg5": -1.125,
-    "dPpg10": -0.692,
-    "dGd5": -1.75,
-    "dGd10": -0.923,
-    "dOrt": -0.5,
-    "dRuhe": 0.143,
-    "dSaisonPpg": -0.65,
-    "dSaisonGd": -1,
-    "dElo": -0.328,
-    "tempo10": 0.3,
-    "dSerieU": 0,
-    "dSerieS": 1,
-    "dLast7": 0,
-    "dLast14": 0,
-    "dLast21": 0,
-    "dGf10": -0.692,
-    "dGa10": 0.231,
-    "dDuell": 0.24,
-    "saisonFortschritt": 0.567,
-    "dEuLast7": 0,
-    "dEuLast14": 0,
-    "dEuLast21": 0,
-    "dEuRuhe": 0.143,
-    "dEu14": 0,
-    "dPo7": 0,
-    "dPo14": 0,
-    "dPoRuhe": 0,
-    "dFormExtrem": -0.633,
-    "dFormSchrumpf": -0.45,
-    "dTrNeu": 0,
-    "dTrDauer": 0,
-    "dNaTon": 0,
-    "dNaSpitze": 0,
-    "dNaUnruhe": 0,
-    "dTitel": -0.206,
-    "dEuropa": -0.206,
-    "dAbstieg": 0.175,
-    "reiseKm": 0,
-    "regen": 0,
-    "wind": 0,
-    "temp": 0,
-    "dq_bsd_stamm": -1,
-    "dq_bsd_fehlt": 2,
-    "kw_best": -1.21,
-    "kw_elf": -0.04
-   },
-   "tipp": "Auswaertssieg",
-   "erwarteteTore": {
-    "heim": 1.351,
-    "gast": 2.016
-   },
-   "haeufigsteTorfolge": "1:2",
-   "modell": {
-    "lagenStand": "Produktion alle eb539aad (64946 Spiele bis 2026-12-29), Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "pruefung": {
-    "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Wikipedia-Aufrufe",
-      "suchwoerter": [
-       "football",
-       "wikipedia",
-       "aufrufe",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Wikipedia-Aufrufe"
-    ]
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2026-12-30T20:15:00Z",
-    "anbieterSpielId": "9c2249676e25040a6e28e430b8067ed3"
-   },
-   "bsdVorab": true,
-   "kw2Vorab": true,
-   "alternativen": {
-    "A": [
-     0.2297,
-     0.2427,
-     0.5276
-    ],
-    "F": [
-     0.2311,
-     0.2396,
-     0.5293
-    ],
-    "Bzz": [
-     0.2285,
-     0.2424,
-     0.5291
-    ],
-    "Kw2": [
-     0.2237,
-     0.2413,
-     0.535
-    ],
-    "basis": "core"
-   }
-  },
-  {
-   "liga": "en.1",
-   "ligaName": "Premier League",
-   "datum": "2026-12-30",
-   "heim": "Manchester United FC",
-   "gast": "Sunderland AFC",
-   "schluessel": {
-    "heim": "manchesterunited",
-    "gast": "sunderland"
-   },
-   "aufstellung": {
-    "verwendet": false,
-    "grund": "Aufstellung nicht verwendbar: keine Aufstellung vorhanden"
-   },
-   "prognose": {
-    "heimsieg": 0.498,
-    "remis": 0.263,
-    "auswaertssieg": 0.239
-   },
-   "x": {
-    "lnH": -0.726,
-    "lnD": -1.401,
-    "lnA": -1.31,
-    "piErw": 0.159,
-    "dPiAlle": 0.022,
-    "dPpg3": -0.333,
-    "dPpg5": -0.25,
-    "dPpg10": -0.462,
-    "dGd5": -0.125,
-    "dGd10": -0.846,
-    "dOrt": 0,
-    "dRuhe": -0.143,
-    "dSaisonPpg": -0.15,
-    "dSaisonGd": -0.15,
-    "dElo": 0.374,
-    "tempo10": 0.25,
-    "dSerieU": -0.3,
-    "dSerieS": 0,
-    "dLast7": 0,
-    "dLast14": 0,
-    "dLast21": 0,
-    "dGf10": 0.231,
-    "dGa10": 1.077,
-    "dDuell": 0.625,
-    "saisonFortschritt": 0.567,
-    "dEuLast7": 0,
-    "dEuLast14": 0,
-    "dEuLast21": 0,
-    "dEuRuhe": -0.143,
-    "dEu14": 0,
-    "dPo7": 0,
-    "dPo14": 0,
-    "dPoRuhe": 0,
-    "dFormExtrem": -0.031,
-    "dFormSchrumpf": -0.3,
-    "dTrNeu": 1,
-    "dTrDauer": -0.437,
-    "dNaTon": 0,
-    "dNaSpitze": 0,
-    "dNaUnruhe": 0,
-    "dTitel": -0.048,
-    "dEuropa": -0.048,
-    "dAbstieg": 0.048,
-    "reiseKm": 0.172,
-    "regen": 0,
-    "wind": 0,
-    "temp": 0,
-    "dq_bsd_stamm": 0,
-    "dq_bsd_fehlt": 0,
-    "kw_best": 0.54,
-    "kw_elf": 0.13
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.621,
-    "gast": 1.147
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle eb539aad (64946 Spiele bis 2026-12-29), Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "pruefung": {
-    "vertrauen": "hoch",
-    "fehlt": [],
-    "gruende": []
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2026-12-30T19:30:00Z",
-    "anbieterSpielId": "f75d58e41afc77de7f5e1fbf892a579d"
-   },
-   "bsdVorab": true,
-   "kw2Vorab": true,
-   "alternativen": {
-    "A": [
-     0.5293,
-     0.2609,
-     0.2098
-    ],
-    "F": [
-     0.5282,
-     0.263,
-     0.2088
-    ],
-    "Bzz": [
-     0.5293,
-     0.2609,
-     0.2098
-    ],
-    "Kw2": [
-     0.5497,
-     0.2559,
-     0.1944
-    ],
-    "basis": "core"
-   }
-  },
-  {
-   "liga": "en.1",
-   "ligaName": "Premier League",
-   "datum": "2026-12-30",
-   "heim": "Newcastle United FC",
-   "gast": "Nottingham Forest FC",
-   "schluessel": {
-    "heim": "newcastleunited",
-    "gast": "forestnottingham"
-   },
-   "aufstellung": {
-    "verwendet": false,
-    "grund": "Aufstellung nicht verwendbar: keine Aufstellung vorhanden"
-   },
-   "prognose": {
-    "heimsieg": 0.481,
-    "remis": 0.268,
-    "auswaertssieg": 0.251
-   },
-   "x": {
-    "lnH": -0.728,
-    "lnD": -1.391,
-    "lnA": -1.315,
-    "piErw": 0.296,
-    "dPiAlle": 0.057,
-    "dPpg3": 0.333,
-    "dPpg5": 0.375,
-    "dPpg10": 0.308,
-    "dGd5": 0.75,
-    "dGd10": 0.692,
-    "dOrt": 0.25,
-    "dRuhe": 0.143,
-    "dSaisonPpg": 0.344,
-    "dSaisonGd": 0.466,
-    "dElo": 0.274,
-    "tempo10": -0.15,
-    "dSerieU": 0,
-    "dSerieS": 0,
-    "dLast7": 0,
-    "dLast14": 0,
-    "dLast21": 0,
-    "dGf10": 0.308,
-    "dGa10": -0.385,
-    "dDuell": 0.75,
-    "saisonFortschritt": 0.55,
-    "dEuLast7": 0,
-    "dEuLast14": 0,
-    "dEuLast21": 0,
-    "dEuRuhe": 0.143,
-    "dEu14": 0,
-    "dPo7": 0,
-    "dPo14": 0,
-    "dPoRuhe": 0,
-    "dFormExtrem": 0.07,
-    "dFormSchrumpf": 0.2,
-    "dTrNeu": 0,
-    "dTrDauer": -0.026,
-    "dNaTon": 0,
-    "dNaSpitze": 0,
-    "dNaUnruhe": 0,
-    "dTitel": 0.112,
-    "dEuropa": 0.12,
-    "dAbstieg": -0.129,
-    "reiseKm": 0.229,
-    "regen": 0,
-    "wind": 0,
-    "temp": 0,
-    "dq_bsd_stamm": 3,
-    "dq_bsd_fehlt": 0,
-    "kw_best": 0.19,
-    "kw_elf": -0.07
-   },
-   "tipp": "Heimsieg",
-   "erwarteteTore": {
-    "heim": 1.596,
-    "gast": 1.126
-   },
-   "haeufigsteTorfolge": "1:1",
-   "modell": {
-    "lagenStand": "Produktion alle eb539aad (64946 Spiele bis 2026-12-29), Merkmalsgewinn",
-    "merkmale": "fuer kommende Spiele berechnet",
-    "quelle": "ohne Aufstellung (Rueckfall)",
-    "belastbar": true,
-    "hinweis": ""
-   },
-   "pruefung": {
-    "vertrauen": "hoch",
-    "fehlt": [],
-    "gruende": []
-   },
-   "position": {
-    "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2026-12-30T19:30:00Z",
-    "anbieterSpielId": "7173e037440dfe4d2677523af25d7a9c"
-   },
-   "bsdVorab": true,
-   "kw2Vorab": true,
-   "alternativen": {
-    "A": [
-     0.4995,
-     0.2504,
-     0.2501
-    ],
-    "F": [
-     0.4971,
-     0.2516,
-     0.2513
-    ],
-    "Bzz": [
-     0.5004,
-     0.2502,
-     0.2494
-    ],
-    "Kw2": [
-     0.4938,
-     0.2513,
-     0.2549
-    ],
-    "basis": "core"
-   }
-  },
   {
    "liga": "en.1",
    "ligaName": "Premier League",
@@ -996,12 +98,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-01T20:00:00Z",
-    "anbieterSpielId": "13207f9928ae7f8b9c7649a7cd22d9db"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -1119,12 +216,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-01T15:00:00Z",
-    "anbieterSpielId": "0fa2c3a662fc40fbde07bccb020dac70"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "alternativen": {
@@ -1241,12 +333,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-01T15:00:00Z",
-    "anbieterSpielId": "8cc0bbc69d1a1b718352a3202ab8fee9"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "alternativen": {
@@ -1363,12 +450,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-01T17:30:00Z",
-    "anbieterSpielId": "034a89f890744ec2a0a8d455e3990c1f"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "alternativen": {
@@ -1485,12 +567,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-01T15:00:00Z",
-    "anbieterSpielId": "9db614aa2f2d00917bc7e7b8f09b820c"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "alternativen": {
@@ -1607,12 +684,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-01T15:00:00Z",
-    "anbieterSpielId": "f94ca803c14a81b25a10017e849d67d4"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "alternativen": {
@@ -1729,12 +801,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-01T12:30:00Z",
-    "anbieterSpielId": "3db4d9ab526996b32653b5a59ab623f0"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "alternativen": {
@@ -1851,12 +918,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-01T15:00:00Z",
-    "anbieterSpielId": "464abd87432358deb60b0523b305bb33"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "alternativen": {
@@ -1973,12 +1035,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-01T15:00:00Z",
-    "anbieterSpielId": "5b81cd2df3e19c274d7ffdd0519c5c16"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "alternativen": {
@@ -2095,12 +1152,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-01T15:00:00Z",
-    "anbieterSpielId": "5fb2429c81f14e98a729e6f7f5019f53"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "alternativen": {
@@ -2217,12 +1269,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-01T15:00:00Z",
-    "anbieterSpielId": "876fa4d62384387aca6823494816dd84"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "alternativen": {
@@ -2339,12 +1386,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-01T15:00:00Z",
-    "anbieterSpielId": "1bc2adecf74f1d68e8e32c5d96fdba5b"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "alternativen": {
@@ -2461,12 +1503,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-01T15:00:00Z",
-    "anbieterSpielId": "f965485de2969e890fa437e73a1855f3"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "alternativen": {
@@ -2585,12 +1622,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-02T17:30:00Z",
-    "anbieterSpielId": "abc1f8407d11fdad443f46c5e26ae3ed"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -2686,7 +1718,7 @@
     "wind": 0,
     "temp": 0,
     "dq_bsd_stamm": 0,
-    "dq_bsd_fehlt": -2,
+    "dq_bsd_fehlt": -1,
     "kw_best": 1.31,
     "kw_elf": 0.02
    },
@@ -2710,12 +1742,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-02T15:00:00Z",
-    "anbieterSpielId": "b8a1f873d3951ef7d81eac51e422e5e3"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -2731,9 +1758,9 @@
      0.0448
     ],
     "Bzz": [
-     0.831,
-     0.1246,
-     0.0444
+     0.8307,
+     0.1247,
+     0.0445
     ],
     "Kw2": [
      0.8003,
@@ -2811,7 +1838,7 @@
     "wind": 0,
     "temp": 0,
     "dq_bsd_stamm": 4,
-    "dq_bsd_fehlt": -1,
+    "dq_bsd_fehlt": 0,
     "kw_best": 0.09,
     "kw_elf": 0.02
    },
@@ -2835,12 +1862,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-02T15:00:00Z",
-    "anbieterSpielId": "65fb374c9824e5fc73c075002d5bf2d9"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -2856,9 +1878,9 @@
      0.153
     ],
     "Bzz": [
-     0.6446,
-     0.2066,
-     0.1488
+     0.644,
+     0.2068,
+     0.1492
     ],
     "Kw2": [
      0.5944,
@@ -2935,7 +1957,7 @@
     "regen": 0,
     "wind": 0,
     "temp": 0,
-    "dq_bsd_stamm": 2,
+    "dq_bsd_stamm": 1,
     "dq_bsd_fehlt": -1,
     "kw_best": -0.3,
     "kw_elf": 0.18
@@ -2960,7 +1982,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -2976,9 +1998,9 @@
      0.1492
     ],
     "Bzz": [
-     0.6465,
-     0.207,
-     0.1465
+     0.6462,
+     0.2071,
+     0.1466
     ],
     "Kw2": [
      0.582,
@@ -3055,7 +2077,7 @@
     "regen": 0,
     "wind": 0,
     "temp": 0,
-    "dq_bsd_stamm": -2,
+    "dq_bsd_stamm": -1,
     "dq_bsd_fehlt": 2,
     "kw_best": 1.33,
     "kw_elf": -0.04
@@ -3093,12 +2115,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-02T15:00:00Z",
-    "anbieterSpielId": "0adfaae378e6b3c226a470a9b771409e"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -3114,9 +2131,9 @@
      0.1083
     ],
     "Bzz": [
-     0.7193,
+     0.7195,
      0.1733,
-     0.1074
+     0.1072
     ],
     "Kw2": [
      0.7219,
@@ -3194,7 +2211,7 @@
     "wind": 0,
     "temp": 0,
     "dq_bsd_stamm": -2,
-    "dq_bsd_fehlt": -1
+    "dq_bsd_fehlt": 0
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
@@ -3216,12 +2233,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-02T15:00:00Z",
-    "anbieterSpielId": "cada5c8a52a62c6c13d3afe23ca1b4c5"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "alternativen": {
@@ -3236,9 +2248,9 @@
      0.2499
     ],
     "Bzz": [
-     0.4803,
-     0.2708,
-     0.2489
+     0.4797,
+     0.2709,
+     0.2494
     ],
     "Kw2": [
      0.4803,
@@ -3315,7 +2327,7 @@
     "regen": 0,
     "wind": 0,
     "temp": 0,
-    "dq_bsd_stamm": 0,
+    "dq_bsd_stamm": 2,
     "dq_bsd_fehlt": -1,
     "kw_best": 0.57,
     "kw_elf": -0.01
@@ -3340,12 +2352,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-02T15:00:00Z",
-    "anbieterSpielId": "ffc65ae8ead9100f9beb4b2f1733b70f"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -3361,9 +2368,9 @@
      0.3054
     ],
     "Bzz": [
-     0.4111,
+     0.4117,
      0.2837,
-     0.3051
+     0.3046
     ],
     "Kw2": [
      0.4614,
@@ -3478,12 +2485,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-02T20:00:00Z",
-    "anbieterSpielId": "21f498137d04d93d35bf418f2a99467a"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -3603,7 +2605,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -3721,12 +2723,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-02T20:00:00Z",
-    "anbieterSpielId": "8f6ffa84b862696e58ac925c172d29dc"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "alternativen": {
@@ -3856,7 +2853,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "alternativen": {
@@ -3973,7 +2970,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "alternativen": {
@@ -4090,7 +3087,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "alternativen": {
@@ -4222,12 +3219,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-02T16:00:00Z",
-    "anbieterSpielId": "c44277ff0597923c6275930c59af3302"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -4360,12 +3352,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-02T20:00:00Z",
-    "anbieterSpielId": "4090dc4cb10ca182aaeceebaf1ec4eea"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -4498,12 +3485,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-03T14:00:00Z",
-    "anbieterSpielId": "6776264263d5e568f589adf3611aea7b"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -4623,12 +3605,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-03T16:30:00Z",
-    "anbieterSpielId": "71ae98755d91051c7f0644ef3f811520"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -4748,7 +3725,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -4868,12 +3845,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:24Z",
-    "anstossUtc": "2027-01-03T17:30:00Z",
-    "anbieterSpielId": "b8be5d6fc3274b3e4ab7f0d8b405a186"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -5006,12 +3978,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:24Z",
-    "anstossUtc": "2027-01-03T20:00:00Z",
-    "anbieterSpielId": "6c6e37e9f543534624f7d133c221021f"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -5144,7 +4111,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -5264,7 +4231,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -5384,7 +4351,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -5504,12 +4471,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:24Z",
-    "anstossUtc": "2027-01-03T15:15:00Z",
-    "anbieterSpielId": "fc024ad509a94c943ee4a8f95afbd47a"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -5629,7 +4591,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -5749,7 +4711,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -5869,12 +4831,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:24Z",
-    "anstossUtc": "2027-01-03T13:00:00Z",
-    "anbieterSpielId": "53155e04237a95a51fdf43b877839d10"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -5994,12 +4951,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:23Z",
-    "anstossUtc": "2027-01-03T19:45:00Z",
-    "anbieterSpielId": "38cfbed2cdabbe641819359c89c516a3"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -6119,7 +5071,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -6239,7 +5191,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -6359,7 +5311,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -6479,12 +5431,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:24Z",
-    "anstossUtc": "2027-01-03T19:45:00Z",
-    "anbieterSpielId": "b55726d50de69aed81b7f557d280e5fe"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -6604,7 +5551,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -6724,12 +5671,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:24Z",
-    "anstossUtc": "2027-01-03T14:00:00Z",
-    "anbieterSpielId": "e38c9cf0c412a729c225fa2b844f4ee4"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -6849,7 +5791,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -6944,8 +5886,8 @@
     "regen": 0,
     "wind": 0,
     "temp": 0,
-    "dq_bsd_stamm": -3,
-    "dq_bsd_fehlt": -3,
+    "dq_bsd_stamm": -4,
+    "dq_bsd_fehlt": -2,
     "kw_best": -0.97,
     "kw_elf": -0.08
    },
@@ -6969,12 +5911,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:24Z",
-    "anstossUtc": "2027-01-03T17:00:00Z",
-    "anbieterSpielId": "a4b6f876d00cf267fe28f4bca33b3f4e"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -6990,9 +5927,9 @@
      0.5718
     ],
     "Bzz": [
-     0.1602,
-     0.2748,
-     0.565
+     0.1596,
+     0.2746,
+     0.5658
     ],
     "Kw2": [
      0.1808,
@@ -7094,7 +6031,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -7214,12 +6151,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:24Z",
-    "anstossUtc": "2027-01-03T14:00:00Z",
-    "anbieterSpielId": "59cacc326bd8d731bcd2319bd9a58cd2"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -7339,7 +6271,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -7459,7 +6391,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -7579,7 +6511,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -7699,7 +6631,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -7794,7 +6726,7 @@
     "regen": 0,
     "wind": 0,
     "temp": 0,
-    "dq_bsd_stamm": 1,
+    "dq_bsd_stamm": 2,
     "dq_bsd_fehlt": -1,
     "kw_best": -0.86,
     "kw_elf": -0.17
@@ -7832,7 +6764,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -7848,9 +6780,9 @@
      0.5134
     ],
     "Bzz": [
-     0.2199,
+     0.2201,
      0.2693,
-     0.5109
+     0.5106
     ],
     "Kw2": [
      0.2252,
@@ -7928,7 +6860,7 @@
     "wind": 0,
     "temp": 0,
     "dq_bsd_stamm": -2,
-    "dq_bsd_fehlt": 1,
+    "dq_bsd_fehlt": 0,
     "kw_best": -0.72,
     "kw_elf": -0.02
    },
@@ -7965,7 +6897,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -7981,9 +6913,9 @@
      0.4794
     ],
     "Bzz": [
-     0.276,
-     0.2426,
-     0.4814
+     0.2765,
+     0.2427,
+     0.4807
     ],
     "Kw2": [
      0.2874,
@@ -8061,7 +6993,7 @@
     "wind": 0,
     "temp": 0,
     "dq_bsd_stamm": 0,
-    "dq_bsd_fehlt": 1
+    "dq_bsd_fehlt": 0
    },
    "tipp": "Auswaertssieg",
    "erwarteteTore": {
@@ -8083,7 +7015,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "alternativen": {
@@ -8098,9 +7030,9 @@
      0.3353
     ],
     "Bzz": [
-     0.3529,
+     0.3535,
      0.3102,
-     0.3369
+     0.3363
     ],
     "Kw2": [
      0.3535,
@@ -8178,7 +7110,7 @@
     "wind": 0,
     "temp": 0,
     "dq_bsd_stamm": 0,
-    "dq_bsd_fehlt": 2,
+    "dq_bsd_fehlt": 1,
     "kw_best": 0.12,
     "kw_elf": 0.04
    },
@@ -8202,7 +7134,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -8218,9 +7150,9 @@
      0.3017
     ],
     "Bzz": [
-     0.4442,
-     0.2513,
-     0.3045
+     0.4449,
+     0.2512,
+     0.3039
     ],
     "Kw2": [
      0.4637,
@@ -8322,7 +7254,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -8442,7 +7374,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -8562,12 +7494,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:24Z",
-    "anstossUtc": "2027-01-06T17:00:00Z",
-    "anbieterSpielId": "c00bd8b761b9d8a27296d16bf9e20571"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -8687,12 +7614,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:24Z",
-    "anstossUtc": "2027-01-06T14:00:00Z",
-    "anbieterSpielId": "08cff1d61a4e243b19aa2953d8cae7d2"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -8812,7 +7734,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -8932,12 +7854,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:24Z",
-    "anstossUtc": "2027-01-06T11:30:00Z",
-    "anbieterSpielId": "4884d49402c0dbdbce082a080b94d2eb"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -9057,7 +7974,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -9151,7 +8068,11 @@
     "reiseKm": 0.467,
     "regen": 0,
     "wind": 0,
-    "temp": 0
+    "temp": 0,
+    "dq_bsd_stamm": 1,
+    "dq_bsd_fehlt": 2,
+    "kw_best": 1.03,
+    "kw_elf": 0.16
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
@@ -9168,26 +8089,15 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
+   "bsdVorab": true,
+   "kw2Vorab": true,
    "alternativen": {
     "A": [
      0.6092,
@@ -9200,14 +8110,14 @@
      0.1422
     ],
     "Bzz": [
-     0.6092,
-     0.2497,
-     0.141
+     0.6084,
+     0.25,
+     0.1416
     ],
     "Kw2": [
-     0.6092,
-     0.2497,
-     0.141
+     0.6306,
+     0.2418,
+     0.1277
     ],
     "basis": "core"
    }
@@ -9304,12 +8214,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Vorteil gegen die Quote nicht belegt",
-    "quoteGeprueft": true,
-    "quelle": "the-odds-api/pinnacle",
-    "abgerufenUtc": "2026-12-30T18:23:24Z",
-    "anstossUtc": "2027-01-06T14:00:00Z",
-    "anbieterSpielId": "739cf9c3fce5b48862ad154d767353af"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -9403,7 +8308,11 @@
     "reiseKm": 0.25,
     "regen": 0,
     "wind": 0,
-    "temp": 0
+    "temp": 0,
+    "dq_bsd_stamm": -2,
+    "dq_bsd_fehlt": 1,
+    "kw_best": 0.15,
+    "kw_elf": -0.08
    },
    "tipp": "Heimsieg",
    "erwarteteTore": {
@@ -9420,26 +8329,15 @@
    },
    "pruefung": {
     "vertrauen": "hoch",
-    "fehlt": [
-     {
-      "art": "quelle",
-      "name": "Bzzoiro Sports Data (Aufstellung)",
-      "suchwoerter": [
-       "football",
-       "bzzoiro",
-       "sports",
-       "data"
-      ]
-     }
-    ],
-    "gruende": [
-     "fehlt: Bzzoiro Sports Data (Aufstellung)"
-    ]
+    "fehlt": [],
+    "gruende": []
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
+   "bsdVorab": true,
+   "kw2Vorab": true,
    "alternativen": {
     "A": [
      0.4403,
@@ -9452,14 +8350,14 @@
      0.3049
     ],
     "Bzz": [
-     0.4403,
-     0.2541,
-     0.3055
+     0.4391,
+     0.2542,
+     0.3067
     ],
     "Kw2": [
-     0.4403,
-     0.2541,
-     0.3055
+     0.4518,
+     0.253,
+     0.2952
     ],
     "basis": "core"
    }
@@ -9556,7 +8454,7 @@
    },
    "position": {
     "empfehlung": "keine Wette",
-    "grund": "Quote nicht pruefbar: keine Quote"
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
    },
    "bsdVorab": true,
    "kw2Vorab": true,
@@ -9583,12 +8481,133 @@
     ],
     "basis": "core"
    }
+  },
+  {
+   "liga": "en.1",
+   "ligaName": "Premier League",
+   "datum": "2027-01-07",
+   "heim": "Manchester United FC",
+   "gast": "Newcastle United FC",
+   "schluessel": {
+    "heim": "manchesterunited",
+    "gast": "newcastleunited"
+   },
+   "aufstellung": {
+    "verwendet": false,
+    "grund": "Aufstellung nicht verwendbar: keine Aufstellung vorhanden"
+   },
+   "prognose": {
+    "heimsieg": 0.368,
+    "remis": 0.259,
+    "auswaertssieg": 0.373
+   },
+   "x": {
+    "lnH": -1.017,
+    "lnD": -1.457,
+    "lnA": -0.903,
+    "piErw": 0.017,
+    "dPiAlle": -0.056,
+    "dPpg3": -0.5,
+    "dPpg5": -0.375,
+    "dPpg10": -0.769,
+    "dGd5": -0.5,
+    "dGd10": -1.462,
+    "dOrt": -0.75,
+    "dRuhe": -0.143,
+    "dSaisonPpg": -0.55,
+    "dSaisonGd": -0.75,
+    "dElo": 0.081,
+    "tempo10": 0.45,
+    "dSerieU": 0.1,
+    "dSerieS": -0.1,
+    "dLast7": 0,
+    "dLast14": 0,
+    "dLast21": 0,
+    "dGf10": -0.231,
+    "dGa10": 1.231,
+    "dDuell": -0.5,
+    "saisonFortschritt": 0.567,
+    "dEuLast7": 0,
+    "dEuLast14": 0,
+    "dEuLast21": 0,
+    "dEuRuhe": -0.143,
+    "dEu14": 0,
+    "dPo7": 0,
+    "dPo14": 0,
+    "dPoRuhe": 0,
+    "dFormExtrem": -0.07,
+    "dFormSchrumpf": -0.5,
+    "dTrNeu": 0,
+    "dTrDauer": -0.16,
+    "dNaTon": 0,
+    "dNaSpitze": 0,
+    "dNaUnruhe": 0,
+    "dTitel": -0.175,
+    "dEuropa": -0.175,
+    "dAbstieg": 0.175,
+    "reiseKm": 0.174,
+    "regen": 0,
+    "wind": 0,
+    "temp": 0
+   },
+   "tipp": "Auswaertssieg",
+   "erwarteteTore": {
+    "heim": 1.562,
+    "gast": 1.664
+   },
+   "haeufigsteTorfolge": "1:1",
+   "modell": {
+    "lagenStand": "Produktion alle eb539aad (64946 Spiele bis 2026-12-29), Merkmalsgewinn",
+    "merkmale": "fuer kommende Spiele berechnet",
+    "quelle": "ohne Aufstellung (Rueckfall)",
+    "belastbar": true,
+    "hinweis": ""
+   },
+   "pruefung": {
+    "vertrauen": "hoch",
+    "fehlt": [
+     {
+      "art": "quelle",
+      "name": "Bzzoiro Sports Data (Aufstellung)",
+      "suchwoerter": [
+       "football",
+       "bzzoiro",
+       "sports",
+       "data"
+      ]
+     }
+    ],
+    "gruende": [
+     "fehlt: Bzzoiro Sports Data (Aufstellung)"
+    ]
+   },
+   "position": {
+    "empfehlung": "keine Wette",
+    "grund": "keine Quote mit Quelle und Zeitstempel; Vorteil gegen die Quote nicht belegt"
+   },
+   "alternativen": {
+    "A": [
+     0.3718,
+     0.2667,
+     0.3614
+    ],
+    "F": [
+     0.3724,
+     0.2679,
+     0.3597
+    ],
+    "Bzz": [
+     0.3718,
+     0.2667,
+     0.3614
+    ],
+    "Kw2": [
+     0.3718,
+     0.2667,
+     0.3614
+    ],
+    "basis": "core"
+   }
   }
- ],
- "quoten": {
-  "spieleMitGeprueftQuote": 45,
-  "spieleGesamt": 77,
-  "fehler": [],
-  "hinweis": "Rohquoten liegen nur im verschluesselten Actions-Artefakt (90 Tage), nicht im Repo (AGB der Odds API). Vorteil gegen die Quote ist nicht belegt."
- }
+ ]
 }
