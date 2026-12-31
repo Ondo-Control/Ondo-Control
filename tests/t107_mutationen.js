@@ -117,7 +117,10 @@ var MUT=[
   { name:'xG: geschaetzter Wert geht ins Aufnahmeverfahren', datei:'core/data/bsd_xg.js', von:"q[5]?q[3]:''", zu:"q[3]", test:'t129_xg_ablage.js' },
   { name:'xG: Pruefung schon bei unvollstaendiger Sammlung', datei:'core/data/bsd_xg.js', von:"return st.vollstaendig?{ name", zu:"return true?{ name", test:'t129_xg_ablage.js' },
   { name:'Tageslauf: Name der dauerhaften Sicherung wird leer', datei:'.github/workflows/core-daten.yml', von:"ablage/${m}${{ github.run_id }}", zu:"ablage/$m${{ github.run_id }}", test:'t129_xg_ablage.js' },
-  { name:'Tageslauf: gescheiterte Sicherung bleibt unbemerkt', datei:'.github/workflows/core-daten.yml', von:"steps.bsd_ablage.outcome == 'failure' || ", zu:"", test:'t129_xg_ablage.js' },
+  { name:'Tageslauf: gescheiterte Sicherung bleibt unbemerkt', datei:'.github/workflows/core-daten.yml', von:'          pflicht "Bzzoiro-Daten dauerhaft" "$BSD_ABLAGE"\n', zu:"", test:'t129_xg_ablage.js' },
+  { name:'Tageslauf: uebersprungene Pflichtsicherung gilt als gelungen', datei:'.github/workflows/core-daten.yml', von:'if [ "$2" != success ]', zu:'if [ "$2" = failure ]', test:'t129_xg_ablage.js' },
+  { name:'Tageslauf: Absturz beim Verschluesseln verhindert das Speichern der Tagesdaten', datei:'.github/workflows/core-daten.yml', von:"        id: wert_zu\n        continue-on-error: true\n", zu:"        id: wert_zu\n", test:'t129_xg_ablage.js' },
+  { name:'Tageslauf: Quoten eines roten Laufs fehlen am naechsten Tag', datei:'.github/workflows/core-daten.yml', von:"--status completed", zu:"--status success", test:'t129_xg_ablage.js' },
   { name:'Ablage entfernt alte Sicherung ohne Rueckvergleich', datei:'core/data/ablage.js', von:"if(!(await laden(a)).equals(datei)) throw", zu:"if(false) throw", test:'t129_xg_ablage.js' },
   { name:'Tresor-Paket mit nur einem Schluessel', datei:'core/data/tresor.js', von:"if(zweiPflicht && k.length<2)", zu:"if(false)", test:'t127_tresor.js' },
   { name:'Tresor prueft Unversehrtheit nicht und schreibt halb', datei:'core/data/tresor.js', von:"var o=l.map(function(f){ var n=path.basename(f).slice(0,-ENDE.length); return [n, oeffnen(fs.readFileSync(f),k,n)]; });", zu:"var o=l.map(function(f){ var n=path.basename(f).slice(0,-ENDE.length); try{ return [n, oeffnen(fs.readFileSync(f),k,n)]; }catch(e){ return [n, Buffer.from('')]; } });", test:'t127_tresor.js' }

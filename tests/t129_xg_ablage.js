@@ -49,7 +49,46 @@ var wd=__dirname+'/../.github/workflows/', wy=fs.readFileSync(wd+'core-daten.yml
 var stuecke=wy.split('\n      - '), befehl=function(id){ var t=stuecke.filter(function(q){ return q.indexOf('\n        id: '+id+'\n')>=0; })[0]; return t.slice(t.indexOf('run: |')+6).replace(/\$\{\{ github\.run_id \}\}/g,'52791462450'); };
 u.pruef('Tageslauf: beide Sicherungen bekommen einen Namen, der zu ihrer Gruppe passt', [['bsd_ablage','bsd-stand'],['wert_ablage','wert-archiv']].every(function(q){ var r=require('child_process').spawnSync('bash',['-e','-c',befehl(q[0])],{ encoding:'utf8', env:{ PATH:at+':'+process.env.PATH, RUNNER_TEMP:'/t' } }).stdout; return new RegExp('^core/data/tresor.js paket .*--nach /t/ablage/'+q[1]+'-\\d{4}-\\d\\d-52791462450\\.enc\\ncore/data/ablage.js legen --streng --datei /t/ablage/('+q[1]+'-\\d{4}-\\d\\d-)52791462450\\.enc --gruppe \\1\\n$').test(r); }));
 u.pruef('kein Ablaufplan haengt einen GitHub-Wert ohne Klammern an einen Shell-Namen', fs.readdirSync(wd).every(function(d){ return !/\$[A-Za-z_]\w*\$\{\{/.test(fs.readFileSync(wd+d,'utf8')); }));
-var letzte=stuecke[stuecke.length-1]; u.pruef('scheitert eine Sicherung, endet der Lauf nach dem Commit sichtbar rot', /^name: Dauerhafte Sicherung gelungen/.test(letzte) && letzte.indexOf("if: always() && (steps.bsd_ablage.outcome == 'failure' || steps.wert_ablage.outcome == 'failure')")>0 && /exit 1/.test(letzte) && !/continue-on-error/.test(letzte));
+/* 31.12.2026 (Befund ChatGPT): Auch eine gescheiterte Verschluesselung oder eine dadurch uebersprungene Pflichtsicherung macht den Lauf rot, die Tagesdaten werden trotzdem
+   gespeichert. Der Ablauf wird nachgespielt: ECHTE Bedingungen, ECHTE Befehle, echter Tresor; Attrappen sind nur GitHub (gh, Ablage, Artefakte), das Rechnen und der Commit. */
+var T2=require('../core/data/tresor.js'), G1='geheim-nummer-eins-1234', G3='geheim-nummer-zwei-5678', cps=require('child_process'), REPO=path.join(__dirname,'..');
+var IDS=['bsd_auf','bsd_zu','bsd_ablage','quoten_zu','quoten_artefakt','wert','wert_zu','wert_artefakt','wert_ablage','tagesdaten',null];
+/* o: { quoten:bool, stoer:{ id: 'secret'|'absturz'|'netz' }, archivWeg:bool } -> { rot, gespeichert, text, archivAus, st } */
+function nachspielen(o){
+  var W=fs.mkdtempSync(path.join(os.tmpdir(),'lauf')), RT=path.join(W,'rt'), B=path.join(W,'bin'), st={}, jobOk=true, text='', stoer=o.stoer||{}; [RT,B,path.join(W,'kl')].forEach(function(d){ fs.mkdirSync(d,{ recursive:true }); });
+  fs.writeFileSync(path.join(W,'kl','a.json'),'{"a":1}'); T2.zu(path.join(W,'kl'),path.join(W,'bsd_tresor'),[G1,G3],'bsd');
+  /* zwei fruehere Laeufe: 1 gruen, 2 (neuer) rot; beide mit Archiv */
+  ['1','2'].forEach(function(n){ var k=path.join(W,'arch'+n); fs.mkdirSync(k); fs.writeFileSync(path.join(k,'wert_archiv.json'),'{"aus":"lauf'+n+'"}'); T2.zu(k,path.join(W,'art'+n),[G3,G1],'quoten'); });
+  if(o.quoten) fs.writeFileSync(path.join(RT,'quoten_roh.json'),'{}'); fs.writeFileSync(path.join(RT,'markt_prognose.json'),'{}');
+  fs.writeFileSync(path.join(B,'node'),'#!/bin/bash\n[ "$STOER" = absturz ] && exit 134\ncase "$1" in\n core/data/tresor.js) s="$1"; shift; exec "'+process.execPath+'" "'+REPO+'/$s" "$@";;\n core/data/ablage.js) [ "$STOER" = netz ] && exit 1; while [ $# -gt 0 ]; do [ "$1" = --datei ] && { [ -s "$2" ] || exit 1; }; shift; done; exit 0;;\n core/model/wert_messung.js) if [ -f "$QUOTEN_ROH_PFAD" ]; then cp "$WERT_ARCHIV_ALT" "$WERT_ARCHIV_NEU"; fi;;\n *) exit 99;;\nesac\n',{ mode:0o755 });
+  fs.writeFileSync(path.join(B,'gh'),'#!/bin/bash\ncase "$1 $2" in\n "run list") case "$*" in *"--status completed"*) printf "2\\n1\\n";; *"--status success"*) echo 1;; esac;;\n "run download") '+(o.archivWeg?'exit 1':'mkdir -p "$7"; cp "'+W+'/art$3/"*.enc "$7/"')+';;\n "api "*) echo 77;;\nesac\n',{ mode:0o755 });
+  function wert(a){ a=a.trim(); var m; if(a==='github.run_id') return '900'; if(a==='github.repository') return 'o/r'; if(a==='runner.temp') return RT; if(a==='secrets.BSD_API_KEY') return G1; if(a==='secrets.ODDS_API_KEY') return G3; if(a==='github.token') return 't';
+    if((m=/^steps\.(\w+)\.outcome$/.exec(a))) return (st[m[1]]||{}).outcome||''; if((m=/^steps\.(\w+)\.outputs\.(\w+)$/.exec(a))) return ((st[m[1]]||{}).aus||{})[m[2]]||''; throw new Error('unbekannter Ausdruck '+a); }
+  function fuelle(s){ return s.replace(/\$\{\{(.*?)\}\}/g,function(_,a){ return wert(a); }); }
+  function bedingung(c){ var immer=/always\(\)/.test(c||''); if(!immer && !jobOk) return false; if(!c) return true; return c.split('&&').every(function(q){ q=q.trim(); if(q==='always()') return true; var m=/^(\S+) (==|!=) '(.*)'$/.exec(q); if(!m) throw new Error('unbekannte Bedingung '+q); return (wert(m[1])===m[3])===(m[2]==='=='); }); }
+  IDS.forEach(function(id){
+    var s=id?stuecke.filter(function(q){ return q.indexOf('\n        id: '+id+'\n')>=0; })[0]:stuecke[stuecke.length-1], k=id||'schluss', aus=path.join(W,'aus_'+k), r=0, env={ PATH:B+':'+process.env.PATH, RUNNER_TEMP:RT, GITHUB_OUTPUT:aus, STOER:stoer[k]||'' };
+    if(!bedingung((/\n        if: (.*)/.exec(s)||[])[1])){ st[k]={ outcome:'skipped' }; return; }
+    fs.writeFileSync(aus,''); (((/\n        env:\n((?:          .*\n)+)/.exec(s)||[])[1]||'').match(/\w+: .*/g)||[]).forEach(function(z){ var i=z.indexOf(': '); env[z.slice(0,i)]=fuelle(z.slice(i+2)); });
+    if(stoer[k]==='secret') env.TRESOR_SCHLUESSEL='';
+    if(id==='tagesdaten' || /\n        uses: /.test(s)) r=stoer[k]?1:0;
+    else { var t=s.slice(s.indexOf('run: ')+5).replace(/^\|\n/,'').split(/\n(?:      # |\n)/)[0], p=cps.spawnSync('bash',['-e','-c',fuelle(t)],{ cwd:W, encoding:'utf8', env:env }); r=p.status; if(!id) text=p.stdout; }
+    var a={}; fs.readFileSync(aus,'utf8').split('\n').forEach(function(z){ var i=z.indexOf('='); if(i>0) a[z.slice(0,i)]=z.slice(i+1); });
+    st[k]={ outcome:r?'failure':'success', aus:a }; if(r && !/\n        continue-on-error: true/.test(s)) jobOk=false;
+  });
+  var na=path.join(RT,'wert_neu','wert_archiv.json'), e={ rot:!jobOk, gespeichert:st.tagesdaten.outcome==='success', text:text, archivAus:fs.existsSync(na)?JSON.parse(fs.readFileSync(na,'utf8')).aus:null, st:st }; fs.rmSync(W,{ recursive:true, force:true }); return e;
+}
+u.block('Pflichtsicherung im Tageslauf (nachgespielt)');
+var gQ=nachspielen({ quoten:true }), gO=nachspielen({ quoten:false });
+u.pruef('alles in Ordnung: gruen, mit Quoten wie ohne; ohne Quoten wird das Quoten-Archiv zu Recht uebersprungen', !gQ.rot && gQ.gespeichert && gQ.st.wert_ablage.outcome==='success' && !gO.rot && gO.gespeichert && gO.st.wert_ablage.outcome==='skipped' && /Alle Pflichtsicherungen/.test(gQ.text));
+function rotAber(o, was, uebersprungen){ var e=nachspielen(o), ok=e.rot && e.gespeichert && e.text.indexOf(was)>=0 && /Die Tagesdaten sind gespeichert/.test(e.text) && (!uebersprungen || e.st[uebersprungen].outcome==='skipped'); if(!ok) console.log(JSON.stringify(o), JSON.stringify(e)); return ok; }
+u.pruef('Verschluesselung scheitert (Secret fehlt): Pflichtsicherung wird uebersprungen, Lauf rot, Tagesdaten gespeichert', rotAber({ quoten:true, stoer:{ bsd_zu:'secret' } },'Bzzoiro-Daten dauerhaft (skipped)','bsd_ablage') && rotAber({ quoten:true, stoer:{ wert_zu:'secret' } },'Quoten-Archiv dauerhaft (skipped)','wert_ablage') && rotAber({ quoten:true, stoer:{ quoten_zu:'secret' } },'Quoten dieses Laufs (skipped)','quoten_artefakt'));
+u.pruef('Verschluesselung stuerzt ab: Lauf rot, Tagesdaten trotzdem gespeichert', ['bsd_zu','quoten_zu','wert_zu'].every(function(i){ var s={}; s[i]='absturz'; return rotAber({ quoten:true, stoer:s },'(skipped)'); }));
+u.pruef('Tresor laesst sich nicht oeffnen, auch im Lauf ohne Quoten: rot, Tagesdaten gespeichert', rotAber({ quoten:false, stoer:{ bsd_auf:'secret' } },'Bzzoiro-Daten dauerhaft (skipped)','bsd_ablage') && rotAber({ quoten:false, stoer:{ bsd_auf:'absturz' } },'Bzzoiro-Daten dauerhaft (skipped)','bsd_ablage'));
+u.pruef('Ablage oder Artefakt nicht erreichbar: rot, Tagesdaten gespeichert', [['bsd_ablage','Bzzoiro-Daten dauerhaft (failure)'],['wert_ablage','Quoten-Archiv dauerhaft (failure)'],['wert_artefakt','Quoten-Archiv fuer den naechsten Lauf (failure)'],['quoten_artefakt','Quoten dieses Laufs (failure)']].every(function(q){ var s={}; s[q[0]]='netz'; return rotAber({ quoten:true, stoer:s },q[1]); }));
+u.pruef('altes Quoten-Archiv nicht ladbar oder Messung abgestuerzt: rot, Tagesdaten gespeichert', rotAber({ quoten:true, archivWeg:true },'Quoten-Archiv dauerhaft (skipped)','wert_ablage') && rotAber({ quoten:false, stoer:{ wert:'absturz' } },'Quoten-Archiv dauerhaft (skipped)'));
+u.pruef('nach einem roten Lauf macht das Quoten-Archiv dort weiter, nicht beim letzten gruenen', gQ.archivAus==='lauf2');
+var nc=nachspielen({ quoten:true, stoer:{ tagesdaten:'netz', bsd_zu:'secret' } }); u.pruef('scheitert auch der Commit, behauptet die Meldung nicht das Gegenteil', nc.rot && /NICHT gespeichert/.test(nc.text));
 fs.rmSync(tmp,{ recursive:true, force:true }); fs.rmSync(C,{ recursive:true, force:true });
 process.exit(u.bilanz());
 })().catch(function(e){ console.error(e); process.exit(1); });

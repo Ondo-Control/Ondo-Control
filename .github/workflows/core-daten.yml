@@ -130,6 +130,7 @@ jobs:
 
       - name: Bzzoiro-Tresor oeffnen
         id: bsd_auf
+        continue-on-error: true
         env:
           TRESOR_SCHLUESSEL: ${{ secrets.BSD_API_KEY }}
           TRESOR_SCHLUESSEL_2: ${{ secrets.ODDS_API_KEY }}
@@ -167,6 +168,7 @@ jobs:
       - name: Bzzoiro-Rohdaten verschluesseln
         id: bsd_zu
         if: always() && steps.bsd_auf.outputs.ok == '1'
+        continue-on-error: true
         env:
           TRESOR_SCHLUESSEL: ${{ secrets.BSD_API_KEY }}
           TRESOR_SCHLUESSEL_2: ${{ secrets.ODDS_API_KEY }}
@@ -311,6 +313,7 @@ jobs:
 
       - name: Quoten verschluesseln
         id: quoten_zu
+        continue-on-error: true
         env:
           TRESOR_SCHLUESSEL: ${{ secrets.ODDS_API_KEY }}
           TRESOR_SCHLUESSEL_2: ${{ secrets.BSD_API_KEY }}
@@ -320,7 +323,9 @@ jobs:
           node core/data/tresor.js zu --zweck quoten --von "$RUNNER_TEMP/quoten_klar" --nach "$RUNNER_TEMP/quoten_tresor"
 
       - name: Quoten dieses Laufs aufbewahren (verschluesselt, Artefakt, 90 Tage, nicht im Repo)
+        id: quoten_artefakt
         if: steps.quoten_zu.outputs.ok == '1'
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: quoten-tresor-${{ github.run_id }}
@@ -330,6 +335,7 @@ jobs:
 
       - name: Messung Tipico gegen Pinnacle (Archiv nur verschluesselt als Artefakt, Bericht nur mit Summenzahlen)
         id: wert
+        continue-on-error: true
         env:
           TRESOR_SCHLUESSEL: ${{ secrets.ODDS_API_KEY }}
           TRESOR_SCHLUESSEL_2: ${{ secrets.BSD_API_KEY }}
@@ -339,7 +345,8 @@ jobs:
           WERT_ARCHIV_NEU: ${{ runner.temp }}/wert_neu/wert_archiv.json
         run: |
           mkdir -p "$RUNNER_TEMP/wert_alt" "$RUNNER_TEMP/wert_neu"
-          alt=$(gh run list --workflow "Core-Daten bauen" --status success --limit 20 --json databaseId -q '.[].databaseId' | head -n 20 | while read id; do if gh api "repos/${{ github.repository }}/actions/runs/$id/artifacts" -q '.artifacts[] | select(.name=="wert-archiv" and .expired==false) | .id' | grep -q .; then echo $id; break; fi; done)
+          # Auch ein rot beendeter Lauf zaehlt (completed): sein Archiv ist vollstaendig, sonst gingen dessen Quoten am naechsten Tag verloren.
+          alt=$(gh run list --workflow "Core-Daten bauen" --status completed --limit 20 --json databaseId -q '.[].databaseId' | head -n 20 | while read id; do if gh api "repos/${{ github.repository }}/actions/runs/$id/artifacts" -q '.artifacts[] | select(.name=="wert-archiv" and .expired==false) | .id' | grep -q .; then echo $id; break; fi; done)
           # Laesst sich das alte Archiv nicht laden oder oeffnen, wird nichts gerechnet und nichts neu begonnen (sonst ginge das Archiv verloren).
           if [ -n "$alt" ]; then
             gh run download "$alt" -n wert-archiv -D "$RUNNER_TEMP/wert_lad" || { echo "::warning::Wert-Archiv nicht ladbar - Messung heute ausgelassen."; exit 0; }
@@ -359,13 +366,16 @@ jobs:
 
       - name: Wert-Archiv verschluesseln
         id: wert_zu
+        continue-on-error: true
         env:
           TRESOR_SCHLUESSEL: ${{ secrets.ODDS_API_KEY }}
           TRESOR_SCHLUESSEL_2: ${{ secrets.BSD_API_KEY }}
         run: node core/data/tresor.js zu --zweck quoten --von "$RUNNER_TEMP/wert_neu" --nach "$RUNNER_TEMP/wert_tresor"
 
       - name: Wert-Archiv aufbewahren (verschluesselt, Artefakt, 90 Tage, nicht im Repo)
+        id: wert_artefakt
         if: steps.wert_zu.outputs.ok == '1'
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: wert-archiv
@@ -508,6 +518,7 @@ jobs:
           node core/model/vorbereitung.js
 
       - name: Aenderung committen, falls vorhanden
+        id: tagesdaten
         run: |
           git config user.name "Ondo-Control-Automatik"
           git config user.email "actions@users.noreply.github.com"
@@ -524,8 +535,27 @@ jobs:
             git push
           fi
 
+      # 31.12.2026 (Befund ChatGPT): Verlangt wird der Erfolg jeder Pflichtsicherung. Uebersprungen (etwa weil das Verschluesseln scheiterte) zaehlt wie gescheitert.
+      # Das Quoten-Archiv ist Pflicht, sobald dieser Lauf Quoten geholt hat.
       - name: Dauerhafte Sicherung gelungen? (steht nach dem Commit, damit die Tagesdaten trotzdem gespeichert sind)
-        if: always() && (steps.bsd_ablage.outcome == 'failure' || steps.wert_ablage.outcome == 'failure')
+        if: always()
+        env:
+          BSD_ABLAGE: ${{ steps.bsd_ablage.outcome }}
+          QUOTEN_ARTEFAKT: ${{ steps.quoten_artefakt.outcome }}
+          WERT: ${{ steps.wert.outcome }}
+          WERT_ARTEFAKT: ${{ steps.wert_artefakt.outcome }}
+          WERT_ABLAGE: ${{ steps.wert_ablage.outcome }}
+          TAGESDATEN: ${{ steps.tagesdaten.outcome }}
         run: |
-          echo "::error::Die dauerhafte verschluesselte Sicherung ist heute fehlgeschlagen. Die Tagesdaten sind gespeichert, die Sicherung muss geprueft werden."
+          fehlt=""
+          pflicht() { if [ "$2" != success ]; then fehlt="$fehlt $1 (${2:-ohne Ergebnis});"; fi; }
+          pflicht "Bzzoiro-Daten dauerhaft" "$BSD_ABLAGE"
+          pflicht "Quoten dieses Laufs" "$QUOTEN_ARTEFAKT"
+          if [ -f "$RUNNER_TEMP/quoten_roh.json" ] || [ "$WERT" = failure ]; then
+            pflicht "Quoten-Archiv fuer den naechsten Lauf" "$WERT_ARTEFAKT"
+            pflicht "Quoten-Archiv dauerhaft" "$WERT_ABLAGE"
+          fi
+          if [ -z "$fehlt" ]; then echo "Alle Pflichtsicherungen dieses Laufs sind gelungen."; exit 0; fi
+          if [ "$TAGESDATEN" = success ]; then d="Die Tagesdaten sind gespeichert."; else d="Auch die Tagesdaten sind NICHT gespeichert."; fi
+          echo "::error::Pflichtsicherung nicht gelungen:$fehlt $d"
           exit 1
