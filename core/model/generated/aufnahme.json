@@ -9,13 +9,6 @@
    "grund": "keine passende CSV-Datei (bis 25 MB) gefunden"
   },
   {
-   "name": "Data from: Robust clustering of languages across Wikipedia growth",
-   "quelle": "https://zenodo.org/records/4939212",
-   "lizenz": "cc-zero",
-   "dateien": [],
-   "grund": "keine passende CSV-Datei (bis 25 MB) gefunden"
-  },
-  {
    "name": "Where Football Clubs Come From: Founding Years of Association Football Clubs in Wikidata, from Sheffield FC in 1857 to Today",
    "quelle": "https://zenodo.org/records/24136733",
    "lizenz": "cc-by-4.0",
@@ -31,11 +24,22 @@
    ]
   },
   {
-   "name": "Wikipedia Academic Disciplines Network",
-   "quelle": "https://zenodo.org/records/7703245",
-   "lizenz": "cc-by-4.0",
+   "name": "Data from: Robust clustering of languages across Wikipedia growth",
+   "quelle": "https://zenodo.org/records/4939212",
+   "lizenz": "cc-zero",
    "dateien": [],
    "grund": "keine passende CSV-Datei (bis 25 MB) gefunden"
+  },
+  {
+   "name": "Could Your Town Fit in Its Stadium? Sports Venues Bigger than the Towns They Stand In",
+   "quelle": "https://zenodo.org/records/24136293",
+   "lizenz": "cc-by-4.0",
+   "dateien": [
+    {
+     "datei": "venues.csv",
+     "grund": "Spalten fuer Datum, Heim und Gast nicht erkannt"
+    }
+   ]
   },
   {
    "name": "Bzzoiro gemessene Torchancen",

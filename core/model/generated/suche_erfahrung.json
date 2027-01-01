@@ -1,17 +1,17 @@
 {
  "schema": 1,
  "hinweis": "Gedaechtnis der Quellensuche je Spur (Zaehlwerte, keine Rohdaten).",
- "laeufe": 13,
+ "laeufe": 14,
  "spuren": {
   "spiel-luecke": {
-   "auftraege": 32,
-   "erfolge": 32,
-   "zuletzt": 13
+   "auftraege": 33,
+   "erfolge": 33,
+   "zuletzt": 14
   },
   "gesamt": {
-   "auftraege": 13,
-   "erfolge": 13,
-   "zuletzt": 13
+   "auftraege": 14,
+   "erfolge": 14,
+   "zuletzt": 14
   }
  },
  "quellen": {

@@ -5,17 +5,17 @@
  "umfang": "erste Ligen ab 2022-07-01, nur gemessene Werte",
  "lauf": {
   "offenVorher": 8,
-  "anfragen": 0,
-  "gespeichert": 0,
-  "gemessen": 0,
+  "anfragen": 8,
+  "gespeichert": 8,
+  "gemessen": 8,
   "nurGeschaetzt": 0,
   "ohneXg": 0,
   "spaeterNochmal": 0,
   "fehler": {},
-  "abbruch": "Tageskontingent erreicht",
+  "abbruch": null,
   "offenVorStichtag": 0,
-  "offenGesamt": 8,
-  "verbrauchHeute": 6310
+  "offenGesamt": 0,
+  "verbrauchHeute": 90
  },
  "jeSaison": {
   "2025-26": {
@@ -23,8 +23,8 @@
    "gemessen": 2134
   },
   "2026-27": {
-   "abgefragt": 1014,
-   "gemessen": 913
+   "abgefragt": 1022,
+   "gemessen": 921
   },
   "2024-25": {
    "abgefragt": 2319,
@@ -40,5 +40,5 @@
   }
  },
  "vollstaendigVorStichtag": true,
- "text": "Gemessene Torchancen (xG): 10250 Spiele abgefragt, 8987 davon mit gemessenen Werten. Dieser Lauf: 0 Anfragen (Tageskontingent erreicht). Vollstaendig bis zum Stichtag, die Pruefung darf laufen."
+ "text": "Gemessene Torchancen (xG): 10258 Spiele abgefragt, 8995 davon mit gemessenen Werten. Dieser Lauf: 8 Anfragen. Vollstaendig bis zum Stichtag, die Pruefung darf laufen."
 }

@@ -1,16 +1,16 @@
 {
  "schema": 1,
- "heute": "2026-12-30",
+ "heute": "2027-01-01",
  "aktuelleSaison": "2026-27",
  "summen": {
   "ligen": 15,
   "saisons": 186,
-  "spiele": 69519,
+  "spiele": 69520,
   "lernbestand": 59316,
   "nachRolle": {
    "lernen": 59316,
    "pruefen": 5677,
-   "spaeter": 2895,
+   "spaeter": 2896,
    "aus": 1631
   },
   "nachStatus": {
@@ -20,7 +20,7 @@
   }
  },
  "espn": {
-  "dateien": 4,
+  "dateien": 5,
   "geparkt": 0,
   "ohneLiga": {
    "bra.1": 113,
@@ -55,7 +55,7 @@
   },
   "verarbeitet": {
    "neu": 455,
-   "gefuellt": 878,
+   "gefuellt": 879,
    "bestaetigt": 74,
    "konflikt": 0,
    "doppelt": 0,
@@ -1433,16 +1433,16 @@
     },
     "2026-27": {
      "status": "laufend",
-     "grund": "281 von 552 Spielen der Doppelrunde",
+     "grund": "282 von 552 Spielen der Doppelrunde",
      "teams": 24,
      "soll": 552,
      "angesetzt": 552,
-     "mitErgebnis": 281,
+     "mitErgebnis": 282,
      "zusatz": 0,
-     "gespeichert": 281,
+     "gespeichert": 282,
      "quellen": {
       "of": 76,
-      "espn": 193,
+      "espn": 194,
       "beide": 12
      },
      "ofDatei": true,

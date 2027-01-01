@@ -8,16 +8,16 @@
    "gruppen": [
     "staerke"
    ],
-   "trainingsspiele": 64946,
-   "gewichtsspiele": 64946,
+   "trainingsspiele": 64954,
+   "gewichtsspiele": 64954,
    "rundenwahl": {
     "runde": 400,
-    "training": 55177,
-    "stopp": 9769,
-    "stoppAb": "2024-01-20",
-    "gewichtsspiele": 64946
+    "training": 55210,
+    "stopp": 9744,
+    "stoppAb": "2024-01-21",
+    "gewichtsspiele": 64954
    },
-   "freigegebeneSpiele": 49,
+   "freigegebeneSpiele": 57,
    "freigegebene": [
     [
      "fx20261221_chelsea_astonvilla",
@@ -172,6 +172,34 @@
      "en.2|2026-12-29|wrexham|blackburnrovers"
     ],
     [
+     "fx20261230_astonvilla_liverpool",
+     "en.1|2026-12-30|astonvilla|liverpool"
+    ],
+    [
+     "fx20261230_citycoventry_brentford",
+     "en.1|2026-12-30|citycoventry|brentford"
+    ],
+    [
+     "fx20261230_crystalpalace_bournemouth",
+     "en.1|2026-12-30|crystalpalace|bournemouth"
+    ],
+    [
+     "fx20261230_fulham_arsenal",
+     "en.1|2026-12-30|fulham|arsenal"
+    ],
+    [
+     "fx20261230_ipswichtown_chelsea",
+     "en.1|2026-12-30|ipswichtown|chelsea"
+    ],
+    [
+     "fx20261230_manchesterunited_sunderland",
+     "en.1|2026-12-30|manchesterunited|sunderland"
+    ],
+    [
+     "fx20261230_newcastleunited_forestnottingham",
+     "en.1|2026-12-30|newcastleunited|forestnottingham"
+    ],
+    [
      "fx20261221_athletic_balompiebetisreal",
      "es.1|2026-12-21|athletic|balompiebetisreal"
     ],
@@ -214,19 +242,23 @@
     [
      "fx20261229_casapia_famalicao",
      "pt.1|2026-12-29|casapia|famalicao"
+    ],
+    [
+     "fx20261230_estorilgdpraia_alverca",
+     "pt.1|2026-12-30|estorilgdpraia|alverca"
     ]
    ],
    "vorStichtagSpiele": 64897,
    "vorStichtagBis": "2026-05-24",
-   "bis": "2026-12-29",
+   "bis": "2026-12-30",
    "stichtag": "2026-08-01",
-   "pruefsumme": "eb539aad",
+   "pruefsumme": "8d52c494",
    "runde": 400,
    "wirkung": {
     "gewinn": true,
-    "groesstesGewicht": 0.12305,
-    "stoppOhne": 1.0038,
-    "stoppMit": 1.00247,
+    "groesstesGewicht": 0.12368,
+    "stoppOhne": 1.00362,
+    "stoppMit": 1.00229,
     "vorsprungStopp": 0.00133,
     "rundeMit": 400,
     "rundeOhne": 380,
@@ -245,22 +277,22 @@
    ],
    "gewichte": [
     [
-     0.67643,
-     0.17661,
-     0.04006,
-     0.14792
+     0.67597,
+     0.17725,
+     0.03981,
+     0.14811
     ],
     [
-     0.14553,
-     0.77161,
-     0.1043,
-     -0.00512
+     0.14548,
+     0.77155,
+     0.10434,
+     -0.00502
     ],
     [
-     0.17804,
-     0.05178,
-     0.85564,
-     -0.14281
+     0.17854,
+     0.0512,
+     0.85585,
+     -0.1431
     ]
    ],
    "standardisierung": {
@@ -268,13 +300,13 @@
      "lnH": 0,
      "lnD": 0,
      "lnA": 0,
-     "dElo": 0.15001353282787286
+     "dElo": 0.1499841085186535
     },
     "streuung": {
      "lnH": 1,
      "lnD": 1,
      "lnA": 1,
-     "dElo": 0.3206111187826477
+     "dElo": 0.3206212563339459
     }
    }
   },
@@ -636,6 +668,13 @@
    "trainingsspiele": 64946,
    "zuwachs": 17,
    "pruefsumme": "eb539aad"
+  },
+  {
+   "menge": "alle",
+   "bis": "2026-12-30",
+   "trainingsspiele": 64954,
+   "zuwachs": 8,
+   "pruefsumme": "8d52c494"
   }
  ]
 }

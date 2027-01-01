@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "stand": "2026-12-30",
+ "stand": "2027-01-01",
  "kandidat": "K2",
  "parameter": {
   "startNiveau": 0.18,
@@ -627,9 +627,9 @@
      "spiele": 6229
     },
     "en.2": {
-     "niveau": 0.1666,
-     "heim": 0.2081,
-     "spiele": 7998
+     "niveau": 0.166,
+     "heim": 0.2101,
+     "spiele": 7999
     },
     "en.3": {
      "niveau": 0.1722,
@@ -1261,11 +1261,11 @@
     },
     "millwall": {
      "name": "Millwall FC",
-     "a": 0.0063,
-     "d": -0.0676,
+     "a": 0.0294,
+     "d": -0.0286,
      "liga": "en.2",
-     "spiele": 666,
-     "zuletzt": "2026-12-29"
+     "spiele": 667,
+     "zuletzt": "2027-01-01"
     },
     "morecambe": {
      "name": "Morecambe FC",
@@ -1461,11 +1461,11 @@
     },
     "wandererswolverhampton": {
      "name": "Wolverhampton Wanderers FC",
-     "a": 0.0288,
-     "d": 0.1746,
+     "a": -0.0102,
+     "d": 0.1514,
      "liga": "en.2",
-     "spiele": 586,
-     "zuletzt": "2026-12-29"
+     "spiele": 587,
+     "zuletzt": "2027-01-01"
     },
     "wandererswycombe": {
      "name": "Wycombe Wanderers",
