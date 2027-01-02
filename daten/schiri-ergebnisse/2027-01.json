@@ -1,0 +1,161 @@
+{
+ "hinweis": "Automatisch erzeugt, Backlog-Punkt 9. Nicht von Hand bearbeiten.",
+ "spiele": [
+  {
+   "datum": "2027-01-01",
+   "anpfiff": "15:00",
+   "wettbewerb": "Championship",
+   "heim": "Birmingham City FC",
+   "gast": "Portsmouth FC",
+   "status": "FT",
+   "torHeim": 2,
+   "torGast": 1,
+   "quelle": "football-data.org",
+   "halbzeit": "0:1"
+  },
+  {
+   "datum": "2027-01-01",
+   "anpfiff": "15:00",
+   "wettbewerb": "Championship",
+   "heim": "Bristol City FC",
+   "gast": "West Ham United FC",
+   "status": "FT",
+   "torHeim": 1,
+   "torGast": 2,
+   "quelle": "football-data.org",
+   "halbzeit": "0:1"
+  },
+  {
+   "datum": "2027-01-01",
+   "anpfiff": "17:30",
+   "wettbewerb": "Championship",
+   "heim": "Burnley FC",
+   "gast": "Sheffield United FC",
+   "status": "FT",
+   "torHeim": 4,
+   "torGast": 2,
+   "quelle": "football-data.org",
+   "halbzeit": "0:2"
+  },
+  {
+   "datum": "2027-01-01",
+   "anpfiff": "15:00",
+   "wettbewerb": "Championship",
+   "heim": "Derby County FC",
+   "gast": "Blackburn Rovers FC",
+   "status": "FT",
+   "torHeim": 1,
+   "torGast": 1,
+   "quelle": "football-data.org",
+   "halbzeit": "0:1"
+  },
+  {
+   "datum": "2027-01-01",
+   "anpfiff": "20:00",
+   "wettbewerb": "Premier League",
+   "heim": "Leeds United FC",
+   "gast": "Everton FC",
+   "status": "FT",
+   "torHeim": 3,
+   "torGast": 1,
+   "quelle": "football-data.org",
+   "halbzeit": "3:0"
+  },
+  {
+   "datum": "2027-01-01",
+   "anpfiff": "15:00",
+   "wettbewerb": "Championship",
+   "heim": "Middlesbrough FC",
+   "gast": "Preston North End FC",
+   "status": "FT",
+   "torHeim": 7,
+   "torGast": 1,
+   "quelle": "football-data.org",
+   "halbzeit": "4:0"
+  },
+  {
+   "datum": "2027-01-01",
+   "anpfiff": "12:30",
+   "wettbewerb": "Championship",
+   "heim": "Millwall FC",
+   "gast": "Wolverhampton Wanderers FC",
+   "status": "FT",
+   "torHeim": 2,
+   "torGast": 0,
+   "quelle": "football-data.org",
+   "halbzeit": "2:0"
+  },
+  {
+   "datum": "2027-01-01",
+   "anpfiff": "15:00",
+   "wettbewerb": "Championship",
+   "heim": "Norwich City FC",
+   "gast": "Lincoln City FC",
+   "status": "FT",
+   "torHeim": 3,
+   "torGast": 0,
+   "quelle": "football-data.org",
+   "halbzeit": "1:0"
+  },
+  {
+   "datum": "2027-01-01",
+   "anpfiff": "15:00",
+   "wettbewerb": "Championship",
+   "heim": "Southampton FC",
+   "gast": "Cardiff City FC",
+   "status": "FT",
+   "torHeim": 2,
+   "torGast": 1,
+   "quelle": "football-data.org",
+   "halbzeit": "1:0"
+  },
+  {
+   "datum": "2027-01-01",
+   "anpfiff": "15:00",
+   "wettbewerb": "Championship",
+   "heim": "Swansea City AFC",
+   "gast": "Charlton Athletic FC",
+   "status": "FT",
+   "torHeim": 3,
+   "torGast": 1,
+   "quelle": "football-data.org",
+   "halbzeit": "3:1"
+  },
+  {
+   "datum": "2027-01-01",
+   "anpfiff": "15:00",
+   "wettbewerb": "Championship",
+   "heim": "Watford FC",
+   "gast": "Queens Park Rangers FC",
+   "status": "FT",
+   "torHeim": 0,
+   "torGast": 1,
+   "quelle": "football-data.org",
+   "halbzeit": "0:1"
+  },
+  {
+   "datum": "2027-01-01",
+   "anpfiff": "15:00",
+   "wettbewerb": "Championship",
+   "heim": "West Bromwich Albion FC",
+   "gast": "Stoke City FC",
+   "status": "FT",
+   "torHeim": 1,
+   "torGast": 0,
+   "quelle": "football-data.org",
+   "halbzeit": "0:0"
+  },
+  {
+   "datum": "2027-01-01",
+   "anpfiff": "15:00",
+   "wettbewerb": "Championship",
+   "heim": "Wrexham AFC",
+   "gast": "Bolton Wanderers FC",
+   "status": "FT",
+   "torHeim": 1,
+   "torGast": 2,
+   "quelle": "football-data.org",
+   "halbzeit": "0:1"
+  }
+ ]
+}
